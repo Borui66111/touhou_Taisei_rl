@@ -50,6 +50,9 @@ on:
       - "research/rsi/e8a_imitation_gap.py"
       - "research/rsi/test_m3_replay_gate.py"
       - "research/rsi/m3_replay_gate.py"
+      - "research/rsi/test_e8_dagger_finetune.py"
+      - "research/rsi/e8_dagger_finetune.py"
+      - "research/rsi/evidence/e8_dagger_finetune_20261129/**"
       - "research/rsi/evidence/m3_replay_render_20261129/**"
       - "research/rsi/evidence/e8a_imitation_gap_20261128/**"
       - "research/rsi/run_e7_a3_eval.py"
@@ -111,6 +114,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_risk_aware_scores.py' -v
           python -m unittest discover -s research/rsi -p 'test_e8a_imitation_gap.py' -v
           python -m unittest discover -s research/rsi -p 'test_m3_replay_gate.py' -v
+          python -m unittest discover -s research/rsi -p 'test_e8_dagger_finetune.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |
           set +e
