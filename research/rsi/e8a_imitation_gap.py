@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import pathlib
 import statistics
 import sys
@@ -80,7 +81,7 @@ def summarize(steps):
         'n': n,
         'exact_agreement': sum(s['student'] == s['teacher'] for s in v) / n,
         'direction_agreement': sum(s['student'] % 9 == s['teacher'] % 9 for s in v) / n,
-        'regret_mean': sum(regrets) / n,
+        'regret_mean': math.fsum(regrets) / n,
         'regret_quantiles': {'p50': q(.5), 'p90': q(.9), 'p99': q(.99), 'max': regrets[-1]},
         'frac_regret_gt': {str(t): sum(r > t for r in regrets) / n for t in REGRET_THRESHOLDS},
         'teacher_margin_median': statistics.median(s['margin'] for s in v),
@@ -95,8 +96,8 @@ def summarize(steps):
             'teacher_margin_median': statistics.median(s['margin'] for s in dis),
             'frac_teacher_margin_lt_1': sum(s['margin'] < NEAR_TIE_MARGIN for s in dis) / len(dis),
             'frac_focus_only': sum(s['student'] % 9 == s['teacher'] % 9 for s in dis) / len(dis),
-            'regret_share_from_high_regret': (sum(s['regret'] for s in dis if s['regret'] > HIGH_REGRET)
-                                              / max(1e-12, sum(s['regret'] for s in dis))),
+            'regret_share_from_high_regret': (math.fsum(s['regret'] for s in dis if s['regret'] > HIGH_REGRET)
+                                              / max(1e-12, math.fsum(s['regret'] for s in dis))),
         }
     return out
 
