@@ -28,7 +28,7 @@ Budget (T-20261128-69): <= 250,000 decisions per candidate incl. failed attempts
 exactly 150,000; an evaluation episode is started only if spent + 10,015 (max episode length
 incl. the game-over freeze) <= 250,000. Seeds that cannot be run -> verdict INDETERMINATE.
 
-Modes: run (parent), train / eval-episode (child processes), recompute (pure, no simulator).
+Modes: run (parent), train / eval-episode (child processes), finalize / recompute (pure, no simulator).
 """
 from __future__ import annotations
 
@@ -139,13 +139,49 @@ def load_steps(path):
     """Compact per-step shadow records -> e8a step dicts (regret/margins from the 18 scores)."""
     steps = []
     for r in read_jsonl(path):
-        sc = r['scores']
         steps.append({'episode': r['episode'], 'action_index': r['action_index'], 'alive': r['alive'],
                       'invulnerable': r['invulnerable'], 'hit': r['alive'] and not r['post_alive'],
                       'student': r['student'], 'teacher': r['teacher'], 'parent': r['parent'],
-                      'regret': max(sc) - sc[r['student']], 'margin': e8a.top2_margin(sc),
-                      'dir_margin': e8a.direction_margin(sc)})
+                      **derived(r)})
     return e8a.mark_pre_hit(steps)
+
+
+def derived(r):
+    """regret / margins from the 18 teacher scores, or the stored values of a compacted record."""
+    if 'scores' not in r:
+        return {k: r[k] for k in ('regret', 'margin', 'dir_margin')}
+    sc = r['scores']
+    return {'regret': max(sc) - sc[r['student']], 'margin': e8a.top2_margin(sc),
+            'dir_margin': e8a.direction_margin(sc)}
+
+
+def compact(out_dir):
+    """Size control: outside the mechanism-check episodes, replace the 18 teacher scores by the
+    three values derived from them (exact floats, so every reported number is unchanged).
+    The sha256 of each original file is kept in compaction.json."""
+    out_dir = pathlib.Path(out_dir)
+    log_path = out_dir / 'compaction.json'
+    log = json.loads(log_path.read_text()) if log_path.exists() else {}
+    for parent in PARENTS:
+        for seed in EVAL_SEEDS:
+            if parent == MECH_PARENT and seed in MECH_SEEDS:
+                continue
+            path = out_dir / f'e8_child_of_{parent}' / f'{seed}.steps.jsonl.gz'
+            if not path.exists():
+                continue
+            rows = read_jsonl(path)
+            if not rows or 'scores' not in rows[0]:
+                continue
+            original = sha256(path)
+            tmp = path.with_suffix('.tmp')
+            with gzip.GzipFile(tmp, 'xb', mtime=0) as f:
+                for r in rows:
+                    c = {k: v for k, v in r.items() if k != 'scores'}
+                    c.update(derived(r))
+                    f.write((json.dumps(c) + '\n').encode())
+            tmp.replace(path)
+            log[str(path.relative_to(out_dir))] = {'original_sha256': original}
+    log_path.write_text(json.dumps(log, indent=2, sort_keys=True) + '\n')
 
 
 def aggregate(out_dir):
@@ -224,7 +260,7 @@ def aggregate(out_dir):
                     'rest': e8a.summarize([s for s in mech_steps if not s['pre_hit']])}
             res['mechanism_check'] = {'child': name, 'seeds': MECH_SEEDS,
                                       'baseline_t70_high_regret': M2_BASELINE_HIGH_REGRET, **mech}
-            if not any(s['status'] == 'not_run' for s in per_seed if s['seed'] in MECH_SEEDS):
+            if not any(s.get('status') == 'not_run' for s in per_seed if s['seed'] in MECH_SEEDS):
                 mech_rate = mech['all'].get('frac_regret_gt', {}).get('5.0')
     if len(children) < len(PARENTS):
         complete = False
@@ -396,10 +432,21 @@ def cmd_run(a):
         print(json.dumps({'parent': parent, 'spent': spent}), flush=True)
     meta['finished_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     (out / 'run_meta.json').write_text(json.dumps(meta, indent=2, sort_keys=True) + '\n')
+    return finalize(out)
+
+
+def finalize(out):
+    """Pure: aggregate committed files into result.json and write the sha256 manifest."""
+    out = pathlib.Path(out)
+    before = aggregate(out)
+    compact(out)
     res = aggregate(out)
+    if json.dumps(before, sort_keys=True) != json.dumps(res, sort_keys=True):
+        sys.exit('compaction changed the aggregate; refusing')
     (out / 'result.json').write_text(json.dumps(res, indent=2, sort_keys=True) + '\n')
     write_manifest(out)
     print(json.dumps({'verdict': res['verdict'], 'evidence': res['verdict_evidence']}, indent=2))
+    return 0
 
 
 def write_manifest(out):
@@ -411,7 +458,7 @@ def write_manifest(out):
 def cmd_recompute(a):
     out = pathlib.Path(a.evidence_dir)
     bad = [n for d, n in (l.split('  ', 1) for l in (out / 'SHA256SUMS').read_text().splitlines())
-           if n != 'result.json' and sha256(out / n) != d]
+           if sha256(out / n) != d]
     again = aggregate(out)
     stored = json.loads((out / 'result.json').read_text())
     same = json.dumps(again, sort_keys=True) == json.dumps(stored, sort_keys=True)
@@ -439,7 +486,11 @@ def main(argv=None):
             s.add_argument('--seed', type=int, required=True)
     r = sub.add_parser('recompute')
     r.add_argument('evidence_dir')
+    f = sub.add_parser('finalize', help='aggregate + manifest for a run directory (no simulator)')
+    f.add_argument('evidence_dir')
     a = p.parse_args(argv)
+    if a.mode == 'finalize':
+        return finalize(a.evidence_dir)
     if a.mode == 'run':
         return cmd_run(a)
     if a.mode == 'train':

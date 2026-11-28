@@ -51,5 +51,18 @@ class DivergenceTest(unittest.TestCase):
         self.assertLessEqual(e8.TRAIN_DECISIONS + 9 * e8.MAX_EPISODE_DECISIONS, e8.BUDGET)
 
 
+class CompactionTest(unittest.TestCase):
+    def test_derived_values_survive_compaction_exactly(self):
+        import json
+        sc = [0.1 * i - 3.7 for i in range(18)]
+        sc[4] = sc[13] = 9.25  # an exact tie
+        r = {'scores': sc, 'student': 2}
+        d = e8.derived(r)
+        again = e8.derived(json.loads(json.dumps(d)))  # compacted record: no scores
+        self.assertEqual(d, again)
+        self.assertEqual(d['regret'], 9.25 - sc[2])
+        self.assertEqual(d['margin'], 0.0)
+
+
 if __name__ == '__main__':
     unittest.main()
