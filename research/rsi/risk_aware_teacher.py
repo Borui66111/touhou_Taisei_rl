@@ -58,12 +58,13 @@ def _wall_penalty(px, py, nx, ny, vx, vy):
     return penalty
 
 
-def risk_aware_action(obs, horizon=18):
-    """Choose 0..17 movement action; shooting remains automatic in TaiseiEnv.
+def risk_aware_scores(obs, horizon=18):
+    """Return the 18 movement-action scores (higher is better) used by the teacher.
 
-    Deterministic and stateless, so it is a transparent teacher candidate,
-    not a learned or provably safe shield. This version is fixed before native
-    E2 evaluation; do not tune against the final sealed seeds.
+    Index i is the score of movement action i (same contract as DIRECTIONS; 9-17 are
+    Focus). risk_aware_action is the first maximum of this list. Exposed for imitation
+    diagnostics (regret, top-2 margin) and soft-target training; the arithmetic is the
+    unchanged E2 teacher.
     """
     if isinstance(horizon, bool) or not isinstance(horizon, int) or not 1 <= horizon <= 60:
         raise ValueError("Horizon must be an integer in 1..60")
@@ -72,7 +73,7 @@ def risk_aware_action(obs, horizon=18):
     boss = obs["boss"]
     target_x = max(LEFT, min(RIGHT, px + float(boss[1]) * WIDTH)) if boss[0] else WIDTH / 2.0
     target_y = 480.0
-    best_action, best_score = 0, float("-inf")
+    scores = []
     for action in range(18):
         dx, dy = DIRECTIONS[action % 9]
         norm = math.hypot(dx, dy) or 1.0
@@ -95,7 +96,21 @@ def risk_aware_action(obs, horizon=18):
             risk += 60.0 * math.exp(-clearance / 16.0)
         # Tiny preference for staying/focused maneuvering if all else equal.
         motion_cost = .04 * (abs(dx) + abs(dy))
-        score = -risk - wall_cost - position_cost - motion_cost
+        scores.append(-risk - wall_cost - position_cost - motion_cost)
+    return scores
+
+
+def risk_aware_action(obs, horizon=18):
+    """Choose 0..17 movement action; shooting remains automatic in TaiseiEnv.
+
+    Deterministic and stateless, so it is a transparent teacher candidate,
+    not a learned or provably safe shield. This version is fixed before native
+    E2 evaluation; do not tune against the final sealed seeds. Ties go to the
+    lowest action index (first maximum), as in the original loop.
+    """
+    scores = risk_aware_scores(obs, horizon)
+    best_action, best_score = 0, float("-inf")
+    for action, score in enumerate(scores):
         if score > best_score:
             best_score = score
             best_action = action
