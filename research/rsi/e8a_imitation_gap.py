@@ -133,7 +133,12 @@ def verdict(student_all, student_prehit, student_rest, teacher_all):
 
 
 # ---------------------------------------------------------------- native run
-def run(args):
+ARM_SPECS = {'student_driven': (42152, 3), 'teacher_driven': (42152, 1)}
+
+
+def run_arm(args):
+    """Child process: one arm, one TaiseiEnv (Taisei cannot re-initialise video in-process)."""
+    import gzip
     import torch
     from native_rl.env import EnvConfig
     from native_rl.torch_ppo import evaluate, load_policy, skill_features
@@ -146,77 +151,122 @@ def run(args):
     model.eval()
     cfg = EnvConfig(library_path=args.library, resource_path=args.resource_path,
                     stage_id=1, difficulty=1, practice=False, max_frames=10000)
+    arm = args.arm
+    first, n = ARM_SPECS[arm]
+    records, rows, legacy_mismatch = [], [], 0
+
+    def planner(obs):
+        nonlocal legacy_mismatch
+        scores = risk_aware_scores(obs)
+        teacher = risk_aware_action(obs)
+        legacy_mismatch += int(teacher != legacy_risk_aware_action(obs))
+        with torch.no_grad():
+            logits, _, _ = model(torch.as_tensor(skill_features(obs), dtype=torch.float32).unsqueeze(0))
+        student = int(logits.argmax(dim=1).item())
+        p = obs['player']
+        records.append({'scores': scores, 'teacher': teacher, 'student': student,
+                        'invulnerable': bool(p[7]) if len(p) > 7 else None})
+        return student if arm == 'student_driven' else teacher
+
+    t0 = time.time()
+    reports = evaluate(cfg, None, episodes=n, seed=first, planner=planner, trace_callback=rows.append)
+    if len(rows) != len(records):
+        sys.exit(f'{arm}: trace/planner length mismatch {len(rows)} != {len(records)}')
+    with gzip.GzipFile(args.steps_out, 'xb', mtime=0) as f:
+        for rec, row in zip(records, rows):
+            f.write((json.dumps({'episode': row['seed'], 'action_index': row['action_index'],
+                                 'alive': bool(row['pre']['alive']), 'post_alive': bool(row['post']['alive']),
+                                 **rec}) + '\n').encode())
+    meta = {'arm': arm, 'reports': reports, 'legacy_mismatch': legacy_mismatch,
+            'wall_seconds': round(time.time() - t0, 1), 'torch': torch.__version__}
+    pathlib.Path(args.steps_out + '.meta.json').write_text(json.dumps(meta, sort_keys=True))
+
+
+def load_steps(path):
+    import gzip
+    steps = []
+    with gzip.open(path, 'rt') as f:
+        for line in f:
+            r = json.loads(line)
+            sc = r['scores']
+            steps.append({'episode': r['episode'], 'alive': r['alive'], 'invulnerable': r['invulnerable'],
+                          'hit': r['alive'] and not r['post_alive'], 'student': r['student'],
+                          'teacher': r['teacher'], 'regret': max(sc) - sc[r['student']],
+                          'margin': top2_margin(sc), 'dir_margin': direction_margin(sc)})
+    return mark_pre_hit(steps)
+
+
+def aggregate(step_dir, library_sha256=None):
+    """Pure recomputation of the report from committed per-step files (no simulator)."""
+    step_dir = pathlib.Path(step_dir)
     out = {'schema': 'e8a_imitation_gap_v1', 'event': 'T-20261128-69', 'preregistration': 'T-20261128-68',
            'brief_task': 'M2', 'checkpoint': str(CKPT.relative_to(ROOT)), 'checkpoint_sha256': CKPT_SHA256,
-           'library_sha256': hashlib.sha256(pathlib.Path(args.library).read_bytes()).hexdigest(),
-           'torch': torch.__version__, 'arms': {}}
-    legacy_mismatch = 0
-    total_decisions = 0
-    for arm, first, n in (('student_driven', 42152, 3), ('teacher_driven', 42152, 1)):
-        records, rows = [], []
-
-        def planner(obs):
-            nonlocal legacy_mismatch
-            scores = risk_aware_scores(obs)
-            teacher = risk_aware_action(obs)
-            legacy_mismatch += int(teacher != legacy_risk_aware_action(obs))
-            with torch.no_grad():
-                logits, _, _ = model(torch.as_tensor(skill_features(obs), dtype=torch.float32).unsqueeze(0))
-            student = int(logits.argmax(dim=1).item())
-            p = obs['player']
-            records.append({'scores': scores, 'teacher': teacher, 'student': student,
-                            'invulnerable': bool(p[7]) if len(p) > 7 else None})
-            return student if arm == 'student_driven' else teacher
-
-        t0 = time.time()
-        reports = evaluate(cfg, None, episodes=n, seed=first, planner=planner, trace_callback=rows.append)
-        if len(rows) != len(records):
-            sys.exit(f'{arm}: trace/planner length mismatch {len(rows)} != {len(records)}')
-        steps = []
-        for rec, row in zip(records, rows):
-            sc = rec['scores']
-            steps.append({'episode': row['seed'], 'alive': bool(row['pre']['alive']),
-                          'invulnerable': rec['invulnerable'],
-                          'hit': bool(row['pre']['alive']) and not bool(row['post']['alive']),
-                          'student': rec['student'], 'teacher': rec['teacher'],
-                          'regret': max(sc) - sc[rec['student']], 'margin': top2_margin(sc),
-                          'dir_margin': direction_margin(sc)})
-        mark_pre_hit(steps)
-        alive = {r['seed']: r['alive_frames'] for r in reports}
-        total_decisions += len(steps)
+           'library_sha256': library_sha256, 'arms': {}}
+    legacy, total = 0, 0
+    for arm in ARM_SPECS:
+        meta = json.loads((step_dir / f'{arm}.steps.jsonl.gz.meta.json').read_text())
+        steps = load_steps(step_dir / f'{arm}.steps.jsonl.gz')
+        alive = {str(r['seed']): r['alive_frames'] for r in meta['reports']}
+        legacy += meta['legacy_mismatch']
+        total += len(steps)
+        out['torch'] = meta['torch']
         out['arms'][arm] = {
-            'seeds': list(alive), 'alive_frames': alive, 'decisions': len(steps),
-            'hits': sum(s['hit'] for s in steps), 'wall_seconds': round(time.time() - t0, 1),
-            'alive_frames_match_t66': all(alive[s] == EXPECTED_ALIVE[arm][s] for s in alive),
+            'alive_frames': alive, 'decisions': len(steps), 'hits': sum(s['hit'] for s in steps),
+            'wall_seconds': meta['wall_seconds'],
+            'alive_frames_match_t66': all(alive[str(s)] == v for s, v in EXPECTED_ALIVE[arm].items()),
             'all': summarize(steps),
             'pre_hit_window': summarize([s for s in steps if s['pre_hit']]),
             'rest': summarize([s for s in steps if not s['pre_hit']]),
         }
-        print(json.dumps({'arm': arm, 'alive': alive, 'decisions': len(steps)}), flush=True)
-    out['total_decisions'] = total_decisions
-    out['teacher_refactor_mismatches_on_native_states'] = legacy_mismatch
+    out['total_decisions'] = total
+    out['teacher_refactor_mismatches_on_native_states'] = legacy
     sa, ta = out['arms']['student_driven'], out['arms']['teacher_driven']
     v, sub, ev = verdict(sa['all'], sa['pre_hit_window'], sa['rest'], ta['all'])
-    out['validity_gate_passed'] = (sa['alive_frames_match_t66'] and ta['alive_frames_match_t66']
-                                   and legacy_mismatch == 0)
+    out['validity_gate_passed'] = sa['alive_frames_match_t66'] and ta['alive_frames_match_t66'] and legacy == 0
     out['verdict'] = v if out['validity_gate_passed'] else 'INVALID_RUN'
     out['verdict_sublabel'] = sub
     out['verdict_evidence'] = ev
-    dest = pathlib.Path(args.out)
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    with dest.open('x') as f:
+    return out
+
+
+def run(args):
+    import subprocess
+    step_dir = pathlib.Path(args.step_dir)
+    step_dir.mkdir(parents=True, exist_ok=False)
+    for arm in ARM_SPECS:  # sequential: one native job at a time
+        cmd = [sys.executable, __file__, '--library', args.library, '--arm', arm,
+               '--steps-out', str(step_dir / f'{arm}.steps.jsonl.gz')]
+        if args.resource_path:
+            cmd += ['--resource-path', args.resource_path]
+        proc = subprocess.run(cmd, capture_output=True, text=True)
+        if proc.returncode != 0:
+            sys.exit(f'{arm} failed rc={proc.returncode}: {proc.stderr[-2000:]}')
+    out = aggregate(step_dir, hashlib.sha256(pathlib.Path(args.library).read_bytes()).hexdigest())
+    with pathlib.Path(args.out).open('x') as f:
         json.dump(out, f, indent=2, sort_keys=True)
         f.write('\n')
-    print(json.dumps({'verdict': out['verdict'], 'sub': sub, 'evidence': ev,
-                      'decisions': total_decisions}, indent=2))
+    print(json.dumps({'verdict': out['verdict'], 'sub': out['verdict_sublabel'],
+                      'evidence': out['verdict_evidence'], 'decisions': out['total_decisions']}, indent=2))
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument('--library', required=True)
+    p.add_argument('--library')
     p.add_argument('--resource-path')
-    p.add_argument('--out', required=True)
-    run(p.parse_args(argv))
+    p.add_argument('--out', help='report JSON (parent mode)')
+    p.add_argument('--step-dir', help='per-step gzip output directory (parent mode)')
+    p.add_argument('--arm', choices=sorted(ARM_SPECS), help='child mode: run one arm')
+    p.add_argument('--steps-out', help='child mode: per-step gzip output')
+    p.add_argument('--recompute', help='recompute report from a committed step directory (no simulator)')
+    a = p.parse_args(argv)
+    if a.recompute:
+        print(json.dumps(aggregate(a.recompute), indent=2, sort_keys=True))
+    elif a.arm:
+        run_arm(a)
+    else:
+        if not (a.out and a.step_dir):
+            p.error('--out and --step-dir required')
+        run(a)
 
 
 if __name__ == '__main__':

@@ -81,6 +81,8 @@ After every event with a verified outcome, queue the *next justified action*:
 
 **Standing budget defaults (modifiable only by human):** at most one native experiment at a time; run only after native-smoke gate; pilot <= 20k environment decisions per candidate, <= 60 minutes per CI job before explicit approval; no automatic permanent champion promotion; no new cloud service provision or paid resources. Stop expensive execution on infrastructure failure; continue cheap diagnosis and research planning. Keep final seeds sealed.
 
+**Human budget amendment — approved by the user 2026-11-29 (SGT) in the interactive worker session; ledger T-20261128-69.** The pilot limit is raised to **<= 250k environment decisions per candidate** (training plus evaluation for that candidate within one preregistered experiment) and **<= 60 minutes wall time per job**, CPU only, on a local Claude session or a GitHub-hosted runner, with no paid infrastructure. Unchanged: one native job at a time, preregistration before any run, sealed seeds 43000-43099, no automatic promotion. Decisions spent on failed infrastructure attempts count toward the candidate's total. This supersedes the 20k figure above; only a human can change it again.
+
 ## 6. Scheduler architecture and autonomy boundary
 
 - **Deterministic components we can execute today:** offline ledger validation, regression tests, reporting, CI checks, measured paired metrics, next-action selection from known blocked/ready state.
