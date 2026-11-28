@@ -103,3 +103,9 @@
 **Fix:** `my_test/sim_rebuild/` rebuilds `libtaisei_sim.so` (ABI v1, unchanged Python binding) from public `taisei-project/taisei@5668c41b` plus a reconstruction patch. `research/rsi/validate_rebuilt_sim.py` compares any build against the original's escrowed evidence. `research/rsi/test_validate_rebuilt_sim.py` (source-only, registered in research-validation CI) guards the lock, the patch hash, C/Python ABI field order and the recorded evidence.
 
 **Validation:** all six checks pass on a fresh-clone build: 12,000/12,000 bit-identical archived observations, E4 16/16 episodes identical on 20 metrics, E2 aggregates, smoke, determinism, and the replay round trip. The digest hash is new and never compared.
+
+## 2026-11-28 — M1 evidence recomputability (T-20261128-67)
+
+**Issue:** The T-66 evaluation/aggregation driver and traces were not committed, so E7/A3 numbers could not be recomputed.
+
+**Fix:** Added `run_e7_a3_eval.py` (run + recompute modes) and `test_run_e7_a3_eval.py` (CI). Bounded deterministic re-run matched T-66 on all 7 re-run seeds; traces and full audit v2 committed with a sha256 manifest. Added `.gitignore` and untracked the committed `.pyc` files.

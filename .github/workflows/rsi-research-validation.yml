@@ -44,6 +44,9 @@ on:
       - "research/rsi/test_survival_audit_validity.py"
       - "research/rsi/test_survival_fatal_transitions.py"
       - "research/rsi/test_survival_dodge_audit.py"
+      - "research/rsi/test_run_e7_a3_eval.py"
+      - "research/rsi/run_e7_a3_eval.py"
+      - "research/rsi/evidence/m1_e7_a3_rerun_20261128/**"
       - "research/rsi/survival_dodge_audit.py"
       - "research/rsi/evidence/rebuilt_sim_validation_20261127.json"
       - "my_test/sim_rebuild/**"
@@ -97,6 +100,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_survival_dodge_audit.py' -v
           python -m unittest discover -s research/rsi -p 'test_survival_fatal_transitions.py' -v
           python -m unittest discover -s research/rsi -p 'test_survival_audit_validity.py' -v
+          python -m unittest discover -s research/rsi -p 'test_run_e7_a3_eval.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |
           set +e

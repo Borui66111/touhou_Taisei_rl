@@ -175,3 +175,9 @@ Mean alive frames, Stage 1 Easy, no skills, development seeds 42152-42167 (0 cle
   - deaths are attributed at the hit, not at the counter increment 12 frames later.
 - **Edge veto:** cannot run, because the teacher fallback can also point outward and the veto is fail-loud by design.
 - **Next:** E8 capacity vs data, then PPO fine-tuning from DAgger. Wider networks need a TSKILL2 contract change for live play.
+
+## 2026-11-28: M1, T-66 numbers recomputable from committed code (L4; T-20261128-67)
+
+- `run_e7_a3_eval.py` is the committed driver for every T-66 arm (explicit `--stage 1 --difficulty 1 --max-frames 10000`, deterministic argmax). `recompute` mode re-checks a v2 evidence directory from its gzip traces with no simulator.
+- Bounded re-run (18,940 decisions) of E7-48700 on seeds 42152–42153, the teacher on 42152 and the heuristic on 42152–42155: all 7 per-seed alive frames match T-66 exactly. Evidence: `evidence/m1_e7_a3_rerun_20261128/` (traces, full audit v2, SHA256SUMS).
+- Hygiene: `.gitignore` added; tracked `__pycache__/*.pyc` removed from the index.
