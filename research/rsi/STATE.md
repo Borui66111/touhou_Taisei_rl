@@ -186,3 +186,10 @@ Mean alive frames, Stage 1 Easy, no skills, development seeds 42152-42167 (0 cle
 
 - The user approved the standing budget amendment: ≤250k env decisions per candidate, ≤60 min per job, CPU only, no paid infrastructure (RESEARCH_OS.md §5).
 - E8a (E7-48700, no training): agreement 0.81 on teacher-driven states vs 0.51 on student-driven states; high-regret (>5) rate 4.9% vs 11.5%. **Preregistered verdict: GENERALISATION** (covariate shift, not capacity). Width sweep deferred. Near-tie labels are common but cheap; costly errors concentrate in the 60 decisions before hits (63%). Evidence: `evidence/e8a_imitation_gap_20261128/`.
+
+## 2026-11-29: M3, first verified replays and rendered frames of E7 (L4; T-20261128-71)
+
+- E7-48700 and the E2 teacher on seed 42152: `.tsr` replays (15.6 KB, 11.5 KB) verify with the patched game (rc 0, no desync). A one-key tamper is caught (desync at frame 1200). The replays render on the genuine gl33 renderer (Mesa llvmpipe under Xvfb).
+- The render matches the trace: 3 deaths via HUD lives then game over, episode length within the replay's checksum bounds, and the traced player position on the sprite at the first hit. The exact first-hit frame from the replay is unknown.
+- E7's first death: pinned at the right wall during Cirno's spell card. Evidence: `evidence/m3_replay_render_20261129/`.
+- M1–M3 of the 2026-11-28 brief are complete.
