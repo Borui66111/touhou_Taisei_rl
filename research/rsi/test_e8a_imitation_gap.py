@@ -1,7 +1,11 @@
 """Source tests for E8a analysis helpers and preregistered verdict rules (no simulator/torch)."""
+import json
 import unittest
+from pathlib import Path
 
 import e8a_imitation_gap as e8a
+
+EVIDENCE = Path(__file__).resolve().parent / 'evidence' / 'e8a_imitation_gap_20261128'
 
 
 def step(student, teacher, regret, margin=5.0, ep=1, hit=False, alive=True, inv=False):
@@ -44,6 +48,16 @@ class E8aTest(unittest.TestCase):
         self.assertEqual((v, sub), ('GENERALISATION_OR_CAPACITY', 'CAPACITY'))
         v, sub, _ = e8a.verdict(hi, hi, hi, lo)
         self.assertEqual((v, sub), ('GENERALISATION_OR_CAPACITY', 'GENERALISATION'))
+
+
+    @unittest.skipUnless(EVIDENCE.is_dir(), 'committed E8a evidence absent')
+    def test_committed_report_recomputes_exactly(self):
+        committed = json.loads((EVIDENCE / 'report.json').read_text())
+        again = e8a.aggregate(EVIDENCE, committed['library_sha256'])
+        self.assertEqual(again, committed)
+        self.assertTrue(committed['validity_gate_passed'])
+        self.assertEqual(committed['verdict'], 'GENERALISATION_OR_CAPACITY')
+        self.assertEqual(committed['verdict_sublabel'], 'GENERALISATION')
 
 
 if __name__ == '__main__':

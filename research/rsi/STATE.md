@@ -181,3 +181,8 @@ Mean alive frames, Stage 1 Easy, no skills, development seeds 42152-42167 (0 cle
 - `run_e7_a3_eval.py` is the committed driver for every T-66 arm (explicit `--stage 1 --difficulty 1 --max-frames 10000`, deterministic argmax). `recompute` mode re-checks a v2 evidence directory from its gzip traces with no simulator.
 - Bounded re-run (18,940 decisions) of E7-48700 on seeds 42152–42153, the teacher on 42152 and the heuristic on 42152–42155: all 7 per-seed alive frames match T-66 exactly. Evidence: `evidence/m1_e7_a3_rerun_20261128/` (traces, full audit v2, SHA256SUMS).
 - Hygiene: `.gitignore` added; tracked `__pycache__/*.pyc` removed from the index.
+
+## 2026-11-29: Budget amendment (T-20261128-69) and E8a imitation-gap verdict (L3; T-20261128-70)
+
+- The user approved the standing budget amendment: ≤250k env decisions per candidate, ≤60 min per job, CPU only, no paid infrastructure (RESEARCH_OS.md §5).
+- E8a (E7-48700, no training): agreement 0.81 on teacher-driven states vs 0.51 on student-driven states; high-regret (>5) rate 4.9% vs 11.5%. **Preregistered verdict: GENERALISATION** (covariate shift, not capacity). Width sweep deferred. Near-tie labels are common but cheap; costly errors concentrate in the 60 decisions before hits (63%). Evidence: `evidence/e8a_imitation_gap_20261128/`.
