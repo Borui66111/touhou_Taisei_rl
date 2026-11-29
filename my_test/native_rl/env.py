@@ -57,6 +57,14 @@ REWARD_V2_FIELDS = ('reward_version', 'reward_scale', 'v2_death_penalty', 'v2_bo
                     'stay_regret_threshold')
 REWARD_V2_DEFAULTS = {k: EnvConfig.__dataclass_fields__[k].default for k in REWARD_V2_FIELDS}
 
+# Named reward presets (QA-3). The dataclass defaults above are v2.0 (shaping inert at w = 1, stay -0.5:
+# both falsified in E11); the standing PPO v2.1 values (strategy §3; E12/E14 drivers) live here so CLI and
+# workflow runs cannot silently train with v2.0. S = 29.4489 is the M10 scale (T-20261128-81).
+REWARD_PRESETS = {
+    'v2.1': dict(reward_version='v2', shaping_scale=29.4489, shaping_weight=250.0, shaping_gamma=0.999,
+                 stay_penalty=-3.0),
+}
+
 
 def reward_v1(cfg, *, survival_reward, graze_delta, boss_damage, death_delta, won, lost):
     """The unchanged v1 reward (same operations in the same order as before M10)."""

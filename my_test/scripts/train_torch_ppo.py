@@ -12,9 +12,33 @@ import argparse
 import pathlib
 import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from native_rl.env import EnvConfig
+from native_rl.env import EnvConfig, REWARD_PRESETS
 from native_rl.torch_ppo import train, SKILL_ACTION_MASK_VERSION
 from native_rl.ppo_v2 import parse_kl_anchor
+
+
+def resolve_reward_args(p,a):
+    """Reward-v2 EnvConfig overrides from the CLI (QA-3: never fall back to the inert v2.0 defaults)."""
+    argv=getattr(a,'_argv',None) or []
+    if a.reward_preset:
+        if a.reward_version=='v1' and any(t.startswith('--reward-version') for t in argv):
+            p.error('--reward-preset implies reward v2; drop --reward-version v1')
+        if any(x is not None for x in (a.shaping_weight,a.stay_penalty,a.shaping_scale)):
+            p.error('--reward-preset fixes w, S and the stay penalty; do not combine it with explicit values')
+        v2=dict(REWARD_PRESETS[a.reward_preset])
+        if any(t=='--gamma' or t.startswith('--gamma=') for t in argv) and a.gamma!=v2['shaping_gamma']:
+            p.error(f"--reward-preset {a.reward_preset} needs --gamma {v2['shaping_gamma']} (shaping gamma = learner gamma)")
+        a.gamma=v2['shaping_gamma']
+        return v2
+    if a.reward_version!='v2':
+        if any(x is not None for x in (a.shaping_weight,a.stay_penalty,a.shaping_scale)):
+            p.error('--shaping-weight/--stay-penalty/--shaping-scale need --reward-version v2 or --reward-preset')
+        return {}
+    if a.shaping_weight is None or a.stay_penalty is None or a.shaping_scale is None:
+        p.error('--reward-version v2 needs explicit --shaping-weight, --stay-penalty and --shaping-scale '
+                '(the v2.0 defaults are falsified), or use --reward-preset v2.1')
+    return dict(reward_version='v2',shaping_scale=a.shaping_scale,shaping_weight=a.shaping_weight,
+                stay_penalty=a.stay_penalty,shaping_gamma=a.gamma)
 
 
 def main(argv=None):
@@ -34,7 +58,10 @@ def main(argv=None):
     # PPO v2 (brief M10); every option defaults to the v1 behaviour.
     p.add_argument('--reward-version',choices=['v1','v2'],default='v1')
     p.add_argument('--shaping-scale',type=float,help='reward v2: S (fixed in M10 evidence)')
-    p.add_argument('--shaping-weight',type=float,default=1.0)
+    p.add_argument('--shaping-weight',type=float,help='reward v2: w (explicit, or use --reward-preset)')
+    p.add_argument('--stay-penalty',type=float,help='reward v2: conditional stay penalty (explicit, or use --reward-preset)')
+    p.add_argument('--reward-preset',choices=sorted(REWARD_PRESETS),
+                   help='named reward v2 values (v2.1 = strategy §3); sets reward v2 and gamma 0.999')
     p.add_argument('--entropy-coef',type=float,default=0.01)
     p.add_argument('--movement-mask',action='store_true',help='wall action mask (rollout + update)')
     p.add_argument('--kl-anchor',help='start:end KL(pi||parent) coefficient, linear decay; needs --init-from')
@@ -58,14 +85,12 @@ def main(argv=None):
     p.add_argument('--out',default='results/ppo_taisei_native.pt')
     p.add_argument('--log',default='results/ppo_training.jsonl')
     a=p.parse_args(argv)
+    a._argv=list(sys.argv[1:] if argv is None else argv)
     if a.steps <= 0 or a.rollout_steps <= 0:
         p.error('--steps and --rollout-steps must be positive')
     if a.skill_action_mask_version != SKILL_ACTION_MASK_VERSION:
         p.error('noncanonical mask version is not permitted')
-    v2={}
-    if a.reward_version=='v2':
-        v2=dict(reward_version='v2',shaping_scale=a.shaping_scale,shaping_weight=a.shaping_weight,
-                shaping_gamma=a.gamma)
+    v2=resolve_reward_args(p,a)
     cfg=EnvConfig(library_path=a.library,resource_path=a.resource_path,
                   stage_id=a.stage,difficulty=a.difficulty,practice=a.practice,
                   frames_per_action=a.frames_per_action,max_frames=a.max_frames,**v2)
