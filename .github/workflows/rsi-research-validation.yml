@@ -137,6 +137,9 @@ on:
       - "research/rsi/e20_regret_aux.py"
       - "research/rsi/test_e20_regret_aux.py"
       - "research/rsi/evidence/e20_regret_aux_20261130/**"
+      - "research/rsi/m32_replay_render.py"
+      - "research/rsi/test_m32_replay_render.py"
+      - "research/rsi/evidence/m32_replay_render_20261130/**"
       - "my_test/tests/test_train_live_contract.py"
       - ".github/workflows/rsi-research-validation.yml"
   workflow_dispatch: {}
@@ -210,6 +213,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_e19_aux_only.py' -v
           python -m unittest discover -s research/rsi -p 'test_e20_regret_aux.py' -v
           python -m unittest discover -s research/rsi -p 'test_e13r_replicate.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m32_replay_render.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
           python -m unittest discover -s research/rsi -p 'test_human_demo_convert.py' -v
