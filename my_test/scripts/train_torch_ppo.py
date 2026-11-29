@@ -14,6 +14,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 from native_rl.env import EnvConfig
 from native_rl.torch_ppo import train, SKILL_ACTION_MASK_VERSION
+from native_rl.ppo_v2 import parse_kl_anchor
 
 
 def main(argv=None):
@@ -30,6 +31,16 @@ def main(argv=None):
     p.add_argument('--lr',type=float,default=3e-4)
     p.add_argument('--seed',type=int,default=42)
     p.add_argument('--gamma',type=float,default=0.995)
+    # PPO v2 (brief M10); every option defaults to the v1 behaviour.
+    p.add_argument('--reward-version',choices=['v1','v2'],default='v1')
+    p.add_argument('--shaping-scale',type=float,help='reward v2: S (fixed in M10 evidence)')
+    p.add_argument('--shaping-weight',type=float,default=1.0)
+    p.add_argument('--entropy-coef',type=float,default=0.01)
+    p.add_argument('--movement-mask',action='store_true',help='wall action mask (rollout + update)')
+    p.add_argument('--kl-anchor',help='start:end KL(pi||parent) coefficient, linear decay; needs --init-from')
+    p.add_argument('--critic-warmup',type=int,default=0,help='decisions with value-head-only updates')
+    p.add_argument('--force-skill-none',action='store_true',help='skill head masked to NONE')
+    p.add_argument('--game-seed-base',type=int,help='training game seeds base+k (47000-47999)')
     p.add_argument('--device',default='cpu')
     # Accept the old option only as an explicit assertion of the one supported
     # training contract. Do not permit it to silently create legacy PT files.
@@ -41,7 +52,7 @@ def main(argv=None):
                    default=SKILL_ACTION_MASK_VERSION,
                    help='Only the current live-control mask ABI is supported')
     resume_group=p.add_mutually_exclusive_group()
-    resume_group.add_argument('--init')
+    resume_group.add_argument('--init','--init-from',dest='init')
     resume_group.add_argument('--resume')
     p.add_argument('--resume-log')
     p.add_argument('--out',default='results/ppo_taisei_native.pt')
@@ -51,15 +62,22 @@ def main(argv=None):
         p.error('--steps and --rollout-steps must be positive')
     if a.skill_action_mask_version != SKILL_ACTION_MASK_VERSION:
         p.error('noncanonical mask version is not permitted')
+    v2={}
+    if a.reward_version=='v2':
+        v2=dict(reward_version='v2',shaping_scale=a.shaping_scale,shaping_weight=a.shaping_weight,
+                shaping_gamma=a.gamma)
     cfg=EnvConfig(library_path=a.library,resource_path=a.resource_path,
                   stage_id=a.stage,difficulty=a.difficulty,practice=a.practice,
-                  frames_per_action=a.frames_per_action,max_frames=a.max_frames)
+                  frames_per_action=a.frames_per_action,max_frames=a.max_frames,**v2)
     # The underlying train API in this branch accepts skill_action_mask but
     # NOT a skill_action_mask_version kwarg; it records the pinned v2 itself.
     return train(cfg,outfile=a.out,total_steps=a.steps,rollout_steps=a.rollout_steps,
                  learning_rate=a.lr,seed=a.seed,device=a.device,gamma=a.gamma,
                  init=a.init,resume=a.resume,resume_log=a.resume_log,
-                 log_path=a.log,policy_type='skill',skill_action_mask=True)
+                 log_path=a.log,policy_type='skill',skill_action_mask=True,
+                 entropy_coef=a.entropy_coef,movement_mask=a.movement_mask,
+                 kl_anchor=parse_kl_anchor(a.kl_anchor),critic_warmup=a.critic_warmup,
+                 force_skill_none=a.force_skill_none,game_seed_base=a.game_seed_base)
 
 
 if __name__ == '__main__':

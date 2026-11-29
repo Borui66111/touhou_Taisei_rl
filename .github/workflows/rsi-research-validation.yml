@@ -71,6 +71,14 @@ on:
       - "my_test/sim_rebuild/**"
       - "my_test/native_rl/taisei_ffi.py"
       - "my_test/native_rl/env.py"
+      - "my_test/native_rl/torch_ppo.py"
+      - "my_test/native_rl/ppo_v2.py"
+      - "my_test/scripts/evaluate_native.py"
+      - "my_test/scripts/train_torch_ppo.py"
+      - "research/rsi/idle_audit.py"
+      - "research/rsi/m10_ppo_v2_tooling.py"
+      - "research/rsi/test_m10_ppo_v2.py"
+      - "research/rsi/evidence/m10_ppo_v2_tooling_20261129/**"
       - ".github/workflows/rsi-research-validation.yml"
   workflow_dispatch: {}
 
@@ -127,6 +135,13 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m5_laser_coverage.py' -v
           python -m unittest discover -s research/rsi -p 'test_e9_dagger_continue.py' -v
           python -m unittest discover -s research/rsi -p 'test_m7_stage3_lasers.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m10_ppo_v2.py' -v
+      - name: M10 PPO v2 tests with CPU torch (KL anchor, masked/critic-only PPO update)
+        run: |
+          python -m pip install --quiet numpy
+          python -m pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+          python -c 'import torch; print("torch", torch.__version__)'
+          python -m unittest discover -s research/rsi -p 'test_m10_ppo_v2.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |
           set +e

@@ -5,6 +5,8 @@ Intentionally no fallback/toy physics: without a compiled upstream engine, it fa
 from __future__ import annotations
 from dataclasses import dataclass
 import math
+import pathlib
+import sys
 from .taisei_ffi import (NativeTaisei, BUTTON_UP, BUTTON_DOWN, BUTTON_LEFT,
     BUTTON_RIGHT, BUTTON_FOCUS, BUTTON_SHOT, BUTTON_BOMB, BUTTON_SPECIAL, PROJECTILE_ENEMY,
     STATUS_WON, STATUS_LOST, STATUS_RUNNING, STATUS_ABORTED, STATUS_ERROR)
@@ -39,9 +41,97 @@ class EnvConfig:
     loss_penalty: float = -10.0
     win_bonus: float = 20.0
     no_bomb_bonus: float = 0.0
+    # Reward v2 (PPO v2, brief M10). Inert unless reward_version == 'v2'; v1 is unchanged.
+    reward_version: str = 'v1'
+    reward_scale: float = 0.01          # v2 only: applied to the total (units: alive frames)
+    v2_death_penalty: float = -300.0    # per death increment
+    v2_bomb_cost: float = -100.0        # per confirmed Bomb (bombs_used_delta)
+    shaping_weight: float = 1.0         # w in Phi(s) = w * clip(max_a score / S, -1, 0)
+    shaping_scale: float | None = None  # S; required (> 0) when shaping_weight != 0
+    shaping_gamma: float = 0.999        # must equal the learner's gamma
+    stay_penalty: float = -0.5
+    stay_regret_threshold: float = 5.0  # M2 high-regret threshold
+
+REWARD_V2_FIELDS = ('reward_version', 'reward_scale', 'v2_death_penalty', 'v2_bomb_cost',
+                    'shaping_weight', 'shaping_scale', 'shaping_gamma', 'stay_penalty',
+                    'stay_regret_threshold')
+REWARD_V2_DEFAULTS = {k: EnvConfig.__dataclass_fields__[k].default for k in REWARD_V2_FIELDS}
+
+
+def reward_v1(cfg, *, survival_reward, graze_delta, boss_damage, death_delta, won, lost):
+    """The unchanged v1 reward (same operations in the same order as before M10)."""
+    reward=(survival_reward
+           +max(0,int(graze_delta))*cfg.graze_weight
+           +max(0.0,float(boss_damage))*cfg.damage_weight
+           +cfg.death_penalty*max(0,int(death_delta)))
+    if won:
+        reward+=cfg.win_bonus
+    if lost:
+        reward+=cfg.loss_penalty
+    return reward
+
+
+def _default_score_fn():
+    """Lazy import of the unchanged E2 teacher risk model (research/rsi/risk_aware_teacher.py)."""
+    here = pathlib.Path(__file__).resolve().parents[2] / 'research' / 'rsi'
+    if str(here) not in sys.path:
+        sys.path.insert(0, str(here))
+    from risk_aware_teacher import risk_aware_scores
+    return risk_aware_scores
+
+
+def shaping_potential(scores, weight, scale):
+    """Phi(s) = w * clip(max_a scores[a] / S, -1, 0)."""
+    if not weight:
+        return 0.0
+    return float(weight) * min(0.0, max(-1.0, max(scores) / float(scale)))
+
+
+def is_vulnerable_alive(obs):
+    """Pre-step alive and not invulnerable (same state set as survival_dodge_audit v2)."""
+    return bool(obs['skill_state'][0]) and not bool(obs['player'][7])
+
+
+def reward_v2_components(cfg, *, survival_reward, graze_delta, boss_damage, death_delta,
+                         bombs_used_delta, won, terminated, move, pre_obs, pre_scores,
+                         post_scores):
+    """Per-step reward v2 components in alive-frame units (unscaled). Pure; tested.
+
+    Phi of a terminal (WON/LOST) successor is 0, so the shaping telescopes to -Phi(s_0)
+    over a terminated episode and cannot change the optimal policy (Ng et al. 1999)."""
+    phi_s = shaping_potential(pre_scores, cfg.shaping_weight, cfg.shaping_scale) if pre_scores else 0.0
+    phi_next = (0.0 if terminated or not post_scores else
+                shaping_potential(post_scores, cfg.shaping_weight, cfg.shaping_scale))
+    stay = 0.0
+    if (move % 9 == 0 and pre_scores and is_vulnerable_alive(pre_obs)
+            and max(pre_scores) - pre_scores[move] > cfg.stay_regret_threshold):
+        stay = float(cfg.stay_penalty)
+    comp = {
+        'survival': float(survival_reward),
+        'death': float(cfg.v2_death_penalty) * max(0, int(death_delta)),
+        'bomb': float(cfg.v2_bomb_cost) * max(0, int(bombs_used_delta)),
+        'graze': max(0, int(graze_delta)) * cfg.graze_weight,
+        'damage': max(0.0, float(boss_damage)) * cfg.damage_weight,
+        'win': float(cfg.win_bonus) if won else 0.0,
+        'shaping': float(cfg.shaping_gamma) * phi_next - phi_s,
+        'stay': stay,
+    }
+    comp['total_unscaled'] = sum(comp.values())
+    comp['phi_s'] = phi_s
+    comp['phi_next'] = phi_next
+    comp['reward_scale'] = float(cfg.reward_scale)
+    comp['total'] = comp['total_unscaled'] * float(cfg.reward_scale)
+    return comp
 
 class TaiseiEnv:
-    def __init__(self, cfg: EnvConfig, native=None):
+    def __init__(self, cfg: EnvConfig, native=None, score_fn=None):
+        if cfg.reward_version not in ('v1', 'v2'):
+            raise ValueError("reward_version must be 'v1' or 'v2'")
+        if cfg.reward_version == 'v2':
+            if cfg.frames_per_action != 1:
+                raise ValueError('reward v2 requires one-frame actions')
+            if cfg.shaping_weight and not (cfg.shaping_scale and cfg.shaping_scale > 0):
+                raise ValueError('reward v2 shaping needs shaping_scale S > 0 (fixed in M10 evidence)')
         if cfg.frames_per_action < 1 or cfg.max_frames < 1:
             raise ValueError("frame counts must be positive")
         if cfg.max_projectiles < 1 or cfg.max_laser_samples < 1:
@@ -51,6 +141,14 @@ class TaiseiEnv:
             resource_path=cfg.resource_path, storage_path=cfg.storage_path)
         self.prev = None
         self.elapsed = 0
+        self._score_fn = score_fn
+        self._obs = None
+        self._scores = None
+
+    def _risk_scores(self, obs):
+        if self._score_fn is None:
+            self._score_fn = _default_score_fn()
+        return list(self._score_fn(obs))
 
     def _observe(self, snapshot):
         st, arrays = snapshot
@@ -119,6 +217,9 @@ class TaiseiEnv:
             difficulty=self.cfg.difficulty,character=self.cfg.character,
             shot_mode=self.cfg.shot_mode,practice=self.cfg.practice)
         obs = self._observe(self.prev)
+        if self.cfg.reward_version == 'v2':
+            self._obs = obs
+            self._scores = self._risk_scores(obs)
         return obs,{"seed":seed,"stage_id":self.cfg.stage_id}
 
     def step(self, action):
@@ -178,23 +279,32 @@ class TaiseiEnv:
         # whether this frame was survived. Wider strides hide intermediate states.
         survival_reward=(survival_frames*self.cfg.survival_weight
             if self.cfg.frames_per_action == 1 and bool(st.player.alive) else 0.0)
-        reward=(survival_reward
-               +max(0,int(st.graze)-int(before.graze))*self.cfg.graze_weight
-               +max(0.0,float(st.boss.recent_damage))*self.cfg.damage_weight
-               +self.cfg.death_penalty*max(0,int(st.deaths)-int(before.deaths)))
         terminated=st.episode_status in (STATUS_WON,STATUS_LOST)
         truncated=not terminated and self.elapsed>=self.cfg.max_frames
-        if st.episode_status==STATUS_WON:
-            reward+=self.cfg.win_bonus
-        if terminated and st.episode_status==STATUS_LOST:
-            reward+=self.cfg.loss_penalty
+        reward=reward_v1(self.cfg, survival_reward=survival_reward,
+            graze_delta=int(st.graze)-int(before.graze), boss_damage=float(st.boss.recent_damage),
+            death_delta=int(st.deaths)-int(before.deaths), won=st.episode_status==STATUS_WON,
+            lost=terminated and st.episode_status==STATUS_LOST)
         obs=self._observe(after)
+        reward_components=None
+        if self.cfg.reward_version == 'v2':
+            post_scores = self._risk_scores(obs)
+            reward_components = reward_v2_components(self.cfg,
+                survival_reward=survival_reward, graze_delta=int(st.graze)-int(before.graze),
+                boss_damage=float(st.boss.recent_damage),
+                death_delta=int(st.deaths)-int(before.deaths), bombs_used_delta=bombs_used_delta,
+                won=st.episode_status==STATUS_WON, terminated=terminated, move=int(move),
+                pre_obs=self._obs, pre_scores=self._scores, post_scores=post_scores)
+            reward = reward_components['total']
+            self._obs, self._scores = obs, post_scores
         info={"frames":self.elapsed,"survival_reward":float(survival_reward),
               "boss_damage":float(st.boss.recent_damage),
               "graze_delta":int(st.graze)-int(before.graze),
               "death_delta":int(st.deaths)-int(before.deaths),
               "won":st.episode_status==STATUS_WON,"digest":int(st.gameplay_digest),
               "status":int(st.episode_status), **skill_telemetry}
+        if reward_components is not None:
+            info["reward_components"] = reward_components
         self.prev=after
         return obs,float(reward),bool(terminated),bool(truncated),info
 

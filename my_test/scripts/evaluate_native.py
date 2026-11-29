@@ -49,11 +49,19 @@ def main(argv=None):
     parser.add_argument('--seed', type=int, default=91000)
     parser.add_argument('--out', default='results/native_evaluation.jsonl')
     parser.add_argument('--trace-out', help='Optional exclusive per-action PPO JSONL trace')
+    parser.add_argument('--trace-scores', action='store_true',
+                        help='Log the 18 risk-teacher scores of every pre-step state in the trace (freeze check)')
+    parser.add_argument('--movement-mask', action='store_true',
+                        help='PPO v2: apply the wall action mask to movement logits (deterministic eval)')
     args = parser.parse_args(argv)
     if args.policy == 'ppo' and not args.model:
         parser.error('--model required for PPO')
     if args.no_skills and args.policy != 'ppo':
         parser.error('--no-skills requires --policy ppo and an actual skill-v2 checkpoint')
+    if args.trace_scores and not args.trace_out:
+        parser.error('--trace-scores requires --trace-out')
+    if args.movement_mask and args.policy != 'ppo':
+        parser.error('--movement-mask requires --policy ppo')
     if args.edge_veto and not args.no_skills:
         parser.error('--edge-veto requires --no-skills for controlled defensive ablation')
     if args.sampling_seed is not None and (args.policy != 'ppo' or not args.sampled):
@@ -109,6 +117,10 @@ def main(argv=None):
         summarize(rows)
 
     defense_kwargs = {'force_skill_none': True} if args.no_skills else {}
+    if args.movement_mask:
+        defense_kwargs['movement_mask'] = True
+    if args.trace_scores:
+        defense_kwargs['trace_scores'] = True
     if args.edge_veto:
         sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'research' / 'rsi'))
         from wall_veto import edge_veto

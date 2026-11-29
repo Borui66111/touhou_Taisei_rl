@@ -38,7 +38,8 @@ def env_reward_config(env_py: pathlib.Path):
                 if isinstance(item, ast.AnnAssign) and isinstance(item.target, ast.Name) \
                         and item.target.id in REWARD_FIELDS:
                     defaults[item.target.id] = ast.literal_eval(item.value)
-        if isinstance(node, ast.FunctionDef) and node.name == "step":
+        # step() delegates to the pure reward functions (M10); fields they read count as read.
+        if isinstance(node, ast.FunctionDef) and node.name in ("step", "reward_v1", "reward_v2_components"):
             for sub in ast.walk(node):
                 if isinstance(sub, ast.Attribute) and sub.attr in REWARD_FIELDS:
                     read_in_step.add(sub.attr)
