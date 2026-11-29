@@ -82,6 +82,10 @@ on:
       - "research/rsi/e11_ppo_v1_vs_v2.py"
       - "research/rsi/test_e11_ppo_v1_vs_v2.py"
       - "research/rsi/evidence/e11_ppo_v1_vs_v2_20261129/**"
+      - "research/rsi/oracle_lookahead.py"
+      - "research/rsi/oracle_nothreads.c"
+      - "research/rsi/test_oracle_lookahead.py"
+      - "research/rsi/evidence/m13_oracle_lookahead_20261129/**"
       - ".github/workflows/rsi-research-validation.yml"
   workflow_dispatch: {}
 
@@ -140,6 +144,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m7_stage3_lasers.py' -v
           python -m unittest discover -s research/rsi -p 'test_m10_ppo_v2.py' -v
           python -m unittest discover -s research/rsi -p 'test_e11_ppo_v1_vs_v2.py' -v
+          python -m unittest discover -s research/rsi -p 'test_oracle_lookahead.py' -v
       - name: M10 PPO v2 tests with CPU torch (KL anchor, masked/critic-only PPO update)
         run: |
           python -m pip install --quiet numpy
