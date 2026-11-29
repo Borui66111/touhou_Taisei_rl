@@ -142,6 +142,59 @@ def _rng_state():
             'torch_rng_state': torch.get_rng_state()}
 
 
+class RunningObsNorm(nn.Module):
+    """Running mean/std observation normaliser (brief M15). Statistics are buffers (saved in the
+    checkpoint) and change ONLY through update(), which train() calls once per rollout AFTER the PPO
+    update, so a rollout's old log-probs, its update and its values all use the same statistics.
+    Evaluation never calls update(): the statistics are frozen. With count == 0 it is the identity."""
+    def __init__(self, dim, clip=10.0, eps=1e-8):
+        super().__init__()
+        self.clip, self.eps = float(clip), float(eps)
+        self.register_buffer('mean', torch.zeros(dim, dtype=torch.float64))
+        self.register_buffer('var', torch.ones(dim, dtype=torch.float64))
+        self.register_buffer('count', torch.zeros((), dtype=torch.float64))
+
+    @torch.no_grad()
+    def update(self, batch):
+        x = torch.as_tensor(np.asarray(batch), dtype=torch.float64, device=self.mean.device)
+        n = float(x.shape[0])
+        if n == 0:
+            return
+        bm, bv = x.mean(dim=0), x.var(dim=0, unbiased=False)
+        tot = self.count + n
+        delta = bm - self.mean
+        new_mean = self.mean + delta * (n / tot)
+        m2 = self.var * self.count + bv * n + delta * delta * (self.count * n / tot)
+        self.mean.copy_(new_mean)
+        self.var.copy_(m2 / tot)
+        self.count.copy_(tot)
+
+    def forward(self, x):
+        if float(self.count) == 0.0:
+            return x
+        z = (x.to(torch.float64) - self.mean) / torch.sqrt(self.var + self.eps)
+        return z.clamp(-self.clip, self.clip).to(x.dtype)
+
+
+class CoreSkillActorCritic(SkillActorCritic):
+    """PPO core fix (brief M15 / E14): separate actor and critic MLPs (each input->128->128, tanh)
+    behind a shared running observation normaliser. Same heads and action contract as
+    SkillActorCritic (actor trunk = self.base, so isinstance checks and checkpoints keep working);
+    the critic has its own trunk self.critic_base."""
+    architecture = 'core_v1'
+
+    def __init__(self, input_dim, actions=18, skills=3, width=128):
+        super().__init__(input_dim, actions, skills, width)
+        self.critic_base = nn.Sequential(nn.Linear(input_dim, width), nn.Tanh(),
+                                         nn.Linear(width, width), nn.Tanh())
+        self.obs_norm = RunningObsNorm(input_dim)
+
+    def forward(self, obs):
+        x = self.obs_norm(obs)
+        z = self.base(x)
+        return self.actor(z), self.skill_actor(z), self.critic(self.critic_base(x)).squeeze(-1)
+
+
 def checkpoint(model, optimizer, outfile, config, updates, steps,
                training_state=None, skill_action_mask_version=None):
     outfile = pathlib.Path(outfile)
@@ -159,6 +212,7 @@ def checkpoint(model, optimizer, outfile, config, updates, steps,
                 'config': asdict(config), 'updates': updates, 'steps': steps,
                 'training_state':state}
     if is_skill: payload['skills']=model.skill_actor.out_features
+    if isinstance(model,CoreSkillActorCritic): payload['architecture']=model.architecture
     if is_skill and skill_action_mask_version is not None:
         payload['skill_action_mask_version']=skill_action_mask_version
     torch.save(payload, tmp)
@@ -246,7 +300,11 @@ def load_policy(checkpoint_path, device='cpu'):
     if policy_type=='legacy':
         model=ActorCritic(obj['input_dim'],obj['actions'],obj['width']).to(device)
     elif policy_type=='skill':
-        model=SkillActorCritic(obj['input_dim'],obj['actions'],obj['skills'],obj['width']).to(device)
+        arch=obj.get('architecture')
+        if arch not in (None,CoreSkillActorCritic.architecture):
+            raise ValueError(f'Unsupported skill architecture: {arch}')
+        cls=CoreSkillActorCritic if arch==CoreSkillActorCritic.architecture else SkillActorCritic
+        model=cls(obj['input_dim'],obj['actions'],obj['skills'],obj['width']).to(device)
     else:
         raise ValueError(f"Unsupported checkpoint policy_type: {policy_type}")
     model.load_state_dict(obj['model'])
@@ -280,6 +338,7 @@ def optimize(model, optimizer, rollout, gamma=0.995, gae_lambda=0.95,
                 if 'movement_masks' in rollout else None)
     use_kl=parent is not None and kl_coefficient>0
     critic_params={id(q) for q in model.critic.parameters()}
+    if hasattr(model,'critic_base'):critic_params|={id(q) for q in model.critic_base.parameters()}
     skill_policy=isinstance(model,SkillActorCritic)
     if skill_policy:
         actions=np.asarray(rollout['actions'],dtype=np.int64)
@@ -362,7 +421,8 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
           seed=42, device='cpu', gamma=0.995, lam=0.95,
           init=None, resume=None, resume_log=None, log_path=None, policy_type='legacy',
           skill_action_mask=False, entropy_coef=0.01, movement_mask=False, kl_anchor=None,
-          critic_warmup=0, force_skill_none=False, game_seed_base=None, critic_warmup_extend=None):
+          critic_warmup=0, force_skill_none=False, game_seed_base=None, critic_warmup_extend=None,
+          architecture='shared'):
     """v2 options (brief M10), all off by default so v1 runs are unchanged:
     entropy_coef (PPO entropy bonus, default 0.01 as before); movement_mask (wall mask on the
     movement logits in rollout and update); kl_anchor=(start, end) with init (KL(pi||pi_parent)
@@ -412,7 +472,11 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
         feature_fn=skill_features if policy_type=='skill' else features
         if policy_type not in ('legacy','skill'):raise ValueError('policy_type must be legacy or skill')
         x = feature_fn(obs)
-        model = (SkillActorCritic(len(x)) if policy_type=='skill' else ActorCritic(len(x))).to(device)
+        if architecture not in ('shared','core'):raise ValueError("architecture must be 'shared' or 'core'")
+        if architecture=='core' and (policy_type!='skill' or init or resume):
+            raise ValueError('architecture core (M15) needs policy_type skill and a fresh start')
+        model = ((CoreSkillActorCritic(len(x)) if architecture=='core' else SkillActorCritic(len(x)))
+                 if policy_type=='skill' else ActorCritic(len(x))).to(device)
         if resume:
             if len(x)!=resume_obj['input_dim']:raise ValueError('Checkpoint observation dimension mismatch')
             model.load_state_dict(resume_obj['model'])
@@ -531,6 +595,8 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
                             entropy_coef=entropy_coef, parent=parent, kl_coefficient=coef,
                             critic_only=critic_only, extra_stats=v2_opts) if v2_opts or entropy_coef!=0.01 else
                    optimize(model, optimizer, b, gamma=gamma, gae_lambda=lam))
+            if isinstance(model,CoreSkillActorCritic):
+                model.obs_norm.update(np.stack(b['states']))  # after the update: see RunningObsNorm
             updates+=1
             row={'updates':updates,'steps':steps,'episodes':episodes,'wins':wins,
                  'deaths':deaths,'grazes':grazes,**stats}

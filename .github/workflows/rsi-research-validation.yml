@@ -87,6 +87,9 @@ on:
       - "research/rsi/test_oracle_lookahead.py"
       - "research/rsi/evidence/m13_oracle_lookahead_20261129/**"
       - "research/rsi/evidence/m16_oracle_hitfix_20261129/**"
+      - "research/rsi/e14_ppo_core.py"
+      - "research/rsi/test_e14_ppo_core.py"
+      - "research/rsi/evidence/e14_ppo_core_20261129/**"
       - "research/rsi/e12_ppo_warmstart.py"
       - "research/rsi/test_e12_ppo_warmstart.py"
       - "research/rsi/evidence/e12_ppo_warmstart_20261129/**"
@@ -149,6 +152,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m10_ppo_v2.py' -v
           python -m unittest discover -s research/rsi -p 'test_e11_ppo_v1_vs_v2.py' -v
           python -m unittest discover -s research/rsi -p 'test_oracle_lookahead.py' -v
+          python -m unittest discover -s research/rsi -p 'test_e14_ppo_core.py' -v
           python -m unittest discover -s research/rsi -p 'test_e12_ppo_warmstart.py' -v
       - name: M10 PPO v2 tests with CPU torch (KL anchor, masked/critic-only PPO update)
         run: |
@@ -156,6 +160,7 @@ jobs:
           python -m pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
           python -c 'import torch; print("torch", torch.__version__)'
           python -m unittest discover -s research/rsi -p 'test_m10_ppo_v2.py' -v
+          python -m unittest discover -s research/rsi -p 'test_e14_ppo_core.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |
           set +e
