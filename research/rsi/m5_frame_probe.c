@@ -23,6 +23,9 @@
 #include <string.h>
 #include <unistd.h>
 
+// M32: capture list capacity (was 64; M32 captures a contiguous 241-frame window for its clip).
+#define M5_MAX_CAPTURE 1024
+
 typedef void (*m5_ReadPixels)(int, int, int, int, unsigned, unsigned, void *);
 typedef void (*m5_GetIntegerv)(unsigned, int *);
 typedef void (*m5_BindFramebuffer)(unsigned, unsigned);
@@ -42,7 +45,7 @@ typedef void (*m5_ReadBuffer)(unsigned);
 
 static Global *G;
 static FILE *logf_;
-static int capture[64], ncapture, ncaptured, last_captured_frame = -1;
+static int capture[M5_MAX_CAPTURE], ncapture, ncaptured, last_captured_frame = -1;
 static long swaps;
 
 static int phdr_cb(struct dl_phdr_info *info, size_t size, void *data) {
@@ -62,7 +65,7 @@ static void m5_init(void) {
 	G = (Global *)(base + strtoull(off, NULL, 0));
 	logf_ = fopen(getenv("M5_LOG") ? getenv("M5_LOG") : "m5_probe.log", "w");
 	const char *cap = getenv("M5_CAPTURE");
-	for(char *s = cap ? strdup(cap) : NULL, *t = s ? strtok(s, ",") : NULL; t && ncapture < 64; t = strtok(NULL, ",")) {
+	for(char *s = cap ? strdup(cap) : NULL, *t = s ? strtok(s, ",") : NULL; t && ncapture < M5_MAX_CAPTURE; t = strtok(NULL, ",")) {
 		capture[ncapture++] = atoi(t);
 	}
 }
