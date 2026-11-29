@@ -4,6 +4,18 @@ Uses only observations returned by the real Taisei native environment.
 Prediction is locally linear, therefore not a collision oracle. We must compare
 it to the existing geometric heuristic on identical *native* game seeds before
 using it for imitation learning or calling it an improvement.
+
+Collision geometry (documented 2026-11-30, auditor finding QA-10; behaviour
+unchanged): ``effective_radius = 6 + 30 * max(|b[4]|, |b[5]|)`` is a 6 px
+margin plus the bullet's *full* collision axis, treated as a circle on the
+major axis. In Taisei 5668c41b the player is a point (swept segment) and an
+enemy bullet hits inside an ellipse with semi-axes 0.5 * collision_size,
+rotated by angle + pi/2 (src/projectile.c, src/util/geometry.c). For Stage 1's
+dominant (6, 12) bullet the zero-clearance disc here is 18 px vs a true 3 x 6
+px ellipse. The bullet angle is not in the 546-feature observation. This is a
+deliberate-looking but undocumented safety margin of the GPT-era teacher; a
+true-geometry variant is a teacher-v3 candidate, scored with the simulator
+oracle (brief 2026-11-30-c, M36), never by tuning on dev seeds.
 """
 from __future__ import annotations
 
