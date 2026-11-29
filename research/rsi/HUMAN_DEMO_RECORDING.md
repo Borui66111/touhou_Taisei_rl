@@ -11,10 +11,20 @@ rejected and can't corrupt the data. Please follow these settings.
   source as the simulator. Either:
   - **Linux/WSL2:** `bash my_test/sim_rebuild/build_rebuilt_sim.sh`, then run `build/src/taisei` from that checkout
     (WSLg provides the window);
-  - **Windows:** a native build of the same commit with the same patch (see `my_test/README_WINDOWS.md`).
+  - **Windows (recommended, nothing to build):** download the ready package `taisei-rsi-recording-win64.zip`
+    from the GitHub Actions workflow **"RSI Windows recording build"** (`.github/workflows/rsi-windows-recording.yml`,
+    branch `research/rsi-automation-v1`; run → *Artifacts* → `taisei-rsi-recording-win64-<run id>`; artifacts are
+    kept 90 days, and the workflow can be re-run to make a fresh one). Check the zip's sha256 against the
+    `.zip.sha256` file next to it, unzip it anywhere, and start the game by double-clicking **`record.bat`** (it sets
+    `TAISEI_SIM_SKIP_DIALOG_WAITS=1` and starts `taisei.exe`). Built by CI from the same commit and patch as the
+    simulator (MSYS2 UCRT64; vendored openlibm, which keeps replays portable). In CI, the packaged exe plays back
+    agent replays recorded by the Linux simulator with no desync, and rejects one-key-tampered copies at the same
+    frame and checksum as the Linux build (`evidence/h2_windows_recording_20261129/`).
+  - **Windows, alternative:** WSL2 with the Linux build above (WSLg provides the window), or a native build of the
+    same commit with the same patch (`my_test/sim_rebuild/build_windows_recording.sh` in an MSYS2 UCRT64 shell).
   - An official release of another version may record compatible files but can play differently. The converter
     detects that and refuses the file.
-- **Before starting the game, set** `TAISEI_SIM_SKIP_DIALOG_WAITS=1`. The simulator skips dialogue waits, so the
+- **Before starting the game, set** `TAISEI_SIM_SKIP_DIALOG_WAITS=1` (the Windows package's `record.bat` does this for you). The simulator skips dialogue waits, so the
   game must too, or every frame after the first dialogue is shifted.
   - PowerShell: `$env:TAISEI_SIM_SKIP_DIALOG_WAITS=1; .\taisei.exe`
   - bash: `TAISEI_SIM_SKIP_DIALOG_WAITS=1 ./taisei`
@@ -35,8 +45,9 @@ rejected and can't corrupt the data. Please follow these settings.
 ## 3. Save and hand over
 
 - When the game asks **"Save replay?"** at the end, say yes. Replays are listed in the game's *Replays* menu. On
-  disk they are `.tsr` files in Taisei's storage folder under `replays/` (on Windows, under your user
-  `AppData\Roaming` Taisei folder).
+  disk they are `.tsr` files in Taisei's storage folder under `replays/` (on Windows: `%APPDATA%\taisei\replays\`;
+  paste `%APPDATA%\taisei` into the Explorer address bar; if it is not there, look for a `taisei` folder under
+  `%APPDATA%` or `%LOCALAPPDATA%`).
 - Copy the `.tsr` files into one folder and share it (attach it, or connect the folder in the Claude desktop app).
 - The agent runs `python research/rsi/human_demo_convert.py convert <file.tsr> --out-prefix <name> --library
   <libtaisei_sim.so>` per file, then builds a `DATASET_CARD.json`.
