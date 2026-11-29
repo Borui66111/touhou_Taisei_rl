@@ -1,0 +1,408 @@
+{
+ "S": {
+  "S": 29.4489,
+  "max_frames": 3500,
+  "method": "nearest rank over |max_a score| of every pre-step state",
+  "percentile": 95,
+  "seeds": [
+   47000,
+   47001,
+   47002,
+   47003
+  ],
+  "states": 14000
+ },
+ "brief_task": "M10",
+ "decision_cap": 60000,
+ "difficulty": 1,
+ "engineering_check_decisions": 912,
+ "failed_jobs": [],
+ "freeze": {
+  "e1repro_control": {
+   "counts": {
+    "jitter": 0,
+    "outward": 2658,
+    "stay": 0,
+    "teacher_shadow_stay": 44,
+    "teacher_shadow_unjustified_stay": 0,
+    "unjustified_stay": 0
+   },
+   "episodes": [
+    {
+     "alive_frames": 1074,
+     "bombs_used": 0,
+     "deaths": 3,
+     "frames": 1274,
+     "seed": 42152,
+     "truncated": false
+    },
+    {
+     "alive_frames": 1034,
+     "bombs_used": 0,
+     "deaths": 3,
+     "frames": 1234,
+     "seed": 42153,
+     "truncated": false
+    },
+    {
+     "alive_frames": 1054,
+     "bombs_used": 0,
+     "deaths": 3,
+     "frames": 1254,
+     "seed": 42154,
+     "truncated": false
+    },
+    {
+     "alive_frames": 1032,
+     "bombs_used": 0,
+     "deaths": 3,
+     "frames": 1232,
+     "seed": 42155,
+     "truncated": false
+    }
+   ],
+   "freeze": {
+    "gate": "PASS",
+    "gate_alt_floor_on_threshold": "PASS",
+    "reasons": [],
+    "stay_excess": -0.01467645096731154,
+    "unjustified_limit": 0.02,
+    "unjustified_limit_alt": 0.01
+   },
+   "jitter_pairs": 2986,
+   "jitter_rate": 0.0,
+   "max_identical_action_streak_under_threat": 34,
+   "outward_command_rate": 0.8865910607071381,
+   "regret_threshold": 5.0,
+   "stay_rate": 0.0,
+   "teacher_shadow_stay_rate": 0.01467645096731154,
+   "teacher_shadow_unjustified_stay_rate": 0.0,
+   "unjustified_stay_rate": 0.0,
+   "vulnerable_decisions": 2998
+  },
+  "e7_48700": {
+   "counts": {
+    "jitter": 79,
+    "outward": 31,
+    "stay": 6661,
+    "teacher_shadow_stay": 4598,
+    "teacher_shadow_unjustified_stay": 0,
+    "unjustified_stay": 348
+   },
+   "episodes": [
+    {
+     "alive_frames": 4797,
+     "bombs_used": 0,
+     "deaths": 3,
+     "frames": 4997,
+     "seed": 42152,
+     "truncated": false
+    },
+    {
+     "alive_frames": 1400,
+     "bombs_used": 0,
+     "deaths": 0,
+     "frames": 1400,
+     "seed": 42153,
+     "truncated": true
+    },
+    {
+     "alive_frames": 1400,
+     "bombs_used": 0,
+     "deaths": 0,
+     "frames": 1400,
+     "seed": 42154,
+     "truncated": true
+    },
+    {
+     "alive_frames": 1400,
+     "bombs_used": 0,
+     "deaths": 0,
+     "frames": 1400,
+     "seed": 42155,
+     "truncated": true
+    }
+   ],
+   "freeze": {
+    "gate": "FAIL",
+    "gate_alt_floor_on_threshold": "FAIL",
+    "reasons": [
+     "unjustified_stay_rate 0.0400 > 0.0200",
+     "stay_rate exceeds teacher shadow by 0.2372 > 0.2"
+    ],
+    "stay_excess": 0.23718096114049203,
+    "unjustified_limit": 0.02,
+    "unjustified_limit_alt": 0.01
+   },
+   "jitter_pairs": 8692,
+   "jitter_rate": 0.009088817303267372,
+   "max_identical_action_streak_under_threat": 40,
+   "outward_command_rate": 0.003564037709818349,
+   "regret_threshold": 5.0,
+   "stay_rate": 0.7658082317774201,
+   "teacher_shadow_stay_rate": 0.528627270636928,
+   "teacher_shadow_unjustified_stay_rate": 0.0,
+   "unjustified_stay_rate": 0.0400091975166705,
+   "vulnerable_decisions": 8698
+  },
+  "e8_child_48600": {
+   "counts": {
+    "jitter": 294,
+    "outward": 141,
+    "stay": 8315,
+    "teacher_shadow_stay": 7074,
+    "teacher_shadow_unjustified_stay": 0,
+    "unjustified_stay": 542
+   },
+   "episodes": [
+    {
+     "alive_frames": 8268,
+     "bombs_used": 0,
+     "deaths": 3,
+     "frames": 8468,
+     "seed": 42152,
+     "truncated": false
+    },
+    {
+     "alive_frames": 1400,
+     "bombs_used": 0,
+     "deaths": 0,
+     "frames": 1400,
+     "seed": 42153,
+     "truncated": true
+    },
+    {
+     "alive_frames": 1400,
+     "bombs_used": 0,
+     "deaths": 0,
+     "frames": 1400,
+     "seed": 42154,
+     "truncated": true
+    },
+    {
+     "alive_frames": 1400,
+     "bombs_used": 0,
+     "deaths": 0,
+     "frames": 1400,
+     "seed": 42155,
+     "truncated": true
+    }
+   ],
+   "freeze": {
+    "gate": "FAIL",
+    "gate_alt_floor_on_threshold": "FAIL",
+    "reasons": [
+     "unjustified_stay_rate 0.0445 > 0.0200"
+    ],
+    "stay_excess": 0.1019804421069932,
+    "unjustified_limit": 0.02,
+    "unjustified_limit_alt": 0.01
+   },
+   "jitter_pairs": 12163,
+   "jitter_rate": 0.024171668173970238,
+   "max_identical_action_streak_under_threat": 27,
+   "outward_command_rate": 0.011586818966225656,
+   "regret_threshold": 5.0,
+   "stay_rate": 0.6832936149231654,
+   "teacher_shadow_stay_rate": 0.5813131728161722,
+   "teacher_shadow_unjustified_stay_rate": 0.0,
+   "unjustified_stay_rate": 0.04453940340208727,
+   "vulnerable_decisions": 12169
+  },
+  "heuristic": {
+   "counts": {
+    "jitter": 26,
+    "outward": 1744,
+    "stay": 1956,
+    "teacher_shadow_stay": 1760,
+    "teacher_shadow_unjustified_stay": 0,
+    "unjustified_stay": 87
+   },
+   "episodes": [
+    {
+     "alive_frames": 1191,
+     "bombs_used": 0,
+     "deaths": 3,
+     "frames": 1391,
+     "seed": 42152,
+     "truncated": false
+    },
+    {
+     "alive_frames": 1329,
+     "bombs_used": 0,
+     "deaths": 1,
+     "frames": 1400,
+     "seed": 42153,
+     "truncated": true
+    },
+    {
+     "alive_frames": 1329,
+     "bombs_used": 0,
+     "deaths": 1,
+     "frames": 1400,
+     "seed": 42154,
+     "truncated": true
+    },
+    {
+     "alive_frames": 1138,
+     "bombs_used": 0,
+     "deaths": 3,
+     "frames": 1338,
+     "seed": 42155,
+     "truncated": false
+    }
+   ],
+   "freeze": {
+    "gate": "FAIL",
+    "gate_alt_floor_on_threshold": "FAIL",
+    "reasons": [
+     "unjustified_stay_rate 0.0213 > 0.0200"
+    ],
+    "stay_excess": 0.047933480068476364,
+    "unjustified_limit": 0.02,
+    "unjustified_limit_alt": 0.01
+   },
+   "jitter_pairs": 4079,
+   "jitter_rate": 0.006374111301789654,
+   "max_identical_action_streak_under_threat": 19,
+   "outward_command_rate": 0.42651014918072877,
+   "regret_threshold": 5.0,
+   "stay_rate": 0.4783565663976522,
+   "teacher_shadow_stay_rate": 0.43042308632917586,
+   "teacher_shadow_unjustified_stay_rate": 0.0,
+   "unjustified_stay_rate": 0.02127659574468085,
+   "vulnerable_decisions": 4089
+  },
+  "teacher": {
+   "counts": {
+    "jitter": 137,
+    "outward": 0,
+    "stay": 5685,
+    "teacher_shadow_stay": 5685,
+    "teacher_shadow_unjustified_stay": 0,
+    "unjustified_stay": 0
+   },
+   "episodes": [
+    {
+     "alive_frames": 3184,
+     "bombs_used": 0,
+     "deaths": 3,
+     "frames": 3384,
+     "seed": 42152,
+     "truncated": false
+    },
+    {
+     "alive_frames": 1400,
+     "bombs_used": 0,
+     "deaths": 0,
+     "frames": 1400,
+     "seed": 42153,
+     "truncated": true
+    },
+    {
+     "alive_frames": 1400,
+     "bombs_used": 0,
+     "deaths": 0,
+     "frames": 1400,
+     "seed": 42154,
+     "truncated": true
+    },
+    {
+     "alive_frames": 1400,
+     "bombs_used": 0,
+     "deaths": 0,
+     "frames": 1400,
+     "seed": 42155,
+     "truncated": true
+    }
+   ],
+   "freeze": {
+    "gate": "PASS",
+    "gate_alt_floor_on_threshold": "PASS",
+    "reasons": [],
+    "stay_excess": 0.0,
+    "unjustified_limit": 0.02,
+    "unjustified_limit_alt": 0.01
+   },
+   "jitter_pairs": 7079,
+   "jitter_rate": 0.019353015962706596,
+   "max_identical_action_streak_under_threat": 16,
+   "outward_command_rate": 0.0,
+   "regret_threshold": 5.0,
+   "stay_rate": 0.8023994354269584,
+   "teacher_shadow_stay_rate": 0.8023994354269584,
+   "teacher_shadow_unjustified_stay_rate": 0.0,
+   "unjustified_stay_rate": 0.0,
+   "vulnerable_decisions": 7085
+  }
+ },
+ "pipeline_all_pass": true,
+ "pipeline_check": {
+  "e1repro_control": {
+   "alive_frames": 1074,
+   "expected": 1074,
+   "result": "PASS"
+  },
+  "e7_48700": {
+   "alive_frames": 4797,
+   "expected": 4797,
+   "result": "PASS"
+  },
+  "e8_child_48600": {
+   "alive_frames": 8268,
+   "expected": 8268,
+   "result": "PASS"
+  },
+  "heuristic": {
+   "alive_frames": 1191,
+   "expected": 1191,
+   "result": "PASS"
+  },
+  "teacher": {
+   "alive_frames": 3184,
+   "expected": 3184,
+   "result": "PASS"
+  }
+ },
+ "preregistration": "T-20261128-80",
+ "schema": "m10_ppo_v2_tooling_v1",
+ "skipped_jobs": [],
+ "smoke": {
+  "components_logged": [
+   "bomb",
+   "damage",
+   "death",
+   "graze",
+   "shaping",
+   "stay",
+   "survival",
+   "total",
+   "total_unscaled",
+   "win"
+  ],
+  "decisions": 4096,
+  "episodes": 2,
+  "explained_variance_last": 0.37812081117029694,
+  "finished_episode_alive_frames": [
+   2113,
+   1196
+  ],
+  "mask_never_empty": true,
+  "note": "smoke only; not evidence of anything",
+  "reward_component_totals_unscaled": {
+   "bomb": 0.0,
+   "damage": 0.0,
+   "death": -2100.0,
+   "graze": 0.053000000000000005,
+   "shaping": 1.4714644213710952,
+   "stay": -117.5,
+   "survival": 3631.0,
+   "total": 14.150244644213734,
+   "total_unscaled": 1415.0244644213662,
+   "win": 0.0
+  },
+  "updates": 8
+ },
+ "stage": 1,
+ "total_decisions": 58980
+}
