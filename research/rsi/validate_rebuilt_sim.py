@@ -60,6 +60,7 @@ except Exception:
     for n in ("Sequential","Linear","Tanh","ReLU","Identity"): setattr(nn,n,_U)
     d=types.ModuleType("torch.distributions"); d.Categorical=_U
     o=types.ModuleType("torch.optim"); o.Adam=_U
+    t.no_grad=lambda *a,**k:(lambda f:f)  # torch_ppo uses @torch.no_grad() at class definition (M21)
     t.nn,t.distributions,t.optim=nn,d,o
     sys.modules.update({"torch":t,"torch.nn":nn,"torch.distributions":d,"torch.optim":o})
 '''

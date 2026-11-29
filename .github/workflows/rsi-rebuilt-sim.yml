@@ -12,6 +12,9 @@ on:
       - "research/rsi/build_native_with_shared_sdl3.sh"
       - "my_test/native_rl/env.py"
       - "my_test/native_rl/taisei_ffi.py"
+      - "my_test/native_rl/torch_ppo.py"
+      - "my_test/native_rl/ppo_v2.py"
+      - "research/rsi/risk_aware_teacher.py"
       - ".github/workflows/rsi-rebuilt-sim.yml"
   workflow_dispatch: {}
 
