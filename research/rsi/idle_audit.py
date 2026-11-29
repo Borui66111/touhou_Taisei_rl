@@ -22,6 +22,10 @@ FREEZE gate: FAIL if unjustified_stay_rate > 2 * max(teacher_shadow_unjustified_
              or stay_rate - teacher_shadow_stay_rate > 0.20; PASS otherwise.
 (The floor 0.01 is applied to the teacher-shadow rate, giving a 0.02 threshold when the shadow
 rate is 0; `gate_alt_floor_on_threshold` also reports the reading max(2 * shadow, 0.01).)
+
+FREEZE gate v2 (brief 2026-11-29-e; `analyze_v2`, v1 output kept unchanged): the v1 rules, plus FAIL
+if jitter_rate > teacher-shadow jitter (teacher argmax reversals on the same decision pairs) + 0.10,
+plus FAIL if outward_command_rate > 0.05 when the wall mask is off.
 """
 from __future__ import annotations
 
@@ -143,6 +147,65 @@ def analyze(rows, *, regret_threshold=REGRET_THRESHOLD):
                     'teacher_shadow_unjustified_stay': shadow_unjust, 'jitter': jitter,
                     'outward': outward}}
     m['freeze'] = freeze_gate(m)
+    return m
+
+
+# ------------------------------------------------------------------ FREEZE gate v2 (brief 2026-11-29-e)
+SCHEMA_V2 = 'taisei_idle_audit_v2'
+JITTER_MARGIN = 0.10
+OUTWARD_LIMIT = 0.05
+
+
+def teacher_shadow_jitter(rows):
+    """Direction-reversal rate of the teacher's first-argmax over the SAME consecutive alive,
+    vulnerable decision pairs that `analyze` uses for the policy's jitter_rate."""
+    pairs = jitter = 0
+    prev = None  # (seed, episode_index, action_index, teacher argmax)
+    for r in rows:
+        pre = r.get('pre')
+        key = (r.get('seed'), r.get('episode_index'), r.get('action_index'))
+        if not isinstance(pre, dict) or not _vulnerable(pre):
+            prev = None
+            continue
+        t = first_argmax(pre['risk_scores'])
+        if prev is not None and prev[:2] == key[:2] and prev[2] == key[2] - 1:
+            pairs += 1
+            jitter += _reverses(prev[3], t)
+        prev = key + (t,)
+    return (jitter / pairs if pairs else 0.0), pairs, jitter
+
+
+def freeze_gate_v2(m, movement_mask):
+    """Gate v1 rules plus (strategy ppo-v2 §3, brief -e):
+    FAIL if jitter_rate > teacher_shadow_jitter_rate + 0.10;
+    FAIL if outward_command_rate > 0.05 when the wall mask is OFF (movement_mask False).
+    With the mask ON the outward rule is not applicable (outward commands are impossible);
+    a nonzero outward rate under the mask is reported as `mask_violation` (an implementation
+    defect, not a gate reason)."""
+    if movement_mask not in (True, False):
+        raise ValueError('freeze gate v2 needs movement_mask True/False (was the wall mask on?)')
+    v1 = freeze_gate(m)
+    reasons = list(v1['reasons'])
+    jitter_limit = m['teacher_shadow_jitter_rate'] + JITTER_MARGIN
+    if m['jitter_rate'] > jitter_limit:
+        reasons.append(f"jitter_rate {m['jitter_rate']:.4f} > teacher shadow {m['teacher_shadow_jitter_rate']:.4f} + {JITTER_MARGIN}")
+    outward_rule = 'not_applicable_mask_on' if movement_mask else 'applied'
+    if not movement_mask and m['outward_command_rate'] > OUTWARD_LIMIT:
+        reasons.append(f"outward_command_rate {m['outward_command_rate']:.4f} > {OUTWARD_LIMIT} (mask off)")
+    return {'gate': 'FAIL' if reasons else 'PASS', 'reasons': reasons, 'gate_v1': v1['gate'],
+            'jitter_limit': jitter_limit, 'outward_rule': outward_rule, 'movement_mask': movement_mask,
+            'mask_violation': bool(movement_mask and m['outward_command_rate'] > 0)}
+
+
+def analyze_v2(rows, *, movement_mask, regret_threshold=REGRET_THRESHOLD):
+    """`analyze` (v1 metrics and v1 gate, unchanged) plus teacher-shadow jitter and gate v2."""
+    m = analyze(rows, regret_threshold=regret_threshold)
+    m['schema'] = SCHEMA_V2
+    rate, pairs, jit = teacher_shadow_jitter(rows)
+    m['teacher_shadow_jitter_rate'] = rate
+    m['teacher_shadow_jitter_pairs'] = pairs
+    m['counts']['teacher_shadow_jitter'] = jit
+    m['freeze_v2'] = freeze_gate_v2(m, movement_mask)
     return m
 
 

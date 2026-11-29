@@ -362,14 +362,18 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
           seed=42, device='cpu', gamma=0.995, lam=0.95,
           init=None, resume=None, resume_log=None, log_path=None, policy_type='legacy',
           skill_action_mask=False, entropy_coef=0.01, movement_mask=False, kl_anchor=None,
-          critic_warmup=0, force_skill_none=False, game_seed_base=None):
+          critic_warmup=0, force_skill_none=False, game_seed_base=None, critic_warmup_extend=None):
     """v2 options (brief M10), all off by default so v1 runs are unchanged:
     entropy_coef (PPO entropy bonus, default 0.01 as before); movement_mask (wall mask on the
     movement logits in rollout and update); kl_anchor=(start, end) with init (KL(pi||pi_parent)
     on the movement head, parent frozen, coefficient decayed linearly over the post-warm-up
     decisions); critic_warmup (first N decisions update the value head only, policy frozen);
     force_skill_none (skill head masked to NONE in rollout and update); game_seed_base (episode
-    k resets with game seed base + k mod 1000, independent of the torch seed)."""
+    k resets with game seed base + k mod 1000, independent of the torch seed).
+    critic_warmup_extend=(threshold, extra) (brief -e fallback, off by default): at the first
+    rollout that would end the warm-up, compute the critic's explained variance on that rollout
+    (values from the warm-up critic); if it is below `threshold`, extend the warm-up AND the total
+    budget by `extra` decisions once (that rollout is still critic-only) and log the event."""
     if cfg.reward_version=='v2' and abs(float(cfg.shaping_gamma)-float(gamma))>1e-12:
         raise ValueError('reward v2 shaping_gamma must equal the learner gamma')
     if kl_anchor is not None and not init:
@@ -446,7 +450,7 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
             print(json.dumps(boundary),flush=True)
         else:
             steps=0;updates=0;episodes=0;wins=0;deaths=0;grazes=0
-        episode_alive=0
+        episode_alive=0;extended_warmup=False
         while steps<total_steps:
             b={key:[] for key in ('states','actions','logprobs','values',
                                   'next_values','rewards','terminated','truncated')}
@@ -503,6 +507,20 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
                     next_x=feature_fn(next_obs)
                 x=next_x
             critic_only=rollout_start<critic_warmup
+            warmup_event=None
+            if (critic_warmup_extend is not None and critic_warmup and not critic_only
+                    and not extended_warmup):
+                extended_warmup=True
+                _adv,_ret=gae(b['rewards'],b['values'],b['next_values'],b['terminated'],b['truncated'],
+                              gamma=gamma,lam=lam)
+                ev_end=explained_variance(b['values'],_ret)
+                warmup_event={'event':'critic_warmup_check','explained_variance_after_warmup':ev_end,
+                              'threshold':float(critic_warmup_extend[0]),'extended':False}
+                if not ev_end>=float(critic_warmup_extend[0]):
+                    critic_warmup+=int(critic_warmup_extend[1]);total_steps+=int(critic_warmup_extend[1])
+                    critic_only=True
+                    warmup_event.update({'extended':True,'critic_warmup':critic_warmup,
+                                         'total_steps':total_steps})
             coef=0.0
             if parent is not None and not critic_only:
                 coef=kl_coef(kl_anchor[0],kl_anchor[1],
@@ -516,6 +534,7 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
             updates+=1
             row={'updates':updates,'steps':steps,'episodes':episodes,'wins':wins,
                  'deaths':deaths,'grazes':grazes,**stats}
+            if warmup_event is not None:row['critic_warmup_check']=warmup_event
             if v2_opts:
                 row.update({'reward_version':cfg.reward_version,'reward_components':components,
                             'finished_episode_alive_frames':finished_alive,
