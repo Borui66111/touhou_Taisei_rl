@@ -42,6 +42,20 @@ git -C "$ROOT" apply --check "$PATCH"
 git -C "$ROOT" apply "$PATCH"
 printf 'Verified public Taisei %s @ %s + %s\n' "$REPO_URL" "$COMMIT" "$(basename "$PATCH")"
 
+# Git on Windows checks symlinks out as small text files holding the link target. Taisei's
+# subprojects/{openlibm,koishi,basis_universal} are symlinks into external/; materialise them as copies
+# of their (verified) submodule targets so meson finds the vendored openlibm (replay portability).
+git -C "$ROOT" ls-files -s | awk '$1=="120000"{print $4}' | while read -r link; do
+  [[ "$link" == subprojects/* ]] || continue
+  [[ -d "$ROOT/$link" ]] && continue
+  target="$(git -C "$ROOT" cat-file -p "HEAD:$link")"
+  src="$(dirname "$ROOT/$link")/$target"
+  [[ -d "$src" ]] || die "symlink $link -> $target: target directory missing"
+  rm -f -- "$ROOT/$link"
+  cp -r -- "$src" "$ROOT/$link"
+  echo "materialised $link -> $target"
+done
+
 PREFIX_W="$(cygpath -m "$PKG")"
 cd "$ROOT"
 meson setup build-win --buildtype=debugoptimized --prefix="$PREFIX_W" \
