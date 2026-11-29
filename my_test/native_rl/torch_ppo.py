@@ -121,12 +121,25 @@ class SkillActorCritic(nn.Module):
 
 
 def gae(rewards, values, next_values, terminated, truncated,
-        gamma=0.995, lam=0.95):
+        gamma=0.995, lam=0.95, discounts=None):
     """GAE with terminal zero-bootstrap, time-limit value-bootstrap,
     and *no* recursion across a reset boundary (including time limits).
+    discounts (M18 action repeat, default None = unchanged): per-step discount replacing gamma,
+    e.g. gamma_frame ** frames_held for a decision that held its action for that many frames.
     """
     adv = np.empty(len(rewards), dtype=np.float32)
     trace = 0.0
+    if discounts is not None:
+        if len(discounts)!=len(rewards):
+            raise ValueError('discounts must match rewards')
+        for t in range(len(rewards)-1, -1, -1):
+            g=float(discounts[t])
+            delta = float(rewards[t]) + g*(1.0-float(terminated[t]))*float(next_values[t]) - float(values[t])
+            if terminated[t] or truncated[t]:
+                trace = 0.0
+            trace = delta + g*lam*trace
+            adv[t] = trace
+        return adv, adv+np.asarray(values, dtype=np.float32)
     for t in range(len(rewards)-1, -1, -1):
         delta = float(rewards[t]) + gamma*(1.0-float(terminated[t]))*float(next_values[t]) - float(values[t])
         if terminated[t] or truncated[t]:
@@ -134,6 +147,24 @@ def gae(rewards, values, next_values, terminated, truncated,
         trace = delta + gamma*lam*trace
         adv[t] = trace
     return adv, adv+np.asarray(values, dtype=np.float32)
+
+
+def repeat_step(env, action, k, gamma_frame):
+    """M18 action repeat: hold `action` for up to k one-frame env steps, stopping at the first
+    terminal/truncation. Returns (obs, R, terminated, truncated, info, frames, infos, alive) with
+    R = sum_i gamma_frame**i * r_i (so potential shaping telescopes to gamma**frames * Phi(s') -
+    Phi(s)), info = the last step's info, infos = every step's info, alive = number of post-step
+    alive frames."""
+    if k<1:
+        raise ValueError('action repeat k must be >= 1')
+    total=0.0;disc=1.0;infos=[];alive=0
+    for i in range(k):
+        obs,r,term,trunc,info=env.step(action)
+        total+=disc*float(r);disc*=gamma_frame
+        infos.append(info);alive+=int(bool(obs['skill_state'][0]))
+        if term or trunc:
+            break
+    return obs,total,term,trunc,info,len(infos),infos,alive
 
 
 def _rng_state():
@@ -323,14 +354,17 @@ def explained_variance(values, returns):
 def optimize(model, optimizer, rollout, gamma=0.995, gae_lambda=0.95,
              epochs=4, batch_size=64, clip=0.2, vf_coef=0.5,
              entropy_coef=0.01, max_grad_norm=0.5, parent=None, kl_coefficient=0.0,
-             critic_only=False, extra_stats=False):
+             critic_only=False, extra_stats=False, grad_telemetry=False):
     """PPO update. v2 options (all off by default): rollout['movement_masks'] (wall mask on
     the movement logits, as in the rollout), a frozen `parent` with `kl_coefficient` (KL(pi||
     pi_parent) on the movement head), and `critic_only` (value-head-only update; the shared
-    base and both policy heads receive no gradient)."""
+    base and both policy heads receive no gradient). grad_telemetry (QA-2, M18; report only, no
+    behaviour change): per minibatch, the pre-clip gradient norms of the actor-only parameters
+    (movement + skill heads), the critic-only parameters (value head, and critic_base for core),
+    the shared remainder, the total, and the clip factor min(1, max_grad_norm / total)."""
     advantages, returns = gae(rollout['rewards'], rollout['values'],
         rollout['next_values'], rollout['terminated'], rollout['truncated'],
-        gamma=gamma, lam=gae_lambda)
+        gamma=gamma, lam=gae_lambda, discounts=rollout.get('discounts'))
     ev_before=explained_variance(rollout['values'],returns)
     device = next(model.parameters()).device
     x = torch.as_tensor(np.stack(rollout['states']), dtype=torch.float32, device=device)
@@ -353,7 +387,7 @@ def optimize(model, optimizer, rollout, gamma=0.995, gae_lambda=0.95,
     adv = torch.as_tensor(advantages, dtype=torch.float32, device=device)
     adv = (adv-adv.mean()) / (adv.std(unbiased=False)+1e-8)
     indices = np.arange(len(a))
-    losses=[];kl_values=[]
+    losses=[];kl_values=[];grad_rows=[]
     model.train()
     for _ in range(epochs):
         np.random.shuffle(indices)
@@ -394,6 +428,20 @@ def optimize(model, optimizer, rollout, gamma=0.995, gae_lambda=0.95,
             if critic_only:
                 for q in model.parameters():
                     if id(q) not in critic_params: q.grad=None
+            if grad_telemetry:
+                with torch.no_grad():
+                    def _gn(ps):
+                        g=[q.grad.detach().pow(2).sum() for q in ps if q.grad is not None]
+                        return float(torch.stack(g).sum().sqrt()) if g else 0.0
+                    actor_ids={id(q) for q in model.actor.parameters()}
+                    if hasattr(model,'skill_actor'):actor_ids|={id(q) for q in model.skill_actor.parameters()}
+                    if hasattr(model,'actor_base'):actor_ids|={id(q) for q in model.actor_base.parameters()}
+                    ps=list(model.parameters())
+                    tot=_gn(ps)
+                    grad_rows.append((_gn([q for q in ps if id(q) in actor_ids]),
+                                      _gn([q for q in ps if id(q) in critic_params]),
+                                      _gn([q for q in ps if id(q) not in actor_ids and id(q) not in critic_params]),
+                                      tot, min(1.0,max_grad_norm/(tot+1e-6))))
             nn.utils.clip_grad_norm_(model.parameters(),max_grad_norm)
             optimizer.step()
             kl_values.append(float(kl_value.detach()))
@@ -413,6 +461,13 @@ def optimize(model, optimizer, rollout, gamma=0.995, gae_lambda=0.95,
     if extra_stats or move_masks is not None or parent is not None or critic_only:
         stats.update({'explained_variance':ev_before,'kl_to_parent':float(np.mean(kl_values)),
                       'kl_coef':float(kl_coefficient),'critic_only':bool(critic_only)})
+    if grad_telemetry and grad_rows:
+        g=np.asarray(grad_rows,dtype=np.float64)
+        stats['grad_telemetry']={'minibatches':len(grad_rows),
+            'actor_norm_mean':float(g[:,0].mean()),'critic_norm_mean':float(g[:,1].mean()),
+            'shared_norm_mean':float(g[:,2].mean()),'total_norm_mean':float(g[:,3].mean()),
+            'total_norm_max':float(g[:,3].max()),'clip_factor_mean':float(g[:,4].mean()),
+            'clip_factor_min':float(g[:,4].min()),'clipped_share':float((g[:,4]<1.0).mean())}
     return stats
 
 
@@ -422,7 +477,7 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
           init=None, resume=None, resume_log=None, log_path=None, policy_type='legacy',
           skill_action_mask=False, entropy_coef=0.01, movement_mask=False, kl_anchor=None,
           critic_warmup=0, force_skill_none=False, game_seed_base=None, critic_warmup_extend=None,
-          architecture='shared'):
+          architecture='shared', action_repeat=1, frame_budget=None, grad_telemetry=False):
     """v2 options (brief M10), all off by default so v1 runs are unchanged:
     entropy_coef (PPO entropy bonus, default 0.01 as before); movement_mask (wall mask on the
     movement logits in rollout and update); kl_anchor=(start, end) with init (KL(pi||pi_parent)
@@ -433,7 +488,22 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
     critic_warmup_extend=(threshold, extra) (brief -e fallback, off by default): at the first
     rollout that would end the warm-up, compute the critic's explained variance on that rollout
     (values from the warm-up critic); if it is below `threshold`, extend the warm-up AND the total
-    budget by `extra` decisions once (that rollout is still critic-only) and log the event."""
+    budget by `extra` decisions once (that rollout is still critic-only) and log the event.
+    action_repeat=k (M18 / E15, default 1 = the unchanged per-frame path): one decision holds its
+    action for k one-frame env steps (repeat_step; early stop at a terminal/truncation), with
+    decision reward sum_i gamma**i r_i and decision discount gamma**frames_held fed to GAE
+    (gamma = the per-frame discount, equal to the reward-v2 shaping gamma). The wall mask is
+    evaluated at the decision state. rollout_steps and total_steps count decisions;
+    frame_budget (k > 1 only) stops training once that many env frames have been used (the
+    decision that crosses it is completed). grad_telemetry (QA-2) adds per-update pre-clip
+    actor/critic grad norms and the clip factor to the log rows (report only)."""
+    action_repeat=int(action_repeat)
+    if action_repeat<1:
+        raise ValueError('action_repeat must be >= 1')
+    if action_repeat!=1 and (cfg.frames_per_action!=1 or resume or critic_warmup_extend is not None):
+        raise ValueError('action_repeat needs one-frame env steps, no resume, no warm-up extension')
+    if frame_budget is not None and action_repeat==1:
+        raise ValueError('frame_budget is for action_repeat > 1 (k = 1 counts frames as decisions)')
     if cfg.reward_version=='v2' and abs(float(cfg.shaping_gamma)-float(gamma))>1e-12:
         raise ValueError('reward v2 shaping_gamma must equal the learner gamma')
     if kl_anchor is not None and not init:
@@ -514,14 +584,17 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
             print(json.dumps(boundary),flush=True)
         else:
             steps=0;updates=0;episodes=0;wins=0;deaths=0;grazes=0
-        episode_alive=0;extended_warmup=False
-        while steps<total_steps:
+        episode_alive=0;extended_warmup=False;frames=0
+        while steps<total_steps and (frame_budget is None or frames<frame_budget):
             b={key:[] for key in ('states','actions','logprobs','values',
                                   'next_values','rewards','terminated','truncated')}
             if skill_action_mask or force_skill_none: b['skill_masks']=[]
             if movement_mask: b['movement_masks']=[]
+            if action_repeat!=1: b['discounts']=[]
             rollout_start=steps;components={};finished_alive=[]
             for _ in range(min(rollout_steps,total_steps-steps)):
+                if frame_budget is not None and frames>=frame_budget:
+                    break
                 current_move_mask=movement_action_mask(obs) if movement_mask else None
                 if current_move_mask is not None and not any(current_move_mask):
                     raise RuntimeError('movement mask left no valid action')
@@ -544,7 +617,13 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
                             logits=apply_movement_mask(logits,[current_move_mask])
                         dist=Categorical(logits=logits);action=dist.sample();log_prob=dist.log_prob(action)
                 env_action=(int(action.item()),int(skill.item())) if policy_type=='skill' else int(action.item())
-                next_obs, reward, term, trunc, info = env.step(env_action)
+                if action_repeat==1:
+                    next_obs, reward, term, trunc, info = env.step(env_action)
+                    step_infos=None
+                else:
+                    (next_obs,reward,term,trunc,info,held,step_infos,
+                     held_alive)=repeat_step(env,env_action,action_repeat,gamma)
+                    b['discounts'].append(gamma**held);frames+=held
                 next_x=feature_fn(next_obs)
                 with torch.no_grad():
                     next_output=model(torch.as_tensor(next_x,dtype=torch.float32,device=device).unsqueeze(0))
@@ -553,17 +632,19 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
                     [int(action.item()),int(skill.item())] if policy_type=='skill' else int(action.item()))
                 if skill_action_mask or force_skill_none: b['skill_masks'].append(current_mask)
                 if movement_mask: b['movement_masks'].append(current_move_mask)
-                for k,v in (info.get('reward_components') or {}).items():
-                    if k not in ('reward_scale','phi_s','phi_next'):
-                        components[k]=components.get(k,0.0)+float(v)
-                episode_alive+=int(bool(next_obs['skill_state'][0]))
+                for step_info in (step_infos if step_infos is not None else (info,)):
+                    for k,v in (step_info.get('reward_components') or {}).items():
+                        if k not in ('reward_scale','phi_s','phi_next'):
+                            components[k]=components.get(k,0.0)+float(v)
+                episode_alive+=(int(bool(next_obs['skill_state'][0])) if step_infos is None else held_alive)
                 b['logprobs'].append(float(log_prob.item()))
                 b['values'].append(float(value.item()))
                 b['next_values'].append(float(next_value.item()))
                 b['rewards'].append(float(reward))
                 b['terminated'].append(bool(term));b['truncated'].append(bool(trunc))
                 steps+=1
-                deaths+=int(info.get('death_delta',0)); grazes+=int(info.get('graze_delta',0))
+                for step_info in (step_infos if step_infos is not None else (info,)):
+                    deaths+=int(step_info.get('death_delta',0)); grazes+=int(step_info.get('graze_delta',0))
                 if term or trunc:
                     episodes+=1;wins+=int(info['won'])
                     finished_alive.append(episode_alive);episode_alive=0
@@ -593,7 +674,9 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
                          or cfg.reward_version=='v2')
             stats=(optimize(model, optimizer, b, gamma=gamma, gae_lambda=lam,
                             entropy_coef=entropy_coef, parent=parent, kl_coefficient=coef,
-                            critic_only=critic_only, extra_stats=v2_opts) if v2_opts or entropy_coef!=0.01 else
+                            critic_only=critic_only, extra_stats=v2_opts,
+                            **({'grad_telemetry':True} if grad_telemetry else {}))
+                   if v2_opts or entropy_coef!=0.01 or grad_telemetry else
                    optimize(model, optimizer, b, gamma=gamma, gae_lambda=lam))
             if isinstance(model,CoreSkillActorCritic):
                 model.obs_norm.update(np.stack(b['states']))  # after the update: see RunningObsNorm
@@ -601,6 +684,7 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
             row={'updates':updates,'steps':steps,'episodes':episodes,'wins':wins,
                  'deaths':deaths,'grazes':grazes,**stats}
             if warmup_event is not None:row['critic_warmup_check']=warmup_event
+            if action_repeat!=1:row.update({'action_repeat':action_repeat,'frames':frames})
             if v2_opts:
                 row.update({'reward_version':cfg.reward_version,'reward_components':components,
                             'finished_episode_alive_frames':finished_alive,
@@ -683,11 +767,21 @@ def _laser_geometry_status(obs):
 def evaluate(cfg:EnvConfig, checkpoint_path, episodes=20,seed=90000,
              sampled=False, device='cpu', planner=None, trace_callback=None,
              sampling_seed=None, force_skill_none=False, movement_guard=None,
-             movement_mask=False, trace_scores=False):
+             movement_mask=False, trace_scores=False, action_repeat=1, trace_unmasked_argmax=False):
     """Evaluate episodes; frames is elapsed, alive_frames counts alive one-frame
     post-action native states (reset excluded). For action strides >1, exact
     intermediate alive frames are unavailable, so alive_frames is None.
+    action_repeat=k (M18, default 1 = unchanged): the policy/planner decides on every k-th
+    one-frame step (decision state = the pre-step state of that frame, where the wall mask is
+    evaluated) and the same action is held for the next k-1 one-frame steps; an episode end
+    inside the hold ends it early. Trace rows stay per frame and gain decision_index and
+    repeat_index. trace_unmasked_argmax (QA-5, report only) adds the movement argmax before the
+    wall mask and whether the mask changed it (skill policies).
     """
+    if int(action_repeat)<1:
+        raise ValueError('action_repeat must be >= 1')
+    if action_repeat!=1 and cfg.frames_per_action!=1:
+        raise ValueError('action_repeat needs one-frame env steps (frames_per_action = 1)')
     if sampling_seed is not None and (not sampled or planner is not None):
         raise ValueError('sampling_seed requires sampled PPO evaluation')
     model=None
@@ -720,57 +814,66 @@ def evaluate(cfg:EnvConfig, checkpoint_path, episodes=20,seed=90000,
             surge_active_frames=0 if cfg.frames_per_action == 1 else None
             action_index=0
             movement_guard_corrections=0
+            hold_left=0;repeat_index=0;decision_index=-1;raw_move_argmax=None;mask_intervened=None
             while True:
-                x=feature_fn(obs)
-                move_entropy=move_max_probability=move_argmax=None
-                skill_entropy=skill_max_probability=skill_argmax=None
-                if planner:
-                    action=planner(obs)
+                if hold_left==0:
+                    x=feature_fn(obs)
+                    move_entropy=move_max_probability=move_argmax=None
+                    skill_entropy=skill_max_probability=skill_argmax=None
+                    if planner:
+                        action=planner(obs)
+                    else:
+                        with torch.no_grad():
+                            out=model(torch.as_tensor(x,dtype=torch.float32,device=device).unsqueeze(0))
+                            if policy_type=='skill':
+                                logits,skill_logits,_=out
+                                if trace_unmasked_argmax:
+                                    raw_move_argmax=int(logits.argmax(dim=1).item())
+                                    mask_intervened=(bool(movement_mask) and
+                                                     not movement_action_mask(obs)[raw_move_argmax])
+                                if movement_mask:
+                                    logits=apply_movement_mask(logits,[movement_action_mask(obs)])
+                                version=policy_meta.get('skill_action_mask_version')
+                                if version not in (None,SKILL_ACTION_MASK_VERSION):
+                                    raise ValueError(f'Unsupported skill action mask version: {version}')
+                                if version==SKILL_ACTION_MASK_VERSION:
+                                    skill_logits=apply_skill_action_mask(skill_logits,[_skill_action_mask_for_obs(obs)])
+                                if trace_callback is not None:
+                                    move_dist=Categorical(logits=logits)
+                                    skill_dist=Categorical(logits=skill_logits)
+                                    move_entropy=float(move_dist.entropy().item())
+                                    move_max_probability=float(move_dist.probs.max(dim=1).values.item())
+                                    move_argmax=int(logits.argmax(dim=1).item())
+                                    skill_entropy=float(skill_dist.entropy().item())
+                                    skill_max_probability=float(skill_dist.probs.max(dim=1).values.item())
+                                    skill_argmax=int(skill_logits.argmax(dim=1).item())
+                                move=int(Categorical(logits=logits).sample().item()) if sampled else int(logits.argmax(dim=1).item())
+                                skill=(0 if force_skill_none else
+                                       (int(Categorical(logits=skill_logits).sample().item()) if sampled
+                                        else int(skill_logits.argmax(dim=1).item())))
+                                action=(move,skill)
+                            else:
+                                logits,_=out
+                                if movement_mask:
+                                    logits=apply_movement_mask(logits,[movement_action_mask(obs)])
+                                if trace_callback is not None:
+                                    move_dist=Categorical(logits=logits)
+                                    move_entropy=float(move_dist.entropy().item())
+                                    move_max_probability=float(move_dist.probs.max(dim=1).values.item())
+                                    move_argmax=int(logits.argmax(dim=1).item())
+                                action=int(Categorical(logits=logits).sample().item()) if sampled else int(logits.argmax(dim=1).item())
+                    pre_guard_movement=int(action[0] if isinstance(action,(tuple,list)) else action)
+                    veto_applied=False
+                    if movement_guard is not None:
+                        guarded_move=movement_guard(obs,pre_guard_movement)
+                        if isinstance(guarded_move,bool) or not isinstance(guarded_move,int) or not 0 <= guarded_move < 18:
+                            raise ValueError('Movement guard must return int action 0..17')
+                        veto_applied=(guarded_move!=pre_guard_movement)
+                        movement_guard_corrections+=int(veto_applied)
+                        action=(guarded_move,0)
+                    hold_left=action_repeat-1;repeat_index=0;decision_index+=1
                 else:
-                    with torch.no_grad():
-                        out=model(torch.as_tensor(x,dtype=torch.float32,device=device).unsqueeze(0))
-                        if policy_type=='skill':
-                            logits,skill_logits,_=out
-                            if movement_mask:
-                                logits=apply_movement_mask(logits,[movement_action_mask(obs)])
-                            version=policy_meta.get('skill_action_mask_version')
-                            if version not in (None,SKILL_ACTION_MASK_VERSION):
-                                raise ValueError(f'Unsupported skill action mask version: {version}')
-                            if version==SKILL_ACTION_MASK_VERSION:
-                                skill_logits=apply_skill_action_mask(skill_logits,[_skill_action_mask_for_obs(obs)])
-                            if trace_callback is not None:
-                                move_dist=Categorical(logits=logits)
-                                skill_dist=Categorical(logits=skill_logits)
-                                move_entropy=float(move_dist.entropy().item())
-                                move_max_probability=float(move_dist.probs.max(dim=1).values.item())
-                                move_argmax=int(logits.argmax(dim=1).item())
-                                skill_entropy=float(skill_dist.entropy().item())
-                                skill_max_probability=float(skill_dist.probs.max(dim=1).values.item())
-                                skill_argmax=int(skill_logits.argmax(dim=1).item())
-                            move=int(Categorical(logits=logits).sample().item()) if sampled else int(logits.argmax(dim=1).item())
-                            skill=(0 if force_skill_none else
-                                   (int(Categorical(logits=skill_logits).sample().item()) if sampled
-                                    else int(skill_logits.argmax(dim=1).item())))
-                            action=(move,skill)
-                        else:
-                            logits,_=out
-                            if movement_mask:
-                                logits=apply_movement_mask(logits,[movement_action_mask(obs)])
-                            if trace_callback is not None:
-                                move_dist=Categorical(logits=logits)
-                                move_entropy=float(move_dist.entropy().item())
-                                move_max_probability=float(move_dist.probs.max(dim=1).values.item())
-                                move_argmax=int(logits.argmax(dim=1).item())
-                            action=int(Categorical(logits=logits).sample().item()) if sampled else int(logits.argmax(dim=1).item())
-                pre_guard_movement=int(action[0] if isinstance(action,(tuple,list)) else action)
-                veto_applied=False
-                if movement_guard is not None:
-                    guarded_move=movement_guard(obs,pre_guard_movement)
-                    if isinstance(guarded_move,bool) or not isinstance(guarded_move,int) or not 0 <= guarded_move < 18:
-                        raise ValueError('Movement guard must return int action 0..17')
-                    veto_applied=(guarded_move!=pre_guard_movement)
-                    movement_guard_corrections+=int(veto_applied)
-                    action=(guarded_move,0)
+                    hold_left-=1;repeat_index+=1  # action repeat (M18): hold the decision
                 pre_state=None
                 if trace_callback is not None:
                     player=obs.get('player', [])
@@ -803,6 +906,10 @@ def evaluate(cfg:EnvConfig, checkpoint_path, episodes=20,seed=90000,
                         'movement_max_probability':move_max_probability,
                         'skill_argmax':skill_argmax,'skill_entropy':skill_entropy,
                         'skill_max_probability':skill_max_probability,
+                        **({'decision_index':decision_index,'repeat_index':repeat_index}
+                           if action_repeat!=1 else {}),
+                        **({'movement_argmax_unmasked':raw_move_argmax,'mask_intervened':mask_intervened}
+                           if trace_unmasked_argmax else {}),
                         'post':{
                             'logical_frame':int(info.get('logical_frame_after',obs.get('logical_frame',0))),
                             'alive':bool(info.get('player_alive_after',obs.get('skill_state',[False])[0])),
@@ -878,5 +985,7 @@ def evaluate(cfg:EnvConfig, checkpoint_path, episodes=20,seed=90000,
                         'movement_guard_enabled':movement_guard is not None,
                         'movement_guard_corrections':movement_guard_corrections,
                         'movement_mask':WALL_MASK_VERSION if movement_mask else None,
+                        **({'action_repeat':int(action_repeat),'decisions':decision_index+1}
+                           if action_repeat!=1 else {}),
                         'digest':info['digest']});break
     return reports
