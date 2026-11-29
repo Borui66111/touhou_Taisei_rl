@@ -354,14 +354,17 @@ def explained_variance(values, returns):
 def optimize(model, optimizer, rollout, gamma=0.995, gae_lambda=0.95,
              epochs=4, batch_size=64, clip=0.2, vf_coef=0.5,
              entropy_coef=0.01, max_grad_norm=0.5, parent=None, kl_coefficient=0.0,
-             critic_only=False, extra_stats=False, grad_telemetry=False):
+             critic_only=False, extra_stats=False, grad_telemetry=False, aux_loss_fn=None):
     """PPO update. v2 options (all off by default): rollout['movement_masks'] (wall mask on
     the movement logits, as in the rollout), a frozen `parent` with `kl_coefficient` (KL(pi||
     pi_parent) on the movement head), and `critic_only` (value-head-only update; the shared
     base and both policy heads receive no gradient). grad_telemetry (QA-2, M18; report only, no
     behaviour change): per minibatch, the pre-clip gradient norms of the actor-only parameters
     (movement + skill heads), the critic-only parameters (value head, and critic_base for core),
-    the shared remainder, the total, and the clip factor min(1, max_grad_norm / total)."""
+    the shared remainder, the total, and the clip factor min(1, max_grad_norm / total).
+    aux_loss_fn (M23 / E17, default None = unchanged): a callable aux_loss_fn(model) -> (loss tensor
+    or None, stats dict) evaluated once per PPO minibatch (not when critic_only); its loss is added
+    to the PPO loss before backward/clip. It must not consume the global numpy/torch RNG streams."""
     advantages, returns = gae(rollout['rewards'], rollout['values'],
         rollout['next_values'], rollout['terminated'], rollout['truncated'],
         gamma=gamma, lam=gae_lambda, discounts=rollout.get('discounts'))
@@ -387,7 +390,7 @@ def optimize(model, optimizer, rollout, gamma=0.995, gae_lambda=0.95,
     adv = torch.as_tensor(advantages, dtype=torch.float32, device=device)
     adv = (adv-adv.mean()) / (adv.std(unbiased=False)+1e-8)
     indices = np.arange(len(a))
-    losses=[];kl_values=[];grad_rows=[]
+    losses=[];kl_values=[];grad_rows=[];aux_rows=[]
     model.train()
     for _ in range(epochs):
         np.random.shuffle(indices)
@@ -423,6 +426,11 @@ def optimize(model, optimizer, rollout, gamma=0.995, gae_lambda=0.95,
                 loss=vf_coef*critic_loss
             else:
                 loss=actor_loss + vf_coef*critic_loss - entropy_coef*entropy + kl_coefficient*kl_value
+                if aux_loss_fn is not None:
+                    aux_loss,aux_stats=aux_loss_fn(model)
+                    if aux_loss is not None:
+                        loss=loss+aux_loss
+                    aux_rows.append(aux_stats)
             optimizer.zero_grad(set_to_none=True)
             loss.backward()
             if critic_only:
@@ -468,7 +476,22 @@ def optimize(model, optimizer, rollout, gamma=0.995, gae_lambda=0.95,
             'shared_norm_mean':float(g[:,2].mean()),'total_norm_mean':float(g[:,3].mean()),
             'total_norm_max':float(g[:,3].max()),'clip_factor_mean':float(g[:,4].mean()),
             'clip_factor_min':float(g[:,4].min()),'clipped_share':float((g[:,4]<1.0).mean())}
+    if aux_loss_fn is not None and aux_rows:
+        stats['aux']=_aux_summary(aux_rows)
     return stats
+
+
+def _aux_summary(rows):
+    """Per-update aux summary: 'n' and keys starting with 'excluded' are summed; other numeric keys are
+    means weighted by each minibatch's 'n' (rows with n = 0 carry no weight)."""
+    out={'minibatches':len(rows),'n':int(sum(int(r.get('n',0)) for r in rows))}
+    for key in sorted({k for r in rows for k in r if k!='n'}):
+        if key.startswith('excluded'):
+            out[key]=int(sum(int(r.get(key,0)) for r in rows));continue
+        vals=[(float(r[key]),float(r.get('n',0))) for r in rows if r.get(key) is not None]
+        tw=sum(w for _,w in vals)
+        out[key]=(sum(v*w for v,w in vals)/tw) if tw else None
+    return out
 
 
 def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
@@ -478,7 +501,7 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
           skill_action_mask=False, entropy_coef=0.01, movement_mask=False, kl_anchor=None,
           critic_warmup=0, force_skill_none=False, game_seed_base=None, critic_warmup_extend=None,
           architecture='shared', action_repeat=1, frame_budget=None, grad_telemetry=False,
-          legacy_stale_mask_obs=False, mask_telemetry=False):
+          legacy_stale_mask_obs=False, mask_telemetry=False, aux_loss_fn=None, after_update=None):
     """v2 options (brief M10), all off by default so v1 runs are unchanged:
     entropy_coef (PPO entropy bonus, default 0.01 as before); movement_mask (wall mask on the
     movement logits in rollout and update); kl_anchor=(start, end) with init (KL(pi||pi_parent)
@@ -506,7 +529,12 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
     mask_telemetry (M22, report only, needs movement_mask): adds 'train_mask_activity' to each log
     row = decisions in the rollout and how many of them had >= 1 movement action removed by the
     wall mask actually applied at that decision (the training-time mask activity). Off by default,
-    so committed log rows are unchanged."""
+    so committed log rows are unchanged.
+    aux_loss_fn / after_update (M23 / E17, default None = unchanged): aux_loss_fn is passed to
+    optimize() (an auxiliary loss added on every non-critic-only PPO minibatch); after_update(info)
+    is called after each rollout's update, before its log row and checkpoint are written, with info
+    = {steps, updates, rollout_start, critic_only, critic_warmup, total_steps, batch, model}; a
+    returned dict is merged into the log row under 'after_update'."""
     if mask_telemetry and not movement_mask:
         raise ValueError('mask_telemetry requires movement_mask')
     action_repeat=int(action_repeat)
@@ -691,14 +719,21 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
             stats=(optimize(model, optimizer, b, gamma=gamma, gae_lambda=lam,
                             entropy_coef=entropy_coef, parent=parent, kl_coefficient=coef,
                             critic_only=critic_only, extra_stats=v2_opts,
-                            **({'grad_telemetry':True} if grad_telemetry else {}))
-                   if v2_opts or entropy_coef!=0.01 or grad_telemetry else
+                            **({'grad_telemetry':True} if grad_telemetry else {}),
+                            **({'aux_loss_fn':aux_loss_fn} if aux_loss_fn is not None else {}))
+                   if v2_opts or entropy_coef!=0.01 or grad_telemetry or aux_loss_fn is not None else
                    optimize(model, optimizer, b, gamma=gamma, gae_lambda=lam))
             if isinstance(model,CoreSkillActorCritic):
                 model.obs_norm.update(np.stack(b['states']))  # after the update: see RunningObsNorm
             updates+=1
             row={'updates':updates,'steps':steps,'episodes':episodes,'wins':wins,
                  'deaths':deaths,'grazes':grazes,**stats}
+            if after_update is not None:
+                hook=after_update({'steps':steps,'updates':updates,'rollout_start':rollout_start,
+                                   'critic_only':bool(critic_only),'critic_warmup':critic_warmup,
+                                   'total_steps':total_steps,'batch':b,'model':model})
+                if hook:
+                    row['after_update']=hook
             if warmup_event is not None:row['critic_warmup_check']=warmup_event
             if mask_telemetry:
                 row['train_mask_activity']={'decisions':steps-rollout_start,'mask_removed_any':mask_active}
