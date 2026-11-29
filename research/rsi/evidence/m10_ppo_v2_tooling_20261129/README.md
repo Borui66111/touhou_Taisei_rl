@@ -1,6 +1,6 @@
 # M10 — PPO v2 tooling + freeze-check baseline (brief 2026-11-29-d)
 
-Preregistration: ledger **T-20261128-80**; result: **T-20261128-81** (kind=implementation).
+Preregistration: ledger **T-20261128-80**; result: **T-20261128-81** (kind=execution: `implementation` is not a ledger.py kind).
 Rebuilt simulator (public Taisei 5668c41b + patch), libtaisei_sim sha256 `90cf8121…` (provenance.json),
 torch 2.9.1. Stage 1 Easy, Reimu A, 1-frame actions, deterministic argmax, skills forced NONE,
 one process per episode. Reproduce the table: `python research/rsi/m10_ppo_v2_tooling.py recompute <this dir>`.
