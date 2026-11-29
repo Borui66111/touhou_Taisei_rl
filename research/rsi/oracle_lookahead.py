@@ -408,8 +408,16 @@ def cmd_fidelity(a):
     obs = replay_to(env, a.seed, steps, a.index)
     out = continuation(env, obs, a.action, int(obs['deaths']))
     out.update({'seed': a.seed, 'i': a.index, 'action': a.action, 'prefix_decisions': a.index})
-    pathlib.Path(a.out).write_text(json.dumps(out))
-    print(json.dumps(out))
+    with open(a.out, 'x', encoding='utf-8') as f:
+        f.write(json.dumps(out))
+        f.flush()
+        os.fsync(f.fileno())
+    print(json.dumps(out), flush=True)
+    sys.stderr.flush()
+    # Attempt 1 (T-20261128-85 run): one fidelity process segfaulted (rc -11) during native
+    # teardown at interpreter exit, after writing its output; the multi-threaded Taisei teardown
+    # races its task-manager threads. Leave without native teardown once the output is on disk.
+    os._exit(0)
 
 
 # ------------------------------------------------------------------ orchestration
@@ -512,6 +520,44 @@ def cmd_run(a):
     finalize(out)
 
 
+def fidelity_jobs(a, out, sel, lib):
+    base = [sys.executable, __file__]
+    return [(f'fidelity_{f["seed"]}_{f["i"]}_{f["action"]}',
+             base + ['fidelity', '--seed', str(f['seed']), '--index', str(f['i']), '--action', str(f['action']),
+                     '--rollout', str(out / f'rollouts/{f["seed"]}.steps.jsonl.gz'),
+                     '--out', str(out / f'fidelity/{f["seed"]}_{f["i"]}_{f["action"]}.json')] + lib)
+            for f in sel['fidelity']]
+
+
+def cmd_fidelity_stage(a):
+    """Re-run only the fidelity stage of a run whose rollout and label jobs all completed (rc 0).
+
+    Used once after attempt 1's fidelity stage failed on an exit-time segfault (infrastructure).
+    The failed attempt's jobs.json and partial fidelity outputs are kept as *_attempt1."""
+    out = pathlib.Path(a.out_dir)
+    old = json.loads((out / 'jobs.json').read_text())
+    if not all(j['rc'] == 0 for j in old['jobs'] if not j['job'].startswith('fidelity_')):
+        sys.exit('rollout/label jobs did not all complete; re-run everything instead')
+    (out / 'jobs.json').rename(out / 'jobs_attempt1.json')
+    (out / 'fidelity').rename(out / 'fidelity_attempt1')
+    (out / 'fidelity').mkdir()
+    sel = json.loads((out / 'selection.json').read_text())
+    lib = ['--library', a.library] + (['--resource-path', a.resource_path] if a.resource_path else [])
+    meta = {'provenance': provenance(a), 'jobs': [], 'nproc': os.cpu_count() or 1, 'stage': 'fidelity_only (attempt 2)',
+            'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+    try:
+        run_jobs(fidelity_jobs(a, out, sel, lib), meta['nproc'], meta)
+        meta['status'] = 'completed'
+    except Exception as exc:  # noqa: BLE001
+        meta['status'] = 'failed'
+        meta['error'] = repr(exc)
+        raise
+    finally:
+        meta['finished_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+        (out / 'jobs.json').write_text(json.dumps(meta, indent=1, sort_keys=True))
+    finalize(out)
+
+
 def hindsight_teacher():
     """Share of M10 teacher labels (seeds 47000-47003) within 120 decisions before a teacher death."""
     tot = vul = tot_ph = vul_ph = deaths = 0
@@ -601,6 +647,23 @@ def finalize(out, write=True):
                  'fidelity_processes': sum(f['i'] + json.loads((out / f'fidelity/{f["seed"]}_{f["i"]}_{f["action"]}.json').read_text())['frames']
                                            for f in sel['fidelity'])}
     decisions['total'] = sum(decisions.values())
+    failed = None
+    if (out / 'jobs_attempt1.json').exists():  # attempt 1's fidelity stage failed (infrastructure)
+        j1 = json.loads((out / 'jobs_attempt1.json').read_text())
+        f1 = sorted((out / 'fidelity_attempt1').glob('*.json'))
+        same = all(json.loads(f.read_text()) == json.loads((out / 'fidelity' / f.name).read_text()) for f in f1)
+        failed = {'status': j1.get('status'), 'error_head': (j1.get('error') or '')[:120],
+                  'failed_jobs': [j['job'] for j in j1['jobs'] if j['rc'] != 0],
+                  'fidelity_outputs_written': len(f1),
+                  'fidelity_decisions_written': sum(json.loads(f.read_text())['prefix_decisions'] +
+                                                    json.loads(f.read_text())['frames'] for f in f1),
+                  'killed_in_flight_upper_bound_decisions': TASK['max_frames'] + HORIZON,
+                  'attempt1_outputs_identical_to_attempt2': same,
+                  'note': 'rollout and label jobs of attempt 1 completed (rc 0) and are the ones used; only the '
+                          'fidelity stage was re-run (fidelity-stage) after an exit-time segfault.'}
+        decisions['failed_attempt_fidelity_decisions'] = failed['fidelity_decisions_written']
+        decisions['total_including_failed_attempt_upper_bound'] = (decisions['total'] + failed['fidelity_decisions_written']
+                                                                   + failed['killed_in_flight_upper_bound_decisions'])
     result = {
         'task': TASK_ID, 'preregistration': PREREGISTRATION,
         'config': {'K_hold': K_HOLD, 'H': HORIZON, 'pre_hit_window': PRE_HIT_WINDOW, 'danger_max_score': DANGER_MAX_SCORE,
@@ -620,7 +683,7 @@ def finalize(out, write=True):
                            'disagreement_rate': rate(disagree, len(states)),
                            'danger_states_in_audit': sum(s['danger'] for s in states),
                            'm14_oracle': m14_oracle_choice(rate(disagree, len(states)))},
-        'benchmark': benchmark, 'decisions': decisions,
+        'benchmark': benchmark, 'decisions': decisions, 'failed_attempt': failed,
         'decision_rule': {'teacher_prehit_oracle_fatal_rate': pre_rate, 'outcome': decision_rule(pre_rate),
                           'thresholds': {'material_ge': MATERIAL, 'fine_lt': FINE}},
         'acceptance': {'fidelity_pass': fidelity_pass, 'dataset_card': True, 'sha256sums': True},
@@ -629,6 +692,7 @@ def finalize(out, write=True):
     card = dataset_card(states, rollouts, result)
     if write:
         (out / 'result.json').write_text(json.dumps(result, indent=1, sort_keys=True))
+        (out / 'oracle_labels.jsonl.gz').unlink(missing_ok=True)  # derived file; finalize is a pure rewrite
         write_gz(out / 'oracle_labels.jsonl.gz', states)
         (out / 'DATASET_CARD.json').write_text(json.dumps(card, indent=1, sort_keys=True))
         write_manifest(out)
@@ -705,10 +769,13 @@ def main(argv=None):
     p = sp.add_parser('fidelity'); lib(p); p.add_argument('--seed', type=int, required=True)
     p.add_argument('--index', type=int, required=True); p.add_argument('--action', type=int, required=True)
     p.add_argument('--rollout', required=True); p.add_argument('--out', required=True)
+    p = sp.add_parser('fidelity-stage'); lib(p); p.add_argument('--out-dir', required=True)
+    p.add_argument('--nothreads-shim', required=True)
     p = sp.add_parser('finalize'); p.add_argument('--out-dir', required=True)
     p = sp.add_parser('recompute'); p.add_argument('--out-dir', required=True)
     a = ap.parse_args(argv)
     {'run': cmd_run, 'rollout': cmd_rollout, 'label': cmd_label, 'fidelity': cmd_fidelity,
+     'fidelity-stage': cmd_fidelity_stage,
      'finalize': lambda x: finalize(x.out_dir), 'recompute': cmd_recompute}[a.cmd](a)
 
 

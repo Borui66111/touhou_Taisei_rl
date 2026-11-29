@@ -1,0 +1,55 @@
+{
+ "episodes": 4,
+ "file": "oracle_labels.jsonl.gz",
+ "game_seeds": {
+  "dev_eval_used": [],
+  "sealed_used": [],
+  "train": [
+   47000,
+   47001,
+   47002,
+   47003
+  ]
+ },
+ "known_defects": [
+  "Stratified sample (100 pre-hit + 100 uniform): rates are not population rates.",
+  "Oracle continuation follows the E2 teacher after the 8-frame hold, so \"safe\" means safe under the teacher continuation, not under an optimal continuation; it under-counts safe actions.",
+  "Horizon 60 frames: deaths later than 60 frames are not seen.",
+  "Minimum bullet distance is a centre distance over the 64 observed projectiles, not a hitbox clearance."
+ ],
+ "name": "m13_oracle_audit_labels",
+ "oracle_action_histogram": [
+  73,
+  4,
+  0,
+  3,
+  2,
+  0,
+  0,
+  0,
+  0,
+  0,
+  4,
+  10,
+  35,
+  25,
+  15,
+  10,
+  10,
+  9
+ ],
+ "oracle_fatal_label_rate_oracle": 0.0,
+ "oracle_fatal_label_rate_teacher": 0.11,
+ "oracle_fatal_sample_size": 200,
+ "oracle_stay_share": 0.365,
+ "share_within_120_frames_before_death_of_labelling_policy": 0.54,
+ "source_checkpoint_sha256": "bdd4270578e97a2a2317169517b10423e20d936ac0931dcad13aee1d88e53ee9",
+ "source_policy": "E8 child-48600 (state distribution); labels: simulator lookahead oracle (K=8 hold + teacher to H=60); teacher = risk_aware_teacher E2",
+ "states": 200,
+ "strata": {
+  "pre_hit": 100,
+  "uniform": 100
+ },
+ "task": "M13",
+ "teacher_near_tie_share_top2_margin_lt_1": 0.61
+}
