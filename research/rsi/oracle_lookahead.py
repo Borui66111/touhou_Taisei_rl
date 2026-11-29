@@ -630,6 +630,18 @@ def hindsight_teacher(anchor='counter'):
             'vulnerable_share_within_120_before_death': rate(vul_ph, vul)}
 
 
+def h16_verdict(cmp, prehit_rate):
+    """Preregistered in T-20261128-89. SUPPORTED: mean safe-set size change on the shared states < 0 AND the
+    teacher pre-hit oracle-fatal rate > M13's; FALSIFIED: no shared (state, action) flips safe -> fatal;
+    otherwise INDETERMINATE."""
+    m13 = cmp['m13_decision_rule']['teacher_prehit_oracle_fatal_rate']
+    if cmp['flips_safe_to_fatal'] == 0:
+        return 'FALSIFIED'
+    if (cmp['mean_safe_set_size_change_on_overlap'] or 0) < 0 and prehit_rate is not None and prehit_rate > m13:
+        return 'SUPPORTED'
+    return 'INDETERMINATE'
+
+
 def compare_with(out, cfg, rollouts, states):
     """M16 vs M13: pass-1 identity, audit overlap, per-(state, action) outcome flips, before/after rates."""
     ref = ROOT / cfg['compare_to']
@@ -791,6 +803,14 @@ def finalize(out, write=True):
         'acceptance': {'fidelity_pass': fidelity_pass, 'dataset_card': True, 'sha256sums': True},
         'sealed_final_seeds_used': 0, 'dev_eval_seeds_used': 0,
     }
+    if 'comparison_with_m13' in result:
+        result['h16'] = {'verdict': h16_verdict(result['comparison_with_m13'], pre_rate),
+                         'teacher_prehit_rate': pre_rate,
+                         'm13_teacher_prehit_rate': result['comparison_with_m13']['m13_decision_rule'][
+                             'teacher_prehit_oracle_fatal_rate'],
+                         'mean_safe_set_size_change_on_overlap':
+                             result['comparison_with_m13']['mean_safe_set_size_change_on_overlap'],
+                         'flips_safe_to_fatal': result['comparison_with_m13']['flips_safe_to_fatal']}
     card = dataset_card(states, rollouts, result)
     if write:
         (out / 'result.json').write_text(json.dumps(result, indent=1, sort_keys=True))

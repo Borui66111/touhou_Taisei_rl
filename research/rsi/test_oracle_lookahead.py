@@ -177,6 +177,12 @@ class HitDetection(unittest.TestCase):
         self.assertEqual(ol.M16_CONFIG['hit_rule'], 'alive_drop')
         self.assertEqual(ol.M16_CONFIG['anchor'], 'hit')
 
+    def test_h16_verdict(self):
+        base = {'m13_decision_rule': {'teacher_prehit_oracle_fatal_rate': 0.21}}
+        self.assertEqual(ol.h16_verdict({**base, 'flips_safe_to_fatal': 0, 'mean_safe_set_size_change_on_overlap': -1}, 0.5), 'FALSIFIED')
+        self.assertEqual(ol.h16_verdict({**base, 'flips_safe_to_fatal': 5, 'mean_safe_set_size_change_on_overlap': -0.1}, 0.22), 'SUPPORTED')
+        self.assertEqual(ol.h16_verdict({**base, 'flips_safe_to_fatal': 5, 'mean_safe_set_size_change_on_overlap': -0.1}, 0.20), 'INDETERMINATE')
+
 
 if __name__ == '__main__':
     unittest.main()
