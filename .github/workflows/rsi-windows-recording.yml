@@ -1,0 +1,94 @@
+name: RSI Windows recording build (Taisei 5668c41b + sim patch) and verify-replay check
+
+# H2 (brief 2026-11-29-h, strategy §8): a native Windows game built from the same source as the
+# simulator, packaged for human-demonstration recording, plus a headless check that the packaged exe
+# plays back committed agent replays recorded by the Linux simulator (rc 0) and rejects one-key
+# tampered copies (rc != 0). Runner minutes are budgeted (<= 2 runner-hours for H2), so it runs only on
+# manual dispatch or on a push that changes one of its own three files (workflow_dispatch needs the file
+# on the default branch, which this research branch never merges into).
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [research/rsi-automation-v1]
+    paths:
+      - ".github/workflows/rsi-windows-recording.yml"
+      - "my_test/sim_rebuild/build_windows_recording.sh"
+      - "research/rsi/h2_windows_verify.py"
+
+concurrency:
+  group: rsi-windows-recording-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  windows-recording-build:
+    runs-on: windows-latest
+    timeout-minutes: 100
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Keep LF line endings (the patch is sha256-pinned)
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            git zip unzip
+            mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-meson mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-python-pip mingw-w64-ucrt-x86_64-sdl3 mingw-w64-ucrt-x86_64-freetype
+            mingw-w64-ucrt-x86_64-libwebp mingw-w64-ucrt-x86_64-zstd mingw-w64-ucrt-x86_64-zlib
+            mingw-w64-ucrt-x86_64-libpng mingw-w64-ucrt-x86_64-openssl mingw-w64-ucrt-x86_64-opusfile
+      - name: Optional packages (meson falls back to Taisei's wraps if missing)
+        run: |
+          for p in mingw-w64-ucrt-x86_64-cglm mingw-w64-ucrt-x86_64-libunibreak mingw-w64-ucrt-x86_64-gettext-tools; do
+            pacman -S --needed --noconfirm "$p" || echo "optional package $p unavailable"
+          done
+      - name: Python zstd (compression.zstd on 3.14+, else backports.zstd)
+        run: |
+          python --version
+          python -c "import compression.zstd; print('compression.zstd OK')" || \
+            python -m pip install --break-system-packages backports.zstd
+          python -c "
+          try:
+              import compression.zstd
+          except ImportError:
+              import backports.zstd
+          print('zstd OK')"
+      - name: Build Taisei (Windows) from a fresh public clone + project patch
+        run: |
+          bash my_test/sim_rebuild/build_windows_recording.sh "$(cygpath -u "$RUNNER_TEMP")/taisei-win" "$(cygpath -u "$RUNNER_TEMP")/pkg" 2>&1 | tee build.log
+      - name: Verify-replay checks with the packaged exe (headless null renderer)
+        run: |
+          PKG="$(cygpath -u "$RUNNER_TEMP")/pkg/taisei-rsi-recording"
+          EXE="$(find "$PKG" -maxdepth 2 -iname taisei.exe | head -n1)"
+          RES="$(dirname "$(find "$PKG" -iname '00-taisei.zip' | head -n1)")"
+          echo "EXE=$EXE RES=$RES"
+          mkdir -p h2_out
+          python research/rsi/h2_windows_verify.py --exe "$(cygpath -w "$EXE")" --resource-path "$(cygpath -w "$RES")" \
+            --work-dir "$(cygpath -w "$PWD/h2_out/work")" --out h2_out/windows_verify.json || echo "VERIFY_FAILED" > h2_out/VERIFY_FAILED
+          cat h2_out/windows_verify.json
+      - name: Package zip + sha256
+        run: |
+          cd "$(cygpath -u "$RUNNER_TEMP")/pkg"
+          zip -qr taisei-rsi-recording-win64.zip taisei-rsi-recording
+          sha256sum taisei-rsi-recording-win64.zip | tee taisei-rsi-recording-win64.zip.sha256
+          cp taisei-rsi-recording-win64.zip taisei-rsi-recording-win64.zip.sha256 "$GITHUB_WORKSPACE/h2_out/"
+          cp taisei-rsi-recording/BUILD_INFO.txt "$GITHUB_WORKSPACE/h2_out/" || true
+          (cd taisei-rsi-recording && find . -type f | sort | xargs sha256sum) > "$GITHUB_WORKSPACE/h2_out/package_files.sha256"
+          cp "$GITHUB_WORKSPACE/build.log" "$GITHUB_WORKSPACE/h2_out/" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: taisei-rsi-recording-win64-${{ github.run_id }}
+          path: h2_out/
+          if-no-files-found: warn
+          retention-days: 90
+      - name: Fail if any verify-replay expectation failed
+        run: test ! -f h2_out/VERIFY_FAILED
