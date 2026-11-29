@@ -354,7 +354,8 @@ def explained_variance(values, returns):
 def optimize(model, optimizer, rollout, gamma=0.995, gae_lambda=0.95,
              epochs=4, batch_size=64, clip=0.2, vf_coef=0.5,
              entropy_coef=0.01, max_grad_norm=0.5, parent=None, kl_coefficient=0.0,
-             critic_only=False, extra_stats=False, grad_telemetry=False, aux_loss_fn=None):
+             critic_only=False, extra_stats=False, grad_telemetry=False, aux_loss_fn=None,
+             policy_loss_coef=1.0):
     """PPO update. v2 options (all off by default): rollout['movement_masks'] (wall mask on
     the movement logits, as in the rollout), a frozen `parent` with `kl_coefficient` (KL(pi||
     pi_parent) on the movement head), and `critic_only` (value-head-only update; the shared
@@ -364,7 +365,11 @@ def optimize(model, optimizer, rollout, gamma=0.995, gae_lambda=0.95,
     the shared remainder, the total, and the clip factor min(1, max_grad_norm / total).
     aux_loss_fn (M23 / E17, default None = unchanged): a callable aux_loss_fn(model) -> (loss tensor
     or None, stats dict) evaluated once per PPO minibatch (not when critic_only); its loss is added
-    to the PPO loss before backward/clip. It must not consume the global numpy/torch RNG streams."""
+    to the PPO loss before backward/clip. It must not consume the global numpy/torch RNG streams.
+    policy_loss_coef (M29 / E19, default 1.0 = unchanged, bit-identical): weight of the clipped-surrogate
+    actor term in the loss; 0.0 drops the term entirely (no 0 * term product, so no NaN can leak in from
+    an extreme ratio). The reported 'policy_loss' stays the unweighted surrogate (report only)."""
+    policy_loss_coef=float(policy_loss_coef)
     advantages, returns = gae(rollout['rewards'], rollout['values'],
         rollout['next_values'], rollout['terminated'], rollout['truncated'],
         gamma=gamma, lam=gae_lambda, discounts=rollout.get('discounts'))
@@ -425,7 +430,13 @@ def optimize(model, optimizer, rollout, gamma=0.995, gae_lambda=0.95,
             if critic_only:
                 loss=vf_coef*critic_loss
             else:
-                loss=actor_loss + vf_coef*critic_loss - entropy_coef*entropy + kl_coefficient*kl_value
+                if policy_loss_coef==1.0:
+                    loss=actor_loss + vf_coef*critic_loss - entropy_coef*entropy + kl_coefficient*kl_value
+                elif policy_loss_coef==0.0:
+                    loss=vf_coef*critic_loss - entropy_coef*entropy + kl_coefficient*kl_value
+                else:
+                    loss=(policy_loss_coef*actor_loss + vf_coef*critic_loss - entropy_coef*entropy
+                          + kl_coefficient*kl_value)
                 if aux_loss_fn is not None:
                     aux_loss,aux_stats=aux_loss_fn(model)
                     if aux_loss is not None:
@@ -501,7 +512,8 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
           skill_action_mask=False, entropy_coef=0.01, movement_mask=False, kl_anchor=None,
           critic_warmup=0, force_skill_none=False, game_seed_base=None, critic_warmup_extend=None,
           architecture='shared', action_repeat=1, frame_budget=None, grad_telemetry=False,
-          legacy_stale_mask_obs=False, mask_telemetry=False, aux_loss_fn=None, after_update=None):
+          legacy_stale_mask_obs=False, mask_telemetry=False, aux_loss_fn=None, after_update=None,
+          policy_loss_coef=1.0):
     """v2 options (brief M10), all off by default so v1 runs are unchanged:
     entropy_coef (PPO entropy bonus, default 0.01 as before); movement_mask (wall mask on the
     movement logits in rollout and update); kl_anchor=(start, end) with init (KL(pi||pi_parent)
@@ -534,7 +546,9 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
     optimize() (an auxiliary loss added on every non-critic-only PPO minibatch); after_update(info)
     is called after each rollout's update, before its log row and checkpoint are written, with info
     = {steps, updates, rollout_start, critic_only, critic_warmup, total_steps, batch, model}; a
-    returned dict is merged into the log row under 'after_update'."""
+    returned dict is merged into the log row under 'after_update'.
+    policy_loss_coef (M29 / E19, default 1.0 = unchanged): passed to optimize() only when != 1.0, so
+    default runs call optimize() exactly as before."""
     if mask_telemetry and not movement_mask:
         raise ValueError('mask_telemetry requires movement_mask')
     action_repeat=int(action_repeat)
@@ -720,8 +734,10 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
                             entropy_coef=entropy_coef, parent=parent, kl_coefficient=coef,
                             critic_only=critic_only, extra_stats=v2_opts,
                             **({'grad_telemetry':True} if grad_telemetry else {}),
-                            **({'aux_loss_fn':aux_loss_fn} if aux_loss_fn is not None else {}))
-                   if v2_opts or entropy_coef!=0.01 or grad_telemetry or aux_loss_fn is not None else
+                            **({'aux_loss_fn':aux_loss_fn} if aux_loss_fn is not None else {}),
+                            **({'policy_loss_coef':policy_loss_coef} if policy_loss_coef!=1.0 else {}))
+                   if (v2_opts or entropy_coef!=0.01 or grad_telemetry or aux_loss_fn is not None
+                       or policy_loss_coef!=1.0) else
                    optimize(model, optimizer, b, gamma=gamma, gae_lambda=lam))
             if isinstance(model,CoreSkillActorCritic):
                 model.obs_norm.update(np.stack(b['states']))  # after the update: see RunningObsNorm

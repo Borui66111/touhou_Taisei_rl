@@ -130,6 +130,10 @@ on:
       - "research/rsi/e18_stay_displacement.py"
       - "research/rsi/test_e18_stay_displacement.py"
       - "research/rsi/evidence/e18_stay_displacement_20261130/**"
+      - "research/rsi/e19_aux_only.py"
+      - "research/rsi/test_e19_aux_only.py"
+      - "research/rsi/evidence/e19_aux_only_20261130/**"
+      - "research/rsi/evidence/e17_control_detcheck_20261130/**"
       - "my_test/tests/test_train_live_contract.py"
       - ".github/workflows/rsi-research-validation.yml"
   workflow_dispatch: {}
@@ -200,6 +204,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_e16_w1_fixed.py' -v
           python -m unittest discover -s research/rsi -p 'test_e17_ppo_aux_oracle.py' -v
           python -m unittest discover -s research/rsi -p 'test_e18_stay_displacement.py' -v
+          python -m unittest discover -s research/rsi -p 'test_e19_aux_only.py' -v
           python -m unittest discover -s research/rsi -p 'test_e13r_replicate.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
@@ -220,6 +225,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_e13r_replicate.py' -v
           python -m unittest discover -s research/rsi -p 'test_m26_mask_off_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_e13b_bestof_relabel.py' -v
+          python -m unittest discover -s research/rsi -p 'test_e19_aux_only.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |
           set +e
