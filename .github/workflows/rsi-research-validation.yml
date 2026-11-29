@@ -103,6 +103,9 @@ on:
       - "research/rsi/e15_ppo_action_repeat.py"
       - "research/rsi/test_e15_ppo_action_repeat.py"
       - "research/rsi/evidence/e15_ppo_action_repeat_20261129/**"
+      - "research/rsi/m19_oracle_horizon.py"
+      - "research/rsi/test_m19_oracle_horizon.py"
+      - "research/rsi/evidence/m19_oracle_horizon_20261129/**"
       - "my_test/tests/test_train_live_contract.py"
       - ".github/workflows/rsi-research-validation.yml"
   workflow_dispatch: {}
@@ -168,6 +171,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_reward_presets.py' -v
           python -m unittest discover -s research/rsi -p 'test_e13_oracle_relabel.py' -v
           python -m unittest discover -s research/rsi -p 'test_e15_ppo_action_repeat.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m19_oracle_horizon.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
           python -m unittest discover -s research/rsi -p 'test_human_demo_convert.py' -v
