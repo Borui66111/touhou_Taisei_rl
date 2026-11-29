@@ -284,6 +284,11 @@ def compact(rows):
     return [e12.compact_row(r) for r in rows]
 
 
+def expand(rows):
+    import e12_ppo_warmstart as e12
+    return [e12.expand_row(r) for r in rows]
+
+
 def cmd_episode(a):
     import torch
     from native_rl import torch_ppo
@@ -496,7 +501,8 @@ def _eval_block(d, seeds, prefix='eval', mask_on=True):
         if not p.exists():
             return None
         reps.append(read_gz(p)[0])
-        rows += read_gz(d / f'{prefix}_{es}.trace.jsonl.gz')
+        tr = read_gz(d / f'{prefix}_{es}.trace.jsonl.gz')
+        rows += tr if mask_on else expand(tr)   # mask-off traces are compacted (E12/M26 format)
     alive = [r['alive_frames'] for r in reps]
     audit = survival_dodge_audit.analyze(rows)['metrics']
     fz = idle_audit.analyze_v2(rows, movement_mask=mask_on)
