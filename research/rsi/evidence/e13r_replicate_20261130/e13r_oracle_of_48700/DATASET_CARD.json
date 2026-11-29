@@ -1,0 +1,77 @@
+{
+ "action_histogram": [
+  44799,
+  1701,
+  0,
+  1170,
+  1784,
+  103,
+  97,
+  1,
+  55,
+  0,
+  1121,
+  1469,
+  9421,
+  7960,
+  2193,
+  2542,
+  2948,
+  2636
+ ],
+ "arm": "ORACLE",
+ "episodes": 16,
+ "features_note": "features (80000 x 546 float32 = 175 MB) exceed the 60 MB limit; states are reproducible from the episode seeds and the recorded moves (relabel/it*.steps.jsonl.gz, digests checked)",
+ "features_saved": false,
+ "files": [
+  "aggregate_labels.npz",
+  "relabel/"
+ ],
+ "game_seeds": {
+  "dev_eval_used": [],
+  "sealed_used": [],
+  "train": [
+   58700,
+   58701,
+   58702,
+   58703,
+   58704,
+   58705,
+   58706,
+   58707,
+   58708,
+   58709,
+   58710,
+   58711,
+   58712,
+   58713,
+   58714,
+   58715
+  ]
+ },
+ "known_defects": [
+  "Oracle continuation = 8-frame hold then the E2 teacher: \"safe\" means safe under that continuation (QA-4).",
+  "Horizon 60 frames (M19 tests 120).",
+  "Pruned oracle: non-danger states inside windows keep the teacher label without lookahead."
+ ],
+ "labels": "teacher (risk_aware_teacher E2) everywhere except the 120-decision pre-hit windows, which carry the M16 pruned oracle label",
+ "labels_differing_from_teacher": 593,
+ "name": "e13r_oracle_of_48700_final_aggregate",
+ "near_tie_share_top2_margin_lt_1_on_sample": 0.89,
+ "oracle_fatal_label_rate_sample": {
+  "final_label_fatal": 0,
+  "final_label_fatal_rate": 0.0,
+  "nonempty_safe_set": 100,
+  "sample_size": 100,
+  "sampling": "uniform over pre-step-alive vulnerable states of the aggregate, seed 1717; full 18-action lookahead H=60, K_HOLD=8, alive_drop",
+  "teacher_label_fatal_rate": 0.01
+ },
+ "relabelled_states": 4920,
+ "share_within_120_decisions_before_a_hit_of_labelling_policy": 0.0615,
+ "source_checkpoint_sha256": "3a0725a1325a82ee5f9bd64d95b801ef9a9b9a5526451b0d7e528b525c523480",
+ "source_policy": "E8 child of 48700 (init), on-policy DAgger rollouts, beta = 0",
+ "states": 80000,
+ "stay_share": 0.5599875,
+ "task": "M24",
+ "teacher_label_stay_share": 0.5625625
+}
