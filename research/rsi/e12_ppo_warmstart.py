@@ -191,7 +191,7 @@ def expand_row(r):
 
 def shaping_share(components):
     keys = ('survival', 'death', 'bomb', 'graze', 'damage', 'win', 'shaping', 'stay')
-    denom = sum(abs(components.get(k, 0.0)) for k in keys)
+    denom = math.fsum(abs(components.get(k, 0.0)) for k in keys)  # fsum: Python-version independent
     return abs(components.get('shaping', 0.0)) / denom if denom else 0.0
 
 
