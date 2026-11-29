@@ -241,10 +241,28 @@ class TorchRepeat(unittest.TestCase):
         self.assertEqual(len(log), 24)
         self.assertEqual(b['rewards'], [x[2] for x in log[:8]])
         self.assertEqual([a[0] for a in b['actions']], [x[1][0] for x in log[:8]])
-        # Known defect W-1 (M18 finding, unchanged here so k = 1 stays bit-identical to E14): train()
-        # never assigns obs = next_obs, so the rollout wall/skill masks are computed on the run's
-        # first reset observation (frame counter 0) at every step.
-        self.assertEqual(self.mask_calls[:8], [0] * 8)
+        # W-1 fixed (supervisor Cycle 8): the rollout masks are computed on the current observation.
+        self.assertEqual(self.mask_calls[:8], list(range(8)))
+
+    def test_train_k1_legacy_stale_mask_obs_reproduces_w1(self):
+        # legacy_stale_mask_obs=True reproduces the pre-fix defect W-1 (M18 finding): masks computed on
+        # the run's first reset observation (frame counter 0) at every step; rewards/actions path unchanged.
+        rows = self.train(total_steps=24, legacy_stale_mask_obs=True)
+        self.assertEqual(self.mask_calls, [0] * 24)
+        self.assertEqual(rows[-1]['steps'], 24)
+
+    def test_w1_fix_changes_only_the_mask_input(self):
+        import torch
+        torch.manual_seed(0)
+        r1 = self.train(total_steps=16)
+        roll1, log1 = self.rollouts, list(FakeEnv.frames_log)
+        self.rollouts, self.mask_calls = [], []
+        torch.manual_seed(0)
+        r2 = self.train(total_steps=16, legacy_stale_mask_obs=True)
+        # the fake mask is all-True, so with identical masks the runs must be identical
+        self.assertEqual(r1, r2)
+        self.assertEqual(roll1, self.rollouts)
+        self.assertEqual(log1, FakeEnv.frames_log)
 
     def test_train_k1_default_equals_explicit(self):
         import torch
@@ -278,9 +296,12 @@ class TorchRepeat(unittest.TestCase):
             self.assertAlmostEqual(b['rewards'][i], sum(0.999 ** j * x[2] for j, x in enumerate(seg)), places=9)
             pos += held
             i += 1
-        # mask evaluated once per decision (never inside a hold); W-1: on the first reset obs, as k = 1
+        # mask evaluated once per decision (never inside a hold), at the decision state (W-1 fixed)
         self.assertEqual(len(self.mask_calls), rows[-1]['steps'])
-        self.assertEqual(set(self.mask_calls), {0})
+        starts = [0]
+        for held in frames_held[:-1]:
+            starts.append(starts[-1] + held)
+        self.assertEqual(self.mask_calls[:len(frames_held)], starts)
         self.assertAlmostEqual(rows[0]['reward_components']['survival'], float(sum(frames_held)))
 
     def test_bad_repeat_args(self):

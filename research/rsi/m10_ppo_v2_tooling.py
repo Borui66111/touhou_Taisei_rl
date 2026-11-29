@@ -149,7 +149,8 @@ def cmd_smoke(a):
                     shaping_weight=1.0, shaping_gamma=0.999)
     torch_ppo.train(cfg, outfile=a.out, total_steps=SMOKE_DECISIONS, rollout_steps=512, learning_rate=3e-4,
                     seed=48800, gamma=0.999, log_path=a.log, policy_type='skill', skill_action_mask=True,
-                    entropy_coef=0.01, movement_mask=True, force_skill_none=True, game_seed_base=47000)
+                    entropy_coef=0.01, movement_mask=True, force_skill_none=True, game_seed_base=47000,
+                    legacy_stale_mask_obs=True)  # W-1: reproduce the committed M10 smoke
 
 
 # ------------------------------------------------------------------ orchestration

@@ -477,7 +477,8 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
           init=None, resume=None, resume_log=None, log_path=None, policy_type='legacy',
           skill_action_mask=False, entropy_coef=0.01, movement_mask=False, kl_anchor=None,
           critic_warmup=0, force_skill_none=False, game_seed_base=None, critic_warmup_extend=None,
-          architecture='shared', action_repeat=1, frame_budget=None, grad_telemetry=False):
+          architecture='shared', action_repeat=1, frame_budget=None, grad_telemetry=False,
+          legacy_stale_mask_obs=False):
     """v2 options (brief M10), all off by default so v1 runs are unchanged:
     entropy_coef (PPO entropy bonus, default 0.01 as before); movement_mask (wall mask on the
     movement logits in rollout and update); kl_anchor=(start, end) with init (KL(pi||pi_parent)
@@ -496,7 +497,12 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
     evaluated at the decision state. rollout_steps and total_steps count decisions;
     frame_budget (k > 1 only) stops training once that many env frames have been used (the
     decision that crosses it is completed). grad_telemetry (QA-2) adds per-update pre-clip
-    actor/critic grad norms and the clip factor to the log rows (report only)."""
+    actor/critic grad norms and the clip factor to the log rows (report only).
+    legacy_stale_mask_obs (W-1, supervisor Cycle 8): before this fix the rollout loop never set
+    obs = next_obs, so the wall mask (and a non-forced skill mask) was computed on the run's first
+    reset observation at every step, i.e. effectively off during training. The default now tracks
+    the current observation. True reproduces the pre-fix behaviour bit-for-bit; the committed
+    E11 v2 / E12 / E14 / E15 drivers pass it so their evidence stays reproducible."""
     action_repeat=int(action_repeat)
     if action_repeat<1:
         raise ValueError('action_repeat must be >= 1')
@@ -651,6 +657,8 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
                     next_obs, _=env.reset(seed=reset_seed(episodes))
                     next_x=feature_fn(next_obs)
                 x=next_x
+                if not legacy_stale_mask_obs:
+                    obs=next_obs
             critic_only=rollout_start<critic_warmup
             warmup_event=None
             if (critic_warmup_extend is not None and critic_warmup and not critic_only

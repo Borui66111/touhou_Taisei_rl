@@ -242,7 +242,8 @@ def cmd_train(a):
                     learning_rate=LR, seed=a.parent, gamma=GAMMA, log_path=a.log, policy_type='skill',
                     skill_action_mask=True, entropy_coef=ENTROPY, movement_mask=True, init=str(src),
                     kl_anchor=KL_ANCHOR, critic_warmup=WARMUP, force_skill_none=True,
-                    game_seed_base=GAME_SEED_BASE, critic_warmup_extend=WARMUP_EXTEND)
+                    game_seed_base=GAME_SEED_BASE, critic_warmup_extend=WARMUP_EXTEND,
+                    legacy_stale_mask_obs=True)  # W-1: reproduce the committed E12 run
 
 
 def cmd_episode(a):

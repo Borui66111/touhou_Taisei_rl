@@ -145,7 +145,8 @@ def cmd_train(a):
     torch_ppo.train(_cfg(a, a.arm), outfile=a.out, total_steps=TRAIN_DECISIONS, rollout_steps=ROLLOUT,
                     learning_rate=3e-4, seed=a.seed, gamma=c['gamma'], log_path=a.log, policy_type='skill',
                     skill_action_mask=True, entropy_coef=c['entropy_coef'], movement_mask=c['movement_mask'],
-                    force_skill_none=True, game_seed_base=GAME_SEED_BASE)
+                    force_skill_none=True, game_seed_base=GAME_SEED_BASE,
+                    legacy_stale_mask_obs=True)  # W-1: reproduce the committed E11 run
 
 
 def cmd_episode(a):

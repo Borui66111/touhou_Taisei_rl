@@ -224,7 +224,8 @@ def cmd_train(a):
     torch.set_num_threads(1)
     common = dict(rollout_steps=ROLLOUT, learning_rate=3e-4, seed=a.seed, gamma=GAMMA, log_path=a.log,
                   policy_type='skill', skill_action_mask=True, entropy_coef=ENTROPY, movement_mask=True,
-                  force_skill_none=True, game_seed_base=a.game_seed_base, architecture='shared')
+                  force_skill_none=True, game_seed_base=a.game_seed_base, architecture='shared',
+                  legacy_stale_mask_obs=True)  # W-1: reproduce the committed E15 run
     if a.arm == 'k4':
         budget = a.frame_budget or FRAME_BUDGET
         torch_ppo.train(_cfg(a), outfile=a.out, total_steps=budget, action_repeat=K, frame_budget=budget,

@@ -69,6 +69,8 @@ def main(argv=None):
     p.add_argument('--force-skill-none',action='store_true',help='skill head masked to NONE')
     p.add_argument('--game-seed-base',type=int,help='training game seeds base+k (47000-47999)')
     p.add_argument('--device',default='cpu')
+    p.add_argument('--legacy-stale-mask-obs',action='store_true',
+                   help='W-1: reproduce pre-fix runs (masks computed on the first reset observation)')
     # Accept the old option only as an explicit assertion of the one supported
     # training contract. Do not permit it to silently create legacy PT files.
     p.add_argument('--policy-type',choices=['skill'],default='skill',
@@ -102,7 +104,8 @@ def main(argv=None):
                  log_path=a.log,policy_type='skill',skill_action_mask=True,
                  entropy_coef=a.entropy_coef,movement_mask=a.movement_mask,
                  kl_anchor=parse_kl_anchor(a.kl_anchor),critic_warmup=a.critic_warmup,
-                 force_skill_none=a.force_skill_none,game_seed_base=a.game_seed_base)
+                 force_skill_none=a.force_skill_none,game_seed_base=a.game_seed_base,
+                 legacy_stale_mask_obs=a.legacy_stale_mask_obs)
 
 
 if __name__ == '__main__':
