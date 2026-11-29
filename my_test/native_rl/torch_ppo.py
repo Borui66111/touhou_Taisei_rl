@@ -265,7 +265,7 @@ def explained_variance(values, returns):
 def optimize(model, optimizer, rollout, gamma=0.995, gae_lambda=0.95,
              epochs=4, batch_size=64, clip=0.2, vf_coef=0.5,
              entropy_coef=0.01, max_grad_norm=0.5, parent=None, kl_coefficient=0.0,
-             critic_only=False):
+             critic_only=False, extra_stats=False):
     """PPO update. v2 options (all off by default): rollout['movement_masks'] (wall mask on
     the movement logits, as in the rollout), a frozen `parent` with `kl_coefficient` (KL(pi||
     pi_parent) on the movement head), and `critic_only` (value-head-only update; the shared
@@ -351,7 +351,7 @@ def optimize(model, optimizer, rollout, gamma=0.995, gae_lambda=0.95,
     if skill_policy:
         stats['movement_entropy']=float(np.mean([v[3] for v in losses]))
         stats['skill_entropy']=float(np.mean([v[4] for v in losses]))
-    if move_masks is not None or parent is not None or critic_only:
+    if extra_stats or move_masks is not None or parent is not None or critic_only:
         stats.update({'explained_variance':ev_before,'kl_to_parent':float(np.mean(kl_values)),
                       'kl_coef':float(kl_coefficient),'critic_only':bool(critic_only)})
     return stats
@@ -511,7 +511,7 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
                          or cfg.reward_version=='v2')
             stats=(optimize(model, optimizer, b, gamma=gamma, gae_lambda=lam,
                             entropy_coef=entropy_coef, parent=parent, kl_coefficient=coef,
-                            critic_only=critic_only) if v2_opts or entropy_coef!=0.01 else
+                            critic_only=critic_only, extra_stats=v2_opts) if v2_opts or entropy_coef!=0.01 else
                    optimize(model, optimizer, b, gamma=gamma, gae_lambda=lam))
             updates+=1
             row={'updates':updates,'steps':steps,'episodes':episodes,'wins':wins,
