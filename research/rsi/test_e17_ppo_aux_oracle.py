@@ -239,7 +239,7 @@ class TorchAuxHooks(unittest.TestCase):
         self.assertEqual(s, {'minibatches': 3, 'n': 8, 'loss': 2.5, 'accuracy': 0.875, 'excluded_masked_label': 3})
 
 
-@unittest.skipUnless((EVIDENCE / 'result.json').exists(), 'E17 evidence not committed yet')
+@unittest.skipUnless((EVIDENCE / 'result.json').exists() and HAS_NUMPY, 'E17 evidence not committed yet or numpy missing')
 class Recompute(unittest.TestCase):
     def test_committed_result_reproduces(self):
         committed = json.loads((EVIDENCE / 'result.json').read_text())
