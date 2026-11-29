@@ -92,6 +92,24 @@ class Pure(unittest.TestCase):
         self.assertIsNone(e15.grad_summary([{}]))
 
 
+EVIDENCE = HERE / 'evidence' / 'e15_ppo_action_repeat_20261129'
+
+
+@unittest.skipUnless((EVIDENCE / 'result.json').exists(), 'E15 evidence not committed yet')
+class Recompute(unittest.TestCase):
+    def test_committed_result_reproduces(self):
+        import json
+        import shutil
+        committed = json.loads((EVIDENCE / 'result.json').read_text())
+        with tempfile.TemporaryDirectory() as d:
+            dst = pathlib.Path(d) / 'e15'
+            shutil.copytree(EVIDENCE, dst)
+            again = json.loads(json.dumps(e15.finalize(dst), sort_keys=True))
+        self.assertEqual(again, committed)
+        self.assertEqual(committed['verdict'], 'FALSIFIED')
+        self.assertTrue(committed['detcheck']['identical'])
+
+
 # ------------------------------------------------------------------ fake env (torch tests)
 class FakeEnv:
     """Deterministic fake: per-frame reward r_t = 1 + 0.01 t (t = global frame index), alive flag
