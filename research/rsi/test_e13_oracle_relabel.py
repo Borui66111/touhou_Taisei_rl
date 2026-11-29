@@ -172,5 +172,22 @@ class LoggingEnvTest(unittest.TestCase):
         self.assertEqual([r['ep'] for r in w.log][:91], [100] * 90 + [101])
 
 
+EVIDENCE = HERE / 'evidence' / 'e13_oracle_relabel_20261129'
+
+
+class CommittedEvidence(unittest.TestCase):
+    @unittest.skipUnless((EVIDENCE / 'result.json').exists(), 'E13 evidence not committed')
+    def test_recompute(self):
+        try:
+            import numpy  # noqa: F401
+        except Exception:  # noqa: BLE001
+            self.skipTest('numpy not installed')
+        self.assertEqual(e13.cmd_recompute(type('A', (), {'evidence_dir': str(EVIDENCE)})()), 0)
+        res = json.loads((EVIDENCE / 'result.json').read_text())
+        self.assertEqual(res['verdict']['H17'], 'INDETERMINATE')
+        self.assertTrue(res['fidelity_check']['pass'])
+        self.assertLessEqual(res['decisions']['max_per_candidate'], e13.BUDGET)
+
+
 if __name__ == '__main__':
     unittest.main()

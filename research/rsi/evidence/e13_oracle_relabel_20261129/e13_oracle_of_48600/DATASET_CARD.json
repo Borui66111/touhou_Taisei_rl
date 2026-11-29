@@ -1,0 +1,78 @@
+{
+ "action_histogram": [
+  40543,
+  1732,
+  9,
+  1827,
+  1726,
+  226,
+  313,
+  0,
+  65,
+  0,
+  1678,
+  1468,
+  10312,
+  9692,
+  2988,
+  3057,
+  2285,
+  2079
+ ],
+ "arm": "ORACLE",
+ "episodes": 17,
+ "features_note": "features (80000 x 546 float32 = 175 MB) exceed the 60 MB limit; states are reproducible from the episode seeds and the recorded moves (relabel/it*.steps.jsonl.gz, digests checked)",
+ "features_saved": false,
+ "files": [
+  "aggregate_labels.npz",
+  "relabel/"
+ ],
+ "game_seeds": {
+  "dev_eval_used": [],
+  "sealed_used": [],
+  "train": [
+   54600,
+   54601,
+   54602,
+   54603,
+   54604,
+   54605,
+   54606,
+   54607,
+   54608,
+   54609,
+   54610,
+   54611,
+   54612,
+   54613,
+   54614,
+   54615,
+   54616
+  ]
+ },
+ "known_defects": [
+  "Oracle continuation = 8-frame hold then the E2 teacher: \"safe\" means safe under that continuation (QA-4).",
+  "Horizon 60 frames (M19 tests 120).",
+  "Pruned oracle: non-danger states inside windows keep the teacher label without lookahead."
+ ],
+ "labels": "teacher (risk_aware_teacher E2) everywhere except the 120-decision pre-hit windows, which carry the M16 pruned oracle label",
+ "labels_differing_from_teacher": 598,
+ "name": "e13_oracle_of_48600_final_aggregate",
+ "near_tie_share_top2_margin_lt_1_on_sample": 0.85,
+ "oracle_fatal_label_rate_sample": {
+  "final_label_fatal": 1,
+  "final_label_fatal_rate": 0.01,
+  "nonempty_safe_set": 100,
+  "sample_size": 100,
+  "sampling": "uniform over pre-step-alive vulnerable states of the aggregate, seed 1717; full 18-action lookahead H=60, K_HOLD=8, alive_drop",
+  "teacher_label_fatal_rate": 0.01
+ },
+ "relabelled_states": 4800,
+ "share_within_120_decisions_before_a_hit_of_labelling_policy": 0.06,
+ "source_checkpoint_sha256": "bdd4270578e97a2a2317169517b10423e20d936ac0931dcad13aee1d88e53ee9",
+ "source_policy": "E8 child of 48600 (init), on-policy DAgger rollouts, beta = 0",
+ "states": 80000,
+ "stay_share": 0.5067875,
+ "task": "M17",
+ "teacher_label_stay_share": 0.50885
+}
