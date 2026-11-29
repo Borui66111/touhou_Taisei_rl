@@ -1,0 +1,121 @@
+{
+ "committed_e14_log_sha256": "b4eae43816ec0fd149b4bd04a71746e3a64e8254d63cf6765de586e1a5113702",
+ "control_mask_intervention": {
+  "48800": {
+   "decisions": 14282,
+   "intervened": 7306,
+   "rate": 0.511553003780983
+  },
+  "48900": {
+   "decisions": 17703,
+   "intervened": 8111,
+   "rate": 0.45817093148054
+  },
+  "49000": {
+   "decisions": 23119,
+   "intervened": 7725,
+   "rate": 0.33414075003244087
+  }
+ },
+ "control_mask_intervention_mean": 0.43462156176465466,
+ "control_pipeline_check_pass": true,
+ "control_reeval": {
+  "48800": {
+   "committed": [
+    2153,
+    1463,
+    1350,
+    1854,
+    1436,
+    1411,
+    1480,
+    1535
+   ],
+   "model_sha256": "f968b6fb39b120361dc2e595208f2b7dcd10fda79c1fc29c66a52d2309e34099",
+   "model_sha256_matches_e14": true,
+   "movement_action_sequences_identical": 8,
+   "pass": true,
+   "per_seed_alive_frames": [
+    2153,
+    1463,
+    1350,
+    1854,
+    1436,
+    1411,
+    1480,
+    1535
+   ]
+  },
+  "48900": {
+   "committed": [
+    2504,
+    2065,
+    1816,
+    1675,
+    1846,
+    1943,
+    2312,
+    1942
+   ],
+   "model_sha256": "7fe673819fe084f5a6c36e1fe89c1e723f9ff9ad40406abf266f841c3da9e832",
+   "model_sha256_matches_e14": true,
+   "movement_action_sequences_identical": 8,
+   "pass": true,
+   "per_seed_alive_frames": [
+    2504,
+    2065,
+    1816,
+    1675,
+    1846,
+    1943,
+    2312,
+    1942
+   ]
+  },
+  "49000": {
+   "committed": [
+    2446,
+    3187,
+    1782,
+    3263,
+    2351,
+    4967,
+    1706,
+    1817
+   ],
+   "model_sha256": "ee150bd84761405676826058eca17de58ab06f6e361352fc6da37e1f8aa194c3",
+   "model_sha256_matches_e14": true,
+   "movement_action_sequences_identical": 8,
+   "pass": true,
+   "per_seed_alive_frames": [
+    2446,
+    3187,
+    1782,
+    3263,
+    2351,
+    4967,
+    1706,
+    1817
+   ]
+  }
+ },
+ "decisions": 75584,
+ "detcheck": {
+  "decisions_compared": 20480,
+  "identical": true,
+  "ignored_report_only_keys": [
+   "train_mask_activity"
+  ],
+  "legacy_train_mask_activity": {
+   "decisions": 20480,
+   "mask_removed_any": 0,
+   "share": 0.0,
+   "share_first_10pct_rollouts": 0.0,
+   "share_last_10pct_rollouts": 0.0
+  },
+  "rows_compared": 40
+ },
+ "failed_jobs": [],
+ "jobs": 25,
+ "library_sha256": "da61bb6c0884eb855f2c669aa6a2be6b9b685f14a458f44825a3de40aad2160e"
+}

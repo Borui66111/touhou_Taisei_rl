@@ -109,6 +109,9 @@ on:
       - "research/rsi/e10_soft_target.py"
       - "research/rsi/test_e10_soft_target.py"
       - "research/rsi/evidence/e10_soft_target_20261129/**"
+      - "research/rsi/e16_w1_fixed.py"
+      - "research/rsi/test_e16_w1_fixed.py"
+      - "research/rsi/evidence/e16_w1_fixed_20261129/**"
       - "my_test/tests/test_train_live_contract.py"
       - ".github/workflows/rsi-research-validation.yml"
   workflow_dispatch: {}
@@ -175,6 +178,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_e13_oracle_relabel.py' -v
           python -m unittest discover -s research/rsi -p 'test_e15_ppo_action_repeat.py' -v
           python -m unittest discover -s research/rsi -p 'test_m19_oracle_horizon.py' -v
+          python -m unittest discover -s research/rsi -p 'test_e16_w1_fixed.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
           python -m unittest discover -s research/rsi -p 'test_human_demo_convert.py' -v
@@ -188,6 +192,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_e13_oracle_relabel.py' -v
           python -m unittest discover -s research/rsi -p 'test_e15_ppo_action_repeat.py' -v
           python -m unittest discover -s research/rsi -p 'test_e10_soft_target.py' -v
+          python -m unittest discover -s research/rsi -p 'test_e16_w1_fixed.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |
           set +e

@@ -478,7 +478,7 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
           skill_action_mask=False, entropy_coef=0.01, movement_mask=False, kl_anchor=None,
           critic_warmup=0, force_skill_none=False, game_seed_base=None, critic_warmup_extend=None,
           architecture='shared', action_repeat=1, frame_budget=None, grad_telemetry=False,
-          legacy_stale_mask_obs=False):
+          legacy_stale_mask_obs=False, mask_telemetry=False):
     """v2 options (brief M10), all off by default so v1 runs are unchanged:
     entropy_coef (PPO entropy bonus, default 0.01 as before); movement_mask (wall mask on the
     movement logits in rollout and update); kl_anchor=(start, end) with init (KL(pi||pi_parent)
@@ -502,7 +502,13 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
     obs = next_obs, so the wall mask (and a non-forced skill mask) was computed on the run's first
     reset observation at every step, i.e. effectively off during training. The default now tracks
     the current observation. True reproduces the pre-fix behaviour bit-for-bit; the committed
-    E11 v2 / E12 / E14 / E15 drivers pass it so their evidence stays reproducible."""
+    E11 v2 / E12 / E14 / E15 drivers pass it so their evidence stays reproducible.
+    mask_telemetry (M22, report only, needs movement_mask): adds 'train_mask_activity' to each log
+    row = decisions in the rollout and how many of them had >= 1 movement action removed by the
+    wall mask actually applied at that decision (the training-time mask activity). Off by default,
+    so committed log rows are unchanged."""
+    if mask_telemetry and not movement_mask:
+        raise ValueError('mask_telemetry requires movement_mask')
     action_repeat=int(action_repeat)
     if action_repeat<1:
         raise ValueError('action_repeat must be >= 1')
@@ -597,13 +603,15 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
             if skill_action_mask or force_skill_none: b['skill_masks']=[]
             if movement_mask: b['movement_masks']=[]
             if action_repeat!=1: b['discounts']=[]
-            rollout_start=steps;components={};finished_alive=[]
+            rollout_start=steps;components={};finished_alive=[];mask_active=0
             for _ in range(min(rollout_steps,total_steps-steps)):
                 if frame_budget is not None and frames>=frame_budget:
                     break
                 current_move_mask=movement_action_mask(obs) if movement_mask else None
                 if current_move_mask is not None and not any(current_move_mask):
                     raise RuntimeError('movement mask left no valid action')
+                if mask_telemetry and not all(current_move_mask):
+                    mask_active+=1
                 with torch.no_grad():
                     if policy_type=='skill':
                         logits,skill_logits,value=model(torch.as_tensor(x,dtype=torch.float32,device=device).unsqueeze(0))
@@ -692,6 +700,8 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
             row={'updates':updates,'steps':steps,'episodes':episodes,'wins':wins,
                  'deaths':deaths,'grazes':grazes,**stats}
             if warmup_event is not None:row['critic_warmup_check']=warmup_event
+            if mask_telemetry:
+                row['train_mask_activity']={'decisions':steps-rollout_start,'mask_removed_any':mask_active}
             if action_repeat!=1:row.update({'action_repeat':action_repeat,'frames':frames})
             if v2_opts:
                 row.update({'reward_version':cfg.reward_version,'reward_components':components,
