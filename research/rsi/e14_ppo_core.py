@@ -43,6 +43,7 @@ import argparse
 import gzip
 import hashlib
 import json
+import math
 import os
 import pathlib
 import subprocess
@@ -108,7 +109,7 @@ def verdict(means, gates, complete):
         return 'INDETERMINATE', 'incomplete candidate (failed/timeout job or budget skip)'
     sh = [means['shared'][s] for s in TRAIN_SEEDS]
     co = [means['core'][s] for s in TRAIN_SEEDS]
-    ms, mc = sum(sh) / 3, sum(co) / 3
+    ms, mc = math.fsum(sh) / 3, math.fsum(co) / 3
     wins = sum(c > s for s, c in zip(sh, co))
     losses = sum(c < s for s, c in zip(sh, co))
     ratio = mc / ms if ms else float('inf')
@@ -125,12 +126,12 @@ def ols_slope(points):
     pts = [(float(x), float(y)) for x, y in points if y is not None]
     if len(pts) < 2:
         return None
-    mx = sum(x for x, _ in pts) / len(pts)
-    my = sum(y for _, y in pts) / len(pts)
-    sxx = sum((x - mx) ** 2 for x, _ in pts)
+    mx = math.fsum(x for x, _ in pts) / len(pts)
+    my = math.fsum(y for _, y in pts) / len(pts)
+    sxx = math.fsum((x - mx) ** 2 for x, _ in pts)
     if sxx == 0:
         return None
-    return sum((x - mx) * (y - my) for x, y in pts) / sxx
+    return math.fsum((x - mx) * (y - my) for x, y in pts) / sxx
 
 
 def last_quarter_slope(rows, total=TRAIN_DECISIONS):
@@ -160,7 +161,7 @@ def divergence_step(rows_a, rows_b):
 
 def shaping_share(components):
     keys = ('survival', 'death', 'bomb', 'graze', 'damage', 'win', 'shaping', 'stay')
-    denom = sum(abs(components.get(k, 0.0)) for k in keys)
+    denom = math.fsum(abs(components.get(k, 0.0)) for k in keys)
     return abs(components.get('shaping', 0.0)) / denom if denom else 0.0
 
 
@@ -294,7 +295,8 @@ def _train_summary(log):
     comp = {}
     for r in rows:
         for k, v in (r.get('reward_components') or {}).items():
-            comp[k] = comp.get(k, 0.0) + v
+            comp.setdefault(k, []).append(v)
+    comp = {k: math.fsum(v) for k, v in comp.items()}
     ev = [r.get('explained_variance') for r in rows if r.get('explained_variance') is not None]
     ent = [r.get('movement_entropy') for r in rows if r.get('movement_entropy') is not None]
     curve = [r.get('mean_finished_episode_alive_frames') for r in rows]
@@ -306,9 +308,9 @@ def _train_summary(log):
             'curve_steps': [r['steps'] for r in rows][::every],
             'last_quarter_slope_alive_frames_per_100k': last_quarter_slope(rows),
             'reward_component_totals_unscaled': comp, 'shaping_share': shaping_share(comp) if comp else None,
-            'explained_variance_mean_last10': sum(ev[-10:]) / len(ev[-10:]) if ev else None,
+            'explained_variance_mean_last10': math.fsum(ev[-10:]) / len(ev[-10:]) if ev else None,
             'explained_variance_curve': ev[::every],
-            'movement_entropy_mean_last10': sum(ent[-10:]) / len(ent[-10:]) if ent else None,
+            'movement_entropy_mean_last10': math.fsum(ent[-10:]) / len(ent[-10:]) if ent else None,
             'movement_entropy_curve': ent[::every]}
 
 
@@ -375,7 +377,7 @@ def finalize(out):
     res['diversity_identical_per_seed_outcomes'] = {
         arm: diversity({s: res['candidates'][cand(arm, s)]['per_seed_alive_frames'] for s in TRAIN_SEEDS
                         if 'per_seed_alive_frames' in res['candidates'][cand(arm, s)]}) for arm in ARMS}
-    res['arm_means'] = {arm: (sum(res['means'][arm].values()) / len(res['means'][arm]) if res['means'][arm] else None)
+    res['arm_means'] = {arm: (math.fsum(res['means'][arm].values()) / len(res['means'][arm]) if res['means'][arm] else None)
                         for arm in ARMS}
     res['arm_reaches_heuristic'] = {arm: (m is not None and m >= HEURISTIC_42152_42159)
                                     for arm, m in res['arm_means'].items()}
