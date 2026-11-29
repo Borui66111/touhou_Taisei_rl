@@ -152,10 +152,16 @@ def verdict(pairs, freeze_v2, bombs, complete):
     return 'INDETERMINATE', ev
 
 
+# per-step policy diagnostics that no reported number uses; dropped from compacted traces (size control)
+DIAGNOSTIC_FIELDS = ('movement_entropy', 'movement_max_probability', 'skill_entropy', 'skill_max_probability',
+                     'skill_argmax', 'movement_argmax', 'movement_before_guard', 'movement_guard_applied')
+
+
 def compact_row(r):
-    """Replace pre.risk_scores (18 floats) by the three values every reported freeze metric uses:
+    """Drop DIAGNOSTIC_FIELDS and replace pre.risk_scores (18 floats) by the three values every reported freeze metric uses:
     the max, the score of the chosen movement and the teacher's first argmax. `expand_row` restores an
     18-vector with exactly those three properties, so idle_audit results are unchanged."""
+    r = {k: v for k, v in r.items() if k not in DIAGNOSTIC_FIELDS}
     pre = r.get('pre')
     if not isinstance(pre, dict) or not isinstance(pre.get('risk_scores'), list):
         return r
@@ -322,42 +328,64 @@ def cmd_run(a):
                  'decisions': rep['frames'] if rep else MAX_EPISODE,  # a failed job is charged its cap
                  'alive_frames': rep['alive_frames'] if rep else None})
 
-    def evaluate_candidate(pool, kind, parent, model):
-        """Submit the 16 episodes; an episode starts only if spent + in-flight caps + 10k <= 250k."""
+    def done(c, job):
+        return any(j['candidate'] == c and j['job'] == job and (j.get('rc') == 0 or j.get('skipped'))
+                   for j in led.jobs)
+
+    def tail(kind, parent, model, futs, rest):
+        """Budget-gated remainder of a candidate's episodes (runs in the `tails` executor, so it never
+        blocks training)."""
+        c = cand(kind, parent)
+        cf.wait(futs)
+        for es in rest:
+            if done(c, f'eval_{es}'):
+                continue
+            if led.spent(c) + MAX_EPISODE > CAP:
+                led.add({'candidate': c, 'job': f'eval_{es}', 'skipped': 'budget'})
+            else:
+                episode(kind, parent, model, es)
+
+    def evaluate_candidate(pool, tails, kind, parent, model):
+        """Submit the episodes not yet done; an episode starts only if spent + in-flight caps + 10k <= 250k."""
         c = cand(kind, parent)
         (out / c).mkdir(exist_ok=True)
-        base = led.spent(c)
-        guaranteed = max(0, (CAP - base) // MAX_EPISODE)
-        futs = [pool.submit(episode, kind, parent, model, es) for es in EVAL_SEEDS[:guaranteed]]
-        rest = EVAL_SEEDS[guaranteed:]
-        if rest:
-            cf.wait(futs)
-            for es in rest:
-                if led.spent(c) + MAX_EPISODE > CAP:
-                    led.add({'candidate': c, 'job': f'eval_{es}', 'skipped': 'budget'})
-                else:
-                    episode(kind, parent, model, es)
+        todo = [es for es in EVAL_SEEDS if not done(c, f'eval_{es}')]
+        guaranteed = max(0, (CAP - led.spent(c)) // MAX_EPISODE)
+        futs = [pool.submit(episode, kind, parent, model, es) for es in todo[:guaranteed]]
+        if todo[guaranteed:]:
+            futs.append(tails.submit(tail, kind, parent, model, list(futs), todo[guaranteed:]))
         return futs
 
-    def train_then_eval(pool, parent):
+    def trained(parent):
+        return done(cand('child', parent), 'train')
+
+    def train_then_eval(pool, tails, parent):
         c = cand('child', parent)
         d = out / c
         d.mkdir(exist_ok=True)
-        rc, wall = _run(me + ['train', '--parent', str(parent), '--out', str(d / 'model.pt'),
-                              '--log', str(d / 'train.jsonl')] + _lib(a), d / 'train.stderr.txt')
-        dec = _train_decisions(d / 'train.jsonl') if (d / 'train.jsonl').exists() else 0
-        led.add({'candidate': c, 'job': 'train', 'rc': rc, 'wall_s': wall,
-                 'decisions': dec if rc == 0 else max(dec, TRAIN_DECISIONS)})
-        if rc == 0:
-            return evaluate_candidate(pool, 'child', parent, d / 'model.pt')
-        return []
+        if not trained(parent):
+            rc, wall = _run(me + ['train', '--parent', str(parent), '--out', str(d / 'model.pt'),
+                                  '--log', str(d / 'train.jsonl')] + _lib(a), d / 'train.stderr.txt')
+            dec = _train_decisions(d / 'train.jsonl') if (d / 'train.jsonl').exists() else 0
+            led.add({'candidate': c, 'job': 'train', 'rc': rc, 'wall_s': wall,
+                     'decisions': dec if rc == 0 else max(dec, TRAIN_DECISIONS)})
+            if rc != 0:
+                return []
+        return evaluate_candidate(pool, tails, 'child', parent, d / 'model.pt')
 
-    # one training process at a time (ctl) next to `jobs` evaluation processes (pool)
-    with cf.ThreadPoolExecutor(max_workers=a.jobs) as pool, cf.ThreadPoolExecutor(max_workers=1) as ctl:
-        trains = [ctl.submit(train_then_eval, pool, p) for p in PARENTS]
+    # resume-safe: jobs recorded with rc 0 (or skipped) in jobs.json are not repeated. One training process
+    # at a time (ctl) next to `jobs` evaluation processes (pool); already trained children are evaluated first.
+    with cf.ThreadPoolExecutor(max_workers=a.jobs) as pool, cf.ThreadPoolExecutor(max_workers=1) as ctl, \
+            cf.ThreadPoolExecutor(max_workers=6) as tails:
+        waits = []
+        for p in PARENTS:
+            if trained(p):
+                waits += evaluate_candidate(pool, tails, 'child', p, out / cand('child', p) / 'model.pt')
+        trains = [ctl.submit(train_then_eval, pool, tails, p) for p in PARENTS if not trained(p)]
         for p in PARENTS:
             for kind in ('parent', 'parent_masked'):
-                evaluate_candidate(pool, kind, p, e8_child_path(p))
+                waits += evaluate_candidate(pool, tails, kind, p, e8_child_path(p))
+        cf.wait(waits)
         for t in trains:
             cf.wait(t.result())
     res = finalize(out, compact_after=True)
@@ -487,15 +515,21 @@ def finalize(out, compact_after=False):
 def compact_traces(out):
     """Size control: keep full risk-score traces for the mechanism candidates (child/parent 48700) on
     42152-42154; compact all others (exact for every reported number; finalize reproduces)."""
-    n = 0
+    log = {}
     for p in sorted(pathlib.Path(out).glob('*/eval_*.trace.jsonl.gz')):
         c, es = p.parent.name, int(p.name.split('_')[1].split('.')[0])
         if c.endswith(str(MECH_PARENT)) and es in MECH_SEEDS:
             continue
+        before = sha256(p)
         rows = read_gz(p)
         write_gz(p, [compact_row(r) for r in rows])
-        n += 1
-    return n
+        log[str(p.relative_to(out))] = {'sha256_before': before, 'sha256_after': sha256(p), 'rows': len(rows)}
+    path = pathlib.Path(out) / 'compaction.json'
+    prev = json.loads(path.read_text()) if path.exists() else []
+    path.write_text(json.dumps(prev + [{'fields_dropped': list(DIAGNOSTIC_FIELDS),
+                                        'risk_scores': 'replaced by risk_compact {best, chosen, argmax}',
+                                        'files': log}], indent=1) + '\n')
+    return len(log)
 
 
 def cmd_recompute(a):
@@ -551,6 +585,8 @@ def main(argv=None):
             s.add_argument('--eval-seed', type=int, required=True)
             s.add_argument('--out-prefix', required=True)
             s.add_argument('--mask', action='store_true')
+    s = sub.add_parser('compact')
+    s.add_argument('out_dir')
     for name in ('finalize', 'recompute'):
         s = sub.add_parser(name)
         s.add_argument('out_dir')
@@ -560,6 +596,9 @@ def main(argv=None):
     if a.mode == 'finalize':
         res = finalize(a.out_dir)
         print(json.dumps({k: res[k] for k in ('verdict', 'verdict_evidence')}, indent=1))
+        return 0
+    if a.mode == 'compact':
+        print(json.dumps({'compacted_files': compact_traces(a.out_dir)}))
         return 0
     if a.mode == 'backfill':
         res = backfill()
