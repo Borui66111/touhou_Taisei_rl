@@ -32,6 +32,16 @@ PATCH="$SCRIPT_DIR/$(lock PATCH)"; PATCH_SHA256="$(lock PATCH_SHA256)"
 command -v meson >/dev/null || die "meson >= 1.8 required"
 command -v msgfmt >/dev/null || die "gettext (msgfmt) required"
 
+# Convenience (supervisor T-20261128-120): workers repeatedly hit a missing SDL3 after running
+# build_native_with_shared_sdl3.sh in a separate shell (its PKG_CONFIG_PATH export does not
+# persist). If pkg-config cannot see sdl3 and the default prefix exists, use it. CI is
+# unaffected: there PKG_CONFIG_PATH already resolves sdl3 via GITHUB_ENV.
+SDL3_DEFAULT_PREFIX="${TAISEI_CI_SDL_PREFIX:-${RUNNER_TEMP:-${TMPDIR:-/tmp}}/taisei-sdl3-prefix}"
+if ! pkg-config --exists sdl3 2>/dev/null && [[ -f "$SDL3_DEFAULT_PREFIX/lib/pkgconfig/sdl3.pc" ]]; then
+  export PKG_CONFIG_PATH="$SDL3_DEFAULT_PREFIX/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+  echo "Using SDL3 from $SDL3_DEFAULT_PREFIX (PKG_CONFIG_PATH was not set)."
+fi
+
 if [[ -e "$ROOT" ]]; then
   git -C "$ROOT" rev-parse --is-inside-work-tree >/dev/null 2>&1 || die "$ROOT exists and is not a git checkout; refusing to overwrite"
   [[ "$(git -C "$ROOT" remote get-url origin)" == "$REPO_URL" ]] || die "origin mismatch in $ROOT"
