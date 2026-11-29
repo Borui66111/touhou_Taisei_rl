@@ -71,7 +71,7 @@ EXE_DIR="$(dirname "$EXE")"
 for _ in 1 2 3; do
   for bin in "$EXE_DIR"/*.exe "$EXE_DIR"/*.dll; do
     [[ -f "$bin" ]] || continue
-    ldd "$bin" | awk '{print $3}' | grep -i '^/ucrt64/' | while read -r dll; do
+    { ldd "$bin" || true; } | awk '{print $3}' | { grep -i '^/ucrt64/' || true; } | while read -r dll; do
       [[ -f "$EXE_DIR/$(basename "$dll")" ]] || cp -v "$dll" "$EXE_DIR/"
     done
   done
