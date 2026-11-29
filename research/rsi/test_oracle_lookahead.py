@@ -5,6 +5,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / 'my_test'))
 import oracle_lookahead as ol  # noqa: E402
 
 
@@ -116,6 +117,65 @@ class Rules(unittest.TestCase):
         else:
             with self.assertRaises(RuntimeError):
                 ol.assert_single_thread()
+
+
+class _Cfg:
+    max_frames = 10_000
+
+
+class FakeEnv:
+    """Minimal env: alive flag drops at frame `hit`, deaths counter rises at `counter` (1-based)."""
+    def __init__(self, hit=None, counter=None):
+        self.cfg, self.elapsed, self.t, self.hit, self.counter = _Cfg(), 0, 0, hit, counter
+
+    def obs(self):
+        alive = not (self.hit is not None and self.t >= self.hit)
+        deaths = int(self.counter is not None and self.t >= self.counter)
+        return {'player': [0.5, 0.8, 0, 0, 0, 3, 0, 0], 'boss': [0, 0, 0, 1, 0, 0], 'bullets': [], 'lasers': [],
+                'skill_state': [float(alive)] + [0.0] * 10, 'deaths': deaths, 'gameplay_digest': self.t}
+
+    def step(self, action):
+        from native_rl.taisei_ffi import STATUS_RUNNING
+        self.t += 1
+        self.elapsed += 1
+        return self.obs(), 0.0, False, False, {'status': STATUS_RUNNING}
+
+
+class HitDetection(unittest.TestCase):
+    """M16 regression (brief 2026-11-29-g, SV-1): hits count at the alive-flag drop."""
+    def test_late_hit_counter_after_horizon(self):
+        env = FakeEnv(hit=55, counter=67)
+        out = ol.continuation(env, env.obs(), 3, 0, 'alive_drop')
+        self.assertEqual((out['alive'], out['death_frame']), (False, 55))
+
+    def test_early_hit(self):
+        env = FakeEnv(hit=10, counter=22)
+        out = ol.continuation(env, env.obs(), 3, 0, 'alive_drop')
+        self.assertEqual((out['alive'], out['death_frame']), (False, 10))
+
+    def test_m13_counter_rule_documented(self):
+        env = FakeEnv(hit=55, counter=67)
+        self.assertTrue(ol.continuation(env, env.obs(), 3, 0, 'counter')['alive'])
+        env = FakeEnv(hit=10, counter=22)
+        self.assertEqual(ol.continuation(env, env.obs(), 3, 0, 'counter')['death_frame'], 22)
+
+    def test_no_hit(self):
+        env = FakeEnv()
+        out = ol.continuation(env, env.obs(), 0, 0, 'alive_drop')
+        self.assertEqual((out['alive'], out['death_frame'], out['frames']), (True, None, 60))
+
+    def test_hit_anchor(self):
+        steps = [{'i': i, 'alive': i < 100 or i >= 160, 'pre_deaths': int(i > 111), 'post_deaths': int(i >= 111)}
+                 for i in range(300)]
+        self.assertEqual(ol.hit_decisions(steps, 'hit'), [99])
+        self.assertEqual(ol.hit_decisions(steps, 'counter'), [111])
+        ph = ol.pre_hit_indices(steps, anchor='hit')
+        self.assertEqual((min(ph), max(ph)), (0, 99))
+
+    def test_configs(self):
+        self.assertEqual(ol.M13_CONFIG['hit_rule'], 'counter')
+        self.assertEqual(ol.M16_CONFIG['hit_rule'], 'alive_drop')
+        self.assertEqual(ol.M16_CONFIG['anchor'], 'hit')
 
 
 if __name__ == '__main__':

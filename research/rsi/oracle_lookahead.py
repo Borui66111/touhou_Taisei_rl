@@ -71,6 +71,23 @@ STUDENT = ('research/rsi/evidence/e8_dagger_finetune_20261129/e8_child_of_48600/
 M10_TEACHER_TRACES = 'research/rsi/evidence/m10_ppo_v2_tooling_20261129/s_rollouts'
 SELECT_SEED = 1313
 BUDGET_DECISIONS = 1_500_000      # preregistered hard stop for the whole M13 run (one candidate)
+# Hit rules. 'counter' = M13 as preregistered in T-20261128-85 (deaths counter / LOST; lags the hit by
+# the 12-frame deathbomb window, supervisor finding SV-1). 'alive_drop' = M16 fix (brief 2026-11-29-g):
+# first frame where the alive flag skill_state[0] drops, or the counter increases, or LOST.
+HIT_RULES = ('counter', 'alive_drop')
+ANCHORS = ('counter', 'hit')
+# Per-run configuration (oracle_config.json in the evidence dir). Absent file = the M13 run.
+M13_CONFIG = {'task': 'M13', 'preregistration': 'T-20261128-85', 'hit_rule': 'counter', 'anchor': 'counter',
+              'n_bench': 300, 'budget': 1_500_000, 'compare_to': None}
+M16_CONFIG = {'task': 'M16', 'preregistration': 'T-20261128-89', 'hit_rule': 'alive_drop', 'anchor': 'hit',
+              'n_bench': 100, 'budget': 450_000,
+              'compare_to': 'research/rsi/evidence/m13_oracle_lookahead_20261129'}
+CONFIGS = {'M13': M13_CONFIG, 'M16': M16_CONFIG}
+
+
+def load_config(out):
+    f = pathlib.Path(out) / 'oracle_config.json'
+    return json.loads(f.read_text()) if f.exists() else dict(M13_CONFIG)
 JOB_TIMEOUT_S = 2 * 3600          # strategy 4a: <= 2 h per job
 # Decision rule thresholds (brief -e / -f).
 MATERIAL, FINE, PRUNE_OK = 0.10, 0.03, 0.02
@@ -120,22 +137,38 @@ def pruned_label(scores, outcomes):
     return a, safe
 
 
-def pre_hit_indices(steps, window=PRE_HIT_WINDOW):
-    """Decision indices i with a death at decision j (post.deaths > pre.deaths), i <= j < i + window."""
-    hits = [r['i'] for r in steps if r['post_deaths'] > r['pre_deaths']]
+def hit_decisions(steps, anchor='counter'):
+    """'counter': decisions j with post.deaths > pre.deaths (M13). 'hit': the hit transition, i.e. j with
+    pre-step alive and post-step not alive; post-step alive of j is the pre-step alive of j + 1 (the last
+    decision, which has no successor, counts as a hit only if its counter rises while alive)."""
+    if anchor == 'counter':
+        return [r['i'] for r in steps if r['post_deaths'] > r['pre_deaths']]
+    if anchor != 'hit':
+        raise ValueError(anchor)
+    out = []
+    for k, r in enumerate(steps):
+        post_alive = steps[k + 1]['alive'] if k + 1 < len(steps) else not (r['post_deaths'] > r['pre_deaths'])
+        if r['alive'] and not post_alive:
+            out.append(r['i'])
+    return out
+
+
+def pre_hit_indices(steps, window=PRE_HIT_WINDOW, anchor='counter'):
+    """Decision indices i with a hit at decision j (see hit_decisions), i <= j < i + window."""
+    hits = hit_decisions(steps, anchor)
     out = set()
     for j in hits:
         out.update(range(max(0, j - window + 1), j + 1))
     return out
 
 
-def select_states(rollouts, rng_seed=SELECT_SEED):
+def select_states(rollouts, rng_seed=SELECT_SEED, anchor='counter', n_bench=N_BENCH):
     """rollouts: {seed: [step dicts]}. Deterministic selection (pure)."""
     rng = random.Random(rng_seed)
     vuln, pre = [], []
     for seed in sorted(rollouts):
         steps = rollouts[seed]
-        ph = pre_hit_indices(steps)
+        ph = pre_hit_indices(steps, anchor=anchor)
         for r in steps:
             if r['alive'] and not r['invulnerable']:
                 vuln.append((seed, r['i']))
@@ -152,7 +185,7 @@ def select_states(rollouts, rng_seed=SELECT_SEED):
     fid = rng.sample(range(len(audit)), N_FIDELITY)
     fidelity = [{'seed': audit[k]['seed'], 'i': audit[k]['i'], 'action': rng.randrange(18)} for k in sorted(fid)]
     allsteps = [(s, r['i']) for s in sorted(rollouts) for r in rollouts[s]]
-    bench = rng.sample(allsteps, N_BENCH)
+    bench = rng.sample(allsteps, n_bench)
     benchmark = [{'seed': s, 'i': i} for s, i in sorted(bench)]
     audit.sort(key=lambda d: (d['seed'], d['i']))
     return {'audit': audit, 'fidelity': fidelity, 'benchmark': benchmark,
@@ -231,7 +264,15 @@ def min_bullet_distance(obs):
     return best
 
 
-def continuation(env, obs, action, deaths0):
+def is_hit(obs, info, deaths0, hit_rule, status_lost):
+    if hit_rule not in HIT_RULES:
+        raise ValueError(hit_rule)
+    if obs['deaths'] > deaths0 or info['status'] == status_lost:
+        return True
+    return hit_rule == 'alive_drop' and not obs['skill_state'][0]
+
+
+def continuation(env, obs, action, deaths0, hit_rule='alive_drop'):
     """Hold `action` for K_HOLD frames, then follow the teacher up to HORIZON frames."""
     from native_rl.taisei_ffi import STATUS_RUNNING, STATUS_LOST
     from risk_aware_teacher import risk_aware_action
@@ -245,7 +286,7 @@ def continuation(env, obs, action, deaths0):
         d = min_bullet_distance(obs)
         if d is not None and (mind is None or d < mind):
             mind = d
-        if death_frame is None and (obs['deaths'] > deaths0 or info['status'] == STATUS_LOST):
+        if death_frame is None and is_hit(obs, info, deaths0, hit_rule, STATUS_LOST):
             death_frame = t
         if term or info['status'] != STATUS_RUNNING:
             break
@@ -255,7 +296,7 @@ def continuation(env, obs, action, deaths0):
             'digest_seq_sha256': hashlib.sha256(json.dumps(digests).encode()).hexdigest()}
 
 
-def fork_lookahead(env, obs, actions, max_conc):
+def fork_lookahead(env, obs, actions, max_conc, hit_rule='alive_drop'):
     """Fork one child per action; returns ({action: outcome}, child_cpu_s, wall_s)."""
     deaths0 = int(obs['deaths'])
     results, running, cpu, t0 = {}, {}, 0.0, time.time()
@@ -282,7 +323,7 @@ def fork_lookahead(env, obs, actions, max_conc):
                 code = 0
                 try:
                     os.close(r)
-                    out = continuation(env, obs, a, deaths0)
+                    out = continuation(env, obs, a, deaths0, hit_rule)
                     os.write(w, json.dumps(out).encode())
                 except BaseException as exc:  # noqa: BLE001
                     try:
@@ -370,7 +411,7 @@ def cmd_label(a):
             if [round(float(v), 4) for v in sc] != r['scores']:
                 raise RuntimeError(f'teacher scores differ from pass 1 at {i}')
         if i in audit:
-            res, cpu, wall = fork_lookahead(env, obs, list(range(18)), conc)
+            res, cpu, wall = fork_lookahead(env, obs, list(range(18)), conc, a.hit_rule)
             frames += sum(v['frames'] for v in res.values())
             out_audit.append({'seed': a.seed, 'i': i, 'stratum': audit[i]['stratum'],
                               'in_pre_hit_window': audit[i]['in_pre_hit_window'], 'scores': r['scores'],
@@ -381,7 +422,7 @@ def cmd_label(a):
             t0, c0 = time.time(), time.process_time()
             sc = r['scores']
             if is_danger(sc):
-                res, cpu, _ = fork_lookahead(env, obs, prune_candidates(sc), conc)
+                res, cpu, _ = fork_lookahead(env, obs, prune_candidates(sc), conc, a.hit_rule)
                 lab, _ = oracle_label(sc, res)
                 fr = sum(v['frames'] for v in res.values())
             else:
@@ -406,7 +447,7 @@ def cmd_fidelity(a):
     steps = read_gz(a.rollout)
     env = make_env(a)
     obs = replay_to(env, a.seed, steps, a.index)
-    out = continuation(env, obs, a.action, int(obs['deaths']))
+    out = continuation(env, obs, a.action, int(obs['deaths']), a.hit_rule)
     out.update({'seed': a.seed, 'i': a.index, 'action': a.action, 'prefix_decisions': a.index})
     with open(a.out, 'x', encoding='utf-8') as f:
         f.write(json.dumps(out))
@@ -481,7 +522,10 @@ def cmd_run(a):
     base = [sys.executable, __file__]
     lib = ['--library', a.library] + (['--resource-path', a.resource_path] if a.resource_path else [])
     nproc = os.cpu_count() or 1
-    meta = {'provenance': provenance(a), 'jobs': [], 'nproc': nproc,
+    cfg = dict(CONFIGS[a.task])
+    (out / 'oracle_config.json').write_text(json.dumps(cfg, indent=1, sort_keys=True))
+    hr = ['--hit-rule', cfg['hit_rule']]
+    meta = {'provenance': provenance(a), 'jobs': [], 'nproc': nproc, 'oracle_config': cfg,
             'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
     try:
         run_jobs([(f'rollout_{s}', base + ['rollout', '--seed', str(s), '--out', str(out / f'rollouts/{s}.steps.jsonl.gz'),
@@ -489,11 +533,17 @@ def cmd_run(a):
                   for s in TRAIN_SEEDS], nproc, meta)
         rollouts = {s: read_gz(out / f'rollouts/{s}.steps.jsonl.gz') for s in TRAIN_SEEDS}
         pass1 = sum(len(v) for v in rollouts.values())
-        worst = pass1 * 2 + N_AUDIT * 18 * HORIZON + N_BENCH * 9 * HORIZON + N_FIDELITY * (10_000 + HORIZON)
-        meta['budget_check'] = {'pass1_decisions': pass1, 'worst_case_total': worst, 'budget': BUDGET_DECISIONS}
-        if worst > BUDGET_DECISIONS:
+        if cfg.get('compare_to'):
+            ref = {s: read_gz(ROOT / cfg['compare_to'] / f'rollouts/{s}.steps.jsonl.gz') for s in TRAIN_SEEDS}
+            if ref != rollouts:
+                raise RuntimeError('pass-1 rollouts do not reproduce the reference run')
+            meta['pass1_identical_to_reference'] = True
+        sel = select_states(rollouts, anchor=cfg['anchor'], n_bench=cfg['n_bench'])
+        worst = (pass1 * 2 + N_AUDIT * 18 * HORIZON + cfg['n_bench'] * 9 * HORIZON
+                 + sum(f['i'] + HORIZON for f in sel['fidelity']))
+        meta['budget_check'] = {'pass1_decisions': pass1, 'worst_case_total': worst, 'budget': cfg['budget']}
+        if worst > cfg['budget']:
             raise RuntimeError(f'worst-case decisions {worst} exceed the preregistered budget')
-        sel = select_states(rollouts)
         (out / 'selection.json').write_text(json.dumps(sel, indent=1, sort_keys=True))
         # label: one process per seed; children concurrency shares the cores
         conc = max(1, nproc // 2) if nproc >= 4 else nproc
@@ -502,12 +552,12 @@ def cmd_run(a):
                                         '--selection', str(out / 'selection.json'), '--max-conc', str(conc),
                                         '--out', str(out / f'labels/{s}.audit.jsonl.gz'),
                                         '--bench-out', str(out / f'labels/{s}.bench.jsonl.gz'),
-                                        '--meta-out', str(out / f'labels/{s}.meta.json')] + lib)
+                                        '--meta-out', str(out / f'labels/{s}.meta.json')] + lib + hr)
                   for s in TRAIN_SEEDS], lab_par, meta, extra_env=label_env(a))
         run_jobs([(f'fidelity_{f["seed"]}_{f["i"]}_{f["action"]}',
                    base + ['fidelity', '--seed', str(f['seed']), '--index', str(f['i']), '--action', str(f['action']),
                            '--rollout', str(out / f'rollouts/{f["seed"]}.steps.jsonl.gz'),
-                           '--out', str(out / f'fidelity/{f["seed"]}_{f["i"]}_{f["action"]}.json')] + lib)
+                           '--out', str(out / f'fidelity/{f["seed"]}_{f["i"]}_{f["action"]}.json')] + lib + hr)
                   for f in sel['fidelity']], nproc, meta)
         meta['status'] = 'completed'
     except Exception as exc:  # noqa: BLE001
@@ -525,7 +575,8 @@ def fidelity_jobs(a, out, sel, lib):
     return [(f'fidelity_{f["seed"]}_{f["i"]}_{f["action"]}',
              base + ['fidelity', '--seed', str(f['seed']), '--index', str(f['i']), '--action', str(f['action']),
                      '--rollout', str(out / f'rollouts/{f["seed"]}.steps.jsonl.gz'),
-                     '--out', str(out / f'fidelity/{f["seed"]}_{f["i"]}_{f["action"]}.json')] + lib)
+                     '--out', str(out / f'fidelity/{f["seed"]}_{f["i"]}_{f["action"]}.json')] + lib
+                    + ['--hit-rule', load_config(out)['hit_rule']])
             for f in sel['fidelity']]
 
 
@@ -558,13 +609,14 @@ def cmd_fidelity_stage(a):
     finalize(out)
 
 
-def hindsight_teacher():
+def hindsight_teacher(anchor='counter'):
     """Share of M10 teacher labels (seeds 47000-47003) within 120 decisions before a teacher death."""
     tot = vul = tot_ph = vul_ph = deaths = 0
     for s in TRAIN_SEEDS:
         rows = read_gz(ROOT / M10_TEACHER_TRACES / f'teacher_{s}.trace.jsonl.gz')
-        steps = [{'i': k, 'pre_deaths': r['pre']['deaths'], 'post_deaths': r['post']['deaths']} for k, r in enumerate(rows)]
-        ph = pre_hit_indices(steps)
+        steps = [{'i': k, 'pre_deaths': r['pre']['deaths'], 'post_deaths': r['post']['deaths'],
+                  'alive': bool(r['pre']['alive'])} for k, r in enumerate(rows)]
+        ph = pre_hit_indices(steps, anchor=anchor)
         deaths += sum(r['post_deaths'] > r['pre_deaths'] for r in steps)
         for k, r in enumerate(rows):
             v = r['pre']['alive'] and not r['pre']['invulnerable']
@@ -572,17 +624,64 @@ def hindsight_teacher():
             vul += v
             tot_ph += k in ph
             vul_ph += v and k in ph
-    return {'source': M10_TEACHER_TRACES, 'episodes': len(TRAIN_SEEDS), 'decisions': tot, 'teacher_deaths': deaths,
+    return {'source': M10_TEACHER_TRACES, **({'anchor': anchor} if anchor != 'counter' else {}),
+            'episodes': len(TRAIN_SEEDS), 'decisions': tot, 'teacher_deaths': deaths,
             'share_within_120_before_death': rate(tot_ph, tot), 'vulnerable_decisions': vul,
             'vulnerable_share_within_120_before_death': rate(vul_ph, vul)}
+
+
+def compare_with(out, cfg, rollouts, states):
+    """M16 vs M13: pass-1 identity, audit overlap, per-(state, action) outcome flips, before/after rates."""
+    ref = ROOT / cfg['compare_to']
+    ref_roll = {s: read_gz(ref / f'rollouts/{s}.steps.jsonl.gz') for s in TRAIN_SEEDS}
+    ref_res = json.loads((ref / 'result.json').read_text())
+    ref_out = {(r['seed'], r['i']): {int(k): v for k, v in r['outcomes'].items()}
+               for s in TRAIN_SEEDS for r in read_gz(ref / f'labels/{s}.audit.jsonl.gz')}
+    ref_states = {(x['seed'], x['i']): x for x in read_gz(ref / 'oracle_labels.jsonl.gz')}
+    new_out = {(r['seed'], r['i']): {int(k): v for k, v in r['outcomes'].items()}
+               for s in TRAIN_SEEDS for r in read_gz(pathlib.Path(out) / f'labels/{s}.audit.jsonl.gz')}
+    overlap = sorted(set(ref_out) & set(new_out))
+    flips_sf, flips_fs, new_df, shift, digest_same, safe_delta, label_changed = 0, 0, {}, {}, 0, [], 0
+    by_new = {(x['seed'], x['i']): x for x in states}
+    for key in overlap:
+        for a in range(18):
+            o, n = ref_out[key][a], new_out[key][a]
+            digest_same += o['digest_seq_sha256'] == n['digest_seq_sha256']
+            if o['alive'] and not n['alive']:
+                flips_sf += 1
+                new_df[str(n['death_frame'])] = new_df.get(str(n['death_frame']), 0) + 1
+            if not o['alive'] and n['alive']:
+                flips_fs += 1
+            if not o['alive'] and not n['alive'] and o['death_frame'] and n['death_frame']:
+                d = str(o['death_frame'] - n['death_frame'])
+                shift[d] = shift.get(d, 0) + 1
+        safe_delta.append(len(by_new[key]['safe']) - len(ref_states[key]['safe']))
+        label_changed += by_new[key]['oracle'] != ref_states[key]['oracle']
+    bins = {'<=48': sum(v for k, v in new_df.items() if k != 'None' and int(k) <= 48),
+            '49-60': sum(v for k, v in new_df.items() if k != 'None' and int(k) >= 49)}
+    return {'reference': cfg['compare_to'], 'pass1_identical_to_reference': ref_roll == rollouts,
+            'audit_overlap_states': len(overlap),
+            'pre_hit_stratum_overlap': sum(1 for x in states if x['stratum'] == 'pre_hit'
+                                           and (x['seed'], x['i']) in ref_states
+                                           and ref_states[(x['seed'], x['i'])]['stratum'] == 'pre_hit'),
+            'outcomes_compared': 18 * len(overlap), 'continuation_digest_sequences_identical': digest_same,
+            'flips_safe_to_fatal': flips_sf, 'flips_fatal_to_safe': flips_fs,
+            'flip_new_death_frame_histogram': dict(sorted(new_df.items(), key=lambda kv: int(kv[0]))),
+            'flip_new_death_frame_bins': bins, 'fatal_both_death_frame_shift_histogram': shift,
+            'mean_safe_set_size_change_on_overlap': rate(sum(safe_delta), len(safe_delta)),
+            'oracle_label_changed_on_overlap': label_changed,
+            'm13_teacher_label_quality': ref_res['teacher_label_quality'],
+            'm13_student_label_quality': ref_res['student_label_quality'],
+            'm13_decision_rule': ref_res['decision_rule']}
 
 
 def finalize(out, write=True):
     out = pathlib.Path(out)
     rollouts = {s: read_gz(out / f'rollouts/{s}.steps.jsonl.gz') for s in TRAIN_SEEDS}
     reports = {s: read_gz(out / f'rollouts/{s}.report.jsonl.gz')[0] for s in TRAIN_SEEDS}
+    cfg = load_config(out)
     sel = json.loads((out / 'selection.json').read_text())
-    if select_states(rollouts) != sel:
+    if select_states(rollouts, anchor=cfg['anchor'], n_bench=cfg['n_bench']) != sel:
         raise RuntimeError('selection.json does not reproduce')
     audit = [r for s in TRAIN_SEEDS for r in read_gz(out / f'labels/{s}.audit.jsonl.gz')]
     bench = [r for s in TRAIN_SEEDS for r in read_gz(out / f'labels/{s}.bench.jsonl.gz')]
@@ -665,7 +764,8 @@ def finalize(out, write=True):
         decisions['total_including_failed_attempt_upper_bound'] = (decisions['total'] + failed['fidelity_decisions_written']
                                                                    + failed['killed_in_flight_upper_bound_decisions'])
     result = {
-        'task': TASK_ID, 'preregistration': PREREGISTRATION,
+        'task': cfg['task'], 'preregistration': cfg['preregistration'],
+        **({'oracle_config': cfg} if (out / 'oracle_config.json').exists() else {}),
         'config': {'K_hold': K_HOLD, 'H': HORIZON, 'pre_hit_window': PRE_HIT_WINDOW, 'danger_max_score': DANGER_MAX_SCORE,
                    'prune_top': PRUNE_TOP, 'stay_action': STAY, 'train_seeds': TRAIN_SEEDS, 'task': TASK,
                    'student': STUDENT[0], 'student_sha256': STUDENT[1], 'select_seed': SELECT_SEED},
@@ -678,7 +778,9 @@ def finalize(out, write=True):
         'teacher_label_quality': teacher_q, 'student_label_quality': student_q, 'stay_and_agreement': stays,
         'empty_safe_set_states': sum(not s['safe'] for s in states),
         'mean_safe_set_size': rate(sum(len(s['safe']) for s in states), len(states)),
-        'hindsight_teacher_labels': hindsight_teacher(),
+        'hindsight_teacher_labels': hindsight_teacher(cfg['anchor']),
+        **({'hindsight_teacher_labels_counter_anchor': hindsight_teacher('counter'),
+            'comparison_with_m13': compare_with(out, cfg, rollouts, states)} if cfg.get('compare_to') else {}),
         'pruned_vs_full': {'audit_states': len(states), 'disagreements': disagree,
                            'disagreement_rate': rate(disagree, len(states)),
                            'danger_states_in_audit': sum(s['danger'] for s in states),
@@ -708,7 +810,7 @@ def dataset_card(states, rollouts, result):
         sc = sorted((v for v in next(r['scores'] for r in rollouts[s['seed']] if r['i'] == s['i'])), reverse=True)
         near += (sc[0] - sc[1]) < 1
     return {
-        'name': 'm13_oracle_audit_labels', 'file': 'oracle_labels.jsonl.gz', 'task': TASK_ID,
+        'name': f"{result['task'].lower()}_oracle_audit_labels", 'file': 'oracle_labels.jsonl.gz', 'task': result['task'],
         'source_policy': 'E8 child-48600 (state distribution); labels: simulator lookahead oracle '
                          f'(K={K_HOLD} hold + teacher to H={HORIZON}); teacher = risk_aware_teacher E2',
         'source_checkpoint_sha256': STUDENT[1],
@@ -760,15 +862,18 @@ def main(argv=None):
         p.add_argument('--resource-path')
     p = sp.add_parser('run'); lib(p); p.add_argument('--out-dir', required=True)
     p.add_argument('--nothreads-shim', required=True, help='built research/rsi/oracle_nothreads.c (.so)')
+    p.add_argument('--task', choices=sorted(CONFIGS), required=True)
     p = sp.add_parser('rollout'); lib(p); p.add_argument('--seed', type=int, required=True)
     p.add_argument('--out', required=True); p.add_argument('--report-out', required=True)
     p = sp.add_parser('label'); lib(p); p.add_argument('--seed', type=int, required=True)
     p.add_argument('--rollout', required=True); p.add_argument('--selection', required=True)
     p.add_argument('--max-conc', type=int, default=os.cpu_count() or 1)
     p.add_argument('--out', required=True); p.add_argument('--bench-out', required=True); p.add_argument('--meta-out', required=True)
+    p.add_argument('--hit-rule', choices=HIT_RULES, required=True)
     p = sp.add_parser('fidelity'); lib(p); p.add_argument('--seed', type=int, required=True)
     p.add_argument('--index', type=int, required=True); p.add_argument('--action', type=int, required=True)
     p.add_argument('--rollout', required=True); p.add_argument('--out', required=True)
+    p.add_argument('--hit-rule', choices=HIT_RULES, required=True)
     p = sp.add_parser('fidelity-stage'); lib(p); p.add_argument('--out-dir', required=True)
     p.add_argument('--nothreads-shim', required=True)
     p = sp.add_parser('finalize'); p.add_argument('--out-dir', required=True)
