@@ -51,10 +51,18 @@ class EnvConfig:
     shaping_gamma: float = 0.999        # must equal the learner's gamma
     stay_penalty: float = -0.5
     stay_regret_threshold: float = 5.0  # M2 high-regret threshold
+    # Stay-term definition (M28 / v2.2). 'command' = v2.0/v2.1 (keyed on the stay command move % 9 == 0;
+    # unchanged). 'displacement' = v2.2: keyed on the realised net player displacement over the last
+    # stay_window_frames frames (incl. this step) being < stay_min_displacement_px, with the regret
+    # rule evaluated for the stay action (scores[0]) regardless of the command.
+    stay_rule: str = 'command'
+    stay_window_frames: int = 16
+    stay_min_displacement_px: float = 5.625  # Reimu unfocused speed, src/plrmodes/reimu.c:39-41
 
 REWARD_V2_FIELDS = ('reward_version', 'reward_scale', 'v2_death_penalty', 'v2_bomb_cost',
                     'shaping_weight', 'shaping_scale', 'shaping_gamma', 'stay_penalty',
-                    'stay_regret_threshold')
+                    'stay_regret_threshold', 'stay_rule', 'stay_window_frames',
+                    'stay_min_displacement_px')
 REWARD_V2_DEFAULTS = {k: EnvConfig.__dataclass_fields__[k].default for k in REWARD_V2_FIELDS}
 
 # Named reward presets (QA-3). The dataclass defaults above are v2.0 (shaping inert at w = 1, stay -0.5:
@@ -63,7 +71,15 @@ REWARD_V2_DEFAULTS = {k: EnvConfig.__dataclass_fields__[k].default for k in REWA
 REWARD_PRESETS = {
     'v2.1': dict(reward_version='v2', shaping_scale=29.4489, shaping_weight=250.0, shaping_gamma=0.999,
                  stay_penalty=-3.0),
+    # v2.2 (brief 2026-11-30 M28): v2.1 field for field except the stay term, which is keyed on the
+    # realised net displacement over W = 16 frames < d = 5.625 px (Reimu's unfocused per-frame speed:
+    # src/plrmodes/reimu.c:39-41 PLR_PROP_SPEED 5.625 unfocused / 2.5 focused; src/player.c:1350-1351
+    # normalises the input direction, src/player.c:171-179 scales it by PLR_PROP_SPEED and clamps).
+    'v2.2': dict(reward_version='v2', shaping_scale=29.4489, shaping_weight=250.0, shaping_gamma=0.999,
+                 stay_penalty=-3.0, stay_rule='displacement', stay_window_frames=16,
+                 stay_min_displacement_px=5.625),
 }
+STAY_RULES = ('command', 'displacement')
 
 
 def reward_v1(cfg, *, survival_reward, graze_delta, boss_damage, death_delta, won, lost):
@@ -102,7 +118,7 @@ def is_vulnerable_alive(obs):
 
 def reward_v2_components(cfg, *, survival_reward, graze_delta, boss_damage, death_delta,
                          bombs_used_delta, won, terminated, move, pre_obs, pre_scores,
-                         post_scores):
+                         post_scores, net_displacement=None):
     """Per-step reward v2 components in alive-frame units (unscaled). Pure; tested.
 
     Phi of a terminal (WON/LOST) successor is 0, so the shaping telescopes to -Phi(s_0)
@@ -111,9 +127,18 @@ def reward_v2_components(cfg, *, survival_reward, graze_delta, boss_damage, deat
     phi_next = (0.0 if terminated or not post_scores else
                 shaping_potential(post_scores, cfg.shaping_weight, cfg.shaping_scale))
     stay = 0.0
-    if (move % 9 == 0 and pre_scores and is_vulnerable_alive(pre_obs)
-            and max(pre_scores) - pre_scores[move] > cfg.stay_regret_threshold):
-        stay = float(cfg.stay_penalty)
+    rule = getattr(cfg, 'stay_rule', 'command')
+    if rule == 'command':
+        if (move % 9 == 0 and pre_scores and is_vulnerable_alive(pre_obs)
+                and max(pre_scores) - pre_scores[move] > cfg.stay_regret_threshold):
+            stay = float(cfg.stay_penalty)
+    elif rule == 'displacement':
+        if (net_displacement is not None and pre_scores and is_vulnerable_alive(pre_obs)
+                and max(pre_scores) - pre_scores[0] > cfg.stay_regret_threshold
+                and net_displacement < cfg.stay_min_displacement_px):
+            stay = float(cfg.stay_penalty)
+    else:
+        raise ValueError(f'unknown stay_rule {rule!r}')
     comp = {
         'survival': float(survival_reward),
         'death': float(cfg.v2_death_penalty) * max(0, int(death_delta)),
@@ -129,7 +154,36 @@ def reward_v2_components(cfg, *, survival_reward, graze_delta, boss_damage, deat
     comp['phi_next'] = phi_next
     comp['reward_scale'] = float(cfg.reward_scale)
     comp['total'] = comp['total_unscaled'] * float(cfg.reward_scale)
+    if rule == 'displacement':   # report-only telemetry (counts; summed per rollout by torch_ppo)
+        comp['tele_v22_stay_fired'] = 1.0 if stay else 0.0
+        comp['tele_v22_window_full'] = 0.0 if net_displacement is None else 1.0
+        comp['tele_v21_stay_would_fire'] = 1.0 if (
+            move % 9 == 0 and pre_scores and is_vulnerable_alive(pre_obs)
+            and max(pre_scores) - pre_scores[move] > cfg.stay_regret_threshold) else 0.0
     return comp
+
+
+def window_net_displacement(history, post_pos, window):
+    """history: pre-step player positions (px) of the consecutive alive steps since the last
+    reset/respawn, newest last, already including this step's pre-step position. Returns the net
+    displacement |post_pos - pre-step position W-1 steps ago| covering exactly `window` frames, or
+    None while fewer than `window` steps are available (the v2.2 term cannot fire then)."""
+    if len(history) < window:
+        return None
+    x0, y0 = history[-window]
+    return math.hypot(post_pos[0] - x0, post_pos[1] - y0)
+
+
+def update_stay_window(history, pre_alive, pre_pos, post_pos, window):
+    """In-place v2.2 window update for one step; returns the net displacement (or None). The window
+    resets on death/respawn: a step whose pre-step state is not alive clears it, so only consecutive
+    pre-step-alive steps count; it keeps at most `window` pre-step positions."""
+    if not pre_alive:
+        history.clear()
+        return None
+    history.append(pre_pos)
+    del history[:-int(window)]
+    return window_net_displacement(history, post_pos, window)
 
 class TaiseiEnv:
     def __init__(self, cfg: EnvConfig, native=None, score_fn=None):
@@ -138,6 +192,11 @@ class TaiseiEnv:
         if cfg.reward_version == 'v2':
             if cfg.frames_per_action != 1:
                 raise ValueError('reward v2 requires one-frame actions')
+            if cfg.stay_rule not in STAY_RULES:
+                raise ValueError(f'stay_rule must be one of {STAY_RULES}')
+            if cfg.stay_rule == 'displacement' and not (int(cfg.stay_window_frames) >= 1
+                                                        and float(cfg.stay_min_displacement_px) > 0):
+                raise ValueError('displacement stay rule needs stay_window_frames >= 1 and d > 0')
             if cfg.shaping_weight and not (cfg.shaping_scale and cfg.shaping_scale > 0):
                 raise ValueError('reward v2 shaping needs shaping_scale S > 0 (fixed in M10 evidence)')
         if cfg.frames_per_action < 1 or cfg.max_frames < 1:
@@ -152,6 +211,7 @@ class TaiseiEnv:
         self._score_fn = score_fn
         self._obs = None
         self._scores = None
+        self._pos_hist = []   # v2.2 only: pre-step positions of consecutive alive steps
 
     def _risk_scores(self, obs):
         if self._score_fn is None:
@@ -228,6 +288,7 @@ class TaiseiEnv:
         if self.cfg.reward_version == 'v2':
             self._obs = obs
             self._scores = self._risk_scores(obs)
+            self._pos_hist = []
         return obs,{"seed":seed,"stage_id":self.cfg.stage_id}
 
     def step(self, action):
@@ -297,12 +358,20 @@ class TaiseiEnv:
         reward_components=None
         if self.cfg.reward_version == 'v2':
             post_scores = self._risk_scores(obs)
+            net_displacement = None
+            if self.cfg.stay_rule == 'displacement':
+                net_displacement = update_stay_window(
+                    self._pos_hist, bool(player_before.alive),
+                    (float(player_before.position.x), float(player_before.position.y)),
+                    (float(player_after.position.x), float(player_after.position.y)),
+                    int(self.cfg.stay_window_frames))
             reward_components = reward_v2_components(self.cfg,
                 survival_reward=survival_reward, graze_delta=int(st.graze)-int(before.graze),
                 boss_damage=float(st.boss.recent_damage),
                 death_delta=int(st.deaths)-int(before.deaths), bombs_used_delta=bombs_used_delta,
                 won=st.episode_status==STATUS_WON, terminated=terminated, move=int(move),
-                pre_obs=self._obs, pre_scores=self._scores, post_scores=post_scores)
+                pre_obs=self._obs, pre_scores=self._scores, post_scores=post_scores,
+                net_displacement=net_displacement)
             reward = reward_components['total']
             self._obs, self._scores = obs, post_scores
         info={"frames":self.elapsed,"survival_reward":float(survival_reward),
