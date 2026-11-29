@@ -106,6 +106,9 @@ on:
       - "research/rsi/m19_oracle_horizon.py"
       - "research/rsi/test_m19_oracle_horizon.py"
       - "research/rsi/evidence/m19_oracle_horizon_20261129/**"
+      - "research/rsi/m25_best_of_continuation.py"
+      - "research/rsi/test_m25_best_of_continuation.py"
+      - "research/rsi/evidence/m25_best_of_continuation_20261130/**"
       - "research/rsi/e10_soft_target.py"
       - "research/rsi/test_e10_soft_target.py"
       - "research/rsi/evidence/e10_soft_target_20261129/**"
@@ -181,6 +184,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_e13_oracle_relabel.py' -v
           python -m unittest discover -s research/rsi -p 'test_e15_ppo_action_repeat.py' -v
           python -m unittest discover -s research/rsi -p 'test_m19_oracle_horizon.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m25_best_of_continuation.py' -v
           python -m unittest discover -s research/rsi -p 'test_e16_w1_fixed.py' -v
           python -m unittest discover -s research/rsi -p 'test_e17_ppo_aux_oracle.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
