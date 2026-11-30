@@ -177,6 +177,9 @@ on:
       - "research/rsi/m47_clear_swap_render.py"
       - "research/rsi/test_m47_clear_swap_render.py"
       - "research/rsi/evidence/m47_clear_swap_render_20261130/**"
+      - "research/rsi/m48_velocity_audit.py"
+      - "research/rsi/test_m48_velocity_audit.py"
+      - "research/rsi/evidence/m48_velocity_audit_20261130/**"
       - "research/rsi/m5_frame_probe.c"
       - "my_test/tests/test_train_live_contract.py"
       - ".github/workflows/rsi-research-validation.yml"
@@ -262,6 +265,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m42_e22a_mask_on.py' -v
           python -m unittest discover -s research/rsi -p 'test_m46_clear_render.py' -v
           python -m unittest discover -s research/rsi -p 'test_m47_clear_swap_render.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m48_velocity_audit.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
           python -m unittest discover -s research/rsi -p 'test_human_demo_convert.py' -v
