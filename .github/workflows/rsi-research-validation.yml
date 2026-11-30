@@ -190,6 +190,9 @@ on:
       - "research/rsi/m49_teacher_v31.py"
       - "research/rsi/test_m49_teacher_v31.py"
       - "research/rsi/test_m50_tskill3_v11.py"
+      - "research/rsi/test_m52_tskill3_ablation.py"
+      - "research/rsi/m52_tskill3_ablation.py"
+      - "research/rsi/evidence/m52_tskill3_ablation_20261201/**"
       - "research/rsi/m50_tskill3_v11_validate.py"
       - "research/rsi/e21_budget_scaling.py"
       - "research/rsi/test_e21_budget_scaling.py"
@@ -315,6 +318,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_e22c_tskill3_dagger.py' -v
           python -m unittest discover -s research/rsi -p 'test_m49_teacher_v31.py' -v
           python -m unittest discover -s research/rsi -p 'test_m50_tskill3_v11.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m52_tskill3_ablation.py' -v
           python -m unittest discover -s research/rsi -p 'test_e21_budget_scaling.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |
