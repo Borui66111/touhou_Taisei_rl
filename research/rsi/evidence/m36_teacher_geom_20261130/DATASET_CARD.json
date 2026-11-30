@@ -1,0 +1,135 @@
+{
+ "continuation_checkpoint_sha256": "cec33e9371c24ba301898c7c2157e6e74a727acc5f3010239a4a4eac9c9674cd",
+ "empty_safe_set": 1,
+ "episodes": 4,
+ "file": "oracle_labels_teacher_variants.jsonl.gz (rows with set = B)",
+ "game_seeds": {
+  "dev_eval_used": [],
+  "sealed_used": [],
+  "train": [
+   47004,
+   47005,
+   47006,
+   47007
+  ]
+ },
+ "known_defects": [
+  "Stratified sample (100 pre-hit + 100 uniform): rates are not population rates.",
+  "\"Safe\" = some continuation in {E2 teacher, one student} survives; safe sets are lower bounds of true survivability. \"Fatal\" is not proven fatal.",
+  "Horizon 120 frames: deaths later than 120 frames are not seen.",
+  "\"Teacher oracle-fatal\" means the teacher's action held for K_HOLD = 8 frames, then the teacher policy, not the teacher's own per-frame policy; a fatal label may die after the hold (QA-4). See qa4_hold_split and k0_teacher_policy_reference in M19 result.json.",
+  "Pre-hit windows are anchored on hits of the E2 teacher (the pass-1 policy), unlike set A (E8 child-48600).",
+  "The geometry teacher extrapolates bullets linearly at their current angle (no curving / accelerating bullets)."
+ ],
+ "label_histograms": {
+  "e2": [
+   102,
+   2,
+   0,
+   4,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   5,
+   26,
+   20,
+   10,
+   2,
+   10,
+   17
+  ],
+  "m0": [
+   113,
+   2,
+   0,
+   2,
+   14,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   24,
+   21,
+   12,
+   3,
+   1,
+   7
+  ],
+  "m3": [
+   113,
+   2,
+   0,
+   3,
+   14,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   23,
+   21,
+   13,
+   3,
+   1,
+   7
+  ],
+  "m6": [
+   111,
+   2,
+   0,
+   4,
+   13,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   23,
+   22,
+   15,
+   2,
+   1,
+   7
+  ]
+ },
+ "labels": "teacher-variant labels e2 / m0 / m3 / m6 (first maximum of 18 scores); oracle: M25_BESTOF_H120 (K = 8 hold, H = 120, best of {E2 teacher, E13 ORACLE-48500 student}), both continuations x 18 actions",
+ "name": "m36_set_b_teacher_variant_labels",
+ "oracle_fatal_label_rate": {
+  "e2": 0.12562814070351758,
+  "m0": 0.11557788944723618,
+  "m3": 0.12562814070351758,
+  "m6": 0.1306532663316583
+ },
+ "oracle_fatal_label_rate_pre_hit": {
+  "e2": 0.24242424242424243,
+  "m0": 0.2222222222222222,
+  "m3": 0.24242424242424243,
+  "m6": 0.25252525252525254
+ },
+ "preregistration": "T-20261128-132",
+ "share_within_120_decisions_before_a_hit_of_the_labelling_policy": 0.51,
+ "source_policy": "E2 risk teacher (pass-1 state distribution, unmasked, skill NONE)",
+ "states": 200,
+ "stay_share": {
+  "e2": 0.51,
+  "m0": 0.565,
+  "m3": 0.565,
+  "m6": 0.555
+ },
+ "strata": {
+  "pre_hit": 100,
+  "uniform": 100
+ },
+ "task": "M36"
+}

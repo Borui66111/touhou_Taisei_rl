@@ -74,6 +74,7 @@ N_FID_EACH = 4                                   # teacher / student / k0_m3 con
 N_FID_B = 6                                      # post-run set-B fork-vs-fresh pairs (2 teacher, 2 student, 2 k0_m3)
 N_IDENTITY_STATES, IDENTITY_SEED = 2, 3638       # precheck: fork outcomes == committed M19 / M25 outcomes
 HARD_STOP = 1_500_000
+ATTEMPT1_BOUND = 50_000          # failed attempt 1 (double-rounding bug in the E2 score check, aborted after 5.2 s): upper bound charged
 SUPPORT_RATIO, UNIFORM_SLACK = 0.75, 0.02
 FID_KEYS = m33.FID_KEYS
 MAX_EPISODE = ol.TASK['max_frames']
@@ -219,7 +220,9 @@ def fork_spec(env, obs, spec, student):
 
 def state_scores(env, obs):
     sc = {v: variant_scores(env, obs, v) for v in VARIANTS}
-    return {'scores': {v: [round(x, 6) for x in sc[v]] for v in VARIANTS}, 'labels': {v: label_of(sc[v]) for v in VARIANTS}}
+    e2_check = [round(x, 4) for x in sc['e2']]   # pass-1 rounding applied to the UNROUNDED scores (attempt-1 fix)
+    return {'scores': {v: [round(x, 6) for x in sc[v]] for v in VARIANTS}, 'labels': {v: label_of(sc[v]) for v in VARIANTS},
+            '_e2_check': e2_check}
 
 
 # ------------------------------------------------------------------ child modes
@@ -236,7 +239,7 @@ def cmd_label_a(a):
         i = r['i']
         if i in audit:
             ss = state_scores(env, obs)
-            if [round(x, 4) for x in ss['scores']['e2']] != r['scores'] or ss['labels']['e2'] != audit[i]['teacher']:
+            if ss.pop('_e2_check') != r['scores'] or ss['labels']['e2'] != audit[i]['teacher']:
                 raise RuntimeError(f'E2 scores/label differ from M16 pass 1 at {i}')
             k0 = {}
             for v in ('m0', 'm3', 'm6'):
@@ -297,7 +300,7 @@ def cmd_label_b(a):
         i = r['i']
         if i in sel:
             ss = state_scores(env, obs)
-            if [round(x, 4) for x in ss['scores']['e2']] != r['scores']:
+            if ss.pop('_e2_check') != r['scores']:
                 raise RuntimeError(f'E2 scores differ from pass 1 at {i}')
             outcomes = {}
             for act in range(18):
@@ -488,6 +491,7 @@ def cmd_run(a):
     lib = _lib(a)
     n_a_replay = sum(len(_steps_for('A', s)) for s in SEEDS_A)
     wc = worst_case(n_a_replay, fid_prefix=pre['decisions'])
+    wc['failed_attempt1_upper_bound'] = ATTEMPT1_BOUND
     meta = {'provenance': provenance(a), 'jobs': [], 'nproc': nproc, 'worst_case': wc,
             'worst_case_total': sum(wc.values()), 'hard_stop': HARD_STOP,
             'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
@@ -645,7 +649,8 @@ def finalize(out, write=True):
                  'set_b_lookahead_and_k0': sum(m['lookahead_frames'] for m in meta_b.values()),
                  'dev_reference_m3': sum(d['frames'] for d in devref),
                  'set_b_fidelity_fresh': fid_b_dec,
-                 'precheck_before_prereg': pre['decisions']}
+                 'precheck_before_prereg': pre['decisions'],
+                 'failed_attempt1_upper_bound': ATTEMPT1_BOUND}
     decisions['total'] = sum(decisions.values())
     valid_parts['within_hard_stop'] = decisions['total'] <= HARD_STOP
     valid = all(valid_parts.values())
