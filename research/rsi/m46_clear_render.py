@@ -369,6 +369,54 @@ def recompute(evidence_dir):
             'render_mapping': {k: mc[k] for k in MAPPING_KEYS}}
 
 
+def cmd_finalize(a):
+    """Aggregate committed outputs into result.json (pure; written after the preregistration, before the
+    render outputs existed; acceptance rules as preregistered)."""
+    d = pathlib.Path(a.evidence_dir)
+    cmpj = json.loads((d / 'resim' / '42160.compare.json').read_text())
+    vc = json.loads((d / 'verify' / 'verify_committed.json').read_text())
+    vt = json.loads((d / 'verify' / 'verify_tampered.json').read_text())
+    tp = json.loads((d / 'verify' / 'tamper.json').read_text())
+    vr = json.loads((d / 'verify' / 'verify_resim_report_only.json').read_text())
+    rc = json.loads((d / 'render' / 'render_check.json').read_text())
+    meta = json.loads((d / 'render' / 'render_meta.json').read_text())
+    tamper_desyncs = vt['returncode'] != 0 or bool(vt['desync_lines'])
+    mapping = {k: rc[k] for k in MAPPING_KEYS if k in rc}
+    res = {'task': 'M46', 'episode': COMMITTED, 'seed': SEED,
+           'pipeline_identity': {k: cmpj[k] for k in ('pass', 'row_mismatches', 'movement_action_mismatches',
+                                                      'report_identical', 'decisions_new', 'alive_frames_new',
+                                                      'decisions_committed', 'alive_frames_committed',
+                                                      'committed_sha256', 'committed_sha256_match_manifest',
+                                                      'new_tsr_sha256', 'tsr_byte_identical_report_only',
+                                                      'lasercount_identical', 'new_report')},
+           'events': cmpj['events'], 'verify_committed': vc, 'tamper': tp, 'verify_tampered': vt,
+           'verify_resim_tsr_report_only': vr,
+           'render_meta': {k: meta[k] for k in meta if k != 'events'},
+           'render_check': dict(mapping, mapping_pass=bool(rc['pass']), captures=rc['captures'],
+                                boss_start_stills=rc['boss_start_stills'], defeat_stills=rc['defeat_stills'],
+                                stills=rc['stills'], stills_not_captured=rc['stills_not_captured'],
+                                clip=rc.get('clip'), clip_frames_captured=rc['clip_frames_captured'],
+                                game_frames_after_last_sim_frame=rc.get('game_frames_after_last_sim_frame'),
+                                sim_frames_not_in_game=rc.get('sim_frames_not_in_game'),
+                                game_frames_logged=rc.get('game_frames_logged')),
+           'clear_screen_visible': a.clear_screen_visible, 'clear_screen_frames': a.clear_screen_frames,
+           'decisions': {'resim': cmpj['decisions_new'], 'hard_stop': DECISION_CAP}}
+    res['acceptance'] = {'verify_rc0': bool(vc['pass']), 'tamper_desyncs': tamper_desyncs,
+                         'render_check_prereg_composite': bool(rc['pass']),
+                         'clear_screen_visible': a.clear_screen_visible == 'yes',
+                         'pipeline_identity': bool(cmpj['pass'])}
+    res['acceptance']['pass'] = all(res['acceptance'].values())
+    # report-only decomposition of the composite render check (not an acceptance key)
+    res['render_check_components'] = {
+        'offset0_all_logged_frames_match': (rc['frame_offset_game_minus_sim'] == 0 and rc['position_mismatches'] == 0
+                                            and rc['projectile_mismatches'] == 0 and rc['laser_count_mismatches'] == 0),
+        'events_logged_in_game': rc['events_logged_in_game'],
+        'all_logged_capture_frames_written': all(not v['missing'] for v in rc['captures'].values()),
+        'boss_start_stills_ge5': rc['boss_start_stills'] >= 5, 'defeat_stills_ge5': rc['defeat_stills'] >= 5}
+    (d / 'result.json').write_text(json.dumps(res, indent=2, sort_keys=True) + '\n')
+    print(json.dumps(res['acceptance']))
+
+
 def cmd_recompute(a):
     r = recompute(a.evidence_dir)
     print(json.dumps(r, sort_keys=True))
@@ -421,10 +469,14 @@ def main(argv=None):
     k.add_argument('--render-dir', required=True)
     q = sub.add_parser('recompute')
     q.add_argument('evidence_dir')
+    fz = sub.add_parser('finalize')
+    fz.add_argument('evidence_dir')
+    fz.add_argument('--clear-screen-visible', choices=('yes', 'no'), required=True)
+    fz.add_argument('--clear-screen-frames', type=int, nargs='*', default=[])
     a = p.parse_args(argv)
     {'record': cmd_record, 'compare': cmd_compare, 'verify': cmd_verify, 'tamper': cmd_tamper,
      'build-probe': m32.build_probe, 'render': cmd_render, 'check': cmd_check,
-     'recompute': cmd_recompute}[a.mode](a)
+     'recompute': cmd_recompute, 'finalize': cmd_finalize}[a.mode](a)
 
 
 if __name__ == '__main__':
