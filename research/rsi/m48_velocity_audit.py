@@ -386,6 +386,11 @@ def stage_report(eps):
     hit_fd14 = [r['fd14'] for r in hit if r['fd14'] is not None and r['k_avail'] >= 1]
     hitting_class = {'n': len(hit), **resid_summary(hit),
                      'fd_k14_over_3px_share': rate(sum(1 for x in hit_fd14 if x > RESID_PX), len(hit_fd14))}
+    # POST HOC, report only (added after the first finalize; no verdict reads it): the same residual summary
+    # restricted to inconsistent pairs within 48 px of the player (the collision-relevant subset).
+    near_rows = [r for r in inc_rows if r['near']]
+    post_hoc = {'near48_all': resid_summary(near_rows),
+                'near48_hitting_class_7x7_0x4100': resid_summary([r for r in hit if r['near']])}
     # (e) inconsistent pairs without PFLAG_NOMOVE
     e_groups = {}
     for r in inc_rows:
@@ -407,7 +412,7 @@ def stage_report(eps):
             'table_ab_by_segment_attack': {k: ab_table(v) for k, v in sorted(seg.items())},
             'table_c_by_segment': {k: {'vulnerable': a, 'with_incons_near48': b, 'share': rate(b, a)}
                                    for k, (a, b) in sorted(vul_seg.items())},
-            'table_d': d, 'hitting_class_7x7_0x4100': hitting_class,
+            'table_d': d, 'hitting_class_7x7_0x4100': hitting_class, 'table_d_near48_post_hoc': post_hoc,
             'table_e_no_nomove': e, 'n_inconsistent_pairs_no_nomove': sum(v['n'] for v in e.values()),
             'per_seed': per_seed}
 
