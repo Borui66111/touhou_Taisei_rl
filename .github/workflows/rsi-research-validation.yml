@@ -205,6 +205,9 @@ on:
       - "research/rsi/m53_learned_clear_render.py"
       - "research/rsi/test_m53_learned_clear_render.py"
       - "research/rsi/evidence/m53_learned_clear_render_20261201/**"
+      - "research/rsi/m57_death_anatomy.py"
+      - "research/rsi/test_m57_death_anatomy.py"
+      - "research/rsi/evidence/m57_death_anatomy_20261201/**"
       - "research/rsi/m54_stage3_curriculum.py"
       - "research/rsi/test_m54_stage3_curriculum.py"
       - "research/rsi/evidence/m54_stage3_curriculum_20261201/**"
@@ -300,6 +303,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_e21_budget_scaling.py' -v
           python -m unittest discover -s research/rsi -p 'test_m51_stage1_clears.py' -v
           python -m unittest discover -s research/rsi -p 'test_m53_learned_clear_render.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m57_death_anatomy.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
           python -m unittest discover -s research/rsi -p 'test_human_demo_convert.py' -v
