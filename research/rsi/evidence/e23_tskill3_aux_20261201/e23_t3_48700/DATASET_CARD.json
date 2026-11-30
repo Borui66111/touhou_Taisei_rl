@@ -1,0 +1,99 @@
+{
+ "action_histogram": [
+  53521,
+  1231,
+  0,
+  1912,
+  1992,
+  231,
+  366,
+  20,
+  0,
+  0,
+  1335,
+  1811,
+  10217,
+  9775,
+  2841,
+  3509,
+  2673,
+  4310
+ ],
+ "arm": "T3-V3M3-AUX",
+ "buffer_scores": "e23_t3_48700/buffer_scores.npz (v3-m3 and E2 scores per buffer state, float32; E2 labels)",
+ "card_sample_e2_label_oracle_fatal": {
+  "fatal": 2,
+  "rate": 0.02,
+  "states_with_safe_action": 100
+ },
+ "episodes": 14,
+ "features_note": "features (95744 states x the skill_features vector, float32) exceed the 60 MB limit; states are reproducible by replaying steps.jsonl.gz moves from each episode seed (digests checked)",
+ "features_saved": false,
+ "files": [
+  "buffer_labels.npz",
+  "steps.jsonl.gz",
+  "relabel/"
+ ],
+ "game_seeds": {
+  "dev_eval_used": [],
+  "sealed_used": [],
+  "train": [
+   47000,
+   47001,
+   47002,
+   47003,
+   47004,
+   47005,
+   47006,
+   47007,
+   47008,
+   47009,
+   47010,
+   47011,
+   47012,
+   47013
+  ]
+ },
+ "known_defects": [
+  "Oracle continuation = 8-frame hold then the E2 teacher: \"safe\" means safe under that continuation (QA-4; M19: the teacher policy itself is hit on 37% of pre-hit states within 120 frames).",
+  "Horizon 60 frames (M19 found H = 120 changes 14.9% of danger-state safe sets).",
+  "Pruned oracle: non-danger states inside windows keep the teacher label without lookahead.",
+  "Labels for states that are not alive (respawn) are teacher labels and carry no information."
+ ],
+ "label_boundaries": [
+  "warmup_end_20480",
+  "ppo_phase_1",
+  "ppo_phase_2",
+  "ppo_phase_3"
+ ],
+ "label_fields_note": "'teacher' in buffer_labels.npz / steps.jsonl.gz and 'labels_differing_from_teacher' refer to the v3-m3 label (the training label); the E2 label is buffer_scores.npz e2_label; the card sample's 'teacher' oracle rows are E2",
+ "labels": "v3-m3: first argmax of risk_aware_scores_geom(obs, m36.raw_enemy_bullets(env, obs), margin=3) everywhere (no relabelling)",
+ "labels_differing_from_teacher": 0,
+ "name": "e23_t3_48700_final_aux_buffer",
+ "near_tie_share_top2_margin_lt_1_on_sample": 0.84,
+ "observation": "tskill3_v1 (612 features: TSKILL2 546 + 66, M34)",
+ "oracle_fatal_label_rate_sample": {
+  "final_label_fatal": 1,
+  "final_label_fatal_rate": 0.01,
+  "nonempty_safe_set": 100,
+  "sample_size": 100,
+  "sampling": "uniform over pre-step-alive vulnerable buffer states, seed 1717; full 18-action lookahead H=60, K_HOLD=8, alive_drop",
+  "teacher_label_fatal_rate": 0.02
+ },
+ "qa12_corrected_near_tie_field": "v3m3_vs_e2.v3m3_near_tie_gap_lt_0.01_collapsed_17 (17 distinct actions, action 9 dropped) next to the old top-2 field",
+ "share_within_120_decisions_before_a_hit_of_labelling_policy": 0.04136029411764706,
+ "source_checkpoint_sha256": "3a0725a1325a82ee5f9bd64d95b801ef9a9b9a5526451b0d7e528b525c523480",
+ "source_policy": "T3-V3M3-AUX student (E22b recipe with TSKILL3 v1 inputs) warm-started from the E8 child of 48700 wrapped by expand_input, stochastic training rollouts (critic warm-up rollouts = frozen parent policy), wall mask on",
+ "states": 95744,
+ "stay_share": 0.5590010862299465,
+ "task": "M41",
+ "teacher_label_stay_share": 0.5590010862299465,
+ "v3m3_vs_e2": {
+  "e2_stay_share": 0.5099849598930482,
+  "states": 95744,
+  "v3m3_near_tie_gap_lt_0.01_collapsed_17": 0.00972384692513369,
+  "v3m3_near_tie_gap_lt_1_collapsed_17": 0.7664501169786097,
+  "v3m3_stay_share": 0.5590010862299465,
+  "v3m3_vs_e2_label_change_rate": 0.1393716577540107
+ }
+}
