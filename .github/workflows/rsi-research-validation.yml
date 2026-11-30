@@ -202,6 +202,9 @@ on:
       - "research/rsi/m51_stage1_clears.py"
       - "research/rsi/test_m51_stage1_clears.py"
       - "research/rsi/evidence/m51_stage1_clears_20261201/**"
+      - "research/rsi/m54_stage3_curriculum.py"
+      - "research/rsi/test_m54_stage3_curriculum.py"
+      - "research/rsi/evidence/m54_stage3_curriculum_20261201/**"
       - "research/rsi/m5_frame_probe.c"
       - "my_test/tests/test_train_live_contract.py"
       - ".github/workflows/rsi-research-validation.yml"
@@ -325,6 +328,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m50_tskill3_v11.py' -v
           python -m unittest discover -s research/rsi -p 'test_m52_tskill3_ablation.py' -v
           python -m unittest discover -s research/rsi -p 'test_e21_budget_scaling.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m54_stage3_curriculum.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |
           set +e

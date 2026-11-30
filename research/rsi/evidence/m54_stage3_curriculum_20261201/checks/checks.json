@@ -1,0 +1,88 @@
+{
+ "all_pass": true,
+ "decisions": {
+  "eval_path": 12896,
+  "iter_chain_it0": 1000,
+  "iter_chain_it1": 1000,
+  "iter_det_a_it0": 1000,
+  "iter_det_b_it0": 1000,
+  "total": 16896
+ },
+ "eval_path_identity": {
+  "alive": 12754,
+  "first_difference": null,
+  "frames": 12896,
+  "m51_rows": 12896,
+  "rc": 0,
+  "report_identical": true,
+  "rows": 12896,
+  "trace_identical": true,
+  "wall_s": 46.5,
+  "won": true
+ },
+ "iterate": {
+  "chain_it0_equals_det": true,
+  "chain_it0_first_seed": 62700,
+  "chain_it0_stage": [
+   3
+  ],
+  "chain_it1_first_seed": 65700,
+  "chain_it1_stage": [
+   1
+  ],
+  "determinism_it0_identical": true,
+  "runs": {
+   "chain_it0": {
+    "rc": 0,
+    "wall_s": 12.1
+   },
+   "chain_it1": {
+    "rc": 0,
+    "wall_s": 5.0
+   },
+   "det_a_it0": {
+    "rc": 0,
+    "wall_s": 12.9
+   },
+   "det_b_it0": {
+    "rc": 0,
+    "wall_s": 13.1
+   }
+  },
+  "train_log": [
+   {
+    "iteration": 0,
+    "labels_mask_invalid": 0,
+    "mask_intervened": 0,
+    "next_seed": {
+     "1": 65700,
+     "3": 62701
+    },
+    "stage": 3,
+    "states_with_override": 373,
+    "train_accuracy": 0.7490000128746033,
+    "train_accuracy_by_stage": {
+     "3": 0.749
+    },
+    "v31_vs_m3_label_changes": 137
+   },
+   {
+    "iteration": 1,
+    "labels_mask_invalid": 0,
+    "mask_intervened": 0,
+    "next_seed": {
+     "1": 65701,
+     "3": 62701
+    },
+    "stage": 1,
+    "states_with_override": 0,
+    "train_accuracy": 0.8510000109672546,
+    "train_accuracy_by_stage": {
+     "1": 0.909,
+     "3": 0.793
+    },
+    "v31_vs_m3_label_changes": 0
+   }
+  ]
+ }
+}
