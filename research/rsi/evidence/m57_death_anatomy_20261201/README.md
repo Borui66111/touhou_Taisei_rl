@@ -67,3 +67,58 @@ Checks: 227,024 (replay check 7,809; check episode 10,780 replay + 21,708 oracle
 state, 18 × 128 per teacher state). Total worst case ≈ 3.19M ≤ 4.0M. Each job is one episode (≤ ~3 min).
 Library sha256 `a7a1a63a…` (local rebuild of public Taisei 5668c41b + patch; validate_rebuilt_sim 5/5 PASS),
 torch 2.9.1+cu128 CPU.
+
+## Result: **DODGE-LIMITED (H57 SUPPORTED)** — p_trap = **0 / 152** at k = 15 (Wilson 95% 0–0.025)
+
+All 74 student episodes and 4 teacher episodes ran (78 jobs, 0 failed, every replayed row matched the committed
+trace). No offset was skipped. **No hit is a trap at any offset**: even one decision before the hit, every one of
+the 152 states has at least 3 safe actions (median 11 of 18).
+
+| offset k | evaluable | trapped (safe set empty) | safe-set size median (min) | avoidable error (executed action fatal, safe exists) |
+|---|---|---|---|---|
+| 1 | 152 | **0** (0–0.025) | 11 (3) | 115 / 152 = 0.757 (0.683–0.818) |
+| 15 | 152 | **0** (0–0.025) | 16 (9) | 24 / 152 = 0.158 (0.109–0.224) |
+| 60 | 152 | **0** (0–0.025) | 18 (9) | 3 / 152 = 0.020 (0.007–0.056) |
+
+Report only:
+- p_trap at k = 15 per family: E23 0 / 96 (0–0.039), E22c 0 / 56 (0–0.064); boss-fight hits 0 / 116 (0–0.032);
+  by segment: boss 0/116, post_midboss 0/23, midboss 0/9, opening 0/4.
+- Late recoverability (empty at k = 1 but not at k = 15): 0 of 152 (no hit is empty at k = 1).
+- Avoidable error at k = 15 by family: E23 15 / 96, E22c 9 / 56; at k = 1: E23 77 / 96, E22c 38 / 56.
+- Witnesses: 6,483 safe (state, action) outcomes witnessed by the v3-m3 teacher continuation, 423 only by the
+  student continuation (the student is evaluated only where the teacher continuation dies).
+- **M37 v3-m3 teacher's own Stage 1 hits** (8 hits on 42155 / 42159 / 42165 / 42167; continuation {v3-m3} only):
+  trapped 0 / 8 at every offset; the teacher's own executed action is fatal under its continuation at k = 1 on 8/8,
+  k = 15 on 7/8, k = 60 on 6/8 (with a single continuation equal to the executed policy this mostly re-traces the
+  actual death; report only).
+
+Reading: the remaining Stage 1 deaths of both student families are **dodging errors, not "nowhere to hide"**. At
+k = 15 the student's own action still leads to survival under the best-of continuation in 84% of hits, so most
+fatal choices are made in the last ~15 decisions; at k = 1 its action is fatal in 76% of hits while a median of 11
+actions survive. By the brief's fixed rule the next step is **a boss-phase DAgger / oracle-relabel round on the
+E22c children** (116 of the 152 hits are in the stage-boss fight). The costed-Bomb task has no trapped state to
+start from on Stage 1 Easy.
+
+## Decisions
+
+Checks 227,024 + run **2,046,364** (replay to each episode's last state 804,905 + oracle frames 1,241,459) =
+**2,273,388** (hard stop 4.0M; worst case was 3.19M). Longest job 124 s; run 07:03–07:55 SGT on 2 cores.
+
+## Files
+
+`checks/` (checks.json, the check episode's fork outputs; `SHA256SUMS.prereg`), `states/<cand>_<seed>.jsonl.gz`
+(per state: executed action, safe set, witnesses, teacher outcomes for all 18 actions, student outcomes for the
+teacher-fatal ones; digests per outcome) + stderr, `jobs.json`, `per_hit.jsonl.gz` (152 student + 8 teacher hits),
+`result.json`, `DATASET_CARD.json` (§6; measurement-only label set: executed-action stay share 0.432, executed action oracle-fatal 0.311 over the 456 student states, 0 empty safe sets), `SHA256SUMS`. `python research/rsi/m57_death_anatomy.py recompute <dir>` re-derives the result from
+`states/` and the committed M51/M37 traces (pure; also in CI).
+
+## Limits
+
+- Safe = witnessed by one of two continuation policies within H = 120 after an 8-frame hold; a trap verdict would
+  have been an upper bound, but none occurred. "Avoidable" means a surviving action existed at that state; it does
+  not say the student could have identified it.
+- Hold-then-continue actions are constant for 8 frames; this is the M25/M16 action model, not the student's
+  per-frame control.
+- Skill NONE everywhere (Bomb not used), as the question requires.
+- The check episode's oracle outputs (1 of 78 episodes, 3 of 152 hits) were seen before the preregistration.
+- One stage, one difficulty (Stage 1 Easy); the M51 students only.
