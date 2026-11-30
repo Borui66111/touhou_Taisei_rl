@@ -37,6 +37,7 @@ import bisect
 import gzip
 import hashlib
 import json
+import math
 import pathlib
 import sys
 
@@ -232,9 +233,9 @@ def student_backfill(inp, sid):
 def pool_students(per):
     """Arm-level U3: N_vulnerable-weighted mean of the students' U3 (= pooled cell totals / pooled N_vulnerable)."""
     nv = sum(p['counts']['vulnerable'] for p in per.values())
-    u3 = sum(p['estimate']['U3'] * p['counts']['vulnerable'] for p in per.values()) / nv
-    lo = sum(p['estimate']['U3_ci95_bound_sum'][0] * p['counts']['vulnerable'] for p in per.values()) / nv
-    hi = sum(p['estimate']['U3_ci95_bound_sum'][1] * p['counts']['vulnerable'] for p in per.values()) / nv
+    u3 = math.fsum(p['estimate']['U3'] * p['counts']['vulnerable'] for p in per.values()) / nv
+    lo = math.fsum(p['estimate']['U3_ci95_bound_sum'][0] * p['counts']['vulnerable'] for p in per.values()) / nv
+    hi = math.fsum(p['estimate']['U3_ci95_bound_sum'][1] * p['counts']['vulnerable'] for p in per.values()) / nv
     pre = {k: sum(p['pre_hit_sampled'][k] for p in per.values())
            for k in ('stays_fatal_while_safe', 'stays', 'moves_fatal_while_safe', 'moves')}
     return {'vulnerable': nv, 'U3': u3, 'U3_ci95_bound_sum': [lo, hi],

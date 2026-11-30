@@ -300,8 +300,9 @@ def u3_estimate(counts, samples, empty_by_construction=()):
     nv = counts['vulnerable']
     if nv <= 0:
         raise InvalidTrace('no vulnerable decisions')
-    cells, u3, lo, hi, var, unmeasured_share = {}, 0.0, 0.0, 0.0, 0.0, 0.0
-    q_lo = q_hi = 0.0
+    cells = {}
+    terms = {k: [] for k in ('u3', 'lo', 'hi', 'var', 'q_lo', 'q_hi', 'unmeasured')}   # summed with math.fsum
+    # (exact, so results do not depend on Python's float sum() order: 3.11 vs 3.12+)
     for c in V3_CELLS:
         n_stay = counts['stays'][c]
         a = n_stay / nv
@@ -317,21 +318,23 @@ def u3_estimate(counts, samples, empty_by_construction=()):
                        u=None, ci95=None, n_eff=0.0, contribution=0.0)
         elif not sm:
             rec.update(status='unmeasured', u=None, ci95=None, n_eff=0.0, contribution=None)
-            unmeasured_share += a
+            terms['unmeasured'].append(a)
         else:
-            sw = sum(w for _, w in sm)
-            u = sum(w for f, w in sm if f) / sw
-            n_eff = sw * sw / sum(w * w for _, w in sm)
+            sw = math.fsum(w for _, w in sm)
+            u = math.fsum(w for f, w in sm if f) / sw
+            n_eff = sw * sw / math.fsum(w * w for _, w in sm)
             ci = wilson_interval(u, n_eff)
             rec.update(status='measured', u=u, ci95=list(ci), n_eff=n_eff, contribution=a * u,
                        u_unweighted=rec['fatal_while_safe_sampled'] / len(sm))
-            u3 += a * u
-            lo += a * ci[0]
-            hi += a * ci[1]
-            var += a * a * u * (1.0 - u) / n_eff
-            q_lo += (a * (u - ci[0])) ** 2
-            q_hi += (a * (ci[1] - u)) ** 2
+            terms['u3'].append(a * u)
+            terms['lo'].append(a * ci[0])
+            terms['hi'].append(a * ci[1])
+            terms['var'].append(a * a * u * (1.0 - u) / n_eff)
+            terms['q_lo'].append((a * (u - ci[0])) ** 2)
+            terms['q_hi'].append((a * (ci[1] - u)) ** 2)
         cells[c] = rec
+    u3, lo, hi, var, q_lo, q_hi, unmeasured_share = (math.fsum(terms[k]) for k in
+                                                      ('u3', 'lo', 'hi', 'var', 'q_lo', 'q_hi', 'unmeasured'))
     sd = math.sqrt(var)
     return {'schema': SCHEMA_V3, 'vulnerable': nv, 'cells': cells, 'U3': u3,
             'U3_ci95_bound_sum': [lo, hi], 'U3_ci95_normal': [max(0.0, u3 - V3_Z * sd), u3 + V3_Z * sd],

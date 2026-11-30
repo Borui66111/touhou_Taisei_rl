@@ -98,3 +98,7 @@ So E2's pre-hit stays are not worse than its pre-hit moves. The students' pre-hi
 ## Reproduce
 
 `python3 research/rsi/m39_gate_v3_backfill.py recompute --out-dir research/rsi/evidence/m39_gate_v3_backfill_20261130` → `recompute_identical: true` (also run by `test_m39_gate_v3_backfill.py` in CI's pure step).
+
+## Note (CI fix after 720b2be)
+
+The first commit's `result.json` was computed with Python's built-in float `sum()`. Its order of summation differs between Python 3.11 (CI) and 3.12+, so the CI recompute differed in the last digit. All gate-v3 float sums now use `math.fsum` (exact), and `recompute` is identical on Python 3.11, 3.12 and 3.13. The values change by at most 2.8e-17. The metrics in ledger event T-20261128-140 were written by the pre-fix code and differ from this `result.json` only at that level; every rounded number is unchanged.
