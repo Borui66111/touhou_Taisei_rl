@@ -165,6 +165,9 @@ on:
       - "research/rsi/e22b_v3m3_aux.py"
       - "research/rsi/test_e22b_v3m3_aux.py"
       - "research/rsi/evidence/e22b_v3m3_aux_20261130/**"
+      - "research/rsi/m42_e22a_mask_on.py"
+      - "research/rsi/test_m42_e22a_mask_on.py"
+      - "research/rsi/evidence/m42_e22a_mask_on_20261130/**"
       - "my_test/tests/test_train_live_contract.py"
       - ".github/workflows/rsi-research-validation.yml"
   workflow_dispatch: {}
@@ -246,6 +249,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m32_replay_render.py' -v
           python -m unittest discover -s research/rsi -p 'test_e22a_v3m3_dagger.py' -v
           python -m unittest discover -s research/rsi -p 'test_e22b_v3m3_aux.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m42_e22a_mask_on.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
           python -m unittest discover -s research/rsi -p 'test_human_demo_convert.py' -v
