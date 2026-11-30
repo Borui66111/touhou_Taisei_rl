@@ -1,0 +1,57 @@
+{
+ "files": {
+  "eval_e22a_48500_42152.steps.jsonl.gz": {
+   "bytes": 885735,
+   "sha256": "f2a52a1c536ccf4808d896770bc4035cb3ff065ea671717fa18380a3f2b2dbc0"
+  },
+  "eval_e22a_48500_42152.trace.jsonl.gz": {
+   "bytes": 812218,
+   "sha256": "a2e9ba2ba1a45997b0cc8f71f47c3c8721ee103e93f7d24246b1802e10d19790"
+  },
+  "eval_e22a_48600_42152.steps.jsonl.gz": {
+   "bytes": 1235152,
+   "sha256": "5ecbe4741c2d4a286de3d18c141e88c2fd8d167091d51718850a3508d582f92a"
+  },
+  "eval_e22a_48600_42152.trace.jsonl.gz": {
+   "bytes": 1116719,
+   "sha256": "2617f3eff9b644ce775ed86eec11bf3ca65d8cfd7161e30e24bd504c843e8f89"
+  },
+  "eval_e22a_48700_42152.steps.jsonl.gz": {
+   "bytes": 992054,
+   "sha256": "030e6e257e3216c4b720760585de906e16fba8d0763e97a9f034fadca38943a4"
+  },
+  "eval_e22a_48700_42152.trace.jsonl.gz": {
+   "bytes": 903330,
+   "sha256": "06e8282ad24f720e58ee249c8649ac621c371390e8292eacd34f91b223a73399"
+  },
+  "smoke/aggregate_labels.npz": {
+   "bytes": 163702,
+   "sha256": "5099f70564c6fa5fdb1203b04ced23a70c27a4aac916abc40ef12e475221d430"
+  },
+  "smoke/mechanism.json": {
+   "bytes": 1735,
+   "sha256": "86afbe7874ddafc59e39cdf7f4361fe27e829f1339446fe9e281cfb12896b82e"
+  },
+  "smoke/model.pt": {
+   "bytes": 1199707,
+   "sha256": "7ff9915c838d90cb4ec097773111a467fb93bf14ccaf7542e6f944e70d682a96"
+  },
+  "smoke/steps/it0.steps.jsonl.gz": {
+   "bytes": 16995,
+   "sha256": "e548b43671881c4d474f343bc828df48b3c9d13d4d5ff1e1e63a1b92d4bac806"
+  },
+  "smoke/steps/it1.steps.jsonl.gz": {
+   "bytes": 16882,
+   "sha256": "1d6e0549df9d24b71cdad6c64e1efb66a3f6d002abf0638dc24b22fafffcaf49"
+  },
+  "smoke/t3_config.json": {
+   "bytes": 364,
+   "sha256": "68cc51349fce8f23bd4d16e82ba0facf1b443b701be881150116816ffacc516b"
+  },
+  "smoke/train.jsonl": {
+   "bytes": 1375,
+   "sha256": "867cbe4e921944b08023d3b0595e232ce781761e9b6820aa0dfa82e451d3ce77"
+  }
+ },
+ "note": "removed after the checks to keep evidence small: the eval traces/steps are identical to the committed E22a 42152 files (see precheck.json); smoke = engineering smoke on E8 training seeds, summary in precheck.json"
+}

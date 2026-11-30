@@ -168,6 +168,10 @@ on:
       - "research/rsi/e23_tskill3_aux.py"
       - "research/rsi/test_e23_tskill3_aux.py"
       - "research/rsi/evidence/e23_tskill3_aux_precheck_20261130/**"
+      - "research/rsi/e22c_tskill3_dagger.py"
+      - "research/rsi/test_e22c_tskill3_dagger.py"
+      - "research/rsi/evidence/e22c_tskill3_dagger_precheck_20261130/**"
+      - "research/rsi/evidence/e22c_tskill3_dagger_20261201/**"
       - "research/rsi/m42_e22a_mask_on.py"
       - "research/rsi/test_m42_e22a_mask_on.py"
       - "research/rsi/evidence/m42_e22a_mask_on_20261130/**"
@@ -267,6 +271,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_e22b_v3m3_aux.py' -v
           python -m unittest discover -s research/rsi -p 'test_m42_e22a_mask_on.py' -v
           python -m unittest discover -s research/rsi -p 'test_e23_tskill3_aux.py' -v
+          python -m unittest discover -s research/rsi -p 'test_e22c_tskill3_dagger.py' -v
           python -m unittest discover -s research/rsi -p 'test_m46_clear_render.py' -v
           python -m unittest discover -s research/rsi -p 'test_m47_clear_swap_render.py' -v
           python -m unittest discover -s research/rsi -p 'test_m48_velocity_audit.py' -v
@@ -297,6 +302,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_e22a_v3m3_dagger.py' -v
           python -m unittest discover -s research/rsi -p 'test_e22b_v3m3_aux.py' -v
           python -m unittest discover -s research/rsi -p 'test_e23_tskill3_aux.py' -v
+          python -m unittest discover -s research/rsi -p 'test_e22c_tskill3_dagger.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |
           set +e
