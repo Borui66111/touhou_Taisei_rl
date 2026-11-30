@@ -620,7 +620,10 @@ def _train_summary(rows):
             if tm else None}
 
 
-def _card(out, c, arm, parent, log, n, bounds):
+def _card(out, c, arm, parent, log, n, bounds, label_of_dropped=None):
+    """label_of_dropped (opt-in, M30/E21 aggregation fix): callable (global index g) -> the aux label the state
+    carried while in the buffer, used only for sampled states that the FIFO cap removed from the final buffer.
+    Default None = unchanged behaviour (E17/E19/E20/E22b/E23 cards)."""
     import numpy as np
     cd = pathlib.Path(out) / c / 'card_sample'
     sample = [tuple(x) for x in json.loads((cd / 'sample.json').read_text())] if (cd / 'sample.json').exists() else []
@@ -638,7 +641,9 @@ def _card(out, c, arm, parent, log, n, bounds):
             outc = {int(k): v for k, v in r['outcomes'].items()}
             safe = [x for x in range(18) if outc[x]['alive']]
             sc = sorted(r['scores'], reverse=True)
-            rows.append({'label': final[gidx[(ep, r['k'])]], 'teacher': r['teacher'], 'safe': safe,
+            gi = gidx[(ep, r['k'])]
+            lab = final[gi] if (label_of_dropped is None or gi in final) else label_of_dropped(gi)
+            rows.append({'label': lab, 'teacher': r['teacher'], 'safe': safe,
                          'margin': sc[0] - sc[1]})
             dec += r['frames']
         dec += len(read_gz(cd / f'{ep}.replay.jsonl.gz'))

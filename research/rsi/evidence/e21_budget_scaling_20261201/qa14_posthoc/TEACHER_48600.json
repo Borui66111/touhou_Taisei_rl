@@ -1,0 +1,39 @@
+{
+ "arm": "TEACHER",
+ "batch": 1024,
+ "episode": 47015,
+ "final": {
+  "adam_preconditioned_aux_step_qa14": 0.11763317859722397,
+  "adam_steps": [
+   25088.0
+  ],
+  "aux_ce": 1.3269076347351074,
+  "beta2": 0.999,
+  "eps": 1e-08,
+  "lr": 0.0001,
+  "model_sha256": "bc048d67bb6ed03634b30c4f6bf58d7a212a98243a4a815e605576a181f35ab8",
+  "params_without_state": 0,
+  "raw_aux_grad_norm": 2.7269470978344774,
+  "valid_labels": 1024
+ },
+ "final_over_start": 1.1377639408640317,
+ "label": "Adam-preconditioned aux step (QA-14), post hoc, report only",
+ "parent": 48600,
+ "replayed_decisions": 9991,
+ "start": {
+  "adam_preconditioned_aux_step_qa14": 0.10338979323592548,
+  "adam_steps": [
+   6272.0
+  ],
+  "aux_ce": 1.5541387796401978,
+  "beta2": 0.999,
+  "eps": 1e-08,
+  "lr": 0.0001,
+  "model_sha256": "e77cfddb1065d0ddfbefda1a1d7e26e852cb58b8daf1d13aa72add4fe8dcec8f",
+  "params_without_state": 0,
+  "raw_aux_grad_norm": 2.040987402351604,
+  "valid_labels": 1024
+ },
+ "start_dir": "research/rsi/evidence/e17_ppo_aux_oracle_20261130/aux_teacher_48600",
+ "start_equals_m52_committed": true
+}

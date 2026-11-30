@@ -1,0 +1,39 @@
+{
+ "arm": "ONLY",
+ "batch": 1024,
+ "episode": 47015,
+ "final": {
+  "adam_preconditioned_aux_step_qa14": 0.07432344237164897,
+  "adam_steps": [
+   25088.0
+  ],
+  "aux_ce": 0.767914354801178,
+  "beta2": 0.999,
+  "eps": 1e-08,
+  "lr": 0.0001,
+  "model_sha256": "5f68ae67ac450ee53012c05ee77a38184dd5710f051397e57a7c5fe1a8d4d84a",
+  "params_without_state": 0,
+  "raw_aux_grad_norm": 2.3004926292728363,
+  "valid_labels": 1020
+ },
+ "final_over_start": 1.0172337984442235,
+ "label": "Adam-preconditioned aux step (QA-14), post hoc, report only",
+ "parent": 48600,
+ "replayed_decisions": 5131,
+ "start": {
+  "adam_preconditioned_aux_step_qa14": 0.07306426751187449,
+  "adam_steps": [
+   6272.0
+  ],
+  "aux_ce": 0.8100782632827759,
+  "beta2": 0.999,
+  "eps": 1e-08,
+  "lr": 0.0001,
+  "model_sha256": "1e3b839422a5a25723238a0b26ad8e7abf4d7b5e677b6518035685ff569ca00f",
+  "params_without_state": 0,
+  "raw_aux_grad_norm": 1.9877521846340656,
+  "valid_labels": 1020
+ },
+ "start_dir": "research/rsi/evidence/e19_aux_only_20261130/aux_only_48600",
+ "start_equals_m52_committed": true
+}

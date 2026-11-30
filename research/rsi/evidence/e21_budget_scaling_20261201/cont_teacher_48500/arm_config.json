@@ -1,0 +1,43 @@
+{
+ "arm": "TEACHER",
+ "buffer_rebuild": {
+  "arm": "TEACHER",
+  "decisions_replayed": 140832,
+  "digest_mismatches": 0,
+  "episodes": 22,
+  "features_sha256": "15e42d6443d165e37b89743e921b813a053d119a940ecb77187ab4d41951714d",
+  "labels_sha256": "490709e3bce570c64ac7240602abe7ca4e58cf36e20be0658c1a5b25bb968d05",
+  "masks_sha256": "4288c96867f3bf10b8daf5d8d44d36000b1fdd880981681575689ddb5619270d",
+  "parent": 48500,
+  "source": "research/rsi/evidence/e17_ppo_aux_oracle_20261130/aux_teacher_48500",
+  "source_labelled_upto": 115712,
+  "teacher_label_mismatches": 0,
+  "wall_s": 131.0
+ },
+ "source": "research/rsi/evidence/e17_ppo_aux_oracle_20261130/aux_teacher_48500/model.pt",
+ "source_ledger": "T-20261128-112",
+ "source_sha256": "d72ca9de8266192d4275c1ffd7a5c2c915f1c1d6f0be2392a463b7219ad11248",
+ "train_call": {
+  "critic_warmup": 0,
+  "critic_warmup_extend": null,
+  "entropy_coef": 0.01,
+  "force_skill_none": true,
+  "game_seed_base": 47022,
+  "gamma": 0.999,
+  "grad_telemetry": true,
+  "init": "/home/claude/touhou_taisei_rl/research/rsi/evidence/e17_ppo_aux_oracle_20261130/aux_teacher_48500/model.pt",
+  "init_optimizer": true,
+  "learning_rate": 0.0001,
+  "legacy_stale_mask_obs": false,
+  "log_path": "research/rsi/evidence/e21_budget_scaling_20261201/cont_teacher_48500/train.jsonl",
+  "mask_telemetry": true,
+  "movement_mask": true,
+  "outfile": "research/rsi/evidence/e21_budget_scaling_20261201/cont_teacher_48500/model.pt",
+  "policy_loss_coef": 1.0,
+  "policy_type": "skill",
+  "rollout_steps": 512,
+  "seed": 48500,
+  "skill_action_mask": true,
+  "total_steps": 301056
+ }
+}

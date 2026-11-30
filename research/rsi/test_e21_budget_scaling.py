@@ -151,6 +151,14 @@ class Recompute(unittest.TestCase):
     def test_recompute(self):
         self.assertEqual(e21.recompute(type('A', (), {'evidence_dir': str(EVIDENCE)})()), 0)
 
+    def test_qa14_posthoc_summary_reproduces(self):
+        # brief 2026-12-01 report-only addition (post hoc): summary.json = summarize() of the per-candidate JSONs
+        import json
+        import m30_qa14_posthoc as q
+        stored = json.loads((EVIDENCE / 'qa14_posthoc' / 'summary.json').read_text())
+        self.assertEqual(json.dumps(q.summarize(EVIDENCE), sort_keys=True), json.dumps(stored, sort_keys=True))
+        self.assertTrue(stored['all_start_equal_m52_committed'])
+
 
 if __name__ == '__main__':
     unittest.main()

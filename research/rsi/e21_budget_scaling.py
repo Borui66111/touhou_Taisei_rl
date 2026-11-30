@@ -568,6 +568,7 @@ def _eval_block(d, seeds, mask=True):
 
 
 def aggregate(out):
+    import numpy as np
     out = pathlib.Path(out)
     jobs = json.loads((out / 'jobs.json').read_text())
     teacher_ref = json.loads((ROOT / e17.TEACHER_FILE).read_text())['arms'][e17.TEACHER_ARM]['per_seed_alive_frames']
@@ -645,7 +646,15 @@ def aggregate(out):
                 lc['final']['mean_alive'] = mean(lc['final']['per_seed'])
             ent['learning_curve_report_only'] = lc
             n = bjs['labelled_upto']
-            card, card_dec = e17._card(out, c, 'TEACHER', parent, log, n, bjs['records'])
+            # aggregation fix after the native run (disclosed in the result limits): the 200k FIFO cap removed the
+            # oldest continuation states from the final buffer, but the card sample is drawn over all n labelled
+            # states; a dropped state carried its E2 teacher label (E21 never relabels; final == teacher on every
+            # kept state, asserted here), so that label is used for it.
+            bl_chk = np.load(d / 'buffer_labels.npz')
+            if not np.array_equal(bl_chk['final'], bl_chk['teacher']):
+                raise ValueError('E21 buffer final labels differ from teacher labels')
+            card, card_dec = e17._card(out, c, 'TEACHER', parent, log, n, bjs['records'],
+                                       label_of_dropped=lambda g: int(log[g]['teacher']))
             if card:
                 card.update({'name': f'{c}_continuation_aux_labels', 'task': TASK_ID, 'arm': arm,
                              'source_checkpoint_sha256': START_SHA256[arm][parent],
