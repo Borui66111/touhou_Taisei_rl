@@ -1,0 +1,64 @@
+{
+ "continuation_checkpoint_sha256": "cec33e9371c24ba301898c7c2157e6e74a727acc5f3010239a4a4eac9c9674cd",
+ "episodes": 12,
+ "file": "oracle_states.jsonl.gz",
+ "game_seeds": {
+  "dev_eval_used": [],
+  "sealed_used": [],
+  "train": [
+   47600,
+   47601,
+   47602,
+   47603
+  ]
+ },
+ "known_defects": [
+  "Stratified sample (per student up to 100 flagged stays, 100 matched non-flagged stays, 50 moves): rates are not population rates.",
+  "\"Safe\" = the teacher or the E13 ORACLE-48500 continuation survives H = 120 after the 8-frame hold; safe sets are lower bounds of true survivability, \"fatal\" is not proven fatal.",
+  "Horizon 120 frames: later deaths are not seen. A continuation that ends before H without a hit counts as not alive.",
+  "\"Teacher oracle-fatal\" means the teacher's action held for K_HOLD = 8 frames, then the teacher policy, not the teacher's own per-frame policy; a fatal label may die after the hold (QA-4). See qa4_hold_split and k0_teacher_policy_reference in M19 result.json.",
+  "Teacher scores: E2 geometry (QA-10: collision radius 6 px + full axis).",
+  "Continuations stop at the first hit (alive/death_frame exact; frames/digests of fatal outcomes cover the prefix to the hit only)."
+ ],
+ "name": "m33_stay_oracle_audit",
+ "near_tie_share_teacher_top2_lt_1": 0.576,
+ "oracle_action_histogram": [
+  214,
+  10,
+  0,
+  16,
+  12,
+  0,
+  3,
+  2,
+  0,
+  1,
+  19,
+  47,
+  84,
+  127,
+  35,
+  68,
+  62,
+  50
+ ],
+ "oracle_fatal_label_rate_student_choice": 0.064,
+ "oracle_fatal_label_rate_teacher": 0.04666666666666667,
+ "oracle_fatal_sample_size": 750,
+ "oracle_stay_share": 0.2866666666666667,
+ "share_within_120_decisions_before_hit_of_labelling_policy": 0.2,
+ "source_checkpoint_sha256": {
+  "48500": "d72ca9de8266192d4275c1ffd7a5c2c915f1c1d6f0be2392a463b7219ad11248",
+  "48600": "e77cfddb1065d0ddfbefda1a1d7e26e852cb58b8daf1d13aa72add4fe8dcec8f",
+  "48700": "ba66eba0a85f5240db4181a2f1f0f13355cf6739419b5b32a13ee28ec9694e40"
+ },
+ "source_policy": "E17 AUX-TEACHER students 48500/48600/48700 (deterministic masked argmax, skills NONE); labels: simulator lookahead oracle M25_BESTOF_H120 (K = 8 hold, H = 120, best of E2 teacher / E13 ORACLE-48500 student continuations, lazy, stop at first hit) + K = 0 audited-student reference",
+ "states": 750,
+ "strata": {
+  "J": 300,
+  "M": 150,
+  "U": 300
+ },
+ "student_action_stay_share": 0.8,
+ "task": "M33"
+}
