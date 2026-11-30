@@ -251,6 +251,29 @@ def hitting_bullets(pre_state, post_player):
     return hits, (d[0] if d else None), not hits
 
 
+def velocity_export_check(states, hp, tol=0.5):
+    """POST HOC, report only (added after the classification was known; does not enter it): over the
+    enemy bullets present in both the pre-step state of the hit decision and the state before it, how many
+    have exported velocity (0, 0) while their actual one-frame displacement is > tol px, and how often the
+    exported previous_position gives the actual displacement (|(pos - prev_pos) - disp| <= 1e-3 px)."""
+    prev = {b['spawn_id']: b for b in states[hp - 1]['bullets']}
+    n = zero = zero_moving = prev_ok = exp_ok = 0
+    for b in states[hp]['bullets']:
+        a = prev.get(b['spawn_id'])
+        if a is None:
+            continue
+        n += 1
+        dx, dy = b['x'] - a['x'], b['y'] - a['y']
+        if b['vx'] == 0 and b['vy'] == 0:
+            zero += 1
+            zero_moving += math.hypot(dx, dy) > tol
+        prev_ok += math.hypot((b['x'] - b['px']) - dx, (b['y'] - b['py']) - dy) <= 1e-3
+        exp_ok += math.hypot(a['vx'] - dx, a['vy'] - dy) <= 1e-3
+    return {'n_bullets': n, 'zero_exported_velocity': zero, 'zero_velocity_but_moving': zero_moving,
+            'pos_minus_previous_position_equals_displacement': prev_ok,
+            'exported_velocity_t_minus_1_equals_displacement': exp_ok}
+
+
 # ------------------------------------------------------------------ classification (pure)
 def classify(probes, hitting_resid, n_probe=N_PROBE):
     """probes: {seed: [row, ...]} for the oracle seeds; each row has 'safe' (list of safe actions), 'm3',
@@ -666,6 +689,7 @@ def finalize(out, write=True):
                 'n_near_bullets': len(r_all),
                 'max_residual_near_px': max((v['max_residual_px'] for v in r_all.values()), default=None),
             })
+            rec['velocity_export_check_post_hoc'] = velocity_export_check(states, hp)
             for v in r_all.values():
                 c = resid_by_class.setdefault(v['size'], {'n': 0, 'max_residual_px': 0.0, 'n_over_3px': 0})
                 c['n'] += 1
@@ -709,6 +733,9 @@ def finalize(out, write=True):
         'prefix_identical_part_b_seeds': all(pref[s] == pref[TRAIN_SEEDS[0]] for s in TRAIN_SEEDS),
         'prefix_identical_part_b_vs_dev': pref[TRAIN_SEEDS[0]] == dev_pref,
         'probes': probe_tbl, 'scoring_dominant_terms': dom, 'scoring_detail': dom_detail,
+        'rule3_scoring_conditions_also_met': bool(probes) and all(
+            counts[str(s)]['safe_exists'] >= 10 and counts[str(s)]['m3_fatal'] >= 5
+            for s in probes if counts[str(s)]['complete']),
         'fidelity': fid, 'jobs': J['jobs'], 'decisions_total': J['spent'], 'hard_stop': HARD_STOP,
     }
     if write:
