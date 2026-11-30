@@ -20,6 +20,11 @@ followed by a 66-feature block computed from the raw simulator snapshot (`Taisei
                power = {POWER_MINI 3, POWER 4}, point = {PIV 1, POINTS 2}, other = the rest; empty slot = 0s
   610-611  2   enemy bullets within 64 px and within 128 px (centre distance), each min(n, 64) / 64
 
+Schema tskill3_v1.1 (M50, brief 2026-11-30-g; opt-in via schema=SCHEMA_V11, v1 stays the default): same 612
+features in the same order; only the 18 time-to-impact values change: (i) bullets with PFLAG_NOMOVE (1 << 8) use
+velocity = position - previous_position instead of the exported (zero) velocity; (ii) laser segments use Taisei's
+collision radius max(hw - 4, 2) instead of the visual half-width hw (src/lasers/laser.c:706, QA-13).
+
 Deviations from the brief's wording are listed in the M34 README. `expand_input(model, n_new)` wraps the
 first Linear layer so that new input columns start at exactly zero weight: the old columns are applied by
 the unchanged Linear on x[..., :n_old], the new ones by a separate zero-initialised weight on x[..., n_old:],
@@ -32,6 +37,13 @@ import math
 import numpy as np
 
 SCHEMA = 'tskill3_v1'
+SCHEMA_V11 = 'tskill3_v1.1'   # M50 (brief 2026-11-30-g), opt-in; SCHEMA (v1) stays the default and bit-identical
+PFLAG_NOMOVE = 1 << 8         # Taisei 5668c41b src/projectile.h:73; task-moved bullets, exported velocity is 0
+LASER_RADIUS_OFFSET, LASER_RADIUS_MIN = 4.0, 2.0   # src/lasers/laser.c:706 .radius = max(width * 0.5 - 4, 2)
+VELOCITY_MODES = ('exported', 'fd_nomove')
+LASER_RADII = ('visual', 'collision')
+SCHEMA_OPTIONS = {SCHEMA: {'velocity_mode': 'exported', 'laser_radius': 'visual'},
+                  SCHEMA_V11: {'velocity_mode': 'fd_nomove', 'laser_radius': 'collision'}}
 N_BASE = 546
 N_NEW = 66
 N_TOTAL = N_BASE + N_NEW
@@ -73,10 +85,28 @@ def player_paths(px, py, horizon=TTI_HORIZON):
     return out
 
 
-def bullet_arrays(projectiles):
-    """Enemy bullets of a raw snapshot -> dict of float64 arrays (pos, vel, axes, angle)."""
-    rows = [(z.position.x, z.position.y, z.velocity.x, z.velocity.y, z.collision_size.x, z.collision_size.y, z.angle)
-            for z in projectiles if z.category == PROJECTILE_ENEMY]
+def bullet_arrays(projectiles, velocity_mode='exported'):
+    """Enemy bullets of a raw snapshot -> dict of float64 arrays (pos, vel, axes, angle).
+
+    velocity_mode 'exported' (v1): the exported velocity. 'fd_nomove' (v1.1, M50): bullets whose flags contain
+    PFLAG_NOMOVE use the finite-difference velocity position - previous_position (exact for them, M48:
+    229,309 / 229,309 pairs); every other bullet keeps the exported velocity (its previous_position equals
+    its position at snapshot time)."""
+    if velocity_mode not in VELOCITY_MODES:
+        raise ValueError(f'unknown velocity_mode {velocity_mode!r}')
+    if velocity_mode == 'exported':
+        rows = [(z.position.x, z.position.y, z.velocity.x, z.velocity.y, z.collision_size.x, z.collision_size.y,
+                 z.angle) for z in projectiles if z.category == PROJECTILE_ENEMY]
+    else:
+        rows = []
+        for z in projectiles:
+            if z.category != PROJECTILE_ENEMY:
+                continue
+            if int(z.flags) & PFLAG_NOMOVE:
+                vx, vy = z.position.x - z.previous_position.x, z.position.y - z.previous_position.y
+            else:
+                vx, vy = z.velocity.x, z.velocity.y
+            rows.append((z.position.x, z.position.y, vx, vy, z.collision_size.x, z.collision_size.y, z.angle))
     a = np.asarray(rows, dtype=np.float64).reshape(-1, 7)
     return {'pos': a[:, 0:2], 'vel': a[:, 2:4], 'axes': a[:, 4:6], 'angle': a[:, 6]}
 
@@ -119,8 +149,27 @@ def first_hit_frames(paths, bullets, geometry='true', lasers=None):
     return first.astype(np.int64)
 
 
-def laser_segments(arrays):
-    """Collision-active laser polyline segments [(ax, ay, bx, by, half_width)] (max of the endpoints)."""
+def collision_radius(half_width, laser_radius='visual'):
+    """v1 'visual': the exported visual half-width; v1.1 'collision': Taisei's max(half_width - 4, 2)."""
+    if laser_radius == 'visual':
+        return half_width
+    if laser_radius == 'collision':
+        return max(half_width - LASER_RADIUS_OFFSET, LASER_RADIUS_MIN)
+    raise ValueError(f'unknown laser_radius {laser_radius!r}')
+
+
+def laser_segments(arrays, laser_radius='visual'):
+    """Collision-active laser polyline segments [(ax, ay, bx, by, radius)]; radius from the max of the endpoint
+    half-widths (v1: the visual half-width itself; v1.1: max(hw - 4, 2), QA-13)."""
+    if laser_radius == 'visual':
+        return _laser_segments_v1(arrays)
+    out = []
+    for (ax_, ay_, bx_, by_, hw) in _laser_segments_v1(arrays):
+        out.append((ax_, ay_, bx_, by_, collision_radius(hw, laser_radius)))
+    return out
+
+
+def _laser_segments_v1(arrays):
     out = []
     pts = arrays['laser_points']
     for las in arrays['lasers']:
@@ -151,13 +200,27 @@ def item_block(items, px, py):
     return out
 
 
-def tskill3_block(snapshot, geometry='true'):
-    """The 66 new features from a raw snapshot (state, arrays)."""
+def schema_options(schema=SCHEMA, velocity_mode=None, laser_radius=None):
+    """Resolve (velocity_mode, laser_radius) for a schema; explicit arguments override (M50 attribution arms)."""
+    if schema not in SCHEMA_OPTIONS:
+        raise ValueError(f'unknown TSKILL3 schema {schema!r}')
+    o = SCHEMA_OPTIONS[schema]
+    vm = o['velocity_mode'] if velocity_mode is None else velocity_mode
+    lr = o['laser_radius'] if laser_radius is None else laser_radius
+    if vm not in VELOCITY_MODES or lr not in LASER_RADII:
+        raise ValueError((vm, lr))
+    return vm, lr
+
+
+def tskill3_block(snapshot, geometry='true', schema=SCHEMA, velocity_mode=None, laser_radius=None):
+    """The 66 new features from a raw snapshot (state, arrays). schema SCHEMA (v1, default) or SCHEMA_V11; only
+    the 18 time-to-impact values can differ between them."""
+    vm, lr = schema_options(schema, velocity_mode, laser_radius)
     st, arrays = snapshot
     p = st.player
     px, py = p.position.x, p.position.y
-    b = bullet_arrays(arrays['projectiles'])
-    first = first_hit_frames(player_paths(px, py), b, geometry=geometry, lasers=laser_segments(arrays))
+    b = bullet_arrays(arrays['projectiles'], velocity_mode=vm)
+    first = first_hit_frames(player_paths(px, py), b, geometry=geometry, lasers=laser_segments(arrays, laser_radius=lr))
     walls = [(px - X_MIN) / (X_MAX - X_MIN), (X_MAX - px) / (X_MAX - X_MIN),
              (py - Y_MIN) / (Y_MAX - Y_MIN), (Y_MAX - py) / (Y_MAX - Y_MIN)]
     vel = [p.velocity.x / SPEED_UNFOCUSED, p.velocity.y / SPEED_UNFOCUSED]
@@ -172,13 +235,13 @@ def tskill3_block(snapshot, geometry='true'):
     return out
 
 
-def tskill3_features(obs, snapshot):
-    """float32 vector of N_TOTAL = TSKILL2 skill_features(obs) (unchanged) + tskill3_block(snapshot)."""
+def tskill3_features(obs, snapshot, schema=SCHEMA):
+    """float32 vector of N_TOTAL = TSKILL2 skill_features(obs) (unchanged) + tskill3_block(snapshot, schema)."""
     from .torch_ppo import skill_features
     base = skill_features(obs)
     if base.shape != (N_BASE,):
         raise AssertionError(base.shape)
-    return np.concatenate((base, np.asarray(tskill3_block(snapshot), dtype=np.float32)))
+    return np.concatenate((base, np.asarray(tskill3_block(snapshot, schema=schema), dtype=np.float32)))
 
 
 # ------------------------------------------------------------------ function-preserving warm start

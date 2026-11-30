@@ -189,6 +189,8 @@ on:
       - "research/rsi/evidence/m48_velocity_audit_20261130/**"
       - "research/rsi/m49_teacher_v31.py"
       - "research/rsi/test_m49_teacher_v31.py"
+      - "research/rsi/test_m50_tskill3_v11.py"
+      - "research/rsi/m50_tskill3_v11_validate.py"
       - "research/rsi/evidence/m49_teacher_v31_20261201/**"
       - "research/rsi/m5_frame_probe.c"
       - "my_test/tests/test_train_live_contract.py"
@@ -308,6 +310,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_e23_tskill3_aux.py' -v
           python -m unittest discover -s research/rsi -p 'test_e22c_tskill3_dagger.py' -v
           python -m unittest discover -s research/rsi -p 'test_m49_teacher_v31.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m50_tskill3_v11.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |
           set +e
