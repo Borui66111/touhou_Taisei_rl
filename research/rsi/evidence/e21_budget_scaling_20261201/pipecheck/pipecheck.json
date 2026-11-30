@@ -1,0 +1,54 @@
+{
+ "check": "pipeline: committed starting checkpoints re-evaluated on 42152",
+ "decisions": 10866,
+ "items": [
+  {
+   "alive_committed": 4985,
+   "alive_new": 4985,
+   "arm": "TEACHER",
+   "decisions": 5185,
+   "pass": true,
+   "rc": 0,
+   "trace_rows_committed": 5185,
+   "trace_rows_identical": 5185
+  },
+  {
+   "alive_committed": 5481,
+   "alive_new": 5481,
+   "arm": "ONLY",
+   "decisions": 5681,
+   "pass": true,
+   "rc": 0,
+   "trace_rows_committed": 5681,
+   "trace_rows_identical": 5681
+  }
+ ],
+ "pass": true,
+ "provenance": {
+  "cpu_count": 2,
+  "library_sha256": "9fc0495a8e0e26effbae674a6866f0fd6bbedb11d36d5f6ee2de72d03267d17b",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "repo_head_at_run": "5135bdab695ac8b281acf62d86d6114af4f55813",
+  "torch": {
+   "cuda_build": "12.8",
+   "device": "cpu",
+   "git_version": "5811a8d7da873dd699ff6687092c225caffcf1bb",
+   "num_threads": 2,
+   "version": "2.9.1+cu128"
+  },
+  "upstream_public_lock": {
+   "COMMIT": "5668c41b41f7227d21fc80cf56997d4d30356ce7",
+   "PATCH": "0001-libtaisei_sim-taisei-sim-ABI-v1-reconstruction.patch",
+   "PATCH_SHA256": "15c5defc44e7c59e5b789d5aadd71a43301749d5aee462e253396fa10a4e209a",
+   "REPO_URL": "https://github.com/taisei-project/taisei.git",
+   "SDL_REPO": "https://github.com/taisei-project/SDL.git",
+   "SDL_TAG": "taisei-3.4.12",
+   "SUBMODULE_external/basis_universal": "380ef9389b38ec42506d5728dd05e94ac2f3c301",
+   "SUBMODULE_external/gamecontrollerdb": "7988b5e84c31616200ee2ffd2347386c6b3165a8",
+   "SUBMODULE_external/koishi": "5701d88c413508c75b5ac69faf1de7dc629e0f7d",
+   "SUBMODULE_external/openlibm": "8f5d88c270e4a46b152635dedad2eb4bc17a1dc2"
+  }
+ },
+ "task": "M30"
+}

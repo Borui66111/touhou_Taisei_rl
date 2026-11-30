@@ -315,6 +315,22 @@ def _resume_checkpoint(path, cfg, policy_type, total_steps, resume_log,
     return obj,state,steps,updates
 
 
+def _restore_init_optimizer(optimizer, init, learning_rate):
+    """M30 / E21: load the init checkpoint's Adam state into a freshly built optimizer (fail closed)."""
+    obj=torch.load(init,map_location='cpu',weights_only=False)
+    if 'optimizer' not in obj:raise ValueError('init checkpoint has no optimizer state')
+    try:optimizer.load_state_dict(obj['optimizer'])
+    except Exception as exc:raise ValueError(f'Cannot restore init optimizer state: {exc}') from exc
+    for group in optimizer.param_groups:
+        if abs(float(group['lr'])-float(learning_rate))>1e-15:
+            raise ValueError(f"init optimizer lr {group['lr']} != learning_rate {learning_rate}")
+        for param in group['params']:
+            state=optimizer.state.get(param,{})
+            if not state:raise ValueError('init optimizer state missing for a parameter')
+            for key in ('exp_avg','exp_avg_sq'):
+                if state[key].shape!=param.shape:raise ValueError(f'Invalid init optimizer {key} shape')
+
+
 def load_model(checkpoint_path, device='cpu'):
     obj = torch.load(checkpoint_path, map_location=device, weights_only=False)
     if obj.get('policy_type','legacy') != 'legacy':
@@ -513,7 +529,7 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
           critic_warmup=0, force_skill_none=False, game_seed_base=None, critic_warmup_extend=None,
           architecture='shared', action_repeat=1, frame_budget=None, grad_telemetry=False,
           legacy_stale_mask_obs=False, mask_telemetry=False, aux_loss_fn=None, after_update=None,
-          policy_loss_coef=1.0):
+          policy_loss_coef=1.0, init_optimizer=False):
     """v2 options (brief M10), all off by default so v1 runs are unchanged:
     entropy_coef (PPO entropy bonus, default 0.01 as before); movement_mask (wall mask on the
     movement logits in rollout and update); kl_anchor=(start, end) with init (KL(pi||pi_parent)
@@ -548,7 +564,13 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
     = {steps, updates, rollout_start, critic_only, critic_warmup, total_steps, batch, model}; a
     returned dict is merged into the log row under 'after_update'.
     policy_loss_coef (M29 / E19, default 1.0 = unchanged): passed to optimize() only when != 1.0, so
-    default runs call optimize() exactly as before."""
+    default runs call optimize() exactly as before.
+    init_optimizer (M30 / E21, default False = unchanged): with init, also restore the Adam state
+    (moments and step counts) saved in the init checkpoint, so a committed run is continued with its
+    own optimizer instead of a fresh Adam. Fails closed on a missing/mismatched state or a learning
+    rate different from learning_rate. Not allowed with resume."""
+    if init_optimizer and (not init or resume):
+        raise ValueError('init_optimizer requires init (and no resume)')
     if mask_telemetry and not movement_mask:
         raise ValueError('mask_telemetry requires movement_mask')
     action_repeat=int(action_repeat)
@@ -615,6 +637,8 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
             for q in parent.parameters(): q.requires_grad_(False)
             parent.eval()
         optimizer=Adam(model.parameters(),lr=learning_rate)
+        if init_optimizer:
+            _restore_init_optimizer(optimizer,init,learning_rate)
         if resume:
             try:optimizer.load_state_dict(resume_obj['optimizer'])
             except Exception as exc:raise ValueError(f'Cannot restore resume optimizer state: {exc}') from exc
