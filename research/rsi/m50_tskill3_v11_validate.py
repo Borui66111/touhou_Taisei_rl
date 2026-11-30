@@ -34,6 +34,16 @@ Criteria (brief, verbatim): SUPPORTED iff v1.1 agreement >= 0.95 on O and >= 0.9
 v1.1 >= v1 on L, and the Stage 1 regression is bit-identical. FALSIFIED iff v1.1 <= v1 on O, or v1.1 < 0.90 on L,
 or the regression differs. Otherwise INDETERMINATE. A stratum with n = 0 leaves its criteria undecidable
 (-> INDETERMINATE unless a FALSIFIED condition holds). An invalid run (validity below) is INDETERMINATE (infra).
+Amendment (supervisor Cycle 16, brief 2026-11-30-h; committed before any M50 outcome, event AMEND_EVENT): the
+overall verdict above is kept verbatim; two component verdicts decide adoption separately.
+  H50v (NOMOVE velocity rule): SUPPORTED iff v1.1 >= 0.95 on O AND v1.1 >= v1 + 0.03 on O AND the Stage 1 regression
+       is bit-identical; FALSIFIED iff v1.1 <= v1 on O OR the regression differs; else INDETERMINATE. v1_vel on O is
+       reported beside it.
+  H50l (laser collision radius, QA-13): only if n_L >= 30, else UNTESTED (no claim); SUPPORTED iff v1.1 >= 0.95 on L
+       AND v1.1 >= v1 on L; FALSIFIED iff v1.1 < 0.90 on L; else INDETERMINATE.
+  Adoption: H50v SUPPORTED -> velocity rule for Stage 3 students; laser radius only on H50l SUPPORTED; H50v alone ->
+       Stage 3 student schema = v1 + velocity (v1_vel schema_options), not full tskill3_v1.1.
+  An invalid run makes H50v INDETERMINATE (and H50l INDETERMINATE when n_L >= 30).
 Agreement = share of (state, action) pairs where (pred <= 60) == (true <= 60), as M34.
 
 Stop: <= 400,000 decisions (rollouts + replays + holds + fidelity + pipecheck + regression), <= 60 min.
@@ -291,6 +301,70 @@ def hold(env, obs, action, deaths0):
     out['ended_before_horizon_without_hit'] = death_frame is None and frames < HORIZON
     out['cause'] = cause
     return out
+
+
+AMEND_EVENT = 'T-20261128-159'  # amended preregistration (experiment_plan, parent T-20261128-157)
+AMENDMENT = {
+    'source': 'supervisor Cycle 16 amendment, brief 2026-11-30-h',
+    'decided_before_any_outcome': True,
+    'H50v': 'SUPPORTED iff v1.1 >= 0.95 on O and v1.1 >= v1 + 0.03 on O and the Stage 1 regression is bit-identical; '
+            'FALSIFIED iff v1.1 <= v1 on O or the regression differs; otherwise INDETERMINATE. '
+            'v1 + velocity only (v1_vel) on O reported beside it.',
+    'H50l': 'evaluated only if n_L >= 30 (else UNTESTED, no claim, QA-13 stays open); SUPPORTED iff v1.1 >= 0.95 on L '
+            'and v1.1 >= v1 on L; FALSIFIED iff v1.1 < 0.90 on L; otherwise INDETERMINATE.',
+    'adoption': 'H50v SUPPORTED -> NOMOVE velocity rule adopted for Stage 3 students; laser radius only on H50l '
+                'SUPPORTED; H50v alone -> Stage 3 student schema = v1 + velocity (schema_options of v1_vel), '
+                'not full tskill3_v1.1.',
+    'overall_verdict': 'T-20261128-157 verdict still computed and reported verbatim',
+}
+H50L_MIN_N = 30
+
+
+def component_verdicts(conf, regression_identical, valid, n_l):
+    """Brief 2026-11-30-h amendment: separate verdicts for the velocity rule (H50v) and the laser radius (H50l)."""
+    def ag(s, p):
+        c = conf.get(s, {}).get(p)
+        return None if not c or not c['pairs'] else c['agreement']
+    o11, o1, ovel, l11, l1 = ag('O', 'v11'), ag('O', 'v1'), ag('O', 'v1_vel'), ag('L', 'v11'), ag('L', 'v1')
+    reg = bool(regression_identical)
+    v_chk = {'O_v11_ge_0.95': None if o11 is None else o11 >= 0.95,
+             'O_v11_ge_v1_plus_0.03': None if o11 is None else o11 >= o1 + 0.03 - 1e-12,
+             'regression_identical': reg}
+    v_fal = {'O_v11_le_v1': None if o11 is None else o11 <= o1, 'regression_differs': not reg}
+    if not valid:
+        hv = 'INDETERMINATE'
+    elif any(x is True for x in v_fal.values()):
+        hv = 'FALSIFIED'
+    elif all(x is True for x in v_chk.values()):
+        hv = 'SUPPORTED'
+    else:
+        hv = 'INDETERMINATE'
+    l_chk = {'L_v11_ge_0.95': None if l11 is None else l11 >= 0.95,
+             'L_v11_ge_v1': None if l11 is None else l11 >= l1}
+    l_fal = {'L_v11_lt_0.90': None if l11 is None else l11 < 0.90}
+    if n_l < H50L_MIN_N:
+        hl = 'UNTESTED'
+    elif not valid:
+        hl = 'INDETERMINATE'
+    elif l_fal['L_v11_lt_0.90'] is True:
+        hl = 'FALSIFIED'
+    elif all(x is True for x in l_chk.values()):
+        hl = 'SUPPORTED'
+    else:
+        hl = 'INDETERMINATE'
+    if hv == 'SUPPORTED' and hl == 'SUPPORTED':
+        adopt = 'tskill3_v1.1 (velocity rule + laser collision radius) for Stage 3 students'
+    elif hv == 'SUPPORTED':
+        adopt = 'v1 + velocity (schema_options of v1_vel) for Stage 3 students; laser radius not adopted'
+    elif hl == 'SUPPORTED':
+        adopt = 'laser collision radius only (velocity rule not adopted)'
+    else:
+        adopt = 'nothing adopted'
+    return {'H50v': {'verdict': hv, 'supported_checks': v_chk, 'falsified_checks': v_fal,
+                     'O_agreement': {'v1': o1, 'v11': o11, 'v1_vel': ovel}, 'invalid_run': not valid},
+            'H50l': {'verdict': hl, 'n_L': n_l, 'min_n_L': H50L_MIN_N, 'supported_checks': l_chk,
+                     'falsified_checks': l_fal, 'L_agreement': {'v1': l1, 'v11': l11}, 'invalid_run': not valid},
+            'adoption': adopt}
 
 
 def predict_all(snapshot):
@@ -582,6 +656,7 @@ def finalize(out, write=True):
         rows = [r for r in labels if st == 'all' or r['stratum'] == st]
         conf[st] = {p: confusion([(r['pred'][p][k], r['true_t'][k]) for r in rows for k in range(18)]) for p in PREDICTORS}
     v, checks = verdict(conf, reg_ok, valid)
+    comp = component_verdicts(conf, reg_ok, valid, sel['n']['L'])
     decisions = {'pipecheck': len(ps), 'regression': reg['decisions'], 'rollouts': sum(len(x) for x in ro.values()),
                  'replays': sum(m['replayed_decisions'] for m in lmeta), 'holds': sum(m['hold_frames'] for m in lmeta),
                  'fidelity': sum(f['i'] + json.loads((out / f'fidelity/{f["seed"]}_{f["i"]}_{f["action"]}.json').read_text())['frames']
@@ -589,7 +664,8 @@ def finalize(out, write=True):
     decisions['total'] = sum(decisions.values())
     result = {
         'task': TASK_ID, 'plan_event': PLAN_EVENT, 'schema': 'tskill3_v1.1', 'n_features': 612, 'verdict': v,
-        'criteria_checks': checks, 'agreement': {st: {p: conf[st][p]['agreement'] for p in PREDICTORS} for st in conf},
+        'criteria_checks': checks, 'component_verdicts': comp,
+        'amendment': {**AMENDMENT, 'event': AMEND_EVENT}, 'agreement': {st: {p: conf[st][p]['agreement'] for p in PREDICTORS} for st in conf},
         'tti': conf, 'n_per_stratum': sel['n'], 'pool': sel['pool'], 'misses_v11': miss_table(labels, 'v11'),
         'misses_v1': miss_table(labels, 'v1'), 'effective_sample': effective_sample(ro),
         'config': {'seeds': list(SEEDS), 'max_frames': MAX_FRAMES, 'horizon': HORIZON, 'stage': 3, 'difficulty': 'easy',
@@ -619,7 +695,9 @@ def cmd_recompute(a):
     ok = json.loads(json.dumps(result)) == json.loads((out / 'result.json').read_text())
     bad = [l for l in (out / 'SHA256SUMS').read_text().splitlines()
            if ol.sha256(out / l.split('  ', 1)[1]) != l.split('  ', 1)[0]]
-    print(json.dumps({'recompute_identical': ok, 'manifest_mismatches': bad, 'verdict': result['verdict']}))
+    print(json.dumps({'recompute_identical': ok, 'manifest_mismatches': bad, 'verdict': result['verdict'],
+                      'H50v': result['component_verdicts']['H50v']['verdict'],
+                      'H50l': result['component_verdicts']['H50l']['verdict']}))
     return 0 if ok and not bad else 1
 
 

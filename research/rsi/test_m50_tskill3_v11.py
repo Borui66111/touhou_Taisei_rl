@@ -227,6 +227,45 @@ class Driver(unittest.TestCase):
         self.assertEqual(v, 'INDETERMINATE')
         self.assertIsNone(chk['supported_checks']['L_v11_ge_0.95'])
 
+    def _conf5(self, o11, o1, ovel, l11, l1, nl=10):
+        c = lambda a, n=10: {'pairs': n, 'agreement': a if n else None}  # noqa: E731
+        return {'O': {'v11': c(o11), 'v1': c(o1), 'v1_vel': c(ovel)}, 'L': {'v11': c(l11, nl), 'v1': c(l1, nl)}}
+
+    def test_component_verdicts_amendment(self):
+        cv = m50.component_verdicts
+        # H50v
+        r = cv(self._conf5(0.97, 0.90, 0.96, 0.99, 0.99), True, True, 40)
+        self.assertEqual((r['H50v']['verdict'], r['H50l']['verdict']), ('SUPPORTED', 'SUPPORTED'))
+        self.assertIn('tskill3_v1.1', r['adoption'])
+        self.assertEqual(r['H50v']['O_agreement']['v1_vel'], 0.96)
+        self.assertEqual(cv(self._conf5(0.97, 0.95, 0.9, 0, 0), True, True, 0)['H50v']['verdict'], 'INDETERMINATE')
+        self.assertEqual(cv(self._conf5(0.94, 0.80, 0.9, 0, 0), True, True, 0)['H50v']['verdict'], 'INDETERMINATE')
+        self.assertEqual(cv(self._conf5(0.90, 0.90, 0.9, 0, 0), True, True, 0)['H50v']['verdict'], 'FALSIFIED')
+        self.assertEqual(cv(self._conf5(0.99, 0.90, 0.9, 0, 0), False, True, 0)['H50v']['verdict'], 'FALSIFIED')
+        self.assertEqual(cv(self._conf5(0.99, 0.90, 0.9, 0, 0), True, False, 0)['H50v']['verdict'], 'INDETERMINATE')
+        # H50l: untested below 30 states regardless of agreement; empty L -> UNTESTED
+        r = cv(self._conf5(0.99, 0.90, 0.99, 0.0, 0.0, nl=0), True, True, 0)
+        self.assertEqual((r['H50v']['verdict'], r['H50l']['verdict']), ('SUPPORTED', 'UNTESTED'))
+        self.assertIn('v1 + velocity', r['adoption'])
+        self.assertNotIn('tskill3_v1.1 (', r['adoption'])
+        self.assertEqual(cv(self._conf5(0.99, 0.9, 0.9, 0.5, 0.5), True, True, 29)['H50l']['verdict'], 'UNTESTED')
+        self.assertEqual(cv(self._conf5(0.99, 0.9, 0.9, 0.89, 0.5), True, True, 30)['H50l']['verdict'], 'FALSIFIED')
+        self.assertEqual(cv(self._conf5(0.99, 0.9, 0.9, 0.94, 0.5), True, True, 30)['H50l']['verdict'], 'INDETERMINATE')
+        self.assertEqual(cv(self._conf5(0.99, 0.9, 0.9, 0.96, 0.97), True, True, 30)['H50l']['verdict'], 'INDETERMINATE')
+        self.assertEqual(cv(self._conf5(0.99, 0.9, 0.9, 0.96, 0.96), True, True, 30)['H50l']['verdict'], 'SUPPORTED')
+        self.assertEqual(cv(self._conf5(0.99, 0.9, 0.9, 0.96, 0.96), True, False, 30)['H50l']['verdict'], 'INDETERMINATE')
+        r = cv(self._conf5(0.90, 0.9, 0.9, 0.96, 0.96), True, True, 30)
+        self.assertEqual((r['H50v']['verdict'], r['H50l']['verdict']), ('FALSIFIED', 'SUPPORTED'))
+        self.assertIn('laser collision radius only', r['adoption'])
+        self.assertEqual(cv(self._conf5(0.90, 0.9, 0.9, 0, 0, nl=0), True, True, 0)['adoption'], 'nothing adopted')
+        # the overall T-157 verdict is unchanged by the amendment
+        self.assertEqual(m50.verdict(self._conf(0.99, 0.90, 0.0, 0.0) | {'L': {'v11': {'pairs': 0, 'agreement': None},
+                                                                              'v1': {'pairs': 0, 'agreement': None}}},
+                                     True, True)[0], 'INDETERMINATE')
+        self.assertEqual(m50.AMEND_EVENT, 'T-20261128-159')
+        self.assertEqual(m50.PLAN_EVENT, 'T-20261128-157')
+        self.assertEqual(m50.H50L_MIN_N, 30)
+
     def test_cause_and_misses(self):
         self.assertEqual(m50.classify_cause({'laser_margin': 1.0, 'bullet_term': 0.1, 'bullet_nomove': True}), 'laser')
         self.assertEqual(m50.classify_cause({'laser_margin': None, 'bullet_term': 0.3, 'bullet_nomove': True}), 'nomove_bullet')
