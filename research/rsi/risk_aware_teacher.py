@@ -27,6 +27,7 @@ DIRECTIONS = ((0, 0), (0, -1), (0, 1), (-1, 0), (1, 0),
               (-1, -1), (1, -1), (-1, 1), (1, 1))
 WIDTH, HEIGHT = 480.0, 560.0
 LEFT, RIGHT, TOP, BOTTOM = 16.0, 464.0, 16.0, 544.0
+PFLAG_NOMOVE = 1 << 8   # Taisei 5668c41b src/projectile.h:73 ("don't call move_update"); used only by M49's opt-in mode
 
 
 def _risk_for_bullet(b, vx, vy, horizon):
@@ -167,7 +168,7 @@ def ellipse_distance(u, v, a, b, iterations=100):
     return np.where(seg, dseg, d)
 
 
-def risk_aware_scores_geom(obs, raw_bullets, margin, horizon=18):
+def risk_aware_scores_geom(obs, raw_bullets, margin, horizon=18, velocity_mode='exported'):
     """M36 teacher-v3 candidate: E2 scoring (risk_aware_scores) with ONLY the per-bullet clearance changed.
 
     raw_bullets: one (angle_rad, collision_size_x_px, collision_size_y_px) per *active* obs bullet slot, in
@@ -177,10 +178,21 @@ def risk_aware_scores_geom(obs, raw_bullets, margin, horizon=18):
     collision_size as full lengths, i.e. semi-axes 0.5 * collision_size, rotated by angle + pi/2;
     src/util/geometry.c point_in_ellipse), minus `margin` px, clamped at 0 as in E2. t, the risk formula
     (110 * exp(-clearance / 14) / (1 + t / 18)), walls, position, lasers, motion cost and speeds
-    (5.5 / 2.5 px) are E2's, unchanged."""
+    (5.5 / 2.5 px) are E2's, unchanged.
+
+    M49 (brief 2026-11-30-f/-g, teacher v3.1), opt-in: velocity_mode='fd_nomove' replaces the exported
+    velocity of every bullet whose Taisei flags contain PFLAG_NOMOVE (1 << 8, src/projectile.h:73) by the
+    finite-difference velocity v_eff = position - previous_position. Then each raw_bullets entry must be
+    (angle, cs_x, cs_y, flags, fd_x, fd_y) (see m49_teacher_v31.raw_enemy_bullets_v31); fd_x/fd_y None means
+    "no previous position" and keeps the exported velocity. Bullets without PFLAG_NOMOVE always keep the
+    exported velocity (their previous_position equals position at snapshot time). The default
+    velocity_mode='exported' is the v3-m3 path, bit-identical (test_m49_teacher_v31.py fuzzes it against a
+    frozen copy)."""
     import numpy as np
     if isinstance(horizon, bool) or not isinstance(horizon, int) or not 1 <= horizon <= 60:
         raise ValueError("Horizon must be an integer in 1..60")
+    if velocity_mode not in ('exported', 'fd_nomove'):
+        raise ValueError(f"unknown velocity_mode {velocity_mode!r}")
     active = [b for b in obs["bullets"] if len(b) >= 7 and b[6]]
     if len(active) != len(raw_bullets):
         raise ValueError(f"raw_bullets ({len(raw_bullets)}) must align with the active obs bullets ({len(active)})")
@@ -195,6 +207,12 @@ def risk_aware_scores_geom(obs, raw_bullets, margin, horizon=18):
         bdy = np.array([float(b[1]) * HEIGHT for b in active])
         bvx = np.array([float(b[2]) * 20.0 for b in active])
         bvy = np.array([float(b[3]) * 20.0 for b in active])
+        if velocity_mode == 'fd_nomove':
+            for i, r in enumerate(raw_bullets):
+                if len(r) != 6:
+                    raise ValueError("velocity_mode='fd_nomove' needs (angle, cs_x, cs_y, flags, fd_x, fd_y) entries")
+                if (int(r[3]) & PFLAG_NOMOVE) and r[4] is not None and r[5] is not None:
+                    bvx[i], bvy[i] = float(r[4]), float(r[5])
         th = np.array([float(r[0]) for r in raw_bullets]) + math.pi / 2.0
         ca, sa = np.cos(th), np.sin(th)
         semi_a = 0.5 * np.abs(np.array([float(r[1]) for r in raw_bullets]))
