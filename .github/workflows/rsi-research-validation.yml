@@ -122,6 +122,9 @@ on:
       - "research/rsi/m34_tskill3_validate.py"
       - "research/rsi/test_m34_tskill3.py"
       - "research/rsi/evidence/m34_tskill3_validate_20261130/**"
+      - "research/rsi/m36_teacher_geom.py"
+      - "research/rsi/test_m36_teacher_geom.py"
+      - "research/rsi/evidence/m36_teacher_geom_20261130/**"
       - "research/rsi/m33_stay_oracle_audit.py"
       - "research/rsi/test_m33_stay_oracle_audit.py"
       - "research/rsi/evidence/m33_stay_oracle_audit_20261130/**"
@@ -215,6 +218,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m19_oracle_horizon.py' -v
           python -m unittest discover -s research/rsi -p 'test_m25_best_of_continuation.py' -v
           python -m unittest discover -s research/rsi -p 'test_m33_stay_oracle_audit.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m36_teacher_geom.py' -v
           python -m unittest discover -s research/rsi -p 'test_e16_w1_fixed.py' -v
           python -m unittest discover -s research/rsi -p 'test_e17_ppo_aux_oracle.py' -v
           python -m unittest discover -s research/rsi -p 'test_e18_stay_displacement.py' -v
@@ -243,6 +247,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_e13b_bestof_relabel.py' -v
           python -m unittest discover -s research/rsi -p 'test_e19_aux_only.py' -v
           python -m unittest discover -s research/rsi -p 'test_e20_regret_aux.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m36_teacher_geom.py' -v
           python -m unittest discover -s research/rsi -p 'test_m34_tskill3.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |
