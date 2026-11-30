@@ -1,0 +1,208 @@
+"""TSKILL3 observation schema v1 (brief 2026-11-30-c, M34) and function-preserving input expansion.
+
+Opt-in only: nothing in env.py / torch_ppo.py changes, so the 546-feature TSKILL2 path
+(`torch_ppo.skill_features`) is bit-identical. TSKILL3 = the 546 TSKILL2 features unchanged as a prefix,
+followed by a 66-feature block computed from the raw simulator snapshot (`TaiseiEnv.prev`):
+
+  index    n   field
+  546-549  4   wall distances, playable bounds x 16..464, y 16..544 (src/player.c cwclamp,
+               PLR_MIN_BORDER_DIST 16): (x-16)/448, (464-x)/448, (y-16)/528, (544-y)/528
+  550-551  2   player velocity (px/frame) / 5.625 (Reimu unfocused speed)
+  552-569  18  time-to-impact per movement action a = 0..17 (ppo_v2.DIRECTIONS[a % 9]; speed 5.625 for
+               a < 9, focused 2.5 for a >= 9; diagonals normalised to the same speed, src/player.c:1350):
+               the first frame t in 1..60 at which the linearly extrapolated player point (clamped to the
+               playable bounds) is inside any enemy bullet's true collision ellipse (all bullets, no 64 cap;
+               bullets extrapolated linearly; ellipse semi-axes 0.5 * collision_size, rotated by
+               angle + pi/2, src/projectile.c calc_projectile_collision + util/geometry.c point_in_ellipse)
+               or within a collision-active laser segment's half-width (lasers static over the horizon);
+               encoded 1 - t/60, 0 = no impact within 60 frames
+  570-609  40  nearest 8 items by distance (Taisei item.h enum): [dx/480, dy/560, power, point, other];
+               power = {POWER_MINI 3, POWER 4}, point = {PIV 1, POINTS 2}, other = the rest; empty slot = 0s
+  610-611  2   enemy bullets within 64 px and within 128 px (centre distance), each min(n, 64) / 64
+
+Deviations from the brief's wording are listed in the M34 README. `expand_input(model, n_new)` wraps the
+first Linear layer so that new input columns start at exactly zero weight: the old columns are applied by
+the unchanged Linear on x[..., :n_old], the new ones by a separate zero-initialised weight on x[..., n_old:],
+and their sum equals the old output bit for bit (y + 0.0 == y), while the new weights are trainable.
+"""
+from __future__ import annotations
+
+import math
+
+import numpy as np
+
+SCHEMA = 'tskill3_v1'
+N_BASE = 546
+N_NEW = 66
+N_TOTAL = N_BASE + N_NEW
+X_MIN, X_MAX, Y_MIN, Y_MAX = 16.0, 464.0, 16.0, 544.0
+SPEED_UNFOCUSED, SPEED_FOCUSED = 5.625, 2.5
+TTI_HORIZON = 60
+N_ITEMS = 8
+PROJECTILE_ENEMY = 1
+ITEM_POWER = {3, 4}
+ITEM_POINT = {1, 2}
+# ppo_v2.DIRECTIONS (index 0 stay, then the 8 directions); duplicated here only for the pure path and
+# checked against ppo_v2 in the tests.
+DIRECTIONS = ((0, 0), (0, -1), (0, 1), (-1, 0), (1, 0), (-1, -1), (1, -1), (-1, 1), (1, 1))
+
+FIELDS = (['wall_left', 'wall_right', 'wall_top', 'wall_bottom', 'vel_x', 'vel_y'] +
+          [f'tti_a{a}' for a in range(18)] +
+          [f'item{k}_{f}' for k in range(N_ITEMS) for f in ('dx', 'dy', 'power', 'point', 'other')] +
+          ['bullets_within_64', 'bullets_within_128'])
+assert len(FIELDS) == N_NEW
+
+
+def action_velocity(a):
+    """Per-frame displacement of movement action a (0..17)."""
+    dx, dy = DIRECTIONS[int(a) % 9]
+    sp = SPEED_FOCUSED if int(a) >= 9 else SPEED_UNFOCUSED
+    if dx and dy:
+        sp = sp / math.sqrt(2.0)
+    return dx * sp, dy * sp
+
+
+def player_paths(px, py, horizon=TTI_HORIZON):
+    """(18, horizon, 2) clamped player positions at t = 1..horizon for every held action."""
+    t = np.arange(1, horizon + 1, dtype=np.float64)
+    out = np.empty((18, horizon, 2))
+    for a in range(18):
+        vx, vy = action_velocity(a)
+        out[a, :, 0] = np.clip(px + vx * t, X_MIN, X_MAX)
+        out[a, :, 1] = np.clip(py + vy * t, Y_MIN, Y_MAX)
+    return out
+
+
+def bullet_arrays(projectiles):
+    """Enemy bullets of a raw snapshot -> dict of float64 arrays (pos, vel, axes, angle)."""
+    rows = [(z.position.x, z.position.y, z.velocity.x, z.velocity.y, z.collision_size.x, z.collision_size.y, z.angle)
+            for z in projectiles if z.category == PROJECTILE_ENEMY]
+    a = np.asarray(rows, dtype=np.float64).reshape(-1, 7)
+    return {'pos': a[:, 0:2], 'vel': a[:, 2:4], 'axes': a[:, 4:6], 'angle': a[:, 6]}
+
+
+def first_hit_frames(paths, bullets, geometry='true', lasers=None):
+    """paths (A, T, 2); bullets from bullet_arrays. Returns int array (A,) of the first frame 1..T inside a
+    hazard, 0 = none. geometry 'true' = rotated ellipse (Taisei); 'e2' = the E2 teacher's disc of radius
+    6 + max(collision_size) around the centre (QA-10 reference)."""
+    A, T, _ = paths.shape
+    hit = np.zeros((A, T), dtype=bool)
+    n = len(bullets['pos'])
+    if n:
+        t = np.arange(1, T + 1, dtype=np.float64)[:, None, None]          # (T,1,1)
+        bpos = bullets['pos'][None] + bullets['vel'][None] * t            # (T,B,2)
+        rel = paths[:, :, None, :] - bpos[None]                           # (A,T,B,2)
+        if geometry == 'true':
+            ang = bullets['angle'] + math.pi / 2
+            cx, cy = np.cos(ang), np.sin(ang)
+            u = rel[..., 0] * cx + rel[..., 1] * cy
+            w = rel[..., 0] * cy - rel[..., 1] * cx
+            ax, ay = bullets['axes'][:, 0], bullets['axes'][:, 1]
+            with np.errstate(divide='ignore', invalid='ignore'):
+                terms = (u * u) / (ax * ax) + (w * w) / (ay * ay)
+            inside = np.nan_to_num(terms, nan=np.inf, posinf=np.inf) <= 0.25
+        elif geometry == 'e2':
+            r = 6.0 + np.max(bullets['axes'], axis=1)
+            inside = (rel[..., 0] ** 2 + rel[..., 1] ** 2) <= r * r
+        else:
+            raise ValueError(geometry)
+        hit |= inside.any(axis=2)
+    if lasers:
+        for (ax_, ay_, bx_, by_, hw) in lasers:
+            sx, sy = bx_ - ax_, by_ - ay_
+            L2 = sx * sx + sy * sy
+            qx, qy = paths[..., 0] - ax_, paths[..., 1] - ay_
+            s = np.clip((qx * sx + qy * sy) / L2, 0.0, 1.0) if L2 > 0 else np.zeros_like(qx)
+            dx, dy = qx - s * sx, qy - s * sy
+            hit |= (dx * dx + dy * dy) <= hw * hw
+    first = np.where(hit.any(axis=1), hit.argmax(axis=1) + 1, 0)
+    return first.astype(np.int64)
+
+
+def laser_segments(arrays):
+    """Collision-active laser polyline segments [(ax, ay, bx, by, half_width)] (max of the endpoints)."""
+    out = []
+    pts = arrays['laser_points']
+    for las in arrays['lasers']:
+        if not las.collision_active:
+            continue
+        seg = pts[las.first_point:las.first_point + las.point_count]
+        for p, q in zip(seg[:-1], seg[1:]):
+            out.append((p.position.x, p.position.y, q.position.x, q.position.y, max(p.half_width, q.half_width)))
+    return out
+
+
+def encode_tti(first, horizon=TTI_HORIZON):
+    return [0.0 if t <= 0 else 1.0 - t / horizon for t in first]
+
+
+def item_block(items, px, py):
+    rows = []
+    for it in items:
+        dx, dy = it.position.x - px, it.position.y - py
+        ty = int(it.item_type)
+        rows.append((dx * dx + dy * dy, dx / 480.0, dy / 560.0, float(ty in ITEM_POWER), float(ty in ITEM_POINT),
+                     float(ty not in ITEM_POWER and ty not in ITEM_POINT)))
+    rows.sort(key=lambda r: r[0])
+    out = []
+    for r in rows[:N_ITEMS]:
+        out += list(r[1:])
+    out += [0.0] * (5 * N_ITEMS - len(out))
+    return out
+
+
+def tskill3_block(snapshot, geometry='true'):
+    """The 66 new features from a raw snapshot (state, arrays)."""
+    st, arrays = snapshot
+    p = st.player
+    px, py = p.position.x, p.position.y
+    b = bullet_arrays(arrays['projectiles'])
+    first = first_hit_frames(player_paths(px, py), b, geometry=geometry, lasers=laser_segments(arrays))
+    walls = [(px - X_MIN) / (X_MAX - X_MIN), (X_MAX - px) / (X_MAX - X_MIN),
+             (py - Y_MIN) / (Y_MAX - Y_MIN), (Y_MAX - py) / (Y_MAX - Y_MIN)]
+    vel = [p.velocity.x / SPEED_UNFOCUSED, p.velocity.y / SPEED_UNFOCUSED]
+    if len(b['pos']):
+        d2 = ((b['pos'] - np.array([px, py])) ** 2).sum(axis=1)
+        n64, n128 = int((d2 <= 64 * 64).sum()), int((d2 <= 128 * 128).sum())
+    else:
+        n64 = n128 = 0
+    out = walls + vel + encode_tti(first) + item_block(arrays['items'], px, py) + [min(n64, 64) / 64, min(n128, 64) / 64]
+    if len(out) != N_NEW:
+        raise AssertionError(len(out))
+    return out
+
+
+def tskill3_features(obs, snapshot):
+    """float32 vector of N_TOTAL = TSKILL2 skill_features(obs) (unchanged) + tskill3_block(snapshot)."""
+    from .torch_ppo import skill_features
+    base = skill_features(obs)
+    if base.shape != (N_BASE,):
+        raise AssertionError(base.shape)
+    return np.concatenate((base, np.asarray(tskill3_block(snapshot), dtype=np.float32)))
+
+
+# ------------------------------------------------------------------ function-preserving warm start
+def expand_input(model, n_new):
+    """Replace model.base[0] (Linear n_old -> width) by ExpandedInput(n_old + n_new); returns the model.
+    New input columns start at exactly zero weight, so logits and values are unchanged bit for bit on any
+    input whose first n_old entries equal the old input (and whose new entries are finite)."""
+    import torch
+    from torch import nn
+
+    class ExpandedInput(nn.Module):
+        def __init__(self, old, n):
+            super().__init__()
+            self.old = old
+            self.n_old = old.in_features
+            self.w_new = nn.Parameter(torch.zeros(old.out_features, n, dtype=old.weight.dtype))
+            self.in_features = old.in_features + n
+            self.out_features = old.out_features
+
+        def forward(self, x):
+            return self.old(x[..., :self.n_old]) + nn.functional.linear(x[..., self.n_old:], self.w_new)
+
+    first = model.base[0]
+    if not isinstance(first, nn.Linear):
+        raise TypeError('expected model.base[0] to be nn.Linear')
+    model.base[0] = ExpandedInput(first, int(n_new))
+    return model
