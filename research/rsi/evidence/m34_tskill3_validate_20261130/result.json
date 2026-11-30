@@ -1,0 +1,283 @@
+{
+ "config": {
+  "expand_states": 1000,
+  "fidelity_seed": 3435,
+  "hit_rule": "alive_drop",
+  "horizon": 60,
+  "max_frames": 4000,
+  "model": "research/rsi/evidence/e17_ppo_aux_oracle_20261130/aux_teacher_48700/model.pt",
+  "model_sha256": "ba66eba0a85f5240db4181a2f1f0f13355cf6739419b5b32a13ee28ec9694e40",
+  "seeds": [
+   47800,
+   47801,
+   47802,
+   47803,
+   47804,
+   47805,
+   47806,
+   47807,
+   47808,
+   47809
+  ],
+  "select_seed": 3434,
+  "stop_decisions": 400000,
+  "strata": {
+   "other": 100,
+   "pre_hit": 100
+  }
+ },
+ "decisions": {
+  "fidelity": 12188,
+  "holds": 199831,
+  "pipecheck": 6476,
+  "replays": 38583,
+  "rollouts": 38583,
+  "total": 295661
+ },
+ "dev_eval_seeds_used": [
+  42152
+ ],
+ "dev_seed_use": "pipeline reproduction only",
+ "expandcheck": {
+  "bitwise_equal": true,
+  "max_abs_delta": {
+   "move_logits": 0.0,
+   "skill_logits": 0.0,
+   "value": 0.0
+  },
+  "model_sha256": "ba66eba0a85f5240db4181a2f1f0f13355cf6739419b5b32a13ee28ec9694e40",
+  "new_trainable_parameters": 8448,
+  "states": 1000
+ },
+ "items": {
+  "age_reset_pairs": 1294,
+  "attracted_pairs": 57613,
+  "law_max_err_offset_-1": 0.0,
+  "law_max_err_offset_0": 2.675413,
+  "law_max_err_offset_1": 4.633645,
+  "law_pairs": 1032623,
+  "law_share_offset_-1": 1.0,
+  "law_share_offset_0": 0.25582618244993577,
+  "law_share_offset_1": 0.05033105015092633,
+  "law_within_1e-3_offset_-1": 1032623,
+  "law_within_1e-3_offset_0": 264172,
+  "law_within_1e-3_offset_1": 51973,
+  "max_err_vel_as_displacement": 37.992098,
+  "pairs": 1091530,
+  "vel_as_displacement_share": 0.0,
+  "vel_as_displacement_within_0.5": 0
+ },
+ "n_features": 612,
+ "plan_event": "T-20261128-131",
+ "pool": {
+  "other": 34817,
+  "pre_hit": 1278,
+  "vulnerable": 36095
+ },
+ "rollouts": {
+  "47800": {
+   "alive_frames": 3858,
+   "decisions": 4000
+  },
+  "47801": {
+   "alive_frames": 3929,
+   "decisions": 4000
+  },
+  "47802": {
+   "alive_frames": 2383,
+   "decisions": 2583
+  },
+  "47803": {
+   "alive_frames": 3858,
+   "decisions": 4000
+  },
+  "47804": {
+   "alive_frames": 3929,
+   "decisions": 4000
+  },
+  "47805": {
+   "alive_frames": 3929,
+   "decisions": 4000
+  },
+  "47806": {
+   "alive_frames": 3929,
+   "decisions": 4000
+  },
+  "47807": {
+   "alive_frames": 4000,
+   "decisions": 4000
+  },
+  "47808": {
+   "alive_frames": 4000,
+   "decisions": 4000
+  },
+  "47809": {
+   "alive_frames": 3929,
+   "decisions": 4000
+  }
+ },
+ "schema": "tskill3_v1",
+ "sealed_final_seeds_used": 0,
+ "states": {
+  "mean_enemy_bullets": 73.375,
+  "tti": 200,
+  "with_laser_segments": 0
+ },
+ "task": "M34",
+ "tti": {
+  "pred_e2": {
+   "all": {
+    "agreement": 0.8180555555555555,
+    "exact_t_share_both_hit": 0.005917159763313609,
+    "fn": 7,
+    "fp": 648,
+    "mae_t_both_hit": 8.092702169625246,
+    "mean_signed_error_t": -8.005917159763314,
+    "pairs": 3600,
+    "precision": 0.43896103896103894,
+    "pred_hit_share": 0.32083333333333336,
+    "recall": 0.9863813229571985,
+    "tn": 2438,
+    "tp": 507,
+    "true_hit_share": 0.14277777777777778
+   },
+   "other": {
+    "agreement": 0.8844444444444445,
+    "exact_t_share_both_hit": 0.0136986301369863,
+    "fn": 7,
+    "fp": 201,
+    "mae_t_both_hit": 8.075342465753424,
+    "mean_signed_error_t": -7.773972602739726,
+    "pairs": 1800,
+    "precision": 0.4207492795389049,
+    "pred_hit_share": 0.19277777777777777,
+    "recall": 0.954248366013072,
+    "tn": 1446,
+    "tp": 146,
+    "true_hit_share": 0.085
+   },
+   "pre_hit": {
+    "agreement": 0.7516666666666667,
+    "exact_t_share_both_hit": 0.002770083102493075,
+    "fn": 0,
+    "fp": 447,
+    "mae_t_both_hit": 8.09972299168975,
+    "mean_signed_error_t": -8.09972299168975,
+    "pairs": 1800,
+    "precision": 0.4467821782178218,
+    "pred_hit_share": 0.4488888888888889,
+    "recall": 1.0,
+    "tn": 992,
+    "tp": 361,
+    "true_hit_share": 0.20055555555555554
+   }
+  },
+  "pred_true": {
+   "all": {
+    "agreement": 0.985,
+    "exact_t_share_both_hit": 0.896049896049896,
+    "fn": 33,
+    "fp": 21,
+    "mae_t_both_hit": 0.553014553014553,
+    "mean_signed_error_t": 0.27442827442827444,
+    "pairs": 3600,
+    "precision": 0.9581673306772909,
+    "pred_hit_share": 0.13944444444444445,
+    "recall": 0.9357976653696498,
+    "tn": 3065,
+    "tp": 481,
+    "true_hit_share": 0.14277777777777778
+   },
+   "other": {
+    "agreement": 0.9838888888888889,
+    "exact_t_share_both_hit": 0.7985074626865671,
+    "fn": 19,
+    "fp": 10,
+    "mae_t_both_hit": 1.0671641791044777,
+    "mean_signed_error_t": 0.1865671641791045,
+    "pairs": 1800,
+    "precision": 0.9305555555555556,
+    "pred_hit_share": 0.08,
+    "recall": 0.8758169934640523,
+    "tn": 1637,
+    "tp": 134,
+    "true_hit_share": 0.085
+   },
+   "pre_hit": {
+    "agreement": 0.9861111111111112,
+    "exact_t_share_both_hit": 0.9337175792507204,
+    "fn": 14,
+    "fp": 11,
+    "mae_t_both_hit": 0.35446685878962536,
+    "mean_signed_error_t": 0.30835734870317005,
+    "pairs": 1800,
+    "precision": 0.9692737430167597,
+    "pred_hit_share": 0.1988888888888889,
+    "recall": 0.961218836565097,
+    "tn": 1428,
+    "tp": 347,
+    "true_hit_share": 0.20055555555555554
+   }
+  }
+ },
+ "validity": {
+  "complete": true,
+  "expandcheck_pass": true,
+  "fidelity": {
+   "pairs": 6,
+   "pass": true,
+   "rows": [
+    {
+     "action": 6,
+     "i": 390,
+     "match": true,
+     "seed": 47800
+    },
+    {
+     "action": 3,
+     "i": 3252,
+     "match": true,
+     "seed": 47809
+    },
+    {
+     "action": 13,
+     "i": 390,
+     "match": true,
+     "seed": 47800
+    },
+    {
+     "action": 11,
+     "i": 3215,
+     "match": true,
+     "seed": 47806
+    },
+    {
+     "action": 7,
+     "i": 2397,
+     "match": true,
+     "seed": 47803
+    },
+    {
+     "action": 7,
+     "i": 2184,
+     "match": true,
+     "seed": 47809
+    }
+   ]
+  },
+  "pipecheck": {
+   "alive_frames": 6276,
+   "committed_alive_frames": 6276,
+   "committed_decisions": 6476,
+   "decisions": 6476,
+   "moves_identical": true,
+   "pass": true,
+   "tskill3_prefix_checked_decisions": 6476
+  },
+  "run_status": "completed",
+  "selection_reproduces": true,
+  "single_thread_forks": true,
+  "valid": true
+ },
+ "within_stop": true
+}
