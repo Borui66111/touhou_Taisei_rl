@@ -26,12 +26,16 @@ rate is 0; `gate_alt_floor_on_threshold` also reports the reading max(2 * shadow
 FREEZE gate v2 (brief 2026-11-29-e; `analyze_v2`, v1 output kept unchanged): the v1 rules, plus FAIL
 if jitter_rate > teacher-shadow jitter (teacher argmax reversals on the same decision pairs) + 0.10,
 plus FAIL if outward_command_rate > 0.05 when the wall mask is off.
+
+FREEZE gate v3 (brief 2026-11-30-d M39; `u3_estimate` / `freeze_gate_v3`, report-only, v1/v2 unchanged): oracle-
+grounded unjustified stays U3 per vulnerable decision; see the section comment above `gate_v3_cell`.
 """
 from __future__ import annotations
 
 import argparse
 import gzip
 import json
+import math
 import pathlib
 import sys
 
@@ -208,6 +212,140 @@ def analyze_v2(rows, *, movement_mask, regret_threshold=REGRET_THRESHOLD):
     m['freeze_v2'] = freeze_gate_v2(m, movement_mask)
     return m
 
+
+
+# ------------------------------------------------------------------ FREEZE gate v3 (brief 2026-11-30-d M39)
+# Oracle-grounded unjustified stays. REPORT-ONLY until the supervisor accepts it; v1/v2 above are unchanged.
+#
+# Definition (brief M39, implemented exactly). For ONE policy's own vulnerable decisions on a fixed set of
+# training seeds, every stay falls in one cell c = (window, flag):
+#   window  'pre_hit'   the decision lies within the 120 decisions up to and including a hit of that policy
+#                       (oracle_lookahead.pre_hit_indices(steps, anchor='hit')), else 'elsewhere';
+#   flag    'flagged'   gate v2's unjustified-stay rule fires (stay and E2 max score - score[chosen] > 5), else
+#                       'not_flagged'.
+# In each cell stays are sampled uniformly (fixed RNG, `gate_v3_sample`) and all 18 actions are evaluated by the
+# simulator oracle M25_BESTOF_H120. u_c = share of sampled stays that are oracle-fatal while >= 1 action is
+# oracle-safe. U3 = sum_c (N_stay,c / N_vulnerable) * u_c = unjustified stays per vulnerable decision.
+# Interval: a Wilson 95% interval per cell; U3's interval is the sum of the per-cell bounds weighted by
+# N_stay,c / N_vulnerable (conservative), with a delta-method normal interval (collapses when u_c = 0) and a
+# Wilson-quadrature interval (U3 -/+ sqrt(sum_c (a_c * Wilson half-width_c)^2), asymmetric) reported next to it.
+# Weighted samples: when a committed sample is not uniform within a cell (e.g. M33's J stratum, matched by
+# decile of the teacher's best score), each sampled state carries a design weight w = 1 / inclusion probability
+# and u_c is the weighted (Hajek) share; the interval then uses Kish's effective n. With uniform sampling all
+# weights are equal and u_c is the plain share.
+# Proposed rule (report it, do not gate on it yet): FAIL if U3 > max(2 * U3_ref, 0.005), U3_ref = the E2 teacher
+# on teacher-driven states.
+SCHEMA_V3 = 'taisei_freeze_gate_v3'
+V3_WINDOWS = ('pre_hit', 'elsewhere')
+V3_FLAGS = ('flagged', 'not_flagged')
+V3_CELLS = tuple(f'{w}/{f}' for w in V3_WINDOWS for f in V3_FLAGS)
+V3_FACTOR = 2.0
+V3_FLOOR = 0.005
+V3_Z = 1.959963984540054          # two-sided 95% normal quantile
+
+
+def gate_v3_cell(pre_hit, flagged):
+    return f"{'pre_hit' if pre_hit else 'elsewhere'}/{'flagged' if flagged else 'not_flagged'}"
+
+
+def gate_v3_counts(decisions):
+    """decisions: iterable of dicts with bool keys vulnerable, stay, flagged, pre_hit (one policy's own
+    decisions). Returns N_vulnerable, stays per cell and moves per window (non-vulnerable decisions ignored).
+    A flagged decision that is not a stay is an input error (the v2 flag applies to stays only)."""
+    n = 0
+    stays = {c: 0 for c in V3_CELLS}
+    moves = {w: 0 for w in V3_WINDOWS}
+    for d in decisions:
+        if not d['vulnerable']:
+            continue
+        n += 1
+        if d['flagged'] and not d['stay']:
+            raise InvalidTrace('flagged decision that is not a stay')
+        if d['stay']:
+            stays[gate_v3_cell(d['pre_hit'], d['flagged'])] += 1
+        else:
+            moves['pre_hit' if d['pre_hit'] else 'elsewhere'] += 1
+    return {'vulnerable': n, 'stays': stays, 'moves': moves}
+
+
+def gate_v3_sample(stay_keys_by_cell, n_per_cell, rng_seed):
+    """Uniform sample (without replacement) of up to n_per_cell stays per cell, fixed RNG. Cells are visited in
+    V3_CELLS order and keys are sorted first, so the sample depends only on (keys, n_per_cell, rng_seed)."""
+    import random
+    rng = random.Random(rng_seed)
+    out = {}
+    for c in V3_CELLS:
+        keys = sorted(stay_keys_by_cell.get(c, ()))
+        out[c] = sorted(rng.sample(keys, n_per_cell)) if len(keys) > n_per_cell else keys
+    return out
+
+
+def wilson_interval(p, n, z=V3_Z):
+    """Wilson score interval for a share p observed on n (possibly effective, non-integer) samples."""
+    if n <= 0:
+        return (0.0, 1.0)
+    z2 = z * z
+    den = 1.0 + z2 / n
+    centre = (p + z2 / (2.0 * n)) / den
+    half = z * math.sqrt(max(0.0, p * (1.0 - p) / n + z2 / (4.0 * n * n))) / den
+    return (max(0.0, centre - half), min(1.0, centre + half))
+
+
+def u3_estimate(counts, samples, empty_by_construction=()):
+    """counts: output of gate_v3_counts. samples: {cell: [(f, w), ...]} with f in {0, 1} (sampled stay is
+    oracle-fatal while >= 1 action is safe) and w > 0 its design weight. Returns per-cell u_c with Wilson
+    intervals and U3 with intervals. A cell with stays but no samples is 'unmeasured': it is left out of U3,
+    and `u3_hi_with_unmeasured_as_1` bounds its contribution by 1. A cell without stays contributes 0; it is
+    'empty_by_construction' if listed so by the caller, else 'empty'."""
+    nv = counts['vulnerable']
+    if nv <= 0:
+        raise InvalidTrace('no vulnerable decisions')
+    cells, u3, lo, hi, var, unmeasured_share = {}, 0.0, 0.0, 0.0, 0.0, 0.0
+    q_lo = q_hi = 0.0
+    for c in V3_CELLS:
+        n_stay = counts['stays'][c]
+        a = n_stay / nv
+        sm = list(samples.get(c, ()))
+        if any(f not in (0, 1, True, False) or not w > 0 for f, w in sm):
+            raise ValueError(f'bad sample in cell {c}')
+        rec = {'stays': n_stay, 'share_of_vulnerable': a, 'sampled': len(sm),
+               'fatal_while_safe_sampled': int(sum(1 for f, _ in sm if f))}
+        if n_stay == 0:
+            if sm:
+                raise ValueError(f'cell {c} has samples but no stays')
+            rec.update(status='empty_by_construction' if c in empty_by_construction else 'empty',
+                       u=None, ci95=None, n_eff=0.0, contribution=0.0)
+        elif not sm:
+            rec.update(status='unmeasured', u=None, ci95=None, n_eff=0.0, contribution=None)
+            unmeasured_share += a
+        else:
+            sw = sum(w for _, w in sm)
+            u = sum(w for f, w in sm if f) / sw
+            n_eff = sw * sw / sum(w * w for _, w in sm)
+            ci = wilson_interval(u, n_eff)
+            rec.update(status='measured', u=u, ci95=list(ci), n_eff=n_eff, contribution=a * u,
+                       u_unweighted=rec['fatal_while_safe_sampled'] / len(sm))
+            u3 += a * u
+            lo += a * ci[0]
+            hi += a * ci[1]
+            var += a * a * u * (1.0 - u) / n_eff
+            q_lo += (a * (u - ci[0])) ** 2
+            q_hi += (a * (ci[1] - u)) ** 2
+        cells[c] = rec
+    sd = math.sqrt(var)
+    return {'schema': SCHEMA_V3, 'vulnerable': nv, 'cells': cells, 'U3': u3,
+            'U3_ci95_bound_sum': [lo, hi], 'U3_ci95_normal': [max(0.0, u3 - V3_Z * sd), u3 + V3_Z * sd],
+            'U3_ci95_wilson_quadrature': [max(0.0, u3 - math.sqrt(q_lo)), u3 + math.sqrt(q_hi)],
+            'unmeasured_share_of_vulnerable': unmeasured_share,
+            'u3_hi_with_unmeasured_as_1': hi + unmeasured_share,
+            'stays_per_vulnerable': sum(counts['stays'].values()) / nv}
+
+
+def freeze_gate_v3(u3, u3_ref):
+    """Proposed gate v3 rule (REPORT-ONLY): FAIL if U3 > max(2 * U3_ref, 0.005)."""
+    limit = max(V3_FACTOR * u3_ref, V3_FLOOR)
+    return {'gate_v3': 'FAIL' if u3 > limit else 'PASS', 'limit': limit, 'U3': u3, 'U3_ref': u3_ref,
+            'rule': f'FAIL if U3 > max({V3_FACTOR} * U3_ref, {V3_FLOOR})', 'report_only': True}
 
 def read_rows(path):
     path = pathlib.Path(path)

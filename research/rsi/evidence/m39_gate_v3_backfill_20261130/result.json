@@ -1,0 +1,784 @@
+{
+ "U3_ref": 0.0036948076980102603,
+ "all_checks_pass": true,
+ "brief": "claude/taisei-rsi-worker-brief-20261130-d.md",
+ "definition": {
+  "U3": "sum_c (N_stay,c / N_vulnerable) * u_c",
+  "cells": [
+   "pre_hit/flagged",
+   "pre_hit/not_flagged",
+   "elsewhere/flagged",
+   "elsewhere/not_flagged"
+  ],
+  "flag": "gate v2 unjustified-stay rule (stay and E2 max - score[chosen] > 5)",
+  "interval": "Wilson 95% per cell (Kish effective n); U3 = weighted sum of cell bounds (conservative); normal delta-method interval also reported",
+  "oracle": "M25_BESTOF_H120 (K_hold 8, H 120, alive_drop, best-of {E2 teacher, E13 ORACLE-48500 student})",
+  "pre_hit_anchor": "hit",
+  "pre_hit_window_decisions": 120,
+  "rule_report_only": "FAIL if U3 > max(2.0 * U3_ref, 0.005)",
+  "u_c": "design-weighted share of sampled stays that are oracle-fatal while >= 1 action is safe"
+ },
+ "e2_reference": {
+  "checks": {
+   "e2_label_equals_executed": true,
+   "executed_is_first_argmax": 33722,
+   "executed_not_first_argmax_tie_at_log_precision": 1,
+   "executed_regret_gt_1e-3": 0,
+   "pre_hit_vulnerable_equals_m36": true,
+   "regret_gt_threshold_stays": 0,
+   "selection_window_flags_match": true,
+   "set_b_rows": 200,
+   "uniform_rows_inside_window_not_used": 2,
+   "vulnerable_equals_m36": true
+  },
+  "counts": {
+   "moves": {
+    "elsewhere": 9632,
+    "pre_hit": 817
+   },
+   "stays": {
+    "elsewhere/flagged": 0,
+    "elsewhere/not_flagged": 22651,
+    "pre_hit/flagged": 0,
+    "pre_hit/not_flagged": 623
+   },
+   "vulnerable": 33723
+  },
+  "estimate": {
+   "U3": 0.0036948076980102603,
+   "U3_ci95_bound_sum": [
+    0.0019397721433287933,
+    0.04683719246237127
+   ],
+   "U3_ci95_normal": [
+    0.001404784241462848,
+    0.005984831154557673
+   ],
+   "U3_ci95_wilson_quadrature": [
+    0.0019397721433287935,
+    0.04420276798357233
+   ],
+   "cells": {
+    "elsewhere/flagged": {
+     "ci95": null,
+     "contribution": 0.0,
+     "fatal_while_safe_sampled": 0,
+     "n_eff": 0.0,
+     "sampled": 0,
+     "share_of_vulnerable": 0.0,
+     "status": "empty_by_construction",
+     "stays": 0,
+     "u": null
+    },
+    "elsewhere/not_flagged": {
+     "ci95": [
+      0.0,
+      0.06017185214208986
+     ],
+     "contribution": 0.0,
+     "fatal_while_safe_sampled": 0,
+     "n_eff": 60.0,
+     "sampled": 60,
+     "share_of_vulnerable": 0.6716780832073066,
+     "status": "measured",
+     "stays": 22651,
+     "u": 0.0,
+     "u_unweighted": 0.0
+    },
+    "pre_hit/flagged": {
+     "ci95": null,
+     "contribution": 0.0,
+     "fatal_while_safe_sampled": 0,
+     "n_eff": 0.0,
+     "sampled": 0,
+     "share_of_vulnerable": 0.0,
+     "status": "empty_by_construction",
+     "stays": 0,
+     "u": null
+    },
+    "pre_hit/not_flagged": {
+     "ci95": [
+      0.10499989725437704,
+      0.347573063463995
+     ],
+     "contribution": 0.0036948076980102603,
+     "fatal_while_safe_sampled": 8,
+     "n_eff": 40.0,
+     "sampled": 40,
+     "share_of_vulnerable": 0.0184740384900513,
+     "status": "measured",
+     "stays": 623,
+     "u": 0.2,
+     "u_unweighted": 0.2
+    }
+   },
+   "schema": "taisei_freeze_gate_v3",
+   "stays_per_vulnerable": 0.6901521216973578,
+   "u3_hi_with_unmeasured_as_1": 0.04683719246237127,
+   "unmeasured_share_of_vulnerable": 0.0,
+   "vulnerable": 33723
+  },
+  "policy": "E2 teacher (risk_aware_action)",
+  "pre_hit_sampled": {
+   "move_rate": 0.26666666666666666,
+   "moves": 60,
+   "moves_fatal_while_safe": 16,
+   "stay_rate": 0.2,
+   "stays": 40,
+   "stays_fatal_while_safe": 8
+  },
+  "states": "own rollouts, training seeds 47004-47007 (M36 set B pass 1)"
+ },
+ "inputs_sha256": {
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/labels/48500_47600.labels.jsonl.gz": "b7d30088619b0e1d4f4fb9f87cf1926038cb40a4ee0a0aec91e83c1f06625a2c",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/labels/48500_47601.labels.jsonl.gz": "48f9789f36d58078d3ab8bb76155b00f86f015550b9d39b40aa375246233767d",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/labels/48500_47602.labels.jsonl.gz": "89004031606c5aea3f91d370040cbf2e4ae54f77e6112249399fb9fd86b00b78",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/labels/48500_47603.labels.jsonl.gz": "88e7a61c3741b9e2770f39343958b4208676f82b2815eb8c0282263a0062f6c5",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/labels/48600_47600.labels.jsonl.gz": "9b8434e536208a39351dd3217570b6c043c125a9288ae47cf6fb5e96ae03d0f9",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/labels/48600_47601.labels.jsonl.gz": "89873909d010894da3b2a50e8129a244bdb3dff219e9bdbff2a264d881e901e1",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/labels/48600_47602.labels.jsonl.gz": "654ab3c144d07b7f79bfb39f121a9b21f9bc002cacfe40005759da0acd1f9bd8",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/labels/48600_47603.labels.jsonl.gz": "6a758a9cba1037d03907f92f8affa484f9f5e80780041f641852b4f1dba25230",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/labels/48700_47600.labels.jsonl.gz": "e1688dc792af3091d3d4d4fdfa295aa386a5983bc288d872a6f2d9a8f0e92e73",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/labels/48700_47601.labels.jsonl.gz": "83835a58460b1877a30ff483443fa42346be1d103a3f12bc20099de0ca6c5ef2",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/labels/48700_47602.labels.jsonl.gz": "bf2b87f30136ed69efc7a05980d6f449538f35f521d6d67f00a1dfc32ab2f104",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/labels/48700_47603.labels.jsonl.gz": "deb48e24e1fdc3ea151b1de97a0cec31609e272fcf7e102395419d8a57b0da97",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/result.json": "bf364ea3cd0ba9b8886ad6e4549bdce80901738c565819f29eff3f7c4bee0c2c",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/rollouts/48500_47600.steps.jsonl.gz": "a1718d45e229344f164f22a7ff5ccd83d67328014d1be3dd5135f9f90ca8845d",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/rollouts/48500_47601.steps.jsonl.gz": "9c739893fc8f8137cb37b71806999679d59df93274d7be249722e7c1b5ca0256",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/rollouts/48500_47602.steps.jsonl.gz": "7d6a06c8b466f4c6a7312d700d516292c7d479ed1f961e82bb7a2ad2128052e3",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/rollouts/48500_47603.steps.jsonl.gz": "d6f6d59e2f188404bef820742e495ec790ce4cfa4d0462b3885d71302a2cc5f9",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/rollouts/48600_47600.steps.jsonl.gz": "a9e9217d62c75aea1a56dd81a6fc611588000292697380f11b804b2f2ad8b62a",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/rollouts/48600_47601.steps.jsonl.gz": "4c2d1dca436459a3872f412f37b191037ad295693da0a63fe6cdaa3b1632fb4e",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/rollouts/48600_47602.steps.jsonl.gz": "8d45da3cea8bc8c81989457f90d51b9785cea9688127b77548834d8c7417d706",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/rollouts/48600_47603.steps.jsonl.gz": "eade8449a6cd2ee93f83151dd02873d948610267b2895d5b0e7cd826e30a30d3",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/rollouts/48700_47600.steps.jsonl.gz": "a1f9b14d76d48f004a61148bfe62218ba6f67e087e150d1344eee41f35157be4",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/rollouts/48700_47601.steps.jsonl.gz": "e13121577afd3e16bd8f9d036046a222fb0c07349bfff05e2a0398a6b9d0d071",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/rollouts/48700_47602.steps.jsonl.gz": "5524e74e83777a8e7ad4e7535df3d66a7051fceb32637a4c8025186e795e3415",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/rollouts/48700_47603.steps.jsonl.gz": "8fdc81094a868dc9e7fd9554f7264d430c5b5c0d86b410ad9bc5ba9f43cd875b",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/selection/48500.json": "77fc04848d9c5e2a5e4b9d961d98eccb7f54b14577c03583fbd69aa99db21295",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/selection/48600.json": "2c75c4d958711920bff351510d8006975071a69be4015665296f54feb4daae55",
+  "research/rsi/evidence/m33_stay_oracle_audit_20261130/selection/48700.json": "772f3ac11f415498b2aa984ac45a7dccd39d4af68aab53766f134b235e6f332d",
+  "research/rsi/evidence/m36_teacher_geom_20261130/oracle_labels_teacher_variants.jsonl.gz": "f78295549ba34b893dad3f827bda42a1146b07a5f1133857d4dce8b35403bc97",
+  "research/rsi/evidence/m36_teacher_geom_20261130/result.json": "773245948a296ebcc8feb22d65817095087a0921fb5115beb14b7d41d135b6db",
+  "research/rsi/evidence/m36_teacher_geom_20261130/rollouts/47004.steps.jsonl.gz": "1b73f288a8e308735b7ab81bfa4c1a2ff0135e2d08ced86d802e09611f565a27",
+  "research/rsi/evidence/m36_teacher_geom_20261130/rollouts/47005.steps.jsonl.gz": "5cd1f7b178f074b86dab7188a09b4bf82b481fcd2d0cc35ff1d1e5a5adbbf33a",
+  "research/rsi/evidence/m36_teacher_geom_20261130/rollouts/47006.steps.jsonl.gz": "5b802dcc7738a70d388cd45fe24b315f3587097f64fac0a86ac238f45db31e39",
+  "research/rsi/evidence/m36_teacher_geom_20261130/rollouts/47007.steps.jsonl.gz": "c3802b73703054d6875716faef3e4efc0853efb7bea61da86dbceea86578912e",
+  "research/rsi/evidence/m36_teacher_geom_20261130/selection_b.json": "2cba97fabd3ef29b85dbe206cacf3c23896c967cc33b7f17438681d223ea9c6b"
+ },
+ "offpolicy_label_stats": {
+  "set_A_e2": {
+   "pre_hit": {
+    "move_fatal_rate": 0.225,
+    "move_labels": 80,
+    "move_labels_fatal_while_safe": 18,
+    "states": 100,
+    "stay_fatal_rate": 0.2,
+    "stay_label_share": 0.2,
+    "stay_labels": 20,
+    "stay_labels_fatal_while_safe": 4
+   },
+   "source": "M36 set A: labels on E8 child-48600 states (M16 pass 1), off-policy for every teacher",
+   "uniform": {
+    "move_fatal_rate": 0.04878048780487805,
+    "move_labels": 41,
+    "move_labels_fatal_while_safe": 2,
+    "states": 100,
+    "stay_fatal_rate": 0.0,
+    "stay_label_share": 0.59,
+    "stay_labels": 59,
+    "stay_labels_fatal_while_safe": 0
+   },
+   "variant": "e2"
+  },
+  "set_A_m3": {
+   "pre_hit": {
+    "move_fatal_rate": 0.14666666666666667,
+    "move_labels": 75,
+    "move_labels_fatal_while_safe": 11,
+    "states": 100,
+    "stay_fatal_rate": 0.16,
+    "stay_label_share": 0.25,
+    "stay_labels": 25,
+    "stay_labels_fatal_while_safe": 4
+   },
+   "source": "M36 set A: labels on E8 child-48600 states (M16 pass 1), off-policy for every teacher",
+   "uniform": {
+    "move_fatal_rate": 0.06060606060606061,
+    "move_labels": 33,
+    "move_labels_fatal_while_safe": 2,
+    "states": 100,
+    "stay_fatal_rate": 0.0,
+    "stay_label_share": 0.67,
+    "stay_labels": 67,
+    "stay_labels_fatal_while_safe": 0
+   },
+   "variant": "m3"
+  },
+  "set_B_m3": {
+   "pre_hit": {
+    "move_fatal_rate": 0.23076923076923078,
+    "move_labels": 52,
+    "move_labels_fatal_while_safe": 12,
+    "states": 100,
+    "stay_fatal_rate": 0.25,
+    "stay_label_share": 0.48,
+    "stay_labels": 48,
+    "stay_labels_fatal_while_safe": 12
+   },
+   "source": "M36 set B: labels on E2-driven states; off-policy for v3-m3",
+   "uniform": {
+    "move_fatal_rate": 0.0,
+    "move_labels": 35,
+    "move_labels_fatal_while_safe": 0,
+    "states": 100,
+    "stay_fatal_rate": 0.015384615384615385,
+    "stay_label_share": 0.65,
+    "stay_labels": 65,
+    "stay_labels_fatal_while_safe": 1
+   },
+   "variant": "m3"
+  }
+ },
+ "qa11": {
+  "a": "U3_ref = E2 on M36 set B only (own states)",
+  "b": "set A reported separately as off-policy, not pooled",
+  "c": "v3-m3 reported off-policy on E2 states, no U3",
+  "d": "E2 v2-flagged cells marked empty_by_construction"
+ },
+ "resolution_note": {
+  "text": "Samples per cell needed, with 0 fatal stays observed, for that cell alone to bound its U3 contribution at or below the 0.005 floor (Wilson 95% upper bound x cell share).",
+  "zero_event_samples_needed_for_floor": {
+   "48500": {
+    "elsewhere/flagged": 32,
+    "elsewhere/not_flagged": 448,
+    "pre_hit/flagged": 5,
+    "pre_hit/not_flagged": 13
+   },
+   "48600": {
+    "elsewhere/flagged": 18,
+    "elsewhere/not_flagged": 493,
+    "pre_hit/flagged": 6,
+    "pre_hit/not_flagged": 24
+   },
+   "48700": {
+    "elsewhere/flagged": 28,
+    "elsewhere/not_flagged": 473,
+    "pre_hit/flagged": 5,
+    "pre_hit/not_flagged": 18
+   },
+   "e2": {
+    "elsewhere/flagged": 0,
+    "elsewhere/not_flagged": 513,
+    "pre_hit/flagged": 0,
+    "pre_hit/not_flagged": 11
+   }
+  }
+ },
+ "schema": "taisei_freeze_gate_v3",
+ "simulator_decisions": 0,
+ "students": {
+  "48500": {
+   "U3_unweighted_report_only": 0.003886538708060926,
+   "checks": {
+    "f_counts_equal_committed_result": true,
+    "flag_rule_matches": 28603,
+    "flag_rule_mismatches": 0,
+    "flagged_equals_selection": true,
+    "j_bins_equal_want": true,
+    "pre_hit_flags_match_labels": true,
+    "pre_hit_vulnerable_equals_selection": true,
+    "unflagged_equals_selection": true,
+    "vulnerable_equals_selection": true
+   },
+   "counts": {
+    "moves": {
+     "elsewhere": 9046,
+     "pre_hit": 527
+    },
+    "stays": {
+     "elsewhere/flagged": 1321,
+     "elsewhere/not_flagged": 16796,
+     "pre_hit/flagged": 298,
+     "pre_hit/not_flagged": 615
+    },
+    "vulnerable": 28603
+   },
+   "estimate": {
+    "U3": 0.0036582170973575084,
+    "U3_ci95_bound_sum": [
+     0.001124432852478651,
+     0.11681633413420936
+    ],
+    "U3_ci95_normal": [
+     0.00023745283772679156,
+     0.007078981356988225
+    ],
+    "U3_ci95_wilson_quadrature": [
+     0.0018382034207229411,
+     0.10776881594877337
+    ],
+    "cells": {
+     "elsewhere/flagged": {
+      "ci95": [
+       0.0,
+       0.048113585065137326
+      ],
+      "contribution": 0.0,
+      "fatal_while_safe_sampled": 0,
+      "n_eff": 76.0,
+      "sampled": 76,
+      "share_of_vulnerable": 0.04618396671677796,
+      "status": "measured",
+      "stays": 1321,
+      "u": 0.0,
+      "u_unweighted": 0.0
+     },
+     "elsewhere/not_flagged": {
+      "ci95": [
+       0.0,
+       0.17701985259753544
+      ],
+      "contribution": 0.0,
+      "fatal_while_safe_sampled": 0,
+      "n_eff": 17.85926437122886,
+      "sampled": 80,
+      "share_of_vulnerable": 0.587211131699472,
+      "status": "measured",
+      "stays": 16796,
+      "u": 0.0,
+      "u_unweighted": 0.0
+     },
+     "pre_hit/flagged": {
+      "ci95": [
+       0.06678676328632951,
+       0.3585307064969906
+      ],
+      "contribution": 0.001736414595205631,
+      "fatal_while_safe_sampled": 4,
+      "n_eff": 24.000000000000004,
+      "sampled": 24,
+      "share_of_vulnerable": 0.010418487571233787,
+      "status": "measured",
+      "stays": 298,
+      "u": 0.16666666666666666,
+      "u_unweighted": 0.16666666666666666
+     },
+     "pre_hit/not_flagged": {
+      "ci95": [
+       0.01993446734978968,
+       0.32141782862672474
+      ],
+      "contribution": 0.0019218025021518776,
+      "fatal_while_safe_sampled": 2,
+      "n_eff": 15.561618341379548,
+      "sampled": 20,
+      "share_of_vulnerable": 0.02150124112855295,
+      "status": "measured",
+      "stays": 615,
+      "u": 0.08938100320170757,
+      "u_unweighted": 0.1
+     }
+    },
+    "schema": "taisei_freeze_gate_v3",
+    "stays_per_vulnerable": 0.6653148271160367,
+    "u3_hi_with_unmeasured_as_1": 0.11681633413420936,
+    "unmeasured_share_of_vulnerable": 0.0,
+    "vulnerable": 28603
+   },
+   "f_by_stratum": {
+    "J": {
+     "f": 2,
+     "states": 100
+    },
+    "M": {
+     "f": 0,
+     "states": 50
+    },
+    "U": {
+     "f": 4,
+     "states": 100
+    }
+   },
+   "gate_v3": {
+    "U3": 0.0036582170973575084,
+    "U3_ref": 0.0036948076980102603,
+    "gate_v3": "PASS",
+    "limit": 0.007389615396020521,
+    "report_only": true,
+    "rule": "FAIL if U3 > max(2.0 * U3_ref, 0.005)"
+   },
+   "policy": "E17 AUX-TEACHER-48500",
+   "pre_hit_sampled": {
+    "move_rate": null,
+    "moves": 0,
+    "moves_fatal_while_safe": 0,
+    "stay_rate": 0.13636363636363635,
+    "stays": 44,
+    "stays_fatal_while_safe": 6
+   },
+   "sample_counts_per_cell": {
+    "elsewhere/flagged": {
+     "fatal_while_safe": 0,
+     "n": 76
+    },
+    "elsewhere/not_flagged": {
+     "fatal_while_safe": 0,
+     "n": 80
+    },
+    "pre_hit/flagged": {
+     "fatal_while_safe": 4,
+     "n": 24
+    },
+    "pre_hit/not_flagged": {
+     "fatal_while_safe": 2,
+     "n": 20
+    }
+   },
+   "states": "own deterministic masked-argmax rollouts, training seeds 47600-47603 (M33)"
+  },
+  "48600": {
+   "U3_unweighted_report_only": 0.04525208323506142,
+   "checks": {
+    "f_counts_equal_committed_result": true,
+    "flag_rule_matches": 17618,
+    "flag_rule_mismatches": 0,
+    "flagged_equals_selection": true,
+    "j_bins_equal_want": true,
+    "pre_hit_flags_match_labels": true,
+    "pre_hit_vulnerable_equals_selection": true,
+    "unflagged_equals_selection": true,
+    "vulnerable_equals_selection": true
+   },
+   "counts": {
+    "moves": {
+     "elsewhere": 4292,
+     "pre_hit": 616
+    },
+    "stays": {
+     "elsewhere/flagged": 493,
+     "elsewhere/not_flagged": 11393,
+     "pre_hit/flagged": 208,
+     "pre_hit/not_flagged": 616
+    },
+    "vulnerable": 17618
+   },
+   "estimate": {
+    "U3": 0.021116792064482817,
+    "U3_ci95_bound_sum": [
+     0.010236562138182732,
+     0.18039104080030646
+    ],
+    "U3_ci95_normal": [
+     0.005051203914110163,
+     0.03718238021485547
+    ],
+    "U3_ci95_wilson_quadrature": [
+     0.013090792721338102,
+     0.16780291321769997
+    ],
+    "cells": {
+     "elsewhere/flagged": {
+      "ci95": [
+       0.0024222514664838588,
+       0.07359737270963818
+      ],
+      "contribution": 0.0003833252728762769,
+      "fatal_while_safe_sampled": 1,
+      "n_eff": 73.0,
+      "sampled": 73,
+      "share_of_vulnerable": 0.027982744919968213,
+      "status": "measured",
+      "stays": 493,
+      "u": 0.013698630136986302,
+      "u_unweighted": 0.0136986301369863
+     },
+     "elsewhere/not_flagged": {
+      "ci95": [
+       5.962177666601898e-06,
+       0.2276849042964262
+      ],
+      "contribution": 0.0008562088245162007,
+      "fatal_while_safe_sampled": 2,
+      "n_eff": 13.183241937402434,
+      "sampled": 75,
+      "share_of_vulnerable": 0.6466681802701782,
+      "status": "measured",
+      "stays": 11393,
+      "u": 0.0013240311656566683,
+      "u_unweighted": 0.02666666666666667
+     },
+     "pre_hit/flagged": {
+      "ci95": [
+       0.27585858177023004,
+       0.6268697548677553
+      ],
+      "contribution": 0.005247158840075177,
+      "fatal_while_safe_sampled": 12,
+      "n_eff": 26.999999999999993,
+      "sampled": 27,
+      "share_of_vulnerable": 0.011806107390169145,
+      "status": "measured",
+      "stays": 208,
+      "u": 0.44444444444444453,
+      "u_unweighted": 0.4444444444444444
+     },
+     "pre_hit/not_flagged": {
+      "ci95": [
+       0.19757641181682367,
+       0.6776669292406994
+      ],
+      "contribution": 0.014630099127015163,
+      "fatal_while_safe_sampled": 16,
+      "n_eff": 12.486040110106172,
+      "sampled": 25,
+      "share_of_vulnerable": 0.03496424111703939,
+      "status": "measured",
+      "stays": 616,
+      "u": 0.41843033509700184,
+      "u_unweighted": 0.64
+     }
+    },
+    "schema": "taisei_freeze_gate_v3",
+    "stays_per_vulnerable": 0.721421273697355,
+    "u3_hi_with_unmeasured_as_1": 0.18039104080030646,
+    "unmeasured_share_of_vulnerable": 0.0,
+    "vulnerable": 17618
+   },
+   "f_by_stratum": {
+    "J": {
+     "f": 18,
+     "states": 100
+    },
+    "M": {
+     "f": 0,
+     "states": 50
+    },
+    "U": {
+     "f": 13,
+     "states": 100
+    }
+   },
+   "gate_v3": {
+    "U3": 0.021116792064482817,
+    "U3_ref": 0.0036948076980102603,
+    "gate_v3": "FAIL",
+    "limit": 0.007389615396020521,
+    "report_only": true,
+    "rule": "FAIL if U3 > max(2.0 * U3_ref, 0.005)"
+   },
+   "policy": "E17 AUX-TEACHER-48600",
+   "pre_hit_sampled": {
+    "move_rate": 0.0,
+    "moves": 7,
+    "moves_fatal_while_safe": 0,
+    "stay_rate": 0.5384615384615384,
+    "stays": 52,
+    "stays_fatal_while_safe": 28
+   },
+   "sample_counts_per_cell": {
+    "elsewhere/flagged": {
+     "fatal_while_safe": 1,
+     "n": 73
+    },
+    "elsewhere/not_flagged": {
+     "fatal_while_safe": 2,
+     "n": 75
+    },
+    "pre_hit/flagged": {
+     "fatal_while_safe": 12,
+     "n": 27
+    },
+    "pre_hit/not_flagged": {
+     "fatal_while_safe": 16,
+     "n": 25
+    }
+   },
+   "states": "own deterministic masked-argmax rollouts, training seeds 47600-47603 (M33)"
+  },
+  "48700": {
+   "U3_unweighted_report_only": 0.01823785656523954,
+   "checks": {
+    "f_counts_equal_committed_result": true,
+    "flag_rule_matches": 21192,
+    "flag_rule_mismatches": 0,
+    "flagged_equals_selection": true,
+    "j_bins_equal_want": true,
+    "pre_hit_flags_match_labels": true,
+    "pre_hit_vulnerable_equals_selection": true,
+    "unflagged_equals_selection": true,
+    "vulnerable_equals_selection": true
+   },
+   "counts": {
+    "moves": {
+     "elsewhere": 5768,
+     "pre_hit": 615
+    },
+    "stays": {
+     "elsewhere/flagged": 856,
+     "elsewhere/not_flagged": 13128,
+     "pre_hit/flagged": 224,
+     "pre_hit/not_flagged": 601
+    },
+    "vulnerable": 21192
+   },
+   "estimate": {
+    "U3": 0.006461473144073095,
+    "U3_ci95_bound_sum": [
+     0.0014990507616784708,
+     0.15582315321918322
+    ],
+    "U3_ci95_normal": [
+     0.0,
+     0.018213179633035828
+    ],
+    "U3_ci95_wilson_quadrature": [
+     0.003250705916323416,
+     0.14159120869034375
+    ],
+    "cells": {
+     "elsewhere/flagged": {
+      "ci95": [
+       0.00249060327054422,
+       0.07556050520249005
+      ],
+      "contribution": 0.0005689098729789078,
+      "fatal_while_safe_sampled": 1,
+      "n_eff": 71.00000000000001,
+      "sampled": 71,
+      "share_of_vulnerable": 0.040392600981502456,
+      "status": "measured",
+      "stays": 856,
+      "u": 0.014084507042253521,
+      "u_unweighted": 0.014084507042253521
+     },
+     "elsewhere/not_flagged": {
+      "ci95": [
+       2.4448525748482774e-06,
+       0.21826198859195067
+      ],
+      "contribution": 0.000511391216824477,
+      "fatal_while_safe_sampled": 1,
+      "n_eff": 13.863431477522285,
+      "sampled": 87,
+      "share_of_vulnerable": 0.6194790486976217,
+      "status": "measured",
+      "stays": 13128,
+      "u": 0.0008255181799927116,
+      "u_unweighted": 0.011494252873563218
+     },
+     "pre_hit/flagged": {
+      "ci95": [
+       0.0759785725289123,
+       0.34548439890195237
+      ],
+      "contribution": 0.001822418349149321,
+      "fatal_while_safe_sampled": 5,
+      "n_eff": 29.000000000000007,
+      "sampled": 29,
+      "share_of_vulnerable": 0.010570026425066062,
+      "status": "measured",
+      "stays": 224,
+      "u": 0.17241379310344826,
+      "u_unweighted": 0.1724137931034483
+     },
+     "pre_hit/not_flagged": {
+      "ci95": [
+       0.020939485974750982,
+       0.4905034591987258
+      ],
+      "contribution": 0.003558753705120389,
+      "fatal_while_safe_sampled": 4,
+      "n_eff": 7.2053040172209055,
+      "sampled": 13,
+      "share_of_vulnerable": 0.028359758399395998,
+      "status": "measured",
+      "stays": 601,
+      "u": 0.12548603746907036,
+      "u_unweighted": 0.3076923076923077
+     }
+    },
+    "schema": "taisei_freeze_gate_v3",
+    "stays_per_vulnerable": 0.6988014345035862,
+    "u3_hi_with_unmeasured_as_1": 0.15582315321918322,
+    "unmeasured_share_of_vulnerable": 0.0,
+    "vulnerable": 21192
+   },
+   "f_by_stratum": {
+    "J": {
+     "f": 5,
+     "states": 100
+    },
+    "M": {
+     "f": 0,
+     "states": 50
+    },
+    "U": {
+     "f": 6,
+     "states": 100
+    }
+   },
+   "gate_v3": {
+    "U3": 0.006461473144073095,
+    "U3_ref": 0.0036948076980102603,
+    "gate_v3": "PASS",
+    "limit": 0.007389615396020521,
+    "report_only": true,
+    "rule": "FAIL if U3 > max(2.0 * U3_ref, 0.005)"
+   },
+   "policy": "E17 AUX-TEACHER-48700",
+   "pre_hit_sampled": {
+    "move_rate": 0.0,
+    "moves": 5,
+    "moves_fatal_while_safe": 0,
+    "stay_rate": 0.21428571428571427,
+    "stays": 42,
+    "stays_fatal_while_safe": 9
+   },
+   "sample_counts_per_cell": {
+    "elsewhere/flagged": {
+     "fatal_while_safe": 1,
+     "n": 71
+    },
+    "elsewhere/not_flagged": {
+     "fatal_while_safe": 1,
+     "n": 87
+    },
+    "pre_hit/flagged": {
+     "fatal_while_safe": 5,
+     "n": 29
+    },
+    "pre_hit/not_flagged": {
+     "fatal_while_safe": 4,
+     "n": 13
+    }
+   },
+   "states": "own deterministic masked-argmax rollouts, training seeds 47600-47603 (M33)"
+  }
+ },
+ "students_arm": {
+  "U3": 0.009102148919302985,
+  "U3_ci95_bound_sum": [
+   0.003623600616668007,
+   0.14569343042264135
+  ],
+  "gate_v3": {
+   "U3": 0.009102148919302985,
+   "U3_ref": 0.0036948076980102603,
+   "gate_v3": "FAIL",
+   "limit": 0.007389615396020521,
+   "report_only": true,
+   "rule": "FAIL if U3 > max(2.0 * U3_ref, 0.005)"
+  },
+  "pre_hit_sampled": {
+   "move_rate": 0.0,
+   "moves": 12,
+   "moves_fatal_while_safe": 0,
+   "stay_rate": 0.3115942028985507,
+   "stays": 138,
+   "stays_fatal_while_safe": 43
+  },
+  "vulnerable": 67413
+ },
+ "task": "M39"
+}

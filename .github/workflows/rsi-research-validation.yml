@@ -131,6 +131,9 @@ on:
       - "research/rsi/m37_teacher_policy.py"
       - "research/rsi/test_m37_teacher_policy.py"
       - "research/rsi/evidence/m37_teacher_policy_20261130/**"
+      - "research/rsi/m39_gate_v3_backfill.py"
+      - "research/rsi/test_m39_gate_v3_backfill.py"
+      - "research/rsi/evidence/m39_gate_v3_backfill_20261130/**"
       - "research/rsi/m33_stay_oracle_audit.py"
       - "research/rsi/test_m33_stay_oracle_audit.py"
       - "research/rsi/evidence/m33_stay_oracle_audit_20261130/**"
@@ -227,6 +230,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m19_oracle_horizon.py' -v
           python -m unittest discover -s research/rsi -p 'test_m25_best_of_continuation.py' -v
           python -m unittest discover -s research/rsi -p 'test_m33_stay_oracle_audit.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m39_gate_v3_backfill.py' -v
           python -m unittest discover -s research/rsi -p 'test_m36_teacher_geom.py' -v
           python -m unittest discover -s research/rsi -p 'test_m35_stage3_anchored.py' -v
           python -m unittest discover -s research/rsi -p 'test_m37_teacher_policy.py' -v
