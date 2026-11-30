@@ -1,0 +1,696 @@
+{
+ "agreement": {
+  "L": {
+   "e2": 0.8833333333333333,
+   "v1": 0.8925925925925926,
+   "v11": 0.8962962962962963,
+   "v1_laser": 0.8962962962962963,
+   "v1_vel": 0.8925925925925926
+  },
+  "O": {
+   "e2": 0.79,
+   "v1": 0.8911111111111111,
+   "v11": 0.9227777777777778,
+   "v1_laser": 0.8911111111111111,
+   "v1_vel": 0.9227777777777778
+  },
+  "U": {
+   "e2": 0.82,
+   "v1": 0.8955555555555555,
+   "v11": 0.8977777777777778,
+   "v1_laser": 0.8966666666666666,
+   "v1_vel": 0.8966666666666666
+  },
+  "all": {
+   "e2": 0.8138888888888889,
+   "v1": 0.8925925925925926,
+   "v11": 0.9114197530864198,
+   "v1_laser": 0.8935185185185185,
+   "v1_vel": 0.9104938271604939
+  }
+ },
+ "amendment": {
+  "H50l": "evaluated only if n_L >= 30 (else UNTESTED, no claim, QA-13 stays open); SUPPORTED iff v1.1 >= 0.95 on L and v1.1 >= v1 on L; FALSIFIED iff v1.1 < 0.90 on L; otherwise INDETERMINATE.",
+  "H50v": "SUPPORTED iff v1.1 >= 0.95 on O and v1.1 >= v1 + 0.03 on O and the Stage 1 regression is bit-identical; FALSIFIED iff v1.1 <= v1 on O or the regression differs; otherwise INDETERMINATE. v1 + velocity only (v1_vel) on O reported beside it.",
+  "adoption": "H50v SUPPORTED -> NOMOVE velocity rule adopted for Stage 3 students; laser radius only on H50l SUPPORTED; H50v alone -> Stage 3 student schema = v1 + velocity (schema_options of v1_vel), not full tskill3_v1.1.",
+  "decided_before_any_outcome": true,
+  "event": "T-20261128-159",
+  "overall_verdict": "T-20261128-157 verdict still computed and reported verbatim",
+  "source": "supervisor Cycle 16 amendment, brief 2026-11-30-h"
+ },
+ "component_verdicts": {
+  "H50l": {
+   "L_agreement": {
+    "v1": 0.8925925925925926,
+    "v11": 0.8962962962962963
+   },
+   "falsified_checks": {
+    "L_v11_lt_0.90": true
+   },
+   "invalid_run": false,
+   "min_n_L": 30,
+   "n_L": 30,
+   "supported_checks": {
+    "L_v11_ge_0.95": false,
+    "L_v11_ge_v1": true
+   },
+   "verdict": "FALSIFIED"
+  },
+  "H50v": {
+   "O_agreement": {
+    "v1": 0.8911111111111111,
+    "v11": 0.9227777777777778,
+    "v1_vel": 0.9227777777777778
+   },
+   "falsified_checks": {
+    "O_v11_le_v1": false,
+    "regression_differs": false
+   },
+   "invalid_run": false,
+   "supported_checks": {
+    "O_v11_ge_0.95": false,
+    "O_v11_ge_v1_plus_0.03": true,
+    "regression_identical": true
+   },
+   "verdict": "INDETERMINATE"
+  },
+  "adoption": "nothing adopted"
+ },
+ "config": {
+  "difficulty": "easy",
+  "fidelity_seed": 5051,
+  "hit_rule": "alive_drop",
+  "horizon": 60,
+  "laser_sel_px": 96.0,
+  "max_frames": 4000,
+  "nomove_sel_px": 128.0,
+  "policy": "risk_aware_teacher.risk_aware_action (E2), unmasked, skills NONE",
+  "predictors": {
+   "e2": [
+    "e2",
+    "exported",
+    "visual"
+   ],
+   "v1": [
+    "true",
+    "exported",
+    "visual"
+   ],
+   "v11": [
+    "true",
+    "fd_nomove",
+    "collision"
+   ],
+   "v1_laser": [
+    "true",
+    "exported",
+    "collision"
+   ],
+   "v1_vel": [
+    "true",
+    "fd_nomove",
+    "visual"
+   ]
+  },
+  "regression": {
+   "max_frames": 2000,
+   "model": "research/rsi/evidence/e17_ppo_aux_oracle_20261130/aux_teacher_48700/model.pt",
+   "seed": 47800
+  },
+  "seeds": [
+   47930,
+   47931,
+   47932,
+   47933
+  ],
+  "select_seed": 5050,
+  "stage": 3,
+  "stop_decisions": 400000,
+  "strata": {
+   "L": 100,
+   "O": 100,
+   "U": 50
+  }
+ },
+ "criteria_checks": {
+  "falsified_checks": {
+   "L_v11_lt_0.90": true,
+   "O_v11_le_v1": false,
+   "regression_differs": false
+  },
+  "supported_checks": {
+   "L_v11_ge_0.95": false,
+   "L_v11_ge_v1": true,
+   "O_v11_ge_0.95": false,
+   "O_v11_ge_v1_plus_0.03": true,
+   "regression_identical": true
+  }
+ },
+ "decisions": {
+  "fidelity": 11257,
+  "holds": 156482,
+  "pipecheck": 4129,
+  "regression": 2000,
+  "replays": 14110,
+  "rollouts": 14574,
+  "total": 202552
+ },
+ "dev_eval_seeds_used": [
+  42152
+ ],
+ "dev_seed_use": "pipeline reproduction only",
+ "effective_sample": {
+  "distinct_trajectories": 4,
+  "pairwise_first_divergent_decision": {
+   "47930-47931": 1112,
+   "47930-47932": 1049,
+   "47930-47933": 1049,
+   "47931-47932": 1049,
+   "47931-47933": 1049,
+   "47932-47933": 1092
+  }
+ },
+ "misses_v1": {
+  "L": {
+   "both_hit_t_differs": 78,
+   "fn_by_cause": {
+    "bullet": 7,
+    "laser": 30,
+    "other": 3
+   },
+   "fp_by_source": {
+    "bullet": 16,
+    "laser": 2
+   }
+  },
+  "O": {
+   "both_hit_t_differs": 454,
+   "fn_by_cause": {
+    "bullet": 30,
+    "enemy_body": 2,
+    "nomove_bullet": 54,
+    "other": 47
+   },
+   "fp_by_source": {
+    "bullet": 63
+   }
+  },
+  "U": {
+   "both_hit_t_differs": 79,
+   "fn_by_cause": {
+    "bullet": 43,
+    "laser": 6,
+    "nomove_bullet": 2,
+    "other": 2
+   },
+   "fp_by_source": {
+    "bullet": 37,
+    "laser": 4
+   }
+  },
+  "all": {
+   "both_hit_t_differs": 611,
+   "fn_by_cause": {
+    "bullet": 80,
+    "enemy_body": 2,
+    "laser": 36,
+    "nomove_bullet": 56,
+    "other": 52
+   },
+   "fp_by_source": {
+    "bullet": 116,
+    "laser": 6
+   }
+  }
+ },
+ "misses_v11": {
+  "L": {
+   "both_hit_t_differs": 79,
+   "fn_by_cause": {
+    "bullet": 7,
+    "laser": 28,
+    "other": 3
+   },
+   "fp_by_source": {
+    "bullet": 16,
+    "laser": 2
+   }
+  },
+  "O": {
+   "both_hit_t_differs": 457,
+   "fn_by_cause": {
+    "bullet": 25,
+    "enemy_body": 2,
+    "nomove_bullet": 8,
+    "other": 27
+   },
+   "fp_by_source": {
+    "bullet": 31,
+    "nomove_bullet": 46
+   }
+  },
+  "U": {
+   "both_hit_t_differs": 83,
+   "fn_by_cause": {
+    "bullet": 40,
+    "laser": 6,
+    "nomove_bullet": 1,
+    "other": 2
+   },
+   "fp_by_source": {
+    "bullet": 34,
+    "laser": 5,
+    "nomove_bullet": 4
+   }
+  },
+  "all": {
+   "both_hit_t_differs": 619,
+   "fn_by_cause": {
+    "bullet": 72,
+    "enemy_body": 2,
+    "laser": 34,
+    "nomove_bullet": 9,
+    "other": 32
+   },
+   "fp_by_source": {
+    "bullet": 81,
+    "laser": 7,
+    "nomove_bullet": 50
+   }
+  }
+ },
+ "n_features": 612,
+ "n_per_stratum": {
+  "L": 30,
+  "O": 100,
+  "U": 50
+ },
+ "plan_event": "T-20261128-157",
+ "pool": {
+  "L": 30,
+  "L_and_O": 0,
+  "O": 2418,
+  "U": 10187,
+  "vulnerable": 12635
+ },
+ "regression": {
+  "alive_frames": 2000,
+  "bit_identical": true,
+  "decisions": 2000,
+  "first_difference": null,
+  "identical": 2000,
+  "laser_segments_seen": 0,
+  "nomove_bullets_seen": 0,
+  "seed": 47800
+ },
+ "rollouts": {
+  "47930": {
+   "alive_frames": 3276,
+   "decisions": 3476
+  },
+  "47931": {
+   "alive_frames": 3361,
+   "decisions": 3561
+  },
+  "47932": {
+   "alive_frames": 3337,
+   "decisions": 3537
+  },
+  "47933": {
+   "alive_frames": 3858,
+   "decisions": 4000
+  }
+ },
+ "schema": "tskill3_v1.1",
+ "sealed_final_seeds_used": 0,
+ "task": "M50",
+ "tti": {
+  "L": {
+   "e2": {
+    "agreement": 0.8833333333333333,
+    "exact_t_share_both_hit": 0.02608695652173913,
+    "fn": 26,
+    "fp": 37,
+    "mae_t_both_hit": 11.843478260869565,
+    "mean_signed_error_t": -9.547826086956523,
+    "pairs": 540,
+    "precision": 0.756578947368421,
+    "pred_hit_share": 0.2814814814814815,
+    "recall": 0.8156028368794326,
+    "tn": 362,
+    "tp": 115,
+    "true_hit_share": 0.2611111111111111
+   },
+   "v1": {
+    "agreement": 0.8925925925925926,
+    "exact_t_share_both_hit": 0.22772277227722773,
+    "fn": 40,
+    "fp": 18,
+    "mae_t_both_hit": 6.485148514851486,
+    "mean_signed_error_t": 0.009900990099009901,
+    "pairs": 540,
+    "precision": 0.8487394957983193,
+    "pred_hit_share": 0.22037037037037038,
+    "recall": 0.7163120567375887,
+    "tn": 381,
+    "tp": 101,
+    "true_hit_share": 0.2611111111111111
+   },
+   "v11": {
+    "agreement": 0.8962962962962963,
+    "exact_t_share_both_hit": 0.23300970873786409,
+    "fn": 38,
+    "fp": 18,
+    "mae_t_both_hit": 6.893203883495145,
+    "mean_signed_error_t": 0.36893203883495146,
+    "pairs": 540,
+    "precision": 0.8512396694214877,
+    "pred_hit_share": 0.22407407407407406,
+    "recall": 0.7304964539007093,
+    "tn": 381,
+    "tp": 103,
+    "true_hit_share": 0.2611111111111111
+   },
+   "v1_laser": {
+    "agreement": 0.8962962962962963,
+    "exact_t_share_both_hit": 0.23300970873786409,
+    "fn": 38,
+    "fp": 18,
+    "mae_t_both_hit": 6.893203883495145,
+    "mean_signed_error_t": 0.36893203883495146,
+    "pairs": 540,
+    "precision": 0.8512396694214877,
+    "pred_hit_share": 0.22407407407407406,
+    "recall": 0.7304964539007093,
+    "tn": 381,
+    "tp": 103,
+    "true_hit_share": 0.2611111111111111
+   },
+   "v1_vel": {
+    "agreement": 0.8925925925925926,
+    "exact_t_share_both_hit": 0.22772277227722773,
+    "fn": 40,
+    "fp": 18,
+    "mae_t_both_hit": 6.485148514851486,
+    "mean_signed_error_t": 0.009900990099009901,
+    "pairs": 540,
+    "precision": 0.8487394957983193,
+    "pred_hit_share": 0.22037037037037038,
+    "recall": 0.7163120567375887,
+    "tn": 381,
+    "tp": 101,
+    "true_hit_share": 0.2611111111111111
+   }
+  },
+  "O": {
+   "e2": {
+    "agreement": 0.79,
+    "exact_t_share_both_hit": 0.03291139240506329,
+    "fn": 49,
+    "fp": 329,
+    "mae_t_both_hit": 9.036708860759493,
+    "mean_signed_error_t": -7.30506329113924,
+    "pairs": 1800,
+    "precision": 0.7059874888293118,
+    "pred_hit_share": 0.6216666666666667,
+    "recall": 0.9415971394517283,
+    "tn": 632,
+    "tp": 790,
+    "true_hit_share": 0.4661111111111111
+   },
+   "v1": {
+    "agreement": 0.8911111111111111,
+    "exact_t_share_both_hit": 0.35694050991501414,
+    "fn": 133,
+    "fp": 63,
+    "mae_t_both_hit": 3.997167138810198,
+    "mean_signed_error_t": 1.9660056657223797,
+    "pairs": 1800,
+    "precision": 0.918075422626788,
+    "pred_hit_share": 0.4272222222222222,
+    "recall": 0.8414779499404053,
+    "tn": 898,
+    "tp": 706,
+    "true_hit_share": 0.4661111111111111
+   },
+   "v11": {
+    "agreement": 0.9227777777777778,
+    "exact_t_share_both_hit": 0.4118404118404118,
+    "fn": 62,
+    "fp": 77,
+    "mae_t_both_hit": 2.5572715572715574,
+    "mean_signed_error_t": 0.3153153153153153,
+    "pairs": 1800,
+    "precision": 0.9098360655737705,
+    "pred_hit_share": 0.47444444444444445,
+    "recall": 0.9261025029797377,
+    "tn": 884,
+    "tp": 777,
+    "true_hit_share": 0.4661111111111111
+   },
+   "v1_laser": {
+    "agreement": 0.8911111111111111,
+    "exact_t_share_both_hit": 0.35694050991501414,
+    "fn": 133,
+    "fp": 63,
+    "mae_t_both_hit": 3.997167138810198,
+    "mean_signed_error_t": 1.9660056657223797,
+    "pairs": 1800,
+    "precision": 0.918075422626788,
+    "pred_hit_share": 0.4272222222222222,
+    "recall": 0.8414779499404053,
+    "tn": 898,
+    "tp": 706,
+    "true_hit_share": 0.4661111111111111
+   },
+   "v1_vel": {
+    "agreement": 0.9227777777777778,
+    "exact_t_share_both_hit": 0.4118404118404118,
+    "fn": 62,
+    "fp": 77,
+    "mae_t_both_hit": 2.5572715572715574,
+    "mean_signed_error_t": 0.3153153153153153,
+    "pairs": 1800,
+    "precision": 0.9098360655737705,
+    "pred_hit_share": 0.47444444444444445,
+    "recall": 0.9261025029797377,
+    "tn": 884,
+    "tp": 777,
+    "true_hit_share": 0.4661111111111111
+   }
+  },
+  "U": {
+   "e2": {
+    "agreement": 0.82,
+    "exact_t_share_both_hit": 0.004629629629629629,
+    "fn": 10,
+    "fp": 152,
+    "mae_t_both_hit": 11.106481481481481,
+    "mean_signed_error_t": -10.13425925925926,
+    "pairs": 900,
+    "precision": 0.5869565217391305,
+    "pred_hit_share": 0.4088888888888889,
+    "recall": 0.9557522123893806,
+    "tn": 522,
+    "tp": 216,
+    "true_hit_share": 0.2511111111111111
+   },
+   "v1": {
+    "agreement": 0.8955555555555555,
+    "exact_t_share_both_hit": 0.5433526011560693,
+    "fn": 53,
+    "fp": 41,
+    "mae_t_both_hit": 3.2947976878612715,
+    "mean_signed_error_t": -0.057803468208092484,
+    "pairs": 900,
+    "precision": 0.8084112149532711,
+    "pred_hit_share": 0.23777777777777778,
+    "recall": 0.7654867256637168,
+    "tn": 633,
+    "tp": 173,
+    "true_hit_share": 0.2511111111111111
+   },
+   "v11": {
+    "agreement": 0.8977777777777778,
+    "exact_t_share_both_hit": 0.5310734463276836,
+    "fn": 49,
+    "fp": 43,
+    "mae_t_both_hit": 3.593220338983051,
+    "mean_signed_error_t": 0.3163841807909605,
+    "pairs": 900,
+    "precision": 0.8045454545454546,
+    "pred_hit_share": 0.24444444444444444,
+    "recall": 0.7831858407079646,
+    "tn": 631,
+    "tp": 177,
+    "true_hit_share": 0.2511111111111111
+   },
+   "v1_laser": {
+    "agreement": 0.8966666666666666,
+    "exact_t_share_both_hit": 0.5433526011560693,
+    "fn": 53,
+    "fp": 40,
+    "mae_t_both_hit": 3.2947976878612715,
+    "mean_signed_error_t": -0.046242774566473986,
+    "pairs": 900,
+    "precision": 0.812206572769953,
+    "pred_hit_share": 0.23666666666666666,
+    "recall": 0.7654867256637168,
+    "tn": 634,
+    "tp": 173,
+    "true_hit_share": 0.2511111111111111
+   },
+   "v1_vel": {
+    "agreement": 0.8966666666666666,
+    "exact_t_share_both_hit": 0.5310734463276836,
+    "fn": 49,
+    "fp": 44,
+    "mae_t_both_hit": 3.593220338983051,
+    "mean_signed_error_t": 0.3050847457627119,
+    "pairs": 900,
+    "precision": 0.8009049773755657,
+    "pred_hit_share": 0.24555555555555555,
+    "recall": 0.7831858407079646,
+    "tn": 630,
+    "tp": 177,
+    "true_hit_share": 0.2511111111111111
+   }
+  },
+  "all": {
+   "e2": {
+    "agreement": 0.8138888888888889,
+    "exact_t_share_both_hit": 0.026761819803746655,
+    "fn": 85,
+    "fp": 518,
+    "mae_t_both_hit": 9.723461195361285,
+    "mean_signed_error_t": -8.08028545941124,
+    "pairs": 3240,
+    "precision": 0.6839536302623551,
+    "pred_hit_share": 0.5058641975308642,
+    "recall": 0.9295190713101161,
+    "tn": 1516,
+    "tp": 1121,
+    "true_hit_share": 0.37222222222222223
+   },
+   "v1": {
+    "agreement": 0.8925925925925926,
+    "exact_t_share_both_hit": 0.376530612244898,
+    "fn": 226,
+    "fp": 122,
+    "mae_t_both_hit": 4.1295918367346935,
+    "mean_signed_error_t": 1.4071428571428573,
+    "pairs": 3240,
+    "precision": 0.8892921960072595,
+    "pred_hit_share": 0.34012345679012346,
+    "recall": 0.8126036484245439,
+    "tn": 1912,
+    "tp": 980,
+    "true_hit_share": 0.37222222222222223
+   },
+   "v11": {
+    "agreement": 0.9114197530864198,
+    "exact_t_share_both_hit": 0.41438032166508987,
+    "fn": 149,
+    "fp": 138,
+    "mae_t_both_hit": 3.153263954588458,
+    "mean_signed_error_t": 0.3207190160832545,
+    "pairs": 3240,
+    "precision": 0.8845188284518829,
+    "pred_hit_share": 0.36882716049382713,
+    "recall": 0.8764510779436152,
+    "tn": 1896,
+    "tp": 1057,
+    "true_hit_share": 0.37222222222222223
+   },
+   "v1_laser": {
+    "agreement": 0.8935185185185185,
+    "exact_t_share_both_hit": 0.37678207739307534,
+    "fn": 224,
+    "fp": 121,
+    "mae_t_both_hit": 4.177189409368635,
+    "mean_signed_error_t": 1.4439918533604887,
+    "pairs": 3240,
+    "precision": 0.8902991840435177,
+    "pred_hit_share": 0.3404320987654321,
+    "recall": 0.814262023217247,
+    "tn": 1913,
+    "tp": 982,
+    "true_hit_share": 0.37222222222222223
+   },
+   "v1_vel": {
+    "agreement": 0.9104938271604939,
+    "exact_t_share_both_hit": 0.414218009478673,
+    "fn": 151,
+    "fp": 139,
+    "mae_t_both_hit": 3.1071090047393364,
+    "mean_signed_error_t": 0.2843601895734597,
+    "pairs": 3240,
+    "precision": 0.8835845896147404,
+    "pred_hit_share": 0.3685185185185185,
+    "recall": 0.8747927031509121,
+    "tn": 1895,
+    "tp": 1055,
+    "true_hit_share": 0.37222222222222223
+   }
+  }
+ },
+ "validity": {
+  "complete": true,
+  "fidelity": {
+   "pairs": 6,
+   "pass": true,
+   "rows": [
+    {
+     "action": 14,
+     "i": 2667,
+     "match": true,
+     "seed": 47930
+    },
+    {
+     "action": 8,
+     "i": 2447,
+     "match": true,
+     "seed": 47930
+    },
+    {
+     "action": 2,
+     "i": 1325,
+     "match": true,
+     "seed": 47933
+    },
+    {
+     "action": 2,
+     "i": 2632,
+     "match": true,
+     "seed": 47930
+    },
+    {
+     "action": 10,
+     "i": 1007,
+     "match": true,
+     "seed": 47930
+    },
+    {
+     "action": 14,
+     "i": 917,
+     "match": true,
+     "seed": 47930
+    }
+   ]
+  },
+  "pipecheck": {
+   "alive_frames": 3929,
+   "committed_alive_frames": 3929,
+   "committed_decisions": 4129,
+   "decisions": 4129,
+   "moves_identical": true,
+   "pass": true
+  },
+  "run_status": "completed",
+  "selection_reproduces": true,
+  "single_thread_forks": true,
+  "valid": true
+ },
+ "verdict": "FALSIFIED",
+ "within_stop": true
+}

@@ -309,5 +309,24 @@ class Driver(unittest.TestCase):
                          (100, 100, 50, 128.0, 96.0, 4000, 60))
 
 
+RUN_DIR = ROOT / 'research/rsi/evidence/m50_tskill3_v11_20261201/run'
+
+
+@unittest.skipIf(np is None, 'numpy not available')
+@unittest.skipUnless((RUN_DIR / 'result.json').exists(), 'M50 run evidence not committed yet')
+class M50EvidenceRecompute(unittest.TestCase):
+    def test_recompute_identical(self):
+        import hashlib
+        import json
+        res = m50.finalize(RUN_DIR, write=False)
+        self.assertEqual(json.loads(json.dumps(res)), json.loads((RUN_DIR / 'result.json').read_text()))
+        for line in (RUN_DIR / 'SHA256SUMS').read_text().splitlines():
+            digest, name = line.split('  ', 1)
+            self.assertEqual(hashlib.sha256((RUN_DIR / name).read_bytes()).hexdigest(), digest, name)
+        self.assertEqual(res['verdict'], 'FALSIFIED')
+        self.assertEqual(res['component_verdicts']['H50v']['verdict'], 'INDETERMINATE')
+        self.assertEqual(res['component_verdicts']['H50l']['verdict'], 'FALSIFIED')
+
+
 if __name__ == '__main__':
     unittest.main()
