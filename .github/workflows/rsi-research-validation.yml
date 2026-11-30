@@ -125,6 +125,9 @@ on:
       - "research/rsi/m36_teacher_geom.py"
       - "research/rsi/test_m36_teacher_geom.py"
       - "research/rsi/evidence/m36_teacher_geom_20261130/**"
+      - "research/rsi/m35_stage3_anchored.py"
+      - "research/rsi/test_m35_stage3_anchored.py"
+      - "research/rsi/evidence/m35_stage3_anchored_20261130/**"
       - "research/rsi/m33_stay_oracle_audit.py"
       - "research/rsi/test_m33_stay_oracle_audit.py"
       - "research/rsi/evidence/m33_stay_oracle_audit_20261130/**"
@@ -219,6 +222,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m25_best_of_continuation.py' -v
           python -m unittest discover -s research/rsi -p 'test_m33_stay_oracle_audit.py' -v
           python -m unittest discover -s research/rsi -p 'test_m36_teacher_geom.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m35_stage3_anchored.py' -v
           python -m unittest discover -s research/rsi -p 'test_e16_w1_fixed.py' -v
           python -m unittest discover -s research/rsi -p 'test_e17_ppo_aux_oracle.py' -v
           python -m unittest discover -s research/rsi -p 'test_e18_stay_displacement.py' -v
