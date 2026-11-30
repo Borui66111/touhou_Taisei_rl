@@ -1,0 +1,41 @@
+{
+  "command": "xvfb-run -a -s '-screen 0 1280x960x24' /home/claude/rsi/my_test/upstream/taisei-sim-rebuild/build/src/taisei --replay /home/claude/rsi/research/rsi/evidence/m51_stage1_clears_20261201/maskon/e23_48500/eval_42154.tsr --width 800 --height 600",
+  "events": {
+    "B": 7441,
+    "C": 13312,
+    "C_source": "stage_clear_or_won",
+    "D": 13187,
+    "boss_segments": [
+      [
+        2700,
+        4301
+      ],
+      [
+        7440,
+        13186
+      ]
+    ],
+    "last_observed_frame": 13312,
+    "stage_boss_attacks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "stage_boss_segment": [
+      7440,
+      13186
+    ]
+  },
+  "frame_keyed_requested": 743,
+  "global_symbol_offset": "0x00000000003e42e0",
+  "probe_so_sha256": "15b821924f767db92a71cfef0c3cc92df6405125448ff79ba8b1cb7f25724440",
+  "returncode": 0,
+  "sdl_x11_libdir": "/tmp/sdl3-x11-prefix/lib",
+  "swap_capture_from_frame": 13187,
+  "swap_max": 600,
+  "swap_tail": 180,
+  "taisei_exe_sha256": "e3adb5a94f01c91aa328c7f7e88e6e338ca7c8bbe719ebbd5c8abf5caf60c90b",
+  "tsr_sha256": "631c087f2d55b48702e8e016464151913e34ef1045fe531572f43ff891823a50",
+  "wall_s": 622.6
+}

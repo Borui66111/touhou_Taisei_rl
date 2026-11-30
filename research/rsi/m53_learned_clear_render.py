@@ -254,7 +254,7 @@ def _ffmpeg_clip(lst, mp4):
 
 def cmd_check(a):
     from PIL import Image, ImageDraw
-    rdir = pathlib.Path(a.render_dir)
+    rdir = pathlib.Path(a.render_dir).resolve()  # absolute: the ffmpeg concat lists resolve paths from their own dir
     meta = json.loads((rdir / 'render_meta.json').read_text())
     frames_rows = read_jsonl(a.out_prefix + '.frames.jsonl.gz')
     ev = m46.events(frames_rows)
