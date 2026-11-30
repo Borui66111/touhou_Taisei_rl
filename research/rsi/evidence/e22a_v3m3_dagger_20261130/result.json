@@ -1,0 +1,2721 @@
+{
+  "brief_task": "M38",
+  "candidates": {
+    "e22a_v3m3_of_48500": {
+      "audit_v2": {
+        "bounds_px": {
+          "bottom": 544.0,
+          "left": 16.0,
+          "right": 464.0,
+          "top": 16.0
+        },
+        "classification": "read_only_native_trace_diagnostic_not_gameplay_improvement",
+        "edge_margin_px": 12.0,
+        "first_vulnerable_death_action_index_by_seed": {
+          "42152": 2040,
+          "42153": 6336,
+          "42154": 1324,
+          "42155": 2448,
+          "42156": 5062,
+          "42157": 3869,
+          "42158": 984,
+          "42159": 1777,
+          "42160": 2052,
+          "42161": 3297,
+          "42162": 2054,
+          "42163": 5024,
+          "42164": 1830,
+          "42165": 5094,
+          "42166": 1510,
+          "42167": 6987
+        },
+        "game_seeds": [
+          42152,
+          42153,
+          42154,
+          42155,
+          42156,
+          42157,
+          42158,
+          42159,
+          42160,
+          42161,
+          42162,
+          42163,
+          42164,
+          42165,
+          42166,
+          42167
+        ],
+        "limits": [
+          "Boundary collision box must be checked in pinned native C source.",
+          "Linear projectile closest approach is a proxy, not verified collision risk.",
+          "Fatal decisions count toward pre-vulnerable death attribution and fatal_* boundary/outward counts (pre position + command), but not post-displacement/pinned metrics because death/respawn may teleport the player.",
+          "Missing invulnerability is counted as unknown_vulnerability_* and excluded from vulnerable denominators; traces written before trace-writer v2 encoded unknown as False and cannot be distinguished.",
+          "Laser proxy uses only the nearest sampled laser point (point_samples), not segment geometry; deaths with lasers active but unmeasured are counted separately. Damage source (bullet vs laser) is still not observed.",
+          "Death attribution uses the alive->not-alive hit transition (the deaths counter increments after the 12-frame deathbomb window, when the player is already not alive); a hit cancelled by a deathbomb is still counted as a fatal decision.",
+          "Per-seed trace continuity and real native game/library provenance need independent validation.",
+          "Logit/command or motion diversity alone is not a genuine dodge.",
+          "No replay/video or learned-model promotion is established by this audit."
+        ],
+        "metrics": {
+          "boundary_steps": 1546,
+          "death_increments": 48,
+          "distinct_movement_actions": 16,
+          "eligible_vulnerable_steps": 99299,
+          "fatal_boundary_decisions": 2,
+          "fatal_outward_command_decisions": 1,
+          "fatal_outward_command_under_threat_decisions": 1,
+          "fraction_fatal_decisions_command_outward": 0.020833333333333332,
+          "fraction_pre_vulnerable_decisions_with_death_increment": 0.0004831550021641318,
+          "fraction_threat_proxy_steps_command_outward": 0.014818043146655045,
+          "fraction_vulnerable_steps_command_outward": 0.0032024491686723933,
+          "fraction_vulnerable_steps_near_boundary": 0.015569139669080252,
+          "fraction_vulnerable_steps_pinned": 0.00048338855376187074,
+          "hit_transitions": 48,
+          "linear_threat_steps": 9178,
+          "max_identical_movement_action_streak": 455,
+          "max_outward_wall_streak": 29,
+          "max_wall_pinned_streak": 15,
+          "outward_command_steps": 318,
+          "outward_command_under_threat_steps": 136,
+          "pinned_commands": 48,
+          "pre_vulnerable_death_transitions": 48,
+          "pre_vulnerable_death_transitions_lasers_unmeasured": 0,
+          "pre_vulnerable_death_transitions_no_threat_proxy": 1,
+          "pre_vulnerable_decisions": 99347,
+          "pre_vulnerable_laser_proxy_death_transitions": 0,
+          "pre_vulnerable_laser_proxy_steps": 0,
+          "pre_vulnerable_lasers_unmeasured_steps": 0,
+          "pre_vulnerable_projectile_proxy_death_transitions": 47,
+          "pre_vulnerable_projectile_proxy_steps": 9225,
+          "skill_requested": 0,
+          "total_steps": 107331,
+          "unknown_vulnerability_death_transitions": 0,
+          "unknown_vulnerability_decisions": 0
+        },
+        "min_projected_progress_px": 0.25,
+        "schema": "taisei_survival_dodge_wall_audit_v2",
+        "scope": "one-frame, no-skill, actual native evaluation traces"
+      },
+      "beyond_e2_teacher_seeds": 5,
+      "bombs_used": 0,
+      "checkpoint": "e22a_v3m3_of_48500/model.pt",
+      "clears": 0,
+      "dataset_card": "e22a_v3m3_of_48500/DATASET_CARD.json",
+      "deaths": 48,
+      "decisions": {
+        "dataset_card_sample": 110410,
+        "eval": 107331,
+        "hard_stop": 600000,
+        "it0check_before_prereg": 25000,
+        "total": 392741,
+        "train": 150000
+      },
+      "e8_child_mean_alive": 5173.75,
+      "e8_train_accuracy_per_iteration": [
+        0.8245599865913391,
+        0.8110600113868713,
+        0.8153066635131836,
+        0.8137199878692627,
+        0.8255119919776917,
+        0.8254466652870178
+      ],
+      "fatal_outward_command_decisions": 1,
+      "fatal_outward_limit": 1,
+      "freeze_gate_v2_report_only": {
+        "counts": {
+          "jitter": 3634,
+          "outward": 319,
+          "stay": 68881,
+          "teacher_shadow_jitter": 498,
+          "teacher_shadow_stay": 50363,
+          "teacher_shadow_unjustified_stay": 0,
+          "unjustified_stay": 5900
+        },
+        "freeze": {
+          "gate": "FAIL",
+          "gate_alt_floor_on_threshold": "FAIL",
+          "reasons": [
+            "unjustified_stay_rate 0.0594 > 0.0200"
+          ],
+          "stay_excess": 0.18639717354323737,
+          "unjustified_limit": 0.02,
+          "unjustified_limit_alt": 0.01
+        },
+        "freeze_v2": {
+          "gate": "FAIL",
+          "gate_v1": "FAIL",
+          "jitter_limit": 0.10501515624527942,
+          "mask_violation": false,
+          "movement_mask": false,
+          "outward_rule": "applied",
+          "reasons": [
+            "unjustified_stay_rate 0.0594 > 0.0200"
+          ]
+        },
+        "jitter_pairs": 99299,
+        "jitter_rate": 0.03659654175772163,
+        "max_identical_action_streak_under_threat": 48,
+        "outward_command_rate": 0.003210967618549126,
+        "regret_threshold": 5.0,
+        "stay_rate": 0.6933374938347409,
+        "teacher_shadow_jitter_pairs": 99299,
+        "teacher_shadow_jitter_rate": 0.0050151562452794085,
+        "teacher_shadow_stay_rate": 0.5069403202915035,
+        "teacher_shadow_unjustified_stay_rate": 0.0,
+        "unjustified_stay_rate": 0.0593878023493412,
+        "vulnerable_decisions": 99347
+      },
+      "iteration0_rollout_identical_to_e8": {
+        "all_identical": true,
+        "e10_steps": 25000,
+        "e8_episodes_identical": true,
+        "e8_executed_teacher_agreement_identical": true,
+        "e8_rollout_completed_episodes_identical": true,
+        "e8_rollout_mean_alive_frames_identical": true,
+        "e8_teacher_action_histogram_identical": true,
+        "first_differing_step": null,
+        "step_rows_identical": true,
+        "steps": 25000
+      },
+      "mean_alive": 6508.1875,
+      "own_state_label_agreement": {
+        "agreement_with_e2": 0.559191520629712,
+        "agreement_with_v3m3": 0.5988605594532296,
+        "stay_share": 0.6933374938347409,
+        "v3m3_label_stay_share": 0.5627245915830372,
+        "vulnerable_decisions": 99347
+      },
+      "parent_checkpoint": "research/rsi/checkpoints/e7_20261127/e7_dagger_seed48500.pt",
+      "parent_sha256": "a9bff271ae546ee7b93e5f611ec3bebb04980c11e137dcb0a299b55d5dec06a2",
+      "per_seed": [
+        {
+          "alive": 5540,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 353,
+          "e2_teacher_alive_t66": 3184,
+          "e8_child_alive": 4510,
+          "frames": 5740,
+          "paired_diff_vs_e8_child": 1030,
+          "seed": 42152,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 8522,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 353,
+          "e2_teacher_alive_t66": 5785,
+          "e8_child_alive": 4566,
+          "frames": 8722,
+          "paired_diff_vs_e8_child": 3956,
+          "seed": 42153,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 7209,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 353,
+          "e2_teacher_alive_t66": 8537,
+          "e8_child_alive": 3503,
+          "frames": 7409,
+          "paired_diff_vs_e8_child": 3706,
+          "seed": 42154,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 4326,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 353,
+          "e2_teacher_alive_t66": 6191,
+          "e8_child_alive": 4449,
+          "frames": 4526,
+          "paired_diff_vs_e8_child": -123,
+          "seed": 42155,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 6247,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 353,
+          "e2_teacher_alive_t66": 4446,
+          "e8_child_alive": 4449,
+          "frames": 6447,
+          "paired_diff_vs_e8_child": 1798,
+          "seed": 42156,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 6908,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 353,
+          "e2_teacher_alive_t66": 9830,
+          "e8_child_alive": 6187,
+          "frames": 7108,
+          "paired_diff_vs_e8_child": 721,
+          "seed": 42157,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 7214,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 353,
+          "e2_teacher_alive_t66": 7994,
+          "e8_child_alive": 4478,
+          "frames": 7414,
+          "paired_diff_vs_e8_child": 2736,
+          "seed": 42158,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 3533,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 353,
+          "e2_teacher_alive_t66": 9858,
+          "e8_child_alive": 8538,
+          "frames": 3733,
+          "paired_diff_vs_e8_child": -5005,
+          "seed": 42159,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 4327,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 353,
+          "e2_teacher_alive_t66": 6219,
+          "e8_child_alive": 4510,
+          "frames": 4527,
+          "paired_diff_vs_e8_child": -183,
+          "seed": 42160,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 9362,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 353,
+          "e2_teacher_alive_t66": 9486,
+          "e8_child_alive": 5966,
+          "frames": 9562,
+          "paired_diff_vs_e8_child": 3396,
+          "seed": 42161,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 6233,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 353,
+          "e2_teacher_alive_t66": 4446,
+          "e8_child_alive": 7950,
+          "frames": 6433,
+          "paired_diff_vs_e8_child": -1717,
+          "seed": 42162,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 9089,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 353,
+          "e2_teacher_alive_t66": 6161,
+          "e8_child_alive": 4477,
+          "frames": 9289,
+          "paired_diff_vs_e8_child": 4612,
+          "seed": 42163,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 4445,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 353,
+          "e2_teacher_alive_t66": 9518,
+          "e8_child_alive": 4514,
+          "frames": 4645,
+          "paired_diff_vs_e8_child": -69,
+          "seed": 42164,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 8368,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 353,
+          "e2_teacher_alive_t66": 9133,
+          "e8_child_alive": 3507,
+          "frames": 8568,
+          "paired_diff_vs_e8_child": 4861,
+          "seed": 42165,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 3720,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 353,
+          "e2_teacher_alive_t66": 8277,
+          "e8_child_alive": 4566,
+          "frames": 3920,
+          "paired_diff_vs_e8_child": -846,
+          "seed": 42166,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 9088,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 353,
+          "e2_teacher_alive_t66": 9858,
+          "e8_child_alive": 6610,
+          "frames": 9288,
+          "paired_diff_vs_e8_child": 2478,
+          "seed": 42167,
+          "timeout_10k_not_clear": false
+        }
+      ],
+      "relative_change_vs_e8_child": 0.25792461947330275,
+      "seeds_above_e8_child": 10,
+      "seeds_below_e8_child": 6,
+      "timeouts_10k_not_clears": 0,
+      "train_log": [
+        {
+          "beta": 0.0,
+          "dataset": 25000,
+          "elapsed_s": 44.0,
+          "executed_e2_agreement": 0.6088,
+          "executed_teacher_agreement": 0.61472,
+          "iteration": 0,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.54336,
+            "label_change_rate_vs_e2": 0.1232,
+            "states": 25000,
+            "v3m3_stay_share": 0.5654
+          },
+          "labeller": "v3-m3",
+          "next_seed": 50512,
+          "rollout_completed_episodes": 11,
+          "rollout_mean_alive_frames": 2058.0,
+          "train_accuracy": 0.8462399840354919,
+          "train_accuracy_vs_e2_labels": 0.7915199995040894,
+          "train_loss": 0.49349685907363894
+        },
+        {
+          "beta": 0.0,
+          "dataset": 50000,
+          "elapsed_s": 85.7,
+          "executed_e2_agreement": 0.56672,
+          "executed_teacher_agreement": 0.58244,
+          "iteration": 1,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.51452,
+            "label_change_rate_vs_e2": 0.148,
+            "states": 25000,
+            "v3m3_stay_share": 0.54492
+          },
+          "labeller": "v3-m3",
+          "next_seed": 50522,
+          "rollout_completed_episodes": 9,
+          "rollout_mean_alive_frames": 2281.8888888888887,
+          "train_accuracy": 0.8301200270652771,
+          "train_accuracy_vs_e2_labels": 0.7704200148582458,
+          "train_loss": 0.5294634526968003
+        },
+        {
+          "beta": 0.0,
+          "dataset": 75000,
+          "elapsed_s": 134.2,
+          "executed_e2_agreement": 0.43492,
+          "executed_teacher_agreement": 0.45736,
+          "iteration": 2,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.4136,
+            "label_change_rate_vs_e2": 0.14608,
+            "states": 25000,
+            "v3m3_stay_share": 0.44468
+          },
+          "labeller": "v3-m3",
+          "next_seed": 50527,
+          "rollout_completed_episodes": 4,
+          "rollout_mean_alive_frames": 5596.75,
+          "train_accuracy": 0.8211066722869873,
+          "train_accuracy_vs_e2_labels": 0.7600399851799011,
+          "train_loss": 0.5547231441736221
+        },
+        {
+          "beta": 0.0,
+          "dataset": 100000,
+          "elapsed_s": 184.5,
+          "executed_e2_agreement": 0.62208,
+          "executed_teacher_agreement": 0.664,
+          "iteration": 3,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.54732,
+            "label_change_rate_vs_e2": 0.13376,
+            "states": 25000,
+            "v3m3_stay_share": 0.59812
+          },
+          "labeller": "v3-m3",
+          "next_seed": 50535,
+          "rollout_completed_episodes": 7,
+          "rollout_mean_alive_frames": 2860.714285714286,
+          "train_accuracy": 0.8335800170898438,
+          "train_accuracy_vs_e2_labels": 0.7655799984931946,
+          "train_loss": 0.5142395079135895
+        },
+        {
+          "beta": 0.0,
+          "dataset": 125000,
+          "elapsed_s": 238.0,
+          "executed_e2_agreement": 0.51024,
+          "executed_teacher_agreement": 0.54588,
+          "iteration": 4,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.46964,
+            "label_change_rate_vs_e2": 0.13772,
+            "states": 25000,
+            "v3m3_stay_share": 0.52468
+          },
+          "labeller": "v3-m3",
+          "next_seed": 50539,
+          "rollout_completed_episodes": 3,
+          "rollout_mean_alive_frames": 6460.333333333333,
+          "train_accuracy": 0.8372319936752319,
+          "train_accuracy_vs_e2_labels": 0.7688080072402954,
+          "train_loss": 0.5041160607337951
+        },
+        {
+          "beta": 0.0,
+          "dataset": 150000,
+          "elapsed_s": 290.8,
+          "executed_e2_agreement": 0.49948,
+          "executed_teacher_agreement": 0.52488,
+          "iteration": 5,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.47916,
+            "label_change_rate_vs_e2": 0.12588,
+            "states": 25000,
+            "v3m3_stay_share": 0.52352
+          },
+          "labeller": "v3-m3",
+          "next_seed": 50543,
+          "rollout_completed_episodes": 3,
+          "rollout_mean_alive_frames": 7972.666666666667,
+          "train_accuracy": 0.841106653213501,
+          "train_accuracy_vs_e2_labels": 0.7734333276748657,
+          "train_loss": 0.5043288344144821
+        }
+      ],
+      "training_episode_seeds": [
+        50500,
+        50501,
+        50502,
+        50503,
+        50504,
+        50505,
+        50506,
+        50507,
+        50508,
+        50509,
+        50510,
+        50512,
+        50513,
+        50514,
+        50515,
+        50516,
+        50517,
+        50518,
+        50519,
+        50520,
+        50522,
+        50523,
+        50524,
+        50525,
+        50527,
+        50528,
+        50529,
+        50530,
+        50531,
+        50532,
+        50533,
+        50535,
+        50536,
+        50537,
+        50539,
+        50540,
+        50541
+      ],
+      "training_seed_first": 50500
+    },
+    "e22a_v3m3_of_48600": {
+      "audit_v2": {
+        "bounds_px": {
+          "bottom": 544.0,
+          "left": 16.0,
+          "right": 464.0,
+          "top": 16.0
+        },
+        "classification": "read_only_native_trace_diagnostic_not_gameplay_improvement",
+        "edge_margin_px": 12.0,
+        "first_vulnerable_death_action_index_by_seed": {
+          "42152": 1970,
+          "42153": 6396,
+          "42154": 1853,
+          "42155": 3733,
+          "42156": 2111,
+          "42157": 1426,
+          "42158": 6281,
+          "42159": 3730,
+          "42160": 1507,
+          "42161": 2017,
+          "42162": 3729,
+          "42163": 2074,
+          "42164": 3732,
+          "42165": 1861,
+          "42166": 3724,
+          "42167": 2122
+        },
+        "game_seeds": [
+          42152,
+          42153,
+          42154,
+          42155,
+          42156,
+          42157,
+          42158,
+          42159,
+          42160,
+          42161,
+          42162,
+          42163,
+          42164,
+          42165,
+          42166,
+          42167
+        ],
+        "limits": [
+          "Boundary collision box must be checked in pinned native C source.",
+          "Linear projectile closest approach is a proxy, not verified collision risk.",
+          "Fatal decisions count toward pre-vulnerable death attribution and fatal_* boundary/outward counts (pre position + command), but not post-displacement/pinned metrics because death/respawn may teleport the player.",
+          "Missing invulnerability is counted as unknown_vulnerability_* and excluded from vulnerable denominators; traces written before trace-writer v2 encoded unknown as False and cannot be distinguished.",
+          "Laser proxy uses only the nearest sampled laser point (point_samples), not segment geometry; deaths with lasers active but unmeasured are counted separately. Damage source (bullet vs laser) is still not observed.",
+          "Death attribution uses the alive->not-alive hit transition (the deaths counter increments after the 12-frame deathbomb window, when the player is already not alive); a hit cancelled by a deathbomb is still counted as a fatal decision.",
+          "Per-seed trace continuity and real native game/library provenance need independent validation.",
+          "Logit/command or motion diversity alone is not a genuine dodge.",
+          "No replay/video or learned-model promotion is established by this audit."
+        ],
+        "metrics": {
+          "boundary_steps": 1937,
+          "death_increments": 47,
+          "distinct_movement_actions": 15,
+          "eligible_vulnerable_steps": 111794,
+          "fatal_boundary_decisions": 12,
+          "fatal_outward_command_decisions": 3,
+          "fatal_outward_command_under_threat_decisions": 3,
+          "fraction_fatal_decisions_command_outward": 0.06382978723404255,
+          "fraction_pre_vulnerable_decisions_with_death_increment": 0.0004202394470721828,
+          "fraction_threat_proxy_steps_command_outward": 0.0164755756816649,
+          "fraction_vulnerable_steps_command_outward": 0.004472511941606884,
+          "fraction_vulnerable_steps_near_boundary": 0.01732651126178507,
+          "fraction_vulnerable_steps_pinned": 0.0011628531048177898,
+          "hit_transitions": 47,
+          "linear_threat_steps": 10379,
+          "max_identical_movement_action_streak": 433,
+          "max_outward_wall_streak": 18,
+          "max_wall_pinned_streak": 13,
+          "outward_command_steps": 500,
+          "outward_command_under_threat_steps": 171,
+          "pinned_commands": 130,
+          "pre_vulnerable_death_transitions": 47,
+          "pre_vulnerable_death_transitions_lasers_unmeasured": 0,
+          "pre_vulnerable_death_transitions_no_threat_proxy": 1,
+          "pre_vulnerable_decisions": 111841,
+          "pre_vulnerable_laser_proxy_death_transitions": 0,
+          "pre_vulnerable_laser_proxy_steps": 0,
+          "pre_vulnerable_lasers_unmeasured_steps": 0,
+          "pre_vulnerable_projectile_proxy_death_transitions": 46,
+          "pre_vulnerable_projectile_proxy_steps": 10425,
+          "skill_requested": 0,
+          "total_steps": 119768,
+          "unknown_vulnerability_death_transitions": 0,
+          "unknown_vulnerability_decisions": 0
+        },
+        "min_projected_progress_px": 0.25,
+        "schema": "taisei_survival_dodge_wall_audit_v2",
+        "scope": "one-frame, no-skill, actual native evaluation traces"
+      },
+      "beyond_e2_teacher_seeds": 7,
+      "bombs_used": 0,
+      "checkpoint": "e22a_v3m3_of_48600/model.pt",
+      "clears": 0,
+      "dataset_card": "e22a_v3m3_of_48600/DATASET_CARD.json",
+      "deaths": 47,
+      "decisions": {
+        "dataset_card_sample": 110879,
+        "eval": 119768,
+        "hard_stop": 600000,
+        "it0check_before_prereg": 25000,
+        "total": 405647,
+        "train": 150000
+      },
+      "e8_child_mean_alive": 5547.0625,
+      "e8_train_accuracy_per_iteration": [
+        0.7915999889373779,
+        0.7822999954223633,
+        0.7849733233451843,
+        0.7840800285339355,
+        0.8115839958190918,
+        0.8235999941825867
+      ],
+      "fatal_outward_command_decisions": 3,
+      "fatal_outward_limit": 1,
+      "freeze_gate_v2_report_only": {
+        "counts": {
+          "jitter": 2868,
+          "outward": 503,
+          "stay": 79800,
+          "teacher_shadow_jitter": 753,
+          "teacher_shadow_stay": 53160,
+          "teacher_shadow_unjustified_stay": 0,
+          "unjustified_stay": 8042
+        },
+        "freeze": {
+          "gate": "FAIL",
+          "gate_alt_floor_on_threshold": "FAIL",
+          "reasons": [
+            "unjustified_stay_rate 0.0719 > 0.0200",
+            "stay_rate exceeds teacher shadow by 0.2382 > 0.2"
+          ],
+          "stay_excess": 0.23819529510644571,
+          "unjustified_limit": 0.02,
+          "unjustified_limit_alt": 0.01
+        },
+        "freeze_v2": {
+          "gate": "FAIL",
+          "gate_v1": "FAIL",
+          "jitter_limit": 0.10673566323472848,
+          "mask_violation": false,
+          "movement_mask": false,
+          "outward_rule": "applied",
+          "reasons": [
+            "unjustified_stay_rate 0.0719 > 0.0200",
+            "stay_rate exceeds teacher shadow by 0.2382 > 0.2"
+          ]
+        },
+        "jitter_pairs": 111793,
+        "jitter_rate": 0.025654557977690912,
+        "max_identical_action_streak_under_threat": 42,
+        "outward_command_rate": 0.004497456210155489,
+        "regret_threshold": 5.0,
+        "stay_rate": 0.7135129335395785,
+        "teacher_shadow_jitter_pairs": 111793,
+        "teacher_shadow_jitter_rate": 0.006735663234728471,
+        "teacher_shadow_stay_rate": 0.47531763843313274,
+        "teacher_shadow_unjustified_stay_rate": 0.0,
+        "unjustified_stay_rate": 0.07190565177349988,
+        "vulnerable_decisions": 111841
+      },
+      "iteration0_rollout_identical_to_e8": {
+        "all_identical": true,
+        "e10_steps": 25000,
+        "e8_episodes_identical": true,
+        "e8_executed_teacher_agreement_identical": true,
+        "e8_rollout_completed_episodes_identical": true,
+        "e8_rollout_mean_alive_frames_identical": true,
+        "e8_teacher_action_histogram_identical": true,
+        "first_differing_step": null,
+        "step_rows_identical": true,
+        "steps": 25000
+      },
+      "mean_alive": 7289.125,
+      "own_state_label_agreement": {
+        "agreement_with_e2": 0.5509249738468004,
+        "agreement_with_v3m3": 0.5977056714442825,
+        "stay_share": 0.7135129335395785,
+        "v3m3_label_stay_share": 0.5502901440437764,
+        "vulnerable_decisions": 111841
+      },
+      "parent_checkpoint": "research/rsi/checkpoints/e7_20261127/e7_dagger_seed48600.pt",
+      "parent_sha256": "3df02bf8ceeea4a1cd0e6c3ba503ab92384dbb79cee6840c796a5d10a5f7730c",
+      "per_seed": [
+        {
+          "alive": 7644,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 3184,
+          "e8_child_alive": 8268,
+          "frames": 7844,
+          "paired_diff_vs_e8_child": -624,
+          "seed": 42152,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 7997,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 5785,
+          "e8_child_alive": 7644,
+          "frames": 8197,
+          "paired_diff_vs_e8_child": 353,
+          "seed": 42153,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 6125,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 8537,
+          "e8_child_alive": 6682,
+          "frames": 6325,
+          "paired_diff_vs_e8_child": -557,
+          "seed": 42154,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 5890,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 6191,
+          "e8_child_alive": 4649,
+          "frames": 6090,
+          "paired_diff_vs_e8_child": 1241,
+          "seed": 42155,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 8241,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 4446,
+          "e8_child_alive": 6195,
+          "frames": 8441,
+          "paired_diff_vs_e8_child": 2046,
+          "seed": 42156,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 6793,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 9830,
+          "e8_child_alive": 5719,
+          "frames": 6993,
+          "paired_diff_vs_e8_child": 1074,
+          "seed": 42157,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 7763,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 7994,
+          "e8_child_alive": 4922,
+          "frames": 7963,
+          "paired_diff_vs_e8_child": 2841,
+          "seed": 42158,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 9858,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 2,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 9858,
+          "e8_child_alive": 3196,
+          "frames": 10000,
+          "paired_diff_vs_e8_child": 6662,
+          "seed": 42159,
+          "timeout_10k_not_clear": true
+        },
+        {
+          "alive": 7700,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 6219,
+          "e8_child_alive": 4360,
+          "frames": 7900,
+          "paired_diff_vs_e8_child": 3340,
+          "seed": 42160,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 5637,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 9486,
+          "e8_child_alive": 5559,
+          "frames": 5837,
+          "paired_diff_vs_e8_child": 78,
+          "seed": 42161,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 6714,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 4446,
+          "e8_child_alive": 4358,
+          "frames": 6914,
+          "paired_diff_vs_e8_child": 2356,
+          "seed": 42162,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 6672,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 6161,
+          "e8_child_alive": 4923,
+          "frames": 6872,
+          "paired_diff_vs_e8_child": 1749,
+          "seed": 42163,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 6641,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 9518,
+          "e8_child_alive": 6221,
+          "frames": 6841,
+          "paired_diff_vs_e8_child": 420,
+          "seed": 42164,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 6430,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 9133,
+          "e8_child_alive": 5234,
+          "frames": 6630,
+          "paired_diff_vs_e8_child": 1196,
+          "seed": 42165,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 8540,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 8277,
+          "e8_child_alive": 4932,
+          "frames": 8740,
+          "paired_diff_vs_e8_child": 3608,
+          "seed": 42166,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 7981,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 9858,
+          "e8_child_alive": 5891,
+          "frames": 8181,
+          "paired_diff_vs_e8_child": 2090,
+          "seed": 42167,
+          "timeout_10k_not_clear": false
+        }
+      ],
+      "relative_change_vs_e8_child": 0.31405135601050105,
+      "seeds_above_e8_child": 14,
+      "seeds_below_e8_child": 2,
+      "timeouts_10k_not_clears": 1,
+      "train_log": [
+        {
+          "beta": 0.0,
+          "dataset": 25000,
+          "elapsed_s": 48.9,
+          "executed_e2_agreement": 0.50264,
+          "executed_teacher_agreement": 0.52336,
+          "iteration": 0,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.43816,
+            "label_change_rate_vs_e2": 0.14528,
+            "states": 25000,
+            "v3m3_stay_share": 0.47948
+          },
+          "labeller": "v3-m3",
+          "next_seed": 51606,
+          "rollout_completed_episodes": 5,
+          "rollout_mean_alive_frames": 4016.0,
+          "train_accuracy": 0.8125200271606445,
+          "train_accuracy_vs_e2_labels": 0.736519992351532,
+          "train_loss": 0.6294256007671356
+        },
+        {
+          "beta": 0.0,
+          "dataset": 50000,
+          "elapsed_s": 94.9,
+          "executed_e2_agreement": 0.52748,
+          "executed_teacher_agreement": 0.55668,
+          "iteration": 1,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.48356,
+            "label_change_rate_vs_e2": 0.15928,
+            "states": 25000,
+            "v3m3_stay_share": 0.51804
+          },
+          "labeller": "v3-m3",
+          "next_seed": 51614,
+          "rollout_completed_episodes": 7,
+          "rollout_mean_alive_frames": 3098.4285714285716,
+          "train_accuracy": 0.8104599714279175,
+          "train_accuracy_vs_e2_labels": 0.7363600134849548,
+          "train_loss": 0.6141706800460816
+        },
+        {
+          "beta": 0.0,
+          "dataset": 75000,
+          "elapsed_s": 146.1,
+          "executed_e2_agreement": 0.5402,
+          "executed_teacher_agreement": 0.55916,
+          "iteration": 2,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.481,
+            "label_change_rate_vs_e2": 0.14576,
+            "states": 25000,
+            "v3m3_stay_share": 0.51296
+          },
+          "labeller": "v3-m3",
+          "next_seed": 51620,
+          "rollout_completed_episodes": 5,
+          "rollout_mean_alive_frames": 3685.2,
+          "train_accuracy": 0.8083999752998352,
+          "train_accuracy_vs_e2_labels": 0.7394400238990784,
+          "train_loss": 0.6005892777442932
+        },
+        {
+          "beta": 0.0,
+          "dataset": 100000,
+          "elapsed_s": 202.3,
+          "executed_e2_agreement": 0.54952,
+          "executed_teacher_agreement": 0.56848,
+          "iteration": 3,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.48864,
+            "label_change_rate_vs_e2": 0.13364,
+            "states": 25000,
+            "v3m3_stay_share": 0.5276
+          },
+          "labeller": "v3-m3",
+          "next_seed": 51625,
+          "rollout_completed_episodes": 4,
+          "rollout_mean_alive_frames": 5892.0,
+          "train_accuracy": 0.8255000114440918,
+          "train_accuracy_vs_e2_labels": 0.7488700151443481,
+          "train_loss": 0.5669902694225312
+        },
+        {
+          "beta": 0.0,
+          "dataset": 125000,
+          "elapsed_s": 258.6,
+          "executed_e2_agreement": 0.54508,
+          "executed_teacher_agreement": 0.59912,
+          "iteration": 4,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.47208,
+            "label_change_rate_vs_e2": 0.14028,
+            "states": 25000,
+            "v3m3_stay_share": 0.54412
+          },
+          "labeller": "v3-m3",
+          "next_seed": 51630,
+          "rollout_completed_episodes": 4,
+          "rollout_mean_alive_frames": 5313.25,
+          "train_accuracy": 0.8272079825401306,
+          "train_accuracy_vs_e2_labels": 0.7481359839439392,
+          "train_loss": 0.5441331166028976
+        },
+        {
+          "beta": 0.0,
+          "dataset": 150000,
+          "elapsed_s": 313.3,
+          "executed_e2_agreement": 0.58392,
+          "executed_teacher_agreement": 0.6346,
+          "iteration": 5,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.51644,
+            "label_change_rate_vs_e2": 0.1464,
+            "states": 25000,
+            "v3m3_stay_share": 0.57844
+          },
+          "labeller": "v3-m3",
+          "next_seed": 51634,
+          "rollout_completed_episodes": 3,
+          "rollout_mean_alive_frames": 7218.333333333333,
+          "train_accuracy": 0.8376866579055786,
+          "train_accuracy_vs_e2_labels": 0.7578133344650269,
+          "train_loss": 0.5079224944114685
+        }
+      ],
+      "training_episode_seeds": [
+        51600,
+        51601,
+        51602,
+        51603,
+        51604,
+        51606,
+        51607,
+        51608,
+        51609,
+        51610,
+        51611,
+        51612,
+        51614,
+        51615,
+        51616,
+        51617,
+        51618,
+        51620,
+        51621,
+        51622,
+        51623,
+        51625,
+        51626,
+        51627,
+        51628,
+        51630,
+        51631,
+        51632
+      ],
+      "training_seed_first": 51600
+    },
+    "e22a_v3m3_of_48700": {
+      "audit_v2": {
+        "bounds_px": {
+          "bottom": 544.0,
+          "left": 16.0,
+          "right": 464.0,
+          "top": 16.0
+        },
+        "classification": "read_only_native_trace_diagnostic_not_gameplay_improvement",
+        "edge_margin_px": 12.0,
+        "first_vulnerable_death_action_index_by_seed": {
+          "42152": 2295,
+          "42153": 3643,
+          "42154": 3321,
+          "42155": 3674,
+          "42156": 2143,
+          "42157": 2487,
+          "42158": 3323,
+          "42159": 5361,
+          "42160": 1870,
+          "42161": 1821,
+          "42162": 3322,
+          "42163": 2089,
+          "42164": 2126,
+          "42165": 1818,
+          "42166": 3668,
+          "42167": 3661
+        },
+        "game_seeds": [
+          42152,
+          42153,
+          42154,
+          42155,
+          42156,
+          42157,
+          42158,
+          42159,
+          42160,
+          42161,
+          42162,
+          42163,
+          42164,
+          42165,
+          42166,
+          42167
+        ],
+        "limits": [
+          "Boundary collision box must be checked in pinned native C source.",
+          "Linear projectile closest approach is a proxy, not verified collision risk.",
+          "Fatal decisions count toward pre-vulnerable death attribution and fatal_* boundary/outward counts (pre position + command), but not post-displacement/pinned metrics because death/respawn may teleport the player.",
+          "Missing invulnerability is counted as unknown_vulnerability_* and excluded from vulnerable denominators; traces written before trace-writer v2 encoded unknown as False and cannot be distinguished.",
+          "Laser proxy uses only the nearest sampled laser point (point_samples), not segment geometry; deaths with lasers active but unmeasured are counted separately. Damage source (bullet vs laser) is still not observed.",
+          "Death attribution uses the alive->not-alive hit transition (the deaths counter increments after the 12-frame deathbomb window, when the player is already not alive); a hit cancelled by a deathbomb is still counted as a fatal decision.",
+          "Per-seed trace continuity and real native game/library provenance need independent validation.",
+          "Logit/command or motion diversity alone is not a genuine dodge.",
+          "No replay/video or learned-model promotion is established by this audit."
+        ],
+        "metrics": {
+          "boundary_steps": 1088,
+          "death_increments": 47,
+          "distinct_movement_actions": 15,
+          "eligible_vulnerable_steps": 98889,
+          "fatal_boundary_decisions": 3,
+          "fatal_outward_command_decisions": 1,
+          "fatal_outward_command_under_threat_decisions": 1,
+          "fraction_fatal_decisions_command_outward": 0.02127659574468085,
+          "fraction_pre_vulnerable_decisions_with_death_increment": 0.00047505458073906365,
+          "fraction_threat_proxy_steps_command_outward": 0.020134935694707992,
+          "fraction_vulnerable_steps_command_outward": 0.004449433202884042,
+          "fraction_vulnerable_steps_near_boundary": 0.01100223482894963,
+          "fraction_vulnerable_steps_pinned": 0.0023056153869490032,
+          "hit_transitions": 47,
+          "linear_threat_steps": 9486,
+          "max_identical_movement_action_streak": 440,
+          "max_outward_wall_streak": 27,
+          "max_wall_pinned_streak": 26,
+          "outward_command_steps": 440,
+          "outward_command_under_threat_steps": 191,
+          "pinned_commands": 228,
+          "pre_vulnerable_death_transitions": 47,
+          "pre_vulnerable_death_transitions_lasers_unmeasured": 0,
+          "pre_vulnerable_death_transitions_no_threat_proxy": 0,
+          "pre_vulnerable_decisions": 98936,
+          "pre_vulnerable_laser_proxy_death_transitions": 0,
+          "pre_vulnerable_laser_proxy_steps": 0,
+          "pre_vulnerable_lasers_unmeasured_steps": 0,
+          "pre_vulnerable_projectile_proxy_death_transitions": 47,
+          "pre_vulnerable_projectile_proxy_steps": 9533,
+          "skill_requested": 0,
+          "total_steps": 106863,
+          "unknown_vulnerability_death_transitions": 0,
+          "unknown_vulnerability_decisions": 0
+        },
+        "min_projected_progress_px": 0.25,
+        "schema": "taisei_survival_dodge_wall_audit_v2",
+        "scope": "one-frame, no-skill, actual native evaluation traces"
+      },
+      "beyond_e2_teacher_seeds": 7,
+      "bombs_used": 0,
+      "checkpoint": "e22a_v3m3_of_48700/model.pt",
+      "clears": 0,
+      "dataset_card": "e22a_v3m3_of_48700/DATASET_CARD.json",
+      "deaths": 47,
+      "decisions": {
+        "dataset_card_sample": 119421,
+        "eval": 106863,
+        "hard_stop": 600000,
+        "it0check_before_prereg": 25000,
+        "total": 401284,
+        "train": 150000
+      },
+      "e8_child_mean_alive": 5392.3125,
+      "e8_train_accuracy_per_iteration": [
+        0.8104000091552734,
+        0.80485999584198,
+        0.7943066954612732,
+        0.7975500226020813,
+        0.7963680028915405,
+        0.801853358745575
+      ],
+      "fatal_outward_command_decisions": 1,
+      "fatal_outward_limit": 1,
+      "freeze_gate_v2_report_only": {
+        "counts": {
+          "jitter": 2680,
+          "outward": 441,
+          "stay": 69074,
+          "teacher_shadow_jitter": 563,
+          "teacher_shadow_stay": 52112,
+          "teacher_shadow_unjustified_stay": 0,
+          "unjustified_stay": 5562
+        },
+        "freeze": {
+          "gate": "FAIL",
+          "gate_alt_floor_on_threshold": "FAIL",
+          "reasons": [
+            "unjustified_stay_rate 0.0562 > 0.0200"
+          ],
+          "stay_excess": 0.17144416592544676,
+          "unjustified_limit": 0.02,
+          "unjustified_limit_alt": 0.01
+        },
+        "freeze_v2": {
+          "gate": "FAIL",
+          "gate_v1": "FAIL",
+          "jitter_limit": 0.10569330960278295,
+          "mask_violation": false,
+          "movement_mask": false,
+          "outward_rule": "applied",
+          "reasons": [
+            "unjustified_stay_rate 0.0562 > 0.0200"
+          ]
+        },
+        "jitter_pairs": 98888,
+        "jitter_rate": 0.027101367203300704,
+        "max_identical_action_streak_under_threat": 46,
+        "outward_command_rate": 0.004457427023530363,
+        "regret_threshold": 5.0,
+        "stay_rate": 0.6981685129780868,
+        "teacher_shadow_jitter_pairs": 98888,
+        "teacher_shadow_jitter_rate": 0.0056933096027829465,
+        "teacher_shadow_stay_rate": 0.52672434705264,
+        "teacher_shadow_unjustified_stay_rate": 0.0,
+        "unjustified_stay_rate": 0.05621816123554621,
+        "vulnerable_decisions": 98936
+      },
+      "iteration0_rollout_identical_to_e8": {
+        "all_identical": true,
+        "e10_steps": 25000,
+        "e8_episodes_identical": true,
+        "e8_executed_teacher_agreement_identical": true,
+        "e8_rollout_completed_episodes_identical": true,
+        "e8_rollout_mean_alive_frames_identical": true,
+        "e8_teacher_action_histogram_identical": true,
+        "first_differing_step": null,
+        "step_rows_identical": true,
+        "steps": 25000
+      },
+      "mean_alive": 6482.5625,
+      "own_state_label_agreement": {
+        "agreement_with_e2": 0.5890272499393547,
+        "agreement_with_v3m3": 0.6327221638230776,
+        "stay_share": 0.6981685129780868,
+        "v3m3_label_stay_share": 0.5871169240721275,
+        "vulnerable_decisions": 98936
+      },
+      "parent_checkpoint": "research/rsi/checkpoints/e7_20261127/e7_dagger_seed48700.pt",
+      "parent_sha256": "85c480bcc27519f015fb9ebf5fc8fe4d007a3a159c61051235b42deaad68a71d",
+      "per_seed": [
+        {
+          "alive": 6124,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 3184,
+          "e8_child_alive": 5544,
+          "frames": 6324,
+          "paired_diff_vs_e8_child": 580,
+          "seed": 42152,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 7698,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 5785,
+          "e8_child_alive": 3505,
+          "frames": 7898,
+          "paired_diff_vs_e8_child": 4193,
+          "seed": 42153,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 7204,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 8537,
+          "e8_child_alive": 7979,
+          "frames": 7404,
+          "paired_diff_vs_e8_child": -775,
+          "seed": 42154,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 8941,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 6191,
+          "e8_child_alive": 4761,
+          "frames": 9141,
+          "paired_diff_vs_e8_child": 4180,
+          "seed": 42155,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 6881,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 4446,
+          "e8_child_alive": 7130,
+          "frames": 7081,
+          "paired_diff_vs_e8_child": -249,
+          "seed": 42156,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 5870,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 9830,
+          "e8_child_alive": 5594,
+          "frames": 6070,
+          "paired_diff_vs_e8_child": 276,
+          "seed": 42157,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 4347,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 7994,
+          "e8_child_alive": 3553,
+          "frames": 4547,
+          "paired_diff_vs_e8_child": 794,
+          "seed": 42158,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 9858,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 2,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 9858,
+          "e8_child_alive": 6864,
+          "frames": 10000,
+          "paired_diff_vs_e8_child": 2994,
+          "seed": 42159,
+          "timeout_10k_not_clear": true
+        },
+        {
+          "alive": 6768,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 6219,
+          "e8_child_alive": 2139,
+          "frames": 6968,
+          "paired_diff_vs_e8_child": 4629,
+          "seed": 42160,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 3812,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 9486,
+          "e8_child_alive": 2539,
+          "frames": 4012,
+          "paired_diff_vs_e8_child": 1273,
+          "seed": 42161,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 7809,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 4446,
+          "e8_child_alive": 6032,
+          "frames": 8009,
+          "paired_diff_vs_e8_child": 1777,
+          "seed": 42162,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 6480,
+          "beyond_e2_teacher": true,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 6161,
+          "e8_child_alive": 7140,
+          "frames": 6680,
+          "paired_diff_vs_e8_child": -660,
+          "seed": 42163,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 4346,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 9518,
+          "e8_child_alive": 5677,
+          "frames": 4546,
+          "paired_diff_vs_e8_child": -1331,
+          "seed": 42164,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 4346,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 9133,
+          "e8_child_alive": 6118,
+          "frames": 4546,
+          "paired_diff_vs_e8_child": -1772,
+          "seed": 42165,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 7674,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 8277,
+          "e8_child_alive": 4564,
+          "frames": 7874,
+          "paired_diff_vs_e8_child": 3110,
+          "seed": 42166,
+          "timeout_10k_not_clear": false
+        },
+        {
+          "alive": 5563,
+          "beyond_e2_teacher": false,
+          "cleared": false,
+          "deaths": 3,
+          "divergence_step_vs_e8_child": 355,
+          "e2_teacher_alive_t66": 9858,
+          "e8_child_alive": 7138,
+          "frames": 5763,
+          "paired_diff_vs_e8_child": -1575,
+          "seed": 42167,
+          "timeout_10k_not_clear": false
+        }
+      ],
+      "relative_change_vs_e8_child": 0.20218598235914553,
+      "seeds_above_e8_child": 10,
+      "seeds_below_e8_child": 6,
+      "timeouts_10k_not_clears": 1,
+      "train_log": [
+        {
+          "beta": 0.0,
+          "dataset": 25000,
+          "elapsed_s": 42.9,
+          "executed_e2_agreement": 0.57948,
+          "executed_teacher_agreement": 0.59348,
+          "iteration": 0,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.4952,
+            "label_change_rate_vs_e2": 0.14064,
+            "states": 25000,
+            "v3m3_stay_share": 0.53928
+          },
+          "labeller": "v3-m3",
+          "next_seed": 52706,
+          "rollout_completed_episodes": 5,
+          "rollout_mean_alive_frames": 4523.6,
+          "train_accuracy": 0.8362399935722351,
+          "train_accuracy_vs_e2_labels": 0.7667999863624573,
+          "train_loss": 0.5293145573139191
+        },
+        {
+          "beta": 0.0,
+          "dataset": 50000,
+          "elapsed_s": 90.9,
+          "executed_e2_agreement": 0.51872,
+          "executed_teacher_agreement": 0.54452,
+          "iteration": 1,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.46832,
+            "label_change_rate_vs_e2": 0.15708,
+            "states": 25000,
+            "v3m3_stay_share": 0.49244
+          },
+          "labeller": "v3-m3",
+          "next_seed": 52714,
+          "rollout_completed_episodes": 7,
+          "rollout_mean_alive_frames": 2528.5714285714284,
+          "train_accuracy": 0.8216999769210815,
+          "train_accuracy_vs_e2_labels": 0.744700014591217,
+          "train_loss": 0.571252783536911
+        },
+        {
+          "beta": 0.0,
+          "dataset": 75000,
+          "elapsed_s": 139.7,
+          "executed_e2_agreement": 0.6068,
+          "executed_teacher_agreement": 0.64484,
+          "iteration": 2,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.5404,
+            "label_change_rate_vs_e2": 0.11688,
+            "states": 25000,
+            "v3m3_stay_share": 0.58136
+          },
+          "labeller": "v3-m3",
+          "next_seed": 52720,
+          "rollout_completed_episodes": 5,
+          "rollout_mean_alive_frames": 4211.0,
+          "train_accuracy": 0.8314800262451172,
+          "train_accuracy_vs_e2_labels": 0.7595066428184509,
+          "train_loss": 0.5403132247924805
+        },
+        {
+          "beta": 0.0,
+          "dataset": 100000,
+          "elapsed_s": 188.6,
+          "executed_e2_agreement": 0.61192,
+          "executed_teacher_agreement": 0.63432,
+          "iteration": 3,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.54856,
+            "label_change_rate_vs_e2": 0.12364,
+            "states": 25000,
+            "v3m3_stay_share": 0.58368
+          },
+          "labeller": "v3-m3",
+          "next_seed": 52725,
+          "rollout_completed_episodes": 4,
+          "rollout_mean_alive_frames": 5533.0,
+          "train_accuracy": 0.8354200124740601,
+          "train_accuracy_vs_e2_labels": 0.7706300020217896,
+          "train_loss": 0.5241415506601333
+        },
+        {
+          "beta": 0.0,
+          "dataset": 125000,
+          "elapsed_s": 244.3,
+          "executed_e2_agreement": 0.56912,
+          "executed_teacher_agreement": 0.59624,
+          "iteration": 4,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.48908,
+            "label_change_rate_vs_e2": 0.15052,
+            "states": 25000,
+            "v3m3_stay_share": 0.53308
+          },
+          "labeller": "v3-m3",
+          "next_seed": 52730,
+          "rollout_completed_episodes": 4,
+          "rollout_mean_alive_frames": 4996.75,
+          "train_accuracy": 0.8410559892654419,
+          "train_accuracy_vs_e2_labels": 0.7641280293464661,
+          "train_loss": 0.5098687738180161
+        },
+        {
+          "beta": 0.0,
+          "dataset": 150000,
+          "elapsed_s": 300.0,
+          "executed_e2_agreement": 0.60844,
+          "executed_teacher_agreement": 0.66844,
+          "iteration": 5,
+          "iteration_label_stats": {
+            "e2_stay_share": 0.52224,
+            "label_change_rate_vs_e2": 0.14328,
+            "states": 25000,
+            "v3m3_stay_share": 0.58708
+          },
+          "labeller": "v3-m3",
+          "next_seed": 52735,
+          "rollout_completed_episodes": 4,
+          "rollout_mean_alive_frames": 4917.0,
+          "train_accuracy": 0.8497533202171326,
+          "train_accuracy_vs_e2_labels": 0.7764666676521301,
+          "train_loss": 0.48505092740058897
+        }
+      ],
+      "training_episode_seeds": [
+        52700,
+        52701,
+        52702,
+        52703,
+        52704,
+        52706,
+        52707,
+        52708,
+        52709,
+        52710,
+        52711,
+        52712,
+        52714,
+        52715,
+        52716,
+        52717,
+        52718,
+        52720,
+        52721,
+        52722,
+        52723,
+        52725,
+        52726,
+        52727,
+        52728,
+        52730,
+        52731,
+        52732,
+        52733
+      ],
+      "training_seed_first": 52700
+    }
+  },
+  "decisions_total": 1199672,
+  "eval_seeds": [
+    42152,
+    42153,
+    42154,
+    42155,
+    42156,
+    42157,
+    42158,
+    42159,
+    42160,
+    42161,
+    42162,
+    42163,
+    42164,
+    42165,
+    42166,
+    42167
+  ],
+  "hard_stop_total": 1800000,
+  "it0check": {
+    "decisions_per_parent": 25000,
+    "parents": {
+      "48500": {
+        "all_identical": true,
+        "e10_steps": 25000,
+        "e8_episodes_identical": true,
+        "e8_executed_teacher_agreement_identical": true,
+        "e8_rollout_completed_episodes_identical": true,
+        "e8_rollout_mean_alive_frames_identical": true,
+        "e8_teacher_action_histogram_identical": true,
+        "first_differing_step": null,
+        "iteration0_label_stats": {
+          "e2_stay_share": 0.54336,
+          "label_change_rate_vs_e2": 0.1232,
+          "states": 25000,
+          "v3m3_stay_share": 0.5654
+        },
+        "rc": 0,
+        "step_rows_identical": true,
+        "steps": 25000,
+        "wall_s": 50.0
+      },
+      "48600": {
+        "all_identical": true,
+        "e10_steps": 25000,
+        "e8_episodes_identical": true,
+        "e8_executed_teacher_agreement_identical": true,
+        "e8_rollout_completed_episodes_identical": true,
+        "e8_rollout_mean_alive_frames_identical": true,
+        "e8_teacher_action_histogram_identical": true,
+        "first_differing_step": null,
+        "iteration0_label_stats": {
+          "e2_stay_share": 0.43816,
+          "label_change_rate_vs_e2": 0.14528,
+          "states": 25000,
+          "v3m3_stay_share": 0.47948
+        },
+        "rc": 0,
+        "step_rows_identical": true,
+        "steps": 25000,
+        "wall_s": 55.7
+      },
+      "48700": {
+        "all_identical": true,
+        "e10_steps": 25000,
+        "e8_episodes_identical": true,
+        "e8_executed_teacher_agreement_identical": true,
+        "e8_rollout_completed_episodes_identical": true,
+        "e8_rollout_mean_alive_frames_identical": true,
+        "e8_teacher_action_histogram_identical": true,
+        "first_differing_step": null,
+        "iteration0_label_stats": {
+          "e2_stay_share": 0.4952,
+          "label_change_rate_vs_e2": 0.14064,
+          "states": 25000,
+          "v3m3_stay_share": 0.53928
+        },
+        "rc": 0,
+        "step_rows_identical": true,
+        "steps": 25000,
+        "wall_s": 48.5
+      }
+    },
+    "passed": true
+  },
+  "labeller": "v3-m3: first argmax of risk_aware_scores_geom(obs, m36.raw_enemy_bullets(env, obs), margin=3)",
+  "preregistration": "T-20261128-139",
+  "run_meta": {
+    "charged_decisions": {
+      "e22a_v3m3_of_48500": 392741,
+      "e22a_v3m3_of_48600": 405647,
+      "e22a_v3m3_of_48700": 401284
+    },
+    "finished_utc": "2026-11-30T04:22:00Z",
+    "jobs": [
+      {
+        "decisions": 3095,
+        "job": "card_it0_50500",
+        "rc": 0,
+        "wall_s": 1.7
+      },
+      {
+        "decisions": 1740,
+        "job": "card_it0_50501",
+        "rc": 0,
+        "wall_s": 1.6
+      },
+      {
+        "decisions": 2312,
+        "job": "card_it0_50503",
+        "rc": 0,
+        "wall_s": 1.5
+      },
+      {
+        "decisions": 1998,
+        "job": "card_it0_50504",
+        "rc": 0,
+        "wall_s": 1.5
+      },
+      {
+        "decisions": 448,
+        "job": "card_it0_50505",
+        "rc": 0,
+        "wall_s": 1.2
+      },
+      {
+        "decisions": 1116,
+        "job": "card_it0_50507",
+        "rc": 0,
+        "wall_s": 1.4
+      },
+      {
+        "decisions": 1652,
+        "job": "card_it0_50509",
+        "rc": 0,
+        "wall_s": 1.4
+      },
+      {
+        "decisions": 3301,
+        "job": "card_it0_50510",
+        "rc": 0,
+        "wall_s": 1.6
+      },
+      {
+        "decisions": 1033,
+        "job": "card_it0_51600",
+        "rc": 0,
+        "wall_s": 1.6
+      },
+      {
+        "decisions": 3150,
+        "job": "card_it0_51602",
+        "rc": 0,
+        "wall_s": 2.1
+      },
+      {
+        "decisions": 6691,
+        "job": "card_it0_51603",
+        "rc": 0,
+        "wall_s": 2.8
+      },
+      {
+        "decisions": 6419,
+        "job": "card_it0_51604",
+        "rc": 0,
+        "wall_s": 2.7
+      },
+      {
+        "decisions": 196,
+        "job": "card_it0_51605",
+        "rc": 0,
+        "wall_s": 1.4
+      },
+      {
+        "decisions": 1206,
+        "job": "card_it0_52700",
+        "rc": 0,
+        "wall_s": 1.5
+      },
+      {
+        "decisions": 3458,
+        "job": "card_it0_52701",
+        "rc": 0,
+        "wall_s": 1.7
+      },
+      {
+        "decisions": 3889,
+        "job": "card_it0_52702",
+        "rc": 0,
+        "wall_s": 1.9
+      },
+      {
+        "decisions": 4483,
+        "job": "card_it0_52703",
+        "rc": 0,
+        "wall_s": 2.1
+      },
+      {
+        "decisions": 5449,
+        "job": "card_it0_52704",
+        "rc": 0,
+        "wall_s": 2.4
+      },
+      {
+        "decisions": 2296,
+        "job": "card_it1_50513",
+        "rc": 0,
+        "wall_s": 1.8
+      },
+      {
+        "decisions": 1353,
+        "job": "card_it1_50514",
+        "rc": 0,
+        "wall_s": 1.3
+      },
+      {
+        "decisions": 3227,
+        "job": "card_it1_50515",
+        "rc": 0,
+        "wall_s": 1.5
+      },
+      {
+        "decisions": 1926,
+        "job": "card_it1_50516",
+        "rc": 0,
+        "wall_s": 1.5
+      },
+      {
+        "decisions": 331,
+        "job": "card_it1_50517",
+        "rc": 0,
+        "wall_s": 1.2
+      },
+      {
+        "decisions": 525,
+        "job": "card_it1_50518",
+        "rc": 0,
+        "wall_s": 1.3
+      },
+      {
+        "decisions": 1915,
+        "job": "card_it1_50520",
+        "rc": 0,
+        "wall_s": 1.5
+      },
+      {
+        "decisions": 767,
+        "job": "card_it1_50521",
+        "rc": 0,
+        "wall_s": 1.3
+      },
+      {
+        "decisions": 2585,
+        "job": "card_it1_51606",
+        "rc": 0,
+        "wall_s": 1.5
+      },
+      {
+        "decisions": 2445,
+        "job": "card_it1_51607",
+        "rc": 0,
+        "wall_s": 1.5
+      },
+      {
+        "decisions": 2181,
+        "job": "card_it1_51609",
+        "rc": 0,
+        "wall_s": 1.7
+      },
+      {
+        "decisions": 1796,
+        "job": "card_it1_51611",
+        "rc": 0,
+        "wall_s": 1.4
+      },
+      {
+        "decisions": 2578,
+        "job": "card_it1_51612",
+        "rc": 0,
+        "wall_s": 1.5
+      },
+      {
+        "decisions": 1442,
+        "job": "card_it1_52706",
+        "rc": 0,
+        "wall_s": 1.4
+      },
+      {
+        "decisions": 317,
+        "job": "card_it1_52707",
+        "rc": 0,
+        "wall_s": 1.4
+      },
+      {
+        "decisions": 2640,
+        "job": "card_it1_52710",
+        "rc": 0,
+        "wall_s": 1.6
+      },
+      {
+        "decisions": 2649,
+        "job": "card_it1_52711",
+        "rc": 0,
+        "wall_s": 1.7
+      },
+      {
+        "decisions": 2528,
+        "job": "card_it1_52712",
+        "rc": 0,
+        "wall_s": 1.5
+      },
+      {
+        "decisions": 3271,
+        "job": "card_it1_52713",
+        "rc": 0,
+        "wall_s": 1.7
+      },
+      {
+        "decisions": 8434,
+        "job": "card_it2_50522",
+        "rc": 0,
+        "wall_s": 2.4
+      },
+      {
+        "decisions": 5612,
+        "job": "card_it2_50523",
+        "rc": 0,
+        "wall_s": 2.8
+      },
+      {
+        "decisions": 3947,
+        "job": "card_it2_50524",
+        "rc": 0,
+        "wall_s": 2.5
+      },
+      {
+        "decisions": 5911,
+        "job": "card_it2_50525",
+        "rc": 0,
+        "wall_s": 2.5
+      },
+      {
+        "decisions": 1079,
+        "job": "card_it2_50526",
+        "rc": 0,
+        "wall_s": 1.4
+      },
+      {
+        "decisions": 5686,
+        "job": "card_it2_51614",
+        "rc": 0,
+        "wall_s": 2.2
+      },
+      {
+        "decisions": 2984,
+        "job": "card_it2_51615",
+        "rc": 0,
+        "wall_s": 1.5
+      },
+      {
+        "decisions": 1064,
+        "job": "card_it2_51616",
+        "rc": 0,
+        "wall_s": 1.5
+      },
+      {
+        "decisions": 5500,
+        "job": "card_it2_51617",
+        "rc": 0,
+        "wall_s": 2.6
+      },
+      {
+        "decisions": 2456,
+        "job": "card_it2_51618",
+        "rc": 0,
+        "wall_s": 1.7
+      },
+      {
+        "decisions": 6452,
+        "job": "card_it2_51619",
+        "rc": 0,
+        "wall_s": 2.7
+      },
+      {
+        "decisions": 5244,
+        "job": "card_it2_52714",
+        "rc": 0,
+        "wall_s": 2.3
+      },
+      {
+        "decisions": 5101,
+        "job": "card_it2_52715",
+        "rc": 0,
+        "wall_s": 2.0
+      },
+      {
+        "decisions": 3128,
+        "job": "card_it2_52716",
+        "rc": 0,
+        "wall_s": 1.6
+      },
+      {
+        "decisions": 3219,
+        "job": "card_it2_52717",
+        "rc": 0,
+        "wall_s": 2.0
+      },
+      {
+        "decisions": 5395,
+        "job": "card_it2_52718",
+        "rc": 0,
+        "wall_s": 2.4
+      },
+      {
+        "decisions": 2882,
+        "job": "card_it2_52719",
+        "rc": 0,
+        "wall_s": 1.6
+      },
+      {
+        "decisions": 2119,
+        "job": "card_it3_50527",
+        "rc": 0,
+        "wall_s": 1.8
+      },
+      {
+        "decisions": 2734,
+        "job": "card_it3_50528",
+        "rc": 0,
+        "wall_s": 1.6
+      },
+      {
+        "decisions": 1811,
+        "job": "card_it3_50529",
+        "rc": 0,
+        "wall_s": 1.5
+      },
+      {
+        "decisions": 3726,
+        "job": "card_it3_50530",
+        "rc": 0,
+        "wall_s": 1.8
+      },
+      {
+        "decisions": 411,
+        "job": "card_it3_50531",
+        "rc": 0,
+        "wall_s": 1.2
+      },
+      {
+        "decisions": 2324,
+        "job": "card_it3_50533",
+        "rc": 0,
+        "wall_s": 1.4
+      },
+      {
+        "decisions": 5302,
+        "job": "card_it3_51620",
+        "rc": 0,
+        "wall_s": 2.1
+      },
+      {
+        "decisions": 444,
+        "job": "card_it3_51621",
+        "rc": 0,
+        "wall_s": 1.2
+      },
+      {
+        "decisions": 9490,
+        "job": "card_it3_51622",
+        "rc": 0,
+        "wall_s": 2.8
+      },
+      {
+        "decisions": 717,
+        "job": "card_it3_51624",
+        "rc": 0,
+        "wall_s": 1.6
+      },
+      {
+        "decisions": 3979,
+        "job": "card_it3_52720",
+        "rc": 0,
+        "wall_s": 1.8
+      },
+      {
+        "decisions": 6715,
+        "job": "card_it3_52721",
+        "rc": 0,
+        "wall_s": 2.3
+      },
+      {
+        "decisions": 6160,
+        "job": "card_it3_52722",
+        "rc": 0,
+        "wall_s": 2.6
+      },
+      {
+        "decisions": 1932,
+        "job": "card_it3_52724",
+        "rc": 0,
+        "wall_s": 1.7
+      },
+      {
+        "decisions": 2216,
+        "job": "card_it4_50535",
+        "rc": 0,
+        "wall_s": 1.5
+      },
+      {
+        "decisions": 5825,
+        "job": "card_it4_50536",
+        "rc": 0,
+        "wall_s": 2.4
+      },
+      {
+        "decisions": 6646,
+        "job": "card_it4_50537",
+        "rc": 0,
+        "wall_s": 2.4
+      },
+      {
+        "decisions": 4670,
+        "job": "card_it4_50538",
+        "rc": 0,
+        "wall_s": 2.1
+      },
+      {
+        "decisions": 7065,
+        "job": "card_it4_51625",
+        "rc": 0,
+        "wall_s": 2.5
+      },
+      {
+        "decisions": 3718,
+        "job": "card_it4_51626",
+        "rc": 0,
+        "wall_s": 1.8
+      },
+      {
+        "decisions": 3746,
+        "job": "card_it4_51628",
+        "rc": 0,
+        "wall_s": 1.9
+      },
+      {
+        "decisions": 2302,
+        "job": "card_it4_51629",
+        "rc": 0,
+        "wall_s": 1.6
+      },
+      {
+        "decisions": 241,
+        "job": "card_it4_52725",
+        "rc": 0,
+        "wall_s": 1.3
+      },
+      {
+        "decisions": 10532,
+        "job": "card_it4_52726",
+        "rc": 0,
+        "wall_s": 3.1
+      },
+      {
+        "decisions": 5201,
+        "job": "card_it4_52727",
+        "rc": 0,
+        "wall_s": 2.1
+      },
+      {
+        "decisions": 765,
+        "job": "card_it4_52728",
+        "rc": 0,
+        "wall_s": 1.4
+      },
+      {
+        "decisions": 3689,
+        "job": "card_it4_52729",
+        "rc": 0,
+        "wall_s": 1.9
+      },
+      {
+        "decisions": 9351,
+        "job": "card_it5_50539",
+        "rc": 0,
+        "wall_s": 3.9
+      },
+      {
+        "decisions": 7351,
+        "job": "card_it5_50540",
+        "rc": 0,
+        "wall_s": 2.9
+      },
+      {
+        "decisions": 7723,
+        "job": "card_it5_50541",
+        "rc": 0,
+        "wall_s": 3.2
+      },
+      {
+        "decisions": 518,
+        "job": "card_it5_50542",
+        "rc": 0,
+        "wall_s": 1.4
+      },
+      {
+        "decisions": 8587,
+        "job": "card_it5_51630",
+        "rc": 0,
+        "wall_s": 2.9
+      },
+      {
+        "decisions": 6989,
+        "job": "card_it5_51631",
+        "rc": 0,
+        "wall_s": 2.7
+      },
+      {
+        "decisions": 6781,
+        "job": "card_it5_51632",
+        "rc": 0,
+        "wall_s": 2.8
+      },
+      {
+        "decisions": 2522,
+        "job": "card_it5_51633",
+        "rc": 0,
+        "wall_s": 1.7
+      },
+      {
+        "decisions": 4437,
+        "job": "card_it5_52730",
+        "rc": 0,
+        "wall_s": 2.2
+      },
+      {
+        "decisions": 4447,
+        "job": "card_it5_52731",
+        "rc": 0,
+        "wall_s": 2.7
+      },
+      {
+        "decisions": 4508,
+        "job": "card_it5_52732",
+        "rc": 0,
+        "wall_s": 2.5
+      },
+      {
+        "decisions": 6086,
+        "job": "card_it5_52733",
+        "rc": 0,
+        "wall_s": 2.6
+      },
+      {
+        "decisions": 4428,
+        "job": "card_it5_52734",
+        "rc": 0,
+        "wall_s": 2.1
+      },
+      {
+        "frames": 5740,
+        "job": "eval_e22a_v3m3_of_48500_42152",
+        "rc": 0,
+        "wall_s": 18.9
+      },
+      {
+        "frames": 8722,
+        "job": "eval_e22a_v3m3_of_48500_42153",
+        "rc": 0,
+        "wall_s": 28.3
+      },
+      {
+        "frames": 7409,
+        "job": "eval_e22a_v3m3_of_48500_42154",
+        "rc": 0,
+        "wall_s": 21.5
+      },
+      {
+        "frames": 4526,
+        "job": "eval_e22a_v3m3_of_48500_42155",
+        "rc": 0,
+        "wall_s": 15.7
+      },
+      {
+        "frames": 6447,
+        "job": "eval_e22a_v3m3_of_48500_42156",
+        "rc": 0,
+        "wall_s": 19.4
+      },
+      {
+        "frames": 7108,
+        "job": "eval_e22a_v3m3_of_48500_42157",
+        "rc": 0,
+        "wall_s": 22.9
+      },
+      {
+        "frames": 7414,
+        "job": "eval_e22a_v3m3_of_48500_42158",
+        "rc": 0,
+        "wall_s": 21.5
+      },
+      {
+        "frames": 3733,
+        "job": "eval_e22a_v3m3_of_48500_42159",
+        "rc": 0,
+        "wall_s": 10.6
+      },
+      {
+        "frames": 4527,
+        "job": "eval_e22a_v3m3_of_48500_42160",
+        "rc": 0,
+        "wall_s": 12.8
+      },
+      {
+        "frames": 9562,
+        "job": "eval_e22a_v3m3_of_48500_42161",
+        "rc": 0,
+        "wall_s": 32.9
+      },
+      {
+        "frames": 6433,
+        "job": "eval_e22a_v3m3_of_48500_42162",
+        "rc": 0,
+        "wall_s": 21.9
+      },
+      {
+        "frames": 9289,
+        "job": "eval_e22a_v3m3_of_48500_42163",
+        "rc": 0,
+        "wall_s": 32.1
+      },
+      {
+        "frames": 4645,
+        "job": "eval_e22a_v3m3_of_48500_42164",
+        "rc": 0,
+        "wall_s": 15.1
+      },
+      {
+        "frames": 8568,
+        "job": "eval_e22a_v3m3_of_48500_42165",
+        "rc": 0,
+        "wall_s": 29.1
+      },
+      {
+        "frames": 3920,
+        "job": "eval_e22a_v3m3_of_48500_42166",
+        "rc": 0,
+        "wall_s": 12.6
+      },
+      {
+        "frames": 9288,
+        "job": "eval_e22a_v3m3_of_48500_42167",
+        "rc": 0,
+        "wall_s": 32.2
+      },
+      {
+        "frames": 7844,
+        "job": "eval_e22a_v3m3_of_48600_42152",
+        "rc": 0,
+        "wall_s": 26.7
+      },
+      {
+        "frames": 8197,
+        "job": "eval_e22a_v3m3_of_48600_42153",
+        "rc": 0,
+        "wall_s": 27.1
+      },
+      {
+        "frames": 6325,
+        "job": "eval_e22a_v3m3_of_48600_42154",
+        "rc": 0,
+        "wall_s": 20.5
+      },
+      {
+        "frames": 6090,
+        "job": "eval_e22a_v3m3_of_48600_42155",
+        "rc": 0,
+        "wall_s": 19.2
+      },
+      {
+        "frames": 8441,
+        "job": "eval_e22a_v3m3_of_48600_42156",
+        "rc": 0,
+        "wall_s": 29.1
+      },
+      {
+        "frames": 6993,
+        "job": "eval_e22a_v3m3_of_48600_42157",
+        "rc": 0,
+        "wall_s": 19.6
+      },
+      {
+        "frames": 7963,
+        "job": "eval_e22a_v3m3_of_48600_42158",
+        "rc": 0,
+        "wall_s": 24.4
+      },
+      {
+        "frames": 10000,
+        "job": "eval_e22a_v3m3_of_48600_42159",
+        "rc": 0,
+        "wall_s": 31.2
+      },
+      {
+        "frames": 7900,
+        "job": "eval_e22a_v3m3_of_48600_42160",
+        "rc": 0,
+        "wall_s": 23.3
+      },
+      {
+        "frames": 5837,
+        "job": "eval_e22a_v3m3_of_48600_42161",
+        "rc": 0,
+        "wall_s": 18.6
+      },
+      {
+        "frames": 6914,
+        "job": "eval_e22a_v3m3_of_48600_42162",
+        "rc": 0,
+        "wall_s": 19.9
+      },
+      {
+        "frames": 6872,
+        "job": "eval_e22a_v3m3_of_48600_42163",
+        "rc": 0,
+        "wall_s": 23.3
+      },
+      {
+        "frames": 6841,
+        "job": "eval_e22a_v3m3_of_48600_42164",
+        "rc": 0,
+        "wall_s": 20.1
+      },
+      {
+        "frames": 6630,
+        "job": "eval_e22a_v3m3_of_48600_42165",
+        "rc": 0,
+        "wall_s": 19.7
+      },
+      {
+        "frames": 8740,
+        "job": "eval_e22a_v3m3_of_48600_42166",
+        "rc": 0,
+        "wall_s": 28.6
+      },
+      {
+        "frames": 8181,
+        "job": "eval_e22a_v3m3_of_48600_42167",
+        "rc": 0,
+        "wall_s": 26.3
+      },
+      {
+        "frames": 6324,
+        "job": "eval_e22a_v3m3_of_48700_42152",
+        "rc": 0,
+        "wall_s": 20.2
+      },
+      {
+        "frames": 7898,
+        "job": "eval_e22a_v3m3_of_48700_42153",
+        "rc": 0,
+        "wall_s": 26.0
+      },
+      {
+        "frames": 7404,
+        "job": "eval_e22a_v3m3_of_48700_42154",
+        "rc": 0,
+        "wall_s": 24.6
+      },
+      {
+        "frames": 9141,
+        "job": "eval_e22a_v3m3_of_48700_42155",
+        "rc": 0,
+        "wall_s": 26.9
+      },
+      {
+        "frames": 7081,
+        "job": "eval_e22a_v3m3_of_48700_42156",
+        "rc": 0,
+        "wall_s": 24.3
+      },
+      {
+        "frames": 6070,
+        "job": "eval_e22a_v3m3_of_48700_42157",
+        "rc": 0,
+        "wall_s": 19.4
+      },
+      {
+        "frames": 4547,
+        "job": "eval_e22a_v3m3_of_48700_42158",
+        "rc": 0,
+        "wall_s": 14.9
+      },
+      {
+        "frames": 10000,
+        "job": "eval_e22a_v3m3_of_48700_42159",
+        "rc": 0,
+        "wall_s": 33.8
+      },
+      {
+        "frames": 6968,
+        "job": "eval_e22a_v3m3_of_48700_42160",
+        "rc": 0,
+        "wall_s": 21.3
+      },
+      {
+        "frames": 4012,
+        "job": "eval_e22a_v3m3_of_48700_42161",
+        "rc": 0,
+        "wall_s": 13.0
+      },
+      {
+        "frames": 8009,
+        "job": "eval_e22a_v3m3_of_48700_42162",
+        "rc": 0,
+        "wall_s": 23.5
+      },
+      {
+        "frames": 6680,
+        "job": "eval_e22a_v3m3_of_48700_42163",
+        "rc": 0,
+        "wall_s": 19.8
+      },
+      {
+        "frames": 4546,
+        "job": "eval_e22a_v3m3_of_48700_42164",
+        "rc": 0,
+        "wall_s": 14.4
+      },
+      {
+        "frames": 4546,
+        "job": "eval_e22a_v3m3_of_48700_42165",
+        "rc": 0,
+        "wall_s": 12.7
+      },
+      {
+        "frames": 7874,
+        "job": "eval_e22a_v3m3_of_48700_42166",
+        "rc": 0,
+        "wall_s": 21.6
+      },
+      {
+        "frames": 5763,
+        "job": "eval_e22a_v3m3_of_48700_42167",
+        "rc": 0,
+        "wall_s": 15.5
+      },
+      {
+        "job": "train_e22a_v3m3_of_48500",
+        "rc": 0,
+        "wall_s": 294.4
+      },
+      {
+        "job": "train_e22a_v3m3_of_48600",
+        "rc": 0,
+        "wall_s": 317.5
+      },
+      {
+        "job": "train_e22a_v3m3_of_48700",
+        "rc": 0,
+        "wall_s": 303.7
+      }
+    ],
+    "omp_num_threads_children": 1,
+    "parallel_jobs": 2,
+    "provenance": {
+      "cpu_count": 2,
+      "library_sha256": "699beebba14d6de9936b9e5bd84bd5048be2e7f435476e9b8097c7d1c9905414",
+      "nothreads_shim": {
+        "path": "/home/claude/liboracle_nothreads.so",
+        "sha256": "a8e7beeee1aff883f99cb1bd3da2444374b7a8172f47a4fcef1f74be976fc546",
+        "source_sha256": "929e938abec36121131edec271b9d072a73e47a928660605d7df13e4851a1f80"
+      },
+      "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+      "python": "3.13.18",
+      "repo_head_at_run": "d8fe497927f79d9f845f2e4d3ed4215005fee2d2",
+      "torch": {
+        "cuda_build": "12.8",
+        "device": "cpu",
+        "git_version": "5811a8d7da873dd699ff6687092c225caffcf1bb",
+        "num_threads": 2,
+        "version": "2.9.1+cu128"
+      },
+      "upstream_public_lock": {
+        "COMMIT": "5668c41b41f7227d21fc80cf56997d4d30356ce7",
+        "PATCH": "0001-libtaisei_sim-taisei-sim-ABI-v1-reconstruction.patch",
+        "PATCH_SHA256": "15c5defc44e7c59e5b789d5aadd71a43301749d5aee462e253396fa10a4e209a",
+        "REPO_URL": "https://github.com/taisei-project/taisei.git",
+        "SDL_REPO": "https://github.com/taisei-project/SDL.git",
+        "SDL_TAG": "taisei-3.4.12",
+        "SUBMODULE_external/basis_universal": "380ef9389b38ec42506d5728dd05e94ac2f3c301",
+        "SUBMODULE_external/gamecontrollerdb": "7988b5e84c31616200ee2ffd2347386c6b3165a8",
+        "SUBMODULE_external/koishi": "5701d88c413508c75b5ac69faf1de7dc629e0f7d",
+        "SUBMODULE_external/openlibm": "8f5d88c270e4a46b152635dedad2eb4bc17a1dc2"
+      }
+    },
+    "started_utc": "2026-11-30T03:58:35Z"
+  },
+  "schema": "e22a_v3m3_dagger_v1",
+  "sealed_final_seeds_used": 0,
+  "verdict": "INDETERMINATE",
+  "verdict_evidence": {
+    "any_delta_below_minus_10pct": false,
+    "evaluation_complete": true,
+    "guardrails_ok": {
+      "48500": true,
+      "48600": false,
+      "48700": true
+    },
+    "mean_relative_change": 0.2580539859476498,
+    "positive_deltas": 3,
+    "relative_change": {
+      "48500": 0.25792461947330275,
+      "48600": 0.31405135601050105,
+      "48700": 0.20218598235914553
+    }
+  }
+}

@@ -700,9 +700,48 @@ def aggregate(out_dir):
     return res
 
 
+def compact(out_dir):
+    """Size control after the native work (as E8/E10): eval step logs keep the 3 floats derived from the 18 E2
+    scores (e8.derived; the trace keeps the scores for gate v2), and aggregate_labels.npz drops the E2 score
+    vectors (v3m3 labels + scores and E2 labels kept; e2 scores are recomputable from the replayed states).
+    The sha256 of every original file is kept in compaction.json; finalize refuses if the aggregate changes."""
+    import numpy as np
+    out_dir = pathlib.Path(out_dir)
+    log_path = out_dir / 'compaction.json'
+    log = json.loads(log_path.read_text()) if log_path.exists() else {}
+    for path in sorted(out_dir.glob('e22a_v3m3_of_*/*.steps.jsonl.gz')):
+        rows = e8.read_jsonl(path)
+        if not rows or 'scores' not in rows[0]:
+            continue
+        original = e8.sha256(path)
+        tmp = path.with_suffix('.tmp')
+        with gzip.GzipFile(tmp, 'xb', mtime=0) as f:
+            for r in rows:
+                c = {k: v for k, v in r.items() if k != 'scores'}
+                c.update(e8.derived(r))
+                f.write((json.dumps(c) + '\n').encode())
+        tmp.replace(path)
+        log[str(path.relative_to(out_dir))] = {'original_sha256': original}
+    for path in sorted(out_dir.glob('e22a_v3m3_of_*/aggregate_labels.npz')):
+        agg = dict(np.load(path))
+        if 'e2_scores' not in agg:
+            continue
+        original = e8.sha256(path)
+        agg.pop('e2_scores')
+        tmp = path.with_name('aggregate_labels.tmp.npz')
+        np.savez_compressed(tmp, **agg)
+        tmp.replace(path)
+        log[str(path.relative_to(out_dir))] = {'original_sha256': original, 'dropped': ['e2_scores']}
+    log_path.write_text(json.dumps(log, indent=2, sort_keys=True) + '\n')
+
+
 def finalize(out):
     out = pathlib.Path(out)
+    before = aggregate(out)
+    compact(out)
     res = aggregate(out)
+    if json.dumps(before, sort_keys=True) != json.dumps(res, sort_keys=True):
+        sys.exit('compaction changed the aggregate; refusing')
     (out / 'result.json').write_text(json.dumps(res, indent=2, sort_keys=True) + '\n')
     e8.write_manifest(out)
     print(json.dumps({'verdict': res['verdict'], 'evidence': res['verdict_evidence']}, indent=2))
