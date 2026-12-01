@@ -529,7 +529,7 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
           critic_warmup=0, force_skill_none=False, game_seed_base=None, critic_warmup_extend=None,
           architecture='shared', action_repeat=1, frame_budget=None, grad_telemetry=False,
           legacy_stale_mask_obs=False, mask_telemetry=False, aux_loss_fn=None, after_update=None,
-          policy_loss_coef=1.0, init_optimizer=False):
+          policy_loss_coef=1.0, init_optimizer=False, game_seed_block=None):
     """v2 options (brief M10), all off by default so v1 runs are unchanged:
     entropy_coef (PPO entropy bonus, default 0.01 as before); movement_mask (wall mask on the
     movement logits in rollout and update); kl_anchor=(start, end) with init (KL(pi||pi_parent)
@@ -568,7 +568,11 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
     init_optimizer (M30 / E21, default False = unchanged): with init, also restore the Adam state
     (moments and step counts) saved in the init checkpoint, so a committed run is continued with its
     own optimizer instead of a fresh Adam. Fails closed on a missing/mismatched state or a learning
-    rate different from learning_rate. Not allowed with resume."""
+    rate different from learning_rate. Not allowed with resume.
+    game_seed_block (M55 / E25, default None = unchanged): (lo, hi) training-seed block other than
+    47000-47999 for game_seed_base; requires lo <= game_seed_base and game_seed_base + 999 <= hi (the
+    1000-seed cycle stays inside the block), no resume, and a block disjoint from the dev evaluation
+    seeds 42152-42167 and the sealed seeds 43000-43099."""
     if init_optimizer and (not init or resume):
         raise ValueError('init_optimizer requires init (and no resume)')
     if mask_telemetry and not movement_mask:
@@ -588,8 +592,14 @@ def train(cfg:EnvConfig, *, outfile='results/ppo_taisei_native.pt',
         raise ValueError('critic_warmup must satisfy 0 <= N < total_steps')
     if force_skill_none and policy_type!='skill':
         raise ValueError('force_skill_none requires the skill policy')
-    if game_seed_base is not None and (resume or not 47000 <= int(game_seed_base) <= 47999):
-        raise ValueError('game_seed_base must be a training seed 47000-47999 (no resume)')
+    if game_seed_block is None:
+        if game_seed_base is not None and (resume or not 47000 <= int(game_seed_base) <= 47999):
+            raise ValueError('game_seed_base must be a training seed 47000-47999 (no resume)')
+    else:
+        lo_b,hi_b=int(game_seed_block[0]),int(game_seed_block[1])
+        if (game_seed_base is None or resume or not lo_b<=int(game_seed_base)<=hi_b-999
+                or not (hi_b<42152 or lo_b>42167) or not (hi_b<43000 or lo_b>43099)):
+            raise ValueError('game_seed_block: base + 999 must lie inside a block disjoint from dev/sealed seeds (no resume)')
     reset_seed=(lambda k: game_seed(game_seed_base,k)) if game_seed_base is not None else (lambda k: seed+k)
     if skill_action_mask and policy_type != 'skill':
         raise ValueError('--skill-action-mask requires --policy-type skill')
