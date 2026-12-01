@@ -900,7 +900,19 @@ def _eval_job(a, bud, name, cap, model, sha, stage, seed, d):
                {'job': job, 'candidate': name, 'rc': rc, 'wall_s': wall, 'frames': rep['frames'] if rep else None})
 
 
-def _card_jobs(a, bud, out, arm, p):
+def cmd_card_label(a):
+    """e13b lazy-query label job on a training rollout episode with the training cap (20k). Added after the run: the
+    m54 card-label path replays with oracle_lookahead.TASK's 10k cap and failed ('Time limit reached') on every
+    sampled episode replayed past decision 10,000 (report-only DATASET_CARD jobs, rerun with this mode)."""
+    import oracle_lookahead as ol
+    import e13b_bestof_relabel as e13b
+    ol.TASK = dict(ol.TASK, stage_id=1, max_frames=TRAIN_CAP)
+    ns = argparse.Namespace(library=a.library, resource_path=a.resource_path, seed=a.seed, replay=a.replay,
+                            targets=a.targets, out=a.out, full_scores=False)
+    return e13b.cmd_label(ns)
+
+
+def _card_jobs(a, bud, out, arm, p, only_missing=False):
     import numpy as np
     name = cand(arm, p)
     cdir = out / name
@@ -918,10 +930,12 @@ def _card_jobs(a, bud, out, arm, p):
         it, r = flat[g]
         by.setdefault((it, r['ep']), []).append((r['k'], g))
     for (it, ep), ks in sorted(by.items()):
+        if only_missing and (cd / f'it{it}_{ep}.labels.jsonl.gz').exists():
+            continue
         rows = [r for r in logs[it] if r['ep'] == ep]
         upto = max(k for k, _ in ks) + 1
         worst = upto + len(ks) * CARD_WORST_PER_STATE
-        job = f'card_{name}_it{it}_{ep}'
+        job = f'card_{name}_it{it}_{ep}' + ('_rerun' if only_missing else '')
         if not bud.reserve(name, worst, HARD_STOP[arm]):
             bud.note({'job': job, 'candidate': name, 'skipped': 'hard_stop'})
             continue
@@ -931,8 +945,8 @@ def _card_jobs(a, bud, out, arm, p):
         write_gz(rp, [{'k': r['k'], 'move': r['move'], 'digest_after': r['digest_after'], 'teacher': r['teacher']}
                       for r in rows[:upto]])
         tf.write_text(json.dumps({str(k): {'query': sorted({final[g], m3[g]})} for k, g in ks}))
-        cmd = [sys.executable, str(M54_SCRIPT), 'card-label', *_lib(a), '--stage', '1', '--seed', str(ep),
-               '--replay', str(rp), '--targets', str(tf), '--out', str(lp)]
+        cmd = ME + ['card-label', *_lib(a), '--seed', str(ep), '--replay', str(rp), '--targets', str(tf),
+                    '--out', str(lp)]
         rc, wall = _run(cmd, str(cd / f'it{it}_{ep}.stderr.txt'), env=_env(a.nothreads_shim))
         ok = rc == 0 and lp.exists()
         used = (upto + sum(r['frames'] for r in read_gz(lp))) if ok else worst
@@ -1050,6 +1064,25 @@ def cmd_run(a):
         _anatomy(a, bud, out)
     meta['jobs'].sort(key=lambda j: j['job'])
     meta['finished_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    meta.pop('reserved', None)
+    mp.write_text(json.dumps(meta, indent=1, sort_keys=True) + '\n')
+    return finalize(out)
+
+
+def cmd_rerun_cards(a):
+    """Post hoc infrastructure fix (report-only cards): rerun the failed card label jobs with cmd_card_label, charged
+    to the same run_meta budget, then finalize."""
+    out = pathlib.Path(a.out_dir)
+    mp = out / 'run_meta.json'
+    meta = json.loads(mp.read_text())
+    meta['reserved'] = {}
+    bud = Budget(meta, mp)
+    order = [(arm, p) for p in PARENTS for arm in ('oracle', 'control')]
+    with ThreadPoolExecutor(max_workers=a.nproc) as ex:
+        list(ex.map(lambda ap: _card_jobs(a, bud, out, *ap, only_missing=True)
+                    if meta['trained'].get(cand(*ap)) else None, order))
+    meta['jobs'].sort(key=lambda j: j['job'])
+    meta['cards_rerun_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     meta.pop('reserved', None)
     mp.write_text(json.dumps(meta, indent=1, sort_keys=True) + '\n')
     return finalize(out)
@@ -1191,6 +1224,21 @@ def _anatomy_result(out):
     return res
 
 
+def arm_divergence(out):
+    """Post hoc, report only (added after launch): per parent and iteration, the first decision at which the ORACLE
+    rollout's executed move differs from CONTROL's (None = identical rollouts)."""
+    res = {}
+    for p in PARENTS:
+        res[str(p)] = {}
+        for it in range(ITERATIONS):
+            fa, fb = (out / cand(a, p) / 'steps' / f'it{it}.steps.jsonl.gz' for a in ARMS)
+            if not (fa.exists() and fb.exists()):
+                continue
+            a, b = ([r['move'] for r in read_gz(f)] for f in (fa, fb))
+            res[str(p)][str(it)] = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), None)
+    return res
+
+
 def aggregate(out):
     import m54_stage3_curriculum as m54
     out = pathlib.Path(out)
@@ -1245,7 +1293,8 @@ def aggregate(out):
     total += run['charged'].get('anatomy', 0)
     v, ev = verdict_h58(D, C, guard, complete)
     res.update(decisions_total=total, decisions_anatomy=run['charged'].get('anatomy', 0),
-               hard_stop_total=HARD_STOP_TOTAL, verdict=v, verdict_evidence=ev, anatomy=_anatomy_result(out))
+               hard_stop_total=HARD_STOP_TOTAL, verdict=v, verdict_evidence=ev, anatomy=_anatomy_result(out),
+               post_hoc_first_divergent_rollout_decision=arm_divergence(out))
     return res
 
 
@@ -1480,6 +1529,12 @@ def main(argv=None):
     for k in ('--seed', '--s', '--action'):
         s.add_argument(k, type=int, required=True)
     s.add_argument('--policy', choices=['teacher', 'student'], required=True)
+    s = sub.add_parser('card-label'); lib(s)
+    for k in ('--replay', '--targets', '--out'):
+        s.add_argument(k, required=True)
+    s.add_argument('--seed', type=int, required=True)
+    s = sub.add_parser('rerun-cards'); lib(s); s.add_argument('--out-dir', required=True)
+    s.add_argument('--nothreads-shim', required=True); s.add_argument('--nproc', type=int, default=2)
     s = sub.add_parser('anatomy'); lib(s)
     for k in ('--trace', '--states', '--model', '--model-sha256', '--out'):
         s.add_argument(k, required=True)
@@ -1488,7 +1543,7 @@ def main(argv=None):
         sub.add_parser(name).add_argument('evidence_dir')
     a = p.parse_args(argv)
     return {'checks': cmd_checks, 'run': cmd_run, 'rollout': cmd_rollout, 'fit': cmd_fit, 'relabel': cmd_relabel,
-            'fresh': cmd_fresh, 'anatomy': cmd_anatomy, 'finalize': lambda x: finalize(x.evidence_dir),
+            'fresh': cmd_fresh, 'anatomy': cmd_anatomy, 'card-label': cmd_card_label, 'rerun-cards': cmd_rerun_cards, 'finalize': lambda x: finalize(x.evidence_dir),
             'recompute': cmd_recompute}[a.mode](a)
 
 

@@ -74,3 +74,77 @@ else the candidate stops (INDETERMINATE), no silent subsampling. Every job ≤ 2
 - anatomy replay: `m57.replay` reproduces the committed M54 48600 / 42152 trace up to its first hit (9,196 rows) and runs
   the oracle there.
 - Library sha256 `ddc2ad1f…` (local build; `validate_rebuilt_sim` PASS), nothreads shim `a8e7beee…`, torch 2.9.1+cu128 (CPU).
+
+## Result: H58 **SUPPORTED**
+
+| parent | CONTROL deaths | ORACLE deaths | CONTROL clears | ORACLE clears | parent (M54) deaths / clears | ORACLE window states (changed) |
+|---|---|---|---|---|---|---|
+| 48500 | 18 | **10** | 14 | **16** | 7 / 16 | 60 (35) |
+| 48600 | 23 | **21** | 15 | **14** | 20 / 13 | 105 (37) |
+| 48700 | 15 | **8** | 14 | **16** | 13 / 14 | 75 (24) |
+
+- ΣD ORACLE **39** vs CONTROL **56** → ratio **0.696** (≤ 0.75); fewer deaths on 3/3; clears ≥ CONTROL − 1 on every candidate: True; Bombs 0, fatal outward-wall 0.
+
+Native run 12:30–14:39 SGT (launched after the preregistration push fec8f6d), all 6 candidates trained and evaluated in
+full (0 failed training or primary-eval jobs). Driver unchanged since the preregistration except the post-run,
+report-only additions listed under *Deviations*.
+
+## Report only
+- **Relabel dose.** ORACLE rollout hits per iteration 0 / 3 / 1 / 0 (48500), 2 / 1 / 2 / 2 (48600), 0 / 2 / 2 / 1
+  (48700); window states 60 / 105 / 75 of 100,000 per candidate (0.06–0.11%; all non-empty safe sets, 0 empty, 0
+  skipped offsets); labels changed vs v3-m3 inside the windows 35 / 37 / 24 (58% / 35% / 32%). Relabel cost 203,867 /
+  338,393 / 253,657 decisions (replays + oracle frames).
+- **Arms diverge only after the first relabel** (post hoc, `post_hoc_first_divergent_rollout_decision`): with no hit in
+  iteration 1, the ORACLE rollouts of 48500 and 48700 were identical to CONTROL's through iteration 2 (the all-ones
+  weighted fit reproduced CONTROL's argmaxes), then diverged at decision 425 / 585 of iteration 3; 48600 diverged in
+  iteration 2.
+- **Card oracle (independent: M25_BESTOF_H120 = {E2, E13 student}), n = 100 per candidate (50 window + 50 other):**
+  inside the windows the v3-m3 label is card-fatal on 70% / 34% / 42% (CONTROL) and 62% / 40% / 40% (ORACLE
+  aggregates); the ORACLE training label is card-fatal on **18% / 6% / 14%**. Outside the windows 0–2% fatal.
+  QA-12 collapsed near-tie (< 0.01) 0.008–0.011; stay share 0.53–0.56.
+- **M57 anatomy on the primary eval hits** (30-hit sample per arm, seed 58; full set worst case 870,912 > 0.6M):
+  avoidable error at k = 1: CONTROL **26/30**, ORACLE **13/30**; at k = 15: 7/30 vs 8/30; trapped 0/30 vs 1/30 (k = 1).
+- **Clear-as-cap** (QA-15): CONTROL 18,671 / 19,195 / 18,634, ORACLE 20,000 / 18,443 / 20,000. Mean alive (report only)
+  CONTROL 11,938 / 12,259 / 12,122, ORACLE 12,257 / 11,825 / 12,446. Distinct first-hit decisions 9 / 13 / 9 vs
+  8 / 12 / 7; episodes without a hit 7 / 2 / 7 vs 8 / 3 / 9.
+- **Hits by segment** (CONTROL → ORACLE): 48500 post-midboss 6 → 3, boss 8 → 3, midboss 4 → 4; 48600 post-midboss
+  10 → 12, boss 9 → 9, midboss 3 → 0, opening 1 → 0; 48700 boss 10 → 4, midboss 3 → 1, post-midboss 1 → 2, opening 1 → 1.
+- **Versus the parents** (M54 Stage 1, same path): parents 40 deaths / 43 clears; CONTROL 56 / 43; ORACLE 39 / 46. The
+  4 × 25k Stage-1-only DAgger continuation (CONTROL) *raised* deaths on 3/3; ORACLE is at the parents' level. The
+  verdict is ORACLE vs CONTROL as preregistered; "ORACLE improves on the parents" is not shown.
+- **Stage 3 retention (both arms forget Stage 3):** Stage 3 Easy 42152–42159 mean alive vs the parents' M54 eval
+  (7,564.75 / 6,910.6 / 5,438.9): CONTROL 4,542 / 5,067 / 3,756 (0.60 / 0.73 / 0.69), ORACLE 4,158 / 4,232 / 3,931
+  (0.55 / 0.61 / 0.72); every episode ends in a game over (24 deaths per candidate).
+- DATASET_CARDs: `<arm>_<p>/DATASET_CARD.json` (100,000 states each; relabel counts per iteration; window and weight
+  counts; QA-12 fields; card oracle sample).
+
+## Decisions
+Total **5,026,123** = checks 407,587 + run 4,618,536 (CONTROL 512,810 / 510,120 / 520,391 ≤ 600,000 each; ORACLE
+722,454 / 862,642 / 793,343 ≤ 2,400,000 each; anatomy 696,776 incl. replays; includes 24 failed + 24 rerun card jobs).
+ORACLE projection after iteration 1: 500,360 / 892,204 / 500,360 (≤ 2.4M). Hard stop 9.0M not approached. Longest job
+< 5 min; 2 parallel processes.
+
+## Deviations (written)
+- Training cap 20k in both arms (preregistered deviation from M54's 10k).
+- **Card label jobs (report only) failed, then rerun:** the first pass used `m54_stage3_curriculum.py card-label`, whose
+  e13b replay env has `oracle_lookahead.TASK`'s 10k cap; all 24 card jobs whose episode replay passes decision 10,000
+  failed (`RuntimeError: Time limit reached; reset`; rc 1 recorded in `run_meta.json`). A new `card-label` mode (same
+  e13b lazy query, cap = the 20k training cap; replay digests checked every step) reran exactly those 24 jobs
+  (`rerun-cards`, `_rerun` jobs in `run_meta.json`, charged to the same budget). Primary results are untouched.
+- Post hoc report-only field `post_hoc_first_divergent_rollout_decision` (aggregation only).
+
+## Files
+`checks/` (pre-registration checks, `SHA256SUMS.prereg`), `run_meta.json`, `<arm>_<p>/` (`model.pt` — not promoted;
+`train.jsonl`, `steps/it0..3.steps.jsonl.gz`, `relabel/` (ORACLE: per-episode oracle rows, replay files, per-iteration
+summaries), `aggregate_labels.npz`, `DATASET_CARD.json`, `card_sample/`, `eval_s1/`, `eval_s3/` with compact traces,
+reports, observer rows, laser logs, fatal classification and the `.tsr` of every won episode), `anatomy/`,
+`result.json`, `SHA256SUMS`. `python3 research/rsi/m58_oracle_relabel.py recompute
+research/rsi/evidence/m58_oracle_relabel_20261201` → `result_reproduced`, `cards_reproduced`, `relabel_reproduced`, 0
+manifest mismatches.
+
+## Limits
+One training run per arm and parent; dev seeds share opening prefixes (F2). The dose is tiny (≤ 0.11% of states,
+weight 5) and the arms are identical until the first relabel, so most of the death difference arises from a few
+relabelled windows plus the divergence they trigger; per candidate 10 vs 18, 21 vs 23, 8 vs 15 deaths are small
+counts. CONTROL itself regressed vs the parents. Relabel safe sets are lower bounds; the student continuation is the
+rollout model. Stage 3 was not trained in either arm and both forget it.

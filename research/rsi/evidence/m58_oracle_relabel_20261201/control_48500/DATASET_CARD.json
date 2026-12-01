@@ -1,0 +1,105 @@
+{
+ "action_histogram": [
+  55154,
+  263,
+  0,
+  2619,
+  2253,
+  163,
+  166,
+  0,
+  0,
+  0,
+  772,
+  1186,
+  12796,
+  11522,
+  2810,
+  3124,
+  3033,
+  4139
+ ],
+ "arm": "control",
+ "episodes": 10,
+ "features_note": "TSKILL3 v1 features are reproducible by replaying steps/ (digests checked); not saved",
+ "features_saved": false,
+ "files": [
+  "aggregate_labels.npz",
+  "steps/"
+ ],
+ "game_seeds": {
+  "dev_eval_used": [],
+  "sealed_used": [],
+  "train_stage1": [
+   70500,
+   70501,
+   70502,
+   70503,
+   70504,
+   70505,
+   70506,
+   70507,
+   70508,
+   70509
+  ]
+ },
+ "known_defects": [
+  "v3-m3 extrapolates bullets linearly (exact on Stage 1: M48 NEGLIGIBLE); lasers scored as points.",
+  "Relabel safe sets are lower bounds (two continuations); the relabel oracle {v3-m3, student} differs from the card oracle M25_BESTOF_H120 {E2, E13 student}, so a relabelled label can be card-fatal.",
+  "Non-alive (respawn) and invulnerable states are labelled and trained on (as E8-E24)."
+ ],
+ "label_change_rate_vs_m3": 0.0,
+ "label_change_rate_vs_m3_in_windows": 0.0,
+ "labels": "training label = teacher v3-m3 (first argmax of risk_aware_scores_geom, margin 3)",
+ "labels_mask_invalid": 0,
+ "name": "control_48500_final_aggregate",
+ "near_tie_note": "QA-12: collapsed fields drop the duplicate stay (action 9); scores are v3-m3",
+ "near_tie_share_top2_margin_lt_1": 0.86907,
+ "oracle_fatal_label_rate_sample": {
+  "label_jobs_missing": 0,
+  "oracle": "M25_BESTOF_H120",
+  "other": {
+   "final_label": {
+    "fatal": 1,
+    "nonempty_safe_set": 50,
+    "rate": 0.02
+   },
+   "sampled": 50,
+   "v3m3_label": {
+    "fatal": 1,
+    "nonempty_safe_set": 50,
+    "rate": 0.02
+   }
+  },
+  "sampling": "50 uniform window states (k = 1..15 before a rollout hit, not skipped) + 50 uniform other states among pre-step-alive vulnerable aggregate states, seed 1717; e13b_bestof_relabel.py lazy query of the training and v3-m3 labels + non-empty safe-set scan (H = 120, K_HOLD = 8, continuations {E2 teacher, E13 ORACLE-48500 student})",
+  "window": {
+   "final_label": {
+    "fatal": 35,
+    "nonempty_safe_set": 50,
+    "rate": 0.7
+   },
+   "sampled": 50,
+   "v3m3_label": {
+    "fatal": 35,
+    "nonempty_safe_set": 50,
+    "rate": 0.7
+   }
+  }
+ },
+ "preregistration": "T-20261128-179",
+ "relabel_per_iteration": [
+  null,
+  null,
+  null,
+  null
+ ],
+ "source_checkpoint_sha256": "c41c68ca39893a82dab228d80347724903c6e5f99944330f1b529cdef2832fe8",
+ "source_policy": "E24 child 48500 (M54; TSKILL3 v1, 612 inputs) -> E26 control student; on-policy DAgger rollouts, beta = 0, wall mask on, Stage 1 Easy only",
+ "states": 100000,
+ "stay_share": 0.55154,
+ "task": "M58",
+ "v3m3_near_tie_gap_lt_0.01_collapsed_17": 0.00924,
+ "v3m3_near_tie_gap_lt_1_collapsed_17": 0.73612,
+ "weighted_states": 0,
+ "window_states_k1_15": 105
+}
