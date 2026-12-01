@@ -68,3 +68,59 @@ were seen before this preregistration; criteria are the brief's, unchanged.
 
 Environment: library sha256 46eeed62015840a9221d446184b5395d8c063c334e90ba034130439ab57631c8 (local rebuild of
 public Taisei 5668c41b + patch, headless SDL3 3.4.12; validate_rebuilt_sim PASS), torch 2.9.1+cu128 CPU, Python 3.13.
+
+## Result: **DODGE-LIMITED (H59 SUPPORTED)** — p_trap = **1 / 71** = 0.014 at k = 15 (Wilson 95% 0.003–0.076)
+
+Run 12:56–13:34 SGT (2 processes), 32 / 32 episode jobs rc 0 (24 student + 8 teacher), 0 failed or missing;
+driver unchanged since the preregistration. `m59_stage3_death_anatomy.py recompute` → result_reproduced.
+
+| k | evaluable (skipped) | trapped (empty safe set) | avoidable error | safe-set median (min) |
+|---|---|---|---|---|
+| 1 | 72 (0) | 4 = 0.056 [0.022, 0.134] | 58 = 0.806 | 7 (0) |
+| **15** | **71 (1)** | **1 = 0.014 [0.003, 0.076]** | 32 = 0.451 | 12 (0) |
+| 60 | 69 (3) | 0 = 0.000 [0, 0.053] | 16 = 0.232 | 15 (5) |
+
+Report only (k = 15, trapped / evaluable):
+- per candidate: 48500 1/24, 48600 0/24, 48700 0/23;
+- per segment: opening 0/1, pre_midboss 0/4, midboss 0/28, post_midboss 1/29, boss 0/9 (hits: 1 / 4 / 29 / 29 / 9);
+- laser-proximate (M54 rule; 5 hits: 4 laser_proximate + 1 both) 0/5; collision-active laser within 48 px at the hit
+  (8 hits) 0/8; PFLAG_NOMOVE bullet within 48 px (5 hits) 0/5. M54 fatal classes: bullet_only 58, neither 9,
+  laser_proximate 4, both 1;
+- late recoverability: of the 4 hits trapped at k = 1, 3 were not trapped at k = 15 (4.2% of all hits);
+- the single trapped hit at k = 15: e24_s3cur_of_48500 / 42157, decision 5191, post-midboss, bullet-only, safe sets
+  0 / 0 / 5 at k = 1 / 15 / 60.
+
+**Contrast with Stage 1 (M57):** traps are still rare (Stage 1 0/152), but Stage 3 errors start earlier: the executed
+action is already oracle-fatal while a safe action exists in 45% of hits at k = 15 (Stage 1 16%) and 23% at k = 60
+(Stage 1 2%); the median safe set one decision before the hit is 7 of 18 actions (Stage 1 11).
+
+**Teacher (report only, continuation {v3.1} only — lower-bound safe sets):** the v3.1 teacher's own 24 M49 Stage 3
+hits: trapped 7/24 at k = 1, 5/24 = 0.21 at k = 15, 1/24 at k = 60; avoidable error 0.71 / 0.71 / 0.79. Four of its
+five k = 15 traps are at decisions 4,180–5,464 (the post-midboss stretch where the one student trap also lies).
+
+**Next step (brief, fixed):** DODGE-LIMITED → a second Stage 3 DAgger round (with M58's relabel if M58 is SUPPORTED,
+else plain v3.1 labels). The costed-Bomb task stays without a supply of trapped Stage 3 Easy states (1 of 71).
+
+## Decisions
+
+Checks 209,318 + run: replay 222,828 + oracle frames 787,884 = **1,220,030** (hard stop 2.5M; run worst case
+1,365,612). Longest job 230 s.
+
+## Files
+
+- `checks/` — pipeline checks (preregistration, `SHA256SUMS.prereg`).
+- `states/<cand>_<seed>.jsonl.gz` — per state: executed action, safe set, witnesses, per-action teacher / student
+  continuation outcomes (alive, death frame, frames, digests), collision-active lasers; `.hits.jsonl.gz` — per-hit
+  proximity probe; `.stderr.txt` — Taisei log noise.
+- `per_hit.jsonl.gz` — one row per hit (72 student + 24 teacher); `result.json`; `jobs.json`; `DATASET_CARD.json`
+  (measurement-only label set); `SHA256SUMS`.
+
+## Limits
+
+- Safe sets are witnessed by two continuations (v3.1, student) after an 8-frame constant hold, H = 120, skill NONE:
+  p_trap is an upper bound on true traps, so "trap-rare" is robust in the direction that matters; the avoidable-error
+  rate is an upper bound on "the student chose a fatal action" only in the sense that a safe action exists under the
+  oracle's action model.
+- One evaluation episode per (candidate, seed); 8 dev seeds; the dev-seed episodes are replayed only.
+- Segments split the opening gap at logical frame 1179 (M7's first laser frame); only 9 hits reach the stage boss.
+- Teacher table uses {v3.1} only and is not comparable one-to-one with the student table.

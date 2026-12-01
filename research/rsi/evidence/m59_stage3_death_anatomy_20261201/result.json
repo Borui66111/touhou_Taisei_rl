@@ -1,0 +1,532 @@
+{
+  "aggregate": {
+    "avoidable_by_k": {
+      "1": 0.8056,
+      "15": 0.4507,
+      "60": 0.2319
+    },
+    "by_candidate": {
+      "e24_s3cur_of_48500": {
+        "n": 24,
+        "p": 0.0417,
+        "wilson95": [
+          0.0074,
+          0.2024
+        ],
+        "x": 1
+      },
+      "e24_s3cur_of_48600": {
+        "n": 24,
+        "p": 0.0,
+        "wilson95": [
+          0.0,
+          0.138
+        ],
+        "x": 0
+      },
+      "e24_s3cur_of_48700": {
+        "n": 23,
+        "p": 0.0,
+        "wilson95": [
+          -0.0,
+          0.1431
+        ],
+        "x": 0
+      }
+    },
+    "by_laser_proximate_m54": {
+      "False": {
+        "n": 66,
+        "p": 0.0152,
+        "wilson95": [
+          0.0027,
+          0.081
+        ],
+        "x": 1
+      },
+      "True": {
+        "n": 5,
+        "p": 0.0,
+        "wilson95": [
+          -0.0,
+          0.4345
+        ],
+        "x": 0
+      }
+    },
+    "by_laser_within_48": {
+      "False": {
+        "n": 63,
+        "p": 0.0159,
+        "wilson95": [
+          0.0028,
+          0.0846
+        ],
+        "x": 1
+      },
+      "True": {
+        "n": 8,
+        "p": 0.0,
+        "wilson95": [
+          0.0,
+          0.3244
+        ],
+        "x": 0
+      }
+    },
+    "by_nomove_within_48": {
+      "False": {
+        "n": 66,
+        "p": 0.0152,
+        "wilson95": [
+          0.0027,
+          0.081
+        ],
+        "x": 1
+      },
+      "True": {
+        "n": 5,
+        "p": 0.0,
+        "wilson95": [
+          -0.0,
+          0.4345
+        ],
+        "x": 0
+      }
+    },
+    "by_segment": {
+      "boss": {
+        "n": 9,
+        "p": 0.0,
+        "wilson95": [
+          0.0,
+          0.2992
+        ],
+        "x": 0
+      },
+      "midboss": {
+        "n": 28,
+        "p": 0.0,
+        "wilson95": [
+          0.0,
+          0.1206
+        ],
+        "x": 0
+      },
+      "opening": {
+        "n": 1,
+        "p": 0.0,
+        "wilson95": [
+          0.0,
+          0.7935
+        ],
+        "x": 0
+      },
+      "post_midboss": {
+        "n": 29,
+        "p": 0.0345,
+        "wilson95": [
+          0.0061,
+          0.1718
+        ],
+        "x": 1
+      },
+      "pre_midboss": {
+        "n": 4,
+        "p": 0.0,
+        "wilson95": [
+          0.0,
+          0.4899
+        ],
+        "x": 0
+      }
+    },
+    "by_segment_hits": {
+      "boss": 9,
+      "midboss": 29,
+      "opening": 1,
+      "post_midboss": 29,
+      "pre_midboss": 4
+    },
+    "complete": true,
+    "hits": 72,
+    "hits_laser_proximate_m54": 5,
+    "hits_laser_within_48": 8,
+    "hits_nomove_within_48": 5,
+    "late_recoverability": {
+      "n": 4,
+      "p": 0.75,
+      "wilson95": [
+        0.3006,
+        0.9544
+      ],
+      "x": 3
+    },
+    "late_recoverability_of_all": {
+      "n": 71,
+      "p": 0.0423,
+      "wilson95": [
+        0.0145,
+        0.117
+      ],
+      "x": 3
+    },
+    "offsets": {
+      "1": {
+        "avoidable_error": {
+          "n": 72,
+          "p": 0.8056,
+          "wilson95": [
+            0.6997,
+            0.8805
+          ],
+          "x": 58
+        },
+        "evaluable": 72,
+        "safe_n_hist": {
+          "0": 4,
+          "1": 5,
+          "10": 5,
+          "11": 5,
+          "12": 3,
+          "14": 2,
+          "16": 3,
+          "2": 2,
+          "3": 3,
+          "4": 4,
+          "5": 6,
+          "6": 8,
+          "7": 8,
+          "8": 7,
+          "9": 7
+        },
+        "skipped": 0,
+        "trap": {
+          "n": 72,
+          "p": 0.0556,
+          "wilson95": [
+            0.0218,
+            0.1343
+          ],
+          "x": 4
+        }
+      },
+      "15": {
+        "avoidable_error": {
+          "n": 71,
+          "p": 0.4507,
+          "wilson95": [
+            0.3405,
+            0.566
+          ],
+          "x": 32
+        },
+        "evaluable": 71,
+        "safe_n_hist": {
+          "0": 1,
+          "1": 4,
+          "10": 8,
+          "11": 5,
+          "12": 8,
+          "13": 6,
+          "14": 3,
+          "15": 7,
+          "16": 5,
+          "17": 4,
+          "18": 3,
+          "3": 1,
+          "4": 4,
+          "5": 1,
+          "6": 3,
+          "7": 1,
+          "8": 3,
+          "9": 4
+        },
+        "skipped": 1,
+        "trap": {
+          "n": 71,
+          "p": 0.0141,
+          "wilson95": [
+            0.0025,
+            0.0756
+          ],
+          "x": 1
+        }
+      },
+      "60": {
+        "avoidable_error": {
+          "n": 69,
+          "p": 0.2319,
+          "wilson95": [
+            0.1481,
+            0.344
+          ],
+          "x": 16
+        },
+        "evaluable": 69,
+        "safe_n_hist": {
+          "10": 4,
+          "11": 5,
+          "12": 1,
+          "13": 7,
+          "14": 6,
+          "15": 9,
+          "16": 6,
+          "17": 11,
+          "18": 13,
+          "5": 1,
+          "6": 1,
+          "7": 2,
+          "8": 2,
+          "9": 1
+        },
+        "skipped": 3,
+        "trap": {
+          "n": 69,
+          "p": 0.0,
+          "wilson95": [
+            0.0,
+            0.0527
+          ],
+          "x": 0
+        }
+      }
+    },
+    "p_trap": 0.0141,
+    "teacher_m49_report_only": {
+      "avoidable_by_k": {
+        "1": 0.7083,
+        "15": 0.7083,
+        "60": 0.7917
+      },
+      "by_candidate": {
+        "v31": {
+          "n": 24,
+          "p": 0.2083,
+          "wilson95": [
+            0.0924,
+            0.4047
+          ],
+          "x": 5
+        }
+      },
+      "by_laser_proximate_m54": {
+        "False": {
+          "n": 24,
+          "p": 0.2083,
+          "wilson95": [
+            0.0924,
+            0.4047
+          ],
+          "x": 5
+        },
+        "True": {
+          "n": 0,
+          "p": null,
+          "wilson95": null,
+          "x": 0
+        }
+      },
+      "by_laser_within_48": {
+        "False": {
+          "n": 24,
+          "p": 0.2083,
+          "wilson95": [
+            0.0924,
+            0.4047
+          ],
+          "x": 5
+        },
+        "True": {
+          "n": 0,
+          "p": null,
+          "wilson95": null,
+          "x": 0
+        }
+      },
+      "by_nomove_within_48": {
+        "False": {
+          "n": 19,
+          "p": 0.2105,
+          "wilson95": [
+            0.0851,
+            0.4333
+          ],
+          "x": 4
+        },
+        "True": {
+          "n": 5,
+          "p": 0.2,
+          "wilson95": [
+            0.0362,
+            0.6245
+          ],
+          "x": 1
+        }
+      },
+      "by_segment": {
+        "n/a": {
+          "n": 24,
+          "p": 0.2083,
+          "wilson95": [
+            0.0924,
+            0.4047
+          ],
+          "x": 5
+        }
+      },
+      "by_segment_hits": {
+        "n/a": 24
+      },
+      "complete": true,
+      "hits": 24,
+      "hits_laser_proximate_m54": 0,
+      "hits_laser_within_48": 0,
+      "hits_nomove_within_48": 5,
+      "late_recoverability": {
+        "n": 7,
+        "p": 0.4286,
+        "wilson95": [
+          0.1582,
+          0.7495
+        ],
+        "x": 3
+      },
+      "late_recoverability_of_all": {
+        "n": 24,
+        "p": 0.125,
+        "wilson95": [
+          0.0434,
+          0.31
+        ],
+        "x": 3
+      },
+      "offsets": {
+        "1": {
+          "avoidable_error": {
+            "n": 24,
+            "p": 0.7083,
+            "wilson95": [
+              0.5083,
+              0.8509
+            ],
+            "x": 17
+          },
+          "evaluable": 24,
+          "safe_n_hist": {
+            "0": 7,
+            "1": 2,
+            "2": 2,
+            "3": 2,
+            "4": 4,
+            "5": 1,
+            "6": 2,
+            "8": 4
+          },
+          "skipped": 0,
+          "trap": {
+            "n": 24,
+            "p": 0.2917,
+            "wilson95": [
+              0.1491,
+              0.4917
+            ],
+            "x": 7
+          }
+        },
+        "15": {
+          "avoidable_error": {
+            "n": 24,
+            "p": 0.7083,
+            "wilson95": [
+              0.5083,
+              0.8509
+            ],
+            "x": 17
+          },
+          "evaluable": 24,
+          "safe_n_hist": {
+            "0": 5,
+            "1": 3,
+            "10": 1,
+            "12": 1,
+            "2": 1,
+            "3": 2,
+            "4": 3,
+            "5": 2,
+            "6": 1,
+            "7": 1,
+            "8": 2,
+            "9": 2
+          },
+          "skipped": 0,
+          "trap": {
+            "n": 24,
+            "p": 0.2083,
+            "wilson95": [
+              0.0924,
+              0.4047
+            ],
+            "x": 5
+          }
+        },
+        "60": {
+          "avoidable_error": {
+            "n": 24,
+            "p": 0.7917,
+            "wilson95": [
+              0.5953,
+              0.9076
+            ],
+            "x": 19
+          },
+          "evaluable": 24,
+          "safe_n_hist": {
+            "0": 1,
+            "1": 3,
+            "10": 2,
+            "13": 1,
+            "2": 1,
+            "3": 3,
+            "4": 2,
+            "5": 2,
+            "6": 3,
+            "7": 3,
+            "8": 2,
+            "9": 1
+          },
+          "skipped": 0,
+          "trap": {
+            "n": 24,
+            "p": 0.0417,
+            "wilson95": [
+              0.0074,
+              0.2024
+            ],
+            "x": 1
+          }
+        }
+      },
+      "p_trap": 0.2083,
+      "verdict": "MIXED"
+    },
+    "verdict": "DODGE-LIMITED (H59 SUPPORTED)"
+  },
+  "continuation_set": [
+    "v3.1 teacher (unmasked first argmax, margin 3, velocity_mode fd_nomove)",
+    "student under test (TSKILL3 v1, mask on, deterministic argmax)"
+  ],
+  "decisions_states_and_replay": {
+    "oracle_frames": 787884,
+    "replay": 222828
+  },
+  "horizon": 120,
+  "k_hold": 8,
+  "missing_or_failed_jobs": [],
+  "offsets": [
+    1,
+    15,
+    60
+  ],
+  "task": "M59"
+}

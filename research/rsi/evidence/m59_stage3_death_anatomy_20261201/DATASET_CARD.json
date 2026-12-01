@@ -1,0 +1,80 @@
+{
+  "dataset": "M59 oracle safe-set labels at k = 1/15/60 decisions before each M54 E24 Stage 3 hit (+ report-only v3.1 teacher M49 phase-2 Stage 3 hits)",
+  "empty_safe_sets": {
+    "student": 5,
+    "teacher": 13
+  },
+  "episodes": {
+    "student": 24,
+    "teacher": 8
+  },
+  "executed_action_histogram_student": {
+    "0": 108,
+    "10": 1,
+    "11": 18,
+    "12": 15,
+    "13": 18,
+    "14": 7,
+    "15": 2,
+    "16": 12,
+    "17": 10,
+    "3": 10,
+    "4": 11
+  },
+  "executed_stay_share_student": 0.5094,
+  "game_seeds": {
+    "dev_replayed_only": [
+      42152,
+      42153,
+      42154,
+      42155,
+      42156,
+      42157,
+      42158,
+      42159
+    ],
+    "sealed": "none",
+    "training": []
+  },
+  "hits": {
+    "student": 72,
+    "teacher": 24
+  },
+  "known_defects": [
+    "Safe sets are witnessed by two continuation policies only (lower bound on true safe sets).",
+    "Actions are held constant for 8 frames before the continuation (M16/M25 action model).",
+    "Skill NONE (Bomb not an action).",
+    "Teacher states use continuation {v3.1} only.",
+    "Laser proximity probe uses exported polylines with the visual half-width, static at the probe frame."
+  ],
+  "near_tie_share": "n/a (no teacher scores stored; labels are simulator outcomes)",
+  "oracle": "M25 best-of path, hold 8 + H 120, alive_drop; continuation set {v3.1 teacher (margin 3, fd_nomove), student under test (TSKILL3 v1, mask on)}; student continuation only on teacher-fatal actions (exact for the safe set)",
+  "oracle_fatal_executed_action_rate_student": 0.5236,
+  "pre_death_note": "by construction every state is 1, 15 or 60 decisions before a hit",
+  "pre_death_share": 1.0,
+  "purpose": "measurement only (death anatomy); not a training dataset",
+  "source_policies": {
+    "e24_s3cur_of_48500": {
+      "checkpoint": "research/rsi/evidence/m54_stage3_curriculum_20261201/e24_s3cur_of_48500/model.pt",
+      "sha256": "c41c68ca39893a82dab228d80347724903c6e5f99944330f1b529cdef2832fe8"
+    },
+    "e24_s3cur_of_48600": {
+      "checkpoint": "research/rsi/evidence/m54_stage3_curriculum_20261201/e24_s3cur_of_48600/model.pt",
+      "sha256": "55a0d9ff1a9bd3e0f319666a20079a7b57a59e0d162c4f71bc7ab3fc92b8c3cd"
+    },
+    "e24_s3cur_of_48700": {
+      "checkpoint": "research/rsi/evidence/m54_stage3_curriculum_20261201/e24_s3cur_of_48700/model.pt",
+      "sha256": "af6651defdaa50dd1783fc46b0ed7ecb136e6d03ccbf245af127fb0ac8758f4a"
+    }
+  },
+  "source_traces": "research/rsi/evidence/m54_stage3_curriculum_20261201/<cand>/eval_s3/s3_<seed>.trace.jsonl.gz; teacher: research/rsi/evidence/m49_teacher_v31_20261201/eval/p2_s3_v31/<seed>.trace.jsonl.gz",
+  "stage": "Stage 3, difficulty 1 (Easy), Reimu A, skill NONE",
+  "states": {
+    "student": 212,
+    "teacher": 72
+  },
+  "states_with_collision_active_laser": {
+    "student": 32,
+    "teacher": 18
+  }
+}
