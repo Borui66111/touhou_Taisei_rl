@@ -1,0 +1,1615 @@
+{
+ "charged": {
+  "e25_t3_48500": 1041561,
+  "e25_t3_48600": 1053820,
+  "e25_t3_48700": 1104478
+ },
+ "finished_utc": "2026-12-01T01:44:09Z",
+ "interruptions": [
+  {
+   "charged_worst_case": [
+    {
+     "block": "e25_t3_48600/lc/100352",
+     "candidate": "e25_t3_48600",
+     "decisions": 20000,
+     "seed": 42154
+    },
+    {
+     "block": "e25_t3_48700/lc/200704",
+     "candidate": "e25_t3_48700",
+     "decisions": 20000,
+     "seed": 42152
+    },
+    {
+     "block": "e25_t3_48700/lc/200704",
+     "candidate": "e25_t3_48700",
+     "decisions": 20000,
+     "seed": 42153
+    },
+    {
+     "block": "e25_t3_48700/lc/200704",
+     "candidate": "e25_t3_48700",
+     "decisions": 20000,
+     "seed": 42154
+    },
+    {
+     "block": "e25_t3_48700/lc/200704",
+     "candidate": "e25_t3_48700",
+     "decisions": 20000,
+     "seed": 42155
+    }
+   ],
+   "provenance_at_resume": {
+    "cpu_count": 2,
+    "library_sha256": "768eec7c4e5ef2d1b89ba56d9210b653f9991f9a0b0c0bfc0f667e9312550c56",
+    "nothreads_shim": {
+     "path": "/home/claude/work/liboracle_nothreads.so",
+     "sha256": "a8e7beeee1aff883f99cb1bd3da2444374b7a8172f47a4fcef1f74be976fc546",
+     "source_sha256": "929e938abec36121131edec271b9d072a73e47a928660605d7df13e4851a1f80"
+    },
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "repo_head_at_run": "170820c57e3b9eb4d22e921f5d94082fbed33360",
+    "torch": {
+     "cuda_build": "12.8",
+     "device": "cpu",
+     "git_version": "5811a8d7da873dd699ff6687092c225caffcf1bb",
+     "num_threads": 2,
+     "version": "2.9.1+cu128"
+    },
+    "upstream_public_lock": {
+     "COMMIT": "5668c41b41f7227d21fc80cf56997d4d30356ce7",
+     "PATCH": "0001-libtaisei_sim-taisei-sim-ABI-v1-reconstruction.patch",
+     "PATCH_SHA256": "15c5defc44e7c59e5b789d5aadd71a43301749d5aee462e253396fa10a4e209a",
+     "REPO_URL": "https://github.com/taisei-project/taisei.git",
+     "SDL_REPO": "https://github.com/taisei-project/SDL.git",
+     "SDL_TAG": "taisei-3.4.12",
+     "SUBMODULE_external/basis_universal": "380ef9389b38ec42506d5728dd05e94ac2f3c301",
+     "SUBMODULE_external/gamecontrollerdb": "7988b5e84c31616200ee2ffd2347386c6b3165a8",
+     "SUBMODULE_external/koishi": "5701d88c413508c75b5ac69faf1de7dc629e0f7d",
+     "SUBMODULE_external/openlibm": "8f5d88c270e4a46b152635dedad2eb4bc17a1dc2"
+    }
+   },
+   "resumed_utc": "2026-12-01T01:34:06Z"
+  },
+  {
+   "card_skips_superseded_by_this_pass": [
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66518",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66519",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66520",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66521",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66522",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66523",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66524",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66525",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66526",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66527",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68717",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68718",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68719",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68720",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68721",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68722",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68723",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68724",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68725",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68726",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68727",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67619",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67620",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67621",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67622",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67623",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67624",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67625",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67626",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67627",
+     "skipped": "hard_stop"
+    }
+   ],
+   "charged_worst_case": [],
+   "provenance_at_resume": {
+    "cpu_count": 2,
+    "library_sha256": "768eec7c4e5ef2d1b89ba56d9210b653f9991f9a0b0c0bfc0f667e9312550c56",
+    "nothreads_shim": {
+     "path": "/home/claude/work/liboracle_nothreads.so",
+     "sha256": "a8e7beeee1aff883f99cb1bd3da2444374b7a8172f47a4fcef1f74be976fc546",
+     "source_sha256": "929e938abec36121131edec271b9d072a73e47a928660605d7df13e4851a1f80"
+    },
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "repo_head_at_run": "170820c57e3b9eb4d22e921f5d94082fbed33360",
+    "torch": {
+     "cuda_build": "12.8",
+     "device": "cpu",
+     "git_version": "5811a8d7da873dd699ff6687092c225caffcf1bb",
+     "num_threads": 2,
+     "version": "2.9.1+cu128"
+    },
+    "upstream_public_lock": {
+     "COMMIT": "5668c41b41f7227d21fc80cf56997d4d30356ce7",
+     "PATCH": "0001-libtaisei_sim-taisei-sim-ABI-v1-reconstruction.patch",
+     "PATCH_SHA256": "15c5defc44e7c59e5b789d5aadd71a43301749d5aee462e253396fa10a4e209a",
+     "REPO_URL": "https://github.com/taisei-project/taisei.git",
+     "SDL_REPO": "https://github.com/taisei-project/SDL.git",
+     "SDL_TAG": "taisei-3.4.12",
+     "SUBMODULE_external/basis_universal": "380ef9389b38ec42506d5728dd05e94ac2f3c301",
+     "SUBMODULE_external/gamecontrollerdb": "7988b5e84c31616200ee2ffd2347386c6b3165a8",
+     "SUBMODULE_external/koishi": "5701d88c413508c75b5ac69faf1de7dc629e0f7d",
+     "SUBMODULE_external/openlibm": "8f5d88c270e4a46b152635dedad2eb4bc17a1dc2"
+    }
+   },
+   "resumed_utc": "2026-12-01T01:43:07Z"
+  }
+ ],
+ "jobs": [
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 140832,
+   "in_checks": true,
+   "job": "rebuild_e25_t3_48500",
+   "rc": 0
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 120832,
+   "in_checks": true,
+   "job": "rebuild_e25_t3_48600",
+   "rc": 0
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 120832,
+   "in_checks": true,
+   "job": "rebuild_e25_t3_48700",
+   "rc": 0
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 301056,
+   "job": "train_e25_t3_48500",
+   "rc": 0,
+   "wall_s": 1605.8
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 301056,
+   "job": "train_e25_t3_48700",
+   "rc": 0,
+   "wall_s": 1614.6
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 11842,
+   "job": "eval_e25_t3_48500_42152",
+   "rc": 0,
+   "wall_s": 58.5
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12217,
+   "job": "eval_e25_t3_48500_42153",
+   "rc": 0,
+   "wall_s": 61.3
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12098,
+   "job": "eval_e25_t3_48500_42154",
+   "rc": 0,
+   "wall_s": 58.9
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12018,
+   "job": "eval_e25_t3_48500_42155",
+   "rc": 0,
+   "wall_s": 58.8
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12337,
+   "job": "eval_e25_t3_48500_42156",
+   "rc": 0,
+   "wall_s": 60.2
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12317,
+   "job": "eval_e25_t3_48500_42157",
+   "rc": 0,
+   "wall_s": 61.8
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 8269,
+   "job": "eval_e25_t3_48500_42158",
+   "rc": 0,
+   "wall_s": 41.4
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 9826,
+   "job": "eval_e25_t3_48500_42159",
+   "rc": 0,
+   "wall_s": 45.5
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12772,
+   "job": "eval_e25_t3_48500_42160",
+   "rc": 0,
+   "wall_s": 63.5
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12214,
+   "job": "eval_e25_t3_48500_42161",
+   "rc": 0,
+   "wall_s": 57.9
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12396,
+   "job": "eval_e25_t3_48500_42162",
+   "rc": 0,
+   "wall_s": 61.1
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12559,
+   "job": "eval_e25_t3_48500_42163",
+   "rc": 0,
+   "wall_s": 61.4
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12542,
+   "job": "eval_e25_t3_48500_42164",
+   "rc": 0,
+   "wall_s": 61.3
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 11924,
+   "job": "eval_e25_t3_48500_42165",
+   "rc": 0,
+   "wall_s": 56.2
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12462,
+   "job": "eval_e25_t3_48500_42166",
+   "rc": 0,
+   "wall_s": 58.5
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12327,
+   "job": "eval_e25_t3_48500_42167",
+   "rc": 0,
+   "wall_s": 57.6
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 12121,
+   "job": "eval_e25_t3_48700_42152",
+   "rc": 0,
+   "wall_s": 58.0
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 12404,
+   "job": "eval_e25_t3_48700_42153",
+   "rc": 0,
+   "wall_s": 58.2
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 11998,
+   "job": "eval_e25_t3_48700_42154",
+   "rc": 0,
+   "wall_s": 54.9
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 13450,
+   "job": "eval_e25_t3_48700_42155",
+   "rc": 0,
+   "wall_s": 63.7
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 12591,
+   "job": "eval_e25_t3_48700_42156",
+   "rc": 0,
+   "wall_s": 60.5
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 12489,
+   "job": "eval_e25_t3_48700_42157",
+   "rc": 0,
+   "wall_s": 59.3
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 13025,
+   "job": "eval_e25_t3_48700_42158",
+   "rc": 0,
+   "wall_s": 60.5
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 12059,
+   "job": "eval_e25_t3_48700_42159",
+   "rc": 0,
+   "wall_s": 57.4
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 12375,
+   "job": "eval_e25_t3_48700_42160",
+   "rc": 0,
+   "wall_s": 58.2
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 12755,
+   "job": "eval_e25_t3_48700_42161",
+   "rc": 0,
+   "wall_s": 62.2
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 12266,
+   "job": "eval_e25_t3_48700_42162",
+   "rc": 0,
+   "wall_s": 57.8
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 301056,
+   "job": "train_e25_t3_48600",
+   "rc": 0,
+   "wall_s": 1608.0
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 11965,
+   "job": "eval_e25_t3_48700_42163",
+   "rc": 0,
+   "wall_s": 54.6
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 12253,
+   "job": "eval_e25_t3_48700_42164",
+   "rc": 0,
+   "wall_s": 58.1
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 11586,
+   "job": "eval_e25_t3_48700_42165",
+   "rc": 0,
+   "wall_s": 52.8
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 11818,
+   "job": "eval_e25_t3_48700_42166",
+   "rc": 0,
+   "wall_s": 54.9
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 12828,
+   "job": "eval_e25_t3_48700_42167",
+   "rc": 0,
+   "wall_s": 60.7
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48500_42154",
+   "rc": 0,
+   "wall_s": 35.3
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48500_42153",
+   "rc": 0,
+   "wall_s": 36.5
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48500_42156",
+   "rc": 0,
+   "wall_s": 35.7
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48500_42158",
+   "rc": 0,
+   "wall_s": 36.6
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48500_42155",
+   "rc": 0,
+   "wall_s": 36.5
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48500_42157",
+   "rc": 0,
+   "wall_s": 36.1
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48500_42152",
+   "rc": 0,
+   "wall_s": 37.1
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 9826,
+   "job": "maskoff_e25_t3_48500_42159",
+   "rc": 0,
+   "wall_s": 33.9
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 11808,
+   "job": "eval_e25_t3_48600_42152",
+   "rc": 0,
+   "wall_s": 56.1
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 12470,
+   "job": "eval_e25_t3_48600_42154",
+   "rc": 0,
+   "wall_s": 59.3
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 12074,
+   "job": "eval_e25_t3_48600_42155",
+   "rc": 0,
+   "wall_s": 57.6
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 12484,
+   "job": "eval_e25_t3_48600_42159",
+   "rc": 0,
+   "wall_s": 61.5
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 12464,
+   "job": "eval_e25_t3_48600_42153",
+   "rc": 0,
+   "wall_s": 60.5
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 12021,
+   "job": "eval_e25_t3_48600_42158",
+   "rc": 0,
+   "wall_s": 57.1
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 11979,
+   "job": "eval_e25_t3_48600_42160",
+   "rc": 0,
+   "wall_s": 54.7
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 12578,
+   "job": "eval_e25_t3_48600_42161",
+   "rc": 0,
+   "wall_s": 59.6
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 12417,
+   "job": "eval_e25_t3_48600_42163",
+   "rc": 0,
+   "wall_s": 59.8
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 12427,
+   "job": "eval_e25_t3_48600_42167",
+   "rc": 0,
+   "wall_s": 58.1
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 11946,
+   "job": "eval_e25_t3_48600_42166",
+   "rc": 0,
+   "wall_s": 52.9
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 12976,
+   "job": "eval_e25_t3_48600_42165",
+   "rc": 0,
+   "wall_s": 60.8
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 12485,
+   "job": "eval_e25_t3_48600_42164",
+   "rc": 0,
+   "wall_s": 59.3
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 12425,
+   "job": "eval_e25_t3_48600_42162",
+   "rc": 0,
+   "wall_s": 56.8
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 11825,
+   "job": "eval_e25_t3_48600_42156",
+   "rc": 0,
+   "wall_s": 55.7
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48700_42154",
+   "rc": 0,
+   "wall_s": 35.4
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 12571,
+   "job": "eval_e25_t3_48600_42157",
+   "rc": 0,
+   "wall_s": 59.4
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48700_42153",
+   "rc": 0,
+   "wall_s": 35.8
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48700_42152",
+   "rc": 0,
+   "wall_s": 35.5
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48700_42158",
+   "rc": 0,
+   "wall_s": 34.7
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48700_42155",
+   "rc": 0,
+   "wall_s": 35.8
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48700_42159",
+   "rc": 0,
+   "wall_s": 36.2
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48700_42157",
+   "rc": 0,
+   "wall_s": 35.8
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48700_42156",
+   "rc": 0,
+   "wall_s": 37.2
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12254,
+   "job": "lc_e25_t3_48500_42153",
+   "rc": 0,
+   "wall_s": 57.4
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12026,
+   "job": "lc_e25_t3_48500_42152",
+   "rc": 0,
+   "wall_s": 55.1
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12502,
+   "job": "lc_e25_t3_48500_42154",
+   "rc": 0,
+   "wall_s": 58.7
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 13295,
+   "job": "lc_e25_t3_48500_42155",
+   "rc": 0,
+   "wall_s": 62.1
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48600_42152",
+   "rc": 0,
+   "wall_s": 35.1
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48600_42156",
+   "rc": 0,
+   "wall_s": 35.1
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48600_42153",
+   "rc": 0,
+   "wall_s": 35.3
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48600_42157",
+   "rc": 0,
+   "wall_s": 35.4
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48600_42155",
+   "rc": 0,
+   "wall_s": 34.0
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48600_42159",
+   "rc": 0,
+   "wall_s": 37.0
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48600_42154",
+   "rc": 0,
+   "wall_s": 35.4
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 10000,
+   "job": "maskoff_e25_t3_48600_42158",
+   "rc": 0,
+   "wall_s": 36.0
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 11822,
+   "job": "lc_e25_t3_48700_42153",
+   "rc": 0,
+   "wall_s": 54.0
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 12110,
+   "job": "lc_e25_t3_48700_42152",
+   "rc": 0,
+   "wall_s": 54.3
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 12940,
+   "job": "lc_e25_t3_48700_42155",
+   "rc": 0,
+   "wall_s": 59.9
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 12739,
+   "job": "lc_e25_t3_48700_42154",
+   "rc": 0,
+   "wall_s": 57.9
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12039,
+   "job": "lc_e25_t3_48500_42152",
+   "rc": 0,
+   "wall_s": 56.2
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12235,
+   "job": "lc_e25_t3_48500_42153",
+   "rc": 0,
+   "wall_s": 56.4
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12771,
+   "job": "lc_e25_t3_48500_42155",
+   "rc": 0,
+   "wall_s": 60.1
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 12459,
+   "job": "lc_e25_t3_48500_42154",
+   "rc": 0,
+   "wall_s": 59.4
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 13015,
+   "job": "lc_e25_t3_48600_42152",
+   "rc": 0,
+   "wall_s": 61.7
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 12810,
+   "job": "lc_e25_t3_48600_42153",
+   "rc": 0,
+   "wall_s": 60.2
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 12495,
+   "job": "lc_e25_t3_48600_42155",
+   "rc": 0,
+   "wall_s": 60.4
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 9991,
+   "job": "qa14_e25_t3_48500",
+   "rc": 0,
+   "wall_s": 35.5
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 12956,
+   "job": "lc200704_e25_t3_48700_42152",
+   "rc": 0,
+   "wall_s": 66.9
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 12442,
+   "job": "lc200704_e25_t3_48700_42153",
+   "rc": 0,
+   "wall_s": 64.2
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 12427,
+   "job": "lc200704_e25_t3_48700_42154",
+   "rc": 0,
+   "wall_s": 62.1
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 11969,
+   "job": "lc200704_e25_t3_48700_42155",
+   "rc": 0,
+   "wall_s": 59.1
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 9650,
+   "job": "card_e25_t3_48500_66500",
+   "rc": 0,
+   "wall_s": 3.6
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 8434,
+   "job": "card_e25_t3_48500_66501",
+   "rc": 0,
+   "wall_s": 3.0
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 6542,
+   "job": "card_e25_t3_48500_66502",
+   "rc": 0,
+   "wall_s": 3.0
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 8553,
+   "job": "card_e25_t3_48500_66503",
+   "rc": 0,
+   "wall_s": 3.5
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 9903,
+   "job": "card_e25_t3_48500_66504",
+   "rc": 0,
+   "wall_s": 3.4
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 9355,
+   "job": "card_e25_t3_48500_66505",
+   "rc": 0,
+   "wall_s": 3.2
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 9936,
+   "job": "card_e25_t3_48500_66506",
+   "rc": 0,
+   "wall_s": 3.8
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 10633,
+   "job": "card_e25_t3_48500_66507",
+   "rc": 0,
+   "wall_s": 3.7
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 9925,
+   "job": "card_e25_t3_48500_66508",
+   "rc": 0,
+   "wall_s": 3.0
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 12817,
+   "job": "lc100352_e25_t3_48600_42154",
+   "rc": 0,
+   "wall_s": 62.3
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 9416,
+   "job": "card_e25_t3_48500_66509",
+   "rc": 0,
+   "wall_s": 3.5
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 7247,
+   "job": "card_e25_t3_48500_66510",
+   "rc": 0,
+   "wall_s": 3.0
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 9770,
+   "job": "card_e25_t3_48500_66511",
+   "rc": 0,
+   "wall_s": 3.8
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 10565,
+   "job": "card_e25_t3_48500_66512",
+   "rc": 0,
+   "wall_s": 4.1
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 3090,
+   "job": "card_e25_t3_48500_66513",
+   "rc": 0,
+   "wall_s": 2.1
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 4400,
+   "job": "card_e25_t3_48500_66514",
+   "rc": 0,
+   "wall_s": 2.6
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 9642,
+   "job": "card_e25_t3_48500_66515",
+   "rc": 0,
+   "wall_s": 3.6
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 6880,
+   "job": "card_e25_t3_48500_66516",
+   "rc": 0,
+   "wall_s": 3.0
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 9774,
+   "job": "card_e25_t3_48500_66517",
+   "rc": 0,
+   "wall_s": 3.1
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 6331,
+   "job": "qa14_e25_t3_48700",
+   "rc": 0,
+   "wall_s": 16.0
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 12091,
+   "job": "lc200704_e25_t3_48600_42152",
+   "rc": 0,
+   "wall_s": 61.0
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 13066,
+   "job": "lc200704_e25_t3_48600_42153",
+   "rc": 0,
+   "wall_s": 66.8
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 12015,
+   "job": "lc200704_e25_t3_48600_42155",
+   "rc": 0,
+   "wall_s": 60.1
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 10092,
+   "job": "card_e25_t3_48700_68700",
+   "rc": 0,
+   "wall_s": 3.8
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 8876,
+   "job": "card_e25_t3_48700_68701",
+   "rc": 0,
+   "wall_s": 3.3
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 7085,
+   "job": "card_e25_t3_48700_68702",
+   "rc": 0,
+   "wall_s": 3.0
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 8480,
+   "job": "card_e25_t3_48700_68703",
+   "rc": 0,
+   "wall_s": 3.8
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 927,
+   "job": "card_e25_t3_48700_68704",
+   "rc": 0,
+   "wall_s": 1.8
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 2301,
+   "job": "card_e25_t3_48700_68705",
+   "rc": 0,
+   "wall_s": 2.0
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 9161,
+   "job": "card_e25_t3_48700_68706",
+   "rc": 0,
+   "wall_s": 3.2
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 7921,
+   "job": "card_e25_t3_48700_68707",
+   "rc": 0,
+   "wall_s": 2.8
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 5189,
+   "job": "card_e25_t3_48700_68708",
+   "rc": 0,
+   "wall_s": 3.0
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 13411,
+   "job": "lc200704_e25_t3_48600_42154",
+   "rc": 0,
+   "wall_s": 68.4
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 10613,
+   "job": "card_e25_t3_48700_68709",
+   "rc": 0,
+   "wall_s": 3.8
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 9488,
+   "job": "card_e25_t3_48700_68710",
+   "rc": 0,
+   "wall_s": 3.4
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 10713,
+   "job": "card_e25_t3_48700_68711",
+   "rc": 0,
+   "wall_s": 3.7
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 7545,
+   "job": "card_e25_t3_48700_68712",
+   "rc": 0,
+   "wall_s": 3.4
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 8286,
+   "job": "card_e25_t3_48700_68713",
+   "rc": 0,
+   "wall_s": 3.6
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 9097,
+   "job": "card_e25_t3_48700_68714",
+   "rc": 0,
+   "wall_s": 3.2
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 4988,
+   "job": "card_e25_t3_48700_68715",
+   "rc": 0,
+   "wall_s": 2.5
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 5633,
+   "job": "card_e25_t3_48700_68716",
+   "rc": 0,
+   "wall_s": 2.7
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 9991,
+   "job": "qa14_e25_t3_48600",
+   "rc": 0,
+   "wall_s": 23.4
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 8876,
+   "job": "card_e25_t3_48600_67601",
+   "rc": 0,
+   "wall_s": 4.3
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 10351,
+   "job": "card_e25_t3_48600_67600",
+   "rc": 0,
+   "wall_s": 4.7
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 6965,
+   "job": "card_e25_t3_48600_67602",
+   "rc": 0,
+   "wall_s": 3.1
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 9728,
+   "job": "card_e25_t3_48600_67603",
+   "rc": 0,
+   "wall_s": 3.7
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 3118,
+   "job": "card_e25_t3_48600_67605",
+   "rc": 0,
+   "wall_s": 2.1
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 7724,
+   "job": "card_e25_t3_48600_67606",
+   "rc": 0,
+   "wall_s": 3.0
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 4440,
+   "job": "card_e25_t3_48600_67607",
+   "rc": 0,
+   "wall_s": 3.2
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 8582,
+   "job": "card_e25_t3_48600_67608",
+   "rc": 0,
+   "wall_s": 3.8
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 9679,
+   "job": "card_e25_t3_48600_67609",
+   "rc": 0,
+   "wall_s": 3.7
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 9374,
+   "job": "card_e25_t3_48600_67610",
+   "rc": 0,
+   "wall_s": 3.4
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 8854,
+   "job": "card_e25_t3_48600_67611",
+   "rc": 0,
+   "wall_s": 3.4
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 10919,
+   "job": "card_e25_t3_48600_67612",
+   "rc": 0,
+   "wall_s": 4.1
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 9987,
+   "job": "card_e25_t3_48600_67613",
+   "rc": 0,
+   "wall_s": 4.0
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 9012,
+   "job": "card_e25_t3_48600_67614",
+   "rc": 0,
+   "wall_s": 3.3
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 6228,
+   "job": "card_e25_t3_48600_67615",
+   "rc": 0,
+   "wall_s": 2.6
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 2918,
+   "job": "card_e25_t3_48600_67617",
+   "rc": 0,
+   "wall_s": 2.0
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 5099,
+   "job": "card_e25_t3_48600_67616",
+   "rc": 0,
+   "wall_s": 2.7
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 9984,
+   "job": "card_e25_t3_48600_67618",
+   "rc": 0,
+   "wall_s": 3.7
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 3231,
+   "job": "card_e25_t3_48700_68717",
+   "rc": 0,
+   "wall_s": 2.4
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 7907,
+   "job": "card_e25_t3_48500_66518",
+   "rc": 0,
+   "wall_s": 3.2
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 8388,
+   "job": "card_e25_t3_48600_67619",
+   "rc": 0,
+   "wall_s": 3.6
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 7363,
+   "job": "card_e25_t3_48500_66519",
+   "rc": 0,
+   "wall_s": 3.2
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 9937,
+   "job": "card_e25_t3_48700_68718",
+   "rc": 0,
+   "wall_s": 3.7
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 1710,
+   "job": "card_e25_t3_48500_66520",
+   "rc": 0,
+   "wall_s": 2.0
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 7647,
+   "job": "card_e25_t3_48600_67620",
+   "rc": 0,
+   "wall_s": 3.1
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 8701,
+   "job": "card_e25_t3_48700_68719",
+   "rc": 0,
+   "wall_s": 3.4
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 4511,
+   "job": "card_e25_t3_48500_66521",
+   "rc": 0,
+   "wall_s": 2.7
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 7739,
+   "job": "card_e25_t3_48700_68720",
+   "rc": 0,
+   "wall_s": 3.1
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 10107,
+   "job": "card_e25_t3_48600_67621",
+   "rc": 0,
+   "wall_s": 4.1
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 8600,
+   "job": "card_e25_t3_48500_66522",
+   "rc": 0,
+   "wall_s": 3.3
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 10098,
+   "job": "card_e25_t3_48700_68721",
+   "rc": 0,
+   "wall_s": 3.8
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 8817,
+   "job": "card_e25_t3_48600_67622",
+   "rc": 0,
+   "wall_s": 3.1
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 9735,
+   "job": "card_e25_t3_48500_66523",
+   "rc": 0,
+   "wall_s": 3.7
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 8467,
+   "job": "card_e25_t3_48700_68722",
+   "rc": 0,
+   "wall_s": 3.2
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 10297,
+   "job": "card_e25_t3_48600_67623",
+   "rc": 0,
+   "wall_s": 4.1
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 5845,
+   "job": "card_e25_t3_48500_66524",
+   "rc": 0,
+   "wall_s": 3.1
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 7845,
+   "job": "card_e25_t3_48600_67624",
+   "rc": 0,
+   "wall_s": 3.3
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 9246,
+   "job": "card_e25_t3_48700_68723",
+   "rc": 0,
+   "wall_s": 4.0
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 10280,
+   "job": "card_e25_t3_48600_67625",
+   "rc": 0,
+   "wall_s": 3.8
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 11077,
+   "job": "card_e25_t3_48500_66525",
+   "rc": 0,
+   "wall_s": 4.2
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 7495,
+   "job": "card_e25_t3_48700_68724",
+   "rc": 0,
+   "wall_s": 3.5
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 9258,
+   "job": "card_e25_t3_48600_67626",
+   "rc": 0,
+   "wall_s": 3.9
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 6834,
+   "job": "card_e25_t3_48500_66526",
+   "rc": 0,
+   "wall_s": 3.0
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 10597,
+   "job": "card_e25_t3_48700_68725",
+   "rc": 0,
+   "wall_s": 4.0
+  },
+  {
+   "candidate": "e25_t3_48600",
+   "decisions": 8794,
+   "job": "card_e25_t3_48600_67627",
+   "rc": 0,
+   "wall_s": 3.7
+  },
+  {
+   "candidate": "e25_t3_48500",
+   "decisions": 2858,
+   "job": "card_e25_t3_48500_66527",
+   "rc": 0,
+   "wall_s": 2.3
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 8765,
+   "job": "card_e25_t3_48700_68726",
+   "rc": 0,
+   "wall_s": 3.9
+  },
+  {
+   "candidate": "e25_t3_48700",
+   "decisions": 8200,
+   "job": "card_e25_t3_48700_68727",
+   "rc": 0,
+   "wall_s": 3.5
+  }
+ ],
+ "provenance": {
+  "cpu_count": 2,
+  "library_sha256": "768eec7c4e5ef2d1b89ba56d9210b653f9991f9a0b0c0bfc0f667e9312550c56",
+  "nothreads_shim": {
+   "path": "/home/claude/work/liboracle_nothreads.so",
+   "sha256": "a8e7beeee1aff883f99cb1bd3da2444374b7a8172f47a4fcef1f74be976fc546",
+   "source_sha256": "929e938abec36121131edec271b9d072a73e47a928660605d7df13e4851a1f80"
+  },
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "preregistration": "T-20261128-175",
+  "python": "3.13.18",
+  "repo_head_at_run": "170820c57e3b9eb4d22e921f5d94082fbed33360",
+  "torch": {
+   "cuda_build": "12.8",
+   "device": "cpu",
+   "git_version": "5811a8d7da873dd699ff6687092c225caffcf1bb",
+   "num_threads": 2,
+   "version": "2.9.1+cu128"
+  },
+  "upstream_public_lock": {
+   "COMMIT": "5668c41b41f7227d21fc80cf56997d4d30356ce7",
+   "PATCH": "0001-libtaisei_sim-taisei-sim-ABI-v1-reconstruction.patch",
+   "PATCH_SHA256": "15c5defc44e7c59e5b789d5aadd71a43301749d5aee462e253396fa10a4e209a",
+   "REPO_URL": "https://github.com/taisei-project/taisei.git",
+   "SDL_REPO": "https://github.com/taisei-project/SDL.git",
+   "SDL_TAG": "taisei-3.4.12",
+   "SUBMODULE_external/basis_universal": "380ef9389b38ec42506d5728dd05e94ac2f3c301",
+   "SUBMODULE_external/gamecontrollerdb": "7988b5e84c31616200ee2ffd2347386c6b3165a8",
+   "SUBMODULE_external/koishi": "5701d88c413508c75b5ac69faf1de7dc629e0f7d",
+   "SUBMODULE_external/openlibm": "8f5d88c270e4a46b152635dedad2eb4bc17a1dc2"
+  }
+ },
+ "skipped": [],
+ "started_utc": "2026-12-01T00:13:27Z"
+}

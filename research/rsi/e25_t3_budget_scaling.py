@@ -644,12 +644,41 @@ def cmd_run(a):
         sys.exit('checks did not pass')
     (out / 'logs').mkdir(parents=True, exist_ok=True)
     mp = out / 'run_meta.json'
-    prov = e13.provenance(a)
-    prov['preregistration'] = PREREGISTRATION
-    meta = {'provenance': prov, 'charged': {}, 'jobs': [], 'skipped': [],
-            'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
-    bud = Budget(meta, mp)
-    for p in PARENTS:   # the rebuild ran in the checks (same work dir); charge it to its candidate
+    resume = bool(getattr(a, 'resume', False))
+    if resume:
+        # Infrastructure interruption (container restart): keep every completed job and its charge; charge each
+        # evaluation seed without a report inside an already-started block at its worst case (conservative: the
+        # job may have been running when the process died); delete that seed's partial files; re-run what is missing.
+        meta = json.loads(mp.read_text())
+        inter = {'resumed_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'charged_worst_case': [],
+                 'provenance_at_resume': e13.provenance(a)}
+        for p in PARENTS:
+            c = cand(p)
+            blocks = [(out / c, EVAL_SEEDS, CAP), (out / c / 'maskoff', MASKOFF_SEEDS, MASKOFF_CAP)] + \
+                     [(out / c / 'lc' / str(st), LC_SEEDS, CAP) for st in LC_STEPS]
+            for bd, seeds, cap in blocks:
+                if not bd.exists():
+                    continue
+                for sd in seeds:
+                    if not (bd / f'eval_{sd}.report.jsonl.gz').exists():
+                        for f in bd.glob(f'eval_{sd}.*'):
+                            f.unlink()
+                        meta['charged'][c] = meta['charged'].get(c, 0) + cap
+                        inter['charged_worst_case'].append({'candidate': c, 'block': str(bd.relative_to(out)),
+                                                            'seed': sd, 'decisions': cap})
+        old = [x for x in meta['skipped'] if str(x.get('job', '')).startswith('card_')]
+        meta['skipped'] = [x for x in meta['skipped'] if x not in old]
+        inter['card_skips_superseded_by_this_pass'] = old
+        meta.setdefault('interruptions', []).append(inter)
+        mp.write_text(json.dumps(meta, indent=1, sort_keys=True) + '\n')
+        bud = Budget(meta, mp)
+    else:
+        prov = e13.provenance(a)
+        prov['preregistration'] = PREREGISTRATION
+        meta = {'provenance': prov, 'charged': {}, 'jobs': [], 'skipped': [],
+                'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+        bud = Budget(meta, mp)
+    for p in ([] if resume else PARENTS):   # the rebuild ran in the checks (same work dir); charge it to its candidate
         rb = json.loads((work / f'{cand(p)}.summary.json').read_text())
         bud.charge(cand(p), rb['decisions_replayed'], {'job': f'rebuild_{cand(p)}', 'candidate': cand(p), 'rc': 0,
                                                        'decisions': rb['decisions_replayed'], 'in_checks': True})
@@ -664,8 +693,11 @@ def cmd_run(a):
         bud.charge(c, used, {'job': name, 'candidate': c, 'rc': rc, 'wall_s': w, 'decisions': used})
         return rc
 
-    def evals(c, p, ck, sha, seeds, d, block, cap):
+    def evals(c, p, ck, sha, seeds, d, block, cap, tag=''):
         d.mkdir(parents=True, exist_ok=True)
+        seeds = [s for s in seeds if not (d / f'eval_{s}.report.jsonl.gz').exists()]   # resume: done seeds kept
+        if not seeds:
+            return True
         need = len(seeds) * cap
         if bud.spent(c) + need > HARD_STOP:
             bud.skip({'job': f'{block}_{c}', 'candidate': c, 'skipped': 'hard_stop', 'spent': bud.spent(c)})
@@ -678,7 +710,7 @@ def cmd_run(a):
                                '--trace-out', f'{pre}.trace.jsonl.gz', '--report-out', f'{pre}.report.jsonl.gz']
             else:
                 cmd = eval_cmd(a, ck, sha, p, s, pre)
-            fs.append(pool.submit(job, c, f'{block}_{c}_{s}', cmd, worst_dec=cap,
+            fs.append(pool.submit(job, c, f'{block}{tag}_{c}_{s}', cmd, worst_dec=cap,
                                   used_fn=(lambda pre=pre: _frames(pre))))
         return all(f.result() == 0 for f in fs)
 
@@ -699,10 +731,17 @@ def cmd_run(a):
             rows = [r for r in log if r['ep'] == ep]
             upto = max(ks) + 1
             w = upto + len(ks) * CARD_WORST_PER_STATE
-            admitted += w
-            if admitted > HARD_STOP:
-                bud.skip({'job': f'card_{c}_{ep}', 'candidate': c, 'skipped': 'hard_stop'})
+            if (cd / f'{ep}.labels.jsonl.gz').exists():      # resume: already labelled (and charged)
                 continue
+            if resume:   # second pass: sequential, gated on actual spent + this job's worst case (prereg rule)
+                if bud.spent(c) + w > HARD_STOP:
+                    bud.skip({'job': f'card_{c}_{ep}', 'candidate': c, 'skipped': 'hard_stop'})
+                    continue
+            else:
+                admitted += w
+                if admitted > HARD_STOP:
+                    bud.skip({'job': f'card_{c}_{ep}', 'candidate': c, 'skipped': 'hard_stop'})
+                    continue
             rp, tf, lp = cd / f'{ep}.replay.jsonl.gz', cd / f'{ep}.targets.json', cd / f'{ep}.labels.jsonl.gz'
             e13.write_gz(rp, [{'k': r['k'], 'move': r['move'], 'digest_after': r['digest_after'], 'teacher': r['e2']}
                               for r in rows[:upto]])
@@ -711,26 +750,30 @@ def cmd_run(a):
                            '--out', str(lp)]
             fs.append(pool.submit(job, c, f'card_{c}_{ep}', cmd, worst_dec=w, env=_env(a.nothreads_shim),
                                   used_fn=(lambda lp=lp, upto=upto: upto + sum(r['frames'] for r in read_gz(lp)))))
+            if resume:
+                fs[-1].result()
         for f in fs:
             f.result()
 
     def lane(p):
         c = cand(p)
         d = out / c
-        rc = job(c, f'train_{c}', _me() + ['train', *_lib(a), '--parent', str(p), '--out-dir', str(d),
-                                          '--buffer', str(work / c)], worst_dec=PPO_DECISIONS,
-                 used_fn=lambda: json.loads((d / 'boundaries.json').read_text())['decisions_logged'])
-        if rc != 0:
-            return
+        if not (resume and (d / 'boundaries.json').exists() and (d / 'model.pt').exists()):
+            rc = job(c, f'train_{c}', _me() + ['train', *_lib(a), '--parent', str(p), '--out-dir', str(d),
+                                              '--buffer', str(work / c)], worst_dec=PPO_DECISIONS,
+                     used_fn=lambda: json.loads((d / 'boundaries.json').read_text())['decisions_logged'])
+            if rc != 0:
+                return
         ck, sha = d / 'model.pt', e8.sha256(d / 'model.pt')
         evals(c, p, ck, sha, EVAL_SEEDS, d, 'eval', CAP)                       # primary
         evals(c, p, ck, sha, MASKOFF_SEEDS, d / 'maskoff', 'maskoff', MASKOFF_CAP)
         for st in LC_STEPS:
             lck = d / f'lc_{st}.pt'
-            evals(c, p, lck, e8.sha256(lck), LC_SEEDS, d / 'lc' / str(st), 'lc', CAP)
-        job(c, f'qa14_{c}', _me() + ['qa14', *_lib(a), '--parent', str(p), '--final', str(ck), '--out',
-                                     str(d / 'qa14.json')], worst_dec=10_000,
-            used_fn=lambda: json.loads((d / 'qa14.json').read_text())['replayed_decisions'])
+            evals(c, p, lck, e8.sha256(lck), LC_SEEDS, d / 'lc' / str(st), 'lc', CAP, tag=f'{st}')
+        if not (d / 'qa14.json').exists():
+            job(c, f'qa14_{c}', _me() + ['qa14', *_lib(a), '--parent', str(p), '--final', str(ck), '--out',
+                                         str(d / 'qa14.json')], worst_dec=10_000,
+                used_fn=lambda: json.loads((d / 'qa14.json').read_text())['replayed_decisions'])
         card(c, p)
 
     lanes = [threading.Thread(target=lane, args=(p,)) for p in PARENTS]
@@ -834,7 +877,9 @@ def aggregate(out):
                     'lc_steps': list(LC_STEPS), 'hard_stop_per_candidate': HARD_STOP, 'seed_blocks': seed_audit()},
            'references_m51_e23_maskon': {str(p): {'clears': REF_CLEARS[p], 'mean_alive': REF_MEAN[p]} for p in PARENTS},
            'sealed_final_seeds_used': 0, 'candidates': {},
-           'failed_jobs': [j for j in meta['jobs'] if j.get('rc') not in (0, None)], 'skipped_jobs': meta['skipped']}
+           'failed_jobs': [j for j in meta['jobs'] if j.get('rc') not in (0, None)], 'skipped_jobs': meta['skipped'],
+           'infrastructure_interruptions': [{k: v for k, v in x.items() if k != 'provenance_at_resume'}
+                                            for x in meta.get('interruptions', [])]}
     for p in PARENTS:
         ref = m51r['primary_maskon'][f'e23_{p}']
         if ref['clears'] != REF_CLEARS[p] or ref['mean_alive'] != REF_MEAN[p]:
@@ -981,6 +1026,7 @@ def main(argv=None):
     s = sub.add_parser('run'); lib(s)
     s.add_argument('--out-dir', required=True); s.add_argument('--work-dir', required=True)
     s.add_argument('--nothreads-shim', required=True); s.add_argument('--nproc', type=int, default=os.cpu_count() or 1)
+    s.add_argument('--resume', action='store_true', help='continue after an infrastructure interruption')
     for name in ('finalize', 'recompute'):
         sub.add_parser(name).add_argument('evidence_dir')
     a = ap.parse_args(argv)
