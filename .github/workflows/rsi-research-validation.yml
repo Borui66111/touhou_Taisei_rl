@@ -214,6 +214,9 @@ on:
       - "research/rsi/e25_t3_budget_scaling.py"
       - "research/rsi/test_e25_t3_budget_scaling.py"
       - "research/rsi/evidence/e25_t3_budget_scaling_20261201/**"
+      - "research/rsi/m56_normal_gate.py"
+      - "research/rsi/test_m56_normal_gate.py"
+      - "research/rsi/evidence/m56_normal_gate_20261201/**"
       - "research/rsi/m5_frame_probe.c"
       - "my_test/tests/test_train_live_contract.py"
       - ".github/workflows/rsi-research-validation.yml"
@@ -308,6 +311,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m53_learned_clear_render.py' -v
           python -m unittest discover -s research/rsi -p 'test_m57_death_anatomy.py' -v
           python -m unittest discover -s research/rsi -p 'test_e25_t3_budget_scaling.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m56_normal_gate.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
           python -m unittest discover -s research/rsi -p 'test_human_demo_convert.py' -v
