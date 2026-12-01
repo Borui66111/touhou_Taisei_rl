@@ -214,6 +214,9 @@ on:
       - "research/rsi/e25_t3_budget_scaling.py"
       - "research/rsi/test_e25_t3_budget_scaling.py"
       - "research/rsi/evidence/e25_t3_budget_scaling_20261201/**"
+      - "research/rsi/m58_oracle_relabel.py"
+      - "research/rsi/test_m58_oracle_relabel.py"
+      - "research/rsi/evidence/m58_oracle_relabel_20261201/**"
       - "research/rsi/m56_normal_gate.py"
       - "research/rsi/test_m56_normal_gate.py"
       - "research/rsi/evidence/m56_normal_gate_20261201/**"
@@ -312,6 +315,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m57_death_anatomy.py' -v
           python -m unittest discover -s research/rsi -p 'test_e25_t3_budget_scaling.py' -v
           python -m unittest discover -s research/rsi -p 'test_m56_normal_gate.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m58_oracle_relabel.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
           python -m unittest discover -s research/rsi -p 'test_human_demo_convert.py' -v
@@ -346,6 +350,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_e21_budget_scaling.py' -v
           python -m unittest discover -s research/rsi -p 'test_m54_stage3_curriculum.py' -v
           python -m unittest discover -s research/rsi -p 'test_e25_t3_budget_scaling.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m58_oracle_relabel.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |
           set +e
