@@ -147,7 +147,11 @@ class ObservationSwitch(unittest.TestCase):
                 for net in (wrapped, back):
                     out = net(torch.cat([x, xn], dim=1))
                     for u, v in zip(ref, out):
-                        self.assertTrue(torch.equal(u, v))
+                        # Zero-init expansion preserves the function; bit-exact equality is not
+                        # guaranteed because the 546-column slice of the 612-wide input can take a
+                        # different BLAS accumulation order on some runner CPUs (CI 46787281567
+                        # attempt 1). Supervisor Cycle 21 fix: tight tolerance instead of torch.equal.
+                        torch.testing.assert_close(v, u, rtol=1e-5, atol=1e-6)
             self.assertEqual(sorted(k for k in back.state_dict() if k.startswith('base.0.')),
                              ['base.0.old.bias', 'base.0.old.weight', 'base.0.w_new'])
 
