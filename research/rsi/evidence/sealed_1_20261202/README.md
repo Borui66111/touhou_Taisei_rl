@@ -44,3 +44,37 @@ SDL3 3.4.12, `validate_rebuilt_sim` PASS; torch 2.9.1+cu128 CPU):
   observer rows 12,590, laser log 12,591 rows and fatal.json all identical (won, 1 death, 12,519 alive frames);
 - teacher child on 42152 = M37 committed `eval/s1_m3/42152`: trace 12,487/12,487 rows, report and laser counts
   identical (won, 0 deaths).
+
+## Result (report-only, G2) — 2026-12-02 08:45–08:54 SGT
+
+32/32 episodes rc 0 (16 agent, then 16 teacher; 2 processes; longest 48 s). **Sealed decisions 403,801** (≤ 500,000;
+no teacher seed skipped) + checks 25,077. Every sealed seed 43000–43015 played exactly once per policy.
+
+| Stage 1 Easy, 20k cap | Clears (Wilson 95%) | Deaths | Clear-as-cap mean | Mean alive (report-only) | Bombs | Distinct first-hit decisions (no-hit episodes) |
+|---|---|---|---|---|---|---|
+| Agent E24-48500, **dev** 42152–42167 (M54) | 16/16 (0.81–1.00) | 7 | 20,000 | 12,431.4 | 0 | 7 (9) |
+| Agent E24-48500, **sealed** 43000–43015 | **16/16** (0.81–1.00) | **13** | 20,000 | 12,368.1 | 0 | 11 (5) |
+| Teacher v3-m3, **dev** (M37) | 15/16 (0.72–0.99) | 8 | 19,413.6 | 12,446.0 | 0 | 4 (12) |
+| Teacher v3-m3, **sealed** | 16/16 (0.81–1.00) | 9 | 20,000 | 12,771.8 | 0 | 7 (9) |
+
+**Generalisation gap (dev − sealed):** agent clears **0**, deaths **−6** (more deaths on sealed), clear-as-cap 0, mean
+alive +63; teacher clears −1, deaths −1, clear-as-cap −586, mean alive −326.
+
+- The milestone agent clears every sealed seed, as on dev: no clear-rate gap at n = 16. It dies more often on the
+  sealed block (13 vs 7; deaths per seed 0/1/0/1/1/1/0/2/0/1/1/1/0/2/1/1), while the teacher's death count is
+  about the same (9 vs 8). So the agent's sealed deaths are 1.44 × the teacher's (dev: 0.88 ×). Small counts: one
+  episode per seed, Poisson-scale noise on 7 vs 13 is large.
+- Agent first hits on the sealed block come at decisions 7,266–11,417 (late stage and boss fight); none earlier.
+- **Fatal outward-wall decisions:** dev 0 (agent and teacher, from `survival_dodge_audit`). On sealed seeds this field
+  is **unavailable**: `survival_dodge_audit.analyze` refuses sealed-seed rows by design (`InvalidTrace: sealed final
+  seed data are not allowed for RSI diagnostics`, a pre-G2 guard). It was not circumvented. The agent runs with the
+  wall mask on (the same 12 px outward rule), so an outward command within the margin cannot be executed.
+- Post-preregistration driver change (report plumbing only, no criteria exist): `_per_seed` now records why
+  fatal outward is unavailable instead of a bare null; `finalize` re-run on the same episode files.
+
+Nothing here may be used for training, tuning, early stopping, checkpoint selection or method choice. The next sealed
+check (block 2 = 43016–43031) needs a new G2 milestone and ≥ 72 h after this one.
+
+Files: `checks/` (dev 42152 pipeline check), `agent/` and `teacher/` (per-seed trace, report, laser log, observer and
+fatal.json for the agent, .tsr of won episodes), `run_meta.json`, `result.json`, `SHA256SUMS`.
+`python3 research/rsi/sealed_eval.py recompute research/rsi/evidence/sealed_1_20261202` → result_reproduced.

@@ -165,6 +165,7 @@ def summarize(per):
             'clear_as_cap_mean': (math.fsum(CAP if r['won'] else r['alive'] for r in ok) / n) if n else None,
             'mean_alive_report_only': (math.fsum(r['alive'] for r in ok) / n) if n else None,
             'fatal_outward': sum(fo) if len(fo) == n and n else None,
+            'fatal_outward_unavailable': sorted({r['fatal_outward_unavailable'] for r in ok if r.get('fatal_outward_unavailable')}),
             'distinct_first_hit_decisions': len(set(fh)), 'episodes_without_hit': n - len(fh),
             'clear_rate_wilson95': wilson(clears, n), 'decisions': sum(r['frames'] for r in ok)}
 
@@ -444,13 +445,14 @@ def _per_seed(d, who, seeds, name_fn):
         if len(rows) != rep['frames']:
             raise ValueError(f'{pre}: trace / report length mismatch')
         try:
-            fo = survival_dodge_audit.analyze(rows)['metrics']['fatal_outward_command_decisions']
-        except Exception:      # pragma: no cover - reported as unavailable
-            fo = None
+            fo, why = survival_dodge_audit.analyze(rows)['metrics']['fatal_outward_command_decisions'], None
+        except Exception as exc:   # survival_dodge_audit refuses sealed-seed rows by design (pre-G2 guard): not circumvented
+            fo, why = None, f'{type(exc).__name__}: {exc}'
         per.append({'seed': s, 'won': bool(rep.get('won')), 'cleared': bool(rep.get('cleared')),
                     'deaths': rep['deaths'], 'bombs': rep['bombs_used'], 'alive': rep['alive_frames'],
                     'frames': rep['frames'], 'truncated': bool(rep.get('truncated')),
-                    'clear_as_cap': clear_as_cap(rep), 'first_hit': first_hit_index(rows), 'fatal_outward': fo})
+                    'clear_as_cap': clear_as_cap(rep), 'first_hit': first_hit_index(rows), 'fatal_outward': fo,
+                    'fatal_outward_unavailable': why})
     return per
 
 
