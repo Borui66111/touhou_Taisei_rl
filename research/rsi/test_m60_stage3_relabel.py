@@ -15,6 +15,13 @@ import m58_oracle_relabel as m58  # noqa: E402
 
 EVID = HERE / 'evidence' / 'm60_stage3_relabel_20261203'
 
+try:
+    import numpy  # noqa: F401
+    import torch  # noqa: F401
+    HAVE_TORCH = True
+except ImportError:
+    HAVE_TORCH = False
+
 
 def log_rows(ep, alive, inv=None, lab=None):
     """Step-log rows of one episode from a pre-alive sequence (post alive = next pre alive)."""
@@ -308,7 +315,7 @@ class Slots(unittest.TestCase):
         self.assertEqual(order, ['high', 'low'])
 
 
-@unittest.skipUnless((EVID / 'result.json').exists(), 'no committed result yet')
+@unittest.skipUnless((EVID / 'result.json').exists() and HAVE_TORCH, 'no committed result yet / numpy + torch step only')
 class Recompute(unittest.TestCase):
     def test_recompute(self):
         import argparse
