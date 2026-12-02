@@ -1,0 +1,58 @@
+{
+ "projection": {
+  "cpu_s": 16401.51553642493,
+  "inputs": {
+   "eval_s_per_job": {
+    "card": 112.10000000000001,
+    "maskoff": 36.0,
+    "mech": 224.0,
+    "s1": 38.04270833333333,
+    "s3": 72.05208333333333
+   },
+   "m60_rollout_decisions_per_s": {
+    "n": [
+     12,
+     12
+    ],
+    "s1": 329.1278113000549,
+    "s3": 110.7297087808659
+   },
+   "ppo_overhead_s_per_decision": 0.002078850168867056,
+   "probe_rates": {
+    "s1": 195.42,
+    "s3": 92.75
+   },
+   "rates_used": {
+    "s1": 195.42,
+    "s3": 90.01021479140041
+   },
+   "s3_rate_from_m60_plus_overhead": 90.01021479140041
+  },
+  "limit_s": 12600,
+  "per_candidate_cpu_s": {
+   "card": 112.10000000000001,
+   "lc": 288.2083333333333,
+   "maskoff": 288.0,
+   "mech": 224.0,
+   "primary_eval": 1761.5166666666664,
+   "train": 2793.3468454749773
+  },
+  "projected_wall_s": 8200.757768212465,
+  "projected_wall_s_without_report_only": 6832.295268212465,
+  "within_limit": true
+ },
+ "s1": {
+  "decisions": 5120,
+  "decisions_per_s": 195.42,
+  "process_wall_s": 27.9,
+  "rc": 0,
+  "train_wall_s": 26.2
+ },
+ "s3": {
+  "decisions": 5120,
+  "decisions_per_s": 92.75,
+  "process_wall_s": 57.0,
+  "rc": 0,
+  "train_wall_s": 55.2
+ }
+}

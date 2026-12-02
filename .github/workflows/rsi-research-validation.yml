@@ -232,6 +232,9 @@ on:
       - "research/rsi/m60_stage3_relabel.py"
       - "research/rsi/test_m60_stage3_relabel.py"
       - "research/rsi/evidence/m60_stage3_relabel_20261203/**"
+      - "research/rsi/m61_stage3_ppo.py"
+      - "research/rsi/test_m61_stage3_ppo.py"
+      - "research/rsi/evidence/m61_stage3_ppo_20261203/**"
       - "research/rsi/m5_frame_probe.c"
       - "my_test/tests/test_train_live_contract.py"
       - ".github/workflows/rsi-research-validation.yml"
@@ -332,6 +335,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_sealed_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid1_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m60_stage3_relabel.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m61_stage3_ppo.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
           python -m unittest discover -s research/rsi -p 'test_human_demo_convert.py' -v
@@ -368,6 +372,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_e25_t3_budget_scaling.py' -v
           python -m unittest discover -s research/rsi -p 'test_m58_oracle_relabel.py' -v
           python -m unittest discover -s research/rsi -p 'test_m60_stage3_relabel.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m61_stage3_ppo.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |
           set +e
