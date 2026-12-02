@@ -166,38 +166,48 @@ def cmd_compare(a):
 
 # ------------------------------------------------------------------ render: genuine game + streaming encode
 def _stream(rdir, ff, keep_frames, done_evt, log):
-    """Feed swap_*.ppm to ffmpeg in swap order; a file is complete once a later one exists or the game exited."""
+    """Feed swap_*.ppm to ffmpeg in swap order, each exactly once. A PPM is complete once the probe has logged its
+    swap_capture record (written after fclose, flushed at the end of the swap) or the game has exited."""
     sums = open(rdir / 'swap_ppm_sha256.txt', 'w')
     probe_path = rdir / 'probe.jsonl'
-    swap_frames, kept, fed, pos = {}, [], 0, 0
+    swap_frames, kept, done_names, fed, pos = {}, [], set(), 0, 0
+    kept_frames = set()
     while True:
         finished = done_evt.is_set()
-        names = sorted(p.name for p in rdir.glob('swap_*.ppm'))
-        ready = names if finished else names[:-1]
-        if ready:
-            # read swap -> frames from the probe log written so far
-            with open(probe_path) as f:
-                f.seek(pos)
-                chunk = f.read()
-                cut = chunk.rfind('\n') + 1
-                pos += cut
-                for line in chunk[:cut].splitlines():
-                    try:
-                        g = json.loads(line)
-                    except ValueError:
-                        continue
-                    if 'swap_capture' in g:
-                        swap_frames[g['swap_capture']] = (g['frames'], g['stage'])
+        with open(probe_path) as f:
+            f.seek(pos)
+            chunk = f.read()
+        cut = chunk.rfind('\n') + 1
+        pos += cut
+        for line in chunk[:cut].splitlines():
+            try:
+                g = json.loads(line)
+            except ValueError:
+                continue
+            if 'swap_capture' in g:
+                swap_frames[g['swap_capture']] = (g['frames'], g['stage'])
+        names = sorted(p.name for p in rdir.glob('swap_*.ppm') if p.name not in done_names)
+        ready = [n for n in names if finished or int(n[5:12]) in swap_frames]
+        # strictly in swap order: stop at the first file that is not ready yet
+        if not finished:
+            ok = []
+            for n in names:
+                if n not in ready:
+                    break
+                ok.append(n)
+            ready = ok
         for n in ready:
             path = rdir / n
             data = path.read_bytes()
             ff.stdin.write(data)
             fed += 1
+            done_names.add(n)
             s = int(n[5:12])
             sums.write(f'{hashlib.sha256(data).hexdigest()}  {n}\n')
             fr, stg = swap_frames.get(s, (None, None))
-            if stg and fr in keep_frames and fr not in {k[1] for k in kept}:
+            if stg and fr in keep_frames and fr not in kept_frames:
                 kept.append((s, fr))
+                kept_frames.add(fr)
                 continue
             path.unlink()
         if finished and not ready:
@@ -313,8 +323,8 @@ def cmd_encode(a):
     i0, i1 = idx[0], idx[-1]
     hl = vdir / 'e24_48500_s1_42152_boss_highlight.mp4'
     cmd = ['ffmpeg', '-loglevel', 'error', '-y', '-i', str(master), '-vf',
-           f'select=between(n\\,{i0}\\,{i1}),setpts=N/60/TB', '-an', '-c:v', 'libx264', '-preset', 'veryfast',
-           '-crf', '20', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(hl)]
+           f'select=between(n\\,{i0}\\,{i1}),setpts=N/60/TB,scale=640:480:flags=lanczos', '-an', '-c:v', 'libx264',
+           '-preset', 'veryfast', '-crf', '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(hl)]
     rc = subprocess.run(cmd).returncode
     res['highlight'] = {'file': hl.name, 'rc': rc, 'sim_frames': [s0, s1], 'master_frame_index': [i0, i1],
                         'swaps': [caps[i0]['swap_capture'], caps[i1]['swap_capture']], 'command': shlex.join(cmd),
