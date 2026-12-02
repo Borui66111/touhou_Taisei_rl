@@ -327,6 +327,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m58_oracle_relabel.py' -v
           python -m unittest discover -s research/rsi -p 'test_m59_stage3_death_anatomy.py' -v
           python -m unittest discover -s research/rsi -p 'test_sealed_eval.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid1_milestone_video.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
           python -m unittest discover -s research/rsi -p 'test_human_demo_convert.py' -v
