@@ -1,0 +1,166 @@
+{
+ "action_histogram": [
+  51198,
+  926,
+  1,
+  2344,
+  3029,
+  283,
+  808,
+  18,
+  8,
+  0,
+  1291,
+  1821,
+  11337,
+  12607,
+  3552,
+  3966,
+  3543,
+  3268
+ ],
+ "arm": "oracle",
+ "episodes": 14,
+ "features_note": "TSKILL3 v1 features are reproducible by replaying steps/ (digests checked); not saved",
+ "features_saved": false,
+ "files": [
+  "aggregate_labels.npz",
+  "steps/",
+  "relabel/"
+ ],
+ "game_seeds": {
+  "dev_eval_used": [],
+  "sealed_used": [],
+  "train": [
+   75800,
+   75801,
+   75802,
+   75803,
+   75804,
+   75805,
+   75806,
+   75807,
+   75808,
+   75809,
+   75810,
+   75811,
+   75812,
+   75813
+  ],
+  "train_stage1": [
+   75804,
+   75805,
+   75811,
+   75812,
+   75813
+  ],
+  "train_stage3": [
+   75800,
+   75801,
+   75802,
+   75803,
+   75806,
+   75807,
+   75808,
+   75809,
+   75810
+  ]
+ },
+ "known_defects": [
+  "v3.1 extrapolates non-NOMOVE bullets linearly and NOMOVE bullets by finite difference (M49); lasers scored as points.",
+  "Relabel safe sets are lower bounds (two continuations); the relabel oracle {v3.1, student} differs from the card oracle M25_BESTOF_H120 {E2, E13 student}, so a relabelled label can be card-fatal.",
+  "At most 10 hits per Stage 3 iteration are relabelled (fixed random subset); the rest keep v3.1 labels.",
+  "Non-alive (respawn) and invulnerable states are labelled and trained on (as E8-E26)."
+ ],
+ "label_change_rate_vs_teacher": 0.00137,
+ "label_change_rate_vs_teacher_in_windows": 0.4807017543859649,
+ "labels": "training label = teacher v3.1 on Stage 3 / v3-m3 on Stage 1, except inside the k = 1..15 pre-hit windows of the (<= 10 per iteration) relabelled Stage 3 hits with a non-empty best-of safe set ({v3.1, rollout student}, K 8 + H 120): the v3.1 label if safe, else the best-scoring safe v3.1 action; those states weight 5",
+ "labels_mask_invalid": 77,
+ "name": "oracle_48700_final_aggregate",
+ "near_tie_note": "QA-12: collapsed fields drop the duplicate stay (action 9); scores are the training-label teacher's (v3.1 on Stage 3, v3-m3 on Stage 1)",
+ "near_tie_share_top2_margin_lt_1": 0.80116,
+ "oracle_fatal_label_rate_sample": {
+  "label_jobs_missing": 0,
+  "oracle": "M25_BESTOF_H120",
+  "other": {
+   "final_label": {
+    "fatal": 0,
+    "nonempty_safe_set": 50,
+    "rate": 0.0
+   },
+   "sampled": 50,
+   "stage3_states": 17,
+   "teacher_label": {
+    "fatal": 0,
+    "nonempty_safe_set": 50,
+    "rate": 0.0
+   }
+  },
+  "sampling": "50 uniform window states (k = 1..15 before a selected Stage 3 rollout hit, not skipped) + 50 uniform other states among pre-step-alive vulnerable aggregate states, seed 6060; e13b_bestof_relabel.py lazy query of the training and teacher labels + non-empty safe-set scan (H = 120, K_HOLD = 8, continuations {E2 teacher, E13 ORACLE-48500 student}), each state's stage and training cap",
+  "window": {
+   "final_label": {
+    "fatal": 15,
+    "nonempty_safe_set": 41,
+    "rate": 0.36585365853658536
+   },
+   "sampled": 50,
+   "teacher_label": {
+    "fatal": 27,
+    "nonempty_safe_set": 41,
+    "rate": 0.6585365853658537
+   }
+  }
+ },
+ "preregistration": "T-20261128-189",
+ "relabel_per_iteration": [
+  {
+   "changed": 51,
+   "empty": 0,
+   "hits": 9,
+   "hits_capped": 0,
+   "hits_relabelled": 9,
+   "kept": 84,
+   "label_change_rate_in_windows": 0.37777777777777777,
+   "relabel_decisions": 445270,
+   "relabelled_share": 0.0054,
+   "relabelled_states": 135,
+   "skipped": 0,
+   "skipped_by_reason": {},
+   "states": 25000,
+   "window_offsets": 135,
+   "window_states": 135
+  },
+  null,
+  {
+   "changed": 86,
+   "empty": 13,
+   "hits": 12,
+   "hits_capped": 2,
+   "hits_relabelled": 10,
+   "kept": 51,
+   "label_change_rate_in_windows": 0.5733333333333334,
+   "relabel_decisions": 527954,
+   "relabelled_share": 0.00548,
+   "relabelled_states": 137,
+   "skipped": 0,
+   "skipped_by_reason": {},
+   "states": 25000,
+   "window_offsets": 150,
+   "window_states": 150
+  },
+  null
+ ],
+ "source_checkpoint_sha256": "af6651defdaa50dd1783fc46b0ed7ecb136e6d03ccbf245af127fb0ac8758f4a",
+ "source_policy": "E24 child 48700 (M54; TSKILL3 v1, 612 inputs) -> E27 oracle student; on-policy DAgger rollouts, beta = 0, wall mask on, iterations Stage 3, Stage 1, Stage 3, Stage 1 (Easy)",
+ "states": 100000,
+ "states_by_stage": {
+  "1": 50000,
+  "3": 50000
+ },
+ "stay_share": 0.51198,
+ "task": "M60",
+ "teacher_near_tie_gap_lt_0.01_collapsed_17": 0.00776,
+ "teacher_near_tie_gap_lt_1_collapsed_17": 0.60312,
+ "weighted_states": 272,
+ "window_states_k1_15_capped_hits": 285
+}

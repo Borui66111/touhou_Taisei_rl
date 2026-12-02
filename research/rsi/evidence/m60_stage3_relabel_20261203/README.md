@@ -121,3 +121,68 @@ nothreads shim `a8e7beee…`, torch 2.9.1+cu128 (CPU), Python 3.13.
 Cost projection from the checks: ≈ 10 hits per Stage 3 iteration × 15 states × 3.1k frames ≈ 0.47M + replays per
 relabel step → ORACLE ≈ 0.1M rollouts + 2 × ≈ 0.5M relabel + ≈ 0.3M eval + card ≈ 1.5M per candidate (≤ 2.0M);
 CONTROL ≈ 0.45M (≤ 0.6M). SGT-day 2026-12-03: 0 before this task; checks 0.45M + run ≤ 7.55M ≤ 8.0M ≪ 45M.
+
+## Result (run 2026-12-03 00:54–05:02 SGT; `result.json`, `SHA256SUMS`; `m60_stage3_relabel.py recompute` → result, cards and relabel reproduced, 0 manifest mismatches)
+
+All 6 candidates trained and evaluated in full (0 failed or skipped jobs). All three ORACLE iteration-0 projections
+passed (1.47M / 1.56M / 1.52M ≤ 2.0M). The run's ORACLE-48500 iteration-0 rollout is byte-identical to the check
+rollout.
+
+### H60 (relabel factor): **INDETERMINATE** (by the preregistered rule)
+
+| parent | S CONTROL (16 seeds) | S ORACLE | ORACLE − CONTROL | seeds ORACLE longer / shorter | Stage 1 C CONTROL / ORACLE |
+|---|---|---|---|---|---|
+| 48500 | 5,860.94 | 6,584.13 | +723.19 | 10 / 6 | 16 / 16 |
+| 48600 | 6,983.38 | 7,183.50 | +200.13 | 9 / 7 | 12 / 15 |
+| 48700 | 7,321.44 | 7,331.38 | +9.94 | 7 / 9 | 16 / 16 |
+| **Σ** | **20,165.75** | **21,099.00** | ratio **1.046** | | 44 / 47 |
+
+- ΣS(ORACLE) ≥ 1.10 × ΣS(CONTROL): **no** (1.046 < 1.10) → not SUPPORTED.
+- ΣS(ORACLE) ≤ ΣS(CONTROL): no → not FALSIFIED.
+- S(ORACLE) > S(CONTROL) on 3/3; Stage 1 C(ORACLE) ≥ C(CONTROL) − 1 on every candidate; Bombs 0; fatal outward-wall 0.
+- Every Stage 3 primary episode ended in game over (3 deaths each; 0 truncations at 10k).
+
+### H60b (round effect, per arm)
+
+| arm | mean S on 42152–42159 | vs 6,638.1 (parents) / 7,301.91 (threshold) | Stage 1 clears vs parent − 2 (14 / 11 / 12) | verdict |
+|---|---|---|---|---|
+| ORACLE | 6,719.79 | +1.2% / below | 16 / 15 / 16 ✓ | **INDETERMINATE** |
+| CONTROL | 6,077.67 | −8.4% | 16 / 12 / 16 ✓ | **FALSIFIED** |
+
+### Report only (decided before the run)
+
+- **vs parent (S on 42152–42159; Stage 1 C, D):** ORACLE 0.814 / 1.004 / 1.298 of the parent's Stage 3 S (−1,407 /
+  +30 / +1,623), Stage 1 clears 16 / 15 / 16 (parents 16 / 13 / 14), deaths 10 / 12 / 9 (parents 7 / 20 / 13).
+  CONTROL 0.692 / 0.943 / 1.191 (−2,327 / −391 / +1,037), clears 16 / 12 / 16, deaths 8 / 23 / 19. Stage 1 deaths
+  ΣD ORACLE 31 vs CONTROL 50 (parents 40); clear-as-cap ORACLE 20,000 / 19,450 / 20,000, CONTROL 20,000 / 17,854 /
+  20,000.
+- **First divergence between the arms:** training iteration 0 rollouts identical (the relabel acts on the first fit);
+  iterations 1–3 diverge at decisions 269–375. Primary Stage 3 evals diverge at decision 290 on all 48 seed pairs, Stage 1
+  evals at 350–377, all before the first hit (Stage 3 ≥ 739, Stage 1 ≥ 2,010), so (as in M58, QA-16) each seed pair compares different trajectories.
+- **F2:** distinct Stage 3 first-hit decisions 16 / 16 / 16 (CONTROL), 16 / 15 / 15 (ORACLE).
+- **Relabel counts (ORACLE, Stage 3 iterations 0 / 2):** 48500: hits 10 / 11 (capped 0 / 1), window states 150 / 150,
+  kept 75 / 58, changed 75 / 83, empty 0 / 9; 48600: hits 11 / 6 (capped 1 / 0), 150 / 90 states, kept 77 / 37,
+  changed 73 / 47, empty 0 / 6; 48700: hits 9 / 12 (capped 0 / 2), 135 / 150 states, kept 84 / 51, changed 51 / 86,
+  empty 0 / 13. 0 skipped offsets. Weighted (relabelled) states 291 / 234 / 272 of 100,000 (0.23–0.29%). Rollout hits
+  per iteration (S3, S1, S3, S1): CONTROL 10/2/12/0, 11/3/10/1, 9/3/9/1; ORACLE 10/3/11/2, 11/2/6/4, 9/1/12/1.
+- **Post hoc (labelled): pooled relabel contrast as two independent single-run replications:** M58 Stage 1 ΣD ORACLE
+  39 vs CONTROL 56 (ratio 0.696, favours ORACLE); M60 Stage 3 ΣS 21,099 vs 20,165.75 (ratio 1.046, favours ORACLE).
+  Same sign twice; M60's effect is below its preregistered 10% bar.
+- **Mechanism (M59 anatomy, 30 sampled Stage 3 eval hits per arm, random.Random(60); 48 jobs, 376,252 oracle frames ≤
+  500,000, 0 skipped):** avoidable error at k = 1: CONTROL 22/30 (0.73), ORACLE 27/30 (0.90); at k = 15: 14/30 (0.47)
+  vs 15/30 (0.50). Trapped (empty safe set) at k = 1: 4 vs 1; at k = 15: 4 vs 0. The relabel did not lower the
+  late-error rate on Stage 3 (unlike M58's Stage 1 26/30 → 13/30 at k = 1).
+- **Proximity at the hit decision (anatomy sample, M59 definition):** NOMOVE within 48 px 4/30 (CONTROL) vs 7/30
+  (ORACLE); collision-active laser within 48 px 2/30 vs 4/30. Laser-proximate deaths (M54 rule, over
+  all 48 Stage 3 eval deaths per candidate): CONTROL 0 / 0 / 0, ORACLE 0 / 0 / 1.
+- **DATASET_CARDs** (one per arm and candidate, `*/DATASET_CARD.json`; 0 card label jobs missing): oracle-fatal sample
+  (M25_BESTOF_H120, n = 50 window + 50 other): window-state teacher-label fatal rate 0.57 / 0.58 / 0.49 (CONTROL) and
+  0.57 / 0.49 / 0.66 (ORACLE, v3.1 labels), ORACLE training labels 0.21 / 0.23 / 0.37; other states 0.00–0.04 both
+  arms. Stay share 0.48–0.51; QA-12 collapsed near-tie < 1: 0.60–0.61, < 0.01: 0.006–0.010; label change vs teacher
+  0 (CONTROL), 0.12–0.16% (ORACLE).
+
+**Decisions:** run 6,800,015 (CONTROL 539,662 / 561,426 / 567,948; ORACLE 1,548,382 / 1,384,066 / 1,564,801; anatomy
+633,730 incl. replays) + checks 454,585 = **7,254,600** ≤ 8.0M hard stop. Wall time 4 h 08 min on 2 cores.
+
+**Next step by the brief's fixed rule (INDETERMINATE):** no further relabel replicates; plain v3.1 DAgger continues,
+relabel deferred. H60b: neither arm is a Stage 3 scoreboard improvement (ORACLE INDETERMINATE, CONTROL FALSIFIED).
