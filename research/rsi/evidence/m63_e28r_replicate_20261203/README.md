@@ -121,3 +121,42 @@ All PASS (`checks/checks.json`, `checks/rate.json`): **525,453 decisions** (chec
 
 Environment: library `ada4c173…` (build_rebuilt_sim.sh + shared SDL3 3.4.12; validate_rebuilt_sim PASS),
 nothreads shim `a8e7beee…`, torch 2.9.1+cu128 CPU, Python 3.13.
+
+## Result (`result.json`; `m63_e28r_replicate.py recompute` → result + cards reproduced, 0 manifest mismatches)
+
+**H63 SUPPORTED** (by the preregistered rule): Stage 1 Easy (16 dev seeds, 20k, mask on, deterministic)
+
+| Candidate | C child (parent) | D child (parent) | torch seeds | training game seeds |
+|---|---|---|---|---|
+| e28r_s3ppo_of_48500 | **16** (16) | **9** (7) | 5,850,000–5,850,011 | 80000–80043 |
+| e28r_s3ppo_of_48600 | **16** (13) | **4** (20) | 5,860,000–5,860,011 | 81100–81143 |
+| e28r_s3ppo_of_48700 | **16** (14) | **6** (13) | 5,870,000–5,870,011 | 82200–82244 |
+| **sum** | **48** (43) | **19** (40) | | |
+
+- ΣD **19 ≤ 30**; fewer deaths than the parent on **2/3** (48600, 48700; 48500 has 9 vs 7); C ≥ parent − 1 on every
+  candidate (16 / 16 / 16, every seed cleared, clear-as-cap 20,000); Bombs 0 and fatal outward-wall 0 over all 96
+  primary episodes (both stages). FALSIFIED conditions not met (ΣD 19 < 36, ΣC 48 ≥ 41).
+- 0 failed and 0 skipped jobs; every candidate complete.
+
+**Report only (not part of the verdict):**
+- **Pooled with M61 (post hoc):** 6 children ΣD **43** vs 6 parent copies 80; ΣC 95 vs 86. Per candidate D: M61
+  7 / 10 / 7, M63 9 / 4 / 6. Not matched comparisons: E25 38 deaths in total, M60 ORACLE 31 (10 / 12 / 9).
+- **Stage 3 (second look at H61, not a test):** S8 5,549.6 / 8,135.8 / 5,965.5 (parents 7,564.8 / 6,910.6 / 5,438.9;
+  M61 6,742.1 / 5,943.1 / 6,929.9), arm **6,550.3 ≤ 6,638.1** → M61's H61 criteria give FALSIFIED again; child >
+  parent on 2/3. S16 6,736.6 / 7,302.9 / 6,225.4. Beyond-v3.1 seeds (42152–42159) 1 / 4 / 1.
+- **Learning curve after phase index 5 (42152–42155):** Stage 3 S 8,046.0 / 7,176.8 / 6,322.0 vs final 4,672.0 /
+  7,969.5 / 6,728.5 (mid-run above final on 1/3 here; M61 3/3); **Stage 1 deaths 2 / 2 / 0, all 12 episodes cleared**
+  (final model on the same 4 seeds: 2 / 1 / 3 deaths) → the Stage 1 gain is already present after 6 PPO phases.
+- **Telemetry:** PG-surrogate vs aux-CE pre-clip grad norm 2.51 / 2.64 / 2.66 vs 3.52 / 3.72 / 3.76; mean global clip
+  factor over PPO updates 0.107 / 0.102 / 0.102 (the clip binds on nearly every minibatch, as in M61); critic EV
+  end of warm-up 0.40 / 0.70 / 0.77, mean of the last 49 updates 0.53 / 0.55 / 0.59.
+- **Mask-off Stage 1 (42152–42159, 10k):** outward command rate 0.0022 / 0.0005 / 0.0030; one fatal outward
+  command decision for 48500 with the mask **off** (report only; the primary evaluations are mask on and have 0).
+- **Cards** (`e28r_*/DATASET_CARD.json`, 326,144 states each): oracle-fatal v3.1 labels Stage 3 3/49, 4/50, 4/49;
+  Stage 1 1/50, 0/49, 1/47 (non-empty safe sets). F2 distinct Stage 3 first-hit decisions 16 / 16 / 16.
+- **Decisions:** run **3,042,100** (per candidate 1,015,687 / 1,016,448 / 1,009,965 ≤ 1.3M) + checks 525,453 =
+  **3,567,553 ≤ 4.0M**. Run 11:12–13:23 SGT, 2.18 h wall (≤ 3.5 h); every process < 2 h; one native init per process.
+
+**Next step (brief, fixed):** SUPPORTED → the supervisor verifies it and dispatches the auditor (G5 a); then G1
+resets. Limits: three candidates, one run each per seed draw; per-candidate counts are small (48500 got worse,
+7 → 9); the effect is an arm-level ΣD reduction replicated across two seed draws (M61 24, M63 19 vs 40).

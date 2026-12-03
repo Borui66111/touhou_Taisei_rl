@@ -1,0 +1,233 @@
+{
+ "action_histogram_v31_labels": [
+  201213,
+  3468,
+  0,
+  6969,
+  6701,
+  1066,
+  1008,
+  41,
+  21,
+  0,
+  3198,
+  3343,
+  32316,
+  35046,
+  7468,
+  7353,
+  9151,
+  7782
+ ],
+ "aux_buffer": {
+  "cap": 200000,
+  "final_composition_before_last_phase_states": {
+   "parts": [
+    {
+     "part": "phase3",
+     "source": "m61",
+     "start": 704,
+     "stop": 25088
+    },
+    {
+     "part": "phase4",
+     "source": "m61",
+     "start": 0,
+     "stop": 25088
+    },
+    {
+     "part": "phase5",
+     "source": "m61",
+     "start": 0,
+     "stop": 25088
+    },
+    {
+     "part": "phase6",
+     "source": "m61",
+     "start": 0,
+     "stop": 25088
+    },
+    {
+     "part": "phase7",
+     "source": "m61",
+     "start": 0,
+     "stop": 25088
+    },
+    {
+     "part": "phase8",
+     "source": "m61",
+     "start": 0,
+     "stop": 25088
+    },
+    {
+     "part": "phase9",
+     "source": "m61",
+     "start": 0,
+     "stop": 25088
+    },
+    {
+     "part": "phase10",
+     "source": "m61",
+     "start": 0,
+     "stop": 25088
+    }
+   ],
+   "size_at_start": 200000
+  },
+  "initial": "the parent M54 aggregate (150,000 states; rebuilt by replay, committed aggregate labels)",
+  "note": "FIFO: after the run the buffer holds the most recent 200,000 states"
+ },
+ "episodes": 45,
+ "executed_equals_v31_share": 0.5724311960361067,
+ "features_note": "TSKILL3 v1 features are reproducible by replaying steps/ (digests logged); not saved",
+ "features_saved": false,
+ "files": [
+  "steps/",
+  "labels/",
+  "train.jsonl",
+  "phases.jsonl",
+  "telemetry/"
+ ],
+ "game_seeds": {
+  "dev_eval_used": [],
+  "sealed_used": [],
+  "train": [
+   82200,
+   82201,
+   82202,
+   82203,
+   82204,
+   82205,
+   82206,
+   82207,
+   82208,
+   82209,
+   82210,
+   82211,
+   82212,
+   82213,
+   82214,
+   82215,
+   82216,
+   82217,
+   82218,
+   82219,
+   82220,
+   82221,
+   82222,
+   82223,
+   82224,
+   82225,
+   82226,
+   82227,
+   82228,
+   82229,
+   82230,
+   82231,
+   82232,
+   82233,
+   82234,
+   82235,
+   82236,
+   82237,
+   82238,
+   82239,
+   82240,
+   82241,
+   82242,
+   82243,
+   82244
+  ],
+  "train_stage1": [
+   82207,
+   82208,
+   82209,
+   82215,
+   82216,
+   82217,
+   82222,
+   82223,
+   82224,
+   82229,
+   82230,
+   82231,
+   82236,
+   82237,
+   82238,
+   82243,
+   82244
+  ],
+  "train_stage3": [
+   82200,
+   82201,
+   82202,
+   82203,
+   82204,
+   82205,
+   82206,
+   82210,
+   82211,
+   82212,
+   82213,
+   82214,
+   82218,
+   82219,
+   82220,
+   82221,
+   82225,
+   82226,
+   82227,
+   82228,
+   82232,
+   82233,
+   82234,
+   82235,
+   82239,
+   82240,
+   82241,
+   82242
+  ]
+ },
+ "known_defects": [
+  "v3.1 extrapolates non-NOMOVE bullets linearly and NOMOVE bullets by finite difference (M49); lasers scored as points.",
+  "Rollout actions are sampled (PPO), so the states are on-policy for the stochastic policy, not the deterministic evaluation policy.",
+  "A phase boundary ends the running episode (the remainder is never played).",
+  "Non-alive (respawn) and invulnerable states are labelled and trained on (as E8-E27)."
+ ],
+ "labels": "aux label = teacher v3.1 (risk_aware_scores_geom margin 3, fd_nomove; = v3-m3 on Stage 1), pre-step snapshot of every rollout state; v3-m3 label recorded (report only)",
+ "labels_mask_invalid": 329,
+ "name": "e28r_s3ppo_of_48700_rollouts_and_aux_buffer",
+ "near_tie_note": "QA-12: collapsed fields drop the duplicate stay (action 9); v3.1 scores",
+ "near_tie_share_top2_margin_lt_1": 0.8357872596153846,
+ "oracle_fatal_label_rate_sample": {
+  "label_jobs_missing": 0,
+  "oracle": "M25_BESTOF_H120",
+  "sampling": "50 Stage 3 + 50 Stage 1 uniform pre-step-alive vulnerable rollout states, seed 6161; e13b_bestof_relabel.py lazy query of the v3.1 label + non-empty safe-set scan (H = 120, K_HOLD = 8, continuations {E2 teacher, E13 ORACLE-48500 student}), the state's stage and training cap",
+  "stage1": {
+   "fatal": 1,
+   "nonempty_safe_set": 47,
+   "rate": 0.02127659574468085,
+   "sampled": 50
+  },
+  "stage3": {
+   "fatal": 4,
+   "nonempty_safe_set": 49,
+   "rate": 0.08163265306122448,
+   "sampled": 50
+  }
+ },
+ "preregistration": "T-20261128-193",
+ "share_within_120_before_a_death_of_the_rollout_policy": 0.028698979591836735,
+ "source_checkpoint_sha256": "af6651defdaa50dd1783fc46b0ed7ecb136e6d03ccbf245af127fb0ac8758f4a",
+ "source_policy": "E24 child 48700 (M54; TSKILL3 v1, 612 inputs) -> E28 anchored-PPO student; on-policy PPO rollouts (sampled actions, wall mask on, skills NONE), critic warm-up 25,088 (Stage 3) then 12 x 25,088 decisions, stages S3, S1, ... (Easy)",
+ "states": 326144,
+ "states_by_stage": {
+  "1": 150528,
+  "3": 175616
+ },
+ "stay_share_v31_labels": 0.6169452757064364,
+ "task": "M63",
+ "teacher_near_tie_gap_lt_0.01_collapsed_17": 0.006389815541601256,
+ "teacher_near_tie_gap_lt_1_collapsed_17": 0.6007867690345369,
+ "v31_vs_m3_label_changes": 6929
+}
