@@ -623,7 +623,10 @@ def cmd_mech(a):
     par, _ = torch_ppo.load_policy(str(parent_model(a.parent)), 'cpu')
     d = pathlib.Path(a.eval_dir)
     res, total = {}, 0
-    for s in MECH_SEEDS:
+    seeds = [int(x) for x in a.seeds.split(',')] if a.seeds else MECH_SEEDS
+    if len(seeds) != 1 or seeds[0] not in MECH_SEEDS:
+        sys.exit('one mechanism seed (42152-42159) per process: native Taisei is initialised once per process')
+    for s in seeds:
         tr = read_gz(d / f's3_{s}.trace.jsonl.gz')
         ob = read_gz(d / f's3_{s}.obs.jsonl.gz')
         n = len(tr)
@@ -800,23 +803,110 @@ def _maskoff_job(a, bud, name, model, sha, seed, d, deadline):
 
 
 def _mech_job(a, bud, name, p, cdir, deadline):
-    job = f'{name}_mech'
-    if time.time() > deadline:
-        bud.note({'job': job, 'candidate': name, 'skipped': 'report_only_wall_deadline'})
-        return
-    worst = len(MECH_SEEDS) * (S3_CAP + EP_SLACK)
-    if not bud.reserve(name, worst):
-        bud.note({'job': job, 'candidate': name, 'skipped': 'hard_stop'})
-        return
-    out = cdir / 'mechanism.json'
-    cmd = ME + ['mech', *_lib(a), '--parent', str(p), '--child', str(cdir / 'model.pt'), '--child-sha256',
-                sha256(cdir / 'model.pt'), '--eval-dir', str(cdir / 'eval_s3'), '--out', str(out)]
-    rc, wall = _run(cmd, str(cdir / 'mechanism.stderr.txt'), prio=2)
-    ok = rc == 0 and out.exists()
-    used = json.loads(out.read_text())['decisions_replayed'] if ok else worst
-    if ok:
-        (cdir / 'mechanism.stderr.txt').unlink()
-    bud.settle(name, worst, used, {'job': job, 'candidate': name, 'rc': rc, 'wall_s': wall, 'decisions': used})
+    """Mechanism replay, one process per seed (the first run's single-process version re-initialised native Taisei
+    per seed and crashed: rc -11 / -4; fixed after the run, report only), then merged into mechanism.json."""
+    model_sha = sha256(cdir / 'model.pt')
+
+    def one(s):
+        job = f'{name}_mech_{s}'
+        if time.time() > deadline:
+            bud.note({'job': job, 'candidate': name, 'skipped': 'report_only_wall_deadline'})
+            return
+        worst = S3_CAP + EP_SLACK
+        if not bud.reserve(name, worst):
+            bud.note({'job': job, 'candidate': name, 'skipped': 'hard_stop'})
+            return
+        out = cdir / 'mechanism' / f'mech_{s}.json'
+        out.parent.mkdir(exist_ok=True)
+        cmd = ME + ['mech', *_lib(a), '--parent', str(p), '--child', str(cdir / 'model.pt'), '--child-sha256',
+                    model_sha, '--eval-dir', str(cdir / 'eval_s3'), '--out', str(out), '--seeds', str(s)]
+        rc, wall = _run(cmd, str(out) + '.stderr.txt', prio=2)
+        ok = rc == 0 and out.exists()
+        used = json.loads(out.read_text())['decisions_replayed'] if ok else worst
+        if ok:
+            pathlib.Path(str(out) + '.stderr.txt').unlink()
+        bud.settle(name, worst, used, {'job': job, 'candidate': name, 'rc': rc, 'wall_s': wall, 'decisions': used})
+    with ThreadPoolExecutor(max_workers=len(MECH_SEEDS)) as ex:
+        list(ex.map(one, MECH_SEEDS))
+    parts = [cdir / 'mechanism' / f'mech_{s}.json' for s in MECH_SEEDS]
+    if all(q.exists() for q in parts):
+        js = [json.loads(q.read_text()) for q in parts]
+        (cdir / 'mechanism.json').write_text(json.dumps(
+            {'per_seed': {k: v for j in js for k, v in j['per_seed'].items()},
+             'decisions_replayed': sum(j['decisions_replayed'] for j in js)}, indent=1, sort_keys=True) + '\n')
+
+
+def cmd_resume_report(a):
+    """Resume after an infrastructure interruption (the session container was restarted during the report-only
+    phase of the run: every training and primary-evaluation job had finished). Jobs in flight at the interruption are
+    charged their reserved worst case; then the missing report-only jobs (mask-off, mechanism one process per seed,
+    cards) run under the preregistered rules (budget, report-only deadline = run start + 3.0 h), and finalize."""
+    global SLOTS
+    import calendar
+    out = pathlib.Path(a.out_dir)
+    SLOTS = Slots(a.nproc)
+    meta = json.loads((out / 'run_meta.json').read_text())
+    meta.setdefault('interruptions', []).append(
+        {'detected_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+         'what': 'session container restarted during the report-only phase; run parent and children killed',
+         'reserved_charged_as_used': dict(meta['reserved'])})
+    for k, v in meta['reserved'].items():
+        meta['charged'][k] = meta['charged'].get(k, 0) + v
+    meta['reserved'] = {}
+    bud = Budget(meta, out / 'run_meta.json')
+    bud._write()
+    t_start = calendar.timegm(time.strptime(meta['started_utc'], '%Y-%m-%dT%H:%M:%SZ'))
+    deadline = t_start + REPORT_ONLY_DEADLINE_S
+
+    def cand_jobs(p):
+        name, cdir = cand(p), out / cand(p)
+        if not ((cdir / 'model.pt').exists() and (cdir / 'eval_s3').exists()):
+            return
+        model, sha = cdir / 'model.pt', sha256(cdir / 'model.pt')
+        for q in [cdir / 'mechanism.stderr.txt'] + list((cdir / 'maskoff').glob('*.stderr.txt')):
+            q.unlink()
+        ts = [threading.Thread(target=_maskoff_job, args=(a, bud, name, model, sha, s, cdir / 'maskoff', deadline))
+              for s in MASKOFF_SEEDS if not (cdir / 'maskoff' / f'eval_{s}.report.jsonl.gz').exists()]
+        ts.append(threading.Thread(target=_mech_job, args=(a, bud, name, p, cdir, deadline)))
+        for t in ts:
+            t.start()
+        for t in ts:
+            t.join()
+        cd = cdir / 'card_sample'
+        if cd.exists():
+            shutil.rmtree(cd)
+        _card_jobs(a, bud, name, cdir, deadline)
+    ths = [threading.Thread(target=cand_jobs, args=(p,)) for p in PARENTS]
+    for t in ths:
+        t.start()
+    for t in ths:
+        t.join()
+    meta['finished_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    meta['wall_s'] = round(time.time() - t_start, 1)
+    meta['wall_s_note'] = 'run start to resume end, interruption included'
+    bud._write()
+    return finalize(out)
+
+
+def cmd_report_mech(a):
+    """Post-run report-only repair: rerun the mechanism replay per seed for every trained candidate, charging the
+    same budget ledger (run_meta.json), then finalize again. Never touches training or the primary evaluation."""
+    global SLOTS
+    out = pathlib.Path(a.out_dir)
+    SLOTS = Slots(a.nproc)
+    meta = json.loads((out / 'run_meta.json').read_text())
+    meta.setdefault('post_run_report_only', []).append(
+        {'what': 'mechanism replay rerun one process per seed (first attempt crashed: second native init in one '
+                 'process)', 'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())})
+    bud = Budget(meta, out / 'run_meta.json')
+    t0 = time.time()
+    for p in PARENTS:
+        cdir = out / cand(p)
+        if (cdir / 'model.pt').exists() and (cdir / 'eval_s3').exists():
+            _mech_job(a, bud, cand(p), p, cdir, t0 + 3600)
+    meta['post_run_report_only'][-1]['finished_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    bud._write()
+    return finalize(out)
 
 
 def rollout_flat(cdir):
@@ -1463,7 +1553,7 @@ def main(argv=None):
     def lib(s):
         s.add_argument('--library', required=True)
         s.add_argument('--resource-path')
-    for name in ('checks', 'run', 'rate'):
+    for name in ('checks', 'run', 'rate', 'report-mech', 'resume-report'):
         s = sub.add_parser(name); lib(s); s.add_argument('--out-dir', required=True)
         s.add_argument('--work-dir', required=True); s.add_argument('--nothreads-shim', required=True)
         s.add_argument('--nproc', type=int, default=2); s.add_argument('--rate-steps', type=int, default=5120)
@@ -1489,7 +1579,7 @@ def main(argv=None):
     s = sub.add_parser('mech'); lib(s)
     for k in ('--child', '--child-sha256', '--eval-dir', '--out'):
         s.add_argument(k, required=True)
-    s.add_argument('--parent', type=int, choices=PARENTS, required=True)
+    s.add_argument('--parent', type=int, choices=PARENTS, required=True); s.add_argument('--seeds', default='')
     s = sub.add_parser('card-label'); lib(s)
     for k in ('--replay', '--targets', '--out'):
         s.add_argument(k, required=True)
@@ -1497,7 +1587,7 @@ def main(argv=None):
     for name in ('recompute', 'finalize'):
         sub.add_parser(name).add_argument('evidence_dir')
     a = ap.parse_args(argv)
-    return {'checks': cmd_checks, 'run': cmd_run, 'rate': cmd_rate, 'rebuild': cmd_rebuild, 'phase': cmd_phase,
+    return {'checks': cmd_checks, 'run': cmd_run, 'rate': cmd_rate, 'report-mech': cmd_report_mech, 'resume-report': cmd_resume_report, 'rebuild': cmd_rebuild, 'phase': cmd_phase,
             'episode': cmd_episode, 'maskoff': cmd_maskoff, 'mech': cmd_mech, 'card-label': cmd_card_label,
             'finalize': lambda x: finalize(x.evidence_dir), 'recompute': cmd_recompute}[a.mode](a)
 

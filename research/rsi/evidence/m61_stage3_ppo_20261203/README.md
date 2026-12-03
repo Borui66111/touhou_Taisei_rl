@@ -97,3 +97,60 @@ All PASS (`checks/checks.json`, `checks/rate.json`); 521,357 decisions (checks 5
 
 Environment: library `bc817f30…` (build_rebuilt_sim.sh + shared SDL3 3.4.12), nothreads shim `a8e7beee…`, torch
 2.9.1+cu128 (CPU), Python 3.13.
+
+## Result — **H61 FALSIFIED** (arm mean S8 6,538.375 ≤ 6,638.1)
+
+Run 2026-12-03 06:43–09:24 SGT (2 cores, priority slot pool; 2.68 h of wall time including one interruption, under the
+3.5 h cap). Driver training / primary-evaluation code unchanged since the preregistration commit `b42859b3`. All 36
+training processes and all 96 primary episodes rc 0; nothing skipped.
+
+| Candidate | Stage 3 S8 child | parent (M54) | v3.1 | child > parent seeds (of 8) | S16 | Stage 1 clears (parent) | Stage 1 deaths (parent) |
+|---|---|---|---|---|---|---|---|
+| 48500 | 6,742.125 | 7,564.75 | 7,367.25 | 4 | 6,726.625 | 16 (16) | 7 (7) |
+| 48600 | 5,943.125 | 6,910.625 | 7,367.25 | 3 | 6,692.9375 | 15 (13) | 10 (20) |
+| 48700 | 6,929.875 | 5,438.875 | 7,367.25 | 5 | 6,681.4375 | 16 (14) | 7 (13) |
+| **arm** | **6,538.375** | 6,638.083 | | | 6,700.33 | 47 / 48 (43) | 24 (40) |
+
+- **Verdict by the preregistered rule:** arm mean S8 6,538.375 ≤ 6,638.1 → **FALSIFIED** (child > parent on 1/3
+  candidates; Stage 1 clears ≥ parent − 2 on all three; Bombs 0; fatal outward-wall 0 on all 96 primary episodes).
+- Stage 3 moved toward the middle: the best parent lost (−10.9%), the weakest parent gained (+27.4%), 48600 lost
+  (−14.0%). Per seed the children beat v3.1 on 4 / 3 / 3 of 8 seeds (report only).
+- **Stage 1 improved (report only, not a criterion):** clears 43 → 47 of 48, deaths 40 → 24.
+- vs M60 (not budget-matched, report only): S16 M61 6,726.6 / 6,692.9 / 6,681.4 vs M60 ORACLE 6,584.1 / 7,183.5 /
+  7,331.4; Stage 1 deaths M61 24 vs M60 ORACLE 31, CONTROL 50.
+
+**Report only (never used for the verdict):**
+- Learning curve (S on 42152–42155): after phase index 5 (6 PPO phases) 7,249.75 / 7,029.5 / 6,574.75 vs final
+  5,678.0 / 6,117.25 / 5,006.25 (parents 7,776.75 / 7,117.0 / 5,195.75): Stage 3 rose mid-run and fell over the last
+  6 phases on every candidate (4 seeds, one run each; not a tuning input).
+- Critic: EV before warm-up −0.33 / 0.31 / −0.12, end of warm-up 0.49 / 0.49 / 0.51, mean of the last 49 updates
+  0.60 / 0.55 / 0.57.
+- Gradient norms (pre-clip, mean per update): PG surrogate 2.54 / 2.66 / 2.48 vs aux CE 3.59 / 3.74 / 3.74; mean
+  clip factor ≈ 0.1 (the global clip of 0.5 binds on nearly every minibatch). Reward |share| (PPO phases): survival
+  0.38, stay 0.07–0.09, damage 0.08, shaping 0.04, death 0.02–0.03.
+- Mechanism (child's own Stage 3 eval states, 42152–42159): v3.1 agreement child 0.604 / 0.571 / 0.592 vs parent
+  0.462 / 0.449 / 0.481 on the same states; entropy child 0.90 / 0.90 / 0.81 vs parent 0.82 / 0.87 / 0.79;
+  KL(child ‖ parent) 0.92 / 0.89 / 0.85 nats. The children moved toward the teacher's labels and far from the
+  parents, but did not survive longer on Stage 3.
+- Mask-off Stage 1 (42152–42159, 10k): outward rate 0.0006 / 0.0005 / 0.0010, fatal outward 0.
+- Gate v2 (E2 shadow): FAIL on all three (unjustified stays, stay excess), as for earlier students; v3.1 label-shadow
+  stay / jitter in `result.json`.
+- DATASET_CARDs: 326,144 rollout states per candidate; oracle-fatal v3.1 label rate (M25_BESTOF_H120) Stage 3
+  2/49, 2/50, 3/50 and Stage 1 2/50, 1/50, 0/50. F2 distinct first-hit decisions 14 / 14 / 15 of 16.
+
+**Infrastructure failures (disclosed; report-only parts only):**
+1. The mechanism replay first ran all 8 seeds in one process and crashed on the second native Taisei init (rc −11 /
+   −4, all three candidates; charged 80,120 each). Fixed after the run (one process per seed, `mech --seeds`) and
+   rerun; the failed attempts stay in `run_meta.json` / `result.json` `failed_jobs`.
+2. The session container restarted at ≈ 09:05 SGT during the report-only phase (all training and primary episodes
+   had finished). `resume-report` charged the in-flight reservations as used (74,883 decisions), reran the missing
+   mask-off episodes (48600: 6), the mechanism replay and the cards under the preregistered budget and report-only
+   deadline (run start + 3.0 h), then finalized. Both additions are post-run, report-only modes; training, the
+   primary evaluation and the verdict code are unchanged.
+
+**Decisions:** run 3,380,277 (incl. the charged failures and interruption) + checks 521,357 = **3,901,634** (hard stop
+5,000,000; per candidate 1.12M / 1.15M / 1.11M ≤ 1.6M). SGT-day 2026-12-03 ≈ 7.25M + 3.90M ≈ 11.15M.
+`m61_stage3_ppo.py recompute` → result and cards reproduced, 0 manifest mismatches.
+
+**Next step (brief, fixed for FALSIFIED):** anchored PPO from the DAgger students does not move Stage 3 at this
+budget; record it as falsified. Stage 3 then needs a better teacher or new inputs (laser-motion TTI), not more rounds.

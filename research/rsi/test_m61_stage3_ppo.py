@@ -166,5 +166,11 @@ class Guards(unittest.TestCase):
                     '--report-out', 'x', '--seed', '42160'])
 
 
+@unittest.skipUnless(HAVE_TORCH and (EVID / 'result.json').exists(), 'needs numpy + torch and the committed result')
+class Recompute(unittest.TestCase):
+    def test_recompute_reproduces_result(self):
+        self.assertEqual(m.main(['recompute', str(EVID)]), 0)
+
+
 if __name__ == '__main__':
     unittest.main()
