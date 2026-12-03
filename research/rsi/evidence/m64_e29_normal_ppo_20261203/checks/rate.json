@@ -1,0 +1,40 @@
+{
+ "normal": {
+  "decisions": 5120,
+  "decisions_per_s": 122.49,
+  "process_wall_s": 44.2,
+  "rc": 0
+ },
+ "projection": {
+  "chain_s": 4275.631607115321,
+  "cpu_s": 11927.649096325109,
+  "cut_before_preregistration": [
+   "mechanism replay",
+   "mask-off"
+  ],
+  "inputs": {
+   "easy_episode_s": 35.38132138657933,
+   "eval_s_per_frame": 0.0028970114368107314,
+   "normal_episode_s": 31.883421494250108,
+   "normal_frames_assumed": 8804.5,
+   "normal_frames_source": "max mean_alive over M56 Normal policies",
+   "rates": {
+    "easy_dps": 238.14,
+    "normal_dps": 122.49
+   }
+  },
+  "limit_s": 12600,
+  "per_candidate_s": {
+   "card": 124.16291257243638,
+   "eval_easy_child": 566.1011421852693,
+   "eval_normal_child": 510.1347439080017,
+   "eval_normal_parent": 510.1347439080017,
+   "lc_normal": 127.53368597700043,
+   "train": 2137.8158035576603
+  },
+  "projected_wall_s": 5963.8245481625545,
+  "projected_wall_s_primary_only": 5586.2796503384,
+  "scale_vs_m63_easy_probe": 0.8634416729654826,
+  "within_limit": true
+ }
+}
