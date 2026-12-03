@@ -660,6 +660,69 @@ def cmd_run(a):
     return finalize(out)
 
 
+def cmd_resume(a):
+    """Resume after an infrastructure interruption (added after the preregistration; orchestration only, as M61's
+    resume-report): the session container restarted during the primary evaluation (all training finished). Jobs in
+    flight are charged their reserved worst case; their partial files are removed; then every missing primary
+    evaluation episode runs through the unchanged _eval_job (deterministic: a rerun is the episode it would have
+    been), then the report-only jobs under the original rules (deadline = original run start + 3.0 h), then finalize."""
+    import calendar
+    out = pathlib.Path(a.out_dir)
+    meta = json.loads((out / 'run_meta.json').read_text())
+    meta.setdefault('interruptions', []).append(
+        {'detected_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+         'what': 'session container restarted during the primary evaluation; run parent and children killed',
+         'reserved_charged_as_used': dict(meta['reserved'])})
+    for k, v in meta['reserved'].items():
+        meta['charged'][k] = meta['charged'].get(k, 0) + v
+    meta['reserved'] = {}
+    m61.SLOTS = m61.Slots(a.nproc)
+    bud = m61.Budget(meta, out / 'run_meta.json')
+    removed = []
+    for d in list(out.glob('e29_*/eval_s1*')) + list(out.glob('parents/*/eval_s1n')):
+        for q in d.glob('*.stderr.txt'):
+            stem = q.name[:-len('.stderr.txt')]
+            if not (d / f'{stem}.difficulty.json').exists():
+                for r in d.glob(stem + '.*'):
+                    removed.append(str(r.relative_to(out)))
+                    r.unlink()
+    meta['interruptions'][-1]['partial_files_removed'] = removed
+    bud._write()
+    t_start = calendar.timegm(time.strptime(meta['started_utc'], '%Y-%m-%dT%H:%M:%SZ'))
+
+    def missing(d):
+        return [s for s in EVAL_SEEDS if not (d / f's1_{s}.difficulty.json').exists()]
+    ts = []
+    for p in PARENTS:
+        name, cdir = cand(p), out / cand(p)
+        if (cdir / 'model.pt').exists() and len((cdir / 'phases.jsonl').read_text().splitlines()) == m61.N_PHASES:
+            model = cdir / 'model.pt'
+            sha = sha256(model)
+            for dd, sub in ((NORMAL, 'eval_s1n'), (EASY, 'eval_s1')):
+                ts += [threading.Thread(target=_eval_job, args=(a, bud, name, model, sha, dd, s, cdir / sub, 1))
+                       for s in missing(cdir / sub)]
+        pdir = out / 'parents' / f'e28r_{p}' / 'eval_s1n'
+        ts += [threading.Thread(target=_eval_job, args=(a, bud, f'parent_{p}', parent_model(p), parent_sha(p), NORMAL,
+                                                        s, pdir, 2)) for s in missing(pdir)]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    meta['primary_finished_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    bud._write()
+    deadline = t_start + REPORT_ONLY_DEADLINE_S
+    rs = [threading.Thread(target=_report_only, args=(a, bud, out, p, deadline)) for p in PARENTS]
+    for t in rs:
+        t.start()
+    for t in rs:
+        t.join()
+    meta['finished_utc'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
+    meta['wall_s'] = round(time.time() - t_start, 1)
+    meta['wall_s_note'] = 'run start to resume end, interruption included'
+    bud._write()
+    return finalize(out)
+
+
 # ------------------------------------------------------------------ aggregation
 def _episodes(d, seeds=EVAL_SEEDS, difficulty=None):
     import m54_stage3_curriculum as m54
@@ -1186,7 +1249,7 @@ def main(argv=None):
     def lib(s):
         s.add_argument('--library', required=True)
         s.add_argument('--resource-path')
-    for name in ('checks', 'run', 'rate'):
+    for name in ('checks', 'run', 'rate', 'resume'):
         s = sub.add_parser(name)
         lib(s)
         s.add_argument('--out-dir', required=True); s.add_argument('--work-dir', required=True)
@@ -1208,7 +1271,7 @@ def main(argv=None):
     for name in ('recompute', 'finalize'):
         sub.add_parser(name).add_argument('evidence_dir')
     a = ap.parse_args(argv)
-    return {'checks': cmd_checks, 'run': cmd_run, 'rate': cmd_rate, 'episode-d': cmd_episode_d,
+    return {'checks': cmd_checks, 'run': cmd_run, 'rate': cmd_rate, 'resume': cmd_resume, 'episode-d': cmd_episode_d,
             'card-label-d': cmd_card_label_d, 'recompute': cmd_recompute,
             'finalize': lambda x: finalize(x.evidence_dir)}[a.mode](a)
 

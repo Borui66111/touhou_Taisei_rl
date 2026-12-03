@@ -113,6 +113,53 @@ Python 3.13.
 **Budget plan:** checks 0.51M + training 3 × 326,144 ≈ 0.98M + primary evaluation (children Normal + Easy, parents
 Normal; expected ≈ 1.5M, worst 2.88M) + report-only (learning curve, cards; skipped at the hard stop) ≤ 4.0M.
 
-## Result
+## Result — **H64 FALSIFIED** (S_N ratio 0.931 ≤ 1.03)
 
-(after the run)
+`result.json` → `verdict_h64`; `m64_e29_normal_ppo.py recompute <this dir>` → result and cards reproduced, 0 manifest
+mismatches. Run 15:35–17:30 SGT (2 cores), including one infrastructure interruption (below).
+
+**Primary evaluation** (16 dev seeds each, 20k cap, wall mask on, deterministic, skills NONE; reported difficulty
+checked on every step of every episode):
+
+| Lineage | Parent Normal C_N / D_N / S_N | Child Normal C_N / D_N / S_N | Child Easy C_E / D_E (parent M63) |
+|---|---|---|---|
+| 48500 | 12 / 29 / 17,089.3 | **4 / 42 / 10,844.3** | 16 / 2 (16 / 9) |
+| 48600 | 7 / 36 / 12,676.9 | **10 / 33 / 15,491.6** | 16 / 4 (16 / 4) |
+| 48700 | 10 / 29 / 15,697.2 | **11 / 28 / 15,990.4** | 14 / 13 (16 / 6) |
+| Σ / arm mean | 29 / 94 / 15,154.5 | 25 / 103 / 14,108.7 | 46 / 19 (48 / 19) |
+
+- Arm mean S_N children / parents = 14,108.7 / 15,154.5 = **0.931** (≤ 1.03 → FALSIFIED); child > parent on 2/3
+  (48600 +22%, 48700 +1.9%, 48500 −36.5%); ΣC_N 25 < 29. Easy guard holds (ΣC_E 46 ≥ 46, ΣD_E 19 ≤ 30). Bombs 0,
+  fatal outward 0 in all 144 primary episodes.
+
+**Report only.**
+- **The parents were already far above the teacher on Normal:** E28r parents 29/48 clears, S_N 15,154 vs v3-m3 2/16,
+  46 deaths, S_N 9,521.75 (M56, recomputed from its committed reports). The Easy-trained anchored-PPO students
+  transfer zero-shot to Normal much better than the M56 students (E23/E22c ≤ 4/16).
+- **Death points:** no parent episode is hit inside the teacher's windows 3,240–3,260 or 4,580–4,600; children hit the
+  3,250 window in 2 / 0 / 5 of 16 episodes (48500 / 48600 / 48700) and never the 4,590 window. Parents' and children's
+  first hits cluster at ≈ 3,470–3,560 and ≈ 1,100–2,000 instead.
+- **Learning curve** (4 seeds 42152–42155, after phase index 5 = 3 Normal + 3 Easy phases): S_N 17,335.8 / 16,716.8 /
+  20,000 vs final 11,546.8 / 16,928.0 / 20,000 and parents 17,323.3 / 9,625.3 / 16,789.0 — 48500 was at parent level
+  mid-run and fell by the end (the M61 Stage 3 pattern); 4 seeds only.
+- **Training telemetry** (by difficulty): mean global clip factor 0.10–0.11 on both difficulties (binds on nearly every
+  minibatch, as M61/M63); PG-surrogate vs aux-CE pre-clip grad norm ≈ 2.4–2.7 vs 3.4–3.7; aux accuracy 0.69–0.70
+  (Normal) / 0.68–0.69 (Easy); sampled rollout actions equal the v3-m3 label on 48–49% of Normal and 57–59% of Easy
+  states; training-rollout deaths on Normal 22 / 46 / 17 (in 20 / 22 / 18 episodes).
+- **DATASET_CARDs** (`e29_s1nppo_of_<p>/DATASET_CARD.json`): oracle-fatal v3-m3 labels Normal 2/49, 1/49, 1/50, Easy
+  0/48, 0/43, 2/49. For 48600, 3 card label jobs (6 Easy states) were skipped at the 4.0M hard stop (sample 93 of 100;
+  report only, disclosed in `skipped_jobs`).
+
+**Infrastructure failure (disclosed; primary evaluation unaffected):** the session container restarted ≈ 16:51 SGT
+during the primary evaluation (all training finished; 48700 Normal 8/16 and Easy 0/16 and the parents' Normal 0/48
+pending). A `resume` mode was added to the wrapper after the preregistration (orchestration only, like M61's
+`resume-report`): it charged the in-flight reservations as used (40,030), removed the two killed episodes' partial
+files (stderr only), ran every missing primary episode through the unchanged `_eval_job` / episode child (deterministic
+evaluation), then the report-only jobs under the original rules, then finalize. Training, evaluation and verdict code
+are unchanged since the preregistration commit.
+
+**Decisions: 3,990,626** (checks 510,730 + run 3,479,896: children 979,395 / 949,041 / 1,043,555 ≤ 1.3M each, parents'
+Normal 178,687 / 153,189 / 176,029; hard stop 4.0M). Every process < 2 h; one native init per process.
+
+**Next by the brief's fixed FALSIFIED branch:** no further Normal PPO until M65 gives a better teacher. Not a verified
+improvement (G1 clock unchanged).
