@@ -1,0 +1,66 @@
+{
+  "dataset": "M62 oracle safe-set labels at k = 1/15/60 decisions before each v3-m3 Stage 1 Normal hit (M56 committed teacher episodes), + report-only Bomb-rescue outcomes in trapped k = 1/15 states",
+  "decisions": {
+    "bomb_frames": 0,
+    "oracle_frames": 284261,
+    "replay": 128758,
+    "total": 413019
+  },
+  "empty_safe_sets": 0,
+  "environment": "Stage 1, difficulty 2 (Normal), Reimu A, practice off, 20k cap, skill NONE (replay)",
+  "episodes": 16,
+  "executed_action_histogram": {
+    "0": 68,
+    "10": 13,
+    "11": 5,
+    "12": 31,
+    "13": 3,
+    "14": 1,
+    "15": 1,
+    "16": 14,
+    "17": 2
+  },
+  "executed_stay_share": 0.4928,
+  "game_seeds": {
+    "dev_replayed_only": [
+      42152,
+      42153,
+      42154,
+      42155,
+      42156,
+      42157,
+      42158,
+      42159,
+      42160,
+      42161,
+      42162,
+      42163,
+      42164,
+      42165,
+      42166,
+      42167
+    ],
+    "sealed": "none",
+    "training": []
+  },
+  "hits": 46,
+  "known_defects": [
+    "Safe sets are witnessed by one continuation policy (v3-m3) only: a lower bound on true safe sets; p_trap is an upper bound.",
+    "Actions are held constant for 8 frames before the continuation (M16/M25 action model).",
+    "Skill NONE in the safe-set oracle (Bomb only in the report-only rescue fork).",
+    "Bomb-rescue: one Bomb press on the first frame, v3-m3 movement throughout; no other Bomb timing."
+  ],
+  "near_tie_share": "n/a (labels are simulator outcomes, not teacher scores)",
+  "oracle": "M25 best-of path, hold 8 + H 120, alive_drop; continuation set {v3-m3} only",
+  "oracle_fatal_executed_action_rate": 0.8696,
+  "pre_death_note": "by construction every state is 1, 15 or 60 decisions before a hit",
+  "pre_death_share": 1.0,
+  "purpose": "measurement only (death anatomy); not a training dataset",
+  "source_episodes": "research/rsi/evidence/m56_normal_gate_20261201/eval/v3m3/eval_<seed>.trace.jsonl.gz",
+  "source_policies": {
+    "v3m3": {
+      "planner": "v3-m3: first argmax of risk_aware_scores_geom(obs, m36.raw_enemy_bullets, margin 3), unmasked (M37 / M56)"
+    }
+  },
+  "states": 138
+}
