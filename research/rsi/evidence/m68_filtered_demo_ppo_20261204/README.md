@@ -108,3 +108,47 @@ the number of states removed by each filter rule (`cp1b/filtered_buffer.json`).
 - **Decisions:** CP1b 870,681 (re-record 588,302 + card 250,051 + smoke 32,328) ≤ 1.0M; + rebuild 450,000 (CP2
   budget); checks 16,550. Wall 53.4 min (2 cores). Library `452bac29…` (validate_rebuilt_sim PASS), shim `a8e7beee…`,
   torch 2.9.1+cu128 CPU, Python 3.13.
+
+## CP2 result (run 1, 2026-12-04 10:05–12:15 UTC; ledger "M68 CP2") — **FAIL**
+
+Both arms × 3 lineages trained phase indices 0–5 (36/36 processes rc 0, difficulty [1]/[2] every phase, 0 failed /
+0 skipped jobs); validation of the 6 phase-5 children and the 3 parents on Stage 3 Easy 96200–96203 (10k) and Stage 1
+Normal 96300–96303 (20k), deterministic, mask on (72/72 episodes; Bombs 0, fatal outward 0, difficulty checked).
+
+| model | S3 val mean S (4 seeds) | Normal val clears / deaths | val score |
+|---|---|---|---|
+| parent 48500 | 7,647.00 | 4 / 3 | 11,647.00 |
+| CONTROL 48500 | 6,178.75 | 4 / 6 | 10,178.75 |
+| **ARM 48500** | **3,710.75** | 2 / 9 | 5,710.75 |
+| parent 48600 | 7,497.25 | 1 / 9 | 8,497.25 |
+| CONTROL 48600 | 8,198.25 | 1 / 11 | 9,198.25 |
+| ARM 48600 | 6,977.50 | 0 / 12 | 6,977.50 |
+| parent 48700 | 6,237.00 | 4 / 5 | 10,237.00 |
+| CONTROL 48700 | 8,309.50 | 4 / 4 | 12,309.50 |
+| ARM 48700 | 6,167.75 | 4 / 5 | 10,167.75 |
+
+**CP2 gate (= M67 CP2, preregistered):** ARM arm-mean val score 7,618.67 vs CONTROL 10,562.17 → ratio **0.721**
+(needs ≥ 1.03); ARM Normal val clears **6 vs CONTROL 9** (needs ≥ 11) → signal FAIL; collapse check: **ARM 48500**
+S3 3,710.75 < 0.80 × parent 7,647.00 = 6,117.6 → **collapsed** (all other children ≥ 0.80 × parent). **CP2 FAIL.**
+
+Report only: ARM below CONTROL on all 3 lineages (val score, Stage 3 val S; Normal clears 2/0/4 vs 4/1/4). CONTROL
+vs parents on Stage 3 val: 0.81 / 1.09 / 1.33. ARM demo starts per phase (0–5): 48500 4/2/5/5/0/1, 48600 6/0/0/2/3/3,
+48700 7/2/0/0/1/0; prefix decisions 100,114 / 87,556 / 44,516 (232,186 in total, charged); each ARM aux minibatch
+32 + 32 (demo rows from the 437,515-row filtered view). Throughput: CONTROL S3 82–95 / Normal 165–189 decisions/s,
+ARM S3 52–98 / Normal 101–187 (prefix included in wall).
+
+**Decisions:** CP2 2,374,439 (aux rebuild 450,000 + training 1,285,882 incl. prefixes 232,186 + validation 638,557)
+≤ 3.5M. M68 so far 3,261,670 (checks 16,550 + CP1b 870,681 + CP2 2,374,439) of 8.5M. Whole native run 09:11–12:15
+UTC = 3.06 h (≤ 3.5 h; CP2 2.15 h). Driver unchanged since the preregistration (2b1c1d60).
+
+**Resumable state:** per candidate `cp2_model_phase5.pt` (torch_ppo checkpoint: model + Adam state) +
+`cp2_state_phase5.json` (model sha256, next episode index), `phases.jsonl`, `train.jsonl`, step logs (`steps/`, with
+digests), labels, `demo_starts/`, `aux_mix/`, `m68_filter/`, difficulty and torch-seed logs, `val_phase5/`;
+parents' validation in `parent_<p>/val/`. Phase aux buffers (work dir) are rebuilt by replaying the committed step logs
++ demo-start logs if the task continues.
+
+**By G6 / the brief:** a checkpoint miss with a declining signal (ARM 0.72 × CONTROL, one lineage collapsed) → the
+supervisor reviews; the brief's fallback after a failed/stopped M68 is v4 relabel at student hits (k ≤ 60).
+
+`python3 research/rsi/m68_filtered_demo_ppo.py recompute research/rsi/evidence/m68_filtered_demo_ppo_20261204` →
+`filter_reproduced, cp1b_reproduced (pass), cp2_reproduced (pass false)`, 0 manifest mismatches.
