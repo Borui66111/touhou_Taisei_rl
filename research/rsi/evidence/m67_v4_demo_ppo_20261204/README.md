@@ -117,3 +117,52 @@ student input.
 
 Environment: library `163146f5…2c61` (build_rebuilt_sim.sh + shared SDL3 3.4.12; validate_rebuilt_sim PASS), shim
 `a8e7beee…c546`, torch 2.9.1+cu128 CPU, Python 3.13.
+
+## CP1 result (run 1, 2026-12-04; ledger T-20261128-205, kind measurement)
+
+**CP1: FAIL on one of the five preregistered thresholds** — v4 deaths per Stage 3 demo episode **1.95** (39 deaths
+in 20 episodes; threshold ≤ 0.25). All other thresholds pass:
+
+| Threshold | Result | Pass |
+|---|---|---|
+| replay pass ≥ 38/40 demos | **40/40** (every demo's from-scratch replay reproduced every post state + report; recorded actions = committed; 0 TSKILL3 cache misses) | yes |
+| v4 deaths ≤ 0.25 per demo episode, each stage | Stage 1 Normal **0.00** (0 deaths / 20); Stage 3 Easy **1.95** (39 / 20) | **no** (Stage 3) |
+| Stage 3 demo mean alive ≥ 10,000 frames | **17,296.5** | yes |
+| demo-prefix check 20/20 | **20/20** (10 Stage 3 starts 318–9,378, 10 Normal starts 1,196–11,176; every prefix post state = the demo replay trace; start-state features + wall mask = the buffer row; logical frame as expected) | yes |
+| smoke twice identical, both arms | CONTROL and ARM: step logs, train logs, final model sha, (ARM) demo-start logs and aux-mix telemetry identical A vs B; reported difficulty [[1], [2]], stage ids [[3], [1]], torch seeds 7,850,000 / 7,850,001, critic-only updates 2, Adam fresh → restored, 0 TSKILL3 cache misses; ARM: forced demo start exercised in both processes, 32 demo states per aux minibatch, pre-step states checked = steps + prefix decisions | yes |
+
+**Report only (not criteria):**
+- **v4 clears Stage 3 Easy on 14/20 training seeds at the 20k cap** (0 truncated; the 6 others end in game over) —
+  the first Stage 3 clears by any agent in this project (privileged teacher; not a verified improvement). Stage 1
+  Normal: 20/20 clears, 0 deaths (M65 dev: 16/16).
+- Where the Stage 3 deaths are: 33 of 39 come after decision 10,000 (a recurring trap at decisions ≈ 13,800–14,600,
+  late boss); **within the first 10,000 decisions (the training / evaluation window) 6 deaths in 20 episodes (0.30
+  per episode), 14/20 episodes deathless**. Per-seed death decisions: `cp1/cp1.json` → `report_only.death_decisions`.
+- Search: 369 hits seen, 34 accepted (trapped at k = 15/30/60), 6 Stage 3 episodes hit the per-episode search
+  ceiling (140k) late and finished with the base planner; Bombs 0; difficulty [1] / [2] on every replayed step.
+- Demo buffer: 588,302 states (Stage 3 348,621; Normal 239,681); stay share (actions 0 + 9) 0.675; 1,116 labels
+  (0.19%) invalid under the wall mask (excluded from the aux CE by the e17 rule); sha256 in `demo_buffer.json`.
+- DATASET_CARD oracle-fatal rate of the v4 labels (M25_BESTOF_H120 lazy query, 5 demos × 10 states per stage):
+  Stage 3 **6/50 = 0.12**, Normal **3/49 = 0.06** (one Normal state with an empty safe set).
+
+**Decisions:** CP1 run **3,765,651** charged (demos 3,300,408; M54 rebuild of the smoke parent 150,000; prefix
+check 102,951; smoke 67,900 incl. 27,592 reserved-and-charged for 4 smoke processes that exited at argument parsing
+(see below); card 144,392) + checks before the preregistration 113,305 → **3,878,956 ≤ 4.0M**. Wall: 06:44–08:05 UTC
+(14:44–16:05 SGT, ≈ 1.35 h, 2 cores; every process < 10 min). SGT-day 2026-12-04 ≈ 3.08M + 3.88M ≈ 6.96M.
+
+**Infrastructure failure (disclosed; orchestration only):** in the first CP1 pass the orchestrator had not called
+`apply()`, so `m61._phase_cmd` launched `m61_stage3_ppo.py` itself for the 4 smoke processes, which refused the
+wrapper's `--arm` argument (rc 2 at argument parsing, no native process, 0 decisions; their reserved worst case
+27,592 stays charged). Fixed (`cmd_cp1` calls `apply()`; new `cp1-smoke` mode re-runs only step 4 with the same
+`smoke_chain` / `smoke_compare` code and budget file, then `cp1_finalize`). Demos, buffer, prefix check and card
+were untouched. A report-only `death_decisions` block was added to `cp1_finalize` after the run (no criterion uses it).
+
+**Resumable state for CP2:** committed v4 action sequences + replay traces (`demos/`), per-demo feature sha256
+(`demos/*/<seed>.features.json`), `demo_buffer.json` (order, offsets, sha256 of X / M / Y); the work-dir buffer is
+rebuilt in run 2 by re-running the `demo-replay` child on the committed actions and checked against these sha256.
+
+**By G6 / the brief:** a CP1 miss → the supervisor reviews (first miss; brief fallback: stop and re-plan, e.g. v4 as a
+relabeller only). Every other CP1 component is in place for CP2 if the supervisor continues.
+
+`python3 research/rsi/m67_v4_demo_ppo.py recompute-cp1 research/rsi/evidence/m67_v4_demo_ppo_20261204` →
+`cp1_reproduced: true, card_reproduced: true`, 0 manifest mismatches.

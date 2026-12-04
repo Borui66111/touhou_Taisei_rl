@@ -209,6 +209,21 @@ class Card(unittest.TestCase):
             self.assertTrue(all(av[(ph, s)][k] for k in ks))
 
 
+@unittest.skipUnless((m.OUT_DIR / 'cp1' / 'cp1.json').exists(), 'CP1 not committed yet')
+class CommittedCP1(unittest.TestCase):
+    def test_cp1_verdict_reproduces_from_committed_files(self):
+        out = m.OUT_DIR
+        com = json.loads((out / 'cp1' / 'cp1.json').read_text())
+        recs = {ph: [m._demo_record(out, ph, s) for s in m.DEMO_SEEDS[ph]] for ph in m.DEMO_SEEDS}
+        again = m.cp1_pass(recs, json.loads((out / 'cp1' / 'prefix_check.json').read_text())['rows'],
+                           json.loads((out / 'cp1' / 'smoke.json').read_text()))
+        self.assertEqual(json.loads(json.dumps(again)), com['cp1'])
+        buf = json.loads((out / 'demo_buffer.json').read_text())
+        self.assertEqual([(d['phase'], d['seed']) for d in buf['demos']],
+                         [('s3e20', s) for s in m.DEMO_SEEDS['s3e20']] + [('s1n', s) for s in m.DEMO_SEEDS['s1n']])
+        self.assertEqual(buf['states'], sum(d['n'] for d in buf['demos']))
+
+
 @unittest.skipUnless(HAVE_NP_TORCH, 'numpy / torch')
 class MixedAux(unittest.TestCase):
     def test_half_and_half_and_deterministic(self):

@@ -1179,6 +1179,7 @@ def cmd_checks(a):
 def cmd_cp1(a):
     if not preregistered():
         sys.exit('CP1 needs the M67 preregistration in the ledger')
+    apply()                                    # m61.ME -> this file (the smoke's phase children)
     from concurrent.futures import ThreadPoolExecutor
     out, work = pathlib.Path(a.out_dir), pathlib.Path(a.work_dir)
     (out / 'cp1').mkdir(parents=True, exist_ok=True)
@@ -1237,6 +1238,46 @@ def cmd_cp1(a):
     meta['wall_s'] = round(time.time() - t0, 1)
     _write_json(out / 'cp1' / 'run_meta.json', meta)
     _write_json(out / 'cp1' / 'prefix_check.json', {'rows': prefix_rows})
+    _write_json(out / 'cp1' / 'smoke.json', smoke)
+    return cp1_finalize(out)
+
+
+def death_decisions(out, ph, seed):
+    """Decision indices whose post state has more deaths than the pre state (replay trace; report only)."""
+    t = read_gz(pathlib.Path(out) / 'demos' / ph / f'{seed}.replay_trace.jsonl.gz')
+    prev, outl = 0, []
+    for i, r in enumerate(t):
+        if int(r[4]) > prev:
+            outl.append(i)
+        prev = int(r[4])
+    return outl
+
+
+def cmd_cp1_smoke(a):
+    """Infrastructure re-run of CP1 step (4) only (added after the first CP1 pass): there the orchestrator had not
+    called apply(), so m61._phase_cmd launched m61_stage3_ppo.py itself, which refused the wrapper's --arm argument
+    at argument parsing (rc 2, no native process, 0 decisions; the 4 processes were charged their reserved worst
+    case). Same smoke_chain / smoke_compare code, same budget file and hard stop; then cp1_finalize."""
+    if not preregistered():
+        sys.exit('CP1 needs the M67 preregistration in the ledger')
+    apply()
+    from concurrent.futures import ThreadPoolExecutor
+    out = pathlib.Path(a.out_dir)
+    bud = Budget(out / 'cp1' / 'budget.json', 0, CP1_HARD_STOP)
+    meta = json.loads((out / 'cp1' / 'run_meta.json').read_text())
+    t0 = time.time()
+    okp, _ = m61.rebuild_ok(a.work_dir, SMOKE_PARENT)
+    if not okp or not (pathlib.Path(a.work_dir) / 'demo_buffer.X.npy').exists():
+        sys.exit('smoke prerequisites missing')
+    keys = [(arm, tag) for arm in ARMS for tag in ('A', 'B')]
+    with ThreadPoolExecutor(a.nproc) as ex:
+        runs = dict(zip(keys, ex.map(lambda x: smoke_chain(a, bud, *x), keys)))
+    smoke = {arm: dict(smoke_compare(a, arm), runs={t: runs[(arm, t)] for t in ('A', 'B')}) for arm in ARMS}
+    meta.setdefault('reruns', []).append({
+        'what': 'CP1 step 4 (smoke) re-run: first pass exited at argument parsing (m61.ME not patched in the '
+                'orchestrator; rc 2, 0 native decisions, reserved worst case charged)',
+        'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime(t0)), 'wall_s': round(time.time() - t0, 1)})
+    _write_json(out / 'cp1' / 'run_meta.json', meta)
     _write_json(out / 'cp1' / 'smoke.json', smoke)
     return cp1_finalize(out)
 
@@ -1313,6 +1354,16 @@ def cp1_finalize(out):
         'search_stops': {ph: sum(1 for r in v if r['search_stop']) for ph, v in passed.items()},
         'difficulty_values_ok': all(r['difficulty_values'] == [DEMO_PHASES[ph]['difficulty']]
                                     for ph, v in passed.items() for r in v)}
+    res['report_only']['death_decisions'] = {
+        ph: {str(r['seed']): death_decisions(out, ph, r['seed']) for r in v} for ph, v in passed.items()}
+    res['report_only']['deaths_within_first_10000_decisions'] = {
+        ph: sum(sum(1 for k in d if k < 10_000) for d in res['report_only']['death_decisions'][ph].values())
+        for ph in passed}
+    res['report_only']['episodes_deathless_within_first_10000'] = {
+        ph: sum(1 for d in res['report_only']['death_decisions'][ph].values() if not any(k < 10_000 for k in d))
+        for ph in passed}
+    res['report_only']['note_window'] = ('Stage 3 trains and evaluates at a 10k cap; the CP1 deaths criterion counts '
+                                         'the whole 20k demo episode (preregistered).')
     res['decisions_total'] = bud['checks_decisions'] + sum(bud['charged'].values())
     res['decisions_by_kind'] = {k: sum(v for kk, v in bud['charged'].items() if kk.startswith(k))
                                 for k in ('demo_', 'rebuild_', 'prefix_', 'smoke_', 'card_')}
@@ -1371,7 +1422,7 @@ def main(argv=None):
     def lib(s):
         s.add_argument('--library', required=True)
         s.add_argument('--resource-path', required=True)
-    for name in ('scan', 'checks', 'cp1'):
+    for name in ('scan', 'checks', 'cp1', 'cp1-smoke'):
         s = sub.add_parser(name)
         lib(s)
         s.add_argument('--out-dir', default=str(OUT_DIR))
@@ -1404,7 +1455,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.mode in ('prefix-check',):
         apply()
-    return {'scan': cmd_scan, 'checks': cmd_checks, 'cp1': cmd_cp1, 'demo-episode': cmd_demo_episode, 'demo-replay': cmd_demo_replay,
+    return {'scan': cmd_scan, 'checks': cmd_checks, 'cp1': cmd_cp1, 'cp1-smoke': cmd_cp1_smoke, 'demo-episode': cmd_demo_episode, 'demo-replay': cmd_demo_replay,
             'prefix-check': cmd_prefix_check, 'card-label': cmd_card_label,
             'cp1-finalize': lambda x: cp1_finalize(x.evidence_dir), 'recompute-cp1': cmd_recompute_cp1}[a.mode](a)
 
