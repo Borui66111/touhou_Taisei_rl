@@ -1,0 +1,66 @@
+{
+  "dataset": "M65 teacher v4 demonstrations: final action sequences (re-simulatable) of the v4 teacher (base planner + oracle hit-backtracking) on Stage 1 Normal (16 dev seeds) and Stage 3 Easy (8 + report-only dev seeds), with per-decision post states of the from-scratch replay",
+  "decisions": 1657118,
+  "environment": "Stage 1 Normal (difficulty 2) 20k cap; Stage 3 Easy (difficulty 1) 10k cap; Reimu A, practice off, skill NONE; difficulty checked every step",
+  "files": "<phase>/<seed>.actions.jsonl.gz (actions), .replay_trace.jsonl.gz ([logical_frame, x, y, alive, deaths, action, invulnerable_pre] per decision), .report.jsonl.gz, .v4.json (search log), .replay_check.json",
+  "game_seeds": {
+    "check": [
+      95000,
+      95001
+    ],
+    "dev_gate": [
+      42152,
+      42153,
+      42154,
+      42155,
+      42156,
+      42157,
+      42158,
+      42159,
+      42160,
+      42161,
+      42162,
+      42163,
+      42164,
+      42165,
+      42166,
+      42167
+    ],
+    "sealed": "none",
+    "stage3_gate": [
+      42152,
+      42153,
+      42154,
+      42155,
+      42156,
+      42157,
+      42158,
+      42159
+    ],
+    "stage3_report_only": [
+      42160,
+      42161,
+      42162,
+      42163,
+      42164,
+      42165,
+      42166,
+      42167
+    ],
+    "training": []
+  },
+  "known_defects": [
+    "Privileged: uses simulator forks (future information); not a deployable policy.",
+    "Safe sets witnessed by one continuation (the base planner): lower bound on true safe sets.",
+    "Backtracking only at hits (k = 15 / 30 / 60); no Bomb; cap 60 backtracks and a per-episode search ceiling.",
+    "Gate seeds are the dev seeds 42152-42167: demonstrations on them must not be used to evaluate a student trained on them."
+  ],
+  "label_semantics": "executed movement action 0..17 of v4 at every decision of the final line of play",
+  "near_tie_share": "n/a",
+  "pre_death_share": "see v4.json events; backtracked windows replace the base planner action for 8 frames",
+  "purpose": "capability gate of a privileged teacher; label / demonstration source for a later student task",
+  "source_policies": {
+    "v4_s1n": "v3-m3 base (first argmax risk_aware_scores_geom, margin 3) + backtracking",
+    "v4_s3e": "v3.1 base (fd_nomove) + backtracking"
+  }
+}

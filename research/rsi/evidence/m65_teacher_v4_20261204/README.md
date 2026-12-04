@@ -65,3 +65,43 @@ Environment: library `libtaisei_sim.so` sha256 1325f6bd… (`build_rebuilt_sim.s
 `validate_rebuilt_sim` PASS), nothreads shim a8e7beee… (`oracle_nothreads.c`), torch 2.9.1+cu128 CPU, Python 3.13.
 Driver sha256 93ccb7d1… (m65_teacher_v4.py); reused unchanged: m25 cd3d83d5…, m56 7cfff759…, m49 a7d556a1…,
 m36 5f3513cb…, risk_aware_teacher 14caa1f7….
+
+## Result (ledger T-20261128-202) — **Normal SUPPORTED, Stage 3 SUPPORTED** (both by the preregistered rule)
+
+Run 13:34–13:47 SGT (2 cores; `jobs.json`), driver unchanged since the preregistration commit be40e4ee. All 32
+episodes rc 0; **every episode reproduced by the from-scratch replay** (all post states + report), difficulty
+[2] / [1] on every step, Bombs 0 and Bomb attempts 0 everywhere. `m65_teacher_v4.py recompute` → result and
+DATASET_CARD reproduced, 0 manifest mismatches.
+
+| Component | v4 (this run) | Base planner (reference) | Rule | Verdict |
+|---|---|---|---|---|
+| Stage 1 Normal, dev 42152–42167, 20k | **16/16 clears, 0 deaths** (clear-as-cap 20,000) | v3-m3 2/16, 46 deaths (M56) | SUPPORTED ≥ 12/16 | **SUPPORTED** |
+| Stage 3 Easy, 42152–42159, 10k | **S8 10,000** (8/8 truncated at the cap alive, 0 deaths, 0 clears) | v3.1 7,367.25, all game over (M49) | SUPPORTED S8 ≥ 8,840 | **SUPPORTED** |
+
+Report only:
+- **Search:** 103 hits seen over the 24 gate episodes, **103 avoided, 0 accepted (trapped)**; resolved at k = 15: 99,
+  k = 30: 1, k = 60: 3; 0 episodes at the 60-backtrack cap; 3 Normal episodes (42154, 42156, 42162) reached the
+  search ceiling late and finished with the base planner (still cleared, 0 deaths). Mean wall ≈ 4.7 s per hit.
+  Normal: 60 hits, of which 16 at M62's first death window (3,240–3,260) and 7 at the second (4,580–4,600) — the
+  planner's fixed death points are the ones backtracking removes. Stage 3 safe-set size at the resolving k:
+  median 5 of 18 (min 1).
+- **Stage 3 42160–42167 (report-only, all 8 run):** mean S 10,000 (8/8 truncated); one accepted (trapped) hit on
+  42162 (1 death, 9,929 alive frames), all other hits avoided.
+- **Ceiling caveat:** on Stage 3 the 10k cap binds on every episode, so S8 = 10,000 is a floor of v4's ability
+  (no Stage 3 clear can be observed at this cap); the clear criterion was not reachable.
+- Stage 1 Easy v4: cut before the preregistration (projected > 0.3M).
+
+**Decisions 1,898,176** (checks 241,058 + run 1,657,118: Normal 16 × 41–59k, Stage 3 gate 8 × 48–65k, report-only
+8 × 39–59k; every episode incl. its replay; hard stop 3.0M). Every process < 2 min. SGT-day 2026-12-04 ≈ 1.18M +
+1.90M ≈ 3.08M.
+
+Files: `s1n/<seed>.*` and `s3e/<seed>.*` — `.actions.jsonl.gz` (final v4 action sequence = re-simulatable
+demonstration), `.replay_trace.jsonl.gz` (compact per-decision trace of the replay), `.report.jsonl.gz` (counted
+report), `.replay_check.json`, `.v4.json` (search log: every hit, every k tried, safe sets, chosen action, costs),
+`.views.jsonl.gz` (driver post states), `.m56obs/.m56meta` (difficulty observer); `result.json`;
+`DATASET_CARD.json`; `SHA256SUMS`.
+
+**Not a verified improvement by itself** (privileged teacher, per the brief). By the brief's rule both components
+SUPPORTED → G6 LONG candidate: v4 labels / demonstrations for the students on Stage 1 Normal and Stage 3.
+Note for that task: these demonstrations are on the dev seeds 42152–42167 — a student trained on them must be
+evaluated on other seeds (e.g. a fresh block), or v4 must be re-run on training seeds.
