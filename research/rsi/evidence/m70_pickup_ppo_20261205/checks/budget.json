@@ -1,0 +1,197 @@
+{
+ "charged": {
+  "check_parent_48500_s1_96650": 3000,
+  "rebuild_48500_it0": 25000,
+  "rebuild_48500_it1": 25000,
+  "rebuild_48500_it2": 25000,
+  "rebuild_48500_it3": 25000,
+  "rebuild_48500_it4": 25000,
+  "rebuild_48500_it5": 25000,
+  "rebuild_48600_it0": 25000,
+  "rebuild_48600_it1": 25000,
+  "rebuild_48600_it2": 25000,
+  "rebuild_48600_it3": 25000,
+  "rebuild_48600_it4": 25000,
+  "rebuild_48600_it5": 25000,
+  "rebuild_48700_it0": 25000,
+  "rebuild_48700_it1": 25000,
+  "rebuild_48700_it2": 25000,
+  "rebuild_48700_it3": 25000,
+  "rebuild_48700_it4": 25000,
+  "rebuild_48700_it5": 25000,
+  "replay_check_parent_48500_s1_96650": 3000,
+  "replay_check_parent_48500_s1_96650_rerun": 3000,
+  "smoke_ctrl_A_p0": 2048,
+  "smoke_ctrl_A_p1": 2048,
+  "smoke_pick_A_p0": 2048,
+  "smoke_pick_A_p1": 2048,
+  "smoke_pick_B_p0": 2048,
+  "smoke_pick_B_p1": 2048
+ },
+ "checks_decisions": 0,
+ "jobs": [
+  {
+   "decisions": 25000,
+   "job": "rebuild_48500_it1",
+   "rc": 0,
+   "wall_s": 75.8
+  },
+  {
+   "frames": 3000,
+   "job": "check_parent_48500_s1_96650",
+   "rc": 0,
+   "wall_s": 9.2
+  },
+  {
+   "decisions": 25000,
+   "job": "rebuild_48500_it2",
+   "rc": 0,
+   "wall_s": 237.0
+  },
+  {
+   "decisions": 3000,
+   "job": "replay_check_parent_48500_s1_96650",
+   "rc": 1,
+   "wall_s": 1.2
+  },
+  {
+   "decisions": 25000,
+   "job": "rebuild_48500_it0",
+   "rc": 0,
+   "wall_s": 216.3
+  },
+  {
+   "decisions": 25000,
+   "job": "rebuild_48500_it3",
+   "rc": 0,
+   "wall_s": 71.3
+  },
+  {
+   "decisions": 25000,
+   "job": "rebuild_48500_it5",
+   "rc": 0,
+   "wall_s": 71.8
+  },
+  {
+   "decisions": 25000,
+   "job": "rebuild_48500_it4",
+   "rc": 0,
+   "wall_s": 232.4
+  },
+  {
+   "decisions": 25000,
+   "job": "rebuild_48600_it1",
+   "rc": 0,
+   "wall_s": 70.7
+  },
+  {
+   "decisions": 25000,
+   "job": "rebuild_48600_it0",
+   "rc": 0,
+   "wall_s": 234.9
+  },
+  {
+   "decisions": 25000,
+   "job": "rebuild_48600_it3",
+   "rc": 0,
+   "wall_s": 72.4
+  },
+  {
+   "decisions": 25000,
+   "job": "rebuild_48600_it2",
+   "rc": 0,
+   "wall_s": 226.2
+  },
+  {
+   "decisions": 25000,
+   "job": "rebuild_48600_it5",
+   "rc": 0,
+   "wall_s": 68.4
+  },
+  {
+   "decisions": 25000,
+   "job": "rebuild_48600_it4",
+   "rc": 0,
+   "wall_s": 222.9
+  },
+  {
+   "decisions": 25000,
+   "job": "rebuild_48700_it1",
+   "rc": 0,
+   "wall_s": 71.4
+  },
+  {
+   "decisions": 25000,
+   "job": "rebuild_48700_it0",
+   "rc": 0,
+   "wall_s": 189.3
+  },
+  {
+   "decisions": 25000,
+   "job": "rebuild_48700_it3",
+   "rc": 0,
+   "wall_s": 70.6
+  },
+  {
+   "decisions": 25000,
+   "job": "rebuild_48700_it2",
+   "rc": 0,
+   "wall_s": 232.1
+  },
+  {
+   "decisions": 25000,
+   "job": "rebuild_48700_it5",
+   "rc": 0,
+   "wall_s": 71.7
+  },
+  {
+   "decisions": 25000,
+   "job": "rebuild_48700_it4",
+   "rc": 0,
+   "wall_s": 221.2
+  },
+  {
+   "decisions": 2048,
+   "job": "smoke_ctrl_A_p0",
+   "rc": 0,
+   "wall_s": 37.1
+  },
+  {
+   "decisions": 2048,
+   "job": "smoke_pick_A_p0",
+   "rc": 0,
+   "wall_s": 37.7
+  },
+  {
+   "decisions": 2048,
+   "job": "smoke_ctrl_A_p1",
+   "rc": 0,
+   "wall_s": 9.8
+  },
+  {
+   "decisions": 2048,
+   "job": "smoke_pick_A_p1",
+   "rc": 0,
+   "wall_s": 10.0
+  },
+  {
+   "decisions": 2048,
+   "job": "smoke_pick_B_p0",
+   "rc": 0,
+   "wall_s": 32.8
+  },
+  {
+   "decisions": 2048,
+   "job": "smoke_pick_B_p1",
+   "rc": 0,
+   "wall_s": 9.7
+  },
+  {
+   "decisions": 3000,
+   "job": "replay_check_parent_48500_s1_96650_rerun",
+   "note": "manual rerun after the first replay crashed at its end (KeyError: the stopped check episode report has no digest); fixed in the driver before the preregistration",
+   "rc": 0
+  }
+ ],
+ "reserved": {}
+}
