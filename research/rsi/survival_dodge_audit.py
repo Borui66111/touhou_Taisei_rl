@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 from pathlib import Path
 
 WIDTH, HEIGHT = 480.0, 560.0
@@ -53,12 +54,12 @@ def _norm_position(state, where):
     return x, y
 
 
-def _check_step(row):
+def _check_step(row, allow_sealed=False):
     if not isinstance(row, dict):
         raise InvalidTrace('step must be a JSON object')
     if isinstance(row.get('seed'), bool) or not isinstance(row.get('seed'), int):
         raise InvalidTrace('missing integer game seed')
-    if 43000 <= row['seed'] <= 43099:
+    if 43000 <= row['seed'] <= 43099 and not allow_sealed:
         raise InvalidTrace('sealed final seed data are not allowed for RSI diagnostics')
     if isinstance(row.get('action_index'), bool) or not isinstance(row.get('action_index'), int) or row['action_index'] < 0:
         raise InvalidTrace('invalid action_index')
@@ -144,7 +145,12 @@ def _boundary_outward(px, py, action, edge_margin_px):
     return dx, dy, boundary, outward
 
 
-def analyze(rows, *, edge_margin_px=12.0, min_progress_px=0.25):
+def analyze(rows, *, edge_margin_px=12.0, min_progress_px=0.25, sealed_task=None):
+    """sealed_task (QA-17, governance G2): explicit opt-in 'SEALED-<n>' used only by the sealed-evaluation driver of a
+    supervisor-issued SEALED-n task; sealed-seed rows (43000-43099) are refused unless it is given (default)."""
+    if sealed_task is not None and not re.fullmatch(r'SEALED-[1-9][0-9]*', str(sealed_task)):
+        raise InvalidTrace('sealed_task must be SEALED-<n>')
+    allow_sealed = sealed_task is not None
     if not isinstance(rows, list) or not rows:
         raise InvalidTrace('empty trace; no actual actions to audit')
     if not (0 <= edge_margin_px < 48 and 0 <= min_progress_px <= 5):
@@ -177,7 +183,7 @@ def analyze(rows, *, edge_margin_px=12.0, min_progress_px=0.25):
     stall_streak = 0
     max_stall_streak = 0
     for row in rows:
-        px, py, nx, ny, action = _check_step(row)
+        px, py, nx, ny, action = _check_step(row, allow_sealed)
         seed = row['seed']
         seq = row['action_index']
         if seed not in per_seed:

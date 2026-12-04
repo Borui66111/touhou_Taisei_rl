@@ -431,7 +431,10 @@ def cmd_run(a):
     return 0
 
 
-def _per_seed(d, who, seeds, name_fn):
+def _per_seed(d, who, seeds, name_fn, sealed_task=None):
+    """sealed_task (QA-17): a later SEALED-n driver passes 'SEALED-n' for its sealed rows so fatal outward is measured
+    (survival_dodge_audit opt-in). SEALED-1's committed result was finalized without it (fatal_outward None, disclosed
+    in T-185), so finalize() keeps the default and SEALED-1's recompute is unchanged."""
     import survival_dodge_audit
     per = []
     for s in seeds:
@@ -445,7 +448,8 @@ def _per_seed(d, who, seeds, name_fn):
         if len(rows) != rep['frames']:
             raise ValueError(f'{pre}: trace / report length mismatch')
         try:
-            fo, why = survival_dodge_audit.analyze(rows)['metrics']['fatal_outward_command_decisions'], None
+            fo, why = survival_dodge_audit.analyze(rows, sealed_task=sealed_task)['metrics'][
+                'fatal_outward_command_decisions'], None
         except Exception as exc:   # survival_dodge_audit refuses sealed-seed rows by design (pre-G2 guard): not circumvented
             fo, why = None, f'{type(exc).__name__}: {exc}'
         per.append({'seed': s, 'won': bool(rep.get('won')), 'cleared': bool(rep.get('cleared')),

@@ -108,6 +108,60 @@ class LedgerTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "sealed"):
             validate([e])
 
+    def test_qa17_sealed_seed_under_any_metrics_key_rejected(self):
+        for metrics in ({"eval_block": [43050, 43065]}, {"x": {"y": [1, {"z": 43000}]}}, {"n": 43099}):
+            e = event()
+            e["metrics"] = metrics
+            with self.assertRaisesRegex(ValueError, "sealed"):
+                validate([e])
+        e = event()
+        e["metrics"] = {"n": 42999, "m": [43100], "flag": True}
+        validate([e])
+
+    def test_qa17_sealed_task_needs_g2_human_review(self):
+        rev = event("T-TEST-01", kind="human_review")
+        rev["intervention"] = "SEALED-2 (worker): record the G2 approval"
+        rev["observation"] = "User approval quoted (G2)."
+        rev["metrics"] = {"sealed_block": [43016, 43031]}
+        res = event("T-TEST-02", parent=["T-TEST-01"], kind="measurement", when="2026-10-25T02:00:00Z")
+        res["intervention"] = "SEALED-2 result: report-only"
+        res["evidence"] = [{"type": "artifact", "url": "https://example.org/x"}]
+        res["metrics"] = {"eval_seeds": [43016, 43031], "per_seed": {"43016": {"alive": 9000}}}
+        validate([rev, res])                                       # human_review itself + later SEALED-2 event
+        alone = copy.deepcopy(res)
+        alone["parent_ids"] = []
+        with self.assertRaisesRegex(ValueError, "sealed"):
+            validate([alone])                                      # no G2 human_review
+        other = copy.deepcopy(res)
+        other["intervention"] = "SEALED-3 result"
+        with self.assertRaisesRegex(ValueError, "sealed"):
+            validate([rev, other])                                 # review covers SEALED-2 only
+        no_g2 = copy.deepcopy(rev)
+        no_g2["observation"] = "approved"
+        no_g2["intervention"] = "SEALED-2 (worker): record the approval"
+        with self.assertRaisesRegex(ValueError, "sealed"):
+            validate([no_g2])
+        not_review = copy.deepcopy(rev)
+        not_review["kind"] = "diagnosis"
+        with self.assertRaisesRegex(ValueError, "sealed"):
+            validate([not_review])
+        prefix_only = copy.deepcopy(res)
+        prefix_only["intervention"] = "SEALED-20 result"
+        with self.assertRaisesRegex(ValueError, "sealed"):
+            validate([rev, prefix_only])
+        late = copy.deepcopy(rev)
+        late["event_id"], late["parent_ids"], late["timestamp_utc"] = "T-TEST-03", ["T-TEST-02"], "2026-10-25T03:00:00Z"
+        res2 = copy.deepcopy(res)
+        res2["parent_ids"] = []
+        with self.assertRaisesRegex(ValueError, "sealed"):
+            validate([res2, late])                                 # review must come first (or be the event itself)
+
+    def test_qa17_real_sealed_1_events_still_validate(self):
+        events = read_ledger(HERE / "events.jsonl")
+        ids = [e["event_id"] for e in events]
+        for k in ("T-20261128-183", "T-20261128-184", "T-20261128-185"):
+            self.assertIn(k, ids)
+
     def test_claims_need_evidence(self):
         e = event(kind="measurement", status="succeeded")
         with self.assertRaisesRegex(ValueError, "without evidence"):

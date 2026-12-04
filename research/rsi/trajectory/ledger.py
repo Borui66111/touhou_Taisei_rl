@@ -10,6 +10,7 @@ import argparse
 from datetime import datetime, timezone
 import json
 import pathlib
+import re
 import sys
 
 LEVELS = {"L0", "L1", "L2", "L3", "L4"}
@@ -71,6 +72,7 @@ def read_ledger(path):
 
 def validate(events):
     ids = set()
+    g2_reviews = set()
     prev_date = None
     if not isinstance(events, list):
         raise ValueError("Ledger must be a list of events")
@@ -131,11 +133,46 @@ def validate(events):
             raise ValueError(f"{key}: cost/metrics must be dictionaries")
         if e["kind"] == "measurement" and e["status"] == "succeeded" and not e["evidence"]:
             raise ValueError(f"{key}: successful measurement without evidence link")
-        if any(43000 <= x <= 43099 for x in _seed_values(metrics)):
+        task = _sealed_task(e)
+        if e["kind"] == "human_review" and task and _cites_g2(e):
+            g2_reviews.add(task)
+        # QA-17 (governance G2): every integer anywhere in metrics is scanned; a sealed seed (43000-43099) is
+        # allowed only in a SEALED-<n> task whose G2 human_review event (this one or an earlier one) exists.
+        if any(SEALED_LO <= x <= SEALED_HI for x in _all_ints(metrics)) and not (task and task in g2_reviews):
             raise ValueError(f"{key}: sealed final seed in research metrics")
         ids.add(key)
         prev_date = max(prev_date, d) if prev_date is not None else d
     return {"events": len(events), "last_event": events[-1]["event_id"] if events else None}
+
+
+SEALED_LO, SEALED_HI = 43000, 43099
+_SEALED_TASK = re.compile(r"^SEALED-([0-9]+)(?![0-9])")
+_TEXT_FIELDS = ("hypothesis", "intervention", "expectation", "observation", "interpretation", "decision",
+                "next_action")
+
+
+def _sealed_task(e):
+    """'SEALED-<n>' if the event's intervention starts with it, else None."""
+    m = _SEALED_TASK.match(str(e.get("intervention", "")))
+    return f"SEALED-{int(m.group(1))}" if m else None
+
+
+def _cites_g2(e):
+    return any(re.search(r"\bG2\b", str(e.get(k, ""))) for k in _TEXT_FIELDS)
+
+
+def _all_ints(x):
+    """Every integer at any depth of a metrics object (dict values, list items; bools excluded)."""
+    if isinstance(x, bool):
+        return
+    if isinstance(x, int):
+        yield x
+    elif isinstance(x, dict):
+        for v in x.values():
+            yield from _all_ints(v)
+    elif isinstance(x, (list, tuple)):
+        for v in x:
+            yield from _all_ints(v)
 
 
 def _seed_values(metrics):

@@ -73,6 +73,18 @@ class DodgeAuditTests(unittest.TestCase):
         with self.assertRaisesRegex(InvalidTrace,'sealed'):
             analyze([row(seed=43002)])
 
+    def test_qa17_sealed_opt_in_only_for_sealed_task(self):
+        rows=[row(seed=43002,i=i,threat=True) for i in range(24)]
+        ref=analyze([row(seed=42160,i=i,threat=True) for i in range(24)])['metrics']
+        got=analyze(rows,sealed_task='SEALED-2')['metrics']
+        self.assertEqual(got['outward_command_steps'],ref['outward_command_steps'])
+        self.assertEqual(got['fatal_outward_command_decisions'],ref['fatal_outward_command_decisions'])
+        for bad in ('SEALED', 'SEALED-0', 'sealed-2', 'SEALED-2x', 'M67', ''):
+            with self.assertRaisesRegex(InvalidTrace,'sealed_task'):
+                analyze(rows,sealed_task=bad)
+        with self.assertRaisesRegex(InvalidTrace,'sealed'):
+            analyze(rows,sealed_task=None)
+
     def test_missing_post_position_fails(self):
         r=row()
         del r['post']['player_x']
