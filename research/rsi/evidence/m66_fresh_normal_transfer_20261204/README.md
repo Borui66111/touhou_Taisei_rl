@@ -80,3 +80,44 @@ next. FALSIFIED → the M64 parents' dev numbers were seed luck; record it; M65 
 Library `libtaisei_sim.so` sha256 c17253ca…a326 (build_rebuilt_sim.sh + shared SDL3 3.4.12, this session;
 validate_rebuilt_sim PASS), torch 2.9.1+cu128 CPU, Python 3.13, 2 cores. Driver sha256 at preregistration: see
 `SHA256SUMS.prereg` and the ledger event.
+
+## Result (run 2026-12-04 04:15–04:48 UTC = 12:15–12:48 SGT; `result.json`)
+
+**H66 SUPPORTED** (preregistered rule, T-20261128-199). All 64 primary episodes complete (rc 0), reported difficulty
+[2] on every step of every episode, Bombs 0, fatal outward 0 (arm).
+
+| Fresh seeds 44000–44015, Stage 1 Normal, 20k | C_N | D_N | S_N | dev (M64 / M56) C_N · D_N · S_N |
+|---|---|---|---|---|
+| E28r-48500 | 9 | 30 | 14,731.4 | 12 · 29 · 17,089.3 |
+| E28r-48600 | 6 | 39 | 12,223.9 | 7 · 36 · 12,676.9 |
+| E28r-48700 | 11 | 27 | 16,722.4 | 10 · 29 · 15,697.2 |
+| **arm** | **26 / 48** | 96 | **14,559.2** (mean) | 29 / 48 · 94 · 15,154.5 |
+| teacher v3-m3 | 2 / 16 | 45 | **9,284.4** | 2 · 46 · 9,521.8 |
+
+Criteria: ΣC_N 26 ≥ 20 ✓; arm mean S_N / teacher S_N = 14,559.2 / 9,284.4 = **1.568** ≥ 1.25 ✓; C_N ≥ 5 on 3/3 ✓;
+Bombs 0, fatal outward 0 ✓; difficulty 2 every step ✓. (FALSIFIED would need ΣC_N ≤ 12 or ratio < 1.10.)
+
+**Report only.**
+- Dev-vs-fresh gap (dev − fresh): 48500 C_N +3, S_N +2,358; 48600 +1, +453; 48700 −1, −1,025; arm C_N +3
+  (29 → 26), S_N +595; teacher C_N 0, S_N +237. The fresh-seed arm is slightly below its dev numbers (expected
+  regression after the dev-seed observation that prompted M66), still 1.57× the teacher.
+- Teacher death points (M62 windows): the teacher is hit inside 3,240–3,260 on 16/16 fresh seeds and inside
+  4,580–4,600 on 13/16 (its deterministic death points carry over to fresh seeds); the students are hit inside
+  either window on **0/48** episodes and run past both windows on 48/48.
+- Stage 1 **Easy**, same seeds (budget-limited as preregistered: seeds 44000–44011 ran for all three agents, 12 × 3 =
+  36 episodes, 444,315 decisions; 44012–44015 skipped by the hard stop, in seed order): clears 11 / 12 / 12 of 12,
+  deaths 13 / 4 / 9, Bombs 0, fatal outward 0 (48500 / 48600 / 48700). Incomplete by design, so no Easy aggregate
+  over 16 seeds is claimed.
+- Failed jobs 0; skipped jobs 12 (all Easy report-only, `hard_stop_or_easy_limit`).
+
+**Decisions:** checks 94,011 (4 attempts) + run 1,085,400 (primary 641,085 + Easy report-only 444,315) =
+**1,179,411** ≤ 1.2M hard stop. Run wall 32.8 min (primary 20.6 min), 2 cores, every process < 2 h, one native
+init per process.
+
+**Recompute:** `python research/rsi/m66_fresh_normal_transfer.py recompute
+research/rsi/evidence/m66_fresh_normal_transfer_20261204` → result reproduced, 0 manifest mismatches. No dataset
+is produced (evaluation only; no training or labelling), so there is no DATASET_CARD.
+
+**Next (brief, SUPPORTED branch):** supervisor verifies, auditor (G5 a) before counting; then scoreboard + progress
+report (verified improvement: Stage 1 Normal row, learned students clear Normal far above the teacher on fresh
+seeds); M65 next. The block 44000–44015 is now a used replication block (never train on it).
