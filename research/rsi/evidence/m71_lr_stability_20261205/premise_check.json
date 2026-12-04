@@ -1,0 +1,521 @@
+{
+ "adam_scale_vs_eps": {
+  "48500": {
+   "median_sqrt_vhat": 0.0007571948226541281,
+   "p01_sqrt_vhat": 4.523137704381952e-06,
+   "params": 97814,
+   "share_sqrt_vhat_below_100eps_x_clip0.1": 0.01300807949155569,
+   "share_sqrt_vhat_below_10eps": 0.003616225440055132,
+   "zero_second_moment": 1028
+  },
+  "48600": {
+   "median_sqrt_vhat": 0.0007977886707521975,
+   "p01_sqrt_vhat": 1.2162443454144523e-05,
+   "params": 97814,
+   "share_sqrt_vhat_below_100eps_x_clip0.1": 0.009031751193106174,
+   "share_sqrt_vhat_below_10eps": 0.002224314259365201,
+   "zero_second_moment": 1155
+  },
+  "48700": {
+   "median_sqrt_vhat": 0.000763197080232203,
+   "p01_sqrt_vhat": 7.5240886872052215e-06,
+   "params": 97814,
+   "share_sqrt_vhat_below_100eps_x_clip0.1": 0.011137858964502811,
+   "share_sqrt_vhat_below_10eps": 0.003058261936530471,
+   "zero_second_moment": 1027
+  }
+ },
+ "checkpoints": {
+  "m63_parent_48500": {
+   "adam_betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "adam_lr": [
+    0.0001
+   ],
+   "adam_step": 20384.0,
+   "path": "research/rsi/evidence/m63_e28r_replicate_20261203/e28r_s3ppo_of_48500/model.pt",
+   "sha256": "fc7ef744e780e81fae816ac3c2a224e3c2c2838998cbeed7ddb0a1e1c15f3526"
+  },
+  "m63_parent_48600": {
+   "adam_betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "adam_lr": [
+    0.0001
+   ],
+   "adam_step": 20384.0,
+   "path": "research/rsi/evidence/m63_e28r_replicate_20261203/e28r_s3ppo_of_48600/model.pt",
+   "sha256": "e2901d7a9b6febba5d1e6c048cd7a1af40401479e3e2ad2b18dcf38a2b3e2736"
+  },
+  "m63_parent_48700": {
+   "adam_betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "adam_lr": [
+    0.0001
+   ],
+   "adam_step": 20384.0,
+   "path": "research/rsi/evidence/m63_e28r_replicate_20261203/e28r_s3ppo_of_48700/model.pt",
+   "sha256": "e379753e19ccea52948a42358c44aead0623505f4b5adae76aef833b615a8e2b"
+  },
+  "m68_ctrl_phase5_48500": {
+   "adam_betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "adam_lr": [
+    0.0001
+   ],
+   "adam_step": 10976.0,
+   "path": "research/rsi/evidence/m68_filtered_demo_ppo_20261204/m68_ctrl_of_48500/cp2_model_phase5.pt",
+   "sha256": "478200d49d7503ec9057d5834e70ca561fc8587257f3772d3831ec7f52089f69"
+  },
+  "m68_ctrl_phase5_48600": {
+   "adam_betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "adam_lr": [
+    0.0001
+   ],
+   "adam_step": 10976.0,
+   "path": "research/rsi/evidence/m68_filtered_demo_ppo_20261204/m68_ctrl_of_48600/cp2_model_phase5.pt",
+   "sha256": "e907fad6bc5730f2352ee712307f6502037e86aaa2caf35e8546e5910387357c"
+  },
+  "m68_ctrl_phase5_48700": {
+   "adam_betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "adam_lr": [
+    0.0001
+   ],
+   "adam_step": 10976.0,
+   "path": "research/rsi/evidence/m68_filtered_demo_ppo_20261204/m68_ctrl_of_48700/cp2_model_phase5.pt",
+   "sha256": "d139dfc30afbe8323a87e3f6268e2233ccc40b798d7d3acc1ed8889c3a0417c9"
+  },
+  "m69_arm_phase0_48500": {
+   "adam_betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "adam_lr": [
+    0.0001
+   ],
+   "adam_step": 3136.0,
+   "path": "research/rsi/evidence/m69_v4_recovery_ppo_20261205/m69_arm_of_48500/cp1_model_phase0.pt",
+   "sha256": "1591d4013ae3f3befc185f4940848074cba9768e5e21ba4ba784e29fae662d62"
+  },
+  "m69_arm_phase0_48600": {
+   "adam_betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "adam_lr": [
+    0.0001
+   ],
+   "adam_step": 3136.0,
+   "path": "research/rsi/evidence/m69_v4_recovery_ppo_20261205/m69_arm_of_48600/cp1_model_phase0.pt",
+   "sha256": "a68b68a9988ba550e050fb648ec1afe908803257fcaa627451e189a5ac533edd"
+  },
+  "m69_arm_phase0_48700": {
+   "adam_betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "adam_lr": [
+    0.0001
+   ],
+   "adam_step": 3136.0,
+   "path": "research/rsi/evidence/m69_v4_recovery_ppo_20261205/m69_arm_of_48700/cp1_model_phase0.pt",
+   "sha256": "94c982264859815bf6eabd1c6300ad2597540a71b097a0e5a3a906fa09d2f3f9"
+  },
+  "m70_ctrl_phase5_48500": {
+   "adam_betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "adam_lr": [
+    0.0001
+   ],
+   "adam_step": 10976.0,
+   "path": "research/rsi/evidence/m70_pickup_ppo_20261205/m70_ctrl_of_48500/cp2_model_phase5.pt",
+   "sha256": "44db42c1f41f741e89ae537611c7eb8df40bfa53990c8795906f5b0eb121f741"
+  },
+  "m70_ctrl_phase5_48600": {
+   "adam_betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "adam_lr": [
+    0.0001
+   ],
+   "adam_step": 10976.0,
+   "path": "research/rsi/evidence/m70_pickup_ppo_20261205/m70_ctrl_of_48600/cp2_model_phase5.pt",
+   "sha256": "76470535c203988cf2d8a6cc1e57b540422bc6faf0486e57433185a95504ab43"
+  },
+  "m70_ctrl_phase5_48700": {
+   "adam_betas": [
+    0.9,
+    0.999
+   ],
+   "adam_eps": 1e-08,
+   "adam_lr": [
+    0.0001
+   ],
+   "adam_step": 10976.0,
+   "path": "research/rsi/evidence/m70_pickup_ppo_20261205/m70_ctrl_of_48700/cp2_model_phase5.pt",
+   "sha256": "41673c1ba90b8f6f2a119697b753e4738e90826b94ddd966ecc5c8053b29dbf8"
+  }
+ },
+ "clip_telemetry": {
+  "m68_ctrl_48500": {
+   "by_phase": {
+    "0": {
+     "clip_factor_max_of_means": 0.139659,
+     "clip_factor_mean": 0.117973,
+     "clip_factor_min": 0.056227,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "1": {
+     "clip_factor_max_of_means": 0.136872,
+     "clip_factor_mean": 0.114576,
+     "clip_factor_min": 0.008859,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "2": {
+     "clip_factor_max_of_means": 0.128406,
+     "clip_factor_mean": 0.112416,
+     "clip_factor_min": 0.04871,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "3": {
+     "clip_factor_max_of_means": 0.129483,
+     "clip_factor_mean": 0.110592,
+     "clip_factor_min": 0.038578,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "4": {
+     "clip_factor_max_of_means": 0.131611,
+     "clip_factor_mean": 0.112623,
+     "clip_factor_min": 0.048852,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "5": {
+     "clip_factor_max_of_means": 0.126116,
+     "clip_factor_mean": 0.108332,
+     "clip_factor_min": 0.040083,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    }
+   },
+   "path": "research/rsi/evidence/m68_filtered_demo_ppo_20261204/m68_ctrl_of_48500/train.jsonl",
+   "sha256": "39ac07ea0b144616a37e2b32a1e70341081bbd8e4ec0bf48e94ba9c806d9c1b0"
+  },
+  "m68_ctrl_48600": {
+   "by_phase": {
+    "0": {
+     "clip_factor_max_of_means": 0.123616,
+     "clip_factor_mean": 0.110118,
+     "clip_factor_min": 0.042041,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "1": {
+     "clip_factor_max_of_means": 0.131829,
+     "clip_factor_mean": 0.109836,
+     "clip_factor_min": 0.050808,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "2": {
+     "clip_factor_max_of_means": 0.124166,
+     "clip_factor_mean": 0.107934,
+     "clip_factor_min": 0.032255,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "3": {
+     "clip_factor_max_of_means": 0.11895,
+     "clip_factor_mean": 0.104388,
+     "clip_factor_min": 0.045081,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "4": {
+     "clip_factor_max_of_means": 0.126663,
+     "clip_factor_mean": 0.107624,
+     "clip_factor_min": 0.040353,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "5": {
+     "clip_factor_max_of_means": 0.117894,
+     "clip_factor_mean": 0.103835,
+     "clip_factor_min": 0.047501,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    }
+   },
+   "path": "research/rsi/evidence/m68_filtered_demo_ppo_20261204/m68_ctrl_of_48600/train.jsonl",
+   "sha256": "ce5ac4d7c6d6ceedaee200a23d6bdcbf6beeb30f740971f2b85ca8dd71ccb43e"
+  },
+  "m68_ctrl_48700": {
+   "by_phase": {
+    "0": {
+     "clip_factor_max_of_means": 0.125214,
+     "clip_factor_mean": 0.108561,
+     "clip_factor_min": 0.036258,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "1": {
+     "clip_factor_max_of_means": 0.132674,
+     "clip_factor_mean": 0.106449,
+     "clip_factor_min": 0.037855,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "2": {
+     "clip_factor_max_of_means": 0.124564,
+     "clip_factor_mean": 0.105525,
+     "clip_factor_min": 0.017183,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "3": {
+     "clip_factor_max_of_means": 0.122456,
+     "clip_factor_mean": 0.10134,
+     "clip_factor_min": 0.042316,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "4": {
+     "clip_factor_max_of_means": 0.119828,
+     "clip_factor_mean": 0.104695,
+     "clip_factor_min": 0.042447,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "5": {
+     "clip_factor_max_of_means": 0.12105,
+     "clip_factor_mean": 0.102675,
+     "clip_factor_min": 0.038348,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    }
+   },
+   "path": "research/rsi/evidence/m68_filtered_demo_ppo_20261204/m68_ctrl_of_48700/train.jsonl",
+   "sha256": "9759a32dd9f8ac39f6cb0910dcd890840ba3db5c00142e36d5c83feac28faaca"
+  },
+  "m70_ctrl_48500": {
+   "by_phase": {
+    "0": {
+     "clip_factor_max_of_means": 0.15081,
+     "clip_factor_mean": 0.117284,
+     "clip_factor_min": 0.054209,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "1": {
+     "clip_factor_max_of_means": 0.13785,
+     "clip_factor_mean": 0.114345,
+     "clip_factor_min": 0.022025,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "2": {
+     "clip_factor_max_of_means": 0.136571,
+     "clip_factor_mean": 0.118011,
+     "clip_factor_min": 0.050755,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "3": {
+     "clip_factor_max_of_means": 0.133534,
+     "clip_factor_mean": 0.112098,
+     "clip_factor_min": 0.052156,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "4": {
+     "clip_factor_max_of_means": 0.132,
+     "clip_factor_mean": 0.113905,
+     "clip_factor_min": 0.040644,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "5": {
+     "clip_factor_max_of_means": 0.132191,
+     "clip_factor_mean": 0.112082,
+     "clip_factor_min": 0.043461,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    }
+   },
+   "path": "research/rsi/evidence/m70_pickup_ppo_20261205/m70_ctrl_of_48500/train.jsonl",
+   "sha256": "5557ccf74bba6669ced1ba37a0ea33dbba99e7fd2717179894dc8482b8da09c2"
+  },
+  "m70_ctrl_48600": {
+   "by_phase": {
+    "0": {
+     "clip_factor_max_of_means": 0.125965,
+     "clip_factor_mean": 0.109612,
+     "clip_factor_min": 0.040492,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "1": {
+     "clip_factor_max_of_means": 0.125826,
+     "clip_factor_mean": 0.109328,
+     "clip_factor_min": 0.044455,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "2": {
+     "clip_factor_max_of_means": 0.127726,
+     "clip_factor_mean": 0.109651,
+     "clip_factor_min": 0.035776,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "3": {
+     "clip_factor_max_of_means": 0.125061,
+     "clip_factor_mean": 0.106175,
+     "clip_factor_min": 0.052893,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "4": {
+     "clip_factor_max_of_means": 0.134806,
+     "clip_factor_mean": 0.106901,
+     "clip_factor_min": 0.032325,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "5": {
+     "clip_factor_max_of_means": 0.140128,
+     "clip_factor_mean": 0.106534,
+     "clip_factor_min": 0.022117,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    }
+   },
+   "path": "research/rsi/evidence/m70_pickup_ppo_20261205/m70_ctrl_of_48600/train.jsonl",
+   "sha256": "c5f6a66b004f599f53c5f75a7321ae4e72e5317d7ef39ab4690c14ae2e40cb76"
+  },
+  "m70_ctrl_48700": {
+   "by_phase": {
+    "0": {
+     "clip_factor_max_of_means": 0.135868,
+     "clip_factor_mean": 0.109656,
+     "clip_factor_min": 0.039442,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "1": {
+     "clip_factor_max_of_means": 0.126776,
+     "clip_factor_mean": 0.10869,
+     "clip_factor_min": 0.042972,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "2": {
+     "clip_factor_max_of_means": 0.128393,
+     "clip_factor_mean": 0.107059,
+     "clip_factor_min": 0.04429,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "3": {
+     "clip_factor_max_of_means": 0.129052,
+     "clip_factor_mean": 0.106652,
+     "clip_factor_min": 0.047511,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "4": {
+     "clip_factor_max_of_means": 0.122168,
+     "clip_factor_mean": 0.106996,
+     "clip_factor_min": 0.042209,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    },
+    "5": {
+     "clip_factor_max_of_means": 0.124262,
+     "clip_factor_mean": 0.105827,
+     "clip_factor_min": 0.04109,
+     "clipped_share": 1.0,
+     "minibatches": 1568,
+     "ppo_updates": 49
+    }
+   },
+   "path": "research/rsi/evidence/m70_pickup_ppo_20261205/m70_ctrl_of_48700/train.jsonl",
+   "sha256": "de49053b87f699e912a6d514e0847d65586e898f4b9c69e2931a3375146be097"
+  }
+ },
+ "native_decisions": 0,
+ "recipe": {
+  "m61_LR": 0.0001,
+  "m61_cmd_phase_passes": "learning_rate=LR (every phase process; phase 0 fresh Adam, later phases init_optimizer=True, lr checked by torch_ppo)",
+  "m61_stage3_ppo.py_sha256": "2cadecdeec48659cdcd467a8d1674dc467f5f88e4ae43f1413ab17cbd1fc36f9"
+ },
+ "summary": "m61 recipe lr = 0.0001; committed Adam lr in all 12 param groups of 12 checkpoints = [0.0001]. The brief's ARM lr 0.0001 equals the M68 CONTROL lr, so the ARM would be M68 CONTROL re-run with the same seeds (M69 CP1 showed phase 0 reproduces M68 CONTROL byte for byte): CP1 would compare CONTROL with itself (ratio 1.00 < 1.03, Normal clears 9 < 11) and fail by construction. Premise 'Adam at lr 0.0003' is not the recipe.",
+ "task": "M71",
+ "verdict": "premise_false_noop"
+}
