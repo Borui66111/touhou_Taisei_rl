@@ -1,0 +1,139 @@
+{
+ "decisions": {
+  "evalpath_student": 11744,
+  "evalpath_teacher": 9691
+ },
+ "decisions_attempt": 21435,
+ "decisions_total": 94011,
+ "evalpath_student_48500_normal_42152": {
+  "deaths": 1,
+  "frames": 11744,
+  "identical_vs_m64": {
+   "difficulty": true,
+   "fatal": true,
+   "lasers": true,
+   "m56meta": true,
+   "m56obs": true,
+   "obs": true,
+   "report": true,
+   "trace": true
+  },
+  "pass": true,
+  "rc": 0,
+  "reference": "research/rsi/evidence/m64_e29_normal_ppo_20261203/parents/e28r_48500/eval_s1n/s1_42152",
+  "reported_difficulty": [
+   2
+  ],
+  "s_per_frame": 0.004810967302452316,
+  "tsr_byte_identical_report_only": false,
+  "wall_s": 56.5,
+  "won": true
+ },
+ "evalpath_teacher_v3m3_normal_42152": {
+  "deaths": 3,
+  "frames": 9691,
+  "identical_vs_m56": {
+   "difficulty": true,
+   "m56obs": true,
+   "report": true,
+   "trace": true
+  },
+  "pass": true,
+  "rc": 0,
+  "reference": "research/rsi/evidence/m56_normal_gate_20261201/eval/v3m3/eval_42152",
+  "reported_difficulty": [
+   2
+  ],
+  "s_per_frame": 0.0018883500154782788,
+  "wall_s": 18.3,
+  "won": false
+ },
+ "fresh_seeds": [
+  44000,
+  44001,
+  44002,
+  44003,
+  44004,
+  44005,
+  44006,
+  44007,
+  44008,
+  44009,
+  44010,
+  44011,
+  44012,
+  44013,
+  44014,
+  44015
+ ],
+ "ledger_scan_report_only": {
+  "events_with_ints_in_block": [],
+  "n": 0
+ },
+ "model_sha256": {
+  "48500": {
+   "committed_m63": "fc7ef744e780e81fae816ac3c2a224e3c2c2838998cbeed7ddb0a1e1c15f3526",
+   "file": "fc7ef744e780e81fae816ac3c2a224e3c2c2838998cbeed7ddb0a1e1c15f3526",
+   "ok": true
+  },
+  "48600": {
+   "committed_m63": "e2901d7a9b6febba5d1e6c048cd7a1af40401479e3e2ad2b18dcf38a2b3e2736",
+   "file": "e2901d7a9b6febba5d1e6c048cd7a1af40401479e3e2ad2b18dcf38a2b3e2736",
+   "ok": true
+  },
+  "48700": {
+   "committed_m63": "e379753e19ccea52948a42358c44aead0623505f4b5adae76aef833b615a8e2b",
+   "file": "e379753e19ccea52948a42358c44aead0623505f4b5adae76aef833b615a8e2b",
+   "ok": true
+  }
+ },
+ "pass": true,
+ "prior_attempts": [
+  {
+   "decisions_total_attempt": 21435,
+   "pass": false
+  },
+  {
+   "decisions_total_attempt": 29706,
+   "pass": false
+  },
+  {
+   "decisions_total_attempt": 21435,
+   "pass": false
+  }
+ ],
+ "projection": {
+  "all_within_limit": true,
+  "expected_decisions_easy": 586226.0,
+  "expected_decisions_primary": 648767.0,
+  "frames_source": "committed dev reports: M64 parents Normal, M56 v3-m3 Normal, M63 Easy",
+  "inputs": {
+   "student_easy_frames": 12213.041666666666,
+   "student_normal_frames": 10581.354166666666,
+   "student_s_per_frame": 0.004810967302452316,
+   "teacher_normal_frames": 8803.875,
+   "teacher_s_per_frame": 0.0018883500154782788
+  },
+  "limit_s": 7200,
+  "primary_wall_s": 1354.7555538161723,
+  "primary_within_limit": true,
+  "with_easy_report_only_wall_s": 2764.9126127398777
+ },
+ "seed_scan": {
+  "block": [
+   44000,
+   44015
+  ],
+  "files_scanned": 4770,
+  "n_overlaps": 0,
+  "overlaps": [],
+  "own_m66_files_excluded": 1,
+  "pass": true,
+  "seed_integers_scanned": 26672
+ },
+ "source_scan_report_only": {
+  "files_with_literal": [],
+  "n": 0
+ },
+ "task": "M66"
+}
