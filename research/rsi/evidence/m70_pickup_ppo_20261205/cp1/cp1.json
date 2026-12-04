@@ -1,0 +1,386 @@
+{
+ "checkpoint": "CP1",
+ "complete": true,
+ "cp1": {
+  "a_power_consistency": {
+   "brief_literal_pickup_value_sum_consistent": 0,
+   "consistent": 1508,
+   "eligible_decisions": 1508,
+   "pass": true,
+   "share": 1.0,
+   "threshold": 0.99
+  },
+  "b_impossible_pickups": {
+   "n": 0,
+   "pass": true
+  },
+  "c_replay_identical": {
+   "episodes": 12,
+   "identical": 12,
+   "pass": true
+  },
+  "d_parents_pooled_pickups": {
+   "n": 12550,
+   "pass": true
+  },
+  "pass": true
+ },
+ "decisions_cp1": 291880,
+ "failed_jobs": [],
+ "per_episode": {
+  "48500_96600": {
+   "alive": 11543,
+   "by_type": {
+    "1": 866,
+    "2": 117,
+    "3": 56,
+    "4": 75,
+    "7": 1
+   },
+   "cleared": true,
+   "deaths": 0,
+   "frames": 11543,
+   "lost": 345,
+   "other": 1,
+   "pickups": 1115,
+   "point": 983,
+   "point_score_report": {
+    "decisions": 111,
+    "score_delta_ge_expected": 111
+   },
+   "power": 131,
+   "power_consistent": 121,
+   "power_eligible": 121,
+   "replay_digest_equal": true,
+   "y_band": {
+    "above_poc": 0,
+    "below_poc": 1115
+   }
+  },
+  "48500_96601": {
+   "alive": 11871,
+   "by_type": {
+    "1": 768,
+    "2": 80,
+    "3": 68,
+    "4": 59
+   },
+   "cleared": true,
+   "deaths": 0,
+   "frames": 11871,
+   "lost": 355,
+   "other": 0,
+   "pickups": 975,
+   "point": 848,
+   "point_score_report": {
+    "decisions": 79,
+    "score_delta_ge_expected": 79
+   },
+   "power": 127,
+   "power_consistent": 121,
+   "power_eligible": 121,
+   "replay_digest_equal": true,
+   "y_band": {
+    "above_poc": 0,
+    "below_poc": 975
+   }
+  },
+  "48500_96602": {
+   "alive": 12735,
+   "by_type": {
+    "1": 884,
+    "2": 109,
+    "3": 96,
+    "4": 56
+   },
+   "cleared": true,
+   "deaths": 2,
+   "frames": 12877,
+   "lost": 625,
+   "other": 0,
+   "pickups": 1145,
+   "point": 993,
+   "point_score_report": {
+    "decisions": 108,
+    "score_delta_ge_expected": 108
+   },
+   "power": 152,
+   "power_consistent": 142,
+   "power_eligible": 142,
+   "replay_digest_equal": true,
+   "y_band": {
+    "above_poc": 0,
+    "below_poc": 1145
+   }
+  },
+  "48500_96603": {
+   "alive": 12024,
+   "by_type": {
+    "1": 876,
+    "2": 80,
+    "3": 88,
+    "4": 62
+   },
+   "cleared": true,
+   "deaths": 1,
+   "frames": 12095,
+   "lost": 427,
+   "other": 0,
+   "pickups": 1106,
+   "point": 956,
+   "point_score_report": {
+    "decisions": 76,
+    "score_delta_ge_expected": 76
+   },
+   "power": 150,
+   "power_consistent": 143,
+   "power_eligible": 143,
+   "replay_digest_equal": true,
+   "y_band": {
+    "above_poc": 0,
+    "below_poc": 1106
+   }
+  },
+  "48600_96600": {
+   "alive": 11560,
+   "by_type": {
+    "1": 769,
+    "2": 123,
+    "3": 60,
+    "4": 60
+   },
+   "cleared": true,
+   "deaths": 0,
+   "frames": 11560,
+   "lost": 330,
+   "other": 0,
+   "pickups": 1012,
+   "point": 892,
+   "point_score_report": {
+    "decisions": 115,
+    "score_delta_ge_expected": 115
+   },
+   "power": 120,
+   "power_consistent": 110,
+   "power_eligible": 110,
+   "replay_digest_equal": true,
+   "y_band": {
+    "above_poc": 0,
+    "below_poc": 1012
+   }
+  },
+  "48600_96601": {
+   "alive": 12626,
+   "by_type": {
+    "1": 775,
+    "2": 75,
+    "3": 82,
+    "4": 58,
+    "7": 1
+   },
+   "cleared": true,
+   "deaths": 2,
+   "frames": 12768,
+   "lost": 495,
+   "other": 1,
+   "pickups": 991,
+   "point": 850,
+   "point_score_report": {
+    "decisions": 73,
+    "score_delta_ge_expected": 73
+   },
+   "power": 140,
+   "power_consistent": 134,
+   "power_eligible": 134,
+   "replay_digest_equal": true,
+   "y_band": {
+    "above_poc": 0,
+    "below_poc": 991
+   }
+  },
+  "48600_96602": {
+   "alive": 12131,
+   "by_type": {
+    "1": 927,
+    "2": 81,
+    "3": 85,
+    "4": 59,
+    "7": 1
+   },
+   "cleared": true,
+   "deaths": 0,
+   "frames": 12131,
+   "lost": 353,
+   "other": 1,
+   "pickups": 1153,
+   "point": 1008,
+   "point_score_report": {
+    "decisions": 81,
+    "score_delta_ge_expected": 81
+   },
+   "power": 144,
+   "power_consistent": 135,
+   "power_eligible": 135,
+   "replay_digest_equal": true,
+   "y_band": {
+    "above_poc": 0,
+    "below_poc": 1153
+   }
+  },
+  "48600_96603": {
+   "alive": 12418,
+   "by_type": {
+    "1": 842,
+    "2": 94,
+    "3": 78,
+    "4": 48,
+    "7": 1
+   },
+   "cleared": true,
+   "deaths": 1,
+   "frames": 12489,
+   "lost": 458,
+   "other": 1,
+   "pickups": 1063,
+   "point": 936,
+   "point_score_report": {
+    "decisions": 88,
+    "score_delta_ge_expected": 88
+   },
+   "power": 126,
+   "power_consistent": 120,
+   "power_eligible": 120,
+   "replay_digest_equal": true,
+   "y_band": {
+    "above_poc": 0,
+    "below_poc": 1063
+   }
+  },
+  "48700_96600": {
+   "alive": 12034,
+   "by_type": {
+    "1": 672,
+    "2": 102,
+    "3": 80,
+    "4": 51
+   },
+   "cleared": true,
+   "deaths": 0,
+   "frames": 12034,
+   "lost": 366,
+   "other": 0,
+   "pickups": 905,
+   "point": 774,
+   "point_score_report": {
+    "decisions": 96,
+    "score_delta_ge_expected": 96
+   },
+   "power": 131,
+   "power_consistent": 125,
+   "power_eligible": 125,
+   "replay_digest_equal": true,
+   "y_band": {
+    "above_poc": 0,
+    "below_poc": 905
+   }
+  },
+  "48700_96601": {
+   "alive": 12666,
+   "by_type": {
+    "1": 746,
+    "2": 90,
+    "3": 55,
+    "4": 58,
+    "7": 1
+   },
+   "cleared": true,
+   "deaths": 0,
+   "frames": 12666,
+   "lost": 348,
+   "other": 1,
+   "pickups": 950,
+   "point": 836,
+   "point_score_report": {
+    "decisions": 84,
+    "score_delta_ge_expected": 84
+   },
+   "power": 113,
+   "power_consistent": 108,
+   "power_eligible": 108,
+   "replay_digest_equal": true,
+   "y_band": {
+    "above_poc": 0,
+    "below_poc": 950
+   }
+  },
+  "48700_96602": {
+   "alive": 12122,
+   "by_type": {
+    "1": 886,
+    "2": 114,
+    "3": 76,
+    "4": 55
+   },
+   "cleared": true,
+   "deaths": 0,
+   "frames": 12122,
+   "lost": 318,
+   "other": 0,
+   "pickups": 1131,
+   "point": 1000,
+   "point_score_report": {
+    "decisions": 106,
+    "score_delta_ge_expected": 106
+   },
+   "power": 131,
+   "power_consistent": 122,
+   "power_eligible": 122,
+   "replay_digest_equal": true,
+   "y_band": {
+    "above_poc": 0,
+    "below_poc": 1131
+   }
+  },
+  "48700_96603": {
+   "alive": 11784,
+   "by_type": {
+    "1": 768,
+    "2": 102,
+    "3": 80,
+    "4": 54
+   },
+   "cleared": true,
+   "deaths": 0,
+   "frames": 11784,
+   "lost": 345,
+   "other": 0,
+   "pickups": 1004,
+   "point": 870,
+   "point_score_report": {
+    "decisions": 100,
+    "score_delta_ge_expected": 100
+   },
+   "power": 134,
+   "power_consistent": 127,
+   "power_eligible": 127,
+   "replay_digest_equal": true,
+   "y_band": {
+    "above_poc": 0,
+    "below_poc": 1004
+   }
+  }
+ },
+ "preregistration": "T-20261128-214",
+ "report_metrics": {
+  "clears": 12,
+  "confirmed_item_pickups": 12550,
+  "death_free_clears": 8,
+  "first_death_frame": null,
+  "mean_alive_frames": 12126.166666666666,
+  "mean_bombs": 0,
+  "mean_boss_damage": 0.0,
+  "mean_deaths": 0.5,
+  "n_episodes": 12
+ },
+ "task": "M70"
+}

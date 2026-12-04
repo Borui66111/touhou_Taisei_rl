@@ -654,6 +654,7 @@ def cp1_inputs(out):
                                'power': e['power_pickups'], 'other': e['other_pickups'], 'lost': e['items_lost'],
                                'by_type': e['pickups_by_type'], 'y_band': e['pickups_by_y_band'],
                                'cleared': bool(rep.get('cleared')), 'deaths': rep['deaths'], 'frames': rep['frames'],
+                               'alive': rep['alive_frames'],
                                'power_eligible': e['power_check']['eligible'],
                                'power_consistent': e['power_check']['consistent'],
                                'point_score_report': e['point_score_report'],
@@ -670,7 +671,7 @@ def cp1_finalize(out):
         eps, per = [], {}
         res = {'cp1': {'pass': False, 'reason': f'incomplete: {exc!r}'}, 'complete': False}
     import competence_eval
-    rows = {k: {'cleared': v['cleared'], 'deaths': v['deaths'], 'alive_frames': v['frames'], 'bombs_used': 0,
+    rows = {k: {'cleared': v['cleared'], 'deaths': v['deaths'], 'alive_frames': v['alive'], 'bombs_used': 0,
                 'boss_damage': 0.0, 'confirmed_item_pickups': v['pickups']} for k, v in per.items()}
     res.update(task=TASK_ID, checkpoint='CP1', preregistration=PREREGISTRATION, per_episode=per,
                report_metrics=competence_eval.report_metrics(rows) if rows else None)

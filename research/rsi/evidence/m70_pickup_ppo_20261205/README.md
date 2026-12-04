@@ -127,3 +127,25 @@ above / below the auto-collect line); training-rollout pickups per phase; point-
 Environment: library `0b405eb1…bfced` (build_rebuilt_sim.sh + shared SDL3 3.4.12; validate_rebuilt_sim PASS),
 torch 2.9.1+cu128 CPU, Python 3.13.
 
+
+## CP1 result (run 1, 2026-12-05; ledger T-20261128-215, kind measurement) — **PASS (4/4)**
+
+`cp1/cp1.json`; the 3 parents on 96600–96603 (Stage 1 Easy, 20k, deterministic, mask on), each episode metered live
+and again by a replay of its executed moves (`cp1/parent_<p>/s1_<seed>.*`).
+
+| Threshold | Result | Pass |
+|---|---|---|
+| (a) power consistency ≥ 99% of eligible decisions (pooled) | **1,508 / 1,508 = 100%** (literal Σ `pickup_value` rule: 0 / 1,508, report only) | yes |
+| (b) 0 impossible pickups (collected, not attracted, last-seen distance > 20 px) | **0** | yes |
+| (c) episode vs replay identical (counts by class + type, per-decision rows sha256, post states, final digest) | **12 / 12** | yes |
+| (d) parents' pooled pickups ≥ 1 | **12,550** | yes |
+
+**Report only:** per episode 905–1,153 pickups (mean 1,045.8; point-class 87%, power 13%, other 0), 318–625 items
+lost per episode; **0 pickups above the auto-collect line** (the parents never fly above y = 160); point-item score
+consistency (Δscore ≥ Σ round(point_item_value × pickup_value) on decisions with a collected POINTS item, alive
+before/after) 1,117 / 1,117 decisions; 12/12 clears, 6 deaths (`competence_eval.report_metrics`: 12 episodes,
+`confirmed_item_pickups` 12,550, mean alive 12,126.2).
+**Decisions:** CP1 **291,880** (12 episodes 145,940 + 12 replays 145,940) ≤ 0.5M. Wall 19:12–19:17 UTC.
+Post-preregistration code change (report-only, disclosed): `cp1_finalize` passed episode frames instead of alive frames
+to `report_metrics`' `mean_alive_frames`; fixed and the CP1 summary recomputed from the committed files (the gate
+inputs are unchanged; `recompute` → cp1_reproduced).
