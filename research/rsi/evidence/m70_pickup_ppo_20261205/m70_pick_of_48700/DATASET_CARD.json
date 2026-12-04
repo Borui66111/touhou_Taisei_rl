@@ -1,0 +1,44 @@
+{
+ "content": "on-policy rollout states of phase indices 0-5 (TSKILL3 v1 features in the work dir; step logs + label files committed) with teacher labels v3.1 (Stage 3) / v3-m3 (Stage 1) from m61.teacher_label, used as aux-CE targets (FIFO 200k after the lineage M54 aggregate)",
+ "difficulty": "Easy (1) both stages",
+ "game_seed_block": [
+  84000,
+  84999
+ ],
+ "item_pickups_in_rollouts": 62875,
+ "known_limits": [
+  "teacher labels are a geometric risk model, not ground truth",
+  "pickup meter counts disappear-while-attracted / within grab radius (see pickup_meter.py)"
+ ],
+ "labels_mask_invalid": 273,
+ "name": "m70_pick_of_48700_rollout_aux_labels",
+ "oracle_fatal_sample": "not drawn at CP2 (labeller identical to M63, whose cards gave Stage 3 3-4/50 and Stage 1 0-1/50 oracle-fatal v3.1 labels); a sample may be added at CP3",
+ "phases": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "preregistration": "T-20261128-214",
+ "reward": "v2.1 + 30.0 (unscaled) per collected item (pickup_meter)",
+ "stages": [
+  3,
+  1,
+  3,
+  1,
+  3,
+  1
+ ],
+ "states": 175616,
+ "task": "M70",
+ "torch_seeds": [
+  5870000,
+  5870001,
+  5870002,
+  5870003,
+  5870004,
+  5870005
+ ]
+}

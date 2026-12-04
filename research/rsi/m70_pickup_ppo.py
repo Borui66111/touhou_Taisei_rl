@@ -392,13 +392,19 @@ class Run:
             self.slots.release()
 
 
-def episode_job(R, bud, kind, label, model, sha, stage, seed, d, prio, replay=False, stop_after=None):
+def episode_job(R, bud, kind, label, model, sha, stage, seed, d, prio, replay=False, stop_after=None, deadline=None):
     a = R.a
     d = pathlib.Path(d)
     d.mkdir(parents=True, exist_ok=True)
     prefix = d / f's{stage}_{seed}'
     job = f'{kind}_{label}_s{stage}_{seed}'
     done = pathlib.Path(f'{prefix}.pickups.json').exists() and pathlib.Path(f'{prefix}.difficulty.json').exists()
+    if not done and deadline is not None:
+        R.slots.acquire(prio)          # wait for a slot, then check the wall deadline (resumable: done jobs skip)
+        R.slots.release()
+        if time.time() > deadline:
+            bud.note({'job': job, 'skipped': 'wall_deadline'})
+            return
     if not done:
         worst = (stop_after or m61.TRAIN_CAP[stage]) + m61.EP_SLACK
         if not bud.reserve(job, worst):
@@ -859,10 +865,11 @@ def cmd_cp3(a):
             if sha256(model) != sha:
                 sys.exit(f'{model} sha256 differs from cp2.json')
             ths += [threading.Thread(target=episode_job, args=(R, bud, 'dev', cand(p, arm), model, sha, 1, s,
-                                                               cdir / 'dev_s1', 1)) for s in DEV_SEEDS]
+                                                               cdir / 'dev_s1', 1), kwargs={'deadline': a.deadline_epoch})
+                    for s in DEV_SEEDS]
         ths += [threading.Thread(target=episode_job, args=(R, bud, 'dev', f'parent_{p}', m67.parent_model(p),
-                                                           m67.parent_sha(p), 1, s, out / f'parent_{p}' / 'dev_s1', 2))
-                for s in DEV_SEEDS]
+                                                           m67.parent_sha(p), 1, s, out / f'parent_{p}' / 'dev_s1', 2),
+                                 kwargs={'deadline': a.deadline_epoch}) for s in DEV_SEEDS]
     for t in ths:
         t.start()
     for t in ths:
@@ -1030,6 +1037,7 @@ def main(argv=None):
         s.add_argument('--nproc', type=int, default=2)
         s.add_argument('--wall-limit-s', type=int, default=WALL_LIMIT_S)
         s.add_argument('--static-only', action='store_true')
+        s.add_argument('--deadline-epoch', type=float, default=None, help='cp3: start no new episode after this time')
     s = sub.add_parser('val-episode')
     lib(s)
     for k in ('--model', '--model-sha256', '--out-prefix'):

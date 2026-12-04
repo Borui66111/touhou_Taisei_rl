@@ -149,3 +149,45 @@ before/after) 1,117 / 1,117 decisions; 12/12 clears, 6 deaths (`competence_eval.
 Post-preregistration code change (report-only, disclosed): `cp1_finalize` passed episode frames instead of alive frames
 to `report_metrics`' `mean_alive_frames`; fixed and the CP1 summary recomputed from the committed files (the gate
 inputs are unchanged; `recompute` → cp1_reproduced).
+
+## CP2 result (run 1, 2026-12-05; ledger T-20261128-216, kind measurement) — **FAIL (0 of 3 conditions)** → stopped
+
+`cp2/cp2.json`. Both arms × 3 lineages, phase indices 0–5 (36/36 training processes rc 0; difficulty [1] reported in
+every phase), then validation of the 6 phase-5 children (Stage 1 Easy 96400–96403 at 20k, Stage 3 Easy 96500–96503 at
+10k) and of the 3 parents (Stage 3 seeds); 60/60 validation episodes rc 0; Bombs 0, fatal outward 0, difficulty
+checked every step. Model + Adam state of every phase-5 child committed (`m70_<arm>_of_<p>/cp2_model_phase5.pt`,
+`cp2_state_phase5.json`; sha256 in `cp2.json` → `training`).
+
+| Condition | ARM (pick) | CONTROL (ctrl) | Pass |
+|---|---|---|---|
+| pooled S1 val pickups ≥ 1.15 × CONTROL | **11,739** | 12,827 → ratio **0.915** | **no** |
+| S1 val clears ≥ CONTROL − 1 (of 12) | **10** | 12 | **no** |
+| no ARM lineage with S3 val mean S < 0.80 × parent | 48500 **5,688.75** vs 0.8 × 5,902.25 = 4,721.8 (ok); 48600 **5,916.75** vs 0.8 × 7,856.5 = 6,285.2 (**collapsed**); 48700 **5,708.75** vs 0.8 × 8,103.5 = 6,482.8 (**collapsed**) | — | **no** |
+
+Per candidate (S1 val pickups / clears / deaths; S3 val mean S):
+
+| Lineage | CONTROL | ARM | Parent S3 |
+|---|---|---|---|
+| 48500 | 4,271 / 4 / 4; 7,098.5 | 3,559 / 2 / 9; 5,688.75 | 5,902.25 |
+| 48600 | 4,317 / 4 / 2; 6,361.75 | 4,435 / 4 / 0; 5,916.75 | 7,856.5 |
+| 48700 | 4,239 / 4 / 0; 6,547.0 | 3,745 / 4 / 3; 5,708.75 | 8,103.5 |
+
+**Report only:**
+- Training rollouts: the ARM did learn to collect more on **Stage 3** (phase 2 / 4 pickups 24,598 / 19,436 vs
+  CONTROL 11,146 / 10,510 for 48500; 15,623 / 15,496 vs 12,212 / 11,439 for 48600; 11,914 / 17,458 vs 9,914 /
+  10,022 for 48700) but at a survival cost (48500 Stage 3 training episodes: mean alive 1,803 / 2,601 vs CONTROL
+  7,976 / 9,436 in phases 2 / 4); on Stage 1 its training pickups per phase were about equal to CONTROL's
+  (≈ 1,900–2,500 per 25,088 decisions). The bonus summed to 3,574–8,389 scaled reward units per Stage 3 phase vs
+  575–756 per Stage 1 phase: as recorded before training, the Stage 3 term dominated.
+- Validation pickups were never above the auto-collect line (0 for every model); Stage 3 val pickups ARM 36,186 vs
+  CONTROL 38,053 (pooled).
+- CONTROL vs parents on Stage 3 val: 7,098.5 / 6,361.75 / 6,547.0 vs 5,902.25 / 7,856.5 / 8,103.5 (CONTROL 48600 and
+  48700 are also below 0.80 × parent; the rule applies to the ARM only).
+- **Decisions:** CP2 **2,032,541** (aux rebuild 450,000 from the checks + training 1,053,696 + validation 528,845)
+  ≤ 2.5M. CP2 native run 19:18–21:15 UTC (1.95 h). M70 total **2,345,709** (checks 471,288 incl. the rebuild, CP1
+  291,880, CP2 without the rebuild 1,582,541) of 5.0M; worker runs 1 of ≤ 2.
+- Code: the CP2 orchestrator ran the preregistered driver (sha256 `bd04d9e8…`, = T-20261128-214 metrics); child
+  processes started after 03:18 / 03:48 SGT loaded the file with two later edits that do not touch the phase or
+  validation-episode paths (CP1 report-only fix above; an optional wall deadline for CP3 jobs, default off).
+
+**Per the preregistration: CP2 FAIL → stop, commit, wake the supervisor.** No CP3 (dev) episode was run.
