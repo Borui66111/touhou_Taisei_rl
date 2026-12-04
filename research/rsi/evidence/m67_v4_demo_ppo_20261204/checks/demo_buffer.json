@@ -1,0 +1,47 @@
+{
+ "action_histogram": [
+  7746,
+  22,
+  0,
+  302,
+  279,
+  6,
+  9,
+  0,
+  0,
+  0,
+  89,
+  93,
+  1259,
+  1350,
+  180,
+  197,
+  277,
+  200
+ ],
+ "demos": [
+  {
+   "n": 12009,
+   "offset": 0,
+   "phase": "s1n",
+   "seed": 95100
+  }
+ ],
+ "dtype": {
+  "M": "bool [N, 18] wall mask",
+  "X": "float32 [N, 612] TSKILL3 v1",
+  "Y": "int64 v4 action"
+ },
+ "label_mask_invalid": 1,
+ "rebuild": "np.concatenate of demos/<phase>/<seed>.features.npz (X, M, Y) in this order",
+ "sha256": {
+  "M": "ddc696cbee2b5b1fe26f8ec37fe47d88adfe352011d82573f4d4581c8087480a",
+  "X": "5c60443519719812f519debb14c0dc771e459a59c40fdc959e0d227ab770a73e",
+  "Y": "819a8dad344f0ee489c9d41fc5c05574905012c087272457acc4abf39c0a4a44"
+ },
+ "states": 12009,
+ "states_by_phase": {
+  "s1n": 12009,
+  "s3e20": 0
+ }
+}
