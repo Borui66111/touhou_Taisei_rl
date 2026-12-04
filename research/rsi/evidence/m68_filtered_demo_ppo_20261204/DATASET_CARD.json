@@ -1,0 +1,113 @@
+{
+ "allowed_rows": 437515,
+ "allowed_rows_sha256": "cf8dca7bf4807aab01a36c5158b0503e8ee67f35693f64c5b610cba2aeb7388d",
+ "dataset": "M67 teacher-v4 demo buffer (committed demos, re-recorded features = committed sha256) restricted to the allowed rows: Stage 3 decision index < 10,000 and no decision within [d - 120, d + 240] of a v4 death d; label = v4 executed action",
+ "decisions_cp1b": 870681,
+ "filter_summary": {
+  "allowed_rows": 437515,
+  "s1n": {
+   "below_window_kept": 239681,
+   "below_window_states": 239681,
+   "deaths_used": 0,
+   "kept": 239681,
+   "removed_beyond_stage3_window": 0,
+   "removed_by_both_rules": 0,
+   "removed_death_window_only": 0,
+   "removed_death_window_total": 0,
+   "states": 239681
+  },
+  "s3e20": {
+   "below_window_kept": 197834,
+   "below_window_states": 200000,
+   "deaths_used": 39,
+   "kept": 197834,
+   "removed_beyond_stage3_window": 148621,
+   "removed_by_both_rules": 9492,
+   "removed_death_window_only": 2166,
+   "removed_death_window_total": 11658,
+   "states": 348621
+  },
+  "stage3_below_window_kept_fraction": 0.98917
+ },
+ "game_seeds": {
+  "dev": [],
+  "sealed": [],
+  "stage1_normal": [
+   96100,
+   96101,
+   96102,
+   96103,
+   96104,
+   96105,
+   96106,
+   96107,
+   96108,
+   96109,
+   96110,
+   96111,
+   96112,
+   96113,
+   96114,
+   96115,
+   96116,
+   96117,
+   96118,
+   96119
+  ],
+  "stage3_easy": [
+   96000,
+   96001,
+   96002,
+   96003,
+   96004,
+   96005,
+   96006,
+   96007,
+   96008,
+   96009,
+   96010,
+   96011,
+   96012,
+   96013,
+   96014,
+   96015,
+   96016,
+   96017,
+   96018,
+   96019
+  ]
+ },
+ "known_defects": [
+  "Privileged teacher (simulator forks); demonstrations, not a deployable policy.",
+  "Backtracked windows replace the base planner for 8 frames; between hits the label is the base planner.",
+  "Non-alive (respawn) and invulnerable states outside the death windows stay in the buffer (as M67)."
+ ],
+ "name": "m68_filtered_v4_demo_buffer",
+ "oracle_fatal_label_rate_sample": {
+  "label_jobs_missing": 0,
+  "oracle": "M25_BESTOF_H120 (e13b lazy query of the v4 action; continuations {E2 teacher, E13 student})",
+  "sampling": "10 demos per stage x 10 pre-step-alive vulnerable allowed states, random.Random(6868); CP1b gate <= 8/100 per stage",
+  "stage1_normal": {
+   "fatal": 6,
+   "nonempty_safe_set": 99,
+   "rate": 0.06060606060606061,
+   "sampled": 100
+  },
+  "stage3_easy": {
+   "fatal": 8,
+   "nonempty_safe_set": 100,
+   "rate": 0.08,
+   "sampled": 100
+  }
+ },
+ "preregistration": "T-20261128-207",
+ "purpose": "M68 ARM: (a) half of every aux-CE minibatch, (b) rollout start states (allowed start points)",
+ "source": "evidence/m67_v4_demo_ppo_20261204 (demo_buffer.json, demos/, cp1/cp1.json death_decisions)",
+ "source_sha256": {
+  "M": "bfb3a8da3fcdd8172f9e38dafee25595638a915745a98f96ee4c44102cb1a0a6",
+  "X": "823a50b880449c792a80435a2435bb85e1dfbbf9731de8e8deabf45d2485b420",
+  "Y": "103c2ea4c3271eb9b0b90f0ee04e7fb877cc81900b48c83a7e965e2ba796ddeb"
+ },
+ "source_states": 588302,
+ "task": "M68"
+}

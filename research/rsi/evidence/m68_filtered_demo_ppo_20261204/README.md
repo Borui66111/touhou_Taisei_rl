@@ -88,3 +88,23 @@ the number of states removed by each filter rule (`cp1b/filtered_buffer.json`).
 - `precheck.json`: pipeline check of the new validation-episode child (m54 episode child + explicit difficulty + M56
   observer) on smoke seeds 47950 (Stage 3 Easy 10k) and 47951 (Stage 1 Normal 20k) with parent 48500 (not validation,
   dev, sealed or training seeds); charged as check decisions.
+
+## CP1b result (run 1, 2026-12-04 09:11–10:05 UTC; ledger "M68 CP1b") — **PASS**
+
+- **Re-record:** 40/40 demos re-simulated with M67's `demo-replay` child on the committed actions: replay_check pass,
+  replay trace and report equal to the committed ones, per-demo features sha256 equal, 0 TSKILL3 cache misses
+  (`cp1b/rerecord.json`). Concatenated buffer sha256 X / M / Y **= committed** (`demo_buffer.json`), 588,302 states.
+- **Filter** (`cp1b/filtered_buffer.json`): Stage 3 below-window states 200,000 → kept 197,834 (**98.92 %** ≥ 85 %);
+  removed beyond the window 148,621, by a death window only 2,166, by both rules 9,492; Normal 239,681 kept (0 deaths);
+  allowed rows 437,515 (sha256 `cf8dca7b…388d`).
+- **Oracle-fatal card** (M25_BESTOF_H120 lazy query of the v4 label; 10 demos × 10 pre-step-alive vulnerable
+  allowed states per stage, `random.Random(6868)`; `cp1b/card/`): **Stage 3 8/100** (100 with a non-empty safe set),
+  **Normal 6/100** (99 non-empty) → both ≤ 8/100 (Stage 3 exactly at the threshold). DATASET_CARD.json.
+- **Pipeline precondition (smoke, `cp1b/smoke.json`):** filtered ARM smoke twice identical (step / train logs, final
+  model, demo starts, aux mix); forced demo starts 96019 @ 6,951 (Stage 3) and 96119 @ 5,117 (Normal) lie in the
+  allowed sets; aux view length 437,515 in both processes; difficulty [1] / [2].
+- **Aux-buffer rebuild** of 48500 / 48600 / 48700 (m61 `rebuild`, 6 × 25,000 each): 0 digest and 0 v3.1 label
+  mismatches (charged to CP2: 450,000).
+- **Decisions:** CP1b 870,681 (re-record 588,302 + card 250,051 + smoke 32,328) ≤ 1.0M; + rebuild 450,000 (CP2
+  budget); checks 16,550. Wall 53.4 min (2 cores). Library `452bac29…` (validate_rebuilt_sim PASS), shim `a8e7beee…`,
+  torch 2.9.1+cu128 CPU, Python 3.13.
