@@ -106,3 +106,40 @@ segments accepted (720 labels; v4's base planner needed no backtrack in any of t
 1 (2,048, seeds 47900+) whose buffer held those 720 relabel rows (weighted path exercised: 26 relabel rows drawn in 24
 of 128 aux minibatches), then the card path on 5 of their states (0 fatal). No M69 training-block, validation, dev or
 sealed seed is played before the preregistration.
+
+## CP1 result (run 1, 2026-12-04 17:15–17:46 UTC; ledger "M69 CP1") — **FAIL** (1 of 3 thresholds)
+
+| Threshold (preregistered) | Result | |
+|---|---|---|
+| ARM phase 0 = M68 CONTROL phase 0 (step log, train log, model sha256), 3/3 | step logs, train logs equal; `model_phase0` sha256 **= M68 CONTROL phase-1 `init_sha256`** (`1591d401…` / `a68b68a9…` / `94c98226…`) | **PASS 3/3** |
+| ≥ 70 % of attempted hits give a hit-free replay-verified segment (pooled) | **34 / 36 = 94.4 %** (48500 11/12, 48600 12/12, 48700 11/12; 2 discarded = v4 trapped hit) | **PASS** |
+| oracle-fatal v4 labels on a 100-state Stage 3 sample ≤ 8/100 (all 100 labelled) | **13 / 100** (93 with a non-empty safe set; 100/100 labelled) | **FAIL** |
+
+**CP1 FAIL → stop (brief), commit, wake the supervisor.** No phase 1 was started; the Stage 1 Normal card (phase-1
+labels) was never reached.
+
+- **Relabel (report only):** hits in the phase-0 logs (warm-up incl.) 22 / 21 / 18, Stage 3 window, first 12 per chain;
+  accepted segments 34 → **6,120 new labels** (1,980 / 2,160 / 1,980), 69 of them mask-invalid (e17 rule would
+  exclude them); v4 backtracked in 16 of the 34 accepted segments (19 backtracks); **v4 vs student
+  disagreement on the first 60 segment states 1,260 / 2,160 = 58 %**. 0 skipped for the job cap.
+- **Card (report only):** the 13 fatal labels cluster: **9 in one segment** (`48600_0_90003_4145`), 2 in
+  `48600_0_90000_4140`, 1 each in two others; **10 / 13 are action 0 (stay)**. Under the M67 card rule the label is
+  judged with M25's continuations (E2 teacher / E13 student), not with v4's own continuation (every accepted segment
+  is hit-free under v4's continuation by construction).
+- **Infrastructure failure (disclosed, fixed, rerun; not evidence):** attempt 1 (16:52–17:15 UTC, `cp1/attempt1_infra/`)
+  ran phase 0 with this session's library path strings. Step and train logs equalled M68's, but the identity check
+  (a) read `state_phase0.json` from the evidence dir instead of the work dir (FileNotFoundError; fixed in
+  `identity_check(out, p, work)`, which also re-hashes `model_phase0.pt`), and (b) the torch_ppo checkpoint embeds
+  `config.library_path` / `resource_path`, so a model file can only reproduce M68's sha256 with M68's path strings.
+  The rerun passed the library / resources at M68's path strings
+  (`/home/claude/touhou_taisei_rl/my_test/upstream/taisei-sim-rebuild/install/…`, a symlink to this session's
+  validated build `8a6dee29…`) and reproduced M68's phase-0 model files byte for byte. Attempt 1's 150,528 decisions
+  are charged.
+- **Decisions:** CP1 585,358 (training 301,056 = 2 × 150,528 incl. attempt 1; relabel 164,213; card 120,089) ≤ 0.8M;
+  checks 468,227 (rebuild 450,000 + smoke + check-relabel + card path). **M69 so far 1,053,585** of 5.0M. Native run
+  2026-12-04 16:17–17:46 UTC (1.5 h, 2 cores). Library `8a6dee29…` (validate_rebuilt_sim PASS), shim `a8e7beee…`,
+  torch 2.9.1+cu128 CPU, Python 3.13.
+- **Resumable state:** `m69_arm_of_<p>/cp1_model_phase0.pt` (model + Adam; = M68's phase-0 files) +
+  `cp1_state_phase0.json`, phase-0 step logs, `relabel/phase0.segments.jsonl.gz` (v4 actions, digests, flags) and
+  `relabel/phase0.summary.json` (features / masks / labels sha256 of the relabel arrays, kept in the work dir; a resume
+  re-runs the deterministic relabel and checks these sha256). `m69_v4_recovery_ppo.py recompute` → cp1 reproduced.

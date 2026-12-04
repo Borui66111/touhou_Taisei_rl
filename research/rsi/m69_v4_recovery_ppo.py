@@ -784,7 +784,7 @@ def card_rows(cdirs, card_dir):
     return rows, missing
 
 
-def identity_check(out, p):
+def identity_check(out, p, work):
     """ARM phase 0 vs M68 CONTROL phase 0: step log, train log (phase 0 rows), model sha (= M68 phase-1 init)."""
     a_dir, c_dir = pathlib.Path(out) / cand(p), M68_DIR / m68.cand(p, 'ctrl')
     r = {}
@@ -795,9 +795,11 @@ def identity_check(out, p):
         r['train_log'] = [x for x in tr if x['phase'] == 0] == [x for x in tc if x['phase'] == 0]
         pc = [json.loads(l) for l in (c_dir / 'phases.jsonl').read_text().splitlines()]
         pa = [json.loads(l) for l in (a_dir / 'phases.jsonl').read_text().splitlines()]
-        r['model_sha256'] = pa[0]['model_sha256'] if 'model_sha256' in pa[0] else None
         r['m68_phase1_init_sha256'] = [x for x in pc if x['phase'] == 1][0]['init_sha256']
-        r['arm_phase0_model_sha256'] = json.loads((a_dir / 'state_phase0.json').read_text())['model_sha256']
+        st = json.loads((pathlib.Path(work) / 'state_phase0.json').read_text())
+        r['arm_phase0_model_sha256'] = st['model_sha256']
+        if sha256(pathlib.Path(work) / 'model_phase0.pt') != st['model_sha256']:
+            raise ValueError('model_phase0.pt sha256 differs from state_phase0.json')
         r['model'] = r['arm_phase0_model_sha256'] == r['m68_phase1_init_sha256']
         r['pass'] = bool(r['step_log'] and r['train_log'] and r['model'])
     except (FileNotFoundError, IndexError, KeyError, ValueError) as exc:
@@ -960,7 +962,7 @@ def cmd_cp1(a):
         cdir.mkdir(parents=True, exist_ok=True)
         work.mkdir(parents=True, exist_ok=True)
         if phase_job(R, bud, p, 0, work, cdir):
-            idn = identity_check(out, p)
+            idn = identity_check(out, p, work)
             _w(cdir / 'identity_phase0.json', idn)
             if idn['pass']:
                 relabel_job(R, bud, p, 0, work, cdir)
