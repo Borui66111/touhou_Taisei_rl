@@ -89,3 +89,40 @@ PASS), torch 2.9.1+cu128 CPU, Python 3.13.
 5,702 frames, **not cleared, 3 deaths (game over)**, 840 pickups, 1,003 of 5,503 alive decisions above the line,
 G1 true on 2,643. It is a single training-side episode, not a CP1 seed and not used by any criterion; nothing was
 changed after it (the teachers, the seeds and the selection rule are the brief's).
+
+## CP1 result (ledger T-20261128-226) — **FAIL: no teacher selected (both fail the survival guards) → M74 stopped per the preregistration**
+
+Run 2026-12-06 01:05–01:13 SGT (2 cores, 36 episodes, every process ≤ 35 s, 36/36 rc 0), driver = the preregistered
+file (unchanged). `cp1/cp1.json`; `m74_gate_teacher.py recompute` → cp1_reproduced true, fixture_check pass,
+0 manifest mismatches.
+
+| Seeds 103000–103011, Stage 1 Easy 20k | v3-m3 | T_A (w .016) | T_B (w .048) |
+|---|---|---|---|
+| Pooled confirmed pickups | 11,684 | 12,252 (1.049×) | 10,747 (0.920×) |
+| Clears (of 12) | **12** | **8** (< 11 → ineligible) | **8** (< 11 → ineligible) |
+| Deaths | **4** | **16** (> 10 → ineligible) | **24** (> 10 → ineligible) |
+| Game overs (3 deaths) | 0 | 4 | 4 |
+| Alive share above the line (y < 160) | 0 % | 5.62 % | 15.64 % |
+| Pickups above / below the line | 0 / 11,684 | 1,273 / 10,979 | 3,173 / 7,574 |
+| Items lost | 4,228 | 2,563 | 1,196 |
+| Mean alive frames | 12,598 | 10,675 | 9,368 |
+| G1 true (share of alive decisions) | 43.0 % (shadow, T_A's gate) | 44.7 % | 37.9 % |
+| Label ≠ v3-m3 (alive) | 25.6 % (shadow, T_A) | 27.7 % | 29.5 % |
+| Bombs / mask bound / impossible pickups | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 0 |
+
+**Selection rule (preregistered):** eligible iff clears ≥ 12 − 1 = 11 and deaths ≤ 4 + 6 = 10. Neither T_A (8 / 16)
+nor T_B (8 / 24) is eligible → **no teacher selected → CP1 FAIL** (the pickup ≥ 1.30× and the alive-above-the-line
+conditions are judged only for a selected teacher; report: neither variant would reach 1.30× either, T_A 1.049×,
+T_B 0.920×). Difficulty [1] every step on all 36 episodes.
+
+**Mechanism (report only; `cp1/y_profile.json`):** the persistent gate does move the planner up — T_B's median y on
+G1-true states is 173.5 (5 % quantile 86) and T_A's 397.5 (5 % 134), vs M73 T_poc 450 — and items lost fall by 39 %
+(T_A) / 72 % (T_B). But survival collapses: 4 game overs per variant, mean alive frames −15 % / −26 %, so the extra
+pickups per alive second are eaten by the shorter episodes. Overall alive y quantiles (5/25/50/75 %): v3-m3 477 / 481 /
+485 / 490; T_A 153 / 380 / 477 / 487; T_B 114 / 183 / 471 / 487.
+
+**Decisions:** checks 5,702 + CP1 394,710 (≤ 0.6M) = **M74 400,412** of 3.9M; worker runs 1 of ≤ 2. No aux rebuild,
+no CP2 / CP3.
+
+**Brief fallback that applies:** CP1 FAIL on the guards → the upper screen is unsafe for a non-oracle teacher (both
+teachers spend > 3 % of alive time above the line, so the "risk term keeps the planner out" fallback does not apply).
