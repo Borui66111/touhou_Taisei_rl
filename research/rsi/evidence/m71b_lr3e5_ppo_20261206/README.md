@@ -104,3 +104,55 @@ counted 46 integers in M70's and M72's own seed-scan / forbidden-block listings 
 which list the M67/M68 blocks as *used*) as overlaps. The scan was refined before this preregistration to split
 block declarations from played seeds (`evidence_scan`, tested); the rerun of `checks` reused the rebuild and smoke
 (no new native decisions) and passed: 0 played overlaps in 6,222 evidence files, 46 declarations (M70 / M72 only).
+
+## CP1 result (run 1, 2026-12-05 18:29–19:31 UTC; ledger "M71b CP1") — **FAIL** → stopped per the preregistration
+
+ARM phases 0–5 on 3 chains (18/18 phase processes rc 0; difficulty [1]/[2] every phase; Adam fresh in phase 0 and
+restored in phases 1–5), then validation of the 3 ARM phase-5 children with M68's CP2 child (24/24 episodes rc 0;
+Bombs 0, fatal outward 0, difficulty checked). **Adam lr check: every param_group lr = 3e-5 in all 18 committed
+checkpoints** (`m71b_arm_of_<p>/adam_lr/phase<j>.json`; Adam step 3,136 after phase 0 = 98 updates × 32 minibatches,
+incl. the critic warm-up). Driver unchanged since the preregistration (`da11dc55…`).
+
+| model | S3 val mean S (96200–96203) | Normal val clears / deaths (96300–96303) | val score |
+|---|---|---|---|
+| parent 48500 (M68, committed) | 7,647.00 | 4 / 3 | 11,647.00 |
+| CONTROL 48500 (M68, committed) | 6,178.75 | 4 / 6 | 10,178.75 |
+| **ARM 48500 (lr 3e-5)** | **7,106.75** | 4 / 5 | 11,106.75 |
+| parent 48600 | 7,497.25 | 1 / 9 | 8,497.25 |
+| CONTROL 48600 | 8,198.25 | 1 / 11 | 9,198.25 |
+| **ARM 48600** | **8,999.50** | 1 / 9 | 9,999.50 |
+| parent 48700 | 6,237.00 | 4 / 5 | 10,237.00 |
+| CONTROL 48700 | 8,309.50 | 4 / 4 | 12,309.50 |
+| **ARM 48700** | **7,109.25** | 2 / 6 | 9,109.25 |
+
+**CP1 gate (preregistered):** ARM arm-mean val score **10,071.83** vs threshold 1.03 × 10,562.17 = 10,879.03 → ratio
+**0.954**; ARM Normal val clears **7 / 12** (needs ≥ 11; CONTROL 9) → **no signal**; collapse: none (ARM S3 7,106.75 /
+8,999.5 / 7,109.25 ≥ floors 6,117.6 / 5,997.8 / 4,989.6). **CP1 FAIL.** No CP2 / dev episode run.
+
+Report only: ARM Stage 3 val arm mean 7,738.5 vs CONTROL 7,562.2 (1.02×; ARM higher on 48500 and 48600, lower on
+48700) and vs parents 7,127.1 (0.93 / 1.20 / 1.14 × parent); the miss comes from Normal clears (ARM 4 / 1 / 2 vs
+CONTROL 4 / 1 / 4) — 48700 lost 2 Normal clears. Normal val deaths ARM 20 vs CONTROL 21.
+
+**Mechanism (report only, `cp1/cp1.json` `mechanism_report_only`):** the 0.5 clip still binds on 100 % of PPO
+minibatches in every ARM phase. Mean |Δθ| (all parameters) parent → phase 5: ARM **≈ 58.7–60.0 × 1e-4** vs CONTROL
+**≈ 129–132 × 1e-4** (0.45–0.46×); per update over phases 1–5: ARM ≈ 19.6–20.0 × 1e-6 vs CONTROL ≈ 44.6–45.9 × 1e-6
+(0.44×); phase 0 (parent → phase 0, 98 updates): ARM ≈ 24–25 × 1e-4 vs CONTROL ≈ 55–56 × 1e-4 (CONTROL phase 0 = M69's
+committed byte-identical phase-0 model). So the ARM's steps are ~0.45× CONTROL's (lr ratio 0.30) — the step size did
+drop as intended. ARM per-phase |Δθ| is flat after phase 1 (≈ 15–16 × 1e-4 per phase). Training-episode alive means per
+phase (ARM / CONTROL, 2–9 episodes each) are in `cp1.json`; no systematic difference across phases.
+
+**Decisions:** checks 454,096 (aux rebuild 450,000 + smoke 4,096) + CP1 run 747,056 (training 526,848 + validation
+220,208) = **CP1 line 1,201,152** ≤ 1.8M. M71b total **1,201,152** of 3.5M; worker runs 1 of ≤ 2. Native run
+18:02–19:31 UTC (1.5 h ≤ 3.5 h; CP1 62 min), 2 cores, every process < 12 min. No infrastructure failures in CP1.
+
+**Environment:** library `8d3cb761…` (build_rebuilt_sim.sh + shared SDL3 taisei-3.4.12; validate_rebuilt_sim PASS
+6/6 checks), shim `a8e7beee…`, torch 2.9.1+cu128 CPU, Python 3.13.18.
+
+**Resumable state:** per chain `cp1_model_phase0..5.pt` (torch_ppo checkpoint: model + Adam), `cp1_state_phase5.json`,
+`phases.jsonl`, `train.jsonl`, step logs, labels, telemetry, torch-seed and difficulty logs, `val_phase5/`.
+
+**By the brief:** CP1 FAIL → PPO step size is not the Stage 3 limiter at this budget; retire with M61/M63; next
+candidate laser-motion TTI (supervisor's decision).
+
+`python3 research/rsi/m71b_lr3e5_ppo.py recompute research/rsi/evidence/m71b_lr3e5_ppo_20261206` → `cp1_reproduced`,
+`adam_lr_reproduced`, 0 manifest mismatches.
