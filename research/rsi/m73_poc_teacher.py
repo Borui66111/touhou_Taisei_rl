@@ -782,6 +782,35 @@ def cp1_finalize(out):
     return 0
 
 
+def cp1_y_profile(out):
+    """Report only (added after CP1 ran; reads committed traces + shadow rows): where the alive player is, overall and
+    on G-true states, per teacher."""
+    out = pathlib.Path(out)
+    res = {}
+    for t in TEACHERS:
+        ys, yg = [], []
+        for s in TEACHER_SEEDS:
+            tr = read_gz(out / 'cp1' / t / f's1_{s}.trace.jsonl.gz')
+            sh = read_gz(out / 'cp1' / t / f's1_{s}.shadow_rows.jsonl.gz')
+            for r, x in zip(tr, sh):
+                if r['pre']['alive']:
+                    y = r['pre']['player_y'] * 560.0
+                    ys.append(y)
+                    if x[1]:
+                        yg.append(y)
+        ys.sort()
+        yg.sort()
+
+        def q(a, p):
+            return round(a[int(p * (len(a) - 1))], 1) if a else None
+        res[t] = {'alive_decisions': len(ys), 'y_quantiles_5_25_50_75': [q(ys, p) for p in (.05, .25, .5, .75)],
+                  'share_alive_y_lt_300': sum(y < 300 for y in ys) / len(ys),
+                  'share_alive_y_lt_poc': sum(y < pm.POC_Y for y in ys) / len(ys),
+                  'gate_true_alive': len(yg), 'gate_true_y_quantiles_5_50': [q(yg, p) for p in (.05, .5)]}
+    _w(out / 'cp1' / 'y_profile.json', res)
+    return res
+
+
 # ------------------------------------------------------------------ CP2: student (ARM) + Stage 1 validation
 def chain(R, bud, p, t0):
     a = R.a

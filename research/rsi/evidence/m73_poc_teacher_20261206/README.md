@@ -73,3 +73,32 @@ torch 2.9.1+cu128 CPU, Python 3.13.
 **Disclosed pre-prereg check:** one T_poc pipeline episode on check seed 102500 (11,825 frames, cleared, 0 deaths,
 981 pickups, 796 alive decisions above the line) verified the CP1 child end to end. It is not a CP1 seed and is not
 used by any criterion; the CP1 criteria are the brief's, unchanged.
+
+## CP1 result (ledger T-20261128-223) — **FAIL on the pickup condition → M73 stopped per the preregistration**
+
+Run 2026-12-06 00:20–00:26 SGT (2 cores, 24 episodes, every process ≤ 32 s), driver = preregistered code path
+(the only post-prereg edit is the report-only `cp1_y_profile`, which reads committed files). `cp1/cp1.json`;
+`m73_poc_teacher.py recompute` → cp1_reproduced true, fixture_check pass, 0 manifest mismatches.
+
+| Seeds 102000–102011, Stage 1 Easy 20k | v3-m3 | T_poc | Threshold | |
+|---|---|---|---|---|
+| Pooled confirmed pickups | 11,255 | 12,744 (**1.132×**) | ≥ 1.30× | **FAIL** |
+| Clears (of 12) | 12 | 12 | ≥ 11 | pass |
+| Deaths | 6 | 5 | ≤ 12 | pass |
+| Alive share above the line (y < 160) | 0 | 1.04 % (1,515 / 146,285) | > 0 | pass |
+
+Report only: items lost 4,389 → 3,672 (−16 %); pickups above the line 0 → 258; point 10,046 → 11,416, power
+1,205 → 1,322; T_poc per-seed pickups 985–1,173 (v3-m3 891–1,049); mean alive frames 12,635 → 12,190 (all clears);
+Bombs 0; impossible pickups 0; mask never bound (0 interventions); difficulty [1] every step. G true on 36.7 % (v3-m3
+driving) / 32.7 % (T_poc driving) of alive decisions; T_poc vs v3-m3 label disagreement 21.7 % / 18.7 % of alive
+decisions.
+
+Mechanism (report only, `cp1/y_profile.json`): T_poc's median alive y stays at 480.5 (v3-m3 485.0); 5 % quantile 259
+(v3-m3 477); 6.6 % of alive decisions above y 300, 1.0 % above the line. On G-true states the median y is 450 — the
+gate mostly fires while the player is still low and switches off as the player rises past the items (once most of
+the 8 nearest items are no longer > 28 px above, the target returns to 480), so T_poc rarely reaches the line.
+Inferred, not tested: the brief's gate (dy relative to the player) is self-cancelling; an absolute-position gate or
+hysteresis would be needed to hold the player above the line.
+
+Per the preregistration and the brief's fallback: CP1 FAIL on pickups → stop (no CP2 / CP3; no aux rebuild was
+spent). Decisions: checks 17,825 + CP1 298,684 = **316,509** of the 3.8M M73 budget; 1 of ≤ 2 worker runs.
