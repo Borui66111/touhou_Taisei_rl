@@ -82,3 +82,55 @@ the mechanism telemetry above. The optional Stage 3 Easy val on 96500–96503 is
 **Fallback (brief):** CP1 FAIL with ARM training pickups not above CONTROL → a scalar bonus cannot teach item seeking at
 this budget; P2 needs item-aware features or a pickup-aware teacher (re-plan). CP1 FAIL on the survival guards only →
 INDETERMINATE; the supervisor decides on a smaller β.
+
+### Checks before the preregistration (`checks/checks.json`)
+**462,288 decisions** (charged to the CP1 line and the 4.2M total): pins OK (m70 `60a6a5c9…`, m67 `1929dd1b…`,
+m61 `2cadecde…`), parents' sha256 = M63; stage schedule [1] × 6; seed scan chose 85000 / 100000 / 101000; aux rebuild
+3 lineages × 6 iterations (`m61.cmd_rebuild`): 0 digest / 0 label mismatches (450,000); smoke (parent 48500, seeds
+47900+, both processes Stage 1 Easy, 2 × 2,048): ARM twice identical (step logs, train logs, per-decision pickups,
+final model), first rollout ARM = CONTROL in actions with reward difference 0.30 × pickups, ARM `pickup` component =
+30 × pickups on all 8 updates, difficulty [[1], [1]], stage ids [[1], [1]], torch seeds 5,850,000 / 5,850,001,
+0 TSKILL3 cache misses, mechanism telemetry 2,048 decisions per process — PASS (12,288).
+Environment: library `ba83c561…ce41` (build_rebuilt_sim.sh + shared SDL3 3.4.12; validate_rebuilt_sim PASS),
+torch 2.9.1+cu128 CPU, Python 3.13.
+
+## CP1 result (run 1, 2026-12-05; ledger T-20261128-220, kind measurement) — **FAIL (pickup condition)** → stopped
+
+`cp1/cp1.json`. Both arms × 3 lineages, phase indices 0–5, all Stage 1 Easy (36/36 training processes rc 0;
+difficulty [1] and stage [1] reported in every phase), then validation of the 6 phase-5 children on 96400–96403
+(Stage 1 Easy, 20k, deterministic, mask on, meter on; 24/24 episodes rc 0; Bombs 0, fatal outward 0, difficulty
+checked every step). Model + Adam state of every phase-5 child committed (`m72_<arm>_of_<p>/cp1_model_phase5.pt`,
+`cp1_state_phase5.json`; sha256 in `cp1.json` → `training`). Driver unchanged since the preregistration (sha256
+`cc93ed15…`, = T-20261128-219 metrics).
+
+| Condition | ARM (pick) | CONTROL (ctrl) | Pass |
+|---|---|---|---|
+| pooled S1 val pickups ≥ 1.15 × CONTROL | **12,248** | 12,644 → ratio **0.969** | **no** |
+| S1 val clears ≥ CONTROL − 1 (of 12) | 11 | 12 | yes |
+| pooled S1 val deaths ≤ CONTROL + 6 | 9 | 3 | yes (9 ≤ 9) |
+
+Per candidate (S1 val pickups / clears / deaths / mean S):
+
+| Lineage | CONTROL | ARM |
+|---|---|---|
+| 48500 | 4,029 / 4 / 0 / 12,072.0 | 4,122 / 3 / 5 / 12,249.75 |
+| 48600 | 4,387 / 4 / 2 / 12,203.75 | 3,985 / 4 / 2 / 12,123.25 |
+| 48700 | 4,228 / 4 / 1 / 12,232.0 | 4,141 / 4 / 2 / 12,201.0 |
+
+**Mechanism (report only, `cp1.json` → `training.*.mechanism_per_phase`):**
+- Training pickups (phases 0–5, Stage 1 Easy, same seed blocks per lineage): ARM 14,686 / 15,071 / 14,823 vs CONTROL
+  14,569 / 14,487 / 14,531 → pooled **1.023 ×**; phases 1–5 only (after the warm-up): ARM 10,471 / 10,512 / 10,409 vs
+  CONTROL 10,582 / 10,429 / 10,372 (≈ 1.00 ×). Items lost: ARM 5,244 / 5,263 / 4,900 vs CONTROL 5,495 / 4,715 / 4,928.
+- The bonus was large: ARM bonus 4,406 / 4,521 / 4,447 scaled units vs summed returned reward 6,388 / 6,501 / 6,440
+  → **bonus share of return 0.65–0.73 in every phase**; it did not change behaviour measurably.
+- **0 alive decisions above the auto-collect line (y < 160) and 0 pickups above it**, in every phase of every
+  candidate (both arms) and in every validation episode.
+- Validation pickups by class: point-class ARM 10,494 vs CONTROL 11,058; power ARM 1,750 vs CONTROL 1,581; items lost
+  ARM 4,977 vs CONTROL 4,427.
+- **Decisions:** CP1 line **1,809,150** = checks 462,288 (aux rebuild 450,000 + smoke 12,288) + training 1,053,696 +
+  validation 293,166 ≤ 2.2M. This is the **M72 total so far** (of 4.2M); worker runs 1 of ≤ 2. Native run: checks
+  06:51–07:16 SGT, CP1 07:17–08:04 SGT (47 min), 2 cores, every process < 4 min.
+
+**Per the preregistration: CP1 FAIL → stop, commit, wake the supervisor.** No CP2 (dev) episode was run. Brief
+fallback: CP1 FAIL with ARM training pickups not above CONTROL (1.02 ×; ≈ 1.00 × after the warm-up) → a scalar
+bonus cannot teach item seeking at this budget; P2 needs item-aware features or a pickup-aware teacher (re-plan).

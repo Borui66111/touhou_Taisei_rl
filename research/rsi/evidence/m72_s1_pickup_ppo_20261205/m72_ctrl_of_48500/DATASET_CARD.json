@@ -1,0 +1,64 @@
+{
+ "content": "on-policy Stage 1 Easy rollout states of phase indices 0-5 (incl. the phase-0 critic warm-up; TSKILL3 v1 features in the work dir; step logs + label files committed) labelled by m61.teacher_label(stage 1) = v3-m3 (m58.v3m3), used as aux-CE targets in a FIFO 200k buffer that starts from the lineage M54 aggregate (rebuilt by replay; 3 Stage 3 v3.1 + 3 Stage 1 v3-m3 iterations, 150,000 states)",
+ "difficulty": "Easy (1)",
+ "game_seed_block": [
+  85000,
+  85999
+ ],
+ "game_seeds_used": [
+  85000,
+  85001,
+  85002,
+  85003,
+  85004,
+  85005,
+  85006,
+  85007,
+  85008,
+  85009,
+  85010,
+  85011,
+  85012,
+  85013,
+  85014,
+  85015,
+  85016,
+  85017
+ ],
+ "item_pickups_in_rollouts": 14569,
+ "known_limits": [
+  "teacher labels are a geometric risk model, not ground truth",
+  "pickup meter counts disappear-while-attracted / within grab radius (pickup_meter.py)"
+ ],
+ "labels_mask_invalid": 0,
+ "name": "m72_ctrl_of_48500_rollout_aux_labels",
+ "oracle_fatal_sample": "not drawn (labeller identical to M63 Stage 1 phases, whose cards gave 0-1/50 oracle-fatal v3-m3 labels)",
+ "phases": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "preregistration": "T-20261128-219",
+ "reward": "v2.1",
+ "stages": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "states": 175616,
+ "task": "M72",
+ "torch_seeds": [
+  5850000,
+  5850001,
+  5850002,
+  5850003,
+  5850004,
+  5850005
+ ]
+}
