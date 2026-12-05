@@ -1,0 +1,242 @@
+{
+ "bound_m73_equals_m74_helpers": {
+  "ta": [
+   880,
+   880
+  ],
+  "tb": [
+   880,
+   880
+  ]
+ },
+ "child_entry_point": [
+  "/usr/local/bin/python3",
+  "/home/claude/touhou_taisei_rl/research/rsi/m74_gate_teacher.py"
+ ],
+ "decisions": 5702,
+ "fixture_test": {
+  "gate1_false": 213,
+  "gate1_false_v3m3_recomputed_bit_identical": 213,
+  "gate1_false_variants_bit_identical_to_v3m3": 213,
+  "gate1_true": 667,
+  "gate1_true_label_differs_from_v3m3": {
+   "ta": 448,
+   "tb": 587
+  },
+  "gate1_true_label_equals_frozen_label": {
+   "ta": 667,
+   "tb": 667
+  },
+  "gate1_true_max_abs_error": {
+   "ta": 2.842170943040401e-14,
+   "tb": 5.684341886080802e-14
+  },
+  "gate1_true_within_1e-9_of_frozen": {
+   "ta": 667,
+   "tb": 667
+  },
+  "gate_obs_equals_gate_features": 880,
+  "pass": true,
+  "source": "evidence/m73_poc_teacher_20261206/checks",
+  "states": 880
+ },
+ "m61_sha256_ok": true,
+ "m67_sha256_ok": true,
+ "m70_sha256_ok": true,
+ "m72_control_children": {
+  "48500": {
+   "sha256_ok": true,
+   "val": {
+    "bombs": 0,
+    "clears": 4,
+    "deaths": 0,
+    "difficulty_ok": true,
+    "fatal_outward": 0,
+    "lost": 1424,
+    "mean_S": 12072.0,
+    "other": 1,
+    "per_seed_S": [
+     12472,
+     11512,
+     12230,
+     12074
+    ],
+    "per_seed_pickups": [
+     920,
+     1175,
+     1071,
+     863
+    ],
+    "pickups": 4029,
+    "point": 3512,
+    "power": 516,
+    "y_band": {
+     "above_poc": 0,
+     "below_poc": 4029
+    }
+   }
+  },
+  "48600": {
+   "sha256_ok": true,
+   "val": {
+    "bombs": 0,
+    "clears": 4,
+    "deaths": 2,
+    "difficulty_ok": true,
+    "fatal_outward": 0,
+    "lost": 1490,
+    "mean_S": 12203.75,
+    "other": 2,
+    "per_seed_S": [
+     12122,
+     12354,
+     12119,
+     12220
+    ],
+    "per_seed_pickups": [
+     1085,
+     1149,
+     1127,
+     1026
+    ],
+    "pickups": 4387,
+    "point": 3837,
+    "power": 548,
+    "y_band": {
+     "above_poc": 0,
+     "below_poc": 4387
+    }
+   }
+  },
+  "48700": {
+   "sha256_ok": true,
+   "val": {
+    "bombs": 0,
+    "clears": 4,
+    "deaths": 1,
+    "difficulty_ok": true,
+    "fatal_outward": 0,
+    "lost": 1513,
+    "mean_S": 12232.0,
+    "other": 2,
+    "per_seed_S": [
+     12420,
+     12144,
+     12297,
+     12067
+    ],
+    "per_seed_pickups": [
+     1137,
+     975,
+     1009,
+     1107
+    ],
+    "pickups": 4228,
+    "point": 3709,
+    "power": 517,
+    "y_band": {
+     "above_poc": 0,
+     "below_poc": 4228
+    }
+   }
+  }
+ },
+ "m72_control_val_matches_brief": true,
+ "m72_control_val_pooled": {
+  "clears": 12,
+  "deaths": 3,
+  "pickups": 12644
+ },
+ "m72_sha256_ok": true,
+ "m73_sha256_ok": true,
+ "parent_sha256_ok": {
+  "48500": true,
+  "48600": true,
+  "48700": true
+ },
+ "pipeline_episode": {
+  "alive": 5503,
+  "alive_above_poc": 1003,
+  "cleared": false,
+  "deaths": 3,
+  "frames": 5702,
+  "gate_true_alive": 2643,
+  "pickups": 840,
+  "seed": 103500,
+  "teacher": "tb"
+ },
+ "provenance": {
+  "library_sha256": "ddf0540b754dc0f1538ff250d4fd8d2aef7c7257c0e684bee6746b14c8e6454a",
+  "m61_sha256": "2cadecdeec48659cdcd467a8d1674dc467f5f88e4ae43f1413ab17cbd1fc36f9",
+  "m67_sha256": "1929dd1bb1b339220831f76d77ac138180881a11af8ffb7e59803d911e0540f8",
+  "m70_sha256": "60a6a5c9d302561b0af896dc1d354a057fa72b030533ad9590c7b13964af6f79",
+  "m72_sha256": "cc93ed15a1773358b9dea6263ea69b1e742abbc7cd45fd7a296f6a83c16f1b78",
+  "m73_sha256": "11a93e02bfa6b9f493754949c0d2a801e178cf7127278e19f1b3b5dd343410c8",
+  "m74_sha256": "ab7034c314386fd633508b85e7a11a251b6c009535b9e854f9e24f43683b3bfb",
+  "pickup_meter_sha256": "dfb37ae84a161aa71659dd1542ab6da8b10be9a9c8bbaf81b76cd8899d635b07",
+  "python": "3.13.18",
+  "risk_aware_teacher_sha256": "14caa1f70449b0d0ce0ef35346e64f0d9675459e28e654bee1b0274d7e678564",
+  "torch": "2.9.1+cu128"
+ },
+ "rollout_blocks": {
+  "48500": 85000,
+  "48600": 100000,
+  "48700": 101000
+ },
+ "seed_scan": {
+  "chosen": 103000,
+  "rule": "first 1,000-block upward from 103000 with no collision",
+  "scan": {
+   "103000": {
+    "evidence_overlaps": 0,
+    "files_scanned": 6759,
+    "first": [],
+    "ledger_seed_key_hits": [],
+    "seed_integers_scanned": 29755,
+    "used_or_forbidden_overlaps": []
+   },
+   "104000": {
+    "evidence_overlaps": 0,
+    "files_scanned": 6759,
+    "first": [],
+    "ledger_seed_key_hits": [],
+    "seed_integers_scanned": 29755,
+    "used_or_forbidden_overlaps": []
+   },
+   "105000": {
+    "evidence_overlaps": 0,
+    "files_scanned": 6759,
+    "first": [],
+    "ledger_seed_key_hits": [],
+    "seed_integers_scanned": 29755,
+    "used_or_forbidden_overlaps": []
+   },
+   "106000": {
+    "evidence_overlaps": 0,
+    "files_scanned": 6759,
+    "first": [],
+    "ledger_seed_key_hits": [],
+    "seed_integers_scanned": 29755,
+    "used_or_forbidden_overlaps": []
+   },
+   "107000": {
+    "evidence_overlaps": 0,
+    "files_scanned": 6759,
+    "first": [],
+    "ledger_seed_key_hits": [],
+    "seed_integers_scanned": 29755,
+    "used_or_forbidden_overlaps": []
+   }
+  }
+ },
+ "stage_of_phase": [
+  1,
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "static_ok": true,
+ "teacher_block_matches_scan": true
+}
