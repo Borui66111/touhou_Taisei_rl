@@ -20,8 +20,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 JOBS = 'research/rsi/fanout/jobs/'
-ALLOWED_ENTRIES = {'research/rsi/m80_fanout.py'}
-ALLOWED_MODES = {'f0-replay', 'f0-smoke', 'chain'}
+ALLOWED_ENTRIES = {'research/rsi/m80_fanout.py', 'research/rsi/m75_fanout.py'}   # m75: M75 CP3 (lane A, run 2)
+ALLOWED_MODES = {'f0-replay', 'f0-smoke', 'chain', 'm75-train', 'm75-eval'}
 RESERVED = {'--library', '--resource-path', '--nothreads-shim', '--out-dir', '--work-dir', '--nproc'}
 MAX_JOBS, MAX_TIMEOUT = 3, 330
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')

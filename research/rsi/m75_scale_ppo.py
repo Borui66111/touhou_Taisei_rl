@@ -111,6 +111,17 @@ CP2_HARD_STOP = 2_800_000                    # train 24 x 25,088 x 3 = 1,806,336
 # resume (added in run 2, orchestration only): FIFO-window replay of a lineage's committed steps logs, charged to the
 # line it serves (prereg budget text) but held to its own hard stop, since the CP2 / CP3 hard stops count train + val
 RESUME_HARD_STOP = 650_000                   # 3 lineages x 8 window phases x 25,088 = 602,112 (+ margin)
+RESUME_LINEAGE_HARD_STOP = 210_000           # one lineage's window (CP3 parts on runners): 8 x 25,088 = 200,704
+# CP3 (coded in run 2, before any CP3 training phase or dev episode; prereg: "dev eval of the index-107 models
+# (primary, fixed now): Stage 3 Easy 16 dev 10k (S16), Stage 1 Normal 16 dev 20k, Stage 1 Easy 16 dev 20k")
+DEV_SEEDS = list(range(42152, 42168))
+DEV = {'s3e': (3, EASY, DEV_SEEDS), 's1n': (1, NORMAL, DEV_SEEDS), 's1e': (1, EASY, DEV_SEEDS)}
+CP3_PARTS = ((48, 77), (78, 107))            # one runner job per lineage and part (each atomic; <= 330 min)
+CP3_TRAIN = 60 * 25_088 * 3                  # 4,515,840
+CP3_DEV_WORST = 3 * (16 * (10_000 + 15) + 32 * (20_000 + 15))      # 2,402,160
+CP3_VAL_WORST = 3 * (8 * (10_000 + 15) + 12 * (20_000 + 15))       # 960,900 (report only; cut first)
+CP3_HARD_STOP = CP3_TRAIN + CP3_VAL_WORST + CP3_DEV_WORST          # 7,878,900 (prereg CP3 <= 7.88M)
+CP3_PART_WALL_S = int(4.75 * 3600)           # no new phase after this (runner job timeout 330 min)
 TOTAL_BUDGET = 16_000_000
 WALL_LIMIT_S = int(5.5 * 3600)               # no new training phase after this orchestrator wall time
 SMOKE_PARENT = 48500
@@ -399,11 +410,14 @@ def cmd_val_episode(a):
     import m54_stage3_curriculum as m54
     import m56_normal_gate as m56
     stage, seed, d = int(a.stage), int(a.seed), int(a.difficulty)
-    blk = [k for k, (st, dd, seeds) in VAL.items() if st == stage and dd == d and seed in seeds]
+    sets = DEV if getattr(a, 'set', 'val') == 'dev' else VAL
+    blk = [k for k, (st, dd, seeds) in sets.items() if st == stage and dd == d and seed in seeds]
     if len(blk) != 1 or seed in m61.SEALED:
-        sys.exit('validation seeds of V only')
+        sys.exit('validation seeds of V only' if sets is VAL else 'development seeds 42152-42167 only')
     if not preregistered():
         sys.exit('M75 validation episodes need the M75 preregistration in the ledger')
+    if sets is DEV and a.model_sha256 not in cp3_dev_models():
+        sys.exit('dev episodes: only the committed CP3 index-107 models (prereg: dev models fixed = index 107)')
     cap = m54.S3_CAP if stage == 3 else m54.S1_CAP
     if cap != m61.TRAIN_CAP[stage]:
         sys.exit('cap mismatch')
@@ -483,9 +497,10 @@ def start_model(p):
     return M68_DIR / m68.cand(p, 'ctrl') / 'cp2_model_phase5.pt', c2['training'][m68.cand(p, 'ctrl')]['model_phase5_sha256']
 
 
-def val_job(R, bud, label, model, sha, block, seed, d, prio=1):
-    stage, diff, _ = VAL[block]
-    d = pathlib.Path(d)
+def val_job(R, bud, label, model, sha, block, seed, d, prio=1, sets=None):
+    sets = sets or VAL
+    stage, diff, _ = sets[block]
+    d = pathlib.Path(d) / block if sets is DEV else pathlib.Path(d)    # DEV: Normal and Easy share the seeds
     d.mkdir(parents=True, exist_ok=True)
     prefix = d / f's{stage}_{seed}'
     if pathlib.Path(str(prefix) + '.report.jsonl.gz').exists() and pathlib.Path(str(prefix) + '.difficulty.json').exists():
@@ -493,6 +508,8 @@ def val_job(R, bud, label, model, sha, block, seed, d, prio=1):
     worst = m61.TRAIN_CAP[stage] + m61.EP_SLACK
     cmd = ME + ['val-episode', *_lib(R.a), '--model', str(model), '--model-sha256', sha, '--stage', str(stage),
                 '--difficulty', str(diff), '--seed', str(seed), '--out-prefix', str(prefix)]
+    if sets is DEV:
+        cmd += ['--set', 'dev']
 
     def used(rc):
         if rc == 0:
@@ -502,26 +519,29 @@ def val_job(R, bud, label, model, sha, block, seed, d, prio=1):
                     'difficulty.json', 'm56meta.json', 'm56obs.jsonl.gz', 'tsr'):
             pathlib.Path(f'{prefix}.{suf}').unlink(missing_ok=True)
         return worst
-    R.job(bud, f'val_{label}_{block}_{seed}', worst, cmd, str(prefix) + '.stderr.txt', prio, used_fn=used)
+    kind = 'dev' if sets is DEV else 'val'
+    R.job(bud, f'{kind}_{label}_{block}_{seed}', worst, cmd, str(prefix) + '.stderr.txt', prio, used_fn=used)
 
 
 def val_all(R, bud, label, model, sha, d, prio=1):
     return [(val_job, (R, bud, label, model, sha, blk, s, d, prio)) for blk in VAL for s in VAL[blk][2]]
 
 
-def val_summary(d):
-    """{'s3': {...}, 'n': {...}, 'e': {...}, 'score', 's3_mean'} or None if incomplete."""
+def val_summary(d, sets=None):
+    """{'s3': {...}, 'n': {...}, 'e': {...}, 'score', 's3_mean'} or None if incomplete (sets: VAL or DEV)."""
     import m54_stage3_curriculum as m54
+    sets = sets or VAL
     d = pathlib.Path(d)
     if not d.exists():
         return None
     res = {}
     for blk, key in (('s3e', 's3'), ('s1n', 'n'), ('s1e', 'e')):
-        stage, diff, seeds = VAL[blk]
-        e = m54._episodes(d, stage, seeds)
+        stage, diff, seeds = sets[blk]
+        dd = d / blk if sets is DEV else d
+        e = m54._episodes(dd, stage, seeds)
         if not e.get('complete'):
             return None
-        difs = [json.loads((d / f's{stage}_{s}.difficulty.json').read_text())['reported_difficulty_values']
+        difs = [json.loads((dd / f's{stage}_{s}.difficulty.json').read_text())['reported_difficulty_values']
                 for s in seeds]
         res[key] = {'per_seed': [{k: r[k] for k in ('seed', 'alive', 'frames', 'deaths', 'bombs', 'cleared',
                                                     'truncated')} for r in e['per_seed']],
@@ -860,23 +880,30 @@ def cmd_resume_prep(a):
     if n not in (2, 3):
         sys.exit('resume-prep serves CP2 / CP3')
     apply()
-    L = CP_LAST[n - 1]
+    L = int(a.from_index) if getattr(a, 'from_index', None) is not None else CP_LAST[n - 1]
+    if n == 2 and L != CP_LAST[1]:
+        sys.exit('CP2 resumes from index 23')
+    if n == 3 and L not in [CP_LAST[2]] + [hi for _, hi in CP3_PARTS[:-1]]:
+        sys.exit('CP3 resumes from index 47 or from the end of a committed CP3 part')
+    src_tag = f'cp{n - 1}' if L == CP_LAST[n - 1] else f'cp{n}'
     out, work0 = pathlib.Path(a.out_dir), pathlib.Path(a.work_dir)
     tag = f'cp{n}'
     (out / tag).mkdir(parents=True, exist_ok=True)
-    bud = m67.Budget(out / tag / 'resume_budget.json', 0, RESUME_HARD_STOP)
+    parents = [int(x) for x in a.parents.split(',')] if a.parents else PARENTS
+    sfx = '' if not a.parents else f'_{"_".join(map(str, parents))}_from{L}'
+    bud = m67.Budget(out / tag / f'resume_budget{sfx}.json', 0,
+                     RESUME_HARD_STOP if not a.parents else RESUME_LINEAGE_HARD_STOP * len(parents))
     bud.write()
     R = Run(a)
     rec = {'task': TASK_ID, 'checkpoint': tag.upper(), 'resume_from_index': L, 'lineages': {}}
-    parents = [int(x) for x in a.parents.split(',')] if a.parents else PARENTS
 
     def one(p):
         cdir, work = out / cand(p), work0 / cand(p)
         work.mkdir(parents=True, exist_ok=True)
-        model, stf = cdir / f'cp{n - 1}_model_phase{L}.pt', cdir / f'cp{n - 1}_state_phase{L}.json'
+        model, stf = cdir / f'{src_tag}_model_phase{L}.pt', cdir / f'{src_tag}_state_phase{L}.json'
         st = json.loads(stf.read_text())
         if st['phase'] != L or sha256(model) != st['model_sha256']:
-            raise SystemExit(f'cp{n - 1} model / state mismatch ({p})')
+            raise SystemExit(f'{src_tag} model / state mismatch ({p})')
         for src, dst in ((model, work / f'model_phase{L}.pt'), (stf, work / f'state_phase{L}.json')):
             if dst.exists() and sha256(dst) != sha256(src):
                 raise SystemExit(f'{dst} exists and differs')
@@ -918,7 +945,7 @@ def cmd_resume_prep(a):
     rec['decisions'] = sum(b['charged'].values())
     rec['pass'] = all(v['window_ok'] for v in rec['lineages'].values()) and len(rec['lineages']) == len(parents)
     rec['provenance'] = _provenance(a)
-    _w(out / tag / ('resume_prep.json' if not a.parents else f'resume_prep_{"_".join(map(str, parents))}.json'), rec)
+    _w(out / tag / f'resume_prep{sfx}.json', rec)
     print(json.dumps({'pass': rec['pass'], 'decisions': rec['decisions']}))
     return 0 if rec['pass'] else 1
 
@@ -1104,6 +1131,249 @@ def segment_finalize(out, n):
     return 0
 
 
+# ------------------------------------------------------------------ CP3 (coded in run 2, before any CP3 phase / dev episode)
+def cp3_part(hi):
+    parts = [pt for pt in CP3_PARTS if pt[1] == hi]
+    if len(parts) != 1:
+        raise SystemExit(f'no CP3 part ends at {hi}')
+    return parts[0]
+
+
+def cp3_dev_models(out=None):
+    """{sha256: parent} of the committed CP3 index-107 models: the only models dev episodes may run (prereg)."""
+    out = pathlib.Path(out or OUT_DIR)
+    shas = {}
+    for p in PARENTS:
+        mf, st = out / cand(p) / f'cp3_model_phase{CP_LAST[3]}.pt', out / cand(p) / f'cp3_state_phase{CP_LAST[3]}.json'
+        if mf.exists() and st.exists():
+            j = json.loads(st.read_text())
+            if j['phase'] == CP_LAST[3] and sha256(mf) == j['model_sha256']:
+                shas[j['model_sha256']] = p
+    return shas
+
+
+def task_decisions(out):
+    """All decisions charged to M75 so far (checks + CP0 + CP1 + resume check + every CP2 / CP3 budget file)."""
+    out = pathlib.Path(out)
+    tot = json.loads((out / 'checks' / 'checks.json').read_text())['decisions']
+    for tag in ('cp0', 'cp1'):
+        tot += sum(json.loads((out / tag / 'budget.json').read_text())['charged'].values())
+    tot += sum(json.loads(q.read_text())['states'] for q in sorted((out / 'resume_check').glob('phase*.summary.json')))
+    for tag in ('cp2', 'cp3'):
+        for q in sorted((out / tag).glob('*budget*.json')) if (out / tag).exists() else []:
+            tot += sum(json.loads(q.read_text())['charged'].values())
+    return tot
+
+
+def cpu_record():
+    model = None
+    try:
+        for line in open('/proc/cpuinfo'):
+            if line.startswith('model name'):
+                model = line.split(':', 1)[1].strip()
+                break
+    except OSError:
+        pass
+    return {'model_name': model, 'vendor': 'AMD' if model and 'AMD' in model else 'Intel' if model and 'Intel' in model
+            else None, 'math_env': {k: os.environ.get(k) for k in ('ATEN_CPU_CAPABILITY', 'MKL_CBWR', 'ONEDNN_MAX_CPU_ISA')}}
+
+
+def _cp2_unambiguous(out):
+    f = pathlib.Path(out) / 'cp2' / 'cp2.json'
+    return f.exists() and bool(json.loads(f.read_text())['cp2'].get('unambiguous_pass'))
+
+
+def cmd_cp3_train(a):
+    """One CP3 part (48-77 or 78-107) of the given lineage(s) from the work dir prepared by resume-prep: the M68
+    CONTROL phase process unchanged, then the part-end model + Adam + state copied to cp3_model_phase<hi>.pt /
+    cp3_state_phase<hi>.json. On runners: one lineage per job, each part atomic in one job (supervisor F0' extended)."""
+    if not preregistered():
+        sys.exit('training needs the M75 preregistration in the ledger')
+    out, work0 = pathlib.Path(a.out_dir), pathlib.Path(a.work_dir)
+    if not _cp2_unambiguous(out):
+        sys.exit('CP3 needs an unambiguous CP2 pass (else the supervisor decides)')
+    lo, hi = cp3_part(int(a.upto))
+    apply()
+    parents = [int(x) for x in a.parents.split(',')]
+    R = Run(a)
+    t0 = time.time()
+    res = {}
+
+    def chain(p):
+        cdir, work = out / cand(p), work0 / cand(p)
+        key = f'{p}_{lo}_{hi}'
+        bud = m67.Budget(out / 'cp3' / f'budget_train_{key}.json', 0, (hi - lo + 1) * m61.PHASE)
+        bud.write()
+        meta = {'parent': p, 'indices': [lo, hi], 'starts_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                'provenance': _provenance(a), 'cpu': cpu_record()}
+        if not (work / f'state_phase{lo - 1}.json').exists():
+            bud.note({'job': cand(p), 'stopped': f'index {lo - 1} state missing'})
+            res[p] = False
+            return
+        done = True
+        for j in range(lo, hi + 1):
+            if (work / f'state_phase{j}.json').exists():
+                continue
+            if time.time() - t0 > a.wall_limit_s:
+                bud.note({'job': f'{cand(p)}_phase{j}', 'skipped': 'wall_limit'})
+                done = False
+                break
+            if not phase_job(R, bud, p, j, work, cdir):
+                bud.note({'job': f'{cand(p)}_phase{j}', 'stopped': 'phase failed'})
+                done = False
+                break
+        if done:
+            model = work / f'model_phase{hi}.pt'
+            st = json.loads((work / f'state_phase{hi}.json').read_text())
+            done = st['model_sha256'] == sha256(model)
+            if done:
+                shutil.copyfile(model, cdir / f'cp3_model_phase{hi}.pt')
+                shutil.copyfile(work / f'state_phase{hi}.json', cdir / f'cp3_state_phase{hi}.json')
+        meta.update(finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), wall_s=round(time.time() - t0, 1),
+                    complete=done)
+        _w(out / 'cp3' / f'run_meta_train_{key}.json', meta)
+        res[p] = done
+    _threads([(chain, (p,)) for p in parents])
+    print(json.dumps({'cp3_part': [lo, hi], 'complete': res}))
+    return 0 if all(res.values()) else 1
+
+
+def cmd_cp3_eval(a):
+    """Dev eval (primary, fixed by the prereg) of the committed index-107 model(s), then V (report only; cut first if
+    the task's worst case would pass 16M)."""
+    if not preregistered():
+        sys.exit('needs the M75 preregistration in the ledger')
+    out = pathlib.Path(a.out_dir)
+    apply()
+    devm = cp3_dev_models(out)
+    parents = [int(x) for x in a.parents.split(',')]
+    R = Run(a)
+    res = {}
+
+    def one(p):
+        cdir = out / cand(p)
+        mf = cdir / f'cp3_model_phase{CP_LAST[3]}.pt'
+        st = json.loads((cdir / f'cp3_state_phase{CP_LAST[3]}.json').read_text())
+        if devm.get(st['model_sha256']) != p:
+            res[p] = 'index-107 model missing or sha256 mismatch'
+            return
+        bud = m67.Budget(out / 'cp3' / f'budget_eval_{p}.json', 0,
+                         (CP3_DEV_WORST + CP3_VAL_WORST) // 3)
+        bud.write()
+        meta = {'parent': p, 'starts_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+                'provenance': _provenance(a), 'cpu': cpu_record()}
+        _threads([(val_job, (R, bud, f'{cand(p)}_cp3', mf, st['model_sha256'], blk, sd, cdir / f'dev_phase{CP_LAST[3]}',
+                             0, DEV)) for blk in DEV for sd in DEV[blk][2]])
+        worst_v = CP3_VAL_WORST // 3
+        if task_decisions(out) + worst_v <= TOTAL_BUDGET:
+            _threads(val_all(R, bud, f'{cand(p)}_cp3', mf, st['model_sha256'], cdir / f'val_phase{CP_LAST[3]}', prio=1))
+            meta['v_report'] = 'run'
+        else:
+            bud.note({'job': f'val_{cand(p)}_cp3', 'skipped': 'task budget: V report cut first (prereg)'})
+            meta['v_report'] = 'cut (task budget)'
+        meta.update(finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
+        _w(out / 'cp3' / f'run_meta_eval_{p}.json', meta)
+        res[p] = 'ok' if val_summary(cdir / f'dev_phase{CP_LAST[3]}', DEV) else 'dev incomplete'
+    _threads([(one, (p,)) for p in parents])
+    print(json.dumps({'cp3_eval': res}))
+    return 0 if all(v == 'ok' for v in res.values()) else 1
+
+
+def final_from_dev(dev):
+    """dev: {p: val_summary(..., DEV)} -> final criteria (brief verbatim, FINAL)."""
+    s16 = {p: Fraction(dev[p]['s3_mean']) for p in PARENTS}
+    sc_n = sum(dev[p]['n']['clears'] for p in PARENTS)
+    sd_n = sum(dev[p]['n']['deaths'] for p in PARENTS)
+    sc_e = sum(dev[p]['e']['clears'] for p in PARENTS)
+    sd_e = sum(dev[p]['e']['deaths'] for p in PARENTS)
+    bombs = sum(dev[p]['bombs'] for p in PARENTS)
+    fo = sum(dev[p]['fatal_outward'] for p in PARENTS)
+    v3, vn = verdict_stage3(s16), verdict_normal(sc_n, sd_n)
+    g = guard_final(sc_e, sd_e, bombs, fo)
+    arm = sum(s16.values(), Fraction(0)) / 3
+    return {'S16': {str(p): float(v) for p, v in s16.items()}, 'arm_mean_S16': float(arm),
+            'e28r_S16': {str(p): float(v) for p, v in FINAL['e28r_s16'].items()},
+            'wins_vs_e28r_parent': sum(s16[p] > FINAL['e28r_s16'][p] for p in PARENTS),
+            'normal_sum_clears': sc_n, 'normal_sum_deaths': sd_n, 'easy_sum_clears': sc_e, 'easy_sum_deaths': sd_e,
+            'bombs': bombs, 'fatal_outward': fo, 'stage3': v3, 'normal': vn, 'guard': g,
+            'h75': verdict_h75(v3, vn, g, True)}
+
+
+def cp3_finalize(out):
+    out = pathlib.Path(out)
+    hi = CP_LAST[3]
+    lo = CP_LAST[2] + 1
+    dev = {p: val_summary(out / cand(p) / f'dev_phase{hi}', DEV) for p in PARENTS}
+    complete = all(v is not None for v in dev.values())
+    res = {'task': TASK_ID, 'checkpoint': 'CP3', 'preregistration': PREREGISTRATION, 'complete': complete,
+           'indices': [lo, hi], 'ppo_phases_beyond_e28r': hi + 1,
+           'dev': {cand(p): (val_record(v) if v else None) for p, v in dev.items()},
+           'dev_difficulty_ok': all(v['difficulty_ok'] for v in dev.values() if v)}
+    if complete:
+        res['final'] = final_from_dev(dev)
+        if not res['dev_difficulty_ok']:
+            res['final']['h75'] = 'INDETERMINATE'
+            res['final']['note'] = 'difficulty check failed'
+    else:
+        res['final'] = {'h75': 'INDETERMINATE', 'reason': 'incomplete dev evaluation'}
+    # V report (training-side): index-107 vs REF / CP1 / CP2; val-best checkpoint (report only)
+    ref = {p: val_summary(out / 'ref' / f'ref_{p}' / 'val') for p in PARENTS}
+    vrep = {}
+    for n, last in ((1, CP_LAST[1]), (2, CP_LAST[2]), (3, hi)):
+        arm = {p: val_summary(out / cand(p) / f'val_phase{last}') for p in PARENTS}
+        if all(arm.values()):
+            vrep[f'cp{n}'] = {'arm_mean_val_score': float(sum((Fraction(arm[p]['score']) for p in PARENTS),
+                                                               Fraction(0)) / 3),
+                              'per_lineage': {cand(p): val_record(arm[p]) for p in PARENTS}}
+    if all(ref.values()):
+        vrep['ref_mean_val_score'] = float(sum((Fraction(ref[p]['score']) for p in PARENTS), Fraction(0)) / 3)
+    have = [k for k in ('cp1', 'cp2', 'cp3') if k in vrep]
+    vrep['val_best_checkpoint_report_only'] = max(have, key=lambda k: vrep[k]['arm_mean_val_score']) if have else None
+    res['v_report_only'] = vrep
+    res['training'] = {}
+    for p in PARENTS:
+        cdir = out / cand(p)
+        ph = [json.loads(l) for l in (cdir / 'phases.jsonl').read_text().splitlines()] if (cdir / 'phases.jsonl').exists() else []
+        ph = [x for x in ph if lo <= x['phase'] <= hi]
+        dif = [json.loads((cdir / 'difficulty' / f'phase{j}.json').read_text()) for j in range(lo, hi + 1)
+               if (cdir / 'difficulty' / f'phase{j}.json').exists()]
+        ts = [json.loads(l) for l in (cdir / 'torch_seeds.jsonl').read_text().splitlines()] if (cdir / 'torch_seeds.jsonl').exists() else []
+        ts = [t for t in ts if lo <= t['phase'] <= hi]
+        res['training'][cand(p)] = {
+            'phases_done': len(ph), 'phases_unique': len({x['phase'] for x in ph}),
+            'decisions': sum(x['decisions'] for x in ph), 'episodes_started': sum(x['episodes_started'] for x in ph),
+            'game_seed_range': [min(min(x['game_seeds']) for x in ph), max(max(x['game_seeds']) for x in ph)] if ph else None,
+            'difficulty_reported_ok': all(x['reported'] == [m67.stage_difficulty(stage_of(x['phase']))] for x in dif)
+            and len(dif) == hi - lo + 1,
+            'torch_seeds_ok': [t['torch_seed'] for t in ts] == [torch_seed(p, j) for j in range(lo, lo + len(ts))]
+            and len(ts) == hi - lo + 1,
+            'model_sha256': json.loads((cdir / f'cp3_state_phase{hi}.json').read_text())['model_sha256']
+            if (cdir / f'cp3_state_phase{hi}.json').exists() else None,
+            'parts_cpu': {q.name: json.loads(q.read_text()).get('cpu') for q in sorted((out / 'cp3').glob(f'run_meta_train_{p}_*.json'))},
+            'report_only': training_report(cdir, lo, hi)}
+    integrity = all(t['difficulty_reported_ok'] and t['torch_seeds_ok'] and t['phases_done'] == hi - lo + 1
+                    and t['phases_unique'] == hi - lo + 1 for t in res['training'].values())
+    res['training_integrity'] = integrity
+    if not integrity:
+        res['final']['h75'] = 'INDETERMINATE'
+        res['final']['integrity_note'] = 'training integrity failed (phases / torch seeds / difficulty)'
+    charged = {}
+    for q in sorted((out / 'cp3').glob('*budget*.json')):
+        charged[q.name] = sum(json.loads(q.read_text())['charged'].values())
+    res['decisions_by_file'] = charged
+    res['decisions_cp3_train_val_dev'] = sum(v for k, v in charged.items() if k.startswith('budget_'))
+    res['decisions_cp3_resume'] = sum(v for k, v in charged.items() if k.startswith('resume_'))
+    res['hard_stop_train_val_dev'] = CP3_HARD_STOP
+    res['within_hard_stop'] = res['decisions_cp3_train_val_dev'] <= CP3_HARD_STOP
+    res['task_decisions'] = task_decisions(out)
+    res['task_budget'] = TOTAL_BUDGET
+    _w(out / 'cp3' / 'cp3.json', res)
+    write_manifest(out)
+    print(json.dumps({k: res[k] for k in ('final', 'complete', 'training_integrity', 'task_decisions')}, indent=1,
+                     default=float))
+    return 0
+
+
 def write_manifest(out, name='SHA256SUMS'):
     out = pathlib.Path(out)
     files = sorted(q for q in out.rglob('*') if q.is_file() and not q.name.startswith('SHA256SUMS'))
@@ -1182,6 +1452,17 @@ def main(argv=None):
     s.add_argument('--nproc', type=int, default=2)
     s.add_argument('--cp', type=int, choices=[2, 3], required=True)
     s.add_argument('--parents', default='')
+    s.add_argument('--from-index', type=int, default=None)
+    for name in ('cp3-train', 'cp3-eval'):
+        s = sub.add_parser(name)
+        lib(s)
+        s.add_argument('--out-dir', default=str(OUT_DIR))
+        s.add_argument('--work-dir', required=True)
+        s.add_argument('--nproc', type=int, default=2)
+        s.add_argument('--parents', required=True)
+        s.add_argument('--wall-limit-s', type=float, default=CP3_PART_WALL_S)
+        if name == 'cp3-train':
+            s.add_argument('--upto', type=int, choices=[hi for _, hi in CP3_PARTS], required=True)
     s = sub.add_parser('restore')
     lib(s)
     s.add_argument('--parent', type=int, choices=PARENTS, required=True)
@@ -1195,13 +1476,15 @@ def main(argv=None):
     s.add_argument('--stage', type=int, choices=[1, 3], required=True)
     s.add_argument('--difficulty', type=int, choices=[EASY, NORMAL], required=True)
     s.add_argument('--seed', type=int, required=True)
-    for name in ('cp0-finalize', 'cp1-finalize', 'cp2-finalize', 'recompute'):
+    s.add_argument('--set', choices=['val', 'dev'], default='val')
+    for name in ('cp0-finalize', 'cp1-finalize', 'cp2-finalize', 'cp3-finalize', 'recompute'):
         sub.add_parser(name).add_argument('evidence_dir')
     a = ap.parse_args(argv)
     if a.mode in ('restore',):
         apply()
     return {'checks': cmd_checks, 'cp0': cmd_cp0, 'segment': cmd_segment, 'restore': cmd_restore,
-            'resume-prep': cmd_resume_prep,
+            'resume-prep': cmd_resume_prep, 'cp3-train': cmd_cp3_train, 'cp3-eval': cmd_cp3_eval,
+            'cp3-finalize': lambda x: cp3_finalize(x.evidence_dir),
             'val-episode': cmd_val_episode, 'cp0-finalize': lambda x: cp0_finalize(x.evidence_dir),
             'cp1-finalize': lambda x: segment_finalize(x.evidence_dir, 1),
             'cp2-finalize': lambda x: segment_finalize(x.evidence_dir, 2), 'recompute': cmd_recompute}[a.mode](a)

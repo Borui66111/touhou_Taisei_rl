@@ -216,3 +216,35 @@ continue into CP3).
 lineage, 48600, now below its REF on S3). Rollout KL to REF keeps growing (S3 ≈ 0.22–0.49, Normal ≈ 0.55–0.86 per
 index) while the rollout-action = teacher-label share stays ≈ 0.58–0.69 (S3) / 0.50–0.57 (Normal) — no drift away
 from the anchor. Per-index values in `cp2/cp2.json` → `training.<cand>.report_only`.
+
+## CP3 code (run 2; committed before any CP3 training phase and before any dev episode)
+
+Coded and committed in run 2 after the CP2 commit; nothing below changes a criterion, threshold, seed block or
+recipe constant of the preregistration.
+
+- **Training (indices 48–107)** in two parts per lineage, **48–77** and **78–107** (`CP3_PARTS`), each atomic in one
+  GitHub-hosted runner job (supervisor Cycle 49, F0′ extended: one lineage per job, CPU vendor recorded in
+  `cp3/run_meta_train_<p>_<lo>_<hi>.json`; a part may start from a committed checkpoint produced on another vendor —
+  reproducibility is then claimed per job vendor; evaluation claims rest on the committed traces). Job =
+  `m75_fanout.py m75-train --parent <p> --upto <hi>` → `resume-prep --cp 3 --from-index <lo−1>` (digest-checked replay
+  of the committed FIFO-window steps logs, 8 × 25,088 per lineage, own hard stop) → `cp3-train` (the M68 CONTROL
+  phase process unchanged; torch seed 100 p + j + 5,000,000; rollout seeds continue in the lineage's block) →
+  `cp3_model_phase<hi>.pt` + `cp3_state_phase<hi>.json`. Runner math env pinned by `fanout/run_job.py`
+  (ATEN_CPU_CAPABILITY=default, MKL_CBWR=COMPAT, ONEDNN_MAX_CPU_ISA=SSE41); CP0–CP2 ran locally unpinned.
+- **Dev eval (primary, fixed by the prereg) of the index-107 models only** (`cp3-eval`; the dev child refuses any model
+  whose sha256 is not a committed `cp3_state_phase107.json`): Stage 3 Easy 42152–42167 (10k cap), Stage 1 Normal
+  42152–42167 (20k), Stage 1 Easy 42152–42167 (20k); the V validation child (m54 episode child, deterministic argmax,
+  mask on, skills NONE, M56 read-only difficulty observer, difficulty passed explicitly and checked) with the dev seed
+  set — for Stage 3 Easy this is M61/M63's dev child (`m54.cmd_episode`, 10k) plus the read-only observer. Outputs in
+  `m75_arm_of_<p>/dev_phase107/{s3e,s1n,s1e}/`.
+- **Final criteria** (`final_from_dev`, the preregistered `verdict_stage3` / `verdict_normal` / `guard_final` /
+  `verdict_h75`): S16 = mean Stage 3 value over the 16 dev seeds (10k truncation counts 10,000) per lineage; Normal
+  ΣC / ΣD and Easy ΣC / ΣD summed over the 3 × 16 episodes; Bombs and fatal outward summed over all 144 dev episodes.
+- **V on the index-107 models** is report only and is run after the dev eval only if the task's worst case stays
+  ≤ 16M (prereg: "CP3's report-only V evaluation is cut first").
+- **Budget:** CP3 train + dev + V hard stop 7,878,900 (4,515,840 + 2,402,160 + 960,900; prereg ≤ 7.88M), each job
+  holding its own share (train part (hi − lo + 1) × 25,088; eval 1,121,020 per lineage); window replays
+  `resume_budget_<p>_from<L>.json` (≤ 210,000 per lineage and part) charged to the CP3 line.
+- **Retrieval:** each job's evidence changes are committed back under `research/rsi/fanout/results/<job>/<name>/`;
+  `m75_fanout.py merge <dir>…` checks the job manifest, rc 0, and that every changed evidence file is still at its job
+  base sha256 here, then copies the files into this directory. `cp3-finalize` writes `cp3/cp3.json`.

@@ -172,5 +172,73 @@ class Resume(unittest.TestCase):
         self.assertIn('m75_arm_of_48500', str(m.phase_labels_file(48500, 6)))
 
 
+class CP3(unittest.TestCase):
+    def test_constants(self):
+        self.assertEqual(m.CP3_PARTS, ((48, 77), (78, 107)))
+        self.assertEqual(m.CP3_PARTS[0][0], m.CP_LAST[2] + 1)
+        self.assertEqual(m.CP3_PARTS[-1][1], m.CP_LAST[3])
+        self.assertEqual(sum(hi - lo + 1 for lo, hi in m.CP3_PARTS), 60)
+        self.assertEqual(m.CP3_TRAIN, 4_515_840)
+        self.assertEqual(m.CP3_DEV_WORST, 2_402_160)
+        self.assertEqual(m.CP3_VAL_WORST, 960_900)
+        self.assertEqual(m.CP3_HARD_STOP, 7_878_900)
+        self.assertEqual(m.DEV_SEEDS, list(range(42152, 42168)))
+        self.assertEqual({k: v[:2] for k, v in m.DEV.items()}, {'s3e': (3, 1), 's1n': (1, 2), 's1e': (1, 1)})
+        self.assertEqual(m.cp3_part(77), (48, 77))
+        self.assertEqual(m.cp3_part(107), (78, 107))
+        with self.assertRaises(SystemExit):
+            m.cp3_part(60)
+
+    def test_no_dev_model_before_cp3(self):
+        if not (m.OUT_DIR / m.cand(48500) / 'cp3_state_phase107.json').exists():
+            self.assertEqual(m.cp3_dev_models(), {})
+
+    def test_task_decisions(self):
+        self.assertGreaterEqual(m.task_decisions(m.OUT_DIR), 4_147_844)
+
+    @staticmethod
+    def _dev(s3, nc, nd, ec, ed, bombs=0, fo=0):
+        return {'s3_mean': Fraction(s3), 'n': {'clears': nc, 'deaths': nd}, 'e': {'clears': ec, 'deaths': ed},
+                'bombs': bombs, 'fatal_outward': fo}
+
+    def test_final_supported_stage3(self):
+        dev = {48500: self._dev(7500, 10, 30, 16, 5), 48600: self._dev(7400, 10, 30, 16, 5),
+               48700: self._dev(7400, 9, 30, 15, 5)}
+        f = m.final_from_dev(dev)
+        self.assertEqual(f['stage3'], 'SUPPORTED')
+        self.assertEqual(f['normal'], 'FALSIFIED')              # 29 clears <= 29
+        self.assertTrue(f['guard'])
+        self.assertEqual(f['h75'], 'SUPPORTED')
+
+    def test_final_guard_blocks(self):
+        dev = {48500: self._dev(7500, 12, 20, 14, 5), 48600: self._dev(7400, 12, 20, 16, 5),
+               48700: self._dev(7400, 12, 20, 15, 5)}
+        f = m.final_from_dev(dev)
+        self.assertEqual((f['stage3'], f['normal']), ('SUPPORTED', 'SUPPORTED'))
+        self.assertFalse(f['guard'])                             # Easy 45 < 46
+        self.assertEqual(f['h75'], 'INDETERMINATE')
+
+    def test_final_falsified(self):
+        dev = {48500: self._dev(6800, 9, 40, 16, 5), 48600: self._dev(6900, 10, 40, 16, 5),
+               48700: self._dev(6900, 10, 40, 16, 5)}
+        f = m.final_from_dev(dev)
+        self.assertEqual((f['stage3'], f['normal'], f['h75']), ('FALSIFIED', 'FALSIFIED', 'FALSIFIED'))
+
+
+class Fanout(unittest.TestCase):
+    def test_wrapper(self):
+        sys.path.insert(0, str(HERE / 'fanout'))
+        import m75_fanout as w
+        import plan
+        self.assertIn('research/rsi/m75_fanout.py', plan.ALLOWED_ENTRIES)
+        self.assertEqual(w.EVIDENCE, m.OUT_DIR)
+        self.assertEqual(w.PART_ENDS, tuple(hi for _, hi in m.CP3_PARTS))
+        self.assertEqual(w.changed({'a': '1', 'b': '2'}, {'a': '1', 'b': '3', 'c': '4'}), ['b', 'c'])
+        spec = {'job_id': 'm75-cp3a-test', 'entry': 'research/rsi/m75_fanout.py', 'timeout_minutes': 330,
+                'matrix': [{'name': f'train-{p}', 'args': ['m75-train', '--parent', str(p), '--upto', '77']}
+                           for p in m.PARENTS]}
+        self.assertEqual(plan.validate(spec), [])
+
+
 if __name__ == '__main__':
     unittest.main()
