@@ -704,9 +704,58 @@ def cp1_compute(out):
     return vals, g
 
 
+def check_manifest(d):
+    """Re-check a committed-back job output directory against its SHA256SUMS: (n files, mismatches)."""
+    d = pathlib.Path(d)
+    bad, n = [], 0
+    for line in (d / 'SHA256SUMS').read_text().splitlines():
+        h, _, rel = line.partition('  ')
+        n += 1
+        if not (d / rel).exists() or sha256(d / rel) != h:
+            bad.append(rel)
+    return n, bad
+
+
+def merge_results(job_dir, dst):
+    """Symlink view of the per-runner chain outputs (results/<job>/chain-<p>/...) as one CP1 directory: dst/<arm>/ and
+    dst/chain_<p>.json, so cp1_compute reads all three lineages. Returns the manifest check per runner."""
+    job_dir, dst = pathlib.Path(job_dir), pathlib.Path(dst)
+    dst.mkdir(parents=True, exist_ok=True)
+    checks = {}
+    for p in m78.PARENTS:
+        src = job_dir / f'chain-{p}'
+        if not src.exists():
+            checks[str(p)] = None
+            continue
+        n, bad = check_manifest(src)
+        checks[str(p)] = {'files': n, 'mismatches': bad}
+        for name in (m78.arm_name(p), f'chain_{p}.json', f'budget_{p}.json'):
+            link = dst / name
+            if (src / name).exists() and not link.exists():
+                link.symlink_to((src / name).resolve())
+    return checks
+
+
 def cmd_cp1(a):
     global PREREGISTRATION
     PREREGISTRATION = prereg_id()
+    if getattr(a, 'results_dir', None):
+        merged = pathlib.Path(a.work_dir if getattr(a, 'work_dir', None) else '/tmp') / 'm78_cp1_merged'
+        manifests = merge_results(a.results_dir, merged)
+        vals, g = cp1_compute(merged)
+        res = {'task': 'M78', 'run_under': TASK_ID, 'checkpoint': 'CP1', 'preregistration': PREREGISTRATION, 'cp1': g,
+               'val_seeds': m73.VAL_SEEDS, 'val': vals, 't76_training': {}, 'chains': {}, 'manifests': manifests,
+               'results_dir': str(pathlib.Path(a.results_dir).resolve().relative_to(ROOT))}
+        for p in m78.PARENTS:
+            cdir = merged / m78.arm_name(p)
+            res['t76_training'][m78.arm_name(p)] = m78.t76_training_summary(cdir) if cdir.exists() else None
+            cj = merged / f'chain_{p}.json'
+            res['chains'][str(p)] = json.loads(cj.read_text()) if cj.exists() else None
+        res['decisions_cp1'] = sum((c or {}).get('decisions_charged', 0) for c in res['chains'].values())
+        res['hard_stop'] = CP1_HARD_STOP
+        _w(pathlib.Path(a.out_dir) / 'cp1' / 'cp1.json', res)
+        print(json.dumps({'cp1': g, 'decisions_cp1': res['decisions_cp1'], 'manifests': manifests}, indent=1, default=float))
+        return 0
     out = pathlib.Path(a.out_dir)
     vals, g = cp1_compute(out)
     res = {'task': 'M78', 'run_under': TASK_ID, 'checkpoint': 'CP1', 'preregistration': PREREGISTRATION, 'cp1': g,
@@ -770,6 +819,8 @@ def main(argv=None):
     s.add_argument('--out', required=True)
     s = sub.add_parser('cp1')
     s.add_argument('--out-dir', default=str(OUT_DIR))
+    s.add_argument('--results-dir', default=None, help='committed-back runner outputs results/<job_id> (F0\')')
+    s.add_argument('--work-dir', default=None)
     a = ap.parse_args(argv)
     if a.mode == 'cp2-fresh':
         return m78.cmd_cp2_fresh(a)

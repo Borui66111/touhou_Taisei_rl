@@ -131,3 +131,27 @@ seeds from lane B's check block 113000–113999 (M78 CP0). No dev or sealed seed
 session (GenuineIntel, Intel Xeon @ 2.30GHz, pinned math env): 48500 aux rebuild 150,000 + smoke A 41,503 → model-state
 digest f2b8dee6… = the Intel reference → **gate PASS** (191,503 decisions, 8.1 min, 1,035 decisions/s on 2 cores). The
 process had loaded the earlier gate hard stop 250,000 (shown in vendor_gate.json); the committed value is 215,000.
+
+## M78 CP1 result (run under M80 on GitHub-hosted runners) — **FAIL (pickups, lost)** → stopped per the preregistration
+
+Fan-out run 48264375301 (job spec `m78-cp1-20261209`, commit 64fd7951), outputs committed back by the jobs to
+`research/rsi/fanout/results/m78-cp1-20261209/chain-<p>/` (34a88aa3, 29433190, 9a525882); every SHA256SUMS re-checked
+(171 files each, 0 mismatches). `cp1/cp1.json` = `m80_fanout.py cp1 --results-dir research/rsi/fanout/results/m78-cp1-20261209`
+(the collection mode was added after the runs: it only reads the committed outputs through a symlink view).
+
+| chain | runner CPU (F0′ gate) | val pickups | lost | clears | deaths | decisions charged (chain) | wall |
+|---|---|---|---|---|---|---|---|
+| 48500 | AMD EPYC 9V74 — PASS (af8f5be6…) | 4,663 | 1,153 | 4 | 1 | 4,269,390 (rebuild in the gate) | 1.91 h |
+| 48600 | Intel Xeon Platinum 8573C — PASS (f2b8dee6…) | 3,967 | 1,361 | 4 | 1 | 4,602,891 | 1.90 h |
+| 48700 | AMD EPYC 7763 — PASS (af8f5be6…) | 4,086 | 1,647 | 4 | 5 | 4,643,280 | 2.66 h |
+| **pooled** | | **12,716** (≥ 13,403? **no**) | **4,161** (≤ 3,763? **no**) | **12/12** (pass) | **7** (≤ 9, pass) | 13,515,561 | |
+
+Bombs 0, fatal outward 0, difficulty [1] every step; label fidelity 7/7 per chain (fresh plain process, digest-checked).
+Vs M72 CONTROL (12,644 / 4,427 / 12 / 3): pickups **1.006×**, lost **0.940×**, deaths +4.
+**Preregistered fallback that applies:** CP1 FAIL with ARM lost ≤ 0.95 × CONTROL → the anchor transfers a little; next =
+higher λ_aux or a T76-only buffer (not briefed). No collapse in clears. No CP2.
+**Mechanism (report only):** T76 labels on the student's states: forks (a_B ≠ a_3) 210,011 of 526,848 decisions
+(**39.9 %**, vs the CP0 smoke's 66 % on the parent's first 1,024 states), 59.4 lookahead decisions per fork, vetoes
+0.84–1.03 % of forks; label lag 0 by construction. Per lineage pickups vs M72 CONTROL: 1.157× / 0.904× / 0.966×.
+**Decisions:** CP1 chains 13,515,561 + F0′ gates 3 × 191,503 = 574,509 (all three vendor gates PASS) → M80 total
+1,202,280 (F0) + 191,503 (local gate check) + 574,509 + 13,515,561 = **15,483,853** of 26M (CP1 line 24M held).
