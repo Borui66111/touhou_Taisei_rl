@@ -858,6 +858,247 @@ def cmd_checks(a):
     return 0
 
 
+
+# ------------------------------------------------------------------ CP2 / CP3 (closed loop; rule fixed in the prereg)
+CP2_RATIO, CP2_VS_SHIELD = Fraction(108, 100), Fraction(103, 100)
+CP2_HARD_STOP, CP3_HARD_STOP = 1_500_000, 1_500_000
+S1_CAP = 20_000
+M81_H_STAR = 30
+
+
+def learned_shield_action(p, masked_logits, chosen, tau):
+    """(action, overridden). p: 18 predicted P(hit within 30 | hold a); masked_logits: the policy's wall-masked
+    logits (-inf = masked); chosen: the policy's action. If p(chosen) > tau and some valid action has p <= tau, play the
+    valid action of lowest p (ties: higher logit first, then lower index); else chosen."""
+    import math
+    lg = [float(v) for v in masked_logits]
+    valid = [a for a in range(N_ACT) if lg[a] != -math.inf]
+    chosen = int(chosen)
+    if chosen not in valid:
+        raise ValueError('chosen action is masked')
+    if not float(p[chosen]) > tau or not any(float(p[a]) <= tau for a in valid):
+        return chosen, False
+    best = sorted(valid, key=lambda a: (float(p[a]), -lg[a], a))[0]
+    return best, best != chosen
+
+
+class LearnedGuard:
+    """torch_ppo.evaluate movement_guard: M81's ShieldGuard with the predictor swapped (same capture, same mask call,
+    same fail-closed argmax assertion)."""
+    def __init__(self, cap, predictor_path):
+        self.cap, self.rows = cap, []
+        self.net, self.mu, self.sd, self.tau, _ = load_predictor(predictor_path)
+
+    def __call__(self, obs, move):
+        import torch
+        from native_rl.ppo_v2 import movement_action_mask, apply_movement_mask
+        lg = apply_movement_mask(self.cap.logits, [movement_action_mask(obs)])
+        if int(lg.argmax(dim=1).item()) != int(move):
+            raise RuntimeError('guard: policy argmax != evaluate action (fail closed)')
+        x = self.cap.x[0].numpy()
+        with torch.no_grad():
+            p = torch.sigmoid(self.net(torch.from_numpy((x - self.mu) / self.sd).unsqueeze(0)))[0].tolist()
+        a, over = learned_shield_action(p, lg[0].tolist(), int(move), self.tau)
+        self.rows.append([int(move), int(a), int(over), round(p[int(move)], 5), round(p[int(a)], 5)])
+        return int(a)
+
+
+def cmd_episode(a):
+    """One closed-loop episode of an E28r child (M81's harness): arm none / shield (M81, h* = 30) / learned."""
+    import m54_stage3_curriculum as m54
+    import m81_tti_shield as m81
+    from native_rl import torch_ppo
+    from native_rl.env import EnvConfig, REWARD_PRESETS
+    _single_thread()
+    m54._install()
+    seed = int(a.seed)
+    ok = (seed in CL_SEEDS or (a.check and seed == CHECK_SEED) or (a.cp3 and seed in DEV and a.arm == 'learned'))
+    if seed in SEALED or not ok:
+        sys.exit('M83 episodes: 117500-117515 (CP2), 116500 (check), dev seeds only as CP3 LEARNED episodes')
+    if a.cand not in E28R or sha256(model_path(a.cand)) != model_sha(a.cand):
+        sys.exit('model sha256 mismatch')
+    cap_frames = S3_CAP if a.stage == 3 else S1_CAP
+    diff = int(a.difficulty)
+    cfg = EnvConfig(library_path=a.library, resource_path=a.resource_path, stage_id=a.stage, difficulty=diff,
+                    practice=False, max_frames=cap_frames, **REWARD_PRESETS['v2.1'])
+    orig, holder = torch_ppo.load_policy, {}
+
+    def load(path, device):
+        model, meta = orig(path, device)
+        holder['cap'] = m81.Capture(model)
+        return model, meta
+    guard = None
+    if a.arm in ('shield', 'learned'):
+        torch_ppo.load_policy = load
+
+        class G:
+            def __call__(self, obs, move):
+                if 'g' not in holder:
+                    holder['g'] = (m81.ShieldGuard(holder['cap'], M81_H_STAR) if a.arm == 'shield'
+                                   else LearnedGuard(holder['cap'], a.predictor))
+                return holder['g'](obs, move)
+        guard = G()
+    trace, full = [], []
+    t0 = time.time()
+
+    def cb(r):
+        trace.append([r['movement_action'], r['movement_before_guard'], int(r['movement_guard_applied']),
+                      int(r['pre']['alive']), int(r['post']['alive']), int(r['pre']['deaths'])])
+        full.append({'pre': r['pre'], 'post': r['post'], 'seed': r['seed'], 'action_index': r['action_index']})
+    reps = torch_ppo.evaluate(cfg, str(model_path(a.cand)), episodes=1, seed=seed, sampled=False, trace_callback=cb,
+                              force_skill_none=True, movement_mask=True, movement_guard=guard)
+    rep = dict(reps[0])
+    import m7_stage3_lasers as m7
+    fatal = m7.classify_fatal(full)
+    fatal.pop('events', None)
+    rows = holder['g'].rows if 'g' in holder else []
+    res = {'cand': a.cand, 'arm': a.arm, 'stage': a.stage, 'difficulty': diff, 'seed': seed, 'cap': cap_frames,
+           'report': rep, 'decisions': len(trace), 'overrides': sum(r[2] for r in trace), 'fatal': fatal,
+           'wall_s': round(time.time() - t0, 1), 'model_sha256': sha256(model_path(a.cand)),
+           'predictor_sha256': sha256(a.predictor) if a.arm == 'learned' else None}
+    prefix = pathlib.Path(a.out_prefix)
+    prefix.parent.mkdir(parents=True, exist_ok=True)
+    write_gz(f'{prefix}.trace.jsonl.gz', trace)
+    if rows:
+        write_gz(f'{prefix}.guard.jsonl.gz', rows)
+    pathlib.Path(f'{prefix}.json').write_text(json.dumps(res, sort_keys=True, default=str) + '\n')
+    print(json.dumps({k: v for k, v in res.items() if k != 'report'}, default=str))
+    sys.stdout.flush()
+    os._exit(0)
+
+
+def _episode_jobs(a, out, bud, specs, predictor):
+    def job(stage, diff, c, s, arm):
+        key = f's{stage}d{diff}_{c}_{s}_{arm}'
+        prefix = out / f's{stage}d{diff}' / c / arm / str(s)
+        if pathlib.Path(f'{prefix}.json').exists():
+            return
+        worst = (S3_CAP if stage == 3 else S1_CAP) + EP_SLACK
+        if not bud.reserve(key, worst):
+            raise RuntimeError('hard stop')
+        prefix.parent.mkdir(parents=True, exist_ok=True)
+        cmd = ME + ['episode', *_lib(a), '--cand', c, '--stage', str(stage), '--difficulty', str(diff), '--seed',
+                    str(s), '--arm', arm, '--predictor', str(predictor), '--out-prefix', str(prefix)]
+        if s in DEV:
+            cmd.append('--cp3')
+        rc, wall = _run(cmd, f'{prefix}.log', _env())
+        used = json.loads(pathlib.Path(f'{prefix}.json').read_text())['decisions'] if rc == 0 else worst
+        bud.settle(key, used, {'job': key, 'rc': rc, 'wall_s': wall})
+        if rc != 0:
+            raise RuntimeError(f'{key} rc {rc}')
+        pathlib.Path(f'{prefix}.log').unlink(missing_ok=True)
+    return pool_run([lambda j=j: job(*j) for j in specs], a.nproc)
+
+
+def cmd_cp2(a):
+    root = pathlib.Path(a.out_dir)
+    cp1 = json.loads((root / 'cp1' / 'cp1.json').read_text())
+    if not cp1.get('rule', {}).get('unambiguous_pass'):
+        sys.exit('CP2 needs an unambiguous CP1 pass')
+    out = root / 'cp2'
+    bud = Budget(out / 'budget.json', CP2_HARD_STOP)
+    specs = [(3, 1, c, s, arm) for c in E28R for s in CL_SEEDS for arm in ('none', 'learned', 'shield')]
+    errs = _episode_jobs(a, out, bud, specs, root / 'cp1' / 'predictor.pt')
+    res = cp2_compute(a.out_dir)
+    res['errors'] = errs
+    (out / 'cp2.json').write_text(json.dumps(res, indent=1, sort_keys=True, default=str) + '\n')
+    print(json.dumps({k: res[k] for k in ('verdict', 'decisions')}, default=str))
+    return 0
+
+
+def m81_cp2_verdict():
+    p = HERE / 'evidence' / 'm81_tti_shield_20261209' / 'cp2' / 'cp2.json'
+    return json.loads(p.read_text()).get('verdict') if p.exists() else None
+
+
+def cp2_compute(out_dir):
+    import m81_tti_shield as m81
+    out = pathlib.Path(out_dir) / 'cp2'
+    vals, shield_means = {}, {}
+    for c in E28R:
+        v = {'none': [], 'shield': [], 'bombs': 0}
+        sh = []
+        for s in CL_SEEDS:
+            eps = {arm: out / 's3d1' / c / arm / f'{s}.json' for arm in ('none', 'learned', 'shield')}
+            if not all(p.exists() for p in eps.values()):
+                return {'verdict': 'INCOMPLETE', 'decisions': None}
+            e = {arm: json.loads(p.read_text()) for arm, p in eps.items()}
+            v['none'].append(m81.episode_value(e['none']['report']))
+            v['shield'].append(m81.episode_value(e['learned']['report']))     # cp2_rule's 'shield' = LEARNED here
+            v['bombs'] += m81.bombs(e['none']['report']) + m81.bombs(e['learned']['report'])
+            sh.append(m81.episode_value(e['shield']['report']))
+        vals[c], shield_means[c] = v, Fraction(sum(sh), len(sh))
+    rule = m81.cp2_rule(vals)
+    learned_arm = rule['arm_mean']['shield']
+    shield_arm = sum(shield_means.values()) / len(shield_means)
+    m81v = m81_cp2_verdict()
+    vs = {'applies': m81v == 'PASS', 'm81_cp2_verdict': m81v, 'ratio': learned_arm / shield_arm,
+          'pass': learned_arm >= CP2_VS_SHIELD * shield_arm,
+          'unambiguous': learned_arm > CP2_VS_SHIELD * shield_arm * (1 + UNAMBIGUOUS_REL)}
+    ok = rule['pass'] and (vs['pass'] or not vs['applies'])
+    un = rule['unambiguous_pass'] and (vs['unambiguous'] or not vs['applies'])
+    import m81_tti_shield as m81b
+    mech = m81b.mechanism_report({('s3', c, arm): [out / 's3d1' / c / arm / str(x) for x in CL_SEEDS]
+                                  for c in E28R for arm in ('none', 'learned', 'shield')})
+    bud = json.loads((out / 'budget.json').read_text()) if (out / 'budget.json').exists() else {'charged': {}}
+    return {'rule_learned_vs_none': rule, 'note': "cp2_rule keys: 'shield' = LEARNED arm", 'vs_m81_shield': vs,
+            'm81_shield_arm_mean': shield_arm, 'm81_shield_child_means': shield_means, 'pass': bool(ok),
+            'unambiguous_pass': bool(un), 'verdict': 'PASS' if ok else 'FAIL', 'mechanism': mech,
+            'decisions': sum(bud['charged'].values())}
+
+
+def cmd_cp3(a):
+    root = pathlib.Path(a.out_dir)
+    cp2 = cp2_compute(a.out_dir)
+    if not cp2.get('unambiguous_pass'):
+        sys.exit('CP3 needs an unambiguous CP2 pass')
+    out = root / 'cp3'
+    bud = Budget(out / 'budget.json', CP3_HARD_STOP)
+    dev = sorted(DEV)
+    errs = _episode_jobs(a, out, bud, [(3, 1, c, s, 'learned') for c in E28R for s in dev] +
+                         [(1, 1, c, s, 'learned') for c in E28R for s in dev], root / 'cp1' / 'predictor.pt')
+    if not errs:   # Normal report only while the reservation still fits (report only)
+        errs_n = _episode_jobs(a, out, bud, [(1, 2, c, s, 'learned') for c in E28R for s in dev],
+                               root / 'cp1' / 'predictor.pt')
+    else:
+        errs_n = []
+    res = cp3_compute(a.out_dir)
+    res['errors'], res['normal_report_errors'] = errs, errs_n
+    (out / 'cp3.json').write_text(json.dumps(res, indent=1, sort_keys=True, default=str) + '\n')
+    print(json.dumps({k: res[k] for k in ('verdict', 'decisions')}, default=str))
+    return 0
+
+
+def cp3_compute(out_dir):
+    import m81_tti_shield as m81
+    out = pathlib.Path(out_dir) / 'cp3'
+    dev = sorted(DEV)
+
+    def ep(sd, c, s):
+        p = out / sd / c / 'learned' / f'{s}.json'
+        return json.loads(p.read_text()) if p.exists() else None
+    s3, split, easy, normal = {}, {}, {'clears': 0, 'deaths': 0, 'episodes': 0}, {}
+    for c in E28R:
+        e3, ee = [ep('s3d1', c, s) for s in dev], [ep('s1d1', c, s) for s in dev]
+        if any(e is None for e in e3 + ee):
+            return {'verdict': 'INCOMPLETE', 'decisions': None}
+        s3[c] = [m81.episode_value(e['report']) for e in e3]
+        split[c] = [m81.episode_value(e['report']) for e in e3 if e['seed'] in m81.CP3_SPLIT]
+        easy['clears'] += sum(int(bool(e['report']['cleared'])) for e in ee)
+        easy['deaths'] += sum(int(e['report'].get('deaths', 0)) for e in ee)
+        easy['episodes'] += len(ee)
+        en = [e for e in (ep('s1d2', c, s) for s in dev) if e is not None]
+        normal[c] = {'episodes': len(en), 'clears': sum(int(bool(e['report']['cleared'])) for e in en),
+                     'deaths': sum(int(e['report'].get('deaths', 0)) for e in en)}
+    cp2 = cp2_compute(out_dir)
+    rule = m81.cp3_rule(s3, split, easy, cp2['rule_learned_vs_none']['arm_ratio'])
+    if not json.loads((pathlib.Path(out_dir) / 'cp1' / 'cp1.json').read_text())['rule']['pass']:
+        rule['verdict'] = 'FALSIFIED'
+    bud = json.loads((out / 'budget.json').read_text()) if (out / 'budget.json').exists() else {'charged': {}}
+    return {'rule': rule, 'verdict': rule['verdict'], 'values_s3': s3, 'normal_report': normal,
+            'decisions': sum(bud['charged'].values())}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='mode', required=True)
@@ -887,6 +1128,20 @@ def main(argv=None):
         s = sub.add_parser(name)
         s.add_argument('--out-dir', default=str(OUT_DIR))
         s.add_argument('--results-dir', default=str(RESULTS))
+    s = sub.add_parser('episode')
+    for k in ('library', 'resource-path', 'cand', 'arm', 'out-prefix'):
+        s.add_argument(f'--{k}', required=True)
+    s.add_argument('--predictor', default=str(OUT_DIR / 'cp1' / 'predictor.pt'))
+    for k in ('stage', 'seed', 'difficulty'):
+        s.add_argument(f'--{k}', type=int, required=True)
+    s.add_argument('--check', action='store_true')
+    s.add_argument('--cp3', action='store_true')
+    for name in ('cp2', 'cp3'):
+        s = sub.add_parser(name)
+        s.add_argument('--library', required=True)
+        s.add_argument('--resource-path', required=True)
+        s.add_argument('--out-dir', default=str(OUT_DIR))
+        s.add_argument('--nproc', type=int, default=os.cpu_count() or 2)
     s = sub.add_parser('recompute')
     s.add_argument('--out-dir', default=str(OUT_DIR))
     s.add_argument('--results-dir', default=str(RESULTS))
@@ -896,6 +1151,8 @@ def main(argv=None):
         a.cand = a.cand or cand.get(pathlib.Path(a.out_dir).name)
         if a.cand not in E28R:
             sys.exit('unknown child')
+    if a.mode in ('cp2', 'cp3', 'm83-rollouts', 'm83-labels', 'select', 'train', 'cp1') and not preregistered():
+        sys.exit('needs the M83 preregistration')
     if a.mode == 'recompute':
         out = pathlib.Path(a.out_dir) / 'cp1'
         r = cp1_compute(a.out_dir, a.results_dir)
@@ -905,7 +1162,7 @@ def main(argv=None):
         return 0
     return {'rollout': cmd_rollout, 'label': cmd_label, 'fresh': cmd_fresh, 'm83-rollouts': cmd_runner_rollouts,
             'm83-labels': cmd_runner_labels, 'checks': cmd_checks, 'select': cmd_select, 'train': cmd_train,
-            'cp1': cmd_cp1}[a.mode](a)
+            'cp1': cmd_cp1, 'episode': cmd_episode, 'cp2': cmd_cp2, 'cp3': cmd_cp3}[a.mode](a)
 
 
 if __name__ == '__main__':

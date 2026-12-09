@@ -152,5 +152,28 @@ class FanoutSpec(unittest.TestCase):
         self.assertTrue(plan.validate(bad))
 
 
+class LearnedRule(unittest.TestCase):
+    def test_rule(self):
+        inf = float('-inf')
+        lg = [0.0] * 18
+        lg[2] = 5.0
+        p = [0.9] * 18
+        self.assertEqual(m.learned_shield_action(p, lg, 2, 0.5), (2, False))       # no escape
+        p[7], p[9] = 0.1, 0.1
+        lg[9] = 1.0
+        self.assertEqual(m.learned_shield_action(p, lg, 2, 0.5), (9, True))        # tie -> higher logit
+        p2 = list(p)
+        p2[2] = 0.4
+        self.assertEqual(m.learned_shield_action(p2, lg, 2, 0.5), (2, False))      # chosen not in danger
+        lg2 = list(lg)
+        lg2[9] = inf
+        self.assertEqual(m.learned_shield_action(p, lg2, 2, 0.5), (7, True))       # masked escape ignored
+        lg3 = list(lg2)
+        lg3[7] = inf
+        self.assertEqual(m.learned_shield_action(p, lg3, 2, 0.5), (2, False))
+        with self.assertRaises(ValueError):
+            m.learned_shield_action(p, lg3, 7, 0.5)
+
+
 if __name__ == '__main__':
     unittest.main()
