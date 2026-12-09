@@ -290,6 +290,9 @@ on:
       - "research/rsi/fanout/run_job.py"
       - "research/rsi/fanout/jobs/**"
       - "research/rsi/evidence/m80_fanout_m78_20261209/**"
+      - "research/rsi/m79_laser_tti_v13.py"
+      - "research/rsi/test_m79_laser_tti_v13.py"
+      - "research/rsi/evidence/m79_laser_tti_v13_20261209/**"
       - ".github/workflows/rsi-fanout.yml"
       - "research/rsi/m71b_lr3e5_ppo.py"
       - "research/rsi/test_m71b_lr3e5_ppo.py"
@@ -470,6 +473,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m77_laser_tti.py' -v
           python -m unittest discover -s research/rsi -p 'test_m78_t76_student.py' -v
           python -m unittest discover -s research/rsi -p 'test_m80_fanout.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m79_laser_tti_v13.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |
           set +e

@@ -70,7 +70,9 @@ class SchemaV12(unittest.TestCase):
 
     def test_schema_options(self):
         self.assertEqual(T.schema_options(T.SCHEMA_V12), ('fd_nomove', 'collision'))
-        self.assertEqual(T.LASER_MOTION, {T.SCHEMA: 'static', T.SCHEMA_V11: 'static', T.SCHEMA_V12: 'fd'})
+        # M79 added SCHEMA_V13 ('sliding'); the three older entries are unchanged
+        self.assertEqual({k: T.LASER_MOTION[k] for k in (T.SCHEMA, T.SCHEMA_V11, T.SCHEMA_V12)},
+                         {T.SCHEMA: 'static', T.SCHEMA_V11: 'static', T.SCHEMA_V12: 'fd'})
         self.assertEqual(T.N_NEW, 66)
 
 
