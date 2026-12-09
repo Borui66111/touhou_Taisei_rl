@@ -160,3 +160,33 @@ transition within 60 decisions (204 / 305 / 436); freeze / jitter: action-change
 "bullet + laser" (both) class rises (10 → 37) while bullet-only falls (110 → 50): the remaining Stage 3 deaths shift
 toward laser-involved situations (TSKILL3 v1 lasers are static). Decisions CP2 **1,318,610** (≤ 2.0M);
 M81 total 0.20M + 1.32M = **1.52M** of 5M.
+
+## CP3 result (run 2) — dev eval **SUPPORTED** (final verdict) → auditor before it counts
+
+`cp3/cp3.json` (`m81_tti_shield.py cp3-collect` from the committed runner outputs
+`research/rsi/fanout/results/m81-cp3-20261209/` (3 manifests checked); `recompute` reproduces it). 144 SHIELD(h* = 30)
+episodes on dev seeds 42152–42167, one E28r child per GitHub-hosted runner (fan-out run 48321468060; all three jobs on
+Intel Xeon 6975P-C, pinned math env; same `episode` code as CP2; all rc 0). Decisions **1,614,318** (S3 459,660 + Easy
+580,788 + Normal 573,870) ≤ 2.6M.
+
+| condition | value | threshold | |
+|---|---|---|---|
+| Stage 3 Easy SHIELD arm mean, dev 42152–42167 | **9,501.25** (48500 9,860.6 / 48600 9,388.2 / 48700 9,254.9) = 1.407 × M63 S16 6,754.979 | ≥ 7,295.377 | PASS |
+| supervisor split: S3 arm mean on untouched 42160–42167 | **9,438.67** = 1.356 × M63 E28r 6,959.667 on the same seeds | ≥ 6,959.667 | PASS |
+| Stage 1 Easy 20k guard | **48/48 clears, 4 deaths** | ≥ 47/48, ≤ 24 | PASS |
+| Bombs | 0 | 0 | PASS |
+| FALSIFIED checks | CP2 1.421 ≥ 1.00; CP3 9,501.25 ≥ 6,754.979 | — | not falsified |
+
+**Verdict: SUPPORTED** (H81: the obs-only TSKILL3 v1 shield cuts Stage 3 hits without hurting Stage 1). Per the
+preregistration this is a **student + obs-only shield** result, reported separately from learned-only numbers, and it
+needs the auditor before it counts. Stage 1 Normal 20k (report only): **48/48 clears, ΣD 15** (reference 29/48, ΣD 94).
+**Disclosure (unchanged):** h* = 30 was chosen on CP1 states from dev seeds 42152–42159; on the untouched half
+42160–42167 the arm mean is 9,438.67 (vs 9,563.8 on 42152–42159), so the selection effect is small.
+**Mechanism (report only, `cp3.json` → mechanism):** Stage 3 fatal transitions 28 / 37 / 27 per child (M63's committed
+E28r dev episodes died far more often: its per-seed alive values average 6,755); overrides 3,834–4,301 per child
+(≈ 2.5 % of alive decisions), 4.6–8.8 % followed by a fatal transition within 60 decisions; Stage 3 action-change rate
+0.20–0.23, stay share 0.72–0.76 (no freeze); remaining Stage 3 deaths are bullet-only 51 / bullet+laser 28 / laser 3 /
+neither 10. Stage 1 Easy: 4 fatal transitions in 48 episodes; Stage 1 Normal: 15.
+**M81 totals:** decisions 0.20M (run 1) + 1.32M (CP2) + 1.61M (CP3) = **3.14M** of 5M; worker runs 2 of ≤ 2.
+**Next (brief):** auditor (student + shield result; the shield module is new test-time code) → distil the shield into
+the policy; M83 (learned predictor) continues in lane B.
