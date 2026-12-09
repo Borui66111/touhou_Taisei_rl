@@ -80,3 +80,33 @@ incomplete → INDETERMINATE.
 
 **Budget:** M77 ≤ 9M decisions, ≤ 3 worker runs, by 2026-12-13 12:00 SGT. Seeds: states 112000–112019 (+ check seed
 112500); nothing else new.
+
+## CP1 result — FAIL (false-alarm condition); misses condition PASS → M77 stopped per the preregistration
+
+Preregistration **T-20261128-235** (commit 6ada98b2). CP1 run 13:16–13:33 SGT (16.5 min, 2 cores; 20 rollouts + 20
+label processes, all rc 0; every replayed decision's digest matched). `cp1/cp1.json`, `cp1/selection.json`
+(7,951 eligible states → 400), report-only `cp1/mechanism.json`.
+
+| 400 states × 18 actions = 7,200 pairs (2,795 true hits) | misses | false alarms | TP | TN | pair accuracy |
+|---|---|---|---|---|---|
+| v1.1 (static lasers) | 744 | 614 | 2,051 | 3,791 | 81.1 % |
+| **v1.2 (FD laser motion)** | **254 (0.341×)** | **2,066 (3.365×)** | 2,541 | 2,339 | 67.8 % |
+
+- v1.2 misses ≤ 0.5 × v1.1 misses → **PASS** (0.341×); v1.2 false alarms ≤ 1.10 × v1.1's → **FAIL** (3.365×).
+  CP1 FAIL → no CP2 (the v1.2 student plumbing was not built).
+
+**Mechanism (report only):** v1.2 turns 520 of v1.1's misses into hits (30 the other way) but adds 1,560 false
+alarms (108 removed). The extra false alarms appear at every predicted horizon, already at frames 1–10 (117 vs 17;
+precision 0.81 vs 0.96) and worst late (frames 51–60 precision 0.32 vs 0.65); mean absolute first-frame error on true
+hits rises from 6.2 to 8.0 frames. Stage 3 lasers export ≈ 750 collision segments per state and 99 % of them match a
+previous (spawn_id, index): a first-order extrapolation of every sampled point over 60 frames sweeps large areas. The
+early-frame false alarms suggest that index correspondence between consecutive samplings is not always the same
+physical point (points resampled / lasers growing) in addition to the curvature of rotating lasers — inferred, not
+tested. Rollouts: E28r child 48500 lost 59 lives over the 20 episodes (mean alive 6,661 of 10,000 frames).
+
+**Decisions:** checks 162,654 + CP1 **566,938** (rollouts 137,167 + label replays 91,434 + fork lookahead 338,337)
+= **M77 729,592** of 9M; worker runs 1 of ≤ 3. No infrastructure failures.
+
+**Fallback (brief, preregistered):** CP1 FAIL → finite-difference motion does not capture laser kinematics; next =
+second-order or angular extrapolation (not briefed). From the mechanism above, a re-plan may also want physical point
+correspondence (laser time parameter instead of the point index) or a shorter extrapolation horizon — untested.
