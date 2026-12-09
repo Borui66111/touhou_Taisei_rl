@@ -52,3 +52,29 @@ fit 966,666. 1 worker run.
 **Execution:** GitHub-hosted runners via the M80 fan-out (job specs `m85-cp1-20261210`, later `m85-cp2-20261210`), one
 lineage per job with both arms in the same job (same CPU, recorded in `runner_job.json`), pinned math env; collected
 with manifests (`m85_combo_shield.py collect`). `recompute` recomputes every checkpoint from the committed episode files.
+
+## CP1 result — PASS (unambiguous) → self-continue to CP2
+
+Fan-out run **48400883176** (spec `m85-cp1-20261210`, preregistration T-20261128-267), one lineage per job with both
+arms in the same job, pinned math env: 48500 AMD EPYC 7763 (33.5 min), 48600 Intel Xeon Platinum 8573C (29.9 min),
+48700 AMD EPYC 9V74 (24.1 min); outputs committed back (c7f3ca88 / 4deef285 / 12ce2777), manifests checked by
+`collect`; no episode cut by the budget. `cp1/cp1.json` (recomputed by `recompute`).
+
+| lineage | NONE 20k value | COMBO 20k value | ratio | NONE / COMBO Stage 3 clears |
+|---|---|---|---|---|
+| 48500 | 8,065.94 | 12,218.94 | 1.515 | 0 / 5 |
+| 48600 | 8,133.56 | 11,965.00 | 1.471 | 0 / 2 |
+| 48700 | 7,406.75 | 11,448.50 | 1.546 | 0 / 1 |
+| **arm mean** | **7,868.75** | **11,877.48** | **1.509** | **0 / 8 of 48** |
+
+Conditions: arm ratio **1.509 ≥ 1.08** (unambiguous > 1.1016) ✔; improved **3/3** ✔; floor min **1.471 ≥ 0.97** ✔; Bombs
+**0** (all 144 CP1 episodes) ✔ → **PASS, unambiguous on every condition.**
+
+Report only: 10k-truncated value NONE 7,739.04 vs COMBO 9,364.81 (1.21×; reach-10k 8 vs 30 of 48); deaths 144 vs 136;
+fatal transitions laser-proximate (laser + both) share 0.076 vs 0.257 (the shield removes bullet deaths; lasers remain);
+COMBO override rate 2.61 % of alive decisions; action-change rate 0.155 → 0.174; stay share 0.755 → 0.704 (no freeze).
+Game-over decision histogram (2k buckets) NONE {4k: 12, 6k: 15, 8k: 13, 10k: 7, 14k: 1}, COMBO {4k: 3, 6k: 3, 8k: 12,
+10k: 12, 12k: 5, 14k: 5}. **Stage 3 Easy clears at the 20k cap: COMBO 8 / 48 (5 / 2 / 1), NONE 0 / 48** (training-side
+seeds, report only). Stage 1 Normal 20k report (108100–108107): COMBO 24 / 24 clears, 4 deaths; NONE 21 / 24, 27 deaths.
+
+**Decisions:** checks 13,808 + CP1 1,517,184 = **1,530,992** of 4.5M expected (hard stop 6.0M).
