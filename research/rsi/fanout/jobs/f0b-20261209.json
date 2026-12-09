@@ -1,0 +1,5 @@
+{"job_id": "f0b-20261209", "entry": "research/rsi/m80_fanout.py", "timeout_minutes": 120, "label_procs": 4,
+ "note": "M80 F0 attempt 2 (acceptance (c) re-run after pinning CPU math in run_job.py; attempt 1 f0-20261209: (a)(b) PASS, (c) train logs / model differed across runner CPU types)",
+ "matrix": [{"name": "smoke-b1", "args": ["f0-smoke"]},
+            {"name": "smoke-b2", "args": ["f0-smoke"]},
+            {"name": "smoke-b3", "args": ["f0-smoke"]}]}
