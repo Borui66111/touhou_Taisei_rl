@@ -306,6 +306,9 @@ on:
       - "research/rsi/m87_shield_distill.py"
       - "research/rsi/test_m87_shield_distill.py"
       - "research/rsi/evidence/m87_shield_distill_20261210/**"
+      - "research/rsi/m89_hard_probe.py"
+      - "research/rsi/test_m89_hard_probe.py"
+      - "research/rsi/evidence/m89_hard_probe_20261210/**"
       - "research/rsi/m85_combo_shield.py"
       - "research/rsi/test_m85_combo_shield.py"
       - "research/rsi/evidence/m85_combo_shield_20261210/**"
@@ -444,6 +447,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m83_hit_predictor.py' -v
           python -m unittest discover -s research/rsi -p 'test_m86_shield_v13.py' -v
           python -m unittest discover -s research/rsi -p 'test_m87_shield_distill.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m89_hard_probe.py' -v
           python -m unittest discover -s research/rsi -p 'test_m85_combo_shield.py' -v
           python -m unittest discover -s research/rsi -p 'test_m88_long_horizon.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
@@ -503,6 +507,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m83_hit_predictor.py' -v
           python -m unittest discover -s research/rsi -p 'test_m86_shield_v13.py' -v
           python -m unittest discover -s research/rsi -p 'test_m87_shield_distill.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m89_hard_probe.py' -v
           python -m unittest discover -s research/rsi -p 'test_m85_combo_shield.py' -v
           python -m unittest discover -s research/rsi -p 'test_m88_long_horizon.py' -v
           python -m unittest discover -s research/rsi -p 'test_m79_laser_tti_v13.py' -v
