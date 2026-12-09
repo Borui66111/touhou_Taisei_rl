@@ -1,0 +1,117 @@
+name: RSI fan-out jobs (push-triggered job specs; M80 F0)
+
+# M80 F0 (brief claude/taisei-rsi-worker-brief-20261209-c.md): a push of ONE job spec
+# research/rsi/fanout/jobs/<id>.json (in the pushed HEAD commit) on research/rsi-automation-v1 runs up to 3 matrix
+# jobs on GitHub-hosted runners (public repo; no paid service, no self-hosted runner, no secrets; GITHUB_TOKEN only).
+# Each job: rebuilt sim exactly as rsi-rebuilt-sim.yml (+ validate_rebuilt_sim PASS), pinned CPU-run torch from PyPI,
+# one committed entry point (research/rsi/fanout/plan.py allowlist) with the spec's args, outputs + SHA256SUMS
+# uploaded as an artifact (7 days) AND committed back to research/rsi/fanout/results/<job_id>/<name>/ (artifact
+# downloads are not reachable from the worker sessions' network; the commit is the retrieval path).
+# Development / training seeds only; never sealed seeds; never main.
+on:
+  push:
+    branches: [research/rsi-automation-v1]
+    paths:
+      - "research/rsi/fanout/jobs/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rsi-fanout-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    outputs:
+      spec: ${{ steps.plan.outputs.spec }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+      timeout: ${{ steps.plan.outputs.timeout }}
+      job_id: ${{ steps.plan.outputs.job_id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - id: plan
+        run: python research/rsi/fanout/plan.py >> "$GITHUB_OUTPUT"
+
+  run:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: ${{ fromJSON(needs.plan.outputs.timeout) }}
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    env:
+      OUT: ${{ github.workspace }}/research/rsi/fanout/results/${{ needs.plan.outputs.job_id }}/${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install native build requirements (as rsi-rebuilt-sim.yml)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git build-essential cmake ninja-build pkg-config gettext \
+            libfreetype-dev libwebp-dev libzstd-dev zlib1g-dev libpng-dev libssl-dev \
+            libopusfile-dev libunibreak-dev libcglm-dev
+          python -m pip install 'meson>=1.8' ninja 'numpy>=1.24' 'backports.zstd'
+      - name: Build SDL3 taisei-3.4.12 (shared)
+        env:
+          TAISEI_CI_SDL_ONLY: "1"
+        run: bash research/rsi/build_native_with_shared_sdl3.sh
+      - name: Build rebuilt libtaisei_sim (fail-closed)
+        run: |
+          bash my_test/sim_rebuild/build_rebuilt_sim.sh "$RUNNER_TEMP/taisei-sim-rebuild"
+          cat "$RUNNER_TEMP/taisei-sim-rebuild/rebuilt_sim.env" >> "$GITHUB_ENV"
+      - name: validate_rebuilt_sim (must PASS)
+        run: |
+          mkdir -p "$OUT"
+          python research/rsi/validate_rebuilt_sim.py \
+            --library "$TAISEI_SIM_LIBRARY" --resource-path "$TAISEI_SIM_RESOURCES" \
+            --taisei-exe "$RUNNER_TEMP/taisei-sim-rebuild/build/src/taisei" \
+            --upstream-commit "$(grep '^COMMIT=' my_test/sim_rebuild/UPSTREAM_PUBLIC.lock | cut -d= -f2)" \
+            --patch "my_test/sim_rebuild/$(grep '^PATCH=' my_test/sim_rebuild/UPSTREAM_PUBLIC.lock | cut -d= -f2)" \
+            --out "$OUT/validate_rebuilt_sim.json"
+          python -c "import json,sys; d=json.load(open('$OUT/validate_rebuilt_sim.json')); sys.exit(0 if d.get('pass') else 1)"
+      - name: Single-thread shim + pinned torch (PyPI)
+        run: |
+          cc -shared -fPIC -O2 -o "$RUNNER_TEMP/liboracle_nothreads.so" research/rsi/oracle_nothreads.c -ldl
+          python -m pip install 'torch==2.9.1'
+          python -c 'import torch; print("torch", torch.__version__)'
+          sha256sum "$RUNNER_TEMP/liboracle_nothreads.so" "$TAISEI_SIM_LIBRARY" | tee "$OUT/native_sha256.txt"
+          nproc | tee "$OUT/nproc.txt"
+      - name: Run the job
+        run: |
+          python research/rsi/fanout/run_job.py --spec "${{ needs.plan.outputs.spec }}" --name "${{ matrix.name }}" \
+            --out-dir "$OUT" --work-dir "$RUNNER_TEMP/work" \
+            --library "$TAISEI_SIM_LIBRARY" --resource-path "$TAISEI_SIM_RESOURCES" \
+            --nothreads-shim "$RUNNER_TEMP/liboracle_nothreads.so"
+      - name: Upload outputs (7 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fanout-${{ needs.plan.outputs.job_id }}-${{ matrix.name }}
+          path: ${{ env.OUT }}
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Commit outputs back (results path only)
+        if: always()
+        run: |
+          [ -f "$OUT/SHA256SUMS" ] || python -c "import sys; sys.path.insert(0,'research/rsi/fanout'); import run_job; run_job.write_manifest('$OUT')"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$OUT"
+          git commit -q -m "fanout ${{ needs.plan.outputs.job_id }}/${{ matrix.name }}: outputs (run ${{ github.run_id }})"
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull -q --rebase origin research/rsi-automation-v1 && git push -q origin HEAD:research/rsi-automation-v1 && exit 0
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1

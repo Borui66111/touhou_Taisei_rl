@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""F0 fan-out planner (M80, brief 2026-12-09-c): validate the ONE job spec added or changed by the pushed HEAD commit
+under research/rsi/fanout/jobs/*.json and print the GitHub Actions outputs (matrix, spec path, timeout).
+
+Spec schema (all keys required unless noted):
+  {"job_id": "<[a-z0-9-]{3,60}>", "entry": "<one of ALLOWED_ENTRIES>", "timeout_minutes": <1..330>,
+   "label_procs": <optional int 1..8>,
+   "matrix": [{"name": "<[a-z0-9-]{1,40}>", "args": ["<mode>", "--flag", "value", ...]}, ...]   # 1..3 entries
+  }
+Args are passed as an argv list (never through a shell); the runner adds --library / --resource-path /
+--nothreads-shim / --out-dir / --work-dir / --nproc itself, so a spec may not set them.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+JOBS = 'research/rsi/fanout/jobs/'
+ALLOWED_ENTRIES = {'research/rsi/m80_fanout.py'}
+ALLOWED_MODES = {'f0-replay', 'f0-smoke', 'chain'}
+RESERVED = {'--library', '--resource-path', '--nothreads-shim', '--out-dir', '--work-dir', '--nproc'}
+MAX_JOBS, MAX_TIMEOUT = 3, 330
+ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
+
+
+def validate(spec):
+    """Return a list of problems (empty = valid)."""
+    errs = []
+    if not isinstance(spec, dict):
+        return ['spec is not an object']
+    extra = set(spec) - {'job_id', 'entry', 'timeout_minutes', 'label_procs', 'matrix', 'note'}
+    if extra:
+        errs.append(f'unknown keys {sorted(extra)}')
+    if not isinstance(spec.get('job_id'), str) or not ID_RE.match(spec['job_id']):
+        errs.append('bad job_id')
+    if spec.get('entry') not in ALLOWED_ENTRIES:
+        errs.append('entry not allowed')
+    t = spec.get('timeout_minutes')
+    if not isinstance(t, int) or isinstance(t, bool) or not 1 <= t <= MAX_TIMEOUT:
+        errs.append(f'timeout_minutes must be an int in 1..{MAX_TIMEOUT}')
+    lp = spec.get('label_procs', 4)
+    if not isinstance(lp, int) or isinstance(lp, bool) or not 1 <= lp <= 8:
+        errs.append('label_procs must be an int in 1..8')
+    m = spec.get('matrix')
+    if not isinstance(m, list) or not 1 <= len(m) <= MAX_JOBS:
+        errs.append(f'matrix must have 1..{MAX_JOBS} entries')
+        return errs
+    names = set()
+    for e in m:
+        if not isinstance(e, dict) or set(e) != {'name', 'args'}:
+            errs.append('matrix entries need exactly name and args')
+            continue
+        if not isinstance(e['name'], str) or not NAME_RE.match(e['name']) or e['name'] in names:
+            errs.append(f'bad or duplicate name {e.get("name")!r}')
+        names.add(e['name'])
+        a = e['args']
+        if not isinstance(a, list) or not a or not all(isinstance(x, str) and ARG_RE.match(x) for x in a):
+            errs.append(f'bad args in {e.get("name")!r}')
+            continue
+        if a[0] not in ALLOWED_MODES:
+            errs.append(f'mode {a[0]!r} not allowed')
+        if RESERVED & set(a):
+            errs.append(f'args may not set {sorted(RESERVED & set(a))}')
+    return errs
+
+
+def changed_specs(rev='HEAD'):
+    out = subprocess.run(['git', 'diff-tree', '--no-commit-id', '--name-only', '-r', '--diff-filter=AM', rev],
+                         capture_output=True, text=True, check=True, cwd=ROOT).stdout.split()
+    return [p for p in out if p.startswith(JOBS) and p.endswith('.json')]
+
+
+def main():
+    specs = changed_specs()
+    if len(specs) != 1:
+        print(f'expected exactly one job spec in the HEAD commit, found {specs}', file=sys.stderr)
+        return 1
+    spec = json.loads((ROOT / specs[0]).read_text())
+    errs = validate(spec)
+    if errs:
+        print('invalid spec: ' + '; '.join(errs), file=sys.stderr)
+        return 1
+    matrix = {'include': [{'name': e['name']} for e in spec['matrix']]}
+    print(f'spec={specs[0]}')
+    print(f'matrix={json.dumps(matrix, separators=(",", ":"))}')
+    print(f'timeout={spec["timeout_minutes"]}')
+    print(f'job_id={spec["job_id"]}')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
