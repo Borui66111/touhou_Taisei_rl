@@ -1,0 +1,5 @@
+{"job_id": "m87-cp2-20261210", "entry": "research/rsi/m87_shield_distill.py", "timeout_minutes": 240, "label_procs": 1,
+ "note": "M87 CP2 (prereg T-20261128-263, addendum T-20261128-269 Amendment A): dev 42152-42167, policy only, committed index-71 models (sha-gated); per lineage CONTROL S3 20k + Normal 20k, ARM S3 20k + Normal 20k + Easy 20k (80 episodes); per-job hard stop 1,050,000",
+ "matrix": [{"name": "cp2-48500", "args": ["m87-cp2", "--parent", "48500"]},
+            {"name": "cp2-48600", "args": ["m87-cp2", "--parent", "48600"]},
+            {"name": "cp2-48700", "args": ["m87-cp2", "--parent", "48700"]}]}
