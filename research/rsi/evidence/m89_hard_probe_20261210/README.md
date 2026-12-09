@@ -55,3 +55,24 @@ override counts; v4 clears / deaths / backtracks; CP2 deaths and mean 20k value.
   Pipeline only, not a criterion: NONE game over at 5,982 decisions (3 deaths), COMBO cleared (2 deaths, 388 overrides).
 - Seed scan (M86 / M83 rule): block 120000–120999 — 0 overlaps in 10,039 evidence files (34,157 seed integers), 0
   ledger seed-key hits, no used / forbidden range (incl. lane A 104000–109999, lane B 110000–119999).
+
+## CP1 result — PASS (unambiguous) → CP2 in the same session
+
+Local run 05:09–05:35 SGT (2 cores), library aa3129d0… (build_rebuilt_sim.sh + shared SDL3; validate_rebuilt_sim PASS),
+torch 2.9.1+cu128 CPU, Python 3.13. 48 arm episodes + 8 v4 report episodes, all rc 0; every episode's reported
+difficulty values = [3] (M56 observer, every step); Bombs 0 everywhere.
+
+| arm | lineage 48500 | 48600 | 48700 | pooled clears | deaths | mean 20k value |
+|---|---|---|---|---|---|---|
+| NONE | 0 / 8 | 0 / 8 | 0 / 8 | **0 / 24** | 72 (every episode a game over) | 6,358.8 |
+| COMBO | 6 / 8 | 1 / 8 | 4 / 8 | **11 / 24** | 54 | 15,206.2 |
+
+Rule: selected arm **COMBO** (more clears); 11 ≥ 3 PASS; Bombs 0 PASS; unambiguous (11 ≥ 4) → CP2 runs COMBO only.
+Report: COMBO shield overrides 2,590 / 2,493 / 3,099 per lineage (8 episodes each); NONE lineage mean 20k values
+6,787.4 / 5,289.1 / 7,000.0, COMBO 17,353.6 / 12,259.4 / 16,005.5.
+**v4 reference (report only) — a design error on my side, disclosed:** the 60,000 ceiling I set is below m65's
+search-admission bound at the start of a 20k episode (3 × 20,000 + 60 + 3 × 2,364 + 20,000 = 87,152), so search is
+only admitted after decision ≈ 9,050; every v4 episode ended earlier (game over, 3 deaths, 2,544–8,384 frames), so all
+8 ran as v4's **base planner v3-m3** (0 backtracks, search_stop = search_budget; replay check 8 / 8 PASS). The
+reference therefore reads as **v3-m3 on Hard: 0 / 8 clears, 24 deaths, mean alive 5,298**, not v4. No criterion uses it.
+**Decisions:** CP1 538,177 (arms 450,209 + v4 87,968) ≤ 1.2M; M89 so far 557,398 (step 0 19,221) of 3M.
