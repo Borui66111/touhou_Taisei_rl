@@ -306,6 +306,9 @@ on:
       - "research/rsi/m87_shield_distill.py"
       - "research/rsi/test_m87_shield_distill.py"
       - "research/rsi/evidence/m87_shield_distill_20261210/**"
+      - "research/rsi/m85_combo_shield.py"
+      - "research/rsi/test_m85_combo_shield.py"
+      - "research/rsi/evidence/m85_combo_shield_20261210/**"
       - ".github/workflows/rsi-fanout.yml"
       - "research/rsi/m71b_lr3e5_ppo.py"
       - "research/rsi/test_m71b_lr3e5_ppo.py"
@@ -438,6 +441,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m83_hit_predictor.py' -v
           python -m unittest discover -s research/rsi -p 'test_m86_shield_v13.py' -v
           python -m unittest discover -s research/rsi -p 'test_m87_shield_distill.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m85_combo_shield.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
           python -m unittest discover -s research/rsi -p 'test_human_demo_convert.py' -v
@@ -495,6 +499,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m83_hit_predictor.py' -v
           python -m unittest discover -s research/rsi -p 'test_m86_shield_v13.py' -v
           python -m unittest discover -s research/rsi -p 'test_m87_shield_distill.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m85_combo_shield.py' -v
           python -m unittest discover -s research/rsi -p 'test_m79_laser_tti_v13.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |
