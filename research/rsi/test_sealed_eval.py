@@ -126,5 +126,68 @@ class Pure(unittest.TestCase):
                 self.assertEqual(r['agent']['sha256'], m.AGENT_SHA256)
 
 
+class QA18FailClosed(unittest.TestCase):
+    """QA-18: _per_seed must not swallow errors from the fatal-outward check (fail closed, re-raise with context)."""
+
+    def _one_episode(self, d, seed):
+        import gzip
+        rep = {'won': True, 'cleared': True, 'deaths': 0, 'bombs_used': 0, 'alive_frames': 2, 'frames': 2}
+        row = {'action_index': 0, 'pre': {'alive': True, 'invulnerable': False, 'deaths': 0},
+               'post': {'alive': True, 'deaths': 0}}
+        for suffix, rows in (('report', [rep]), ('trace', [row, row])):
+            with gzip.open(d / f'e_{seed}.{suffix}.jsonl.gz', 'wt', encoding='utf-8') as f:
+                f.write(''.join(json.dumps(r) + '\n' for r in rows))
+
+    def _with_analyze(self, fn, *args, **kw):
+        import survival_dodge_audit as sda
+        old = sda.analyze
+        sda.analyze = fn
+        try:
+            return m._per_seed(*args, **kw)
+        finally:
+            sda.analyze = old
+
+    def test_error_propagates_with_sealed_task(self):
+        import survival_dodge_audit as sda
+
+        def boom(rows, sealed_task=None):
+            raise sda.InvalidTrace('sealed final seed data are not allowed for RSI diagnostics')
+        with tempfile.TemporaryDirectory() as t:
+            d = pathlib.Path(t)
+            self._one_episode(d, 42152)
+            with self.assertRaisesRegex(RuntimeError, r'fatal outward check failed for seed 42152.*SEALED-2'):
+                self._with_analyze(boom, d, 'agent', [42152], lambda s: f'e_{s}', sealed_task='SEALED-2')
+
+    def test_other_error_propagates_without_sealed_task(self):
+        def boom(rows, sealed_task=None):
+            raise KeyError('pre')
+        with tempfile.TemporaryDirectory() as t:
+            d = pathlib.Path(t)
+            self._one_episode(d, 42152)
+            with self.assertRaisesRegex(RuntimeError, r'KeyError'):
+                self._with_analyze(boom, d, 'agent', [42152], lambda s: f'e_{s}')
+
+    def test_sealed1_refusal_path_kept_only_without_sealed_task(self):
+        import survival_dodge_audit as sda
+
+        def refuse(rows, sealed_task=None):
+            raise sda.InvalidTrace('sealed final seed data are not allowed for RSI diagnostics')
+        with tempfile.TemporaryDirectory() as t:
+            d = pathlib.Path(t)
+            self._one_episode(d, 42152)
+            per = self._with_analyze(refuse, d, 'agent', [42152], lambda s: f'e_{s}')
+            self.assertIsNone(per[0]['fatal_outward'])
+            self.assertIn('InvalidTrace', per[0]['fatal_outward_unavailable'])
+
+    def test_success_path_unchanged(self):
+        def ok(rows, sealed_task=None):
+            return {'metrics': {'fatal_outward_command_decisions': 0}}
+        with tempfile.TemporaryDirectory() as t:
+            d = pathlib.Path(t)
+            self._one_episode(d, 42152)
+            per = self._with_analyze(ok, d, 'agent', [42152], lambda s: f'e_{s}', sealed_task='SEALED-2')
+            self.assertEqual((per[0]['fatal_outward'], per[0]['fatal_outward_unavailable']), (0, None))
+
+
 if __name__ == '__main__':
     unittest.main()

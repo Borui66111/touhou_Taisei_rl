@@ -136,7 +136,8 @@ def validate(events):
         task = _sealed_task(e)
         if e["kind"] == "human_review" and task and _cites_g2(e):
             g2_reviews.add(task)
-        # QA-17 (governance G2): every integer anywhere in metrics is scanned; a sealed seed (43000-43099) is
+        # QA-17/QA-18 (governance G2): every integer anywhere in metrics (incl. numbers in strings and dict keys) is
+        # scanned; a sealed seed (43000-43099) is
         # allowed only in a SEALED-<n> task whose G2 human_review event (this one or an earlier one) exists.
         if any(SEALED_LO <= x <= SEALED_HI for x in _all_ints(metrics)) and not (task and task in g2_reviews):
             raise ValueError(f"{key}: sealed final seed in research metrics")
@@ -161,14 +162,37 @@ def _cites_g2(e):
     return any(re.search(r"\bG2\b", str(e.get(k, ""))) for k in _TEXT_FIELDS)
 
 
+# QA-18: seeds written as text. A number inside a string or dict key counts when it is a whole digit run that is not
+# glued to a letter, digit or decimal point ("43005", "seed_43005", "s1_43005.report"; not hex "ab43005c"); a written
+# range "lo-hi" / "lo..hi" counts when it overlaps the sealed block.
+_TEXT_NUM = re.compile(r"(?<![0-9A-Za-z.])([0-9]+)(?![0-9A-Za-z])")
+_TEXT_RANGE = re.compile(r"(?<![0-9A-Za-z.])([0-9]+)\s*(?:-|\u2013|\u2014|\.\.)\s*([0-9]+)(?![0-9A-Za-z])")
+
+
+def _text_ints(s):
+    for m in _TEXT_NUM.finditer(s):
+        yield int(m.group(1))
+    for m in _TEXT_RANGE.finditer(s):
+        lo, hi = int(m.group(1)), int(m.group(2))
+        if lo <= hi and lo <= SEALED_HI and hi >= SEALED_LO:
+            yield max(lo, SEALED_LO)
+
+
 def _all_ints(x):
-    """Every integer at any depth of a metrics object (dict values, list items; bools excluded)."""
+    """Every integer at any depth of a metrics object: int values, integral floats, numbers written in strings and in
+    dict keys (QA-18), list items; bools excluded."""
     if isinstance(x, bool):
         return
     if isinstance(x, int):
         yield x
+    elif isinstance(x, float):
+        if x.is_integer():
+            yield int(x)
+    elif isinstance(x, str):
+        yield from _text_ints(x)
     elif isinstance(x, dict):
-        for v in x.values():
+        for k, v in x.items():
+            yield from _all_ints(k)
             yield from _all_ints(v)
     elif isinstance(x, (list, tuple)):
         for v in x:

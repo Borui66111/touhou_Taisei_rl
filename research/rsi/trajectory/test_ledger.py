@@ -156,6 +156,34 @@ class LedgerTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "sealed"):
             validate([res2, late])                                 # review must come first (or be the event itself)
 
+    def test_qa18_sealed_seed_written_as_text_rejected(self):
+        for metrics in ({"per_seed": {"43050": {"won": True}}}, {"eval": "43005"}, {"names": ["seed_43005"]},
+                        {"files": ["s1_43007.report.jsonl.gz"]}, {"block": "43000-43015"}, {"block": "42990\u201343010"},
+                        {"block": "43000..43015"}, {"x": 43050.0}, {"k": {"run": {"43099": 1}}}):
+            e = event()
+            e["metrics"] = metrics
+            with self.assertRaisesRegex(ValueError, "sealed", msg=str(metrics)):
+                validate([e])
+        e = event()
+        e["metrics"] = {"sha": "ab43005cd43050ef", "date": "2026-12-09", "per_seed": {"42152": 1, "104000": 2},
+                        "range": "42152-42167", "frac": "1.43005", "f": 43050.5, "x": "43100", "y": "seed_42999"}
+        validate([e])
+
+    def test_qa18_text_seeds_allowed_in_sealed_task_with_g2_review(self):
+        rev = event("T-TEST-01", kind="human_review")
+        rev["intervention"] = "SEALED-2 (worker): record the G2 approval"
+        rev["observation"] = "User approval quoted (G2)."
+        rev["metrics"] = {"sealed_block": "43016-43031"}
+        res = event("T-TEST-02", parent=["T-TEST-01"], kind="measurement", when="2026-10-25T02:00:00Z")
+        res["intervention"] = "SEALED-2 result: report-only"
+        res["evidence"] = [{"type": "artifact", "url": "https://example.org/x"}]
+        res["metrics"] = {"per_seed": {"43016": {"alive": 9000}}, "files": ["s2_43016"]}
+        validate([rev, res])
+        alone = copy.deepcopy(res)
+        alone["parent_ids"] = []
+        with self.assertRaisesRegex(ValueError, "sealed"):
+            validate([alone])
+
     def test_qa17_real_sealed_1_events_still_validate(self):
         events = read_ledger(HERE / "events.jsonl")
         ids = [e["event_id"] for e in events]

@@ -450,7 +450,14 @@ def _per_seed(d, who, seeds, name_fn, sealed_task=None):
         try:
             fo, why = survival_dodge_audit.analyze(rows, sealed_task=sealed_task)['metrics'][
                 'fatal_outward_command_decisions'], None
-        except Exception as exc:   # survival_dodge_audit refuses sealed-seed rows by design (pre-G2 guard): not circumvented
+        except Exception as exc:
+            # QA-18: fail closed. A later SEALED-n passes sealed_task, so any error here is a defect -> re-raise with
+            # context. Only SEALED-1's committed recompute (sealed_task None, finalized before QA-17) keeps the
+            # pre-G2 refusal of sealed-seed rows as 'unavailable'; every other error re-raises there too.
+            if sealed_task is not None or not isinstance(exc, survival_dodge_audit.InvalidTrace) \
+                    or 'sealed final seed' not in str(exc):
+                raise RuntimeError(f'{pre}: fatal outward check failed for seed {s} ({who}, '
+                                   f'sealed_task={sealed_task!r}): {type(exc).__name__}: {exc}') from exc
             fo, why = None, f'{type(exc).__name__}: {exc}'
         per.append({'seed': s, 'won': bool(rep.get('won')), 'cleared': bool(rep.get('cleared')),
                     'deaths': rep['deaths'], 'bombs': rep['bombs_used'], 'alive': rep['alive_frames'],
