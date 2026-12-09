@@ -1,0 +1,5 @@
+{"job_id": "m85-cp2-20261210", "entry": "research/rsi/m85_combo_shield.py", "timeout_minutes": 240, "label_procs": 1,
+ "note": "M85 CP2 (preregistration T-20261128-267; CP1 PASS unambiguous T-20261128-272): dev 42152-42167 COMBO only (M75 index-107 + M81 ShieldGuard h*=30): Stage 3 Easy 20k + Stage 1 Normal 20k + Stage 1 Easy 20k guard; one lineage per job; budget 2.9M / 3 per job (all criterion episodes fit); collected locally (collect --cp cp2)",
+ "matrix": [{"name": "cp2-48500", "args": ["m85-cp2", "--cand", "m75_arm_of_48500"]},
+            {"name": "cp2-48600", "args": ["m85-cp2", "--cand", "m75_arm_of_48600"]},
+            {"name": "cp2-48700", "args": ["m85-cp2", "--cand", "m75_arm_of_48700"]}]}
