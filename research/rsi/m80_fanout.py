@@ -298,6 +298,8 @@ def provenance(a):
             'm80_sha256': sha256(HERE / 'm80_fanout.py'), 'm78_sha256': sha256(HERE / 'm78_t76_student.py'),
             'm76_sha256': sha256(HERE / 'm76_safe_pickup_teacher.py'),
             'oracle_lookahead_sha256': sha256(HERE / 'oracle_lookahead.py'),
+            'cpu_capability': torch.backends.cpu.get_cpu_capability(),
+            'math_env': {k: os.environ.get(k) for k in ('ATEN_CPU_CAPABILITY', 'MKL_CBWR', 'ONEDNN_MAX_CPU_ISA')},
             'runner': {k: os.environ.get(k) for k in ('GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_JOB', 'GITHUB_SHA',
                                                      'RUNNER_OS', 'RUNNER_ARCH', 'ImageOS', 'ImageVersion')}}
 

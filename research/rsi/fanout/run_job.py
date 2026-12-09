@@ -18,6 +18,24 @@ sys.path.insert(0, str(HERE))
 import plan  # noqa: E402
 
 MAX_COMMIT_FILE = 50 * 1024 * 1024
+# F0 attempt 1 (run 48246835466): two runners gave bit-identical simulator / labels / fork logs but PPO updates that
+# differed at ~1e-7 (a different CPU type: torch / MKL dispatch by instruction set). Pin CPU math to the portable
+# baseline in every job process (inherited by all children): ATen default kernels, MKL conditional numerical
+# reproducibility COMPAT, oneDNN <= SSE4.1.
+PINNED_MATH_ENV = {'ATEN_CPU_CAPABILITY': 'default', 'MKL_CBWR': 'COMPAT', 'ONEDNN_MAX_CPU_ISA': 'SSE41'}
+
+
+def cpu_info():
+    model, flags = None, ''
+    try:
+        for line in open('/proc/cpuinfo'):
+            if line.startswith('model name') and model is None:
+                model = line.split(':', 1)[1].strip()
+            if line.startswith('flags') and not flags:
+                flags = line
+    except OSError:
+        pass
+    return {'model_name': model, 'avx2': ' avx2' in flags, 'avx512f': ' avx512f' in flags}
 
 
 def sha256(p):
@@ -52,10 +70,12 @@ def main():
     cmd = [sys.executable, str(plan.ROOT / spec['entry']), *entry['args'], '--library', a.library,
            '--resource-path', a.resource_path, '--nothreads-shim', a.nothreads_shim, '--out-dir', str(out),
            '--work-dir', a.work_dir, '--nproc', str(nproc), '--label-procs', str(spec.get('label_procs', nproc))]
+    env = dict(os.environ, **PINNED_MATH_ENV)
     t0 = time.time()
-    rc = subprocess.run(cmd).returncode
+    rc = subprocess.run(cmd, env=env).returncode
     meta = {'job_id': spec['job_id'], 'name': a.name, 'args': entry['args'], 'rc': rc,
             'wall_s': round(time.time() - t0, 1), 'nproc': nproc, 'spec_sha256': sha256(a.spec),
+            'cpu': cpu_info(), 'pinned_math_env': PINNED_MATH_ENV,
             'run': {k: os.environ.get(k) for k in ('GITHUB_RUN_ID', 'GITHUB_RUN_ATTEMPT', 'GITHUB_SHA', 'ImageOS',
                                                    'ImageVersion', 'RUNNER_ARCH')}}
     (out / 'runner_job.json').write_text(json.dumps(meta, indent=1, sort_keys=True) + '\n')
