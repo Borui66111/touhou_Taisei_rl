@@ -1,0 +1,275 @@
+{
+ "decisions": 5500225,
+ "mechanism": {
+  "48500": {
+   "consistency_ok": true,
+   "override_rate_alive_by_phase": [
+    0.03518,
+    0.01953,
+    0.02822,
+    0.0173,
+    0.03684,
+    0.01623,
+    0.03375,
+    0.01475,
+    0.03423,
+    0.01743,
+    0.02606,
+    0.01802,
+    0.03218,
+    0.01618,
+    0.0279,
+    0.01331,
+    0.03608,
+    0.01812,
+    0.0324,
+    0.01712,
+    0.02576,
+    0.0173,
+    0.03786,
+    0.01682
+   ]
+  },
+  "48600": {
+   "consistency_ok": true,
+   "override_rate_alive_by_phase": [
+    0.03341,
+    0.0165,
+    0.04025,
+    0.02364,
+    0.03327,
+    0.0177,
+    0.0312,
+    0.01727,
+    0.02718,
+    0.01788,
+    0.03059,
+    0.0165,
+    0.03828,
+    0.01859,
+    0.03743,
+    0.02127,
+    0.02866,
+    0.01791,
+    0.03632,
+    0.01595,
+    0.0289,
+    0.01411,
+    0.03087,
+    0.01599
+   ]
+  },
+  "48700": {
+   "consistency_ok": true,
+   "override_rate_alive_by_phase": [
+    0.03295,
+    0.01791,
+    0.03322,
+    0.01698,
+    0.03095,
+    0.01671,
+    0.03297,
+    0.01901,
+    0.02999,
+    0.01575,
+    0.02215,
+    0.01383,
+    0.02582,
+    0.01495,
+    0.02295,
+    0.01662,
+    0.02838,
+    0.01415,
+    0.02625,
+    0.01563,
+    0.03309,
+    0.0161,
+    0.0279,
+    0.01602
+   ]
+  }
+ },
+ "rule": {
+  "arm_mean_score": {
+   "ctrl": "375727/24",
+   "shield": "395509/24"
+  },
+  "arm_ratio": "395509/375727",
+  "bombs": 0,
+  "collapse_floors": {
+   "48500": "32669/5",
+   "48600": "55359/10",
+   "48700": "67269/10"
+  },
+  "conditions": {
+   "arm_ratio": true,
+   "bombs": true,
+   "easy_guard": true,
+   "improved": true,
+   "no_collapse": true
+  },
+  "easy_clears": 12,
+  "improved": 3,
+  "lineage_ratio": {
+   "48500": "45271/43716",
+   "48600": "132361/118435",
+   "48700": "42445/42048"
+  },
+  "pass": true,
+  "unambiguous_by_condition": {
+   "arm_ratio": false,
+   "bombs": true,
+   "easy_guard": true,
+   "improved": true,
+   "no_collapse": true
+  },
+  "unambiguous_pass": false
+ },
+ "val": {
+  "48500": {
+   "ctrl": {
+    "E_clears": 4,
+    "E_deaths": 1,
+    "N_clears": 7,
+    "N_deaths": 13,
+    "S3_deaths": 21,
+    "S3_mean_S": 9393.5,
+    "S3_per_seed": [
+     9022,
+     7590,
+     10000,
+     10000,
+     10000,
+     9481,
+     9694,
+     9361
+    ],
+    "bombs": 0,
+    "decisions": 216528,
+    "difficulty_ok": true,
+    "fatal_outward": 0,
+    "val_score": 16393.5
+   },
+   "shield": {
+    "E_clears": 4,
+    "E_deaths": 0,
+    "N_clears": 8,
+    "N_deaths": 3,
+    "S3_deaths": 22,
+    "S3_mean_S": 8976.625,
+    "S3_per_seed": [
+     10000,
+     7329,
+     9379,
+     9464,
+     10000,
+     9304,
+     9508,
+     6829
+    ],
+    "bombs": 0,
+    "decisions": 216691,
+    "difficulty_ok": true,
+    "fatal_outward": 0,
+    "val_score": 16976.625
+   }
+  },
+  "48600": {
+   "ctrl": {
+    "E_clears": 4,
+    "E_deaths": 0,
+    "N_clears": 7,
+    "N_deaths": 12,
+    "S3_deaths": 24,
+    "S3_mean_S": 7804.375,
+    "S3_per_seed": [
+     9025,
+     7599,
+     9352,
+     8928,
+     7540,
+     8191,
+     7580,
+     4220
+    ],
+    "bombs": 0,
+    "decisions": 204426,
+    "difficulty_ok": true,
+    "fatal_outward": 0,
+    "val_score": 14804.375
+   },
+   "shield": {
+    "E_clears": 4,
+    "E_deaths": 1,
+    "N_clears": 8,
+    "N_deaths": 8,
+    "S3_deaths": 24,
+    "S3_mean_S": 8545.125,
+    "S3_per_seed": [
+     9690,
+     6822,
+     8948,
+     5183,
+     9467,
+     9505,
+     9467,
+     9279
+    ],
+    "bombs": 0,
+    "decisions": 215569,
+    "difficulty_ok": true,
+    "fatal_outward": 0,
+    "val_score": 16545.125
+   }
+  },
+  "48700": {
+   "ctrl": {
+    "E_clears": 4,
+    "E_deaths": 4,
+    "N_clears": 7,
+    "N_deaths": 6,
+    "S3_deaths": 22,
+    "S3_mean_S": 8768.0,
+    "S3_per_seed": [
+     10000,
+     9474,
+     5117,
+     9499,
+     9278,
+     7499,
+     10000,
+     9277
+    ],
+    "bombs": 0,
+    "decisions": 216957,
+    "difficulty_ok": true,
+    "fatal_outward": 0,
+    "val_score": 15768.0
+   },
+   "shield": {
+    "E_clears": 4,
+    "E_deaths": 0,
+    "N_clears": 7,
+    "N_deaths": 10,
+    "S3_deaths": 19,
+    "S3_mean_S": 8916.875,
+    "S3_per_seed": [
+     9504,
+     10000,
+     10000,
+     10000,
+     10000,
+     8885,
+     3925,
+     9021
+    ],
+    "bombs": 0,
+    "decisions": 215270,
+    "difficulty_ok": true,
+    "fatal_outward": 0,
+    "val_score": 15916.875
+   }
+  }
+ },
+ "verdict": "PASS"
+}

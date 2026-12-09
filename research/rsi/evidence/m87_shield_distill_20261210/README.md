@@ -89,3 +89,36 @@ the preregistered 100-seed lineage block, failing closed outside it; each phase 
 (`phases.jsonl` game_seeds) and the widened request range (`m87_seed_request/phase<j>.json`). Seeds, criteria, arms
 and recipe are unchanged. Attempt 2 = spec `m87-cp1b-20261210`, same arguments. M87 budget after attempt 1: checks
 202,752 + attempt 1 752,640 = 955,392 of 9M; CP1 line unchanged (6.15M) → ≤ 7.1M through CP1.
+
+## CP1 result (attempt 2) — PASS, but not unambiguous → stopped for supervisor review
+
+Fan-out run 48365445206 (spec `m87-cp1b-20261210`, commit 490420de): 3 jobs, one per lineage, both arms per job —
+48500 Intel Xeon 6975P-C, 48600 AMD EPYC 9V45, 48700 AMD EPYC 9V74 (pinned math env; arms of a lineage on the same
+CPU); wall 1.9–2.1 h; every chain reached index 71 (`checkpoint_ok`), consistency check OK in all 72 ARM phases;
+outputs committed back under `research/rsi/fanout/results/m87-cp1b-20261210/` (chain dirs, models + Adam, steps /
+labels / shield telemetry, validation episodes); manifests checked at collection; `cp1/cp1.json` is computed from
+there (`m87_shield_distill.py cp1-compute`; the chain dirs are not duplicated into this folder).
+
+| lineage | CONTROL val score (S3 mean / N clears / E clears) | ARM val score | ratio |
+|---|---|---|---|
+| 48500 | 16,393.5 (9,393.5 / 7 / 4) | 16,976.625 (8,976.625 / 8 / 4) | 1.036 |
+| 48600 | 14,804.375 (7,804.375 / 7 / 4) | 16,545.125 (8,545.125 / 8 / 4) | 1.118 |
+| 48700 | 15,768.0 (8,768.0 / 7 / 4) | 15,916.875 (8,916.875 / 7 / 4) | 1.009 |
+| **arm mean** | **15,655.29** | **16,479.54** | **1.0526** |
+
+Conditions: ARM arm-mean val score ≥ 1.05 × CONTROL — 1.0526 **PASS (margin +0.25 %)**; lineages improved 3 / 3
+PASS; ARM S3 val ≥ 0.80 × index-47 val — 8,976.6 / 8,545.1 / 8,916.9 vs floors 6,533.8 / 5,535.9 / 6,726.9 PASS;
+ARM Easy guard 12 / 12 PASS; Bombs 0 (both arms) PASS; fatal outward 0. **Unambiguous: no** — the ratio condition
+clears by 0.25 % (< the 2 % rule: needed > 1.071), so per the session rule the task stops here for the supervisor
+(CP2 dev eval not coded or run).
+
+Report only: Stage 3 val deaths ARM 22 / 24 / 19 vs CONTROL 21 / 24 / 22; Stage 1 Normal val deaths ARM 3 / 8 / 10 vs
+CONTROL 13 / 12 / 6; the ARM's Stage 3 mean is lower than CONTROL's on 48500 (8,977 vs 9,394) — its gain there is the
+Normal clear. Mechanism: ARM rollout override rate on alive decisions, mean of the first vs last 4 Stage 3 phases
+3.35 → 3.30 % (48500), 3.45 → 3.12 % (48600), 3.25 → 2.89 % (48700); Stage 1 phases 1.70 → 1.73 %, 1.88 → 1.60 %,
+1.77 → 1.55 % — a small decline on 2 of 3 lineages.
+
+**Decisions:** attempt 2 5,500,225 (window replays 602,112 + training 6 × 24 × 25,088 = 3,612,672 + validation
+1,285,441) ≤ the 6.15M CP1 line; M87 total **6,455,617** (checks 202,752 + attempt 1 752,640 + attempt 2) of 9M.
+Post-preregistration edits (orchestration / reporting only, disclosed): `widen_request_block` (attempt-1 fix, above);
+`cp1_compute` reads the committed runner outputs instead of copies; criteria, seeds, arms and recipe unchanged.

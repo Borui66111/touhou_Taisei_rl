@@ -482,7 +482,7 @@ def collect(job_id, out_dir=OUT_DIR, results=HERE / 'fanout' / 'results'):
                 sys.exit(f'manifest mismatch {d}/{rel}')
         for f in d.rglob('*'):
             rel = f.relative_to(d)
-            if f.is_file() and rel.parts[0] != 'SHA256SUMS' and (rel.parts[0].startswith('m87_') or rel.parts[0] == 'cp1'):
+            if f.is_file() and rel.parts[0] == 'cp1':
                 dst = out / rel
                 dst.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(f, dst)
@@ -492,11 +492,16 @@ def collect(job_id, out_dir=OUT_DIR, results=HERE / 'fanout' / 'results'):
     return runners
 
 
-def cp1_compute(out_dir=OUT_DIR):
+CP1_JOB = 'm87-cp1b-20261210'          # attempt 2 (attempt 1 = infrastructure failure, nothing to read)
+
+
+def cp1_compute(out_dir=OUT_DIR, results=HERE / 'fanout' / 'results' / CP1_JOB):
+    """CP1 from the committed runner outputs (results/<job>/cp1-<p>/, manifests checked at collection); the chain
+    directories are not duplicated into the evidence dir."""
     m75 = m75mod()
-    out = pathlib.Path(out_dir)
     vals, recs, mech, dec = {}, {}, {}, 0
     for p in PARENTS:
+        out = pathlib.Path(results) / f'cp1-{p}'
         b = out / 'cp1' / f'budget_{p}.json'
         dec += sum(json.loads(b.read_text())['charged'].values()) if b.exists() else 0
         for arm in ARMS:
