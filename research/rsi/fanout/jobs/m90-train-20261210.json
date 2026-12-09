@@ -1,0 +1,5 @@
+{"job_id": "m90-train-20261210", "entry": "research/rsi/m90_scale_distill.py", "timeout_minutes": 330, "label_procs": 1,
+ "note": "M90 training (preregistration in the ledger): per lineage the M87 ARM recipe (shielded rollouts + shield labels on overrides) from M87 ARM's committed index-71 chain state (window 64-71 replayed digest-checked), indices 72-107 in one chain; index 89 committed + V validation (policy only) 119200-119207 / 119300-119307 / 119400-119403 in the same job; rollout blocks 121000-121299 / 121300-121599 / 121600-121899; per-job hard stop 1,430,000; CPU recorded",
+ "matrix": [{"name": "train-48500", "args": ["m90-train", "--parent", "48500"]},
+            {"name": "train-48600", "args": ["m90-train", "--parent", "48600"]},
+            {"name": "train-48700", "args": ["m90-train", "--parent", "48700"]}]}
