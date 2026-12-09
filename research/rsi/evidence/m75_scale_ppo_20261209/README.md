@@ -133,3 +133,36 @@ which validates but edits an existing ledger line, so CI's append-only check fai
 48245565128 red). History is not rewritten; every later commit appends only. The worker's ledger helper now waits
 until the clock is past the parent's timestamp before appending.
 
+## CP1 result (ledger T-20261128-248): **PASS** (unambiguous)
+
+Indices 6–23 trained on all 3 lineages (18 PPO phases each = 24 beyond the E28r children = 2× E28r's PPO budget on top of START's 6), then ARM (index-23 models) on V. Decisions 1,973,648 (training 1,354,752 + val 618,896; hard stop 2,350,000).
+
+| model | S3 Easy mean S (8 seeds) | Normal clears | Easy-guard clears | val score | Bombs / fatal outward | decisions |
+|---|---|---|---|---|---|---|
+| REF 48500 | 7,486.250 (5149, 7273, 5304, 9311, 9037, 9042, 9469, 5305) | 4/8 (15 deaths) | 4/4 (2 deaths) | 11,486.250 | 0 / 0 | 185,132 |
+| REF 48600 | 7,176.375 (7372, 8499, 4112, 9728, 8843, 3875, 9695, 5287) | 3/8 (20 deaths) | 4/4 (3 deaths) | 10,176.375 | 0 / 0 | 175,938 |
+| REF 48700 | 6,564.875 (8795, 5305, 3995, 4220, 7068, 5427, 8796, 8913) | 6/8 (12 deaths) | 4/4 (2 deaths) | 12,564.875 | 0 / 0 | 197,712 |
+| START 48500 | 5,172.375 (2544, 5586, 5595, 6815, 5300, 9039, 2545, 3955) | 4/8 (18 deaths) | 4/4 (2 deaths) | 9,172.375 | 0 / 0 | 173,085 |
+| START 48600 | 8,510.875 (9033, 7321, 9328, 9027, 9028, 9040, 10000, 5310) | 5/8 (16 deaths) | 4/4 (4 deaths) | 13,510.875 | 0 / 0 | 207,510 |
+| START 48700 | 6,328.375 (5165, 10000, 3861, 8854, 9255, 3887, 5503, 4102) | 6/8 (13 deaths) | 4/4 (4 deaths) | 12,328.375 | 0 / 0 | 198,350 |
+| ARM idx 23 48500 | 7,589.375 (5196, 9079, 5090, 5116, 9031, 9051, 9347, 8805) | 6/8 (12 deaths) | 4/4 (2 deaths) | 13,589.375 | 0 / 0 | 202,421 |
+| ARM idx 23 48600 | 8,112.125 (9035, 9048, 5282, 5549, 8958, 9055, 8932, 9038) | 7/8 (14 deaths) | 4/4 (2 deaths) | 15,112.125 | 0 / 0 | 210,177 |
+| ARM idx 23 48700 | 8,759.125 (6819, 9283, 9277, 9463, 9284, 8985, 9468, 7494) | 4/8 (16 deaths) | 4/4 (0 deaths) | 12,759.125 | 0 / 0 | 206,298 |
+
+**Conditions:** arm-mean val score **13,820.2083** vs REF 11,409.1667 (ratio 1.2113; ≥ 1.00 → pass); S3 vs 0.80 × REF floors 7,589.38 vs 5,989.0 / 8,112.12 vs 5,741.1 / 8,759.12 vs 5,251.9 (no collapse); Easy-guard clears 12 vs ≥ 10 (pass); Bombs 0, fatal outward 0. Margins: score +21.13 %, S3 vs floors +26.7 % / +41.3 % / +66.8 %, guard +2 count.
+
+**Training (report only):** 48500: 18 phases, 61 episodes on 104000–104060, torch seeds ok True, difficulty ok True; 48600: 18 phases, 67 episodes on 105000–105066, torch seeds ok True, difficulty ok True; 48700: 18 phases, 63 episodes on 106000–106062, torch seeds ok True, difficulty ok True. Per-index entropy, clip factor, KL to REF on rollouts, training-episode alive means and the rollout-action = teacher-label share are in `cp1/cp1.json` → `training.<cand>.report_only`.
+
+**Mechanism check (report only, from `cp1.json`):** the val gain comes from both components — Stage 3 S rose on
+all three lineages (1.01 / 1.13 / 1.33 × REF) and Normal clears rose on two (6 vs 4, 7 vs 3; 48700 4 vs 6). START
+(index 5) was 1.02 × REF on V, so most of the gain arrived in indices 6–23. The rollout KL to REF keeps growing with
+budget (S3 ≈ 0.20 → 0.26–0.41, Normal ≈ 0.32–0.38 → 0.52–0.56) while the rollout-action = teacher-label share stays
+≈ 0.47–0.63 (sampled actions; no clear drift away from the teacher yet).
+
+**Session stop:** CP1 passed unambiguously, but the session (12:03 SGT) had used its time budget (~5 h; CP2 needs
+≈ 3 h on 2 cores). The resumable state is committed: `m75_arm_of_<p>/cp1_model_phase23.pt` (model + Adam),
+`cp1_state_phase23.json` (next episode index in the lineage's block) and every index 6–23 steps / labels log, from which
+the next session restores the FIFO window (indices 16–23 = 200,704 states ≥ 200k, so no M54 part is needed) by
+digest-checked replay. CP2 thresholds (fixed): val score ≥ 1.05 × REF = **11,979.625** and ≥ 0.97 × ARM at CP1 =
+**13,405.602**; no collapse; Easy guard ≥ 10.
+
