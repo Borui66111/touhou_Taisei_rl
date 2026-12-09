@@ -1,0 +1,31 @@
+{
+ "args": [
+  "m83-rollouts",
+  "--cand",
+  "e28r_s3ppo_of_48600"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "AMD EPYC 9V45 96-Core Processor"
+ },
+ "job_id": "m83-rollouts-20261209",
+ "name": "roll-48600",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "48308816840",
+  "GITHUB_SHA": "804049094293d38102ecbaa1ef4f633e70b2afc8",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "0993c154e00d0ca10fe3c8db0faf93cd7779c44aab8aa386651acd7f33d68dda",
+ "wall_s": 337.3
+}
