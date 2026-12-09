@@ -23,9 +23,10 @@ JOBS = 'research/rsi/fanout/jobs/'
 ALLOWED_ENTRIES = {'research/rsi/m80_fanout.py', 'research/rsi/m75_fanout.py',   # m75: M75 CP3 (lane A, run 2)
                    'research/rsi/m83_hit_predictor.py',                          # m83: M83 labels (lane B)
                    'research/rsi/m81_tti_shield.py',                             # m81: M81 CP3 episodes (lane B)
-                   'research/rsi/m86_shield_v13.py'}                             # m86: M86 CP1 / CP2 episodes (lane B)
+                   'research/rsi/m86_shield_v13.py',                             # m86: M86 CP1 / CP2 episodes (lane B)
+                   'research/rsi/m87_shield_distill.py'}                         # m87: M87 CP1 chains (lane B)
 ALLOWED_MODES = {'f0-replay', 'f0-smoke', 'chain', 'm75-train', 'm75-eval', 'm83-rollouts', 'm83-labels', 'm81-cp3',
-                 'm86-cp1', 'm86-cp2'}
+                 'm86-cp1', 'm86-cp2', 'm87-cp1'}
 RESERVED = {'--library', '--resource-path', '--nothreads-shim', '--out-dir', '--work-dir', '--nproc'}
 MAX_JOBS, MAX_TIMEOUT = 3, 330
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
