@@ -252,6 +252,32 @@ def install_shield(cdir, j):
     m67.EXIT_HOOKS.append(finish)
 
 
+def widen_request_block(m75, cdir, j):
+    """CP1 attempt-1 infrastructure fix (orchestration only): torch_ppo.train accepts a game_seed_block only if the
+    REQUESTED seed cycle base + k mod 1000 fits inside it (width >= 1000). In the m61 phase process those requested
+    values are never played: m61's SpyEnv checks each request (== base + n mod 1000) and resets the native game with
+    the real seed episode_seed(block, offset + n) inside the lineage's 100-seed block (fail closed outside it). So the
+    lineage block is passed to torch_ppo widened to (lo, lo + 999) for its request check only; every played seed stays
+    in 119500-119599 / 119600-119699 / 119700-119799 (enforced by SpyEnv; recorded per phase in game_seeds)."""
+    from native_rl import torch_ppo
+    m61 = m75.m61
+    orig = torch_ppo.train
+
+    def train(cfg, **kw):
+        gb = kw.get('game_seed_block')
+        if gb is not None:
+            lo, hi = int(gb[0]), int(gb[1])
+            if (lo, hi) not in [m61.block_of(p) for p in PARENTS] or int(kw.get('game_seed_base')) != lo:
+                raise RuntimeError('unexpected training block (fail closed)')
+            kw['game_seed_block'] = (lo, lo + 999)
+            d = pathlib.Path(cdir) / 'm87_seed_request'
+            d.mkdir(parents=True, exist_ok=True)
+            (d / f'phase{j}.json').write_text(json.dumps({'phase': j, 'played_block': [lo, hi],
+                                                         'torch_request_block': [lo, lo + 999]}) + '\n')
+        return orig(cfg, **kw)
+    torch_ppo.train = train
+
+
 def cmd_phase(argv):
     argv = list(argv)
     if prereg_id() is None and '--smoke-stage' not in argv:
@@ -265,6 +291,7 @@ def cmd_phase(argv):
     j = int(argv[argv.index('--phase') + 1])
     if not LO <= j <= HI and '--smoke-stage' not in argv:
         sys.exit('M87 trains indices 48-71 only')
+    widen_request_block(m75, argv[argv.index('--cdir') + 1], j)
     if arm == 'shield':
         install_shield(argv[argv.index('--cdir') + 1], j)
     return m75.cmd_phase_child(argv)

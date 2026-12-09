@@ -1,0 +1,74 @@
+{
+ "attempt": 1,
+ "cause": "torch_ppo.train rejects game_seed_block narrower than 1000 seeds (requested-seed cycle check); every phase-48 process exited with ValueError after ~1.8 s, before any env reset; no training seed played",
+ "charged_total": 752640,
+ "job_id": "m87-cp1-20261210",
+ "lineages": {
+  "48500": {
+   "charged": 250880,
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "phase48": [
+    {
+     "decisions": 25088,
+     "job": "train_m87_ctrl_of_48500_phase48",
+     "rc": 1,
+     "wall_s": 1.8
+    },
+    {
+     "decisions": 25088,
+     "job": "train_m87_shield_of_48500_phase48",
+     "rc": 1,
+     "wall_s": 1.8
+    }
+   ],
+   "wall_s": 653.3,
+   "window_ok": true
+  },
+  "48600": {
+   "charged": 250880,
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "phase48": [
+    {
+     "decisions": 25088,
+     "job": "train_m87_shield_of_48600_phase48",
+     "rc": 1,
+     "wall_s": 1.5
+    },
+    {
+     "decisions": 25088,
+     "job": "train_m87_ctrl_of_48600_phase48",
+     "rc": 1,
+     "wall_s": 1.5
+    }
+   ],
+   "wall_s": 454.5,
+   "window_ok": true
+  },
+  "48700": {
+   "charged": 250880,
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "phase48": [
+    {
+     "decisions": 25088,
+     "job": "train_m87_shield_of_48700_phase48",
+     "rc": 1,
+     "wall_s": 1.4
+    },
+    {
+     "decisions": 25088,
+     "job": "train_m87_ctrl_of_48700_phase48",
+     "rc": 1,
+     "wall_s": 1.4
+    }
+   ],
+   "wall_s": 384.7,
+   "window_ok": true
+  }
+ },
+ "played": {
+  "training": 0,
+  "window_replay": 602112
+ },
+ "reserved_and_charged_unplayed": 150528,
+ "run": 48358813452
+}

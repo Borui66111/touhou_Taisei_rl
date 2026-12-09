@@ -71,3 +71,21 @@ FIFO-window replay (0.6M for 3 lineages) needed to resume M75's recipe exactly. 
   ARM ran; ARM shield consistency OK (executed == step move 1,024 / 1,024; label == shield action on all 4 overrides;
   override rate 0.39 % of alive decisions); both arms' step logs identical (moves + per-step digests) up to the ARM's
   first override (decision 704); no shield files in the CONTROL arm.
+
+## CP1 attempt 1 — infrastructure failure (fixed; disclosed)
+
+Fan-out run 48358813452 (spec `m87-cp1-20261210`, commit 58ca975c): in all three jobs (Intel Xeon Platinum 8573C /
+Intel Xeon 6975P-C / AMD EPYC 9V45) the window replay passed (8 × 25,088 per lineage, 0 digest mismatches), then both
+arms' index-48 phase processes exited with rc 1 after ~1.8 s: `torch_ppo.train` accepts a `game_seed_block` only if
+the requested seed cycle base + k mod 1000 fits inside it (width ≥ 1,000), and M87's preregistered lineage blocks are
+100 seeds wide. No environment reset happened in any phase process, so **no training seed was played and no
+validation episode ran**. Charged (cp1/attempt1_infra_charges.json): 752,640 decisions = window replays 602,112 +
+6 phase reservations of 25,088 charged at their worst case although unplayed.
+
+Fix (orchestration only, `widen_request_block`): inside the phase process the lineage block is passed to torch_ppo
+widened to (lo, lo + 999) for its request check only. Those requested values are never played: m61's SpyEnv checks
+every request (== base + n mod 1000) and resets the game with the real seed `episode_seed(block, offset + n)` inside
+the preregistered 100-seed lineage block, failing closed outside it; each phase records its played seeds
+(`phases.jsonl` game_seeds) and the widened request range (`m87_seed_request/phase<j>.json`). Seeds, criteria, arms
+and recipe are unchanged. Attempt 2 = spec `m87-cp1b-20261210`, same arguments. M87 budget after attempt 1: checks
+202,752 + attempt 1 752,640 = 955,392 of 9M; CP1 line unchanged (6.15M) → ≤ 7.1M through CP1.
