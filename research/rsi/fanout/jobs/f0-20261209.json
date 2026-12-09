@@ -1,0 +1,5 @@
+{"job_id": "f0-20261209", "entry": "research/rsi/m80_fanout.py", "timeout_minutes": 120, "label_procs": 4,
+ "note": "M80 F0 acceptance (brief 2026-12-09-c): (a) validate in every job, (b) M76 CP1 T76 episode 110000 replay, (c) M78 smoke A twice",
+ "matrix": [{"name": "replay", "args": ["f0-replay", "--seed", "110000"]},
+            {"name": "smoke-a1", "args": ["f0-smoke"]},
+            {"name": "smoke-a2", "args": ["f0-smoke"]}]}
