@@ -79,3 +79,33 @@ check on check seed 115500 with E28r child 48500 (NONE 7,557 decisions / 3 death
 check on M59's committed episode e24_s3cur_of_48500 / 42152 up to its first hit (student argmax = executed at the 3
 planned states; no shield statistic computed). One infrastructure failure (first NONE run crashed in the fatal
 classifier after the episode; fixed, rerun, charged). Checks decisions 39,552.
+
+## CP1 result — **FAIL (k = 15 margin)** → M81 stopped per the preregistration (G6: first miss → supervisor review)
+
+`cp1/cp1.json` (`m81_tti_shield.py recompute` reproduces it from `cp1/states/` + `cp1/plan.json`), report-only
+`cp1/mechanism.json`. 24 committed M59 student episodes replayed (162,722 decisions; every pre / post row checked;
+student argmax = committed executed action at all 612 planned states).
+
+| h | shield-safe k=1 (exec 10/72) | k=15 (exec 38/71) | k=60 (exec 53/69) | overrides on 400 alive states |
+|---|---|---|---|---|
+| 8 | 44 | 41 | 53 | 3 (0.75 %) |
+| 15 | 46 | 43 | 54 | 6 (1.5 %) |
+| **30 = h\*** | 45 | **44** | 56 | 19 (4.75 %) |
+
+h* = 30 (max k = 15 count among h with override rate ≤ 15 %). At h*: k = 15 shield-safe **44/71 = 0.620 < executed
+0.535 + 0.15 = 0.685 (needs ≥ 48.65 → 49) → FAIL**; k = 1 45/72 ≥ 10/72 (pass); k = 60 56/69 ≥ 53/69 (pass); override
+rate 4.75 % ≤ 15 % (pass).
+
+**Mechanism (report only, `cp1/mechanism.json`):** the shield never turned a safe executed action into an unsafe one
+(0 broken at every h and k). It is late, not wrong: 15 decisions before the hit the student's chosen action predicts no
+impact within 60 frames in **42 / 71** states (k = 60: 42 / 69), so the rule cannot act there; at k = 1 the chosen
+action predicts a hit ≤ h in 52–56 / 72 states and the shield fixes **35 of 62** unsafe executed actions (h = 30; 31 of
+them bullet-only fatal transitions). The unfixed k = 15 errors are mostly M54 bullet-only (24 / 33). TSKILL3 v1 (the
+children's schema) extrapolates exported bullet velocities linearly with static lasers, so threats that change course
+(e.g. PFLAG_NOMOVE bullets, whose exported velocity is 0 — corrected only in v1.1) are invisible until late (inferred,
+not tested).
+Pipeline-only note (not a criterion): on the check seed 115500 the closed-loop SHIELD (h = 15) episode survived the 10k
+cap with 0 deaths where NONE died 3 times — the closed loop acts at every decision, including k = 1.
+**Fallback (preregistered):** CP1 FAIL → TSKILL3 predictions are not reliable enough to act on; next = learned
+hit-predictor head trained on fork labels (not briefed). CP2 / CP3 not run.
+Decisions: checks 39,552 + CP1 162,722 = **202,274** of M81's 5M (CP1 line 0.4M).
