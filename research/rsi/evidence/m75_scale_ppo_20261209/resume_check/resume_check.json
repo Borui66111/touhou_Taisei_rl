@@ -1,0 +1,75 @@
+{
+ "all_equal": true,
+ "parent": 48500,
+ "phases": {
+  "22": {
+   "M": {
+    "dtype_replay": "bool",
+    "dtype_training": "bool",
+    "equal": true,
+    "replay_sha256": "07b9b990872ac4b958d88d4d42d65e41c19ca818b9d90a3ff5f4643e0b4bec81",
+    "shape": [
+     25088,
+     18
+    ],
+    "training_sha256": "07b9b990872ac4b958d88d4d42d65e41c19ca818b9d90a3ff5f4643e0b4bec81"
+   },
+   "X": {
+    "dtype_replay": "float32",
+    "dtype_training": "float32",
+    "equal": true,
+    "replay_sha256": "6781c08543d9104e7d492cc6c60517991b82e6525ae81a3c01f3a186039d4564",
+    "shape": [
+     25088,
+     612
+    ],
+    "training_sha256": "6781c08543d9104e7d492cc6c60517991b82e6525ae81a3c01f3a186039d4564"
+   },
+   "Y": {
+    "dtype_replay": "int64",
+    "dtype_training": "int64",
+    "equal": true,
+    "replay_sha256": "82d4a8f4c001884ec33c1f6d13e29170a7ad145f08ca64814ef51c295a3fff0f",
+    "shape": [
+     25088
+    ],
+    "training_sha256": "82d4a8f4c001884ec33c1f6d13e29170a7ad145f08ca64814ef51c295a3fff0f"
+   }
+  },
+  "23": {
+   "M": {
+    "dtype_replay": "bool",
+    "dtype_training": "bool",
+    "equal": true,
+    "replay_sha256": "680487dc19758225ba593c08cebedb6ab709a3a7bc1363732d2e7b28098a9e71",
+    "shape": [
+     25088,
+     18
+    ],
+    "training_sha256": "680487dc19758225ba593c08cebedb6ab709a3a7bc1363732d2e7b28098a9e71"
+   },
+   "X": {
+    "dtype_replay": "float32",
+    "dtype_training": "float32",
+    "equal": true,
+    "replay_sha256": "18f5e75fa0504521bc4070ce4f42fd2690e68d11da6c7032f55f5bb5a69b8a17",
+    "shape": [
+     25088,
+     612
+    ],
+    "training_sha256": "18f5e75fa0504521bc4070ce4f42fd2690e68d11da6c7032f55f5bb5a69b8a17"
+   },
+   "Y": {
+    "dtype_replay": "int64",
+    "dtype_training": "int64",
+    "equal": true,
+    "replay_sha256": "d2db742c60df78dd853f78de33193fd85a9ea88917346a89414175a87ac5b21e",
+    "shape": [
+     25088
+    ],
+    "training_sha256": "d2db742c60df78dd853f78de33193fd85a9ea88917346a89414175a87ac5b21e"
+   }
+  }
+ },
+ "what": "M75 resume path check: replay of this task's committed steps logs (restore --source m75) vs the X/M/Y arrays the training phase processes stored in the work dir (not committed)"
+}

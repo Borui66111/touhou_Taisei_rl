@@ -322,7 +322,16 @@ def cmd_restore(a):
     p, i = a.parent, a.phase
     stage = stage_of(i)
     d = m67.stage_difficulty(stage)
-    src = M68_DIR / m68.cand(p, 'ctrl')
+    # source m68: M68 CONTROL's committed indices 0-5; source m75: this task's committed indices >= 6 (resume path,
+    # added after CP1; replays this task's own committed steps logs, same checks)
+    if a.source == 'm68':
+        if i > M68_LAST:
+            sys.exit('M68 CONTROL committed indices 0-5 only')
+        src, blo = M68_DIR / m68.cand(p, 'ctrl'), m67.BLOCK[p]
+    else:
+        if i < START_INDEX:
+            sys.exit('M75 indices start at 6')
+        src, blo = OUT_DIR / cand(p), BLOCK[p]
     log = read_gz(src / 'steps' / f'phase{i}.steps.jsonl.gz')
     lab = np.load(src / 'labels' / f'phase{i}.npz')['v31'].astype(np.int64)
     exp_n = m61.WARMUP + m61.PHASE if i == 0 else m61.PHASE
@@ -332,9 +341,8 @@ def cmd_restore(a):
         sys.exit('labels npz differ from the steps log')
     if any(r['stage'] != stage or r['skill'] for r in log):
         sys.exit('stage / skill mismatch in the steps log')
-    blo = m67.BLOCK[p]
     if any(not blo <= r['ep'] <= blo + 999 for r in log):
-        sys.exit('episode seed outside the M68 CONTROL block')
+        sys.exit('episode seed outside the source block')
     cfg = EnvConfig(library_path=a.library, resource_path=a.resource_path, stage_id=stage, difficulty=d,
                     practice=False, max_frames=m61.TRAIN_CAP[stage], **REWARD_PRESETS['v2.1'])
     n = len(log)
@@ -369,7 +377,7 @@ def cmd_restore(a):
     np.save(str(out) + '.X.npy', X)
     np.save(str(out) + '.M.npy', M)
     np.save(str(out) + '.Y.npy', lab)
-    summ = {'parent': p, 'phase': i, 'stage': stage, 'difficulty': d, 'states': n,
+    summ = {'parent': p, 'phase': i, 'source': a.source, 'stage': stage, 'difficulty': d, 'states': n,
             'episodes': len({r['ep'] for r in log}), 'digest_mismatches': 0, 'reported_difficulty': sorted(reported),
             'steps_log_sha256': sha256(src / 'steps' / f'phase{i}.steps.jsonl.gz'),
             'labels_npz_sha256': sha256(src / 'labels' / f'phase{i}.npz'),
@@ -1080,7 +1088,8 @@ def main(argv=None):
     s = sub.add_parser('restore')
     lib(s)
     s.add_argument('--parent', type=int, choices=PARENTS, required=True)
-    s.add_argument('--phase', type=int, choices=range(M68_LAST + 1), required=True)
+    s.add_argument('--phase', type=int, choices=range(N_INDICES), required=True)
+    s.add_argument('--source', choices=['m68', 'm75'], default='m68')
     s.add_argument('--out', required=True)
     s = sub.add_parser('val-episode')
     lib(s)

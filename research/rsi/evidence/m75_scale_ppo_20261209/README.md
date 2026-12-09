@@ -166,3 +166,10 @@ the next session restores the FIFO window (indices 16–23 = 200,704 states ≥ 
 digest-checked replay. CP2 thresholds (fixed): val score ≥ 1.05 × REF = **11,979.625** and ≥ 0.97 × ARM at CP1 =
 **13,405.602**; no collapse; Easy guard ≥ 10.
 
+**Resume tooling (added after CP1; orchestration only, no criterion touched):** `m75_scale_ppo.py restore --source
+m75` replays this task's own committed index ≥ 6 steps logs with the same fail-closed checks as the M68 restore.
+Checked in this session against the arrays the training processes stored (`resume_check/resume_check.json`, parent
+48500, indices 22 (Stage 3 Easy) and 23 (Stage 1 Normal), 50,176 replay decisions): features X, masks M and labels Y
+**byte-identical** for both. The driver's sha256 therefore differs from the preregistered `afda99a5…` only by this
+additive mode (diff: the `--source` argument and its branch in `cmd_restore`).
+
