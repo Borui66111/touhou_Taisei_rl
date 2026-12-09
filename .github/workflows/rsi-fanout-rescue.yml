@@ -1,0 +1,78 @@
+name: RSI fan-out rescue (commit back a finished job's uploaded outputs)
+
+# M75 CP3 attempt 2 (lane A, run 3): the fan-out run job's "Commit outputs back" step can fail after a successful
+# job when the entry point also modified tracked files in the checkout ("cannot pull with rebase: You have unstaged
+# changes"); the outputs then exist only as the 7-day artifact, which the worker sessions' network cannot download.
+# A push of ONE rescue spec research/rsi/fanout/rescue/<id>.json (in the pushed HEAD commit):
+#   {"run_id": <fan-out run id>, "job_id": "<fan-out job_id>", "names": ["<matrix name>", ...]}   (1..3 names)
+# downloads artifact fanout-<job_id>-<name> of that run, checks its SHA256SUMS, and commits it (unchanged) to
+# research/rsi/fanout/results/<job_id>/<name>/ — the same path the fan-out job would have used. No code from the
+# artifact is executed; nothing else in the repository is touched. GITHUB_TOKEN only.
+on:
+  push:
+    branches: [research/rsi-automation-v1]
+    paths:
+      - "research/rsi/fanout/rescue/**"
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: rsi-fanout-rescue-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  rescue:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Read the rescue spec of the HEAD commit
+        id: spec
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, re, subprocess, sys
+          files = [f for f in subprocess.check_output(['git', 'diff', '--name-only', '--diff-filter=AM', 'HEAD~1', 'HEAD',
+                   '--', 'research/rsi/fanout/rescue/'], text=True).split() if f.endswith('.json')]
+          if len(files) != 1:
+              sys.exit(f'need exactly one rescue spec in the HEAD commit, got {files}')
+          s = json.load(open(files[0]))
+          assert set(s) <= {'run_id', 'job_id', 'names', 'note'}, s
+          assert isinstance(s['run_id'], int) and s['run_id'] > 0
+          assert re.fullmatch(r'[a-z0-9-]{3,60}', s['job_id'])
+          assert isinstance(s['names'], list) and 1 <= len(s['names']) <= 3
+          assert all(isinstance(n, str) and re.fullmatch(r'[a-z0-9-]{1,40}', n) for n in s['names'])
+          print(f"run_id={s['run_id']}")
+          print(f"job_id={s['job_id']}")
+          print(f"names={' '.join(s['names'])}")
+          PY
+      - name: Download, check and commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ steps.spec.outputs.run_id }}
+          JOB_ID: ${{ steps.spec.outputs.job_id }}
+          NAMES: ${{ steps.spec.outputs.names }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for n in $NAMES; do
+            dst="research/rsi/fanout/results/$JOB_ID/$n"
+            if [ -e "$dst" ]; then echo "$dst already exists"; exit 1; fi
+            tmp="$RUNNER_TEMP/rescue/$n"
+            mkdir -p "$tmp"
+            gh run download "$RUN_ID" -R "$GITHUB_REPOSITORY" -n "fanout-$JOB_ID-$n" -D "$tmp"
+            (cd "$tmp" && sha256sum -c --quiet SHA256SUMS)
+            mkdir -p "$(dirname "$dst")"
+            cp -r "$tmp" "$dst"
+            git add -f "$dst"
+            git commit -q -m "fanout $JOB_ID/$n: outputs (run $RUN_ID; rescued from the uploaded artifact by run ${{ github.run_id }})"
+          done
+          for i in 1 2 3 4 5 6 7 8; do
+            git pull -q --rebase origin research/rsi-automation-v1 && git push -q origin HEAD:research/rsi-automation-v1 && exit 0
+            sleep $((RANDOM % 20 + 5))
+          done
+          exit 1
