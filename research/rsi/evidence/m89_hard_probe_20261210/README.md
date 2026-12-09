@@ -56,7 +56,7 @@ override counts; v4 clears / deaths / backtracks; CP2 deaths and mean 20k value.
 - Seed scan (M86 / M83 rule): block 120000–120999 — 0 overlaps in 10,039 evidence files (34,157 seed integers), 0
   ledger seed-key hits, no used / forbidden range (incl. lane A 104000–109999, lane B 110000–119999).
 
-## CP1 result — PASS (unambiguous) → CP2 in the same session
+## CP1 result — PASS (unambiguous) → CP2 in the same session (ledger T-20261128-271)
 
 Local run 05:09–05:35 SGT (2 cores), library aa3129d0… (build_rebuilt_sim.sh + shared SDL3; validate_rebuilt_sim PASS),
 torch 2.9.1+cu128 CPU, Python 3.13. 48 arm episodes + 8 v4 report episodes, all rc 0; every episode's reported
@@ -76,3 +76,25 @@ only admitted after decision ≈ 9,050; every v4 episode ended earlier (game ove
 8 ran as v4's **base planner v3-m3** (0 backtracks, search_stop = search_budget; replay check 8 / 8 PASS). The
 reference therefore reads as **v3-m3 on Hard: 0 / 8 clears, 24 deaths, mean alive 5,298**, not v4. No criterion uses it.
 **Decisions:** CP1 538,177 (arms 450,209 + v4 87,968) ≤ 1.2M; M89 so far 557,398 (step 0 19,221) of 3M.
+
+## CP2 result — **SUPPORTED** (final verdict H89, preregistered rule; ledger T-20261128-273 CP2, T-20261128-274 result)
+
+Local run 05:30–05:59 SGT (2 cores), same build; dev 42152–42167, Stage 1 **Hard** 20k, the CP1-selected arm
+**COMBO** (M75 index-107 + M81 shield h* = 30) × 3 lineages = 48 episodes, all rc 0; reported difficulty [3] on every
+step of every episode; Bombs 0.
+
+| lineage | clears | cleared dev seeds | deaths | mean 20k value | shield overrides |
+|---|---|---|---|---|---|
+| m75_arm_of_48500 | 7 / 16 | 42154, 42155, 42156, 42157, 42159, 42163, 42167 | 35 | 14,332.5 | 5,013 |
+| m75_arm_of_48600 | 1 / 16 | 42165 | 47 | 11,723.7 | 4,838 |
+| m75_arm_of_48700 | 4 / 16 | 42155, 42165, 42166, 42167 | 39 | 13,104.7 | 5,221 |
+| **pooled** | **12 / 48** | 9 distinct seeds | **121** | **13,053.6** | 15,072 |
+
+Rule: SUPPORTED iff ≥ 8 / 48 → **12 / 48 → SUPPORTED** (margin +4 clears); FALSIFIED would need < 3 / 48. Fatal
+transitions 121: bullet-only 65, laser-proximate 51, neither 5. v4 reference not run on dev (as briefed).
+**What this is (no scoreboard claim by the worker):** the first Stage 1 **Hard** clears by an agent of this project —
+a learned policy (M75 index-107, trained on Stage 3 Easy / Stage 1 Normal only) plus the obs-only test-time shield
+(M81, counted). The learned policy alone cleared 0 / 24 Hard games at CP1 and was not run on dev (pick rule). Needs
+the auditor before it counts (G5 a); G2 first-capability milestone is the supervisor's call.
+**Decisions:** CP2 553,998 ≤ 1.5M; **M89 total 1,111,396** (step 0 19,221 + CP1 538,177 + CP2 553,998) of 3M; 1 worker
+run. `m89_hard_probe.py recompute` → cp1 / cp2 reproduced (post-prereg edit, reporting only: recompute now compares with sorted keys).

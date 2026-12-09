@@ -578,7 +578,7 @@ def main(argv=None):
         return cmd_cp2(a)
     r1 = cp1_compute(a.out_dir)
     old = json.loads((pathlib.Path(a.out_dir) / 'cp1' / 'cp1.json').read_text())
-    out = {'cp1_reproduced': json.dumps(r1['rule'], default=str) == json.dumps(old['rule'], default=str)}
+    out = {'cp1_reproduced': json.dumps(r1['rule'], default=str, sort_keys=True) == json.dumps(old['rule'], default=str, sort_keys=True)}
     p2 = pathlib.Path(a.out_dir) / 'cp2' / 'cp2.json'
     if p2.exists():
         r2 = cp2_compute(a.out_dir)
