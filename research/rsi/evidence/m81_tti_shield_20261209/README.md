@@ -136,3 +136,27 @@ ledger: one `experiment_plan` addendum event, parent T-20261128-246, required by
 - **Code added (orchestration / report only; the shield, the episode harness and the CP2 rule are unchanged):**
   `cmd_cp3` / `cp3_compute` / `cp3_rule`, `m63_split_arm_mean`, `trace_mechanism` / `mechanism_report`, `addendum_id`,
   `episode --difficulty / --cp3`; tests `Run2Addendum` (3).
+
+## CP2 result (run 2) — **PASS, unambiguous** → continue to CP3
+
+`cp2/cp2.json` (`m81_tti_shield.py recompute` reproduces it from the committed per-episode files). 144 episodes
+(Stage 3 Easy 10k on 115000–115015 × 3 E28r children × {NONE, SHIELD(h* = 30)}; Stage 1 Normal 20k report on
+115100–115107), all rc 0, local Intel cores, `torch_ppo.evaluate` harness exactly as preregistered.
+
+| child | NONE mean alive | SHIELD mean alive | ratio |
+|---|---|---|---|
+| 48500 | 6,695.44 | 9,531.88 | 1.424 |
+| 48600 | 7,285.56 | 9,490.56 | 1.303 |
+| 48700 | 6,170.19 | 9,614.94 | 1.558 |
+| **arm** | **6,717.06** | **9,545.79** | **1.421** (≥ 1.08 needed) |
+
+Conditions: arm ratio 1.421 ≥ 1.08 (and > 1.08 × 1.02); 3/3 children improve (≥ 2, and ≥ 3 for "unambiguous");
+no child < 0.97 (lowest 1.303); Bombs 0 → **PASS, unambiguous**.
+**Stage 1 Normal (report only, 115100–115107):** clears NONE 12/24 → SHIELD **24/24**; deaths 49 → 7; Bombs 0.
+**Mechanism (report only, `mechanism_run2`):** Stage 3 fatal transitions 143 → 96 over 1.42× more alive decisions;
+override rate 2.5–2.7 % of alive decisions (3,647–4,160 per child); 5.5–10.5 % of overrides are followed by a fatal
+transition within 60 decisions (204 / 305 / 436); freeze / jitter: action-change rate 0.19 / 0.21 / 0.18 (NONE) → 0.21 /
+0.22 / 0.23 (SHIELD), stay share 0.78 / 0.75 / 0.78 → 0.75 / 0.72 / 0.71 (mild, no freeze). Fatal classes: the
+"bullet + laser" (both) class rises (10 → 37) while bullet-only falls (110 → 50): the remaining Stage 3 deaths shift
+toward laser-involved situations (TSKILL3 v1 lasers are static). Decisions CP2 **1,318,610** (≤ 2.0M);
+M81 total 0.20M + 1.32M = **1.52M** of 5M.

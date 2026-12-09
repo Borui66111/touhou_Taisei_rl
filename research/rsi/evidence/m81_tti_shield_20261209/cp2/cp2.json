@@ -1,0 +1,494 @@
+{
+ "decisions": 1318610,
+ "errors": [],
+ "mechanism": {
+  "e28r_s3ppo_of_48500": {
+   "none": {
+    "deaths": 48,
+    "decisions": 110327,
+    "overrides": 0
+   },
+   "shield": {
+    "deaths": 34,
+    "decisions": 153910,
+    "overrides": 3739
+   }
+  },
+  "e28r_s3ppo_of_48600": {
+   "none": {
+    "deaths": 47,
+    "decisions": 119569,
+    "overrides": 0
+   },
+   "shield": {
+    "deaths": 32,
+    "decisions": 153049,
+    "overrides": 3647
+   }
+  },
+  "e28r_s3ppo_of_48700": {
+   "none": {
+    "deaths": 48,
+    "decisions": 101923,
+    "overrides": 0
+   },
+   "shield": {
+    "deaths": 30,
+    "decisions": 154839,
+    "overrides": 4160
+   }
+  }
+ },
+ "mechanism_run2": {
+  "s1": {
+   "e28r_s3ppo_of_48500": {
+    "none": {
+     "action_change_rate": 0.2273,
+     "action_changes": 17798,
+     "alive_decisions": 78319,
+     "alive_pairs": 78299,
+     "fatal_classes": {
+      "both": 0,
+      "bullet_only": 15,
+      "fatal_transitions": 15,
+      "laser_proximate": 0,
+      "lasers_present_unmeasured": 0,
+      "neither": 0
+     },
+     "hits": 15,
+     "overrides": 0,
+     "overrides_then_hit_60": 0,
+     "stay": 55379,
+     "stay_share": 0.7071
+    },
+    "shield": {
+     "action_change_rate": 0.2402,
+     "action_changes": 22290,
+     "alive_decisions": 92810,
+     "alive_pairs": 92801,
+     "fatal_classes": {
+      "both": 0,
+      "bullet_only": 1,
+      "fatal_transitions": 1,
+      "laser_proximate": 0,
+      "lasers_present_unmeasured": 0,
+      "neither": 0
+     },
+     "hits": 1,
+     "overrides": 1199,
+     "overrides_then_hit_60": 10,
+     "stay": 64439,
+     "stay_share": 0.6943
+    }
+   },
+   "e28r_s3ppo_of_48600": {
+    "none": {
+     "action_change_rate": 0.2386,
+     "action_changes": 15680,
+     "alive_decisions": 65742,
+     "alive_pairs": 65720,
+     "fatal_classes": {
+      "both": 0,
+      "bullet_only": 15,
+      "fatal_transitions": 20,
+      "laser_proximate": 0,
+      "lasers_present_unmeasured": 0,
+      "neither": 5
+     },
+     "hits": 20,
+     "overrides": 0,
+     "overrides_then_hit_60": 0,
+     "stay": 46304,
+     "stay_share": 0.7043
+    },
+    "shield": {
+     "action_change_rate": 0.2584,
+     "action_changes": 24577,
+     "alive_decisions": 95121,
+     "alive_pairs": 95109,
+     "fatal_classes": {
+      "both": 0,
+      "bullet_only": 4,
+      "fatal_transitions": 4,
+      "laser_proximate": 0,
+      "lasers_present_unmeasured": 0,
+      "neither": 0
+     },
+     "hits": 4,
+     "overrides": 1774,
+     "overrides_then_hit_60": 39,
+     "stay": 64184,
+     "stay_share": 0.6748
+    }
+   },
+   "e28r_s3ppo_of_48700": {
+    "none": {
+     "action_change_rate": 0.2655,
+     "action_changes": 24132,
+     "alive_decisions": 90927,
+     "alive_pairs": 90908,
+     "fatal_classes": {
+      "both": 0,
+      "bullet_only": 11,
+      "fatal_transitions": 14,
+      "laser_proximate": 0,
+      "lasers_present_unmeasured": 0,
+      "neither": 3
+     },
+     "hits": 14,
+     "overrides": 0,
+     "overrides_then_hit_60": 0,
+     "stay": 61437,
+     "stay_share": 0.6757
+    },
+    "shield": {
+     "action_change_rate": 0.2733,
+     "action_changes": 26857,
+     "alive_decisions": 98266,
+     "alive_pairs": 98256,
+     "fatal_classes": {
+      "both": 0,
+      "bullet_only": 2,
+      "fatal_transitions": 2,
+      "laser_proximate": 0,
+      "lasers_present_unmeasured": 0,
+      "neither": 0
+     },
+     "hits": 2,
+     "overrides": 1411,
+     "overrides_then_hit_60": 12,
+     "stay": 64718,
+     "stay_share": 0.6586
+    }
+   }
+  },
+  "s3": {
+   "e28r_s3ppo_of_48500": {
+    "none": {
+     "action_change_rate": 0.19,
+     "action_changes": 20346,
+     "alive_decisions": 107143,
+     "alive_pairs": 107095,
+     "fatal_classes": {
+      "both": 3,
+      "bullet_only": 38,
+      "fatal_transitions": 48,
+      "laser_proximate": 0,
+      "lasers_present_unmeasured": 1,
+      "neither": 7
+     },
+     "hits": 48,
+     "overrides": 0,
+     "overrides_then_hit_60": 0,
+     "stay": 83296,
+     "stay_share": 0.7774
+    },
+    "shield": {
+     "action_change_rate": 0.2053,
+     "action_changes": 31119,
+     "alive_decisions": 151594,
+     "alive_pairs": 151551,
+     "fatal_classes": {
+      "both": 17,
+      "bullet_only": 14,
+      "fatal_transitions": 34,
+      "laser_proximate": 0,
+      "lasers_present_unmeasured": 0,
+      "neither": 3
+     },
+     "hits": 34,
+     "overrides": 3739,
+     "overrides_then_hit_60": 204,
+     "stay": 113355,
+     "stay_share": 0.7478
+    }
+   },
+   "e28r_s3ppo_of_48600": {
+    "none": {
+     "action_change_rate": 0.2064,
+     "action_changes": 24021,
+     "alive_decisions": 116442,
+     "alive_pairs": 116394,
+     "fatal_classes": {
+      "both": 5,
+      "bullet_only": 35,
+      "fatal_transitions": 47,
+      "laser_proximate": 0,
+      "lasers_present_unmeasured": 0,
+      "neither": 7
+     },
+     "hits": 47,
+     "overrides": 0,
+     "overrides_then_hit_60": 0,
+     "stay": 87055,
+     "stay_share": 0.7476
+    },
+    "shield": {
+     "action_change_rate": 0.2186,
+     "action_changes": 32969,
+     "alive_decisions": 150861,
+     "alive_pairs": 150819,
+     "fatal_classes": {
+      "both": 16,
+      "bullet_only": 14,
+      "fatal_transitions": 32,
+      "laser_proximate": 0,
+      "lasers_present_unmeasured": 0,
+      "neither": 2
+     },
+     "hits": 32,
+     "overrides": 3647,
+     "overrides_then_hit_60": 305,
+     "stay": 109021,
+     "stay_share": 0.7227
+    }
+   },
+   "e28r_s3ppo_of_48700": {
+    "none": {
+     "action_change_rate": 0.183,
+     "action_changes": 18063,
+     "alive_decisions": 98739,
+     "alive_pairs": 98691,
+     "fatal_classes": {
+      "both": 2,
+      "bullet_only": 37,
+      "fatal_transitions": 48,
+      "laser_proximate": 1,
+      "lasers_present_unmeasured": 0,
+      "neither": 8
+     },
+     "hits": 48,
+     "overrides": 0,
+     "overrides_then_hit_60": 0,
+     "stay": 76957,
+     "stay_share": 0.7794
+    },
+    "shield": {
+     "action_change_rate": 0.2303,
+     "action_changes": 35178,
+     "alive_decisions": 152779,
+     "alive_pairs": 152738,
+     "fatal_classes": {
+      "both": 4,
+      "bullet_only": 22,
+      "fatal_transitions": 30,
+      "laser_proximate": 1,
+      "lasers_present_unmeasured": 0,
+      "neither": 3
+     },
+     "hits": 30,
+     "overrides": 4160,
+     "overrides_then_hit_60": 436,
+     "stay": 109203,
+     "stay_share": 0.7148
+    }
+   }
+  }
+ },
+ "normal_report": {
+  "e28r_s3ppo_of_48500": {
+   "none": {
+    "bombs": 0,
+    "clears": 5,
+    "deaths": 15,
+    "overrides": 0
+   },
+   "shield": {
+    "bombs": 0,
+    "clears": 8,
+    "deaths": 1,
+    "overrides": 1199
+   }
+  },
+  "e28r_s3ppo_of_48600": {
+   "none": {
+    "bombs": 0,
+    "clears": 2,
+    "deaths": 20,
+    "overrides": 0
+   },
+   "shield": {
+    "bombs": 0,
+    "clears": 8,
+    "deaths": 4,
+    "overrides": 1774
+   }
+  },
+  "e28r_s3ppo_of_48700": {
+   "none": {
+    "bombs": 0,
+    "clears": 5,
+    "deaths": 14,
+    "overrides": 0
+   },
+   "shield": {
+    "bombs": 0,
+    "clears": 8,
+    "deaths": 2,
+    "overrides": 1411
+   }
+  }
+ },
+ "rule": {
+  "arm_mean": {
+   "none": "107473/16",
+   "shield": "229099/24"
+  },
+  "arm_ratio": "458198/322419",
+  "bombs": 0,
+  "child_means": {
+   "e28r_s3ppo_of_48500": {
+    "none": "107127/16",
+    "shield": "76255/8"
+   },
+   "e28r_s3ppo_of_48600": {
+    "none": "116569/16",
+    "shield": "151849/16"
+   },
+   "e28r_s3ppo_of_48700": {
+    "none": "98723/16",
+    "shield": "153839/16"
+   }
+  },
+  "child_ratio": {
+   "e28r_s3ppo_of_48500": "152510/107127",
+   "e28r_s3ppo_of_48600": "151849/116569",
+   "e28r_s3ppo_of_48700": "153839/98723"
+  },
+  "conditions": {
+   "arm_ratio": true,
+   "bombs": true,
+   "floor": true,
+   "improved": true
+  },
+  "improved": 3,
+  "pass": true,
+  "unambiguous_by_condition": {
+   "arm_ratio": true,
+   "bombs": true,
+   "floor": true,
+   "improved": true
+  },
+  "unambiguous_pass": true
+ },
+ "values": {
+  "e28r_s3ppo_of_48500": {
+   "bombs": 0,
+   "none": [
+    9468,
+    5195,
+    9471,
+    5126,
+    5314,
+    9048,
+    3873,
+    8802,
+    3380,
+    9041,
+    6819,
+    7562,
+    9044,
+    3867,
+    6825,
+    4292
+   ],
+   "shield": [
+    9470,
+    9470,
+    10000,
+    10000,
+    5311,
+    9769,
+    9763,
+    10000,
+    10000,
+    9258,
+    9469,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000
+   ]
+  },
+  "e28r_s3ppo_of_48600": {
+   "bombs": 0,
+   "none": [
+    6827,
+    5293,
+    9031,
+    8900,
+    6009,
+    5301,
+    5308,
+    9032,
+    5302,
+    8915,
+    10000,
+    9043,
+    9037,
+    9041,
+    3987,
+    5543
+   ],
+   "shield": [
+    10000,
+    9467,
+    10000,
+    10000,
+    10000,
+    5543,
+    10000,
+    9442,
+    9041,
+    10000,
+    10000,
+    9320,
+    10000,
+    9036,
+    10000,
+    10000
+   ]
+  },
+  "e28r_s3ppo_of_48700": {
+   "bombs": 0,
+   "none": [
+    5191,
+    8930,
+    3278,
+    5122,
+    8789,
+    8790,
+    5133,
+    5551,
+    5637,
+    5309,
+    5266,
+    5305,
+    6037,
+    7065,
+    6007,
+    7313
+   ],
+   "shield": [
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    10000,
+    9045,
+    10000,
+    10000,
+    9534,
+    10000,
+    9280,
+    6826,
+    10000,
+    9154
+   ]
+  }
+ },
+ "verdict": "PASS"
+}
