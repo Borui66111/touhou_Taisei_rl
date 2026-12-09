@@ -125,3 +125,11 @@ REF (E28r children) and START (M68 CONTROL index 5) on V, deterministic, every e
 
 **REF arm-mean val score 11,409.1667**; START arm mean 11,670.5417 (report only: START / REF = 1.023, the 6-phase effect on V). Thresholds fixed by CP0 for the next checkpoints: CP1 score ≥ 11,409.1667; S3 floors 5,989.0 / 5,741.1 / 5,251.9; Easy-guard clears ≥ 10 of 12 (REF 12); CP2 score ≥ 11,979.6250 (1.05 × REF) and ≥ 0.97 × ARM at CP1.
 
+**Ledger incident at CP0 (disclosed):** commit `ff5ffeac` appended T-20261128-240 with timestamp 06:32:16Z, earlier
+than its parent T-20261128-239 (supervisor, stamped 06:40:00Z — ahead of the real clock), so ledger validation
+failed (CI 48244569601 red; the worker's local validate exit status was masked by a pipe). Commit `3b082d03`
+restamped that same line with the real clock after 06:40Z (06:40:04Z; content otherwise unchanged plus a limits note),
+which validates but edits an existing ledger line, so CI's append-only check failed on that one commit (CI
+48245565128 red). History is not rewritten; every later commit appends only. The worker's ledger helper now waits
+until the clock is past the parent's timestamp before appending.
+
