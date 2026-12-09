@@ -1,0 +1,106 @@
+# M90 — scale × shield distillation (G6 LONG, lane B)
+
+Brief `claude/taisei-rsi-worker-brief-20261210-c.md`, task M90 (rank 2, lane B; supervisor Cycle 55). Dispatched by
+the supervisor (Cycle 55, 2026-12-10 07:1x SGT). Driver `research/rsi/m90_scale_distill.py`, tests
+`research/rsi/test_m90_scale_distill.py`.
+
+## Preregistration (written before any training phase, validation or dev episode of M90)
+
+**H90 (brief, verbatim):** continuing the shield-distillation recipe (M87 ARM: shielded rollouts + shield action as aux
+label on overrides; everything else the M75/M87 recipe) from M87 ARM index-71 to index 107 gives a better learned-only
+agent than M75-107 (same index-47 ancestors, same 107 PPO indices, 60 phases without distillation).
+
+**Design.**
+- **Parent** per lineage (48500 / 48600 / 48700) = M87 ARM's committed index-71 chain state
+  `research/rsi/fanout/results/m87-cp1b-20261210/cp1-<p>/m87_shield_of_<p>/cp1_model_phase71.pt` (model + Adam),
+  read only and sha256-gated (file = `cp1_state_phase71.json` = runner manifest line; all 3 checked in `checks/`).
+- **FIFO window at index 72** restored exactly: `phase<i>.Y.npy` of indices 0–47 from M75's committed labels and of
+  48–63 from M87 ARM's committed labels (sizes only); X / M / Y of the window indices **64–71** by digest-checked replay
+  of M87 ARM's committed steps logs (M75's `restore` code unchanged, its source rebound to the M87 ARM chain; every
+  per-step digest equal, labels = the steps log's `v31` = the committed labels npz, fail closed). The window holds no
+  M54 state (M54 dropped, as M75 CP2/CP3 and M87).
+- **One arm**, indices **72–107** (36 phases) per lineage: the M87 ARM phase process **unchanged**
+  (`m87_shield_distill.py` sha256 `285a086b…` pinned and called through `m87.cmd_phase --arm shield`; its own pins of
+  `m75_scale_ppo.py` `934813a3…` and `tti_shield.py` `1ceaa6d4…` stay in force): every rollout movement action is
+  passed through `tti_shield.shield_action` (h* = 30) on the policy's own forward input; on an override the shield
+  action is executed and stored with its log-probability under the policy, and is the decision's aux label; all other
+  labels v3.1 (Stage 3) / v3-m3 (Stage 1); lr 1e-4 with the saved Adam restored, γ .999, GAE .95, entropy .01, aux CE
+  λ 1, aux batch 64, FIFO 200k, wall mask on, skills NONE; Stage 3 Easy (10k training cap) on even and Stage 1 Normal
+  on odd indices; torch seed of index j = 100 p + j + 8,700,000 (M87's formula). Only changes: **rollout seeds** =
+  lane-B blocks **121000–121299 (48500), 121300–121599 (48600), 121600–121899 (48700)**, episode counter restarted
+  at 0 (the index-71 state is rewritten with `next_episode_index` 0); torch_ppo's request check gets the block widened
+  to 1,000 seeds exactly as M87's `widen_request_block` (played seeds stay in the 300-seed block, enforced by m61's
+  SpyEnv).
+- **Comparator** = M75's committed index-107 models (`evidence/m75_scale_ppo_20261209/m75_arm_of_<p>/
+  cp3_model_phase107.pt`, sha256-gated against `cp3_state_phase107.json`), policy only.
+- **Execution:** GitHub-hosted runners (M80 fan-out; pinned math env; CPU recorded per job): spec
+  `m90-train-20261210`, **one job per lineage** = window replay → indices 72 → 107 in one chain (one window replay
+  in total, as in the brief's cost estimate); at index 89 the model + state are committed (`cp1_model_phase89.pt`)
+  and its V validation runs in the same job on the spare cores while the chain continues; index 107 is committed as
+  `cp2_model_phase107.pt`. If a job reaches its wall limit (4.9 h) first, the last completed index is committed as a
+  resumable checkpoint (`resume_model_phase<j>.pt`). Training of indices 90–107 therefore runs before the CP1 verdict
+  is known (saves a second 0.6M window replay); **no index-90–107 model is evaluated unless CP1 passes**, and if CP1
+  fails those models are recorded as unused. A job may start from a parent trained on another CPU vendor (as M75
+  CP3); reproducibility is claimed per job vendor.
+
+**Seeds.** Rollouts 121000–121899 (block 121000–121999 scanned before this preregistration: 0 played overlaps in
+10,559 evidence files + 4,062 fan-out result files, 0 ledger metric hits, 0 ledger text hits — `checks/checks.json`).
+Validation (policy only, val only) = M87's V: Stage 3 Easy 10k **119200–119207**, Stage 1 Normal 20k
+**119300–119307**, Stage 1 Easy 20k guard **119400–119403**. Dev 42152–42167 only in CP2. Never 104000–109999 /
+130000–139999 (lane A); sealed 43000–43099 never. Local checks used the M61 smoke block (47xxx).
+
+### Checkpoints and criteria (brief verbatim; readings fixed here before any data)
+
+| CP | Content | Pass (all) | Expected decisions / wall |
+|---|---|---|---|
+| 1 | index 89, V (policy only) | ARM val score ≥ 0.98 × M87 ARM index-71 val score (16,479.54 → ≥ 16,149.95); ≥ 2/3 lineages ≥ 0.97 × own index-71 score; S3 val ≥ 0.80 × own index-71 S3 val (8,976.6 / 8,545.1 / 8,916.9); Easy ≥ 10/12; Bombs 0 | window 0.60M + train 72–89 1.35M + V ≈ 0.65M; ≈ 1.5 h into the job |
+| 2 | index 107, dev 42152–42167, policy only: ARM S3 Easy 20k + Normal 20k + Easy 20k; **M75-107 NONE S3 Easy 20k on dev** (comparator, policy only) | **SUPPORTED** iff ARM S3 dev 20k arm mean ≥ 1.05 × M75-107 NONE S3 dev 20k arm mean AND ARM Normal clears ≥ 41/48 AND ARM Easy ≥ 46/48 with ≤ 24 deaths AND Bombs 0. **FALSIFIED:** CP1 FAIL or S3 ratio < 1.00. Else INDETERMINATE. | train 90–107 1.35M (same job, ≈ +1.2 h) + dev ≈ 1.95M + COMBO report ≈ 0.65M; ≈ 1–1.5 h on 3 runners |
+
+Readings:
+- **Val score** = M75's rule: Stage 3 mean S on 119200–119207 (10k cap; a truncation at 10k counts 10,000) + 1,000 ×
+  Stage 1 Normal clears on 119300–119307 (m75.val_summary unchanged). **ARM val score** = mean of the 3 lineage val
+  scores. **References** (M87 CP1, `evidence/m87_shield_distill_20261210/cp1/cp1.json`, committed b5ecc845): index-71
+  val scores 16,976.625 / 16,545.125 / 15,916.875 (arm mean 395,509 / 24 = 16,479.5417 → 0.98 × = 16,149.9508); index-71
+  S3 val 8,976.625 / 8,545.125 / 8,916.875 → floors 0.80 × = 7,181.3 / 6,836.1 / 7,133.5 (every lineage).
+  "≥ 0.97 × own index-71 score" per lineage: 16,467.33 / 16,048.77 / 15,439.37. Easy = the 12 Easy-guard episodes'
+  clears. Bombs over all 60 V episodes.
+- **Unambiguous CP1 pass** (self-continue to CP2 in this session): > 2 % relative margin on the arm-score and every
+  collapse floor, ≥ 1 count over the count conditions (3/3 lineages, Easy ≥ 11/12), Bombs 0. Otherwise stop and wake
+  the supervisor.
+- **Stage 3 20k value** (CP2 primary) = 20,000 if cleared, else alive frames (QA-15; M87 CP2's `value20`).
+  **Arm mean** = mean of the 3 lineage means (16 dev seeds each), for the ARM (index 107) and for M75-107 NONE alike.
+  Normal clears and Easy clears / deaths pooled over the 3 lineages (48 episodes each). Bombs = all ARM dev episodes.
+- **10k-truncated rule (exact; report only):** `value10` = 10,000 if the episode lasted ≥ 10,000 decisions
+  (`frames ≥ 10,000`, which includes a clear), else `alive_frames` — **identical to M87's `m87.value10`**, so the
+  10k-truncated numbers compare with M87 ARM-71's 8,558.98 (and M85's). A plain `min(alive_frames, 10,000)` with a
+  clear = 10,000 (`value10_plain`) is reported alongside; the two differ by the death / respawn frames inside the first
+  10,000 decisions (≈ 5 frames on M85/M87 means). M75-107's 8,396.15 is a 10k-capped S16 (M61 `episode_value`).
+- CP2 dev child = M75's validation child (m54 episode child, deterministic argmax, mask on, skills NONE, M56
+  difficulty observer) with the Stage 3 cap at 20,000 (M87 CP2's dev child), models sha-gated to the committed index-107
+  ARM models and M75's committed index-107 models; coded and committed before any dev episode.
+
+**Report (no criterion):** learned-only S3 clears at 20k per arm; 10k-truncated S3 mean (vs 8,396.15 / 8,559); ARM-107
+vs M87 ARM-71 dev (M87 CP2, scale within distillation); override-rate trend per index (alive decisions); share of
+Stage 3 training segments reaching the 10k cap (for M88's re-plan); **COMBO-90 (ARM-107 + shield h* = 30) S3 Easy 20k
+dev** (vs 12/48; M85's COMBO harness, report only, **cut first** if the task total would pass 7.0M).
+
+**Budget.** M90 ≤ **7.0M** decisions (expected ≈ 6.8M: checks ≈ 0.20M + job 3 × (window 200,704 + train 903,168 + V
+≈ 0.22M) ≈ 3.97M + CP2 dev ARM ≈ 1.5M + M75-107 NONE ≈ 0.45M + COMBO ≈ 0.65M), **hard stop 8.0M** (fail closed);
+per training job hard stop **1,430,000** (window 200,704 + 36 × 25,088 + V worst 320,300 = 1,424,172) → training line
+4.29M; CP2 hard stop 3.5M (and never above 8.0M − decisions already used). ≤ 2 worker runs; by 2026-12-13 18:00 SGT;
+jobs ≤ 6 h (runner wall limit 4.9 h, timeout 330 min).
+
+**Fallback (brief):** CP1 FAIL → distillation does not stack with scale at this budget; stop, wake the supervisor.
+
+### Checks (before this preregistration; `checks/checks.json`, all PASS; 201,728 decisions charged to M90)
+- Pins: `m87_shield_distill.py` 285a086b…, `m75_scale_ppo.py` 934813a3…, `tti_shield.py` 1ceaa6d4….
+- M87 ARM index-71 sha256 gates (file = state = runner manifest): 48500 4b7aa00d…, 48600 257040a5…, 48700 7cd7c4cc….
+- Seed audit (m61.seed_audit with M90's blocks + M87's forbidden V range 119200–119499): blocks 121000–121299 /
+  121300–121599 / 121600–121899 pairwise disjoint and outside every forbidden range; torch seed offset 8,700,000.
+- Seed scan of 121000–121999: 0 played overlaps (10,559 evidence + 4,062 fan-out result .json/.jsonl files, M75's
+  seed-keyed scanner), 0 ledger metric hits, 0 ledger text hits.
+- Window restore of lineage 48500 (indices 64–71 from M87 ARM's committed steps logs): 8 × 25,088 = 200,704 decisions,
+  **0 digest mismatches**; buffer plan at index 72 = indices 64–71 only, M54 dropped (`m54_parts_in_window` false).
+- Smoke (index 72, Stage 3, 1,024 decisions on the M61 smoke block, seed 47900) of the M90 phase child from the
+  restored state: shield consistency OK (executed = step move 1,024/1,024; label = shield action on all 3 overrides),
+  1,024 decisions logged. Local CPU Intel, unpinned math (smoke only).
