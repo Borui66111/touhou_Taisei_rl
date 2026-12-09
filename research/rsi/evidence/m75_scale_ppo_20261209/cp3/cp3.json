@@ -5,6 +5,9 @@
   "budget_eval_dev_48500.json": 518582,
   "budget_eval_dev_48600.json": 507418,
   "budget_eval_dev_48700.json": 526033,
+  "budget_eval_v_48500.json": 195063,
+  "budget_eval_v_48600.json": 209870,
+  "budget_eval_v_48700.json": 212321,
   "budget_train_48500_48_107.json": 1505280,
   "budget_train_48600_48_107.json": 1505280,
   "budget_train_48700_48_107.json": 1505280,
@@ -14,7 +17,7 @@
   "resume_budget_infra_charges.json": 852992
  },
  "decisions_cp3_resume": 1455104,
- "decisions_cp3_train_val_dev": 6067873,
+ "decisions_cp3_train_val_dev": 6685127,
  "dev": {
   "m75_arm_of_48500": {
    "E_clears": 16,
@@ -144,7 +147,7 @@
  "preregistration": "T-20261128-234",
  "task": "M75",
  "task_budget": 16000000,
- "task_decisions": 14688131,
+ "task_decisions": 15305385,
  "training": {
   "m75_arm_of_48500": {
    "decisions": 1505280,
@@ -2175,8 +2178,82 @@
     }
    }
   },
+  "cp3": {
+   "arm_mean_val_score": 14414.083333333334,
+   "per_lineage": {
+    "m75_arm_of_48500": {
+     "E_clears": 4,
+     "E_deaths": 1,
+     "N_clears": 6,
+     "N_deaths": 13,
+     "S3_deaths": 24,
+     "S3_mean_S": 6404.25,
+     "S3_per_seed": [
+      3928,
+      9036,
+      5123,
+      5524,
+      4960,
+      9478,
+      9245,
+      3940
+     ],
+     "bombs": 0,
+     "decisions": 195063,
+     "difficulty_ok": true,
+     "fatal_outward": 0,
+     "val_score": 12404.25
+    },
+    "m75_arm_of_48600": {
+     "E_clears": 4,
+     "E_deaths": 3,
+     "N_clears": 6,
+     "N_deaths": 9,
+     "S3_deaths": 23,
+     "S3_mean_S": 8630.875,
+     "S3_per_seed": [
+      9050,
+      9057,
+      10000,
+      7572,
+      9078,
+      7489,
+      7522,
+      9279
+     ],
+     "bombs": 0,
+     "decisions": 209870,
+     "difficulty_ok": true,
+     "fatal_outward": 0,
+     "val_score": 14630.875
+    },
+    "m75_arm_of_48700": {
+     "E_clears": 4,
+     "E_deaths": 1,
+     "N_clears": 8,
+     "N_deaths": 4,
+     "S3_deaths": 22,
+     "S3_mean_S": 8207.125,
+     "S3_per_seed": [
+      7493,
+      7490,
+      9290,
+      7503,
+      8921,
+      7479,
+      10000,
+      7481
+     ],
+     "bombs": 0,
+     "decisions": 212321,
+     "difficulty_ok": true,
+     "fatal_outward": 0,
+     "val_score": 16207.125
+    }
+   }
+  },
   "ref_mean_val_score": 11409.166666666666,
-  "val_best_checkpoint_report_only": "cp2"
+  "val_best_checkpoint_report_only": "cp3"
  },
  "within_hard_stop": true
 }

@@ -326,3 +326,10 @@ the rollout-action = teacher-label share stays ≈ 0.57–0.64 (the anchor does 
 **Decisions CP3** (from the committed budget files): training 3 × 1,505,280 = 4,515,840; dev 518,582 + 507,418 +
 526,033 = 1,552,033 (worst 2,402,160); window replays 3 × 200,704 (attempt 2) + 852,992 charged for attempt 1 and the
 local pipeline check → CP3 train + dev 6,067,873 ≤ hard stop 7,878,900; **task total 14,688,131 of 16M**.
+
+**V report (report only; run after T-20261128-264/265 were committed; no criterion).** Spec `m75-cp3v-20261210`
+(fan-out run 48384951428, 3 jobs, 10–12 min each), merged with manifest checks; `cp3-finalize` re-run → `cp3/cp3.json`
+gains `v_report_only.cp3` and the V budget files; its `final` block is byte-for-byte the committed verdict (checked).
+Index-107 models on V: val score 12,404.25 / 14,630.875 / 16,207.125 (S3 mean S 6,404.25 / 8,630.875 / 8,207.125;
+Normal clears 6 / 6 / 8 of 8; Easy guard 4 / 4 / 4; Bombs 0; fatal outward 0) → arm mean **14,414.08** (CP1 13,820.21,
+CP2 14,165.25, REF 11,409.17) → **val-best checkpoint (report only): CP3**. Task decisions after V: **15,305,385** of 16M.
