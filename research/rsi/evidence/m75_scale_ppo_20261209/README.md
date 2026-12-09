@@ -285,3 +285,10 @@ changed evidence file checked; 740 files).
 |---|---|---|---|---|---|
 | 48500 | Intel Xeon 6975P-C | 200,704 | 48 → 107 complete | 3.62 h | 1,505,280 |
 | 48600 | Intel Xeon 6975P-C | 200,704 | 48 → 107 complete | 3.65 h | 1,505,280 |
+| 48700 | AMD EPYC 9V74 | 200,704 | 48 → 107 complete | 3.96 h | 1,505,280 |
+
+48700 was rescued by run 48375624563 (same failure and fix). All three index-107 models are committed
+(`cp3_model_phase107.pt` + `cp3_state_phase107.json`); task decisions after CP3 training: **13,136,098** of 16M
+(dev-eval worst case 2,402,160 → ≤ 15,538,258; the report-only V evaluation of the index-107 models (960,900) does
+not fit and is cut, as preregistered). Dev eval: spec `m75-cp3d-20261210` (48500, 48600; launched before 48700 was
+collected) and `m75-cp3e-20261210` (48700); each job evaluates one committed index-107 model.
