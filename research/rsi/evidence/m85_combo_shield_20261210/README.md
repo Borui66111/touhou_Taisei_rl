@@ -78,3 +78,30 @@ Game-over decision histogram (2k buckets) NONE {4k: 12, 6k: 15, 8k: 13, 10k: 7, 
 seeds, report only). Stage 1 Normal 20k report (108100–108107): COMBO 24 / 24 clears, 4 deaths; NONE 21 / 24, 27 deaths.
 
 **Decisions:** checks 13,808 + CP1 1,517,184 = **1,530,992** of 4.5M expected (hard stop 6.0M).
+
+## CP2 result (final) — H85 INDETERMINATE
+
+Fan-out run **48410572013** (spec `m85-cp2-20261210`; CP1 measurement T-20261128-272 succeeded before the spec), dev
+42152–42167, COMBO only, one lineage per job: 48500 AMD EPYC 7763 (30.3 min), 48600 / 48700 Intel Xeon 6975P-C
+(18.2 / 19.4 min); outputs committed back (dd24db20 / 1fd4f39a / 907620a0), manifests checked by
+`collect`; no episode cut. `cp2/cp2.json` (recomputed by `recompute`).
+
+| lineage | S3 10k-truncated mean | S3 20k value | S3 clears (20k) | reach 10k | Normal clears / deaths | Easy clears / deaths |
+|---|---|---|---|---|---|---|
+| 48500 | 9,582.31 | 13,777.69 | 4 / 16 | 12 | 16 / 2 | 16 / 0 |
+| 48600 | 9,570.63 | 12,637.56 | 4 / 16 | 11 | 16 / 6 | 16 / 1 |
+| 48700 | 9,883.19 | 13,326.19 | 4 / 16 | 13 | 16 / 1 | 16 / 1 |
+| **arm** | **9,678.71** | **13,247.15** | **12 / 48** | 36 | **48 / 48**, 9 | **48 / 48**, 2 |
+
+Criteria (preregistered): S3 arm mean **9,678.71 = 1.0187 × max(8,396.15, 9,501.25)** — needed ≥ 1.03 × 9,501.25 =
+9,786.29 ✘ (and ≥ 1.00 × → not falsified); Normal dev clears **48 ≥ 48** ✔; Easy dev clears **48 ≥ 46** ✔; Bombs 0.
+→ **H85 INDETERMINATE** (CP1 PASS; CP2 S3 between 1.00 × and 1.03 × the better parent).
+
+Report only: split 42160–42167 arm mean 9,600.75 (1.0105 × 9,501.25; M81's own split 9,438.67). **Stage 3 Easy dev
+clears at the 20k cap: 12 / 48 (4 / 4 / 4), 20k value arm mean 13,247.15** (no worker claim; G2 decision is the
+supervisor's). 36 / 48 Stage 3 dev episodes reach 10k, so the 10k-truncated value is near its ceiling (10,000 =
+1.0525 × 9,501.25): 1.03 × needed ≥ 97.9 % of the ceiling. Fatal transitions 131: bullet only 83, laser + both 37
+(laser-proximate share 0.282), neither 11; game-over decision histogram {6k: 4, 8k: 8, 10k: 13, 12k: 2, 14k: 8, 16k: 1};
+override rate 2.80 % of alive decisions; action-change rate 0.175; stay share 0.705.
+
+**Decisions:** checks 13,808 + CP1 1,517,184 + CP2 1,769,497 = **3,300,489** (≤ 4.5M expected, hard stop 6.0M); 1 worker run.
