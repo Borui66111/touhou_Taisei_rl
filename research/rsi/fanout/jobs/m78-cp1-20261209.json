@@ -1,0 +1,5 @@
+{"job_id": "m78-cp1-20261209", "entry": "research/rsi/m80_fanout.py", "timeout_minutes": 330, "label_procs": 4,
+ "note": "M78 CP1 under M80 (brief 2026-12-09-d): one lineage per runner; F0' vendor gate (vendor_gate.json) before any training; chain hard stop 7,985,000 decisions incl. lookahead; preregistration = the M78 preregistration event in research/rsi/trajectory/events.jsonl",
+ "matrix": [{"name": "chain-48500", "args": ["chain", "--parent", "48500"]},
+            {"name": "chain-48600", "args": ["chain", "--parent", "48600"]},
+            {"name": "chain-48700", "args": ["chain", "--parent", "48700"]}]}
