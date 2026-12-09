@@ -467,8 +467,10 @@ def _pool_mech(eps):
     for e in eps:
         for k, v in e['mechanism'].items():
             tot[k] = tot.get(k, 0) + v
-    tot['action_change_rate'] = round(tot['action_changes'] / max(1, tot['alive_pairs']), 4) if tot else None
-    tot['stay_share'] = round(tot['stay'] / max(1, tot['alive_decisions']), 4) if tot else None
+    if not tot:
+        return {}
+    tot['action_change_rate'] = round(tot['action_changes'] / max(1, tot['alive_pairs']), 4)
+    tot['stay_share'] = round(tot['stay'] / max(1, tot['alive_decisions']), 4)
     return tot
 
 

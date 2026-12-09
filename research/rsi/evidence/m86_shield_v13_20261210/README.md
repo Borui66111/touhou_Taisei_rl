@@ -88,3 +88,42 @@ each runner job ≤ 330 min.
   actions of both shields reproduced 600 / 600 (test_m86_shield_v13).
 - Simulator: build_rebuilt_sim.sh + shared SDL3 taisei-3.4.12, library sha256 b27ef36cdec43c0b…, validate_rebuilt_sim
   PASS (checks/validate_rebuilt_sim.json); torch 2.9.1+cu128 CPU; Python 3.13.
+
+## CP1 result — FAIL → M86 FALSIFIED (preregistered: "CP1 FAIL")
+
+Fan-out run 48345966390 (job spec `m86-cp1-20261210`, commit eb63dc45): 3 jobs, one per child, both arms in the same
+job, all three on Intel Xeon 6975P-C (pinned math env), wall 32–43 min; outputs committed back
+(`research/rsi/fanout/results/m86-cp1-20261210/`), manifests checked and collected with `collect --cp cp1`
+(`cp1/cp1.json`, `cp1/budget.json`). 144 / 144 episodes rc 0; nothing cut by the budget.
+
+| Stage 3 Easy 20k, 118000–118015 | SHIELD-v1 | SHIELD-v13 | ratio |
+|---|---|---|---|
+| e28r_s3ppo_of_48500 mean 20k value | 12,540.81 | 12,467.62 | 0.994 |
+| e28r_s3ppo_of_48600 | 12,509.00 | 9,901.06 | **0.792** |
+| e28r_s3ppo_of_48700 | 17,257.31 | 16,613.19 | 0.963 |
+| **arm mean** | **14,102.38** | **12,993.96** | **0.921** (needed ≥ 1.05) |
+
+Conditions: arm ratio 0.921 < 1.05 **FAIL**; lineages improved 0 / 3 (< 2) **FAIL**; no lineage < 0.97× **FAIL**
+(48600 0.792, 48700 0.963); Bombs 0 (all 288 episode-arms incl. Normal) PASS; SHIELD-v13 override rate 2.95 % of
+alive decisions (17,129 / 581,125) ≤ 8 % PASS; stay share v13 0.7178 vs v1 0.7107 (+0.007 ≤ +0.10) PASS.
+
+Report only (no criterion, no claim):
+- **Stage 3 clears at the 20k cap:** SHIELD-v1 **19 / 48** episodes (48500 4, 48600 4, 48700 11 of 16); SHIELD-v13
+  14 / 48 (3 / 1 / 10). These are learned students (E28r children) with the M81 test-time shield on fresh training
+  seeds — the first Stage 3 clears recorded for a learned policy + test-time shield in this project.
+- 10k-truncated means (comparable to M81 CP3): v1 9,634.42, v13 9,552.48.
+- Deaths (Stage 3): v1 117, v13 127; fatal classes v1 laser-proximate 2 / both 52 / bullet-only 50 / neither 13
+  (laser share (laser + both) 0.46); v13 3 / 52 / 55 / 17 (0.43).
+- Mechanism: action-change rate v1 0.230, v13 0.226; overrides on alive decisions v1 2.88 %, v13 2.95 %. On
+  SHIELD-v13 decisions: no-laser 447,918 (v1.3 TTI == v1 TTI and shield action == v1 shield action on all of them,
+  step 0 (c) held at scale), laser 141,748 of which TTI differs on 94,030 and the shield action differs on 3,300
+  (2.3 %).
+- Stage 1 Normal report (118100–118107): both arms identical (8 / 8 clears per child; deaths 0 / 3 / 3) — Stage 1
+  has no collision-active lasers on these seeds, so the arms coincide, as step 0 (c) implies.
+
+Interpretation (preregistered fallback): laser motion is not the shield's limiter. Replacing static lasers by v1.3
+sliding windows changes the shield's action on only 2.3 % of laser decisions and lowers survival on every lineage.
+
+**Decisions:** checks 19,574 + CP1 1,792,182 = **M86 1,811,756** of 6M (runs 1 of ≤ 2). No CP2 / dev episode.
+Post-preregistration edit (report only, disclosed): `m86_shield_v13._pool_mech` returned an empty-dict error when
+called on an empty group; fixed before collection (rule inputs unchanged; the runners ran the preregistered driver).
