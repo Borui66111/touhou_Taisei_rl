@@ -1,0 +1,5 @@
+{"job_id": "m85-cp1-20261210", "entry": "research/rsi/m85_combo_shield.py", "timeout_minutes": 180, "label_procs": 1,
+ "note": "M85 CP1 (preregistration T-20261128-267): fresh 108000-108015 Stage 3 Easy 20k both arms (NONE, COMBO = M75 index-107 + M81 ShieldGuard h*=30) + Stage 1 Normal 20k report 108100-108107 both arms; one lineage per job, both arms in the same job (same CPU, recorded); budget 2.0M / 3 per job; Normal report cut first; collected locally (collect --cp cp1)",
+ "matrix": [{"name": "cp1-48500", "args": ["m85-cp1", "--cand", "m75_arm_of_48500"]},
+            {"name": "cp1-48600", "args": ["m85-cp1", "--cand", "m75_arm_of_48600"]},
+            {"name": "cp1-48700", "args": ["m85-cp1", "--cand", "m75_arm_of_48700"]}]}
