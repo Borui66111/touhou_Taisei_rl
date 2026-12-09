@@ -58,3 +58,76 @@ SHA256SUMS re-checked OK).
 - Ready for a re-plan (committed, unused): per-runner `chain` mode (rebuild → phases 0–5 → val 96400–96403 →
   fresh-process label fidelity, 8.0M hard stop per runner), `cp1` collection with the brief -b CP1 rule, and a
   drafted job spec (not committed: a committed spec would launch it).
+
+---
+
+## M78 preregistration (whole task; brief 2026-12-09-d §M80, criteria = brief 2026-12-09-b §M78 verbatim) — written before any M78 training seed is played
+
+Dispatched by the supervisor (Cycle 48, lane B). **F0′ replaces F0 (c)** (supervisor decision, brief 2026-12-09-d,
+ledger T-20261128-244 — not a result of this task).
+
+**Hypothesis H78 (brief -b, verbatim):** T76 (M76's committed teacher, byte-identical) collects 91 % of the items it
+sees with Stage 1 Easy survival intact. Its labels on the student's own states, used as the aux anchor in the M72
+CONTROL recipe, make the student lose fewer items and collect more without losing clears — the first learned P2
+progress.
+
+**Design (= M76 CP2 / brief -b, unchanged):** M72 CONTROL recipe (E28r parents 48500 / 48600 / 48700, Stage 1 Easy in all
+6 phases, β 0, rollout seeds 85000+ / 100000+ / 101000+ as M72, torch seeds 100 p + j + 1,000,000, λ_aux 1, FIFO 200k
+from the rebuilt M54 aggregate); the new states' aux labels from **T76** (`m76_safe_pickup_teacher.py` unchanged,
+sha256-pinned through m78; `oracle_lookahead.fork_lookahead` semantics with `alive_drop`), computed by M80's parallel
+labeller inside the phase process (one fork child per a_B ≠ a_3 decision, drained before every PPO-update hook and
+before the phase files are written; identical to the serial labeller — F0 local check, forks_sha256 e17aa3a2…).
+No label lag (labels are complete before every update). CONTROL = M72's committed phase-5 CONTROL children (val on
+96400–96403: pickups 12,644, lost 4,427, clears 12, deaths 3). Lookahead decisions are charged.
+Driver: `research/rsi/m78_t76_student.py` (unchanged since 064f9280) through `research/rsi/m80_fanout.py` (`chain` mode,
+one lineage per GitHub-hosted runner job, job spec `research/rsi/fanout/jobs/m78-cp1-20261209.json` committed in a
+separate commit after this preregistration is pushed).
+
+**F0′ (written in, brief -d):** each fan-out job (i) records `/proc/cpuinfo` vendor and model name in its outputs
+(`vendor_gate.json`, `chain_<p>.json`, `runner_job.json`); (ii) before any training runs M78 smoke A once
+(`cmd_f0_smoke`, unchanged) and requires its path-independent model-state digest to equal the committed reference for
+that vendor — GenuineIntel `f2b8dee6750b2a2487d6925f49bfca5af5a1bc561edf97a0e6f695691b80ceda` (local pinned smoke =
+f0b-20261209/smoke-b1), AuthenticAMD `af8f5be65ca076e1c4ad3410e0fb8281e98747cf7c3110a26f1236db92b07623`
+(f0b-20261209/smoke-b2 = smoke-b3); any other vendor or digest → `vendor_gate_fail`, the job stops (re-launching is
+allowed); (iii) keeps the pinned math env of da6e4cbc (ATEN_CPU_CAPABILITY=default, MKL_CBWR=COMPAT,
+ONEDNN_MAX_CPU_ISA=SSE41). A chain never resumes across vendors; if a job dies, the whole chain is rerun from its start
+(new job spec). Reproducibility claims are "same vendor"; evaluation claims rest on the committed traces (sim replay,
+vendor-independent). Outputs are committed back by the job (≤ 50 MB files + SHA256SUMS) and re-checked by sha256.
+
+**CP1 (brief -b, verbatim):** train 3 ARM chains phases 0–5 → validate on 96400–96403 with M72's val code →
+PASS iff ARM pooled val pickups ≥ **13,403** (1.06×); ARM pooled lost ≤ **3,763** (0.85×; 0.85 × 4,427 = 3,762.95, read
+as ≤ 3,763); clears ≥ **11/12**; deaths ≤ **9**; Bombs 0, fatal outward 0. Infrastructure check (not a criterion of the
+brief; failure makes CP1 INDETERMINATE, never PASS): 7 forked states per chain re-labelled in a fresh plain process
+(`cp2-fresh`, digest-checked replay), all must match.
+**CP2 (brief -b):** dev eval with M73's committed queued dev orchestrator (runners allowed): ARM + M72 CONTROL children +
+parents, Stage 1 Easy 16 dev 20k, meter on; parents reproduce M63.
+**Final criteria (brief -b, fixed then, verbatim):** SUPPORTED iff ARM ΣP ≥ **1.08 × CONTROL ΣP** and ≥ 1.08 × parents' ΣP,
+ARM ΣP > CONTROL on ≥ 2/3 lineages, ARM Σlost ≤ **0.80 × CONTROL Σlost**, guard ΣC ≥ 46/48 and ΣD ≤ max(CONTROL ΣD + 5,
+24), Bombs 0, fatal outward 0. FALSIFIED iff ARM ΣP ≤ 1.02 × CONTROL ΣP or ΣC ≤ 43/48. Else INDETERMINATE.
+SUPPORTED → auditor DEEP (T76, `oracle_lookahead`, fan-out) before it counts.
+**Mechanism (report):** student y profile and alive share above y 160; pickups above/below the line; agreement with T76
+labels on gate-true states; label-lag share (0 by construction); veto rate on student states.
+**Fallback (brief -b, verbatim):** CP1 FAIL with ARM lost ≤ 0.95 × CONTROL → anchor transfers a little; next = higher
+λ_aux or T76-only buffer (not briefed). CP1 FAIL with no change in lost items → the anchor does not transfer item
+seeking; retire label-only P2 distillation for this recipe. Collapse in clears → stop.
+**Self-continuation (G7 2a):** CP2 only on an unambiguous CP1 pass (every condition clears by > 2 % relative, ≥ 1 count
+for integer counts) and only within the remaining M80 budget; otherwise stop and wake the supervisor.
+
+**Budget (written reason: M78 CP0 projection 21.35M at the CP0 fork share 66.0 % × 59.9 lookahead decisions per fork,
+T-20261128-238; brief -c/-d: M80 ≤ 26M, CP1 ≤ 24M lookahead charged, CP2 ≤ 2.0M):** M80 so far 1,202,280 (F0) +
+191,503-class local F0′ gate pipeline check. Per runner job: F0′ gate ≤ 215,000 (own budget file; charged to M80 F0′),
+chain hard stop **7,985,000** (= (26M − 1,202,280 − 191,503 − 3 × 215,000) / 3, rounded down; 3 × 7,985,000 = 23,955,000
+≤ 24M), so M80 stays ≤ 26M in the worst case. Each phase reserves its worst case (every decision forks the full 60)
+capped by what the chain's hard stop leaves after a validation / fidelity tail of 4 × 20,015 + 7 × 20,061 = 220,487;
+the cap is the phase process's lookahead ceiling (fail closed above it). Expected: 3 × (7.12M + rebuild 0.15M + val
+0.08M + fidelity ≤ 0.14M) ≈ 22.5M; a chain whose mean fork share exceeds ≈ 0.74 stops on its hard stop (CP1 incomplete →
+supervisor). CP2 (≤ 2.0M) needs budget left inside M80's 26M after CP1; if not, supervisor decision.
+**Per-chain wall self-check (brief -c):** F0 rates 1,206 (Intel) / 918 / 677 (AMD) decisions/s incl. lookahead on 4-core
+runners → 7.12M = 1.64 / 2.15 / 2.92 h + rebuild ≈ 0.13 h + gate ≤ 0.15 h + val / fidelity ≈ 0.3 h ≤ **3.5 h ≤ 5 h →
+PASS**. Job timeout 330 min; the chain stops starting new phases after 5.2 h.
+**Seeds:** rollout 85000+ (48500) / 100000+ (48600) / 101000+ (48700) as M72; validation 96400–96403; smoke / gate game
+seeds from lane B's check block 113000–113999 (M78 CP0). No dev or sealed seed; lane A's 104000–109999 untouched.
+**F0′ local pipeline check before this preregistration (`f0prime/local_gate/`):** `m80_fanout.vendor_gate` in this
+session (GenuineIntel, Intel Xeon @ 2.30GHz, pinned math env): 48500 aux rebuild 150,000 + smoke A 41,503 → model-state
+digest f2b8dee6… = the Intel reference → **gate PASS** (191,503 decisions, 8.1 min, 1,035 decisions/s on 2 cores). The
+process had loaded the earlier gate hard stop 250,000 (shown in vendor_gate.json); the committed value is 215,000.

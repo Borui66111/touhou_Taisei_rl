@@ -21,6 +21,10 @@ What this module adds (no core module is changed):
   * M78 CP1 per-runner chain (one lineage per runner: aux rebuild, phases 0-5, validation on 96400-96403 with M72's
     val code, fresh-process label fidelity check), and the local CP1 collection / compute.
 
+F0' (brief 2026-12-09-d): `chain` first runs the per-job CPU-vendor gate (vendor_gate); phase reservations are capped
+by the chain's remaining budget after the validation / fidelity tail and passed to the phase process as its lookahead
+ceiling (phase_reservation).
+
 Modes: f0-replay / f0-smoke / chain / cp1 / recompute; children: phase / rebuild / val-episode / cp2-fresh /
 replay-child.
 """
@@ -66,16 +70,69 @@ M72_CONTROL_VAL = {'pickups': 12644, 'lost': 4427, 'clears': 12, 'deaths': 3}
 UNAMBIGUOUS_REL = Fraction(2, 100)
 # ---- budgets (brief 2026-12-09-c): M80 <= 26M; CP1 <= 24M (lookahead charged) = 3 runner chains x 8.0M; CP2 <= 2.0M
 M80_BUDGET, CP1_HARD_STOP, CP2_HARD_STOP = 26_000_000, 24_000_000, 2_000_000
-CHAIN_HARD_STOP = CP1_HARD_STOP // 3          # per runner job: rebuild 150k + phases 0-5 (+ lookahead) + val + fidelity
+# per runner job: rebuild 150k + phases 0-5 (+ lookahead) + val + fidelity. F0' (written in the M78 prereg): capped so
+# that M80 as a whole stays <= 26M in the worst case: (26M - F0 1,202,280 - local F0' gate check 191,503
+# - 3 gates x 215,000) / 3 = 7,987,072 -> 7,985,000 (3 x 7,985,000 = 23,955,000 <= the CP1 line 24M)
+CHAIN_HARD_STOP = 7_985_000
 MAX_CHAIN_WALL_H = 5.0                        # brief: projected per-chain wall <= 5 h on a 4-core runner
 FIDELITY_PER_CHAIN = 7                        # fresh-process label checks per chain (>= 20 over the 3 chains)
 FIDELITY_SEED = 8001
+# ---- F0' (brief 2026-12-09-d, supervisor decision replacing F0 (c)): per-job CPU-vendor gate before any training. The
+# job records /proc/cpuinfo vendor + model, runs M78 smoke A once (cmd_f0_smoke, unchanged) and requires its
+# path-independent model-state digest to equal the committed reference of that vendor: GenuineIntel = the local pinned
+# smoke / f0b-20261209 smoke-b1, AuthenticAMD = f0b-20261209 smoke-b2 (= smoke-b3). Otherwise vendor_gate_fail, stop.
+# The gate's decisions (48500 aux rebuild if not yet done + smoke) are charged to M80 (F0'), not to the CP1 line.
+VENDOR_REF = {'GenuineIntel': 'f2b8dee6750b2a2487d6925f49bfca5af5a1bc561edf97a0e6f695691b80ceda',
+              'AuthenticAMD': 'af8f5be65ca076e1c4ad3410e0fb8281e98747cf7c3110a26f1236db92b07623'}
+GATE_HARD_STOP = 215_000                      # per job: rebuild 150,000 + smoke reservation 1,024 + 61,440 (worst)
+# per chain, reserved for validation (4 x 20,015) and the fresh-process label fidelity check (7 x (20,000 + 61))
+TAIL_RESERVE = 4 * 20_015 + FIDELITY_PER_CHAIN * (m61.TRAIN_CAP[1] + LOOKAHEAD_H + 1)
 ME = [sys.executable, str(pathlib.Path(__file__).resolve())]
 
 
 def phase_ceiling(decisions):
     """Worst-case lookahead decisions of a phase process: every decision forks and plays the full horizon."""
     return int(decisions) * LOOKAHEAD_H
+
+
+def phase_reservation(base, total, limit, tail=None):
+    """F0': a phase reserves its worst case (every decision forks the full horizon) capped by what the chain's hard
+    stop leaves after the validation / fidelity tail; None if not even the phase's own decisions fit. The cap is passed
+    to the phase process as its lookahead ceiling (fail closed above it)."""
+    tail = TAIL_RESERVE if tail is None else tail
+    avail = int(limit) - int(total) - int(tail)
+    if avail < int(base):
+        return None
+    return min(int(base) + phase_ceiling(base), avail)
+
+
+def cpu_vendor(text=None):
+    """(vendor_id, model name) of the first CPU in /proc/cpuinfo."""
+    if text is None:
+        try:
+            text = pathlib.Path('/proc/cpuinfo').read_text()
+        except OSError:
+            text = ''
+    vendor = model = None
+    for line in text.splitlines():
+        k, _, v = line.partition(':')
+        k = k.strip()
+        if k == 'vendor_id' and vendor is None:
+            vendor = v.strip()
+        elif k == 'model name' and model is None:
+            model = v.strip()
+    return vendor, model
+
+
+def gate_verdict(vendor, smoke):
+    """F0' (ii): pass iff the vendor has a committed reference, the smoke ran (rc 0, rebuild ok) and its
+    path-independent model-state digest equals that reference."""
+    ref = VENDOR_REF.get(vendor)
+    got = (smoke or {}).get('model_state_sha256')
+    ok = bool(ref and smoke and smoke.get('rc') == 0 and smoke.get('rebuild_ok') and got == ref)
+    return {'vendor': vendor, 'reference': ref, 'model_state_sha256': got, 'pass': ok,
+            'reason': None if ok else ('unknown vendor' if not ref else 'smoke failed' if not smoke or smoke.get('rc') != 0
+                                       or not smoke.get('rebuild_ok') else 'digest differs from the vendor reference')}
 
 
 # ------------------------------------------------------------------ parallel T76 labeller (phase processes)
@@ -369,7 +426,7 @@ def cmd_f0_smoke(a):
     out = pathlib.Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     R = m70.Run(a)
-    bud = m67.Budget(out / 'budget.json', 0, 1_000_000)
+    bud = m67.Budget(out / 'budget.json', 0, getattr(a, 'gate_limit', 1_000_000))
     t0 = time.time()
     m72.Pool(a.nproc).run([lambda it=it: m70.rebuild_job(R, bud, m78.SMOKE_PARENT, it) for it in range(m61.M54_ITERS)])
     ok, _ = m61.rebuild_ok(a.work_dir, m78.SMOKE_PARENT)
@@ -471,14 +528,17 @@ def chain80(a, R, bud, p, t0):
             return False
         base = m61.phase_total(j)
         key = f'train_{name}_phase{j}'
-        if not bud.reserve(key, base + phase_ceiling(base)):
+        res = phase_reservation(base, bud.total(), bud.limit)
+        if res is None or not bud.reserve(key, res):
             bud.note({'job': key, 'skipped': 'hard_stop'})
             return False
         cmd = m61._phase_cmd(a, p, j, work, cdir) + ['--arm', 'ctrl']
-        rc, wall = _run(cmd, work / f'phase{j}.log', _env(a, True, a.label_procs))
+        env = _env(a, True, a.label_procs)
+        env['M80_LOOKAHEAD_CEIL'] = str(res - base)      # the phase process fails closed above this lookahead
+        rc, wall = _run(cmd, work / f'phase{j}.log', env)
         ok = rc == 0 and (work / f'state_phase{j}.json').exists()
         tq = cdir / 't76' / f'phase{j}.json'
-        la = json.loads(tq.read_text())['lookahead_frames'] if tq.exists() else phase_ceiling(base)
+        la = json.loads(tq.read_text())['lookahead_frames'] if tq.exists() else res - base
         bud.settle(key, base + la, {'job': key, 'rc': rc, 'wall_s': wall, 'decisions': base, 'lookahead': la})
         print(f'{time.strftime("%H:%M:%S")} {key} rc {rc} wall {wall} lookahead {la} total {bud.total()}', flush=True)
         if (work / f'phase{j}.log').exists():
@@ -533,6 +593,30 @@ def chain_fidelity(a, bud, p):
     bud.settle('fidelity', fr, {'job': 'fidelity', 'rc': rc, 'wall_s': wall})
 
 
+def vendor_gate(a):
+    """F0' (i)+(ii): record the CPU, run M78 smoke A once (cmd_f0_smoke unchanged, own budget file, charged to M80
+    F0'), compare its model-state digest with the committed reference of this vendor. Writes vendor_gate.json (and
+    vendor_gate_fail on a miss) in the job's output directory."""
+    out = pathlib.Path(a.out_dir)
+    vendor, model = cpu_vendor()
+    g = argparse.Namespace(**vars(a))
+    g.out_dir = str(out / 'vendor_gate')
+    g.gate_limit = GATE_HARD_STOP
+    t0 = time.time()
+    rc = cmd_f0_smoke(g)
+    sp = out / 'vendor_gate' / 'smoke.json'
+    smoke = json.loads(sp.read_text()) if sp.exists() else None
+    res = gate_verdict(vendor, smoke)
+    bp = out / 'vendor_gate' / 'budget.json'
+    res.update({'cpu_model_name': model, 'smoke_rc': rc, 'wall_s': round(time.time() - t0, 1),
+                'decisions_charged': sum(json.loads(bp.read_text())['charged'].values()) if bp.exists() else None,
+                'gate_hard_stop': GATE_HARD_STOP})
+    _w(out / 'vendor_gate.json', res)
+    if not res['pass']:
+        (out / 'vendor_gate_fail').write_text(json.dumps(res, sort_keys=True) + '\n')
+    return res
+
+
 def cmd_chain(a):
     if not m78.preregistered():
         sys.exit('M78 CP1 chains need the M78 preregistration in the ledger')
@@ -542,11 +626,16 @@ def cmd_chain(a):
         sys.exit('unknown parent')
     out = pathlib.Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
+    t0 = time.time()
+    gate = vendor_gate(a)
     R = m70.Run(a)
     bud = m67.Budget(out / f'budget_{p}.json', 0, CHAIN_HARD_STOP)
     meta = {'parent': p, 'start_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'label_procs': a.label_procs,
-            'chain_hard_stop': CHAIN_HARD_STOP, 'provenance': provenance(a)}
-    t0 = time.time()
+            'chain_hard_stop': CHAIN_HARD_STOP, 'provenance': provenance(a), 'vendor_gate': gate}
+    if not gate['pass']:
+        meta['stopped'] = 'vendor_gate_fail'
+        _w(out / f'chain_{p}.json', meta)
+        sys.exit(f'vendor_gate_fail: {gate}')
     m72.Pool(a.nproc).run([lambda it=it: m70.rebuild_job(R, bud, p, it) for it in range(m61.M54_ITERS)])
     ok, sums = m61.rebuild_ok(a.work_dir, p)
     meta['rebuild_ok'], meta['rebuild_wall_s'] = bool(ok), round(time.time() - t0, 1)
@@ -643,7 +732,10 @@ def main(argv=None):
         apply80()
         j = int(argv[argv.index('--phase') + 1])
         steps = int(argv[argv.index('--smoke-steps') + 1]) if '--smoke-steps' in argv else m61.phase_total(j)
-        install_async(int(os.environ.get('M80_LABEL_PROCS', '1')), phase_ceiling(steps))
+        ceil = phase_ceiling(steps)
+        if os.environ.get('M80_LOOKAHEAD_CEIL'):
+            ceil = min(ceil, int(os.environ['M80_LOOKAHEAD_CEIL']))
+        install_async(int(os.environ.get('M80_LABEL_PROCS', '1')), ceil)
         return m78.cmd_phase_child76(argv)
     if mode == 'rebuild':
         apply80()

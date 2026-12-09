@@ -1,0 +1,55 @@
+{
+ "cp1_pipeline_check": {
+  "episode": [
+   "e24_s3cur_of_48500",
+   42152
+  ],
+  "note": "replay of a committed M59 dev-seed episode up to its first hit (as M59 did); no shield statistic was computed or looked at",
+  "replayed": 4438,
+  "states": [
+   4378,
+   4423,
+   4437
+  ],
+  "student_argmax_equals_executed": true
+ },
+ "decisions": {
+  "detail": "shield 10,000 + failed none 7,557 + none 7,557 + shield2 10,000 + cp1 pipeline 4,438",
+  "total": 39552
+ },
+ "harness_check_seed_115500": {
+  "cap": 10000,
+  "child": "e28r_s3ppo_of_48500",
+  "none": {
+   "alive_frames": 7357,
+   "deaths": 3,
+   "decisions": 7557,
+   "file": "none.json"
+  },
+  "note": "pipeline check on lane-B check seed 115500 (h = 15 picked only to exercise the code path); not used by any criterion; nothing in the rule or criteria changed after it",
+  "shield_h15": {
+   "alive_frames": 10000,
+   "deaths": 0,
+   "decisions": 10000,
+   "files": [
+    "shield.json",
+    "shield2.json"
+   ],
+   "overrides": 94
+  },
+  "shield_twice_identical": {
+   "report_digest": true,
+   "shield_rows": true,
+   "trace": true
+  },
+  "stage": 3
+ },
+ "infrastructure_failures": [
+  "first NONE harness run crashed after the episode in m7.classify_fatal (trace rows lacked seed / action_index); fixed, rerun; 7,557 decisions charged"
+ ],
+ "seed_scan": "seed_scan.json (block 115000-115999 free: 0 evidence overlaps in 7,593 files / 30,565 seed integers, 0 ledger seed-key hits, 0 used-range overlaps)",
+ "step0": {
+  "how": "test_m81_tti_shield.py Step0ObservationOnly: tti_shield.py imports only math (AST); no simulator / env / fork / oracle names (AST); runs on an input that raises on any access other than indexing. Run time: ShieldGuard asserts policy argmax == evaluate's action before calling the shield (never tripped in the harness checks).",
+  "pass": true
+ }
+}

@@ -293,6 +293,10 @@ on:
       - "research/rsi/m79_laser_tti_v13.py"
       - "research/rsi/test_m79_laser_tti_v13.py"
       - "research/rsi/evidence/m79_laser_tti_v13_20261209/**"
+      - "research/rsi/tti_shield.py"
+      - "research/rsi/m81_tti_shield.py"
+      - "research/rsi/test_m81_tti_shield.py"
+      - "research/rsi/evidence/m81_tti_shield_20261209/**"
       - ".github/workflows/rsi-fanout.yml"
       - "research/rsi/m71b_lr3e5_ppo.py"
       - "research/rsi/test_m71b_lr3e5_ppo.py"
@@ -420,6 +424,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m77_laser_tti.py' -v
           python -m unittest discover -s research/rsi -p 'test_m78_t76_student.py' -v
           python -m unittest discover -s research/rsi -p 'test_m80_fanout.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m81_tti_shield.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
           python -m unittest discover -s research/rsi -p 'test_human_demo_convert.py' -v
@@ -473,6 +478,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m77_laser_tti.py' -v
           python -m unittest discover -s research/rsi -p 'test_m78_t76_student.py' -v
           python -m unittest discover -s research/rsi -p 'test_m80_fanout.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m81_tti_shield.py' -v
           python -m unittest discover -s research/rsi -p 'test_m79_laser_tti_v13.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |

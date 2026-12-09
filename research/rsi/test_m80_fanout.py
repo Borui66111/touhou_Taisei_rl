@@ -67,7 +67,8 @@ class CP1Rule(unittest.TestCase):
     def test_constants(self):
         self.assertEqual((m.CP1_MIN_PICKUPS, m.CP1_MAX_LOST, m.CP1_MIN_CLEARS, m.CP1_MAX_DEATHS), (13403, 3763, 11, 9))
         self.assertEqual((m.CP1_MIN_PICKUPS, m.CP1_MAX_LOST), (m.m78.CP1_MIN_PICKUPS, m.m78.CP1_MAX_LOST))
-        self.assertEqual(m.CHAIN_HARD_STOP * 3, m.CP1_HARD_STOP)
+        self.assertLessEqual(m.CHAIN_HARD_STOP * 3, m.CP1_HARD_STOP)                          # F0': 3 x 7,985,000
+        self.assertLessEqual(1_202_280 + 191_503 + 3 * (m.GATE_HARD_STOP + m.CHAIN_HARD_STOP), m.M80_BUDGET)
         self.assertEqual((m.M80_BUDGET, m.CP1_HARD_STOP, m.CP2_HARD_STOP), (26_000_000, 24_000_000, 2_000_000))
 
     def test_pass_and_margins(self):
@@ -86,6 +87,43 @@ class CP1Rule(unittest.TestCase):
         p = m.chain_projection(0.66015625, 59.8801775147929, 1000.0)
         self.assertEqual(p['chain_training_incl_lookahead'], round(175616 * (1 + 0.66015625 * 59.8801775147929)))
         self.assertAlmostEqual(p['chain_training_wall_h'], p['chain_training_incl_lookahead'] / 1000 / 3600, places=3)
+
+
+class VendorGate(unittest.TestCase):
+    """F0' (brief 2026-12-09-d): per-job CPU-vendor gate and budget-capped phase reservations."""
+    RES = m.EVIDENCE.parent / 'fanout' / 'results' / 'f0b-20261209'
+
+    def test_cpu_vendor_parse(self):
+        txt = 'processor\t: 0\nvendor_id\t: AuthenticAMD\nmodel name\t: AMD EPYC 7763 64-Core Processor\n'
+        self.assertEqual(m.cpu_vendor(txt), ('AuthenticAMD', 'AMD EPYC 7763 64-Core Processor'))
+        self.assertEqual(m.cpu_vendor(''), (None, None))
+
+    def test_references_are_committed_smokes(self):
+        if not (self.RES / 'smoke-b1' / 'smoke.json').exists():
+            self.skipTest('f0b results not present')
+        b = {n: json.loads((self.RES / n / 'smoke.json').read_text()) for n in ('smoke-b1', 'smoke-b2', 'smoke-b3')}
+        self.assertEqual(m.VENDOR_REF['GenuineIntel'], b['smoke-b1']['model_state_sha256'])
+        self.assertEqual(m.VENDOR_REF['AuthenticAMD'], b['smoke-b2']['model_state_sha256'])
+        self.assertEqual(b['smoke-b2']['model_state_sha256'], b['smoke-b3']['model_state_sha256'])
+        f0 = json.loads((F0 / 'f0.json').read_text())
+        self.assertEqual(m.VENDOR_REF['GenuineIntel'], f0['local_reference']['pinned_model_state_sha256'])
+
+    def test_gate_verdict(self):
+        ok = {'rc': 0, 'rebuild_ok': True, 'model_state_sha256': m.VENDOR_REF['AuthenticAMD']}
+        self.assertTrue(m.gate_verdict('AuthenticAMD', ok)['pass'])
+        self.assertFalse(m.gate_verdict('GenuineIntel', ok)['pass'])           # no cross-vendor acceptance
+        self.assertFalse(m.gate_verdict('HygonGenuine', ok)['pass'])           # unknown vendor fails closed
+        self.assertFalse(m.gate_verdict('AuthenticAMD', dict(ok, rc=1))['pass'])
+        self.assertFalse(m.gate_verdict('AuthenticAMD', dict(ok, rebuild_ok=False))['pass'])
+        self.assertFalse(m.gate_verdict('AuthenticAMD', None)['pass'])
+
+    def test_phase_reservation(self):
+        base = 25_088
+        self.assertEqual(m.phase_reservation(base, 0, 8_000_000), base + 60 * base)
+        r = m.phase_reservation(base, 7_000_000, 8_000_000)
+        self.assertEqual(r, 8_000_000 - 7_000_000 - m.TAIL_RESERVE)
+        self.assertIsNone(m.phase_reservation(base, 8_000_000 - m.TAIL_RESERVE - base + 1, 8_000_000))
+        self.assertEqual(m.TAIL_RESERVE, 4 * 20_015 + 7 * 20_061)
 
 
 @unittest.skipUnless((F0 / 'local_smoke' / 'smoke.json').exists(), 'local F0 smoke not committed')
