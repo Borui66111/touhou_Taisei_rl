@@ -88,3 +88,43 @@ CP3 ≤ 1.5M), ≤ 2 worker runs, by 2026-12-13 18:00 SGT; hard stops enforced b
 116500 with child 48500: rollout 5,633 decisions (3 deaths; 4,382 hazard decisions), label of 4 states (2 hazard,
 2 uniform by `default_rng(8399)`): replay digests equal, x is 612-dim and its TTI block equals the rollout's at all 4,
 forks 3,848 frames; fresh-process fidelity 2/2 match. 19,112 decisions; not used by any criterion.
+
+## Data (as preregistered)
+
+- **Rollouts** (fan-out run 48308816840, `research/rsi/fanout/results/m83-rollouts-20261209/`, manifests checked):
+  42 episodes, 298,161 decisions; runners Intel Xeon Platinum 8370C (48500) / AMD EPYC 9V45 (48600) / AMD EPYC 7763
+  (48700). Eligible pools: train 183,092 (hazard 155,083), held-out 94,126 (hazard 80,797).
+- **Selection** `cp1/selection.json` (`default_rng(8300)`): 3,000 train (1,500 hazard + 1,500 uniform) + 600 held-out
+  (300 + 300); 48500 1,097 / 48600 1,296 / 48700 1,207 states.
+- **Labels** (fan-out run 48312764149, `results/m83-labels-20261209/`): 3,600 states × 18 hold-60 forks; every replay
+  digest equal; x[552:570] of the stored policy input = the rollout's at every state; **fidelity 20/20** fresh-process
+  matches. 3,563,851 decisions incl. fidelity; runners AMD EPYC 9V74 / Intel Xeon 6975P-C ×2.
+- `DATASET_CARD.json`: hit-within-30 pairs train 10,385 / 54,000 (2,426 of 3,000 states have one), held-out 2,116 /
+  10,800 (485 of 600); held-out laser-proximate states 62.
+
+## CP1 result — **FAIL (misses condition)** → M83 FALSIFIED per the preregistration (CP1 FAIL)
+
+`cp1/cp1.json` (`m83_hit_predictor.py recompute` → cp1_reproduced true), model `cp1/predictor.pt`, training log
+`cp1/train.json`. Training: early stop after 33 epochs (best slice loss 0.2258 at epoch 13; train BCE fell to 0.013
+while the slice loss rose → strong over-fitting at 2,700 fit states). Threshold on the slice: v1 false alarms F = 184 →
+τ = 0.5678 (slice: learned misses 330 vs v1 197 at equal false alarms 184).
+
+| held-out 600 × 18 = 10,800 pairs (2,116 true hits ≤ 30) | misses | false alarms |
+|---|---|---|
+| TSKILL3 v1 (first hit 1..30) | 434 | 399 |
+| learned (p > τ) | **837** (1.93× v1; needed ≤ 0.60× = 260.4) | 399 (1.00×; ≤ 1.10× = 438.9) |
+
+**Verdict: CP1 FAIL → H83 FALSIFIED** (brief: "FALSIFIED: CP1 FAIL"). No CP2 / CP3 episode was run (no closed-loop
+seed 117500–117515 and no dev seed played).
+**Report only:** ranking quality is higher for the learned head (AUC 0.935 vs v1's 0.905 using 1 − t/60 as v1's
+score), and it is reasonably calibrated (bins: mean p 0.01 → hit rate 0.02 … mean p 0.96 → 0.90), but at v1's
+false-alarm level it misses twice as many hits: v1's analytic first-hit rule is a sharp, nearly free feature at the
+30-frame operating point and the MLP, trained on 2,700 states, does not reproduce it. By state class (misses / false
+alarms, learned vs v1): laser-proximate 154 / 41 vs 96 / 72; not laser-proximate 683 / 358 vs 338 / 327; hazard-sampled
+452 / 233 vs 250 / 236; uniform-sampled 385 / 166 vs 184 / 163.
+**Fallback (brief, verbatim):** CP1 FAIL → the student's observation itself lacks the hazard information (next: richer
+observation, not briefed). Note for the supervisor (inferred, not tested): the higher AUC suggests the information is
+partly there and the limiter is data / inductive bias — e.g. a residual head on top of v1's rule (predict corrections
+to t), or ~10× more labelled states; any of these would need a new brief and preregistration.
+**Decisions M83:** checks 19,112 + rollouts 298,161 + labels incl. fidelity 3,563,851 = **3,881,124** of 9M (labels line
+≤ 6.0M); worker runs 1 of ≤ 2.
