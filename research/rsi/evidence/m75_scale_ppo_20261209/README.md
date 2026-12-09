@@ -266,3 +266,22 @@ index 48 and then index 49 (50,176): window at index 48 = phase 40 [704:] + 41�
 at 106144; torch seed 9,870,048 = 100 p + j + 5,000,000; reported difficulty [1]; Adam restored; the partial path
 committed checkpoint 49. 250,880 decisions charged. M75 total after attempt 1 + the check: 7,165,154 + 602,112 +
 250,880 = 8,018,146.
+
+## CP3 attempt 2 — training (run 3; lane A, supervisor Cycle 52)
+
+Spec `m75-cp3b-20261209` (bfab42e6) → fan-out run 48318051816, one lineage per job, `m75-train --from 47 --upto 107`.
+**Retrieval incident (infrastructure, disclosed; no data changed):** each job finished `resume-prep` + `cp3-train`
+with rc 0, but the workflow's "Commit outputs back" step failed ("cannot pull with rebase: You have unstaged
+changes": the driver also appends to tracked files of the evidence dir in the runner's checkout, which the step did
+not set aside). The outputs therefore existed only as the job's uploaded artifact, which this session's network
+cannot download. Fix (orchestration only): `.github/workflows/rsi-fanout-rescue.yml` — a push of a rescue spec
+(`research/rsi/fanout/rescue/*.json`) downloads the named artifact of the finished run on a GitHub runner, checks its
+`SHA256SUMS` and commits it unchanged to the results path the job would have used (rescue run 48369874071 for
+train-48500 / train-48600); the fan-out commit-back step now stashes other checkout changes before rebasing (a592c0b7).
+The rescued result dirs were then merged with `m75_fanout.py merge` (job manifest, rc 0, base sha256 of every
+changed evidence file checked; 740 files).
+
+| Lineage | Runner CPU (pinned math) | resume-prep (window 40–47) | trained | wall | decisions charged |
+|---|---|---|---|---|---|
+| 48500 | Intel Xeon 6975P-C | 200,704 | 48 → 107 complete | 3.62 h | 1,505,280 |
+| 48600 | Intel Xeon 6975P-C | 200,704 | 48 → 107 complete | 3.65 h | 1,505,280 |
