@@ -174,3 +174,32 @@ reference per index (CP1 chains), Bombs, fatal outward.
 committed CP1 episode; Stage 3 Easy 119200 — first 10,000 decisions identical, the 20k run continued to 10,321
 decisions (game over, alive 10,121, not cleared). Difficulty [1] every step. Local build: library aa3129d0…
 (build_rebuilt_sim.sh + shared SDL3; validate_rebuilt_sim PASS), torch 2.9.1+cu128 CPU, Python 3.13.
+
+## CP2 result — **SUPPORTED** (final verdict H87, criteria unchanged from prereg T-20261128-263; ledger T-20261128-275 CP2, T-20261128-276 result)
+
+Fan-out run 48404732275 (spec `m87-cp2-20261210` @ 0729427b): 3 jobs, one per lineage, both arms per job — 48500 AMD
+EPYC 7763 (57.7 min), 48600 AMD EPYC 7763 (56.2 min), 48700 AMD EPYC 9V45 (36.6 min); pinned math env; 240 / 240
+episodes rc 0, **0 cut, 0 failed**; reported difficulty = configured on every step of every episode; manifests checked;
+`cp2/cp2.json` computed from `fanout/results/m87-cp2-20261210/` (`m87_shield_distill.py cp2-compute`), runners in
+`cp2/runners.json`.
+
+| lineage | CONTROL S3 20k mean | ARM S3 20k mean | ratio | Normal clears C / A (of 16) | ARM Easy |
+|---|---|---|---|---|---|
+| 48500 | 7,693.3 | 8,938.9 | 1.162 | 9 / 14 | 16 / 16 |
+| 48600 | 6,905.9 | 8,336.3 | 1.207 | 14 / 16 | 16 / 16 |
+| 48700 | 7,703.2 | 9,308.7 | 1.208 | 15 / 15 | 16 / 16 |
+| **arm** | **7,434.15** | **8,861.31** | **1.192** | **38 / 45** | **48 / 48** |
+
+Conditions: ARM S3 arm-mean 20k value ≥ 1.05 × CONTROL — 1.192 **PASS** (+13.5 % over the threshold); ARM Normal clears
+≥ CONTROL — 45 vs 38 **PASS**; ARM Easy ≥ 46 / 48 — 48 / 48 **PASS** → **SUPPORTED**. 3 / 3 lineages improve on Stage 3.
+**Report (no scoreboard claim):** Stage 3 Easy clears at 20k **0 / 48 in both arms** (every Stage 3 episode a game over:
+144 deaths each arm; so the 20k value equals the alive frames). **10k-truncated Stage 3 mean: ARM 8,558.98, CONTROL
+7,339.23** (M75 CP3's index-107 learned-only reference 8,396.15 — different agents, same dev seeds). Normal deaths
+ARM 48 vs CONTROL 74; ARM Easy deaths 19 (10 / 3 / 6). Fatal classes Stage 3: ARM bullet-only 119, both 6,
+laser-proximate 3, neither 16; CONTROL bullet-only 124, both 5, laser-proximate 2, neither 13. Bombs 0; fatal outward
+0. Mechanism (CP1 chains): ARM override rate on alive Stage 3 rollout decisions, mean of the first vs last 4 Stage 3
+indices 3.35 → 3.30 % / 3.45 → 3.12 % / 3.25 → 2.89 %, Stage 1 1.70 → 1.73 % / 1.88 → 1.60 % / 1.77 → 1.55 % (small
+decline on 2 / 3); rollout KL to the E28r reference (first vs last 4 indices) CONTROL 0.559 → 0.664 / 0.580 → 0.620 /
+0.580 → 0.614, ARM 0.661 → 0.652 / 0.624 → 0.798 / 0.646 → 0.827.
+**Decisions:** CP2 2,520,466 (824,606 + 834,273 + 861,587) ≤ the 3.15M CP2 line; **M87 total 8,998,274** (through CP1
+6,455,617 + identity check 22,191 + CP2) ≤ 9.65M hard stop (and ≤ the original 9M). Worker runs 2.
