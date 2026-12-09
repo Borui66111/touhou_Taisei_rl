@@ -30,9 +30,14 @@ reward preset v2.1 report-only, TSKILL3 v1 installed by m54._install) with movem
 none (NONE); report-only Stage 1 Normal (20k) on 115100-115107 both arms. PASS iff SHIELD arm-mean alive >=
 1.08 x NONE, >= 2/3 children improve, no child < 0.97 x, Bombs 0. Episode value = alive frames, a 10k truncation counts
 10,000 (m61.episode_value).
-CP3 (<= 2.6M): dev eval 42152-42167, SHIELD -- see the preregistration (not run without a passed CP2).
+CP3 (<= 2.6M): dev eval 42152-42167, SHIELD -- see the preregistration (not run without an unambiguous CP2 pass).
+Run 2 (supervisor Cycle 50, brief 2026-12-09-e, G6 rule 3): continued after the CP1 first miss, criteria unchanged; CP3
+split added by the supervisor (h* was chosen on states from dev seeds 42152-42159): SUPPORTED additionally needs the
+Stage 3 SHIELD arm mean on the untouched dev seeds 42160-42167 >= 1.00 x the M63 E28r arm mean on those 8 seeds
+(recomputed from M63's committed per-seed results: 20,879 / 3 = 6,959.667). Mechanism adds freeze / jitter
+(action-change rate, stay share) SHIELD vs NONE and overrides followed by a hit within 60 decisions (report only).
 
-Modes: cp1-episode / episode (native children); checks / cp1 / cp2 / recompute (orchestration).
+Modes: cp1-episode / episode (native children); checks / cp1 / cp2 / cp3 / recompute (orchestration).
 """
 from __future__ import annotations
 
@@ -77,6 +82,15 @@ S3_CAP, S1_CAP, EP_SLACK = 10_000, 20_000, 15
 CP2_RATIO, CP2_FLOOR, CP2_MIN_IMPROVED = Fraction(108, 100), Fraction(97, 100), 2
 CP1_HARD_STOP, CP2_HARD_STOP, CP3_BUDGET, M81_BUDGET = 400_000, 2_000_000, 2_600_000, 5_000_000
 M63_S16_ARM_MEAN = Fraction(6754979, 1000)    # brief: M63 S16 arm mean 6,754.979
+# ---- CP3 (run 2; written before any CP2 / CP3 episode of run 2)
+CP3_DEV = list(range(42152, 42168))            # dev seeds, final eval only (preregistered CP3)
+CP3_SPLIT = list(range(42160, 42168))          # supervisor split: untouched by CP1's h selection
+M63_SPLIT_ARM_MEAN = Fraction(20879, 3)        # M63 E28r arm mean on 42160-42167 (recomputed: m63_split_arm_mean())
+CP3_S3_RATIO = Fraction(108, 100)              # SUPPORTED: S3 arm mean >= 1.08 x M63 S16 = 7,295.37732
+CP3_EASY_MIN_CLEARS, CP3_EASY_MAX_DEATHS = 47, 24
+NORMAL_REF_CLEARS, NORMAL_REF_DEATHS = (29, 48), 94   # Stage 1 Normal report reference (brief)
+STAY = 0                                       # movement action 0 = stay
+HIT_WINDOW = 60
 UNAMBIGUOUS_REL = Fraction(2, 100)
 ME = [sys.executable, str(pathlib.Path(__file__).resolve())]
 read_gz, write_gz, sha256 = m57.read_gz, m57.write_gz, m57.sha256
@@ -228,11 +242,64 @@ def cp2_rule(values):
             'improved': improved, 'bombs': bombs}
 
 
+def trace_mechanism(trace, window=HIT_WINDOW):
+    """Report-only mechanism of one episode trace (rows [action, action_before_guard, override, pre_alive, post_alive,
+    pre_deaths]): alive decisions, action changes between consecutive alive decisions, stay share, fatal transitions
+    (pre alive -> post not alive), overrides followed by a fatal transition within `window` decisions."""
+    alive = [i for i, r in enumerate(trace) if r[3]]
+    changes = sum(1 for i, j in zip(alive, alive[1:]) if j == i + 1 and trace[j][0] != trace[i][0])
+    pairs = sum(1 for i, j in zip(alive, alive[1:]) if j == i + 1)
+    hits = [i for i, r in enumerate(trace) if r[3] and not r[4]]
+    ov = [i for i, r in enumerate(trace) if r[2]]
+    ov_hit = sum(1 for i in ov if any(i <= h < i + window for h in hits))
+    return {'alive_decisions': len(alive), 'action_changes': changes, 'alive_pairs': pairs,
+            'stay': sum(1 for i in alive if trace[i][0] == STAY), 'hits': len(hits), 'overrides': len(ov),
+            'overrides_then_hit_60': ov_hit}
+
+
+def m63_split_arm_mean(seeds=CP3_SPLIT):
+    """M63 E28r arm mean of the Stage 3 episode value on `seeds`, from M63's committed result.json per-seed rows."""
+    d = json.loads((M63_DIR / 'result.json').read_text())
+    means = []
+    for c in E28R:
+        ch = {r['seed']: (S3_CAP if r.get('truncated') else r['alive']) for r in d['candidates'][c]['eval_stage3']['per_seed']}
+        means.append(Fraction(sum(ch[s] for s in seeds), len(seeds)))
+    return sum(means) / len(means)
+
+
+def cp3_rule(s3, split, easy, cp2_arm_ratio):
+    """s3: {child: [16 dev values]}; split: {child: [8 values on 42160-42167]}; easy: {'clears', 'deaths', 'episodes'};
+    cp2_arm_ratio: CP2 SHIELD / NONE. SUPPORTED iff S3 arm mean >= 1.08 x 6,754.979 AND Easy clears >= 47/48 with deaths
+    <= 24 AND split arm mean >= 1.00 x M63 split arm mean (supervisor addendum). FALSIFIED iff CP2 or CP3 Stage 3 <
+    1.00x (CP2: SHIELD / NONE; CP3: vs M63 S16 arm mean). Else INDETERMINATE."""
+    arm = sum(Fraction(sum(v), len(v)) for v in s3.values()) / len(s3)
+    sp = sum(Fraction(sum(v), len(v)) for v in split.values()) / len(split)
+    c = {'s3_ratio': arm >= CP3_S3_RATIO * M63_S16_ARM_MEAN,
+         'easy_clears': easy['clears'] >= CP3_EASY_MIN_CLEARS, 'easy_deaths': easy['deaths'] <= CP3_EASY_MAX_DEATHS,
+         'split': sp >= M63_SPLIT_ARM_MEAN}
+    falsified = Fraction(cp2_arm_ratio) < 1 or arm < M63_S16_ARM_MEAN
+    verdict = 'SUPPORTED' if all(c.values()) and not falsified else ('FALSIFIED' if falsified else 'INDETERMINATE')
+    return {'conditions': c, 'verdict': verdict, 's3_arm_mean': arm, 's3_ratio_vs_m63': arm / M63_S16_ARM_MEAN,
+            'split_arm_mean': sp, 'split_ratio_vs_m63': sp / M63_SPLIT_ARM_MEAN, 'easy': easy,
+            'falsified_by': {'cp2': Fraction(cp2_arm_ratio) < 1, 'cp3_s3': arm < M63_S16_ARM_MEAN}}
+
+
 def prereg_id():
     if LEDGER.exists():
         for line in LEDGER.read_text().splitlines():
             e = json.loads(line)
             if e.get('kind') == 'experiment_plan' and PREREG_MARK in json.dumps(e) and TASK_ID in e.get('intervention', ''):
+                return e['event_id']
+    return None
+
+
+def addendum_id():
+    """The run-2 experiment_plan addendum (supervisor Cycle 50 continuation + CP3 split), parent = the prereg."""
+    if LEDGER.exists():
+        for line in LEDGER.read_text().splitlines():
+            e = json.loads(line)
+            if (e.get('kind') == 'experiment_plan' and 'M81 addendum' in e.get('intervention', '')
+                    and prereg_id() in e.get('parent_ids', [])):
                 return e['event_id']
     return None
 
@@ -307,12 +374,14 @@ def cmd_episode(a):
     _single_thread()
     m54._install()                                          # TSKILL3 v1 (the children's input schema)
     seed = int(a.seed)
-    if seed in SEALED or not BLOCK[0] <= seed <= BLOCK[1]:
-        sys.exit('M81 episodes: lane-B block 115000-115999 only')
+    if seed in SEALED:
+        sys.exit('sealed seed')
+    if not (BLOCK[0] <= seed <= BLOCK[1] or (getattr(a, 'cp3', False) and seed in CP3_DEV and a.arm == 'shield')):
+        sys.exit('M81 episodes: lane-B block 115000-115999 (dev seeds only as CP3 SHIELD episodes)')
     if a.cand not in E28R or sha256(a.model) != committed_sha(M63_DIR / 'SHA256SUMS', f'{a.cand}/model.pt'):
         sys.exit('model sha256 mismatch')
     cap = S3_CAP if a.stage == 3 else S1_CAP
-    diff = 1 if a.stage == 3 else 2
+    diff = int(a.difficulty) if getattr(a, 'difficulty', None) else (1 if a.stage == 3 else 2)
     cfg = EnvConfig(library_path=a.library, resource_path=a.resource_path, stage_id=a.stage, difficulty=diff,
                     practice=False, max_frames=cap, **REWARD_PRESETS['v2.1'])
     orig = torch_ppo.load_policy
@@ -595,7 +664,104 @@ def cp2_compute(out_dir):
     rule = cp2_rule(vals)
     bud = json.loads((out / 'budget.json').read_text()) if (out / 'budget.json').exists() else {'charged': {}}
     return {'rule': rule, 'verdict': 'PASS' if rule['pass'] else 'FAIL', 'values': vals, 'normal_report': normal,
-            'mechanism': mech, 'decisions': sum(bud['charged'].values())}
+            'mechanism': mech,
+            'mechanism_run2': mechanism_report({(f's{st}', c, arm): [out / f's{st}' / c / arm / str(x) for x in seeds]
+                                                for st, seeds in ((3, CP2_S3), (1, CP2_N)) for c in E28R
+                                                for arm in ('none', 'shield')}),
+            'decisions': sum(bud['charged'].values())}
+
+
+def mechanism_report(groups):
+    """Report-only (run 2): groups = {(stage_key, child, arm): [episode path prefixes]} -> per group sums of
+    trace_mechanism + M54 fatal classes, with action-change rate (consecutive alive decisions) and stay share."""
+    rep = {}
+    for (sk, c, arm), prefixes in groups.items():
+        tot, fat = {}, {}
+        for prefix in prefixes:
+            e, t = pathlib.Path(f'{prefix}.json'), pathlib.Path(f'{prefix}.trace.jsonl.gz')
+            if not e.exists() or not t.exists():
+                continue
+            for k, v in trace_mechanism(read_gz(t)).items():
+                tot[k] = tot.get(k, 0) + v
+            for k, v in (json.loads(e.read_text()).get('fatal') or {}).items():
+                if isinstance(v, int):
+                    fat[k] = fat.get(k, 0) + v
+        if tot:
+            tot['action_change_rate'] = round(tot['action_changes'] / max(1, tot['alive_pairs']), 4)
+            tot['stay_share'] = round(tot['stay'] / max(1, tot['alive_decisions']), 4)
+            tot['fatal_classes'] = fat
+            rep.setdefault(sk, {}).setdefault(c, {})[arm] = tot
+    return rep
+
+
+def cmd_cp3(a):
+    """CP3 dev eval, SHIELD(h*) only: Stage 3 Easy 10k + Stage 1 Easy 20k guard + Stage 1 Normal 20k report on dev
+    seeds 42152-42167, 3 E28r children. Fail closed unless CP2 passed unambiguously."""
+    root = pathlib.Path(a.out_dir)
+    cp2 = cp2_compute(a.out_dir)
+    if cp2.get('verdict') != 'PASS' or not cp2['rule'].get('unambiguous_pass'):
+        sys.exit('CP3 needs an unambiguous CP2 pass')
+    h = int(json.loads((root / 'cp1' / 'cp1.json').read_text())['h_star'])
+    out = root / 'cp3'
+    out.mkdir(parents=True, exist_ok=True)
+    bud = Budget(out / 'budget.json', CP3_BUDGET)
+    jobs = [(stage, diff, c, s) for stage, diff in ((3, 1), (1, 1), (1, 2)) for c in E28R for s in CP3_DEV]
+
+    def job(stage, diff, c, s):
+        key = f's{stage}d{diff}_{c}_{s}'
+        prefix = out / f's{stage}d{diff}' / c / 'shield' / str(s)
+        if pathlib.Path(f'{prefix}.json').exists():
+            return
+        worst = (S3_CAP if stage == 3 else S1_CAP) + EP_SLACK
+        if not bud.reserve(key, worst):
+            raise RuntimeError('CP3 hard stop')
+        prefix.parent.mkdir(parents=True, exist_ok=True)
+        rc, wall = _run(ME + ['episode', *_lib(a), '--cand', c, '--model', str(M63_DIR / c / 'model.pt'),
+                              '--stage', str(stage), '--difficulty', str(diff), '--seed', str(s), '--arm', 'shield',
+                              '--h', str(h), '--cp3', '--out-prefix', str(prefix)], f'{prefix}.log')
+        used = json.loads(pathlib.Path(f'{prefix}.json').read_text())['decisions'] if rc == 0 else worst
+        bud.settle(key, used, {'job': key, 'rc': rc, 'wall_s': wall})
+        if rc != 0:
+            raise RuntimeError(f'{key} rc {rc}')
+        pathlib.Path(f'{prefix}.log').unlink(missing_ok=True)
+    errs = pool_run([lambda j=j: job(*j) for j in jobs], a.nproc)
+    res = cp3_compute(a.out_dir)
+    res['errors'] = errs
+    (out / 'cp3.json').write_text(json.dumps(res, indent=1, sort_keys=True, default=str) + '\n')
+    print(json.dumps({k: res[k] for k in ('verdict', 'decisions')}, default=str))
+    return 0
+
+
+def cp3_compute(out_dir):
+    out = pathlib.Path(out_dir) / 'cp3'
+
+    def ep(sd, c, s):
+        p = out / sd / c / 'shield' / f'{s}.json'
+        return json.loads(p.read_text()) if p.exists() else None
+    s3, split, easy, normal, bombs_total = {}, {}, {'clears': 0, 'deaths': 0, 'episodes': 0}, {}, 0
+    for c in E28R:
+        e3 = [ep('s3d1', c, s) for s in CP3_DEV]
+        ee = [ep('s1d1', c, s) for s in CP3_DEV]
+        en = [ep('s1d2', c, s) for s in CP3_DEV]
+        if any(e is None for e in e3 + ee + en):
+            return {'verdict': 'INCOMPLETE', 'decisions': None}
+        s3[c] = [episode_value(e['report']) for e in e3]
+        split[c] = [episode_value(e['report']) for e in e3 if e['seed'] in CP3_SPLIT]
+        easy['clears'] += sum(int(bool(e['report']['cleared'])) for e in ee)
+        easy['deaths'] += sum(int(e['report'].get('deaths', 0)) for e in ee)
+        easy['episodes'] += len(ee)
+        normal[c] = {'clears': sum(int(bool(e['report']['cleared'])) for e in en),
+                     'deaths': sum(int(e['report'].get('deaths', 0)) for e in en)}
+        bombs_total += sum(bombs(e['report']) for e in e3 + ee + en)
+    cp2 = cp2_compute(out_dir)
+    rule = cp3_rule(s3, split, easy, cp2['rule']['arm_ratio'])
+    bud = json.loads((out / 'budget.json').read_text()) if (out / 'budget.json').exists() else {'charged': {}}
+    return {'rule': rule, 'verdict': rule['verdict'], 'values_s3': s3, 'normal_report': normal,
+            'normal_reference': {'clears': NORMAL_REF_CLEARS, 'deaths': NORMAL_REF_DEATHS}, 'bombs': bombs_total,
+            'm63_split_arm_mean_recomputed': m63_split_arm_mean(),
+            'mechanism': mechanism_report({(sd, c, 'shield'): [out / sd / c / 'shield' / str(x) for x in CP3_DEV]
+                                           for sd in ('s3d1', 's1d1', 's1d2') for c in E28R}),
+            'decisions': sum(bud['charged'].values())}
 
 
 def main(argv=None):
@@ -611,7 +777,9 @@ def main(argv=None):
     s.add_argument('--stage', type=int, required=True)
     s.add_argument('--seed', type=int, required=True)
     s.add_argument('--h', type=int, default=15)
-    for name in ('cp1', 'cp2'):
+    s.add_argument('--difficulty', type=int, default=None)
+    s.add_argument('--cp3', action='store_true')
+    for name in ('cp1', 'cp2', 'cp3'):
         s = sub.add_parser(name)
         s.add_argument('--library', required=True)
         s.add_argument('--resource-path', required=True)
@@ -624,11 +792,16 @@ def main(argv=None):
         r = {'cp1': cp1_compute(a.out_dir)}
         if (pathlib.Path(a.out_dir) / 'cp2').exists():
             r['cp2'] = cp2_compute(a.out_dir)
+        if (pathlib.Path(a.out_dir) / 'cp3').exists():
+            r['cp3'] = cp3_compute(a.out_dir)
         print(json.dumps(r, default=str, indent=1))
         return 0
-    if a.mode in ('cp1', 'cp2') and prereg_id() is None:
+    if a.mode in ('cp1', 'cp2', 'cp3') and prereg_id() is None:
         sys.exit('M81 checkpoints need the M81 preregistration in the ledger')
-    return {'cp1-episode': cmd_cp1_episode, 'episode': cmd_episode, 'cp1': cmd_cp1, 'cp2': cmd_cp2}[a.mode](a)
+    if a.mode in ('cp2', 'cp3') and addendum_id() is None:
+        sys.exit('M81 run 2 needs the Cycle 50 experiment_plan addendum in the ledger')
+    return {'cp1-episode': cmd_cp1_episode, 'episode': cmd_episode, 'cp1': cmd_cp1, 'cp2': cmd_cp2,
+            'cp3': cmd_cp3}[a.mode](a)
 
 
 if __name__ == '__main__':

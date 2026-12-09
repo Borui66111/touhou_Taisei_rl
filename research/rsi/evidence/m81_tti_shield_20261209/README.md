@@ -109,3 +109,30 @@ cap with 0 deaths where NONE died 3 times — the closed loop acts at every deci
 **Fallback (preregistered):** CP1 FAIL → TSKILL3 predictions are not reliable enough to act on; next = learned
 hit-predictor head trained on fork labels (not briefed). CP2 / CP3 not run.
 Decisions: checks 39,552 + CP1 162,722 = **202,274** of M81's 5M (CP1 line 0.4M).
+
+## Run 2 addendum — continued under G6 rule 3 by the supervisor (Cycle 50); criteria unchanged; CP3 split added
+
+Written before any CP2 or CP3 episode (brief `claude/taisei-rsi-worker-brief-20261209-e.md`, supervisor T-20261128-250;
+ledger: one `experiment_plan` addendum event, parent T-20261128-246, required by the driver before `cp2` / `cp3` run).
+
+- **Continuation:** "continued under G6 rule 3 by the supervisor (Cycle 50); criteria unchanged; CP3 split added". The
+  CP1 first miss stands as recorded (T-20261128-247). CP2 and CP3 rules, seeds, h* = 30 and budgets are exactly the
+  preregistered ones above (CP2 ≤ 2.0M hard stop; CP3 ≤ 2.6M; M81 ≤ 5M, 0.20M used).
+- **CP3 split (supervisor, because h* was chosen on states from dev seeds 42152–42159):** SUPPORTED additionally needs
+  the Stage 3 SHIELD arm mean on the 8 untouched dev seeds **42160–42167** ≥ 1.00 × the M63 E28r arm mean on those
+  same 8 seeds. Recomputed now from M63's committed per-seed results (`m63_e28r_replicate_20261203/result.json`,
+  candidates → eval_stage3 → per_seed, episode value = alive frames, 10k truncation = 10,000; `m81_tti_shield.m63_split_arm_mean()`):
+  48500 [9470, 9321, 7498, 9037, 9610, 5313, 4099, 9041] → 7,923.625; 48600 [5555, 5300, 5294, 8933, 6801, 9047, 5550,
+  5281] → 6,470.125; 48700 [5306, 7068, 5306, 4105, 5440, 7064, 8792, 8801] → 6,485.25; **arm mean 20,879 / 3 =
+  6,959.667** (threshold, ≥). (Same file gives the S16 arm mean 6,754.979 used by the CP3 S3 condition.)
+- **CP3 verdict (complete):** SUPPORTED iff CP3 Stage 3 SHIELD arm mean (dev 42152–42167) ≥ 1.08 × 6,754.979 =
+  7,295.377 AND Stage 1 Easy 20k clears ≥ 47/48 with deaths ≤ 24 AND the split arm mean (42160–42167) ≥ 6,959.667 (and
+  not FALSIFIED). FALSIFIED iff CP2 SHIELD/NONE < 1.00 or CP3 Stage 3 arm mean < 6,754.979. Else INDETERMINATE.
+  Stage 1 Normal 20k on the same dev seeds = report vs 29/48, ΣD 94. CP3 runs only after an unambiguous CP2 pass
+  (fail closed in `cmd_cp3`); dev-seed episodes are allowed only as CP3 SHIELD episodes (`episode --cp3`).
+- **Mechanism additions (report only):** freeze / jitter = action-change rate over consecutive alive decisions and
+  stay (action 0) share, SHIELD vs NONE; overrides followed by a fatal transition within 60 decisions; hits by M54
+  fatal class (`trace_mechanism`, `mechanism_report`).
+- **Code added (orchestration / report only; the shield, the episode harness and the CP2 rule are unchanged):**
+  `cmd_cp3` / `cp3_compute` / `cp3_rule`, `m63_split_arm_mean`, `trace_mechanism` / `mechanism_report`, `addendum_id`,
+  `episode --difficulty / --cp3`; tests `Run2Addendum` (3).

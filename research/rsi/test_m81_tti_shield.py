@@ -172,5 +172,43 @@ class Cp2Rules(unittest.TestCase):
             self.assertFalse(104000 <= s <= 109999)                # lane A's block
 
 
+class Run2Addendum(unittest.TestCase):
+    """M81 run 2 (supervisor Cycle 50): CP3 split, CP3 rule, report-only mechanism."""
+
+    def test_split_constant_matches_m63(self):
+        self.assertEqual(m.m63_split_arm_mean(), m.M63_SPLIT_ARM_MEAN)
+        self.assertEqual(m.CP3_SPLIT, list(range(42160, 42168)))
+        self.assertTrue(set(m.CP3_SPLIT) <= set(m.CP3_DEV))
+        self.assertFalse(set(m.CP3_SPLIT) & set(m.DEV_SEEDS_M59))
+
+    def test_cp3_rule(self):
+        good = {c: [7400] * 16 for c in m.E28R}
+        split = {c: [7000] * 8 for c in m.E28R}
+        easy = {'clears': 47, 'deaths': 24, 'episodes': 48}
+        self.assertEqual(m.cp3_rule(good, split, easy, Fraction(11, 10))['verdict'], 'SUPPORTED')
+        low_split = {c: [6959] * 8 for c in m.E28R}
+        self.assertEqual(m.cp3_rule(good, low_split, easy, Fraction(11, 10))['verdict'], 'INDETERMINATE')
+        self.assertEqual(m.cp3_rule(good, split, dict(easy, clears=46), Fraction(11, 10))['verdict'], 'INDETERMINATE')
+        self.assertEqual(m.cp3_rule(good, split, easy, Fraction(99, 100))['verdict'], 'FALSIFIED')
+        bad = {c: [6754] * 16 for c in m.E28R}
+        self.assertEqual(m.cp3_rule(bad, split, easy, Fraction(11, 10))['verdict'], 'FALSIFIED')
+        edge = {c: [7295] * 16 for c in m.E28R}        # 7,295 < 7,295.377
+        self.assertFalse(m.cp3_rule(edge, split, easy, Fraction(11, 10))['conditions']['s3_ratio'])
+
+    def test_trace_mechanism(self):
+        # rows [action, before_guard, override, pre_alive, post_alive, pre_deaths]
+        tr = [[0, 0, 0, 1, 1, 0], [3, 3, 0, 1, 1, 0], [4, 2, 1, 1, 1, 0], [4, 4, 0, 1, 0, 0], [0, 0, 0, 0, 0, 1],
+              [0, 0, 0, 1, 1, 1]]
+        r = m.trace_mechanism(tr)
+        self.assertEqual(r['alive_decisions'], 5)
+        self.assertEqual(r['alive_pairs'], 3)
+        self.assertEqual(r['action_changes'], 2)
+        self.assertEqual(r['stay'], 2)
+        self.assertEqual(r['hits'], 1)
+        self.assertEqual(r['overrides'], 1)
+        self.assertEqual(r['overrides_then_hit_60'], 1)
+        self.assertEqual(m.trace_mechanism(tr, window=1)['overrides_then_hit_60'], 0)
+
+
 if __name__ == '__main__':
     unittest.main()
