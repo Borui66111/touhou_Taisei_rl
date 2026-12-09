@@ -173,3 +173,46 @@ Checked in this session against the arrays the training processes stored (`resum
 **byte-identical** for both. The driver's sha256 therefore differs from the preregistered `afda99a5…` only by this
 additive mode (diff: the `--source` argument and its branch in `cmd_restore`).
 
+
+## Run 2 (lane A, supervisor Cycle 49 dispatch, 2026-12-09 17:52 SGT): resume + CP2
+
+**Resume (orchestration only; commit 8b026476, no criterion / threshold / seed block / recipe constant touched).**
+`m75_scale_ppo.py resume-prep --cp 2` rebuilt each lineage's work dir from the committed CP1 files: index-23 model +
+Adam + state (`cp1_model_phase23.pt` / `cp1_state_phase23.json`, sha256 checked), `phase<i>.Y.npy` for indices 0–23
+from the committed labels (M68 CONTROL for 0–5, this task for 6–23; the phase child reads only their lengths outside
+the FIFO window), and X / M / Y of the FIFO-window indices **16–23** (200,704 states; the window at the start of index
+24 = phase 16 [704:] + 17–23 = 200,000, no M54 part) by digest-checked replay of the committed steps logs
+(`restore --source m75`): 3 × 8 phases, **0 digest mismatches**, 602,112 decisions (`cp2/resume_prep.json`,
+`cp2/resume_budget.json`). Cross-check: 48500 indices 22 / 23 features / masks / labels sha256 = the committed
+`resume_check/` values (fresh simulator build this session, library `8c10fece…`, validate_rebuilt_sim PASS).
+The window replay is charged to the CP2 line (prereg budget text) but held to its own hard stop (`RESUME_HARD_STOP`
+650,000), because the CP2 hard stop 2,800,000 is written as train + val; the segment's start check now reads
+`state_phase23.json` directly (a resumed work dir holds only the last state). Driver sha256 during CP2 `8246ca6a…`
+(`cp2/run_meta.json`).
+
+## CP2 result: **PASS** (unambiguous)
+
+Indices 24–47 trained on all 3 lineages (24 PPO phases each; 48 beyond the E28r children = 4 × E28r's PPO budget),
+then ARM (index-47 models) on V. Decisions **2,415,198** (training 1,806,336 + val 608,862; hard stop 2,800,000) +
+window replay 602,112. 72/72 training processes and 60/60 val episodes rc 0; Adam restored every phase; torch seeds
+100 p + j + 5,000,000 every index; difficulty as configured every phase and episode; rollout seeds continue in the
+blocks: 104061–104137, 105067–105150, 106063–106143.
+
+| model | S3 Easy mean S (8 seeds) | Normal clears | Easy-guard clears | val score | Bombs / fatal outward |
+|---|---|---|---|---|---|
+| ARM idx 47 48500 | 8,167.250 (9346, 9258, 7726, 7233, 9275, 5315, 9642, 7543) | 6/8 (14 deaths) | 4/4 (5 deaths) | 14,167.250 | 0 / 0 |
+| ARM idx 47 48600 | 6,919.875 (5340, 7070, 7575, 7624, 7541, 5151, 7540, 7518) | 7/8 (13 deaths) | 4/4 (3 deaths) | 13,919.875 | 0 / 0 |
+| ARM idx 47 48700 | 8,408.625 (9478, 8411, 8909, 3970, 8911, 9473, 8903, 9214) | 6/8 (10 deaths) | 4/4 (1 death) | 14,408.625 | 0 / 0 |
+
+**Conditions:** arm-mean val score **14,165.25** vs ≥ 1.05 × REF = 11,979.625 (ratio to REF 1.2416; margin
++18.24 %) and vs ≥ 0.97 × ARM at CP1 = 13,405.602 (margin **+5.67 %**); S3 vs 0.80 × REF floors 8,167.25 vs 5,989.0 /
+6,919.88 vs 5,741.1 / 8,408.62 vs 5,251.9 (no collapse; margins +36.4 % / +20.5 % / +60.1 %); Easy guard 12 vs ≥ 10
+(+2); Bombs 0, fatal outward 0 → **every condition clears by > 2 % / ≥ 1 count → unambiguous pass** (session rule:
+continue into CP3).
+
+**Mechanism check (report only):** vs CP1 the arm-mean val score rose 13,820.2 → 14,165.3 (+2.5 %): Normal clears
+17 → 19 of 24 (REF 13) and Stage 3 mean S 8,153.5 → 7,831.9 (48500 7,589 → 8,167, 48600 8,112 → 6,920, 48700 8,759 →
+8,409; vs REF 1.09 / 0.96 / 1.28 ×). So the CP1 → CP2 gain is Normal clears; Stage 3 on V is flat-to-down (one
+lineage, 48600, now below its REF on S3). Rollout KL to REF keeps growing (S3 ≈ 0.22–0.49, Normal ≈ 0.55–0.86 per
+index) while the rollout-action = teacher-label share stays ≈ 0.58–0.69 (S3) / 0.50–0.57 (Normal) — no drift away
+from the anchor. Per-index values in `cp2/cp2.json` → `training.<cand>.report_only`.
