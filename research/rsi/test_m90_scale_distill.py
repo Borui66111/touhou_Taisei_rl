@@ -124,5 +124,33 @@ class Wiring(unittest.TestCase):
             m.cmd_phase(['phase', '--arm', 'ctrl', '--phase', '72'])
 
 
+class CP2Gates(unittest.TestCase):
+    def test_episode_order_and_blocks(self):
+        eps = m.cp2_episodes()
+        self.assertEqual(len(eps), 80)
+        self.assertEqual([e[0] for e in eps[-16:]], ['combo'] * 16)          # report-only episodes last
+        self.assertEqual(len(m.cp2_episodes(combo=False)), 64)
+        self.assertTrue(all(s in m.DEV_SEEDS for _, _, s in eps))
+        self.assertEqual(m.DEV_SEEDS, list(range(42152, 42168)))
+        self.assertEqual(m.DEV_BLOCKS, {'arm': ('s3e', 's1n', 's1e'), 'm75': ('s3e',)})
+
+    def test_budget(self):
+        self.assertLessEqual(3 * m.CP2_JOB_HARD_STOP, m.CP2_HARD_STOP)
+        self.assertLessEqual(m.CP1_HARD_STOP + m.CP2_HARD_STOP + 210_000, m.TOTAL_HARD_STOP)
+
+    def test_dev_children_refuse_without_cp1(self):
+        if m.cp1_unambiguous_id() is None:
+            with self.assertRaises(SystemExit):
+                m.cmd_dev_episode(['dev-episode', '--seed', '42152'])
+            with self.assertRaises(SystemExit):
+                m.cmd_combo_episode(['combo-episode', '--library', 'x', '--resource-path', 'y', '--parent', '48500',
+                                     '--seed', '42152', '--out-prefix', 'z'])
+
+    def test_identity_refuses_dev(self):
+        with self.assertRaises(SystemExit):
+            m.cmd_dev_identity_child(['dev-identity', '--block', 's3e', '--seed', '42152', '--arm', 'm75',
+                                      '--parent', '48500'])
+
+
 if __name__ == '__main__':
     unittest.main()

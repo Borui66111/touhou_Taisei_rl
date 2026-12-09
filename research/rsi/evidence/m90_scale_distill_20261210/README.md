@@ -104,3 +104,25 @@ jobs ≤ 6 h (runner wall limit 4.9 h, timeout 330 min).
 - Smoke (index 72, Stage 3, 1,024 decisions on the M61 smoke block, seed 47900) of the M90 phase child from the
   restored state: shield consistency OK (executed = step move 1,024/1,024; label = shield action on all 3 overrides),
   1,024 decisions logged. Local CPU Intel, unpinned math (smoke only).
+
+## CP2 code (committed after the preregistration, before any dev episode; no criterion, threshold, seed block or recipe constant changed)
+
+- `dev-episode` = M87 CP2's dev child (`m87.cmd_dev_episode`, unchanged: M75's validation child, deterministic argmax,
+  mask on, skills NONE, M56 difficulty observer, every cap 20,000) with its gates rebound: arms `arm` (M90 index-107:
+  S3 Easy / S1 Normal / S1 Easy) and `m75` (M75 index-107 NONE: S3 Easy); model gate `dev_model` (M90: file = committed
+  state = runner manifest; M75: file = `cp3_state_phase107.json`); it refuses to run unless the ledger holds the M90
+  preregistration **and** an M90 CP1 measurement event with status succeeded and `cp1_unambiguous` true; dev seeds
+  42152–42167 only.
+- `combo-episode` (report only) = M85's COMBO harness (`m85.cmd_episode` unchanged: torch_ppo.evaluate +
+  `m81.ShieldGuard` h* = 30, `tti_shield.py` pinned) with its model gate rebound to M90's committed index-107 model
+  and its seed gate to the dev seeds (same CP1 gate).
+- `m90-cp2` runner entry: one job per lineage, 80 episodes (ARM S3, M75 S3, ARM Normal, ARM Easy, then COMBO last),
+  worst case 20,015 reserved per episode, per-job hard stop 1,166,000 (≤ 3.5M / 3); COMBO episodes are cut first
+  (`--no-combo` if the projected task total would pass 7.0M).
+- `cp2-compute`: manifests checked; CP2 rule as preregistered (`cp2_rule`); report: S3 clears, 20k / 10k-truncated /
+  plain-10k means per arm, deaths by class, COMBO-90 clears + 20k mean + override rate, M87 ARM-71 dev numbers,
+  override-rate trend and Stage 3 training-segment cap share over indices 72–107.
+- **Pipeline identity check (`cp2/identity/identity.json`, PASS; 15,934 decisions, no dev seed):** the dev child with
+  exactly this rebinding, on M75-107 (48500) and two of M75's committed index-107 V episodes (only the seed gate
+  rebound to that seed): S1 Easy 107200 (20k) and S3 Easy 107000 (game over before 10k) — reports (frames, alive,
+  deaths, cleared, digest) and every action identical.
