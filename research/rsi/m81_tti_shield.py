@@ -694,18 +694,8 @@ def mechanism_report(groups):
     return rep
 
 
-def cmd_cp3(a):
-    """CP3 dev eval, SHIELD(h*) only: Stage 3 Easy 10k + Stage 1 Easy 20k guard + Stage 1 Normal 20k report on dev
-    seeds 42152-42167, 3 E28r children. Fail closed unless CP2 passed unambiguously."""
-    root = pathlib.Path(a.out_dir)
-    cp2 = cp2_compute(a.out_dir)
-    if cp2.get('verdict') != 'PASS' or not cp2['rule'].get('unambiguous_pass'):
-        sys.exit('CP3 needs an unambiguous CP2 pass')
-    h = int(json.loads((root / 'cp1' / 'cp1.json').read_text())['h_star'])
-    out = root / 'cp3'
-    out.mkdir(parents=True, exist_ok=True)
-    bud = Budget(out / 'budget.json', CP3_BUDGET)
-    jobs = [(stage, diff, c, s) for stage, diff in ((3, 1), (1, 1), (1, 2)) for c in E28R for s in CP3_DEV]
+def _cp3_jobs(a, out, bud, h, cands):
+    jobs = [(stage, diff, c, s) for stage, diff in ((3, 1), (1, 1), (1, 2)) for c in cands for s in CP3_DEV]
 
     def job(stage, diff, c, s):
         key = f's{stage}d{diff}_{c}_{s}'
@@ -724,9 +714,71 @@ def cmd_cp3(a):
         if rc != 0:
             raise RuntimeError(f'{key} rc {rc}')
         pathlib.Path(f'{prefix}.log').unlink(missing_ok=True)
-    errs = pool_run([lambda j=j: job(*j) for j in jobs], a.nproc)
+    return pool_run([lambda j=j: job(*j) for j in jobs], a.nproc)
+
+
+def _cp3_gate():
+    cp2 = cp2_compute(OUT_DIR)
+    if cp2.get('verdict') != 'PASS' or not cp2['rule'].get('unambiguous_pass'):
+        sys.exit('CP3 needs an unambiguous CP2 pass')
+    return int(json.loads((OUT_DIR / 'cp1' / 'cp1.json').read_text())['h_star'])
+
+
+def cmd_cp3(a):
+    """CP3 dev eval, SHIELD(h*) only: Stage 3 Easy 10k + Stage 1 Easy 20k guard + Stage 1 Normal 20k report on dev
+    seeds 42152-42167, 3 E28r children. Fail closed unless CP2 passed unambiguously."""
+    h = _cp3_gate()
+    out = pathlib.Path(a.out_dir) / 'cp3'
+    out.mkdir(parents=True, exist_ok=True)
+    errs = _cp3_jobs(a, out, Budget(out / 'budget.json', CP3_BUDGET), h, E28R)
     res = cp3_compute(a.out_dir)
     res['errors'] = errs
+    (out / 'cp3.json').write_text(json.dumps(res, indent=1, sort_keys=True, default=str) + '\n')
+    print(json.dumps({k: res[k] for k in ('verdict', 'decisions')}, default=str))
+    return 0
+
+
+CP3_JOB = 'm81-cp3-20261209'
+
+
+def cmd_runner_cp3(a):
+    """Runner entry (fan-out, run_job.py): one child's 48 CP3 SHIELD episodes (same episode code); budget = a third of
+    the CP3 line; CPU vendor recorded by run_job.py."""
+    h = _cp3_gate()
+    out = pathlib.Path(a.out_dir) / 'cp3'
+    out.mkdir(parents=True, exist_ok=True)
+    errs = _cp3_jobs(a, out, Budget(out / f'budget_{a.cand}.json', CP3_BUDGET // 3), h, [a.cand])
+    (pathlib.Path(a.out_dir) / 'cp3_summary.json').write_text(json.dumps({'cand': a.cand, 'errors': errs}) + '\n')
+    return 1 if errs else 0
+
+
+def cmd_cp3_collect(a):
+    """Copy the committed runner CP3 outputs (manifests checked) into the evidence dir and compute CP3."""
+    import shutil
+    res_root = pathlib.Path(a.results_dir) / CP3_JOB
+    out = pathlib.Path(a.out_dir) / 'cp3'
+    charged, jobs, runners = {}, [], {}
+    for d in sorted(res_root.iterdir()):
+        for line in (d / 'SHA256SUMS').read_text().splitlines():
+            hsh, _, rel = line.partition('  ')
+            if sha256(d / rel) != hsh:
+                sys.exit(f'manifest mismatch {d}/{rel}')
+        src = d / 'cp3'
+        for f in src.rglob('*'):
+            if f.is_file() and not f.name.startswith('budget_'):
+                dst = out / f.relative_to(src)
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(f, dst)
+        for b in src.glob('budget_*.json'):
+            m = json.loads(b.read_text())
+            charged.update(m['charged'])
+            jobs += m['jobs']
+        rj = json.loads((d / 'runner_job.json').read_text())
+        runners[d.name] = {'cpu': rj['cpu']['model_name'], 'run': rj['run'].get('GITHUB_RUN_ID'), 'rc': rj['rc']}
+    (out / 'budget.json').write_text(json.dumps({'charged': charged, 'jobs': jobs, 'runners': runners}, indent=1,
+                                                sort_keys=True) + '\n')
+    res = cp3_compute(a.out_dir)
+    res['runners'] = runners
     (out / 'cp3.json').write_text(json.dumps(res, indent=1, sort_keys=True, default=str) + '\n')
     print(json.dumps({k: res[k] for k in ('verdict', 'decisions')}, default=str))
     return 0
@@ -779,6 +831,14 @@ def main(argv=None):
     s.add_argument('--h', type=int, default=15)
     s.add_argument('--difficulty', type=int, default=None)
     s.add_argument('--cp3', action='store_true')
+    s = sub.add_parser('m81-cp3')
+    for k in ('library', 'resource-path', 'nothreads-shim', 'out-dir', 'work-dir', 'cand'):
+        s.add_argument(f'--{k}', required=True)
+    s.add_argument('--nproc', type=int, default=os.cpu_count() or 2)
+    s.add_argument('--label-procs', type=int, default=1)
+    s = sub.add_parser('cp3-collect')
+    s.add_argument('--out-dir', default=str(OUT_DIR))
+    s.add_argument('--results-dir', default=str(HERE / 'fanout' / 'results'))
     for name in ('cp1', 'cp2', 'cp3'):
         s = sub.add_parser(name)
         s.add_argument('--library', required=True)
@@ -796,12 +856,13 @@ def main(argv=None):
             r['cp3'] = cp3_compute(a.out_dir)
         print(json.dumps(r, default=str, indent=1))
         return 0
-    if a.mode in ('cp1', 'cp2', 'cp3') and prereg_id() is None:
+    if a.mode in ('cp1', 'cp2', 'cp3', 'm81-cp3') and prereg_id() is None:
         sys.exit('M81 checkpoints need the M81 preregistration in the ledger')
-    if a.mode in ('cp2', 'cp3') and addendum_id() is None:
+    if a.mode in ('cp2', 'cp3', 'm81-cp3') and addendum_id() is None:
         sys.exit('M81 run 2 needs the Cycle 50 experiment_plan addendum in the ledger')
     return {'cp1-episode': cmd_cp1_episode, 'episode': cmd_episode, 'cp1': cmd_cp1, 'cp2': cmd_cp2,
-            'cp3': cmd_cp3}[a.mode](a)
+            'cp3': cmd_cp3,
+            'm81-cp3': cmd_runner_cp3, 'cp3-collect': cmd_cp3_collect}[a.mode](a)
 
 
 if __name__ == '__main__':

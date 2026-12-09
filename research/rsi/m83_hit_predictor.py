@@ -1099,6 +1099,56 @@ def cp3_compute(out_dir):
             'decisions': sum(bud['charged'].values())}
 
 
+def card_compute(out_dir, results=RESULTS):
+    """DATASET_CARD (strategy section 6) for the M83 labelled dataset."""
+    sel = json.loads((pathlib.Path(out_dir) / 'cp1' / 'selection.json').read_text())
+    lab = load_labels(results)
+    fid, runners, label_dec = [], {}, 0
+    for c in E28R:
+        d = label_dir(c, results)
+        sm = json.loads((d / 'labels_summary.json').read_text())
+        fid += sm['fidelity']
+        label_dec += sm['decisions']
+        rj = json.loads((d / 'runner_job.json').read_text())
+        rr = json.loads((rollout_dir(c, results) / 'runner_job.json').read_text())
+        runners[c] = {'labels_cpu': rj['cpu']['model_name'], 'labels_run': rj['run'].get('GITHUB_RUN_ID'),
+                      'rollouts_cpu': rr['cpu']['model_name'], 'rollouts_run': rr['run'].get('GITHUB_RUN_ID')}
+    split = {}
+    for name in ('train', 'held'):
+        rows = [lab[(c, s, k)] for c, s, k, _ in sel[name]]
+        T = [[true_hit(t) for t in r['true']] for r in rows]
+        V = [[v1_hit(t) for t in r['tti']] for r in rows]
+        split[name] = {'states': len(rows), 'pairs': len(rows) * N_ACT,
+                       'true_hit30_pairs': sum(map(sum, T)), 'true_hit60_pairs': sum(1 for r in rows for t in r['true'] if t is not None),
+                       'states_with_any_hit30': sum(1 for t in T if any(t)), 'v1_hit30_pairs': sum(map(sum, V)),
+                       'v1_vs_true': confusion(flat(V), flat(T)),
+                       'per_action_hit30': [sum(t[q] for t in T) for q in range(N_ACT)],
+                       'laser_proximate_states': sum(1 for r in rows if r['laser_px'] is not None and r['laser_px'] <= PROXIMITY_PX),
+                       'hazard_sampled': sum(1 for e in sel[name] if e[3] == 'hazard')}
+    return {'dataset': 'M83 hit-predictor states (E28r children, Stage 3 Easy 10k)', 'task': TASK_ID,
+            'features': '612-float policy input (torch_ppo.skill_features with TSKILL3 v1), float32 bytes (base64) per state',
+            'label': "per action first-hit frame under hold-60 (M77 hold_continuation via oracle_lookahead.fork_lookahead, alive_drop); target hit within 30",
+            'sampling': 'default_rng(8300): 1,500 train hazard + 1,500 train uniform + 300 held hazard + 300 held uniform (eligible = alive, not invulnerable, k > 0)',
+            'game_seeds': {'train': sorted(s for c in E28R for s in TRAIN[c]), 'held_out': sorted(s for c in E28R for s in HELD[c]),
+                           'dev_eval_used': [], 'sealed_used': []},
+            'pools': sel['pools'], 'splits': split,
+            'fidelity': {'states': len(fid), 'matches': sum(1 for f in fid if f['match']), 'rows': fid},
+            'runners': runners, 'decisions': {'rollouts': sel['rollout_decisions'], 'labels_incl_fidelity': label_dec},
+            'known_defects': ['Hold-60 ground truth: the action is held for the whole horizon (no reaction); "safe" means safe under holding.',
+                              'Selection over-represents hazard states (half of the sample by design).',
+                              'Rollouts include the policy forward on runner CPUs (per-vendor numerics); labels re-simulate the committed actions.',
+                              'The "M54 fatal class" is reported via the per-state laser-proximity proxy.']}
+
+
+def cmd_card(a):
+    res = card_compute(a.out_dir, a.results_dir)
+    (pathlib.Path(a.out_dir) / 'DATASET_CARD.json').write_text(json.dumps(res, indent=1, sort_keys=True) + '\n')
+    print(json.dumps({'fidelity': [res['fidelity']['matches'], res['fidelity']['states']],
+                      'splits': {k: {q: v[q] for q in ('true_hit30_pairs', 'v1_vs_true')} for k, v in res['splits'].items()},
+                      'decisions': res['decisions']}))
+    return 0 if res['fidelity']['matches'] == res['fidelity']['states'] == N_FIDELITY else 1
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='mode', required=True)
@@ -1124,7 +1174,7 @@ def main(argv=None):
         s.add_argument('--nproc', type=int, default=os.cpu_count() or 2)
         s.add_argument('--label-procs', type=int, default=os.cpu_count() or 2)
         s.add_argument('--cand', default=None)
-    for name in ('select', 'train', 'cp1'):
+    for name in ('select', 'train', 'cp1', 'card'):
         s = sub.add_parser(name)
         s.add_argument('--out-dir', default=str(OUT_DIR))
         s.add_argument('--results-dir', default=str(RESULTS))
@@ -1151,7 +1201,7 @@ def main(argv=None):
         a.cand = a.cand or cand.get(pathlib.Path(a.out_dir).name)
         if a.cand not in E28R:
             sys.exit('unknown child')
-    if a.mode in ('cp2', 'cp3', 'm83-rollouts', 'm83-labels', 'select', 'train', 'cp1') and not preregistered():
+    if a.mode in ('cp2', 'cp3', 'm83-rollouts', 'm83-labels', 'select', 'train', 'cp1', 'card') and not preregistered():
         sys.exit('needs the M83 preregistration')
     if a.mode == 'recompute':
         out = pathlib.Path(a.out_dir) / 'cp1'
@@ -1162,7 +1212,7 @@ def main(argv=None):
         return 0
     return {'rollout': cmd_rollout, 'label': cmd_label, 'fresh': cmd_fresh, 'm83-rollouts': cmd_runner_rollouts,
             'm83-labels': cmd_runner_labels, 'checks': cmd_checks, 'select': cmd_select, 'train': cmd_train,
-            'cp1': cmd_cp1, 'episode': cmd_episode, 'cp2': cmd_cp2, 'cp3': cmd_cp3}[a.mode](a)
+            'cp1': cmd_cp1, 'card': cmd_card, 'episode': cmd_episode, 'cp2': cmd_cp2, 'cp3': cmd_cp3}[a.mode](a)
 
 
 if __name__ == '__main__':
