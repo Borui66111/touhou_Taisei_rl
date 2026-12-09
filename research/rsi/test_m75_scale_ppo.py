@@ -156,5 +156,21 @@ class Final(unittest.TestCase):
         self.assertEqual(m.verdict_h75('SUPPORTED', 'SUPPORTED', True, complete=False), 'INDETERMINATE')
 
 
+class Resume(unittest.TestCase):
+    def test_window_indices(self):
+        sizes = [50_176] + [25_088] * 23                   # indices 0..23 -> window for index 24 (CP2 start)
+        self.assertEqual(m.window_indices(sizes), list(range(16, 24)))
+        self.assertTrue(m.m54_droppable(sizes))
+        sizes = [50_176] + [25_088] * 47                   # indices 0..47 -> window for index 48 (CP3 start)
+        self.assertEqual(m.window_indices(sizes), list(range(40, 48)))
+
+    def test_resume_budget_covers_window(self):
+        self.assertGreaterEqual(m.RESUME_HARD_STOP, 3 * 8 * m.m61.PHASE)
+
+    def test_labels_source(self):
+        self.assertIn('m68_ctrl_of_48500', str(m.phase_labels_file(48500, 5)))
+        self.assertIn('m75_arm_of_48500', str(m.phase_labels_file(48500, 6)))
+
+
 if __name__ == '__main__':
     unittest.main()

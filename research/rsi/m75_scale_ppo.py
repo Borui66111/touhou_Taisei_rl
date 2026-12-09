@@ -108,6 +108,9 @@ CHECKS_HARD_STOP = 1_050_000                 # rebuild 450,000 + restore replay 
 CP0_HARD_STOP = 1_950_000                    # 6 models x V worst 320,300 + re-run 10,015 = 1,931,815 (brief <= 1.92M)
 CP1_HARD_STOP = 2_350_000                    # train 18 x 25,088 x 3 = 1,354,752 + val 3 x 320,300 (brief 1.4M + 0.96M)
 CP2_HARD_STOP = 2_800_000                    # train 24 x 25,088 x 3 = 1,806,336 + val 960,900 (brief 1.81M + 0.96M)
+# resume (added in run 2, orchestration only): FIFO-window replay of a lineage's committed steps logs, charged to the
+# line it serves (prereg budget text) but held to its own hard stop, since the CP2 / CP3 hard stops count train + val
+RESUME_HARD_STOP = 650_000                   # 3 lineages x 8 window phases x 25,088 = 602,112 (+ margin)
 TOTAL_BUDGET = 16_000_000
 WALL_LIMIT_S = int(5.5 * 3600)               # no new training phase after this orchestrator wall time
 SMOKE_PARENT = 48500
@@ -833,6 +836,93 @@ def cp0_finalize(out, wall=None, checks_decisions=None):
     return 0 if res['cp0']['pass'] else 1
 
 
+# ------------------------------------------------------------------ resume (run 2+; orchestration only)
+def phase_labels_file(p, i):
+    """Committed v3.1 / v3-m3 labels of index i of lineage p (M68 CONTROL for i <= 5, this task for i >= 6)."""
+    src = M68_DIR / m68.cand(p, 'ctrl') if i <= M68_LAST else OUT_DIR / cand(p)
+    return src / 'labels' / f'phase{i}.npz'
+
+
+def window_indices(sizes, cap=None):
+    """Indices whose X / M the FIFO window at the start of index len(sizes) reads (m61.buffer_plan, M54 dropped)."""
+    plan = m61.buffer_plan(list(sizes), cap or m61.BUFFER_CAP)
+    return [i for i, _, _ in plan]
+
+
+def cmd_resume_prep(a):
+    """Rebuild a lineage work dir so that `segment --cp n` continues at index CP_LAST[n-1] + 1 exactly as the
+    training-time chain would: index-L model + Adam + state from the committed cp<n-1> files (sha256 checked),
+    phase<i>.Y.npy for every i <= L from the committed labels (the phase child reads only their lengths outside the
+    window), and X / M / Y of the FIFO-window indices by digest-checked replay of the committed steps logs
+    (`restore --source m75`, byte-identical to the training-time arrays: resume_check/)."""
+    import numpy as np
+    n = int(a.cp)
+    if n not in (2, 3):
+        sys.exit('resume-prep serves CP2 / CP3')
+    apply()
+    L = CP_LAST[n - 1]
+    out, work0 = pathlib.Path(a.out_dir), pathlib.Path(a.work_dir)
+    tag = f'cp{n}'
+    (out / tag).mkdir(parents=True, exist_ok=True)
+    bud = m67.Budget(out / tag / 'resume_budget.json', 0, RESUME_HARD_STOP)
+    bud.write()
+    R = Run(a)
+    rec = {'task': TASK_ID, 'checkpoint': tag.upper(), 'resume_from_index': L, 'lineages': {}}
+    parents = [int(x) for x in a.parents.split(',')] if a.parents else PARENTS
+
+    def one(p):
+        cdir, work = out / cand(p), work0 / cand(p)
+        work.mkdir(parents=True, exist_ok=True)
+        model, stf = cdir / f'cp{n - 1}_model_phase{L}.pt', cdir / f'cp{n - 1}_state_phase{L}.json'
+        st = json.loads(stf.read_text())
+        if st['phase'] != L or sha256(model) != st['model_sha256']:
+            raise SystemExit(f'cp{n - 1} model / state mismatch ({p})')
+        for src, dst in ((model, work / f'model_phase{L}.pt'), (stf, work / f'state_phase{L}.json')):
+            if dst.exists() and sha256(dst) != sha256(src):
+                raise SystemExit(f'{dst} exists and differs')
+            if not dst.exists():
+                shutil.copyfile(src, dst)
+        sizes = []
+        for i in range(L + 1):
+            lab = np.load(phase_labels_file(p, i))['v31'].astype(np.int64)
+            exp_n = m61.WARMUP + m61.PHASE if i == 0 else m61.PHASE
+            if len(lab) != exp_n:
+                raise SystemExit(f'unexpected label count {p} {i}')
+            sizes.append(len(lab))
+        win = window_indices(sizes)
+        if not m54_droppable(sizes):
+            raise SystemExit('the window still holds M54 states (not a resumable index)')
+        for i in range(L + 1):
+            if i in win:
+                continue
+            yp = work / f'phase{i}.Y.npy'
+            if not yp.exists():
+                np.save(yp, np.load(phase_labels_file(p, i))['v31'].astype(np.int64))
+        for i in win:
+            if (work / f'phase{i}.summary.json').exists():
+                continue
+            R.job(bud, f'resume_{p}_phase{i}', m61.PHASE,
+                  ME + ['restore', *_lib(R.a), '--parent', str(p), '--phase', str(i),
+                        '--source', 'm68' if i <= M68_LAST else 'm75', '--out', str(work / f'phase{i}')],
+                  str(work / f'resume_phase{i}.log'), prio=1)
+        sums = {}
+        for i in win:
+            sp = work / f'phase{i}.summary.json'
+            sums[str(i)] = json.loads(sp.read_text()) if sp.exists() else None
+        ok = all(s is not None and s['digest_mismatches'] == 0 for s in sums.values())
+        rec['lineages'][cand(p)] = {'model_sha256': st['model_sha256'], 'next_episode_index': st['next_episode_index'],
+                                    'phase_sizes': sizes, 'window_indices': win, 'window_ok': ok,
+                                    'window_summaries': sums}
+    _threads([(one, (p,)) for p in parents])
+    b = json.loads((out / tag / 'resume_budget.json').read_text())
+    rec['decisions'] = sum(b['charged'].values())
+    rec['pass'] = all(v['window_ok'] for v in rec['lineages'].values()) and len(rec['lineages']) == len(parents)
+    rec['provenance'] = _provenance(a)
+    _w(out / tag / ('resume_prep.json' if not a.parents else f'resume_prep_{"_".join(map(str, parents))}.json'), rec)
+    print(json.dumps({'pass': rec['pass'], 'decisions': rec['decisions']}))
+    return 0 if rec['pass'] else 1
+
+
 # ------------------------------------------------------------------ CP1 / CP2 (training segment + validation on V)
 def _last_done(work):
     j = M68_LAST
@@ -873,7 +963,7 @@ def cmd_segment(a):
     def chain(p):
         cdir, work = out / cand(p), work0 / cand(p)
         cdir.mkdir(parents=True, exist_ok=True)
-        if _last_done(work) < lo - 1:
+        if not (work / f'state_phase{lo - 1}.json').exists():   # run 2: a resumed work dir holds only index lo-1
             bud.note({'job': f'{cand(p)}', 'stopped': f'index {lo - 1} state missing'})
             return
         for j in range(lo, hi + 1):
@@ -1085,6 +1175,13 @@ def main(argv=None):
         s.add_argument('--wall-limit-s', type=float, default=WALL_LIMIT_S)
         if name == 'segment':
             s.add_argument('--cp', type=int, choices=[1, 2], required=True)
+    s = sub.add_parser('resume-prep')
+    lib(s)
+    s.add_argument('--out-dir', default=str(OUT_DIR))
+    s.add_argument('--work-dir', required=True)
+    s.add_argument('--nproc', type=int, default=2)
+    s.add_argument('--cp', type=int, choices=[2, 3], required=True)
+    s.add_argument('--parents', default='')
     s = sub.add_parser('restore')
     lib(s)
     s.add_argument('--parent', type=int, choices=PARENTS, required=True)
@@ -1104,6 +1201,7 @@ def main(argv=None):
     if a.mode in ('restore',):
         apply()
     return {'checks': cmd_checks, 'cp0': cmd_cp0, 'segment': cmd_segment, 'restore': cmd_restore,
+            'resume-prep': cmd_resume_prep,
             'val-episode': cmd_val_episode, 'cp0-finalize': lambda x: cp0_finalize(x.evidence_dir),
             'cp1-finalize': lambda x: segment_finalize(x.evidence_dir, 1),
             'cp2-finalize': lambda x: segment_finalize(x.evidence_dir, 2), 'recompute': cmd_recompute}[a.mode](a)
