@@ -1,0 +1,112 @@
+# M75 (G6/G7 LONG, lane A): scale test — the E28r line at 10× its PPO budget vs the matched old-budget start
+
+Brief: `claude/taisei-rsi-worker-brief-20261209.md` section M75 (supervisor Cycle 45 dispatch, 2026-12-09 12:1x SGT,
+lane A). Driver: `research/rsi/m75_scale_ppo.py` (thin wrapper around the byte-identical `m68_filtered_demo_ppo.py`
+`7211568b…`, which wraps the byte-identical `m67_v4_demo_ppo.py` `1929dd1b…`, `m61_stage3_ppo.py` `2cadecde…` and
+`m65_teacher_v4.py` `93ccb7d1…`). Tests: `research/rsi/test_m75_scale_ppo.py`.
+
+## Preregistration (ledger T-20261128-234, committed before any training-block, V, dev or sealed episode)
+
+**H75 (brief):** every PPO candidate so far used 12 PPO phases × 25,088 decisions (E28r) or less beyond its parent.
+If budget is the limiter, continuing the anchored recipe to 10× that budget raises Stage 3 Easy survival and/or Stage 1
+Normal clears; if the late-phase decline seen in M61/M64/M68 is the limiter, val will flatten or fall.
+
+**Design (one change = more phases; everything else the M68 CONTROL path verbatim).**
+- **Start (matched):** M68's committed CONTROL phase-5 states
+  `evidence/m68_filtered_demo_ppo_20261204/m68_ctrl_of_{48500,48600,48700}/cp2_model_phase5.pt` (model + Adam; sha256
+  = M68 `cp2/cp2.json` `478200d4…` / `e907fad6…` / `d139dfc3…`) = E28r child + critic warm-up + PPO indices 0–5.
+  Continued at indices 6, 7, … with M68's CONTROL phase process unchanged (`m67.cmd_phase_child --arm ctrl` →
+  `m61.cmd_phase`): lr 1e-4 with the saved Adam restored (`init_optimizer=True`; `torch_ppo` fails closed on another
+  lr), γ 0.999, GAE 0.95, entropy 0.01, λ_aux 1, aux batch 64, FIFO 200k, labels v3.1 (Stage 3) / v3-m3 (Stage 1),
+  phases alternating Stage 3 Easy (even index) / Stage 1 Normal (odd index), caps 10k / 20k, wall mask on, skills NONE,
+  difficulty passed explicitly and checked at every reset and pre-step state (fail closed).
+- **Rollout blocks:** **104000–104999 (48500), 105000–105999 (48600), 106000–106999 (48700)**; the episode counter
+  restarts at 0 in the new block (the driver writes `state_phase5.json` with `next_episode_index` 0; M68's own
+  counter was in its 97000+/90000+/91000+ blocks).
+- **Torch seed of index j ≥ 6:** 100 p + j + 5,000,000 (m67's seed-offset wrapper with its offset set to 5,000,000;
+  M68's indices 0–5 used +3,000,000).
+- **Aux buffer — restored exactly** (brief: "restore it from committed state if possible"). The buffer at the start of
+  index j is the last 200k of [M54 aggregate (6 × 25,000), indices 0..j−1]. M68 did not commit the arrays, but it
+  committed every CONTROL phase's steps log (moves, per-step digests, v3.1 labels) and `labels/phase<i>.npz`. Restore =
+  (a) the M54 aggregate rebuild exactly as M68 did (m61 rebuild child via m67, 450,000 decisions), and (b) a replay of
+  M68 CONTROL's committed phase 0–5 steps logs (175,616 states per lineage) in the training env stack (same
+  EnvConfig, TSKILL3 v1 features, wall mask), with every per-step digest, pre-step alive/deaths and label-mask validity
+  equal to the committed values and the labels = the committed v3.1 labels (steps log == labels npz), all fail
+  closed. Index 6 therefore starts from the 200k buffer M68's next process would have built (24,384 M54 it5 states +
+  all 175,616 M68 CONTROL rollout states).
+- **FIFO window (exact; unit-tested):** once indices 0..j−1 hold ≥ 200,000 states (j ≥ 7: 200,704) no M54 state is in
+  the window, so the phase child drops the M54 parts from the part list (`m61.M54_ITERS = 0` inside that process
+  only). The buffer contents are identical; this lets later sessions resume by replaying only this task's committed
+  steps logs of the window instead of re-running the 450,000-decision M54 rebuild.
+- **Validation set V** (brief, fixed): Stage 3 Easy **107000–107007** (10k), Stage 1 Normal **107100–107107** (20k),
+  Stage 1 Easy guard **107200–107203** (20k); deterministic argmax, mask on, skills NONE; M68's validation child (m54
+  episode child + M56 read-only difficulty observer, fail closed) with the block's difficulty passed explicitly.
+  **Val score** = mean Stage 3 alive frames S over the 8 (a 10k truncation counts 10,000) + 1,000 × Normal clears (of 8).
+- **REF** (old budget, matched start) = the 3 verified E28r children (M63 `e28r_s3ppo_of_{48500,48600,48700}/model.pt`)
+  on V. **START** (M68 CONTROL index 5) on V is report only (the 6-phase effect).
+- **Budget unit B** = 12 PPO phases (E28r). Checkpoints count PPO phases beyond the E28r children.
+
+**Checkpoints (brief verbatim).**
+
+| CP | Content | Pass threshold (all) | Hard stop (decisions) |
+|---|---|---|---|
+| 0 | this prereg → REF and START on V; re-run of REF 48500 on Stage 3 107000 (determinism) | complete, deterministic re-run identical (report, trace, obs, laser rows equal; else infra STOP) | 1,950,000 (worst 1,931,815; brief ≤ 1.92M) |
+| 1 | train indices 6–23 → ARM on V | ARM arm-mean val score ≥ **1.00 × REF arm-mean**; each lineage's ARM S3 val mean ≥ **0.80 × its REF**; ARM Easy-guard clears ≥ **REF − 2** (of 12); Bombs 0, fatal outward 0 (ARM val episodes) | 2,350,000 (train 1,354,752 + val 960,900; brief 1.4M + 0.96M) |
+| 2 | train indices 24–47 → ARM on V | ARM val score ≥ **1.05 × REF** and ≥ **0.97 × ARM at CP1**; no collapse (as CP1); guard (as CP1) | 2,800,000 (train 1,806,336 + val 960,900) |
+| 3 | train indices 48–107 → ARM on V (report) → **dev eval of the index-107 models (primary, fixed now)**: Stage 3 Easy 16 dev 10k (S16), Stage 1 Normal 16 dev 20k, Stage 1 Easy 16 dev 20k | final criteria | brief ≤ 4.52M + 0.96M + 2.4M (coded in a later run before any dev episode) |
+
+Checkpoint thresholds use exact fractions; the CP1/CP2 score references are the REF numbers measured at CP0 (written
+into `cp0/cp0.json` before any training phase). **Session rule (brief):** self-continue past a checkpoint only when it
+passes unambiguously — every condition clears by > 2 % relative, or by ≥ 1 count for integer criteria (Bombs 0 and
+fatal outward 0 must simply hold); otherwise stop and wake the supervisor. CP0 is pass/fail (infrastructure).
+
+**Final criteria (brief verbatim; dev 42152–42167; references are the committed E28r numbers: S16 arm mean 6,754.979
+(M63); Normal ΣC 29/48, ΣD 94 (M64 parents' eval); Easy 48/48, ΣD 19):**
+- Stage 3: SUPPORTED iff ARM arm-mean S16 ≥ **7,430.48** (1.10 × 6,754.979) and ARM S16 > its E28r parent on ≥ 2/3
+  lineages; FALSIFIED iff ARM arm-mean S16 ≤ **6,890.08** (1.02×).
+- Normal: SUPPORTED iff ARM ΣC_N ≥ **34/48** and ΣD_N ≤ **79.9**; FALSIFIED iff ΣC_N ≤ **29**.
+- Guard (required for SUPPORTED): Easy ΣC ≥ 46/48, ΣD ≤ 24, Bombs 0, fatal outward 0.
+- **H75 SUPPORTED** iff (Stage 3 or Normal SUPPORTED) and guard; **FALSIFIED** iff both stages FALSIFIED; else
+  INDETERMINATE (incl. a stage SUPPORTED with the guard failing). Incomplete → INDETERMINATE. SUPPORTED → auditor
+  before it counts (G5 a); a first-ever capability may be a G2 milestone — the supervisor decides.
+
+**Report only:** val-best checkpoint among CP1/CP2/CP3 by val score (training-side selection; its dev eval only if
+budget remains, labelled report-only); per-index training return / episode alive per stage; clip factor; entropy; KL to
+REF on rollouts; rollout-action = teacher-label share per stage (does the λ_aux 1 anchor cap the gain?); START on V vs
+REF (the 6-phase effect). **Mechanism check:** if val rises, is it Stage 3 alive frames, Normal clears, or both; does
+the student–teacher agreement fall as it improves (beyond-teacher) or stay pinned?
+
+**Stop / fallback (brief):** CP1 or CP2 miss → stop, commit, wake the supervisor (G6: continue only if first miss with
+an improving trend; the supervisor decides). Declining val with scale → the late decline, not budget, is the limiter;
+next lever = λ_aux anneal or val-based selection (not briefed). FALSIFIED at 10× → retire "more budget" for this recipe.
+
+**Budget:** ≤ 16M decisions in total (checks incl. the aux restore ≈ 0.98M, CP0 ≤ 1.95M, CP1 ≤ 2.35M, CP2 ≤ 2.80M,
+CP3 ≤ 7.88M = 15.96M of worst cases; each later session re-restores its FIFO window by replay, ≈ 0.6M, charged to
+the line it serves; validation episodes that end early are charged their actual length, so the expected total is lower;
+if a later segment's worst case would take the task past 16M, CP3's report-only V evaluation is cut first), ≤ 4
+worker runs, by 2026-12-12 12:00 SGT. Jobs ≤ 6 h, each process < 2 h (m67 job timeout 2 h). This session has 2 cores;
+GitHub-hosted fan-out was not used: artifact downloads from GitHub's blob storage are refused by this session's network
+allowlist (checked: `gh api …/actions/artifacts/<id>/zip` → blob.core.windows.net refused), so runner outputs could not
+be verified and committed from here.
+
+## Checks before the preregistration (`checks/checks.json`, 980,944 decisions, 61 min, 2 cores)
+
+- Pins: m68 / m67 / m61 / m65 sha256 OK. REF (M63 E28r `model.pt`) and START (M68 CONTROL `cp2_model_phase5.pt`) sha256
+  OK for all 3 lineages.
+- Seed scan: new blocks 104000–104999, 105000–105999, 106000–106999, 107000–107007, 107100–107107, 107200–107203 inside lane A's 104000–109999,
+  pairwise disjoint, disjoint from dev / sealed / every used block; 7,065
+  evidence files (30,134 seed-keyed integers) → **0 played overlaps, 0
+  declarations**; ledger metrics: 0 hits.
+- Aux-buffer restore (pipeline precondition, not an experiment): M54 aggregate rebuild 3 × 6 iterations (450,000; 0
+  digest mismatches, label mismatches ≤ 0.1 %) and replay of M68 CONTROL's committed phase 0–5 steps logs, 3 × 175,616
+  states (48500: 26 episodes, 48600: 25 episodes, 48700: 24 episodes): **every per-step digest equal**, pre-step
+  alive / deaths and label-mask validity equal, reported difficulty Easy on Stage 3 / Normal on Stage 1, labels =
+  committed v3.1 labels. Per-phase feature / label sha256 in `checks.json`.
+- Smoke from the restored state (parent 48500, smoke seeds 47900+, not evidence): index 6 Stage 3 Easy 2,048 and index 7
+  Stage 1 Normal 2,048, **Adam restored from M68's phase 5** (lr 1e-4 accepted by torch_ppo), torch seeds
+  [9850006, 9850007] (= 100 p + j + 5,000,000), reported difficulty [1] / [2], index-6 aux
+  buffer at start = M54 it5[616:25000] (24,384) + M68 CONTROL phases 0–5 (175,616) = 200,000 — exactly the planned FIFO
+  window.
+- Environment: library 48fb707a… (build_rebuilt_sim.sh + shared SDL3 taisei-3.4.12;
+  validate_rebuilt_sim PASS), torch 2.9.1+cu128 CPU, Python 3.13.18.
+
