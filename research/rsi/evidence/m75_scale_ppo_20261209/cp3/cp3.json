@@ -1,0 +1,2182 @@
+{
+ "checkpoint": "CP3",
+ "complete": true,
+ "decisions_by_file": {
+  "budget_eval_dev_48500.json": 518582,
+  "budget_eval_dev_48600.json": 507418,
+  "budget_eval_dev_48700.json": 526033,
+  "budget_train_48500_48_107.json": 1505280,
+  "budget_train_48600_48_107.json": 1505280,
+  "budget_train_48700_48_107.json": 1505280,
+  "resume_budget_48500_from47.json": 200704,
+  "resume_budget_48600_from47.json": 200704,
+  "resume_budget_48700_from47.json": 200704,
+  "resume_budget_infra_charges.json": 852992
+ },
+ "decisions_cp3_resume": 1455104,
+ "decisions_cp3_train_val_dev": 6067873,
+ "dev": {
+  "m75_arm_of_48500": {
+   "E_clears": 16,
+   "E_deaths": 8,
+   "N_clears": 12,
+   "N_deaths": 20,
+   "S3_deaths": 46,
+   "S3_mean_S": 8920.25,
+   "S3_per_seed": [
+    9264,
+    7490,
+    9386,
+    9478,
+    9350,
+    9479,
+    10000,
+    9120,
+    7480,
+    7511,
+    6815,
+    9479,
+    9479,
+    9030,
+    9363,
+    10000
+   ],
+   "bombs": 0,
+   "decisions": 518582,
+   "difficulty_ok": true,
+   "fatal_outward": 0,
+   "val_score": 20920.25
+  },
+  "m75_arm_of_48600": {
+   "E_clears": 16,
+   "E_deaths": 10,
+   "N_clears": 13,
+   "N_deaths": 19,
+   "S3_deaths": 48,
+   "S3_mean_S": 8204.625,
+   "S3_per_seed": [
+    9693,
+    7479,
+    9307,
+    9256,
+    9259,
+    5302,
+    9269,
+    9256,
+    7425,
+    9491,
+    7490,
+    9100,
+    8272,
+    9187,
+    7498,
+    3990
+   ],
+   "bombs": 0,
+   "decisions": 507418,
+   "difficulty_ok": true,
+   "fatal_outward": 0,
+   "val_score": 21204.625
+  },
+  "m75_arm_of_48700": {
+   "E_clears": 16,
+   "E_deaths": 5,
+   "N_clears": 16,
+   "N_deaths": 15,
+   "S3_deaths": 42,
+   "S3_mean_S": 8063.5625,
+   "S3_per_seed": [
+    9301,
+    7478,
+    9347,
+    7479,
+    9478,
+    7479,
+    4291,
+    10000,
+    8918,
+    7489,
+    10000,
+    5309,
+    10000,
+    7479,
+    7479,
+    7490
+   ],
+   "bombs": 0,
+   "decisions": 526033,
+   "difficulty_ok": true,
+   "fatal_outward": 0,
+   "val_score": 24063.5625
+  }
+ },
+ "dev_difficulty_ok": true,
+ "final": {
+  "S16": {
+   "48500": 8920.25,
+   "48600": 8204.625,
+   "48700": 8063.5625
+  },
+  "arm_mean_S16": 8396.145833333334,
+  "bombs": 0,
+  "e28r_S16": {
+   "48500": 6736.625,
+   "48600": 7302.9375,
+   "48700": 6225.375
+  },
+  "easy_sum_clears": 48,
+  "easy_sum_deaths": 23,
+  "fatal_outward": 0,
+  "guard": true,
+  "h75": "SUPPORTED",
+  "normal": "SUPPORTED",
+  "normal_sum_clears": 41,
+  "normal_sum_deaths": 54,
+  "stage3": "SUPPORTED",
+  "wins_vs_e28r_parent": 3
+ },
+ "hard_stop_train_val_dev": 7878900,
+ "indices": [
+  48,
+  107
+ ],
+ "ppo_phases_beyond_e28r": 108,
+ "preregistration": "T-20261128-234",
+ "task": "M75",
+ "task_budget": 16000000,
+ "task_decisions": 14688131,
+ "training": {
+  "m75_arm_of_48500": {
+   "decisions": 1505280,
+   "difficulty_reported_ok": true,
+   "episodes_started": 202,
+   "game_seed_range": [
+    104138,
+    104339
+   ],
+   "model_sha256": "57a8e07ca2e37e7c1334eaa1d69f10e281cd64ce0a79b3e94ce0a5f44e507030",
+   "parts_cpu": {
+    "run_meta_train_48500_48_107.json": {
+     "math_env": {
+      "ATEN_CPU_CAPABILITY": "default",
+      "MKL_CBWR": "COMPAT",
+      "ONEDNN_MAX_CPU_ISA": "SSE41"
+     },
+     "model_name": "Intel(R) Xeon(R) 6975P-C",
+     "vendor": "Intel"
+    }
+   },
+   "phases_done": 60,
+   "phases_unique": 60,
+   "report_only": {
+    "100": {
+     "mean_clip_factor": 0.12725154231170963,
+     "mean_entropy": 0.7160456740886582,
+     "mean_explained_variance": 0.7735803380947696,
+     "mean_kl_to_ref_on_rollout": 0.8382452163769274,
+     "rollout_action_eq_teacher_label_share": 0.6355717185385656,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 7384.0
+    },
+    "101": {
+     "mean_clip_factor": 0.12872664398923772,
+     "mean_entropy": 0.8305732889138923,
+     "mean_explained_variance": 0.7661936292789208,
+     "mean_kl_to_ref_on_rollout": 0.7913007681467095,
+     "rollout_action_eq_teacher_label_share": 0.5739243370061586,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 7754.0
+    },
+    "102": {
+     "mean_clip_factor": 0.12769827751561577,
+     "mean_entropy": 0.6682375980332038,
+     "mean_explained_variance": 0.7293143146032074,
+     "mean_kl_to_ref_on_rollout": 0.6662569353166892,
+     "rollout_action_eq_teacher_label_share": 0.6430564952638701,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7637.333333333333
+    },
+    "103": {
+     "mean_clip_factor": 0.12123021858010476,
+     "mean_entropy": 0.8301955038795665,
+     "mean_explained_variance": 0.727482118048527,
+     "mean_kl_to_ref_on_rollout": 0.7650177868045106,
+     "rollout_action_eq_teacher_label_share": 0.5925880019831433,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12350.5
+    },
+    "104": {
+     "mean_clip_factor": 0.12718779880465386,
+     "mean_entropy": 0.7062984100609485,
+     "mean_explained_variance": 0.7840060160164771,
+     "mean_kl_to_ref_on_rollout": 0.8020178557050471,
+     "rollout_action_eq_teacher_label_share": 0.6166334619134416,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7738.666666666667
+    },
+    "105": {
+     "mean_clip_factor": 0.12540151422968165,
+     "mean_entropy": 0.7891374067498409,
+     "mean_explained_variance": 0.7361701110849991,
+     "mean_kl_to_ref_on_rollout": 0.7212501673065886,
+     "rollout_action_eq_teacher_label_share": 0.5891932520460998,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 10557.5
+    },
+    "106": {
+     "mean_clip_factor": 0.12896078633772293,
+     "mean_entropy": 0.6838887285545696,
+     "mean_explained_variance": 0.817216493921208,
+     "mean_kl_to_ref_on_rollout": 0.7959828057459423,
+     "rollout_action_eq_teacher_label_share": 0.6529093369418133,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 9139.0
+    },
+    "107": {
+     "mean_clip_factor": 0.12612852984997427,
+     "mean_entropy": 0.79275363202834,
+     "mean_explained_variance": 0.7661585980407334,
+     "mean_kl_to_ref_on_rollout": 0.7371023567963619,
+     "rollout_action_eq_teacher_label_share": 0.5952068286277085,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 10782.0
+    },
+    "48": {
+     "mean_clip_factor": 0.13379202239615823,
+     "mean_entropy": 0.6745229611097245,
+     "mean_explained_variance": 0.7707221324701456,
+     "mean_kl_to_ref_on_rollout": 0.32030551454850603,
+     "rollout_action_eq_teacher_label_share": 0.6474112109542148,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6531.333333333333
+    },
+    "49": {
+     "mean_clip_factor": 0.12611897949972772,
+     "mean_entropy": 0.8545710729549125,
+     "mean_explained_variance": 0.7053321578389088,
+     "mean_kl_to_ref_on_rollout": 0.6467811571700233,
+     "rollout_action_eq_teacher_label_share": 0.5643512131786091,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12415.0
+    },
+    "50": {
+     "mean_clip_factor": 0.1316221109635655,
+     "mean_entropy": 0.685996755130817,
+     "mean_explained_variance": 0.7627455386835009,
+     "mean_kl_to_ref_on_rollout": 0.40877341996042094,
+     "rollout_action_eq_teacher_label_share": 0.6593616209571447,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7472.666666666667
+    },
+    "51": {
+     "mean_clip_factor": 0.1284779651336455,
+     "mean_entropy": 0.8242570871145142,
+     "mean_explained_variance": 0.6989358683883723,
+     "mean_kl_to_ref_on_rollout": 0.6476592439777997,
+     "rollout_action_eq_teacher_label_share": 0.5625820748522653,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 10416.5
+    },
+    "52": {
+     "mean_clip_factor": 0.13040334449371566,
+     "mean_entropy": 0.6740852026744004,
+     "mean_explained_variance": 0.7896439980026352,
+     "mean_kl_to_ref_on_rollout": 0.3581506311893463,
+     "rollout_action_eq_teacher_label_share": 0.6512592336602013,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6421.333333333333
+    },
+    "53": {
+     "mean_clip_factor": 0.1273463712317069,
+     "mean_entropy": 0.8628687033505769,
+     "mean_explained_variance": 0.7278205506696029,
+     "mean_kl_to_ref_on_rollout": 0.6970344398702893,
+     "rollout_action_eq_teacher_label_share": 0.5667451107684817,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12219.5
+    },
+    "54": {
+     "mean_clip_factor": 0.1314678720326771,
+     "mean_entropy": 0.6650838933039305,
+     "mean_explained_variance": 0.8191707633780007,
+     "mean_kl_to_ref_on_rollout": 0.46086423965741175,
+     "rollout_action_eq_teacher_label_share": 0.6614810732906617,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7918.666666666667
+    },
+    "55": {
+     "mean_clip_factor": 0.12880479215678142,
+     "mean_entropy": 0.8252185038433467,
+     "mean_explained_variance": 0.7304034999965979,
+     "mean_kl_to_ref_on_rollout": 0.691598192769654,
+     "rollout_action_eq_teacher_label_share": 0.5707074852265266,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 8469.5
+    },
+    "56": {
+     "mean_clip_factor": 0.13274653318765267,
+     "mean_entropy": 0.7046798220550528,
+     "mean_explained_variance": 0.759882647655047,
+     "mean_kl_to_ref_on_rollout": 0.4665262962178308,
+     "rollout_action_eq_teacher_label_share": 0.6397581190798376,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7160.333333333333
+    },
+    "57": {
+     "mean_clip_factor": 0.13112473053330928,
+     "mean_entropy": 0.8184160954623046,
+     "mean_explained_variance": 0.6931726167167416,
+     "mean_kl_to_ref_on_rollout": 0.7258010743832102,
+     "rollout_action_eq_teacher_label_share": 0.5759307574439889,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12039.0
+    },
+    "58": {
+     "mean_clip_factor": 0.1340526416852946,
+     "mean_entropy": 0.7329674120802356,
+     "mean_explained_variance": 0.7438658231896517,
+     "mean_kl_to_ref_on_rollout": 0.48229867691288186,
+     "rollout_action_eq_teacher_label_share": 0.6368530371751939,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7923.666666666667
+    },
+    "59": {
+     "mean_clip_factor": 0.13031024254183185,
+     "mean_entropy": 0.8258310385732627,
+     "mean_explained_variance": 0.7654443398258418,
+     "mean_kl_to_ref_on_rollout": 0.7027679657449528,
+     "rollout_action_eq_teacher_label_share": 0.591211555627688,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12124.0
+    },
+    "60": {
+     "mean_clip_factor": 0.1327646043685389,
+     "mean_entropy": 0.689019258295623,
+     "mean_explained_variance": 0.7594687640891523,
+     "mean_kl_to_ref_on_rollout": 0.5205018486903639,
+     "rollout_action_eq_teacher_label_share": 0.6558857191301768,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7912.666666666667
+    },
+    "61": {
+     "mean_clip_factor": 0.12923282643013695,
+     "mean_entropy": 0.857705172407916,
+     "mean_explained_variance": 0.6696672087733437,
+     "mean_kl_to_ref_on_rollout": 0.6613635730986692,
+     "rollout_action_eq_teacher_label_share": 0.556028659160696,
+     "stage": 1,
+     "train_episodes_finished": 1,
+     "train_mean_alive": 13139.0
+    },
+    "62": {
+     "mean_clip_factor": 0.1340796594250111,
+     "mean_entropy": 0.7170104654410816,
+     "mean_explained_variance": 0.765176538759329,
+     "mean_kl_to_ref_on_rollout": 0.4117871195990212,
+     "rollout_action_eq_teacher_label_share": 0.6302952503209243,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6722.0
+    },
+    "63": {
+     "mean_clip_factor": 0.12870983780416975,
+     "mean_entropy": 0.8001642927755507,
+     "mean_explained_variance": 0.689217637808925,
+     "mean_kl_to_ref_on_rollout": 0.6450226531953228,
+     "rollout_action_eq_teacher_label_share": 0.6026460771303334,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12143.5
+    },
+    "64": {
+     "mean_clip_factor": 0.13302566849067127,
+     "mean_entropy": 0.7087157691534305,
+     "mean_explained_variance": 0.8048699819591852,
+     "mean_kl_to_ref_on_rollout": 0.6118479366509282,
+     "rollout_action_eq_teacher_label_share": 0.643690798376184,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 9128.5
+    },
+    "65": {
+     "mean_clip_factor": 0.12797787425311055,
+     "mean_entropy": 0.8126474257311499,
+     "mean_explained_variance": 0.709941173451772,
+     "mean_kl_to_ref_on_rollout": 0.6338135083110965,
+     "rollout_action_eq_teacher_label_share": 0.5882090400064919,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12368.5
+    },
+    "66": {
+     "mean_clip_factor": 0.12976349893309713,
+     "mean_entropy": 0.7026663345655388,
+     "mean_explained_variance": 0.7706323496324853,
+     "mean_kl_to_ref_on_rollout": 0.6572497824625093,
+     "rollout_action_eq_teacher_label_share": 0.6342117390757886,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 8088.666666666667
+    },
+    "67": {
+     "mean_clip_factor": 0.12483193290835506,
+     "mean_entropy": 0.7861557017337075,
+     "mean_explained_variance": 0.6992927978546302,
+     "mean_kl_to_ref_on_rollout": 0.6720926840694583,
+     "rollout_action_eq_teacher_label_share": 0.5956601842374616,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12289.5
+    },
+    "68": {
+     "mean_clip_factor": 0.12866794102980136,
+     "mean_entropy": 0.7475950205651093,
+     "mean_explained_variance": 0.7474675614188742,
+     "mean_kl_to_ref_on_rollout": 0.5712521693536213,
+     "rollout_action_eq_teacher_label_share": 0.6335823993358239,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 9180.0
+    },
+    "69": {
+     "mean_clip_factor": 0.12739311288801056,
+     "mean_entropy": 0.8006313989718198,
+     "mean_explained_variance": 0.706025186860683,
+     "mean_kl_to_ref_on_rollout": 0.7095254148755755,
+     "rollout_action_eq_teacher_label_share": 0.5725570509069632,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 9080.0
+    },
+    "70": {
+     "mean_clip_factor": 0.13161356535971605,
+     "mean_entropy": 0.6976693416993153,
+     "mean_explained_variance": 0.7869845216943132,
+     "mean_kl_to_ref_on_rollout": 0.6414636330945152,
+     "rollout_action_eq_teacher_label_share": 0.6409647747022169,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7905.0
+    },
+    "71": {
+     "mean_clip_factor": 0.1269153876621177,
+     "mean_entropy": 0.8358206474602374,
+     "mean_explained_variance": 0.7334083795900441,
+     "mean_kl_to_ref_on_rollout": 0.6639433904569976,
+     "rollout_action_eq_teacher_label_share": 0.5673694984646879,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12339.0
+    },
+    "72": {
+     "mean_clip_factor": 0.133383944052759,
+     "mean_entropy": 0.6789432023556865,
+     "mean_explained_variance": 0.8175182944811086,
+     "mean_kl_to_ref_on_rollout": 0.7311056849299645,
+     "rollout_action_eq_teacher_label_share": 0.6681361536179051,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7936.333333333333
+    },
+    "73": {
+     "mean_clip_factor": 0.12511860735200905,
+     "mean_entropy": 0.8405633854622744,
+     "mean_explained_variance": 0.7348472812989846,
+     "mean_kl_to_ref_on_rollout": 0.7207574698389793,
+     "rollout_action_eq_teacher_label_share": 0.5512526641734025,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12313.0
+    },
+    "74": {
+     "mean_clip_factor": 0.1306847377094313,
+     "mean_entropy": 0.6680593974270611,
+     "mean_explained_variance": 0.7239591960497354,
+     "mean_kl_to_ref_on_rollout": 0.5350073744751969,
+     "rollout_action_eq_teacher_label_share": 0.6494849730829554,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6846.333333333333
+    },
+    "75": {
+     "mean_clip_factor": 0.12341280087039407,
+     "mean_entropy": 0.8320132718060393,
+     "mean_explained_variance": 0.716262712395638,
+     "mean_kl_to_ref_on_rollout": 0.7346043337364586,
+     "rollout_action_eq_teacher_label_share": 0.5517455584544664,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 8004.0
+    },
+    "76": {
+     "mean_clip_factor": 0.12897680205612738,
+     "mean_entropy": 0.6645187743872937,
+     "mean_explained_variance": 0.7862853024345444,
+     "mean_kl_to_ref_on_rollout": 0.6304511948659712,
+     "rollout_action_eq_teacher_label_share": 0.6657530780907405,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7836.0
+    },
+    "77": {
+     "mean_clip_factor": 0.12669946986180397,
+     "mean_entropy": 0.8100303539968267,
+     "mean_explained_variance": 0.7708484616129596,
+     "mean_kl_to_ref_on_rollout": 0.7036513905135953,
+     "rollout_action_eq_teacher_label_share": 0.5768201956031096,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 10990.5
+    },
+    "78": {
+     "mean_clip_factor": 0.1333345101843371,
+     "mean_entropy": 0.671776246293733,
+     "mean_explained_variance": 0.7599726235815315,
+     "mean_kl_to_ref_on_rollout": 0.4789699967570451,
+     "rollout_action_eq_teacher_label_share": 0.6524945953965495,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6963.0
+    },
+    "79": {
+     "mean_clip_factor": 0.1271434661212097,
+     "mean_entropy": 0.8080094241042982,
+     "mean_explained_variance": 0.7500568120228722,
+     "mean_kl_to_ref_on_rollout": 0.7193258064133781,
+     "rollout_action_eq_teacher_label_share": 0.5923814245579243,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12229.5
+    },
+    "80": {
+     "mean_clip_factor": 0.13141626955955146,
+     "mean_entropy": 0.7222052700437454,
+     "mean_explained_variance": 0.7798837552256216,
+     "mean_kl_to_ref_on_rollout": 0.8405720193927385,
+     "rollout_action_eq_teacher_label_share": 0.6185301082543978,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 8174.333333333333
+    },
+    "81": {
+     "mean_clip_factor": 0.12678522413644902,
+     "mean_entropy": 0.8477405771251996,
+     "mean_explained_variance": 0.7471119007725681,
+     "mean_kl_to_ref_on_rollout": 0.6967562437057495,
+     "rollout_action_eq_teacher_label_share": 0.5641004596191727,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 7964.5
+    },
+    "82": {
+     "mean_clip_factor": 0.13288332336006398,
+     "mean_entropy": 0.73314382681357,
+     "mean_explained_variance": 0.6980926883353149,
+     "mean_kl_to_ref_on_rollout": 0.8210628916110311,
+     "rollout_action_eq_teacher_label_share": 0.6142585952330732,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 7632.0
+    },
+    "83": {
+     "mean_clip_factor": 0.12714672979083866,
+     "mean_entropy": 0.8362435474896766,
+     "mean_explained_variance": 0.6993816156385843,
+     "mean_kl_to_ref_on_rollout": 0.7554728583413728,
+     "rollout_action_eq_teacher_label_share": 0.561477791614778,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 9662.0
+    },
+    "84": {
+     "mean_clip_factor": 0.132887926605649,
+     "mean_entropy": 0.6209948478285603,
+     "mean_explained_variance": 0.8256929175248635,
+     "mean_kl_to_ref_on_rollout": 0.3869738685233252,
+     "rollout_action_eq_teacher_label_share": 0.6889523728307679,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6756.0
+    },
+    "85": {
+     "mean_clip_factor": 0.12502978608092316,
+     "mean_entropy": 0.8483483788690397,
+     "mean_explained_variance": 0.7763451831209656,
+     "mean_kl_to_ref_on_rollout": 0.7290127995062847,
+     "rollout_action_eq_teacher_label_share": 0.5667144319344933,
+     "stage": 1,
+     "train_episodes_finished": 1,
+     "train_mean_alive": 12403.0
+    },
+    "86": {
+     "mean_clip_factor": 0.13229449765873721,
+     "mean_entropy": 0.6798394680526868,
+     "mean_explained_variance": 0.8172152378180108,
+     "mean_kl_to_ref_on_rollout": 0.46127451234021966,
+     "rollout_action_eq_teacher_label_share": 0.6626679665974312,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7556.666666666667
+    },
+    "87": {
+     "mean_clip_factor": 0.12383782631600562,
+     "mean_entropy": 0.8408731788453855,
+     "mean_explained_variance": 0.7423373297450455,
+     "mean_kl_to_ref_on_rollout": 0.7717223755863248,
+     "rollout_action_eq_teacher_label_share": 0.5731422722620266,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12356.5
+    },
+    "88": {
+     "mean_clip_factor": 0.13294860789254992,
+     "mean_entropy": 0.6624685257616244,
+     "mean_explained_variance": 0.8525402146394044,
+     "mean_kl_to_ref_on_rollout": 0.5991990353379931,
+     "rollout_action_eq_teacher_label_share": 0.6799315361574668,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7234.666666666667
+    },
+    "89": {
+     "mean_clip_factor": 0.1277154075769712,
+     "mean_entropy": 0.8239726431819857,
+     "mean_explained_variance": 0.7521116031497967,
+     "mean_kl_to_ref_on_rollout": 0.6850811647517341,
+     "rollout_action_eq_teacher_label_share": 0.5630528280451189,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12241.0
+    },
+    "90": {
+     "mean_clip_factor": 0.13344138393870653,
+     "mean_entropy": 0.6731588557239013,
+     "mean_explained_variance": 0.7897222284741241,
+     "mean_kl_to_ref_on_rollout": 0.6375192351335165,
+     "rollout_action_eq_teacher_label_share": 0.6514292963464141,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 8456.5
+    },
+    "91": {
+     "mean_clip_factor": 0.1278441350836349,
+     "mean_entropy": 0.8113306305865396,
+     "mean_explained_variance": 0.7768820927990829,
+     "mean_kl_to_ref_on_rollout": 0.7465478273070588,
+     "rollout_action_eq_teacher_label_share": 0.5678704330175913,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 6994.0
+    },
+    "92": {
+     "mean_clip_factor": 0.13296065299880946,
+     "mean_entropy": 0.6977362294149186,
+     "mean_explained_variance": 0.662627168745468,
+     "mean_kl_to_ref_on_rollout": 0.6330561764842394,
+     "rollout_action_eq_teacher_label_share": 0.631487301452476,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7455.0
+    },
+    "93": {
+     "mean_clip_factor": 0.12295487609762883,
+     "mean_entropy": 0.8360169203666856,
+     "mean_explained_variance": 0.7808583249433341,
+     "mean_kl_to_ref_on_rollout": 0.7039545476436615,
+     "rollout_action_eq_teacher_label_share": 0.5738528974142437,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12005.0
+    },
+    "94": {
+     "mean_clip_factor": 0.13348304427555882,
+     "mean_entropy": 0.6364460089766629,
+     "mean_explained_variance": 0.7662426841593405,
+     "mean_kl_to_ref_on_rollout": 0.3838807189342927,
+     "rollout_action_eq_teacher_label_share": 0.6684638425331622,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6429.0
+    },
+    "95": {
+     "mean_clip_factor": 0.12465443460933763,
+     "mean_entropy": 0.8043259098004474,
+     "mean_explained_variance": 0.7187842230792645,
+     "mean_kl_to_ref_on_rollout": 0.7142448461785609,
+     "rollout_action_eq_teacher_label_share": 0.588006167329384,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 11983.5
+    },
+    "96": {
+     "mean_clip_factor": 0.1333004192768626,
+     "mean_entropy": 0.6500544808472374,
+     "mean_explained_variance": 0.7446227341141768,
+     "mean_kl_to_ref_on_rollout": 0.442215409586016,
+     "rollout_action_eq_teacher_label_share": 0.6732652282650163,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7293.0
+    },
+    "97": {
+     "mean_clip_factor": 0.12494521474397614,
+     "mean_entropy": 0.8615055731117574,
+     "mean_explained_variance": 0.7465329310855522,
+     "mean_kl_to_ref_on_rollout": 0.7859694218757202,
+     "rollout_action_eq_teacher_label_share": 0.5669885579810111,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 11858.5
+    },
+    "98": {
+     "mean_clip_factor": 0.12853847984912542,
+     "mean_entropy": 0.6602236537775975,
+     "mean_explained_variance": 0.799154768066458,
+     "mean_kl_to_ref_on_rollout": 0.6646975800395012,
+     "rollout_action_eq_teacher_label_share": 0.6630581867388363,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6870.333333333333
+    },
+    "99": {
+     "mean_clip_factor": 0.1252391761940575,
+     "mean_entropy": 0.7926396066512988,
+     "mean_explained_variance": 0.7791983903018519,
+     "mean_kl_to_ref_on_rollout": 0.7936614237877787,
+     "rollout_action_eq_teacher_label_share": 0.5810440122824975,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12128.5
+    }
+   },
+   "torch_seeds_ok": true
+  },
+  "m75_arm_of_48600": {
+   "decisions": 1505280,
+   "difficulty_reported_ok": true,
+   "episodes_started": 203,
+   "game_seed_range": [
+    105151,
+    105353
+   ],
+   "model_sha256": "ee5f5890f7673abdf85e128ca924e3fd247468622c8dc17e61af43212b2efb7b",
+   "parts_cpu": {
+    "run_meta_train_48600_48_107.json": {
+     "math_env": {
+      "ATEN_CPU_CAPABILITY": "default",
+      "MKL_CBWR": "COMPAT",
+      "ONEDNN_MAX_CPU_ISA": "SSE41"
+     },
+     "model_name": "Intel(R) Xeon(R) 6975P-C",
+     "vendor": "Intel"
+    }
+   },
+   "phases_done": 60,
+   "phases_unique": 60,
+   "report_only": {
+    "100": {
+     "mean_clip_factor": 0.1305785317172234,
+     "mean_entropy": 0.6852272501481431,
+     "mean_explained_variance": 0.7266463558527241,
+     "mean_kl_to_ref_on_rollout": 0.6733471569510139,
+     "rollout_action_eq_teacher_label_share": 0.654473951285521,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 8472.5
+    },
+    "101": {
+     "mean_clip_factor": 0.12298606727208464,
+     "mean_entropy": 0.762400200286386,
+     "mean_explained_variance": 0.7551387908146778,
+     "mean_kl_to_ref_on_rollout": 0.7188148674916248,
+     "rollout_action_eq_teacher_label_share": 0.5908322056833559,
+     "stage": 1,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7714.666666666667
+    },
+    "102": {
+     "mean_clip_factor": 0.12974340035593276,
+     "mean_entropy": 0.6629327004395273,
+     "mean_explained_variance": 0.7935381101624701,
+     "mean_kl_to_ref_on_rollout": 0.654511500073939,
+     "rollout_action_eq_teacher_label_share": 0.6669485791610285,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 9127.0
+    },
+    "103": {
+     "mean_clip_factor": 0.12312266044350992,
+     "mean_entropy": 0.79003016587955,
+     "mean_explained_variance": 0.7630112960742249,
+     "mean_kl_to_ref_on_rollout": 0.7410770402270921,
+     "rollout_action_eq_teacher_label_share": 0.5827402497051527,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 8685.0
+    },
+    "104": {
+     "mean_clip_factor": 0.13059475177473678,
+     "mean_entropy": 0.6021086035001719,
+     "mean_explained_variance": 0.7971626913957672,
+     "mean_kl_to_ref_on_rollout": 0.4074100508373611,
+     "rollout_action_eq_teacher_label_share": 0.6882470119521913,
+     "stage": 3,
+     "train_episodes_finished": 4,
+     "train_mean_alive": 5563.25
+    },
+    "105": {
+     "mean_clip_factor": 0.1216888918840883,
+     "mean_entropy": 0.7855496191210589,
+     "mean_explained_variance": 0.7611150081305172,
+     "mean_kl_to_ref_on_rollout": 0.9436436520547283,
+     "rollout_action_eq_teacher_label_share": 0.5872262026612077,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12240.5
+    },
+    "106": {
+     "mean_clip_factor": 0.1287995296101285,
+     "mean_entropy": 0.6648773057576345,
+     "mean_explained_variance": 0.8197956037476506,
+     "mean_kl_to_ref_on_rollout": 0.46861270754312984,
+     "rollout_action_eq_teacher_label_share": 0.6574366063328869,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6802.333333333333
+    },
+    "107": {
+     "mean_clip_factor": 0.1243384435428898,
+     "mean_entropy": 0.787983195970253,
+     "mean_explained_variance": 0.7477448197763972,
+     "mean_kl_to_ref_on_rollout": 0.7725366004267518,
+     "rollout_action_eq_teacher_label_share": 0.5970535128036769,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 9689.0
+    },
+    "48": {
+     "mean_clip_factor": 0.12823023225284844,
+     "mean_entropy": 0.7555968135557308,
+     "mean_explained_variance": 0.7422666669905145,
+     "mean_kl_to_ref_on_rollout": 0.580962808384579,
+     "rollout_action_eq_teacher_label_share": 0.6303251239879615,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 8080.333333333333
+    },
+    "49": {
+     "mean_clip_factor": 0.12342932153664234,
+     "mean_entropy": 0.8315807674745364,
+     "mean_explained_variance": 0.682145338215219,
+     "mean_kl_to_ref_on_rollout": 0.6983893465022651,
+     "rollout_action_eq_teacher_label_share": 0.5358034800409417,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12125.0
+    },
+    "50": {
+     "mean_clip_factor": 0.12924393116003433,
+     "mean_entropy": 0.6696271978565776,
+     "mean_explained_variance": 0.7373787635974779,
+     "mean_kl_to_ref_on_rollout": 0.5049403800952191,
+     "rollout_action_eq_teacher_label_share": 0.6535543215633081,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6787.666666666667
+    },
+    "51": {
+     "mean_clip_factor": 0.12105832229568365,
+     "mean_entropy": 0.892228332481214,
+     "mean_explained_variance": 0.7313860851824345,
+     "mean_kl_to_ref_on_rollout": 0.6307554172009838,
+     "rollout_action_eq_teacher_label_share": 0.5398441937839812,
+     "stage": 1,
+     "train_episodes_finished": 1,
+     "train_mean_alive": 12627.0
+    },
+    "52": {
+     "mean_clip_factor": 0.12631704687975068,
+     "mean_entropy": 0.7390625265578986,
+     "mean_explained_variance": 0.7298983539905782,
+     "mean_kl_to_ref_on_rollout": 0.5075501236988573,
+     "rollout_action_eq_teacher_label_share": 0.6421940570556568,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7282.0
+    },
+    "53": {
+     "mean_clip_factor": 0.11987810467816035,
+     "mean_entropy": 0.8810708978194364,
+     "mean_explained_variance": 0.7272710878551646,
+     "mean_kl_to_ref_on_rollout": 0.7398166042201373,
+     "rollout_action_eq_teacher_label_share": 0.5443760807495878,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12317.0
+    },
+    "54": {
+     "mean_clip_factor": 0.12701107345314241,
+     "mean_entropy": 0.6582577227405748,
+     "mean_explained_variance": 0.7834066396550406,
+     "mean_kl_to_ref_on_rollout": 0.3361901680425722,
+     "rollout_action_eq_teacher_label_share": 0.6743703831698994,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6041.0
+    },
+    "55": {
+     "mean_clip_factor": 0.12315834994546061,
+     "mean_entropy": 0.826615197355954,
+     "mean_explained_variance": 0.6752052985674966,
+     "mean_kl_to_ref_on_rollout": 0.704301289149693,
+     "rollout_action_eq_teacher_label_share": 0.5431312581172232,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 9691.0
+    },
+    "56": {
+     "mean_clip_factor": 0.1292341105162195,
+     "mean_entropy": 0.7338630326605421,
+     "mean_explained_variance": 0.7082993282162373,
+     "mean_kl_to_ref_on_rollout": 0.4747058157714046,
+     "rollout_action_eq_teacher_label_share": 0.5926928281461434,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 8364.0
+    },
+    "57": {
+     "mean_clip_factor": 0.12300110944275645,
+     "mean_entropy": 0.8389295917004347,
+     "mean_explained_variance": 0.7137707524306043,
+     "mean_kl_to_ref_on_rollout": 0.6650677888977284,
+     "rollout_action_eq_teacher_label_share": 0.5528369542290656,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 7910.5
+    },
+    "58": {
+     "mean_clip_factor": 0.12771283590316052,
+     "mean_entropy": 0.7547062172421387,
+     "mean_explained_variance": 0.7161566565295596,
+     "mean_kl_to_ref_on_rollout": 0.6155885737769458,
+     "rollout_action_eq_teacher_label_share": 0.625407994574202,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7932.0
+    },
+    "59": {
+     "mean_clip_factor": 0.12067030092143945,
+     "mean_entropy": 0.8504009001166084,
+     "mean_explained_variance": 0.7199222255924306,
+     "mean_kl_to_ref_on_rollout": 0.7601425699433502,
+     "rollout_action_eq_teacher_label_share": 0.5546769282814614,
+     "stage": 1,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7972.666666666667
+    },
+    "60": {
+     "mean_clip_factor": 0.1288702013566829,
+     "mean_entropy": 0.7505442872833537,
+     "mean_explained_variance": 0.739874653186086,
+     "mean_kl_to_ref_on_rollout": 0.6119721732577499,
+     "rollout_action_eq_teacher_label_share": 0.6184878213802436,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 9311.5
+    },
+    "61": {
+     "mean_clip_factor": 0.12220723394631587,
+     "mean_entropy": 0.8914732753764838,
+     "mean_explained_variance": 0.7462801329448415,
+     "mean_kl_to_ref_on_rollout": 0.6760506083314516,
+     "rollout_action_eq_teacher_label_share": 0.5564380757420676,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12317.5
+    },
+    "62": {
+     "mean_clip_factor": 0.1294196028258595,
+     "mean_entropy": 0.6821167031493114,
+     "mean_explained_variance": 0.7236182539550351,
+     "mean_kl_to_ref_on_rollout": 0.6721399672785584,
+     "rollout_action_eq_teacher_label_share": 0.6519011487431647,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7563.666666666667
+    },
+    "63": {
+     "mean_clip_factor": 0.1227430538605016,
+     "mean_entropy": 0.8319770666979709,
+     "mean_explained_variance": 0.7362155108307066,
+     "mean_kl_to_ref_on_rollout": 0.6691014626804663,
+     "rollout_action_eq_teacher_label_share": 0.558806631648063,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12072.0
+    },
+    "64": {
+     "mean_clip_factor": 0.12789626730604822,
+     "mean_entropy": 0.6721766837492433,
+     "mean_explained_variance": 0.7911280985283574,
+     "mean_kl_to_ref_on_rollout": 0.5120023384842337,
+     "rollout_action_eq_teacher_label_share": 0.6666949260311136,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6853.0
+    },
+    "65": {
+     "mean_clip_factor": 0.12639434720802062,
+     "mean_entropy": 0.7875477078902934,
+     "mean_explained_variance": 0.718751402609939,
+     "mean_kl_to_ref_on_rollout": 0.6684189405368299,
+     "rollout_action_eq_teacher_label_share": 0.5784569511740589,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 10039.5
+    },
+    "66": {
+     "mean_clip_factor": 0.13062025818413825,
+     "mean_entropy": 0.7011367541414742,
+     "mean_explained_variance": 0.7791246166804838,
+     "mean_kl_to_ref_on_rollout": 0.4968833869361148,
+     "rollout_action_eq_teacher_label_share": 0.6441982408660352,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 8988.5
+    },
+    "67": {
+     "mean_clip_factor": 0.1232161888560509,
+     "mean_entropy": 0.8376915918244999,
+     "mean_explained_variance": 0.7350731610142699,
+     "mean_kl_to_ref_on_rollout": 0.6331724311624255,
+     "rollout_action_eq_teacher_label_share": 0.5724255457275014,
+     "stage": 1,
+     "train_episodes_finished": 1,
+     "train_mean_alive": 11927.0
+    },
+    "68": {
+     "mean_clip_factor": 0.12890813231397272,
+     "mean_entropy": 0.7216557206738056,
+     "mean_explained_variance": 0.74985701452346,
+     "mean_kl_to_ref_on_rollout": 0.5706841424867815,
+     "rollout_action_eq_teacher_label_share": 0.6260148849797023,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 9252.0
+    },
+    "69": {
+     "mean_clip_factor": 0.12508031603916345,
+     "mean_entropy": 0.8423752273879566,
+     "mean_explained_variance": 0.7672098192257882,
+     "mean_kl_to_ref_on_rollout": 0.7062992806337318,
+     "rollout_action_eq_teacher_label_share": 0.5574934340118188,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 11745.5
+    },
+    "70": {
+     "mean_clip_factor": 0.13139970260580242,
+     "mean_entropy": 0.6655101514830045,
+     "mean_explained_variance": 0.7507538404064343,
+     "mean_kl_to_ref_on_rollout": 0.39634250948319627,
+     "rollout_action_eq_teacher_label_share": 0.6680359435173299,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6895.333333333333
+    },
+    "71": {
+     "mean_clip_factor": 0.12149857563728372,
+     "mean_entropy": 0.8538982676038024,
+     "mean_explained_variance": 0.7331567418792383,
+     "mean_kl_to_ref_on_rollout": 0.7590425349011714,
+     "rollout_action_eq_teacher_label_share": 0.548598544255439,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 11994.0
+    },
+    "72": {
+     "mean_clip_factor": 0.1267048228562051,
+     "mean_entropy": 0.7688765349531812,
+     "mean_explained_variance": 0.7857605153680585,
+     "mean_kl_to_ref_on_rollout": 0.689905370148469,
+     "rollout_action_eq_teacher_label_share": 0.6187724108837798,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 8674.0
+    },
+    "73": {
+     "mean_clip_factor": 0.12206154430231343,
+     "mean_entropy": 0.825029650066352,
+     "mean_explained_variance": 0.7255300914929227,
+     "mean_kl_to_ref_on_rollout": 0.6829349842606759,
+     "rollout_action_eq_teacher_label_share": 0.5757550886408405,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12126.5
+    },
+    "74": {
+     "mean_clip_factor": 0.12682097495518882,
+     "mean_entropy": 0.673236615547188,
+     "mean_explained_variance": 0.7510706371999362,
+     "mean_kl_to_ref_on_rollout": 0.5907091994066628,
+     "rollout_action_eq_teacher_label_share": 0.649402390438247,
+     "stage": 3,
+     "train_episodes_finished": 4,
+     "train_mean_alive": 5812.75
+    },
+    "75": {
+     "mean_clip_factor": 0.12507881292398007,
+     "mean_entropy": 0.8440252669792319,
+     "mean_explained_variance": 0.6945692302854097,
+     "mean_kl_to_ref_on_rollout": 0.7226432835569188,
+     "rollout_action_eq_teacher_label_share": 0.5576042568988987,
+     "stage": 1,
+     "train_episodes_finished": 1,
+     "train_mean_alive": 12831.0
+    },
+    "76": {
+     "mean_clip_factor": 0.12979551360011476,
+     "mean_entropy": 0.6654954749083488,
+     "mean_explained_variance": 0.7611666683289883,
+     "mean_kl_to_ref_on_rollout": 0.3686623614357442,
+     "rollout_action_eq_teacher_label_share": 0.6720300817629312,
+     "stage": 3,
+     "train_episodes_finished": 4,
+     "train_mean_alive": 5503.25
+    },
+    "77": {
+     "mean_clip_factor": 0.12474433752247932,
+     "mean_entropy": 0.8167121767218471,
+     "mean_explained_variance": 0.7545679364024521,
+     "mean_kl_to_ref_on_rollout": 0.7691163219967667,
+     "rollout_action_eq_teacher_label_share": 0.5857271831910703,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 10674.0
+    },
+    "78": {
+     "mean_clip_factor": 0.13161372818861117,
+     "mean_entropy": 0.7443013148933497,
+     "mean_explained_variance": 0.7650262527655661,
+     "mean_kl_to_ref_on_rollout": 0.5911864977405996,
+     "rollout_action_eq_teacher_label_share": 0.6354025710419485,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 8144.0
+    },
+    "79": {
+     "mean_clip_factor": 0.12335775034212125,
+     "mean_entropy": 0.816795581286507,
+     "mean_explained_variance": 0.6724473450502553,
+     "mean_kl_to_ref_on_rollout": 0.8283766085396007,
+     "rollout_action_eq_teacher_label_share": 0.5786334496470016,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12195.0
+    },
+    "80": {
+     "mean_clip_factor": 0.1319564448087363,
+     "mean_entropy": 0.6462772025498656,
+     "mean_explained_variance": 0.6918792898166725,
+     "mean_kl_to_ref_on_rollout": 0.5325768770916122,
+     "rollout_action_eq_teacher_label_share": 0.6695321612164672,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6743.666666666667
+    },
+    "81": {
+     "mean_clip_factor": 0.12348644276991992,
+     "mean_entropy": 0.8493662629447574,
+     "mean_explained_variance": 0.7166778820212965,
+     "mean_kl_to_ref_on_rollout": 0.7189304469799509,
+     "rollout_action_eq_teacher_label_share": 0.5507062436028659,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12413.5
+    },
+    "82": {
+     "mean_clip_factor": 0.13049550242025282,
+     "mean_entropy": 0.658721179150197,
+     "mean_explained_variance": 0.7576450015679795,
+     "mean_kl_to_ref_on_rollout": 0.3887800797820091,
+     "rollout_action_eq_teacher_label_share": 0.6707642745114663,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6747.666666666667
+    },
+    "83": {
+     "mean_clip_factor": 0.12366982748726393,
+     "mean_entropy": 0.8300617339982822,
+     "mean_explained_variance": 0.7132459509585298,
+     "mean_kl_to_ref_on_rollout": 0.8057369620216136,
+     "rollout_action_eq_teacher_label_share": 0.5574206755373593,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12404.5
+    },
+    "84": {
+     "mean_clip_factor": 0.13023003485974552,
+     "mean_entropy": 0.7046645254048766,
+     "mean_explained_variance": 0.7647099502099446,
+     "mean_kl_to_ref_on_rollout": 0.5266274090628235,
+     "rollout_action_eq_teacher_label_share": 0.6628375227841126,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7245.0
+    },
+    "85": {
+     "mean_clip_factor": 0.12139410186149087,
+     "mean_entropy": 0.8215755095885953,
+     "mean_explained_variance": 0.7467118086065216,
+     "mean_kl_to_ref_on_rollout": 0.8021336343823647,
+     "rollout_action_eq_teacher_label_share": 0.5711677351294328,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12073.5
+    },
+    "86": {
+     "mean_clip_factor": 0.12765063244370636,
+     "mean_entropy": 0.6507181924273621,
+     "mean_explained_variance": 0.8003825784968641,
+     "mean_kl_to_ref_on_rollout": 0.4121196797611762,
+     "rollout_action_eq_teacher_label_share": 0.6715696663982027,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6982.0
+    },
+    "87": {
+     "mean_clip_factor": 0.11994804577686823,
+     "mean_entropy": 0.8072523086531354,
+     "mean_explained_variance": 0.628357449457161,
+     "mean_kl_to_ref_on_rollout": 0.7799318064840473,
+     "rollout_action_eq_teacher_label_share": 0.5846059365404299,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12270.0
+    },
+    "88": {
+     "mean_clip_factor": 0.129696886196774,
+     "mean_entropy": 0.6382737457942294,
+     "mean_explained_variance": 0.7568848295824337,
+     "mean_kl_to_ref_on_rollout": 0.4074696310016574,
+     "rollout_action_eq_teacher_label_share": 0.6827954672756258,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6339.333333333333
+    },
+    "89": {
+     "mean_clip_factor": 0.12178445727003784,
+     "mean_entropy": 0.7989714745817021,
+     "mean_explained_variance": 0.7385276415885017,
+     "mean_kl_to_ref_on_rollout": 0.6556993771572502,
+     "rollout_action_eq_teacher_label_share": 0.573265097236438,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12163.5
+    },
+    "90": {
+     "mean_clip_factor": 0.12982292165185716,
+     "mean_entropy": 0.6375384029115037,
+     "mean_explained_variance": 0.8270668393030196,
+     "mean_kl_to_ref_on_rollout": 0.4064442750294598,
+     "rollout_action_eq_teacher_label_share": 0.6900727428326915,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6699.666666666667
+    },
+    "91": {
+     "mean_clip_factor": 0.1240354822318835,
+     "mean_entropy": 0.7829070130211054,
+     "mean_explained_variance": 0.7464726823396036,
+     "mean_kl_to_ref_on_rollout": 0.6986601237131624,
+     "rollout_action_eq_teacher_label_share": 0.5850830330889966,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 10154.5
+    },
+    "92": {
+     "mean_clip_factor": 0.12709689439967445,
+     "mean_entropy": 0.6889670845976441,
+     "mean_explained_variance": 0.7525282680254974,
+     "mean_kl_to_ref_on_rollout": 0.5900799653359822,
+     "rollout_action_eq_teacher_label_share": 0.635952300405954,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7729.666666666667
+    },
+    "93": {
+     "mean_clip_factor": 0.12235538389275646,
+     "mean_entropy": 0.8437631413986793,
+     "mean_explained_variance": 0.759202626704384,
+     "mean_kl_to_ref_on_rollout": 0.7371067471650182,
+     "rollout_action_eq_teacher_label_share": 0.5741296762152074,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12259.5
+    },
+    "94": {
+     "mean_clip_factor": 0.12905870128877184,
+     "mean_entropy": 0.6622553736503635,
+     "mean_explained_variance": 0.787201054981962,
+     "mean_kl_to_ref_on_rollout": 0.5670002351457976,
+     "rollout_action_eq_teacher_label_share": 0.6696191698759093,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6587.666666666667
+    },
+    "95": {
+     "mean_clip_factor": 0.12342066760954895,
+     "mean_entropy": 0.8227946033359183,
+     "mean_explained_variance": 0.7796136054512339,
+     "mean_kl_to_ref_on_rollout": 0.7291867933711227,
+     "rollout_action_eq_teacher_label_share": 0.5704401228249744,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12376.0
+    },
+    "96": {
+     "mean_clip_factor": 0.1318740049082313,
+     "mean_entropy": 0.6571416154085677,
+     "mean_explained_variance": 0.7483127471317982,
+     "mean_kl_to_ref_on_rollout": 0.6290378134925755,
+     "rollout_action_eq_teacher_label_share": 0.679072527658853,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7432.0
+    },
+    "97": {
+     "mean_clip_factor": 0.12451580746673563,
+     "mean_entropy": 0.815406434532559,
+     "mean_explained_variance": 0.7571480009975394,
+     "mean_kl_to_ref_on_rollout": 0.7479502604323991,
+     "rollout_action_eq_teacher_label_share": 0.589396110542477,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 11835.5
+    },
+    "98": {
+     "mean_clip_factor": 0.13050589105580246,
+     "mean_entropy": 0.6828098048037868,
+     "mean_explained_variance": 0.7359426612163104,
+     "mean_kl_to_ref_on_rollout": 0.6567486639381671,
+     "rollout_action_eq_teacher_label_share": 0.6624661705006766,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 8269.5
+    },
+    "99": {
+     "mean_clip_factor": 0.12388881847226618,
+     "mean_entropy": 0.7899221494337734,
+     "mean_explained_variance": 0.7993255456472932,
+     "mean_kl_to_ref_on_rollout": 0.7731073573231697,
+     "rollout_action_eq_teacher_label_share": 0.572554169402495,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 10764.5
+    }
+   },
+   "torch_seeds_ok": true
+  },
+  "m75_arm_of_48700": {
+   "decisions": 1505280,
+   "difficulty_reported_ok": true,
+   "episodes_started": 206,
+   "game_seed_range": [
+    106144,
+    106349
+   ],
+   "model_sha256": "29329b3d486e7cccf810a2585b3f32b38b71dbffe6eef5a05b419b5ee55bebfb",
+   "parts_cpu": {
+    "run_meta_train_48700_48_107.json": {
+     "math_env": {
+      "ATEN_CPU_CAPABILITY": "default",
+      "MKL_CBWR": "COMPAT",
+      "ONEDNN_MAX_CPU_ISA": "SSE41"
+     },
+     "model_name": "AMD EPYC 9V74 80-Core Processor",
+     "vendor": "AMD"
+    }
+   },
+   "phases_done": 60,
+   "phases_unique": 60,
+   "report_only": {
+    "100": {
+     "mean_clip_factor": 0.12655582017480363,
+     "mean_entropy": 0.5916011826401311,
+     "mean_explained_variance": 0.7704483661413911,
+     "mean_kl_to_ref_on_rollout": 0.5029833947061276,
+     "rollout_action_eq_teacher_label_share": 0.6924273186746728,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 5412.666666666667
+    },
+    "101": {
+     "mean_clip_factor": 0.12322191483524741,
+     "mean_entropy": 0.7757202457845667,
+     "mean_explained_variance": 0.7377876357801546,
+     "mean_kl_to_ref_on_rollout": 0.7805937838797666,
+     "rollout_action_eq_teacher_label_share": 0.6012799461075323,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 9493.5
+    },
+    "102": {
+     "mean_clip_factor": 0.13057170263579468,
+     "mean_entropy": 0.6011792586460634,
+     "mean_explained_variance": 0.8277994111258881,
+     "mean_kl_to_ref_on_rollout": 0.6286401800355133,
+     "rollout_action_eq_teacher_label_share": 0.6818278156924251,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7346.0
+    },
+    "103": {
+     "mean_clip_factor": 0.12330545791404937,
+     "mean_entropy": 0.7773552928309964,
+     "mean_explained_variance": 0.7262779512088908,
+     "mean_kl_to_ref_on_rollout": 0.7708308246670937,
+     "rollout_action_eq_teacher_label_share": 0.5963235593151409,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 10913.0
+    },
+    "104": {
+     "mean_clip_factor": 0.1297539494489495,
+     "mean_entropy": 0.6166730454970836,
+     "mean_explained_variance": 0.7828329258745528,
+     "mean_kl_to_ref_on_rollout": 0.5939331805827667,
+     "rollout_action_eq_teacher_label_share": 0.6680089864778941,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7293.0
+    },
+    "105": {
+     "mean_clip_factor": 0.12039119292912724,
+     "mean_entropy": 0.7731509644500151,
+     "mean_explained_variance": 0.6489024013789355,
+     "mean_kl_to_ref_on_rollout": 0.7481332482123861,
+     "rollout_action_eq_teacher_label_share": 0.6137297165399163,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 11116.0
+    },
+    "106": {
+     "mean_clip_factor": 0.12702625913025237,
+     "mean_entropy": 0.6183041051761913,
+     "mean_explained_variance": 0.8233251746298529,
+     "mean_kl_to_ref_on_rollout": 0.8779706916942889,
+     "rollout_action_eq_teacher_label_share": 0.6924475642760487,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 9175.0
+    },
+    "107": {
+     "mean_clip_factor": 0.12332169790836565,
+     "mean_entropy": 0.7815303246024996,
+     "mean_explained_variance": 0.6841604301388536,
+     "mean_kl_to_ref_on_rollout": 0.7121004526104245,
+     "rollout_action_eq_teacher_label_share": 0.5889344432020541,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12007.5
+    },
+    "48": {
+     "mean_clip_factor": 0.1299020584787668,
+     "mean_entropy": 0.5986279537164777,
+     "mean_explained_variance": 0.7224179943300598,
+     "mean_kl_to_ref_on_rollout": 0.33479499539398416,
+     "rollout_action_eq_teacher_label_share": 0.6760349904728911,
+     "stage": 3,
+     "train_episodes_finished": 4,
+     "train_mean_alive": 5554.25
+    },
+    "49": {
+     "mean_clip_factor": 0.12168048582296644,
+     "mean_entropy": 0.8403705573279638,
+     "mean_explained_variance": 0.7450213603342736,
+     "mean_kl_to_ref_on_rollout": 0.6854631326028279,
+     "rollout_action_eq_teacher_label_share": 0.5716103086014446,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 10692.5
+    },
+    "50": {
+     "mean_clip_factor": 0.12564098850272043,
+     "mean_entropy": 0.6663877384366506,
+     "mean_explained_variance": 0.7587691406975723,
+     "mean_kl_to_ref_on_rollout": 0.49046243533340034,
+     "rollout_action_eq_teacher_label_share": 0.6489766576454669,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 9102.0
+    },
+    "51": {
+     "mean_clip_factor": 0.12449012608327076,
+     "mean_entropy": 0.7877146656796032,
+     "mean_explained_variance": 0.703888405324354,
+     "mean_kl_to_ref_on_rollout": 0.6849257696648033,
+     "rollout_action_eq_teacher_label_share": 0.5854971632086802,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 8487.0
+    },
+    "52": {
+     "mean_clip_factor": 0.12919268499078465,
+     "mean_entropy": 0.6533846528392894,
+     "mean_explained_variance": 0.7101940622096785,
+     "mean_kl_to_ref_on_rollout": 0.384168164386433,
+     "rollout_action_eq_teacher_label_share": 0.6526743688489517,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6020.333333333333
+    },
+    "53": {
+     "mean_clip_factor": 0.12257490892003355,
+     "mean_entropy": 0.8013001589617711,
+     "mean_explained_variance": 0.7389127745897098,
+     "mean_kl_to_ref_on_rollout": 0.6535321948479633,
+     "rollout_action_eq_teacher_label_share": 0.5764336473310196,
+     "stage": 1,
+     "train_episodes_finished": 1,
+     "train_mean_alive": 12427.0
+    },
+    "54": {
+     "mean_clip_factor": 0.12691947313303645,
+     "mean_entropy": 0.7147064430078454,
+     "mean_explained_variance": 0.6983530216415302,
+     "mean_kl_to_ref_on_rollout": 0.47996069278035847,
+     "rollout_action_eq_teacher_label_share": 0.6495263870094723,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 8150.5
+    },
+    "55": {
+     "mean_clip_factor": 0.12450939409283968,
+     "mean_entropy": 0.8130001827874886,
+     "mean_explained_variance": 0.679139308127947,
+     "mean_kl_to_ref_on_rollout": 0.6405826125826154,
+     "rollout_action_eq_teacher_label_share": 0.578259979529171,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12297.5
+    },
+    "56": {
+     "mean_clip_factor": 0.1280319771064663,
+     "mean_entropy": 0.6852478812999871,
+     "mean_explained_variance": 0.7437796171418025,
+     "mean_kl_to_ref_on_rollout": 0.579787253611246,
+     "rollout_action_eq_teacher_label_share": 0.661777796617354,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 8093.333333333333
+    },
+    "57": {
+     "mean_clip_factor": 0.12322115922136798,
+     "mean_entropy": 0.8206443256004808,
+     "mean_explained_variance": 0.7628782569015922,
+     "mean_kl_to_ref_on_rollout": 0.657316772153183,
+     "rollout_action_eq_teacher_label_share": 0.5829814613745125,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 11942.5
+    },
+    "58": {
+     "mean_clip_factor": 0.12784634755482277,
+     "mean_entropy": 0.6496473100625587,
+     "mean_explained_variance": 0.776049316358121,
+     "mean_kl_to_ref_on_rollout": 0.4563785483490448,
+     "rollout_action_eq_teacher_label_share": 0.6686910727936805,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6702.666666666667
+    },
+    "59": {
+     "mean_clip_factor": 0.12595059780575296,
+     "mean_entropy": 0.7828385643613506,
+     "mean_explained_variance": 0.715448312905984,
+     "mean_kl_to_ref_on_rollout": 0.6397657610323965,
+     "rollout_action_eq_teacher_label_share": 0.578907403501371,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 10469.5
+    },
+    "60": {
+     "mean_clip_factor": 0.12641043514034783,
+     "mean_entropy": 0.6624867639941524,
+     "mean_explained_variance": 0.7797906262114745,
+     "mean_kl_to_ref_on_rollout": 0.5353920646011829,
+     "rollout_action_eq_teacher_label_share": 0.6395986565197058,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6744.333333333333
+    },
+    "61": {
+     "mean_clip_factor": 0.12580388104917958,
+     "mean_entropy": 0.7947557948301641,
+     "mean_explained_variance": 0.6930977567706063,
+     "mean_kl_to_ref_on_rollout": 0.6850341886890178,
+     "rollout_action_eq_teacher_label_share": 0.5670269598707914,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 8175.5
+    },
+    "62": {
+     "mean_clip_factor": 0.12886862938798574,
+     "mean_entropy": 0.6257137947820355,
+     "mean_explained_variance": 0.7857440505773389,
+     "mean_kl_to_ref_on_rollout": 0.44203550961552834,
+     "rollout_action_eq_teacher_label_share": 0.6848675968724351,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6555.333333333333
+    },
+    "63": {
+     "mean_clip_factor": 0.12116355877009219,
+     "mean_entropy": 0.8078139068330733,
+     "mean_explained_variance": 0.7198207209409433,
+     "mean_kl_to_ref_on_rollout": 0.7032826597593269,
+     "rollout_action_eq_teacher_label_share": 0.5501452885014528,
+     "stage": 1,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7673.333333333333
+    },
+    "64": {
+     "mean_clip_factor": 0.12979085725294512,
+     "mean_entropy": 0.5972186350786336,
+     "mean_explained_variance": 0.7975261875185766,
+     "mean_kl_to_ref_on_rollout": 0.3572577907874876,
+     "rollout_action_eq_teacher_label_share": 0.6971245452970726,
+     "stage": 3,
+     "train_episodes_finished": 4,
+     "train_mean_alive": 5525.25
+    },
+    "65": {
+     "mean_clip_factor": 0.12509027615680332,
+     "mean_entropy": 0.7955680237132676,
+     "mean_explained_variance": 0.718742970575738,
+     "mean_kl_to_ref_on_rollout": 0.6709373739300942,
+     "rollout_action_eq_teacher_label_share": 0.5792431003139977,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12211.0
+    },
+    "66": {
+     "mean_clip_factor": 0.12776109958670903,
+     "mean_entropy": 0.6866926582511135,
+     "mean_explained_variance": 0.747362779269937,
+     "mean_kl_to_ref_on_rollout": 0.5548165606296792,
+     "rollout_action_eq_teacher_label_share": 0.6430418379890637,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7478.0
+    },
+    "67": {
+     "mean_clip_factor": 0.1217588381663144,
+     "mean_entropy": 0.8361090902068025,
+     "mean_explained_variance": 0.7151500133045797,
+     "mean_kl_to_ref_on_rollout": 0.6931505565132413,
+     "rollout_action_eq_teacher_label_share": 0.561808920362778,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 9987.5
+    },
+    "68": {
+     "mean_clip_factor": 0.12733212480971062,
+     "mean_entropy": 0.6712637913118744,
+     "mean_explained_variance": 0.7323230026625568,
+     "mean_kl_to_ref_on_rollout": 0.6225674263372714,
+     "rollout_action_eq_teacher_label_share": 0.6579203933703531,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7339.0
+    },
+    "69": {
+     "mean_clip_factor": 0.12332978921401776,
+     "mean_entropy": 0.8177040941937237,
+     "mean_explained_variance": 0.7652899698588187,
+     "mean_kl_to_ref_on_rollout": 0.6450029173675849,
+     "rollout_action_eq_teacher_label_share": 0.578308853363629,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12179.5
+    },
+    "70": {
+     "mean_clip_factor": 0.12859858158956441,
+     "mean_entropy": 0.6693596966773727,
+     "mean_explained_variance": 0.7535828709918566,
+     "mean_kl_to_ref_on_rollout": 0.6415876401398255,
+     "rollout_action_eq_teacher_label_share": 0.667033152909337,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 8975.5
+    },
+    "71": {
+     "mean_clip_factor": 0.12165015890625455,
+     "mean_entropy": 0.8071310230511792,
+     "mean_explained_variance": 0.7091139041050171,
+     "mean_kl_to_ref_on_rollout": 0.7138894212489225,
+     "rollout_action_eq_teacher_label_share": 0.5923401090728805,
+     "stage": 1,
+     "train_episodes_finished": 1,
+     "train_mean_alive": 12658.0
+    },
+    "72": {
+     "mean_clip_factor": 0.1286167410490282,
+     "mean_entropy": 0.6376477237553241,
+     "mean_explained_variance": 0.7141556624019175,
+     "mean_kl_to_ref_on_rollout": 0.3497851849058453,
+     "rollout_action_eq_teacher_label_share": 0.6759050753507708,
+     "stage": 3,
+     "train_episodes_finished": 4,
+     "train_mean_alive": 5949.25
+    },
+    "73": {
+     "mean_clip_factor": 0.11899719245815364,
+     "mean_entropy": 0.8308194597389511,
+     "mean_explained_variance": 0.7377168829795401,
+     "mean_kl_to_ref_on_rollout": 0.7195644445565282,
+     "rollout_action_eq_teacher_label_share": 0.5755497849549622,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12090.5
+    },
+    "74": {
+     "mean_clip_factor": 0.12423307995864576,
+     "mean_entropy": 0.691487380322449,
+     "mean_explained_variance": 0.6981244703517604,
+     "mean_kl_to_ref_on_rollout": 0.4966493181276078,
+     "rollout_action_eq_teacher_label_share": 0.6367682590818532,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7787.666666666667
+    },
+    "75": {
+     "mean_clip_factor": 0.12307254960094748,
+     "mean_entropy": 0.8198097272757061,
+     "mean_explained_variance": 0.7540033117782557,
+     "mean_kl_to_ref_on_rollout": 0.7534521441070401,
+     "rollout_action_eq_teacher_label_share": 0.5693875015529879,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 11582.0
+    },
+    "76": {
+     "mean_clip_factor": 0.1289039512351161,
+     "mean_entropy": 0.6121010260884555,
+     "mean_explained_variance": 0.8134318621871093,
+     "mean_kl_to_ref_on_rollout": 0.31465522686437686,
+     "rollout_action_eq_teacher_label_share": 0.6951488185234783,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 5798.0
+    },
+    "77": {
+     "mean_clip_factor": 0.12259546509295818,
+     "mean_entropy": 0.7812225369223375,
+     "mean_explained_variance": 0.7384251632541199,
+     "mean_kl_to_ref_on_rollout": 0.6971740035378203,
+     "rollout_action_eq_teacher_label_share": 0.5968474923234391,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 11910.5
+    },
+    "78": {
+     "mean_clip_factor": 0.1250019792671368,
+     "mean_entropy": 0.6612383379905048,
+     "mean_explained_variance": 0.7133963640425753,
+     "mean_kl_to_ref_on_rollout": 0.6404163934746567,
+     "rollout_action_eq_teacher_label_share": 0.63138485015472,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7350.333333333333
+    },
+    "79": {
+     "mean_clip_factor": 0.12406064201982321,
+     "mean_entropy": 0.7994011311544752,
+     "mean_explained_variance": 0.7270480631982386,
+     "mean_kl_to_ref_on_rollout": 0.6708064003258335,
+     "rollout_action_eq_teacher_label_share": 0.5932780695994747,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 10553.0
+    },
+    "80": {
+     "mean_clip_factor": 0.12646831825108615,
+     "mean_entropy": 0.7033907989543692,
+     "mean_explained_variance": 0.7925749675503754,
+     "mean_kl_to_ref_on_rollout": 0.7973017456884287,
+     "rollout_action_eq_teacher_label_share": 0.652232746955345,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 9252.5
+    },
+    "81": {
+     "mean_clip_factor": 0.1256723326282865,
+     "mean_entropy": 0.7929055994680646,
+     "mean_explained_variance": 0.7375790037401618,
+     "mean_kl_to_ref_on_rollout": 0.7735189330212924,
+     "rollout_action_eq_teacher_label_share": 0.5779599950304386,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 11366.5
+    },
+    "82": {
+     "mean_clip_factor": 0.1276874643382037,
+     "mean_entropy": 0.6647340366616845,
+     "mean_explained_variance": 0.7905556104156949,
+     "mean_kl_to_ref_on_rollout": 0.699598276341448,
+     "rollout_action_eq_teacher_label_share": 0.6588105633504302,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 8094.0
+    },
+    "83": {
+     "mean_clip_factor": 0.12445216309540934,
+     "mean_entropy": 0.7996996394548641,
+     "mean_explained_variance": 0.6956067918430967,
+     "mean_kl_to_ref_on_rollout": 0.7344898697064848,
+     "rollout_action_eq_teacher_label_share": 0.5702985878162918,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12205.0
+    },
+    "84": {
+     "mean_clip_factor": 0.12983828497701494,
+     "mean_entropy": 0.6446480251402043,
+     "mean_explained_variance": 0.79128815096783,
+     "mean_kl_to_ref_on_rollout": 0.7444890770224892,
+     "rollout_action_eq_teacher_label_share": 0.6611552774018945,
+     "stage": 3,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 8632.0
+    },
+    "85": {
+     "mean_clip_factor": 0.12067452376887207,
+     "mean_entropy": 0.8153722365481817,
+     "mean_explained_variance": 0.7372557768520797,
+     "mean_kl_to_ref_on_rollout": 0.7362112433326488,
+     "rollout_action_eq_teacher_label_share": 0.5723443966566583,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 11883.0
+    },
+    "86": {
+     "mean_clip_factor": 0.1283943371377736,
+     "mean_entropy": 0.6142003201233337,
+     "mean_explained_variance": 0.7983845311077494,
+     "mean_kl_to_ref_on_rollout": 0.38340937673133246,
+     "rollout_action_eq_teacher_label_share": 0.6923409218540758,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 6005.333333333333
+    },
+    "87": {
+     "mean_clip_factor": 0.12412192913707414,
+     "mean_entropy": 0.8047109740425129,
+     "mean_explained_variance": 0.7707995585508627,
+     "mean_kl_to_ref_on_rollout": 0.7466736648763929,
+     "rollout_action_eq_teacher_label_share": 0.585675795230627,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12164.5
+    },
+    "88": {
+     "mean_clip_factor": 0.12924442214156137,
+     "mean_entropy": 0.6461977072497259,
+     "mean_explained_variance": 0.8328874177506639,
+     "mean_kl_to_ref_on_rollout": 0.5217468687618265,
+     "rollout_action_eq_teacher_label_share": 0.6629223008774533,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7273.0
+    },
+    "89": {
+     "mean_clip_factor": 0.12014531867995315,
+     "mean_entropy": 0.8138891192324156,
+     "mean_explained_variance": 0.7713883343599545,
+     "mean_kl_to_ref_on_rollout": 0.7968097456863948,
+     "rollout_action_eq_teacher_label_share": 0.5775196979645436,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 10190.5
+    },
+    "90": {
+     "mean_clip_factor": 0.12830356058229359,
+     "mean_entropy": 0.6273249150253832,
+     "mean_explained_variance": 0.8192481132397428,
+     "mean_kl_to_ref_on_rollout": 0.5452559066518229,
+     "rollout_action_eq_teacher_label_share": 0.6907719045398669,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7488.0
+    },
+    "91": {
+     "mean_clip_factor": 0.1239881415494479,
+     "mean_entropy": 0.8210138259550595,
+     "mean_explained_variance": 0.753621542444451,
+     "mean_kl_to_ref_on_rollout": 0.787760038004846,
+     "rollout_action_eq_teacher_label_share": 0.5753095622644635,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 8902.5
+    },
+    "92": {
+     "mean_clip_factor": 0.1250074937154116,
+     "mean_entropy": 0.6486169068256811,
+     "mean_explained_variance": 0.7810833566511206,
+     "mean_kl_to_ref_on_rollout": 0.6267476820824097,
+     "rollout_action_eq_teacher_label_share": 0.6629223008774533,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7084.333333333333
+    },
+    "93": {
+     "mean_clip_factor": 0.12188200919185722,
+     "mean_entropy": 0.7902524865574526,
+     "mean_explained_variance": 0.708916586133345,
+     "mean_kl_to_ref_on_rollout": 0.7461358059425743,
+     "rollout_action_eq_teacher_label_share": 0.5848515864892528,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 12186.5
+    },
+    "94": {
+     "mean_clip_factor": 0.12829587974061565,
+     "mean_entropy": 0.6353850661710437,
+     "mean_explained_variance": 0.7923340695862284,
+     "mean_kl_to_ref_on_rollout": 0.4849857887899389,
+     "rollout_action_eq_teacher_label_share": 0.6775238671216899,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 5616.666666666667
+    },
+    "95": {
+     "mean_clip_factor": 0.12304742370072497,
+     "mean_entropy": 0.7697502329223314,
+     "mean_explained_variance": 0.7301419292231913,
+     "mean_kl_to_ref_on_rollout": 0.7637999194617174,
+     "rollout_action_eq_teacher_label_share": 0.6063699641425859,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 10351.0
+    },
+    "96": {
+     "mean_clip_factor": 0.13167181081723753,
+     "mean_entropy": 0.6115151654135398,
+     "mean_explained_variance": 0.8326850767224233,
+     "mean_kl_to_ref_on_rollout": 0.5233683943444368,
+     "rollout_action_eq_teacher_label_share": 0.6927218006867025,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 7487.333333333333
+    },
+    "97": {
+     "mean_clip_factor": 0.12326988714046797,
+     "mean_entropy": 0.7949354160691098,
+     "mean_explained_variance": 0.7628413067464985,
+     "mean_kl_to_ref_on_rollout": 0.7756833409776493,
+     "rollout_action_eq_teacher_label_share": 0.5877916963425364,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 8664.5
+    },
+    "98": {
+     "mean_clip_factor": 0.1288388657355209,
+     "mean_entropy": 0.6244655230880848,
+     "mean_explained_variance": 0.8205357138558359,
+     "mean_kl_to_ref_on_rollout": 0.6547403461775001,
+     "rollout_action_eq_teacher_label_share": 0.6878046712729431,
+     "stage": 3,
+     "train_episodes_finished": 3,
+     "train_mean_alive": 8000.666666666667
+    },
+    "99": {
+     "mean_clip_factor": 0.12219776633786131,
+     "mean_entropy": 0.7716873257292662,
+     "mean_explained_variance": 0.7742837060656749,
+     "mean_kl_to_ref_on_rollout": 0.8321583198041332,
+     "rollout_action_eq_teacher_label_share": 0.5979812603048217,
+     "stage": 1,
+     "train_episodes_finished": 2,
+     "train_mean_alive": 11995.5
+    }
+   },
+   "torch_seeds_ok": true
+  }
+ },
+ "training_integrity": true,
+ "v_report_only": {
+  "cp1": {
+   "arm_mean_val_score": 13820.208333333334,
+   "per_lineage": {
+    "m75_arm_of_48500": {
+     "E_clears": 4,
+     "E_deaths": 2,
+     "N_clears": 6,
+     "N_deaths": 12,
+     "S3_deaths": 24,
+     "S3_mean_S": 7589.375,
+     "S3_per_seed": [
+      5196,
+      9079,
+      5090,
+      5116,
+      9031,
+      9051,
+      9347,
+      8805
+     ],
+     "bombs": 0,
+     "decisions": 202421,
+     "difficulty_ok": true,
+     "fatal_outward": 0,
+     "val_score": 13589.375
+    },
+    "m75_arm_of_48600": {
+     "E_clears": 4,
+     "E_deaths": 2,
+     "N_clears": 7,
+     "N_deaths": 14,
+     "S3_deaths": 24,
+     "S3_mean_S": 8112.125,
+     "S3_per_seed": [
+      9035,
+      9048,
+      5282,
+      5549,
+      8958,
+      9055,
+      8932,
+      9038
+     ],
+     "bombs": 0,
+     "decisions": 210177,
+     "difficulty_ok": true,
+     "fatal_outward": 0,
+     "val_score": 15112.125
+    },
+    "m75_arm_of_48700": {
+     "E_clears": 4,
+     "E_deaths": 0,
+     "N_clears": 4,
+     "N_deaths": 16,
+     "S3_deaths": 24,
+     "S3_mean_S": 8759.125,
+     "S3_per_seed": [
+      6819,
+      9283,
+      9277,
+      9463,
+      9284,
+      8985,
+      9468,
+      7494
+     ],
+     "bombs": 0,
+     "decisions": 206298,
+     "difficulty_ok": true,
+     "fatal_outward": 0,
+     "val_score": 12759.125
+    }
+   }
+  },
+  "cp2": {
+   "arm_mean_val_score": 14165.25,
+   "per_lineage": {
+    "m75_arm_of_48500": {
+     "E_clears": 4,
+     "E_deaths": 5,
+     "N_clears": 6,
+     "N_deaths": 14,
+     "S3_deaths": 24,
+     "S3_mean_S": 8167.25,
+     "S3_per_seed": [
+      9346,
+      9258,
+      7726,
+      7233,
+      9275,
+      5315,
+      9642,
+      7543
+     ],
+     "bombs": 0,
+     "decisions": 203373,
+     "difficulty_ok": true,
+     "fatal_outward": 0,
+     "val_score": 14167.25
+    },
+    "m75_arm_of_48600": {
+     "E_clears": 4,
+     "E_deaths": 3,
+     "N_clears": 7,
+     "N_deaths": 13,
+     "S3_deaths": 24,
+     "S3_mean_S": 6919.875,
+     "S3_per_seed": [
+      5340,
+      7070,
+      7575,
+      7624,
+      7541,
+      5151,
+      7540,
+      7518
+     ],
+     "bombs": 0,
+     "decisions": 198746,
+     "difficulty_ok": true,
+     "fatal_outward": 0,
+     "val_score": 13919.875
+    },
+    "m75_arm_of_48700": {
+     "E_clears": 4,
+     "E_deaths": 1,
+     "N_clears": 6,
+     "N_deaths": 10,
+     "S3_deaths": 24,
+     "S3_mean_S": 8408.625,
+     "S3_per_seed": [
+      9478,
+      8411,
+      8909,
+      3970,
+      8911,
+      9473,
+      8903,
+      9214
+     ],
+     "bombs": 0,
+     "decisions": 206743,
+     "difficulty_ok": true,
+     "fatal_outward": 0,
+     "val_score": 14408.625
+    }
+   }
+  },
+  "ref_mean_val_score": 11409.166666666666,
+  "val_best_checkpoint_report_only": "cp2"
+ },
+ "within_hard_stop": true
+}

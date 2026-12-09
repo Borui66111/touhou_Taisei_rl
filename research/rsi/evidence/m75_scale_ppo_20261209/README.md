@@ -292,3 +292,37 @@ changed evidence file checked; 740 files).
 (dev-eval worst case 2,402,160 → ≤ 15,538,258; the report-only V evaluation of the index-107 models (960,900) does
 not fit and is cut, as preregistered). Dev eval: spec `m75-cp3d-20261210` (48500, 48600; launched before 48700 was
 collected) and `m75-cp3e-20261210` (48700); each job evaluates one committed index-107 model.
+
+## CP3 result — dev evaluation (primary) and final verdict: **H75 SUPPORTED**
+
+Dev eval of the three committed index-107 models (108 PPO phases beyond the E28r children; `cp3-eval --what dev`, the
+V validation child with the dev seed set, deterministic argmax, mask on, skills NONE, difficulty checked at every
+step): spec `m75-cp3d-20261210` (48500, 48600; fan-out run 48371277965) and `m75-cp3e-20261210` (48700; run
+48376795100), all three jobs on Intel Xeon 6975P-C with the pinned math env, 21 min each; committed back by the fixed
+commit-back step and merged with `m75_fanout.py merge` (manifests, rc 0, base sha256). `cp3-finalize` → `cp3/cp3.json`.
+
+| Lineage (index-107 sha256) | Stage 3 Easy S16 (10k) | E28r parent S16 | S3 deaths | Normal clears / deaths | Easy clears / deaths |
+|---|---|---|---|---|---|
+| 48500 (57a8e07c…) | **8,920.25** | 6,736.625 | 46 | 12 / 20 | 16 / 8 |
+| 48600 (ee5f5890…) | **8,204.625** | 7,302.9375 | 48 | 13 / 19 | 16 / 10 |
+| 48700 (29329b3d…) | **8,063.5625** | 6,225.375 | 42 | 16 / 15 | 16 / 5 |
+
+**Final criteria (preregistered, verbatim):**
+- Stage 3: ARM arm-mean S16 **8,396.15** ≥ 7,430.48 (= **1.243 × 6,754.979**) and > its E28r parent on **3/3** lineages
+  → **SUPPORTED**.
+- Normal: ΣC_N **41/48** ≥ 34 and ΣD_N **54** ≤ 79.9 → **SUPPORTED** (E28r parents 29/48, ΣD 94).
+- Guard: Easy ΣC **48/48** ≥ 46, ΣD **23** ≤ 24 (the narrowest margin: 1 death), Bombs **0**, fatal outward **0** → pass.
+- **H75 SUPPORTED** (both stages SUPPORTED and the guard holds). Training integrity (60 phases per lineage, torch
+  seeds 100 p + j + 5,000,000, difficulty reported per phase) and the dev difficulty check: OK. SUPPORTED → auditor
+  before it counts (G5 a); a first-ever capability may be a G2 milestone — the supervisor decides.
+
+**Report only.** Learned policy alone (no shield): its Stage 3 S16 (8,396) is below M81's E28r + test-time shield
+(9,501 on the same dev seeds, 10k) — different agents (M81 = old-budget policy + shield). 4 / 48 Stage 3 dev episodes
+reach the 10k cap (two lineages' runs at 10,000). Rollout KL to REF at indices 100–107 ≈ 0.67–0.84 (CP2 ≈ 0.5) while
+the rollout-action = teacher-label share stays ≈ 0.57–0.64 (the anchor does not pin the policy to the teacher).
+**V report on the index-107 models** (report only, prereg "cut first" if it could pass 16M): task total after CP3 =
+14,688,131, + V worst 960,900 = 15,649,031 ≤ 16M → runs as a separate report-only job (not part of any criterion).
+
+**Decisions CP3** (from the committed budget files): training 3 × 1,505,280 = 4,515,840; dev 518,582 + 507,418 +
+526,033 = 1,552,033 (worst 2,402,160); window replays 3 × 200,704 (attempt 2) + 852,992 charged for attempt 1 and the
+local pipeline check → CP3 train + dev 6,067,873 ≤ hard stop 7,878,900; **task total 14,688,131 of 16M**.
