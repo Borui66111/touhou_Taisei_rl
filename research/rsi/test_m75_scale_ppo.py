@@ -174,20 +174,19 @@ class Resume(unittest.TestCase):
 
 class CP3(unittest.TestCase):
     def test_constants(self):
-        self.assertEqual(m.CP3_PARTS, ((48, 77), (78, 107)))
-        self.assertEqual(m.CP3_PARTS[0][0], m.CP_LAST[2] + 1)
-        self.assertEqual(m.CP3_PARTS[-1][1], m.CP_LAST[3])
-        self.assertEqual(sum(hi - lo + 1 for lo, hi in m.CP3_PARTS), 60)
+        self.assertEqual(m.CP3_RANGE, (m.CP_LAST[2] + 1, m.CP_LAST[3]))
+        self.assertEqual(m.CP3_RANGE[1] - m.CP3_RANGE[0] + 1, 60)
         self.assertEqual(m.CP3_TRAIN, 4_515_840)
         self.assertEqual(m.CP3_DEV_WORST, 2_402_160)
         self.assertEqual(m.CP3_VAL_WORST, 960_900)
         self.assertEqual(m.CP3_HARD_STOP, 7_878_900)
         self.assertEqual(m.DEV_SEEDS, list(range(42152, 42168)))
         self.assertEqual({k: v[:2] for k, v in m.DEV.items()}, {'s3e': (3, 1), 's1n': (1, 2), 's1e': (1, 1)})
-        self.assertEqual(m.cp3_part(77), (48, 77))
-        self.assertEqual(m.cp3_part(107), (78, 107))
-        with self.assertRaises(SystemExit):
-            m.cp3_part(60)
+        self.assertEqual(m.cp3_bounds(47, 107), (48, 107))
+        self.assertEqual(m.cp3_bounds(80, 107), (81, 107))
+        for bad in ((46, 107), (47, 108), (107, 107), (60, 60)):
+            with self.assertRaises(SystemExit):
+                m.cp3_bounds(*bad)
 
     def test_no_dev_model_before_cp3(self):
         if not (m.OUT_DIR / m.cand(48500) / 'cp3_state_phase107.json').exists():
@@ -232,10 +231,10 @@ class Fanout(unittest.TestCase):
         import plan
         self.assertIn('research/rsi/m75_fanout.py', plan.ALLOWED_ENTRIES)
         self.assertEqual(w.EVIDENCE, m.OUT_DIR)
-        self.assertEqual(w.PART_ENDS, tuple(hi for _, hi in m.CP3_PARTS))
+        self.assertEqual((w.CP3_FIRST, w.CP3_LAST), m.CP3_RANGE)
         self.assertEqual(w.changed({'a': '1', 'b': '2'}, {'a': '1', 'b': '3', 'c': '4'}), ['b', 'c'])
         spec = {'job_id': 'm75-cp3a-test', 'entry': 'research/rsi/m75_fanout.py', 'timeout_minutes': 330,
-                'matrix': [{'name': f'train-{p}', 'args': ['m75-train', '--parent', str(p), '--upto', '77']}
+                'matrix': [{'name': f'train-{p}', 'args': ['m75-train', '--parent', str(p), '--from', '47', '--upto', '107']}
                            for p in m.PARENTS]}
         self.assertEqual(plan.validate(spec), [])
 

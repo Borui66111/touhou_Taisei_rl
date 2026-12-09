@@ -116,7 +116,9 @@ RESUME_LINEAGE_HARD_STOP = 210_000           # one lineage's window (CP3 parts o
 # (primary, fixed now): Stage 3 Easy 16 dev 10k (S16), Stage 1 Normal 16 dev 20k, Stage 1 Easy 16 dev 20k")
 DEV_SEEDS = list(range(42152, 42168))
 DEV = {'s3e': (3, EASY, DEV_SEEDS), 's1n': (1, NORMAL, DEV_SEEDS), 's1e': (1, EASY, DEV_SEEDS)}
-CP3_PARTS = ((48, 77), (78, 107))            # one runner job per lineage and part (each atomic; <= 330 min)
+CP3_RANGE = (48, 107)                        # run 2 (after attempt 1): one runner job per lineage trains as far as
+                                             # its wall limit allows and commits the last completed index as a
+                                             # resumable checkpoint; a continuation job resumes from it
 CP3_TRAIN = 60 * 25_088 * 3                  # 4,515,840
 CP3_DEV_WORST = 3 * (16 * (10_000 + 15) + 32 * (20_000 + 15))      # 2,402,160
 CP3_VAL_WORST = 3 * (8 * (10_000 + 15) + 12 * (20_000 + 15))       # 960,900 (report only; cut first)
@@ -883,8 +885,8 @@ def cmd_resume_prep(a):
     L = int(a.from_index) if getattr(a, 'from_index', None) is not None else CP_LAST[n - 1]
     if n == 2 and L != CP_LAST[1]:
         sys.exit('CP2 resumes from index 23')
-    if n == 3 and L not in [CP_LAST[2]] + [hi for _, hi in CP3_PARTS[:-1]]:
-        sys.exit('CP3 resumes from index 47 or from the end of a committed CP3 part')
+    if n == 3 and not (L == CP_LAST[2] or CP3_RANGE[0] <= L < CP3_RANGE[1]):
+        sys.exit('CP3 resumes from index 47 or from a committed CP3 checkpoint index 48-106')
     src_tag = f'cp{n - 1}' if L == CP_LAST[n - 1] else f'cp{n}'
     out, work0 = pathlib.Path(a.out_dir), pathlib.Path(a.work_dir)
     tag = f'cp{n}'
@@ -925,13 +927,11 @@ def cmd_resume_prep(a):
             yp = work / f'phase{i}.Y.npy'
             if not yp.exists():
                 np.save(yp, np.load(phase_labels_file(p, i))['v31'].astype(np.int64))
-        for i in win:
-            if (work / f'phase{i}.summary.json').exists():
-                continue
-            R.job(bud, f'resume_{p}_phase{i}', m61.PHASE,
-                  ME + ['restore', *_lib(R.a), '--parent', str(p), '--phase', str(i),
-                        '--source', 'm68' if i <= M68_LAST else 'm75', '--out', str(work / f'phase{i}')],
-                  str(work / f'resume_phase{i}.log'), prio=1)
+        todo = [i for i in win if not (work / f'phase{i}.summary.json').exists()]
+        _threads([(R.job, (bud, f'resume_{p}_phase{i}', m61.PHASE,
+                           ME + ['restore', *_lib(R.a), '--parent', str(p), '--phase', str(i),
+                                 '--source', 'm68' if i <= M68_LAST else 'm75', '--out', str(work / f'phase{i}')],
+                           str(work / f'resume_phase{i}.log'), 1)) for i in todo])   # nproc slots in parallel
         sums = {}
         for i in win:
             sp = work / f'phase{i}.summary.json'
@@ -941,7 +941,7 @@ def cmd_resume_prep(a):
                                     'phase_sizes': sizes, 'window_indices': win, 'window_ok': ok,
                                     'window_summaries': sums}
     _threads([(one, (p,)) for p in parents])
-    b = json.loads((out / tag / 'resume_budget.json').read_text())
+    b = json.loads(bud.path.read_text())          # run-2 fix: the CP3 budget file carries the lineage suffix
     rec['decisions'] = sum(b['charged'].values())
     rec['pass'] = all(v['window_ok'] for v in rec['lineages'].values()) and len(rec['lineages']) == len(parents)
     rec['provenance'] = _provenance(a)
@@ -1132,11 +1132,13 @@ def segment_finalize(out, n):
 
 
 # ------------------------------------------------------------------ CP3 (coded in run 2, before any CP3 phase / dev episode)
-def cp3_part(hi):
-    parts = [pt for pt in CP3_PARTS if pt[1] == hi]
-    if len(parts) != 1:
-        raise SystemExit(f'no CP3 part ends at {hi}')
-    return parts[0]
+def cp3_bounds(last_done, upto):
+    """Indices a CP3 job trains: last_done + 1 .. upto (last_done = 47 or a committed CP3 checkpoint index)."""
+    if not (last_done == CP_LAST[2] or CP3_RANGE[0] <= last_done < CP3_RANGE[1]):
+        raise SystemExit(f'bad CP3 resume index {last_done}')
+    if not last_done < upto <= CP3_RANGE[1]:
+        raise SystemExit(f'bad CP3 end index {upto}')
+    return last_done + 1, upto
 
 
 def cp3_dev_models(out=None):
@@ -1192,7 +1194,6 @@ def cmd_cp3_train(a):
     out, work0 = pathlib.Path(a.out_dir), pathlib.Path(a.work_dir)
     if not _cp2_unambiguous(out):
         sys.exit('CP3 needs an unambiguous CP2 pass (else the supervisor decides)')
-    lo, hi = cp3_part(int(a.upto))
     apply()
     parents = [int(x) for x in a.parents.split(',')]
     R = Run(a)
@@ -1201,41 +1202,40 @@ def cmd_cp3_train(a):
 
     def chain(p):
         cdir, work = out / cand(p), work0 / cand(p)
+        lo, hi = cp3_bounds(int(a.from_index), int(a.upto))
         key = f'{p}_{lo}_{hi}'
         bud = m67.Budget(out / 'cp3' / f'budget_train_{key}.json', 0, (hi - lo + 1) * m61.PHASE)
         bud.write()
         meta = {'parent': p, 'indices': [lo, hi], 'starts_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                 'provenance': _provenance(a), 'cpu': cpu_record()}
-        if not (work / f'state_phase{lo - 1}.json').exists():
-            bud.note({'job': cand(p), 'stopped': f'index {lo - 1} state missing'})
-            res[p] = False
+        if not (work / f'state_phase{lo - 1}.json').exists() or (work / f'state_phase{lo}.json').exists():
+            bud.note({'job': cand(p), 'stopped': f'work dir not at index {lo - 1}'})
+            res[p] = 'not started'
             return
-        done = True
+        last = lo - 1
         for j in range(lo, hi + 1):
-            if (work / f'state_phase{j}.json').exists():
-                continue
             if time.time() - t0 > a.wall_limit_s:
                 bud.note({'job': f'{cand(p)}_phase{j}', 'skipped': 'wall_limit'})
-                done = False
                 break
             if not phase_job(R, bud, p, j, work, cdir):
                 bud.note({'job': f'{cand(p)}_phase{j}', 'stopped': 'phase failed'})
-                done = False
                 break
-        if done:
-            model = work / f'model_phase{hi}.pt'
-            st = json.loads((work / f'state_phase{hi}.json').read_text())
-            done = st['model_sha256'] == sha256(model)
-            if done:
-                shutil.copyfile(model, cdir / f'cp3_model_phase{hi}.pt')
-                shutil.copyfile(work / f'state_phase{hi}.json', cdir / f'cp3_state_phase{hi}.json')
+            last = j
+        ok = False
+        if last >= lo:          # the last completed index becomes the committed (resumable) checkpoint
+            model = work / f'model_phase{last}.pt'
+            st = json.loads((work / f'state_phase{last}.json').read_text())
+            ok = st['model_sha256'] == sha256(model) and st['phase'] == last
+            if ok:
+                shutil.copyfile(model, cdir / f'cp3_model_phase{last}.pt')
+                shutil.copyfile(work / f'state_phase{last}.json', cdir / f'cp3_state_phase{last}.json')
         meta.update(finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), wall_s=round(time.time() - t0, 1),
-                    complete=done)
+                    last_completed_index=last, checkpoint_committed=ok, complete=ok and last == hi)
         _w(out / 'cp3' / f'run_meta_train_{key}.json', meta)
-        res[p] = done
+        res[p] = 'complete' if ok and last == hi else f'checkpoint {last}' if ok else 'failed'
     _threads([(chain, (p,)) for p in parents])
-    print(json.dumps({'cp3_part': [lo, hi], 'complete': res}))
-    return 0 if all(res.values()) else 1
+    print(json.dumps({'cp3_train': res}))
+    return 0 if all(v != 'failed' and v != 'not started' for v in res.values()) else 1
 
 
 def cmd_cp3_eval(a):
@@ -1257,23 +1257,27 @@ def cmd_cp3_eval(a):
         if devm.get(st['model_sha256']) != p:
             res[p] = 'index-107 model missing or sha256 mismatch'
             return
-        bud = m67.Budget(out / 'cp3' / f'budget_eval_{p}.json', 0,
-                         (CP3_DEV_WORST + CP3_VAL_WORST) // 3)
+        bud = m67.Budget(out / 'cp3' / f'budget_eval_{a.what}_{p}.json', 0,
+                         (CP3_DEV_WORST if a.what == 'dev' else CP3_VAL_WORST) // 3)
         bud.write()
         meta = {'parent': p, 'starts_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                 'provenance': _provenance(a), 'cpu': cpu_record()}
-        _threads([(val_job, (R, bud, f'{cand(p)}_cp3', mf, st['model_sha256'], blk, sd, cdir / f'dev_phase{CP_LAST[3]}',
-                             0, DEV)) for blk in DEV for sd in DEV[blk][2]])
-        worst_v = CP3_VAL_WORST // 3
-        if task_decisions(out) + worst_v <= TOTAL_BUDGET:
-            _threads(val_all(R, bud, f'{cand(p)}_cp3', mf, st['model_sha256'], cdir / f'val_phase{CP_LAST[3]}', prio=1))
-            meta['v_report'] = 'run'
-        else:
-            bud.note({'job': f'val_{cand(p)}_cp3', 'skipped': 'task budget: V report cut first (prereg)'})
-            meta['v_report'] = 'cut (task budget)'
+        if a.what == 'dev':
+            _threads([(val_job, (R, bud, f'{cand(p)}_cp3', mf, st['model_sha256'], blk, sd,
+                                 cdir / f'dev_phase{CP_LAST[3]}', 0, DEV)) for blk in DEV for sd in DEV[blk][2]])
+            res[p] = 'ok' if val_summary(cdir / f'dev_phase{CP_LAST[3]}', DEV) else 'dev incomplete'
+        else:   # V report only, run after every lineage's dev eval is merged; cut first if the task could pass 16M
+            if task_decisions(out) + CP3_VAL_WORST <= TOTAL_BUDGET:
+                _threads(val_all(R, bud, f'{cand(p)}_cp3', mf, st['model_sha256'], cdir / f'val_phase{CP_LAST[3]}',
+                                 prio=1))
+                meta['v_report'] = 'run'
+                res[p] = 'ok' if val_summary(cdir / f'val_phase{CP_LAST[3]}') else 'v incomplete'
+            else:
+                bud.note({'job': f'val_{cand(p)}_cp3', 'skipped': 'task budget: V report cut first (prereg)'})
+                meta['v_report'] = 'cut (task budget)'
+                res[p] = 'ok'
         meta.update(finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()))
-        _w(out / 'cp3' / f'run_meta_eval_{p}.json', meta)
-        res[p] = 'ok' if val_summary(cdir / f'dev_phase{CP_LAST[3]}', DEV) else 'dev incomplete'
+        _w(out / 'cp3' / f'run_meta_eval_{a.what}_{p}.json', meta)
     _threads([(one, (p,)) for p in parents])
     print(json.dumps({'cp3_eval': res}))
     return 0 if all(v == 'ok' for v in res.values()) else 1
@@ -1462,7 +1466,10 @@ def main(argv=None):
         s.add_argument('--parents', required=True)
         s.add_argument('--wall-limit-s', type=float, default=CP3_PART_WALL_S)
         if name == 'cp3-train':
-            s.add_argument('--upto', type=int, choices=[hi for _, hi in CP3_PARTS], required=True)
+            s.add_argument('--from-index', type=int, default=CP_LAST[2])
+            s.add_argument('--upto', type=int, default=CP_LAST[3])
+        else:
+            s.add_argument('--what', choices=['dev', 'v'], default='dev')
     s = sub.add_parser('restore')
     lib(s)
     s.add_argument('--parent', type=int, choices=PARENTS, required=True)

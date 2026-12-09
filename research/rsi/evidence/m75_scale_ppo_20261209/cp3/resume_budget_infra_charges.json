@@ -1,0 +1,15 @@
+{
+ "attempt1_budget_files": [
+  "research/rsi/fanout/results/m75-cp3a-20261209/train-48500/evidence/cp3/resume_budget_48500_from47.json",
+  "research/rsi/fanout/results/m75-cp3a-20261209/train-48600/evidence/cp3/resume_budget_48600_from47.json",
+  "research/rsi/fanout/results/m75-cp3a-20261209/train-48700/evidence/cp3/resume_budget_48700_from47.json"
+ ],
+ "charged": {
+  "attempt1_resume_48500_from47": 200704,
+  "attempt1_resume_48600_from47": 200704,
+  "attempt1_resume_48700_from47": 200704,
+  "local_check_resume_48700_from47": 200704,
+  "local_check_train_48700_phases_48_49": 50176
+ },
+ "note": "Infrastructure charges of run 2 (disclosed in README): CP3 attempt 1 (fan-out run 48307902315, spec 6b654e42) replayed each lineage FIFO window (indices 40-47) and failed before any training phase; local pipeline check of the fixed path on a scratch copy (discarded, not merged). Counted by task_decisions; not against the CP3 train+dev+V hard stop."
+}

@@ -222,14 +222,15 @@ from the anchor. Per-index values in `cp2/cp2.json` → `training.<cand>.report_
 Coded and committed in run 2 after the CP2 commit; nothing below changes a criterion, threshold, seed block or
 recipe constant of the preregistration.
 
-- **Training (indices 48–107)** in two parts per lineage, **48–77** and **78–107** (`CP3_PARTS`), each atomic in one
-  GitHub-hosted runner job (supervisor Cycle 49, F0′ extended: one lineage per job, CPU vendor recorded in
-  `cp3/run_meta_train_<p>_<lo>_<hi>.json`; a part may start from a committed checkpoint produced on another vendor —
-  reproducibility is then claimed per job vendor; evaluation claims rest on the committed traces). Job =
-  `m75_fanout.py m75-train --parent <p> --upto <hi>` → `resume-prep --cp 3 --from-index <lo−1>` (digest-checked replay
-  of the committed FIFO-window steps logs, 8 × 25,088 per lineage, own hard stop) → `cp3-train` (the M68 CONTROL
-  phase process unchanged; torch seed 100 p + j + 5,000,000; rollout seeds continue in the lineage's block) →
-  `cp3_model_phase<hi>.pt` + `cp3_state_phase<hi>.json`. Runner math env pinned by `fanout/run_job.py`
+- **Training (indices 48–107)**, one GitHub-hosted runner job per lineage (supervisor Cycle 49, F0′ extended: one
+  lineage per job, CPU vendor recorded in `cp3/run_meta_train_<p>_<lo>_<hi>.json`; a job may start from a committed
+  checkpoint produced on another vendor — reproducibility is then claimed per job vendor; evaluation claims rest on
+  the committed traces). Job = `m75_fanout.py m75-train --parent <p> --from <L> --upto 107` → `resume-prep --cp 3
+  --from-index <L>` (digest-checked replay of the committed FIFO-window steps logs, 8 × 25,088 per lineage, own hard
+  stop) → `cp3-train` (the M68 CONTROL phase process unchanged; torch seed 100 p + j + 5,000,000; rollout seeds
+  continue in the lineage's block) for indices L+1 … 107 as far as its wall limit (4.75 h) allows; the last completed
+  index is committed as `cp3_model_phase<j>.pt` + `cp3_state_phase<j>.json` (model + Adam + next episode index) and a
+  continuation job resumes from it (`--from <j>`). Runner math env pinned by `fanout/run_job.py`
   (ATEN_CPU_CAPABILITY=default, MKL_CBWR=COMPAT, ONEDNN_MAX_CPU_ISA=SSE41); CP0–CP2 ran locally unpinned.
 - **Dev eval (primary, fixed by the prereg) of the index-107 models only** (`cp3-eval`; the dev child refuses any model
   whose sha256 is not a committed `cp3_state_phase107.json`): Stage 3 Easy 42152–42167 (10k cap), Stage 1 Normal
@@ -240,11 +241,28 @@ recipe constant of the preregistration.
 - **Final criteria** (`final_from_dev`, the preregistered `verdict_stage3` / `verdict_normal` / `guard_final` /
   `verdict_h75`): S16 = mean Stage 3 value over the 16 dev seeds (10k truncation counts 10,000) per lineage; Normal
   ΣC / ΣD and Easy ΣC / ΣD summed over the 3 × 16 episodes; Bombs and fatal outward summed over all 144 dev episodes.
-- **V on the index-107 models** is report only and is run after the dev eval only if the task's worst case stays
-  ≤ 16M (prereg: "CP3's report-only V evaluation is cut first").
+- **V on the index-107 models** is report only (`cp3-eval --what v`), run after every lineage's dev eval is merged,
+  and only if the task total + the V worst case (960,900) stays ≤ 16M (prereg: "CP3's report-only V evaluation is
+  cut first").
 - **Budget:** CP3 train + dev + V hard stop 7,878,900 (4,515,840 + 2,402,160 + 960,900; prereg ≤ 7.88M), each job
-  holding its own share (train part (hi − lo + 1) × 25,088; eval 1,121,020 per lineage); window replays
-  `resume_budget_<p>_from<L>.json` (≤ 210,000 per lineage and part) charged to the CP3 line.
+  holding its own share (train (hi − lo + 1) × 25,088; dev 800,720 per lineage; V 320,300 per lineage); window
+  replays `resume_budget_<p>_from<L>.json` (≤ 210,000 per lineage and job) charged to the CP3 line.
 - **Retrieval:** each job's evidence changes are committed back under `research/rsi/fanout/results/<job>/<name>/`;
   `m75_fanout.py merge <dir>…` checks the job manifest, rc 0, and that every changed evidence file is still at its job
   base sha256 here, then copies the files into this directory. `cp3-finalize` writes `cp3/cp3.json`.
+
+**CP3 attempt 1 — infrastructure failure (disclosed; nothing merged).** Spec `m75-cp3a-20261209` (6b654e42) → fan-out
+run 48307902315 (two-part plan, part 48–77, one lineage per job): all three jobs replayed their FIFO window (indices
+40–47, 0 digest mismatches) and then failed in `resume-prep` before any training phase — the summary step read
+`cp3/resume_budget.json` instead of the per-lineage `resume_budget_<p>_from47.json` (FileNotFoundError). Charged:
+3 × 200,704 = 602,112 replay decisions (the budget files are in `fanout/results/m75-cp3a-20261209/*/evidence/cp3/`);
+no rollout seed, training phase or dev episode was used. Fixes (orchestration only, no criterion touched): the summary
+reads the job's own budget file; the window replays run in parallel; the two fixed parts are replaced by one job per
+lineage that trains 48 → 107 as far as its wall limit allows and commits the last completed index as a resumable
+checkpoint (saves the second window replay when a lineage finishes in one job); `cp3-eval` is split into
+`--what dev` (primary) and `--what v` (report). **Local pipeline check** of the fixed path on a scratch copy of this
+directory (discarded, not merged): `resume-prep` 48700 from 47 (200,704) + `cp3-train` with wall-limit stops for
+index 48 and then index 49 (50,176): window at index 48 = phase 40 [704:] + 41–47 = 200,000; rollout seeds continue
+at 106144; torch seed 9,870,048 = 100 p + j + 5,000,000; reported difficulty [1]; Adam restored; the partial path
+committed checkpoint 49. 250,880 decisions charged. M75 total after attempt 1 + the check: 7,165,154 + 602,112 +
+250,880 = 8,018,146.

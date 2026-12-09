@@ -5,9 +5,13 @@ another vendor (reproducibility then claimed per job vendor; evaluation claims r
 
 Modes (argv from the job spec; run_job.py appends --library --resource-path --nothreads-shim --out-dir --work-dir
 --nproc --label-procs):
-  m75-train --parent P --upto H   resume-prep (digest-checked replay of the FIFO window from the committed steps logs)
-                                  + cp3-train of the part ending at H (48-77 or 78-107) with m75_scale_ppo.py
-  m75-eval --parent P             cp3-eval: dev eval of the committed index-107 model (primary) + V (report)
+  m75-train --parent P [--from L] [--upto H]
+                                  resume-prep from index L (47 or a committed CP3 checkpoint; digest-checked replay of
+                                  the FIFO window from the committed steps logs) + cp3-train L+1..H (default 107) with
+                                  m75_scale_ppo.py; on its wall limit the last completed index is committed as a
+                                  resumable checkpoint
+  m75-eval --parent P [--what dev|v]
+                                  cp3-eval: dev eval of the committed index-107 model (primary) or V (report only)
   merge <job result dir>...       worker side only (not allowed in a spec): checked merge into the evidence dir
 m75_scale_ppo.py writes into the committed evidence dir of the checkout; every file it adds or changes there is then
 copied to <out-dir>/evidence/<path relative to the evidence dir>, which the workflow commits back under
@@ -30,7 +34,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 DRIVER = HERE / 'm75_scale_ppo.py'
 EVIDENCE = HERE / 'evidence' / 'm75_scale_ppo_20261209'
 PARENTS = (48500, 48600, 48700)
-PART_ENDS = (77, 107)
+CP3_FIRST, CP3_LAST = 48, 107
 
 
 def sha256(p):
@@ -88,24 +92,25 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('mode', choices=['m75-train', 'm75-eval'])
     ap.add_argument('--parent', type=int, choices=PARENTS, required=True)
-    ap.add_argument('--upto', type=int, choices=PART_ENDS)
+    ap.add_argument('--from', dest='from_index', type=int, default=CP3_FIRST - 1)
+    ap.add_argument('--upto', type=int, default=CP3_LAST)
+    ap.add_argument('--what', choices=['dev', 'v'], default='dev')
     for k in ('library', 'resource-path', 'nothreads-shim', 'out-dir', 'work-dir'):
         ap.add_argument(f'--{k}', required=True)
     ap.add_argument('--nproc', type=int, default=2)
     ap.add_argument('--label-procs', type=int, default=None)
     a = ap.parse_args(argv)
-    if a.mode == 'm75-train' and a.upto is None:
-        ap.error('m75-train needs --upto')
+    if not (CP3_FIRST - 1 <= a.from_index < a.upto <= CP3_LAST):
+        ap.error('need 47 <= --from < --upto <= 107')
     out = pathlib.Path(a.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     lib = ['--library', a.library, '--resource-path', a.resource_path]
     common = ['--out-dir', str(EVIDENCE), '--work-dir', a.work_dir, '--nproc', str(a.nproc), '--parents', str(a.parent)]
     if a.mode == 'm75-train':
-        lo = {77: 48, 107: 78}[a.upto]
-        steps = [['resume-prep', *lib, '--cp', '3', '--from-index', str(lo - 1), *common],
-                 ['cp3-train', *lib, '--upto', str(a.upto), *common]]
+        steps = [['resume-prep', *lib, '--cp', '3', '--from-index', str(a.from_index), *common],
+                 ['cp3-train', *lib, '--from-index', str(a.from_index), '--upto', str(a.upto), *common]]
     else:
-        steps = [['cp3-eval', *lib, *common]]
+        steps = [['cp3-eval', *lib, '--what', a.what, *common]]
     before = snapshot(EVIDENCE)
     log, rc = [], 0
     for st in steps:
@@ -122,12 +127,13 @@ def main(argv=None):
         dst = out / 'evidence' / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(EVIDENCE / rel, dst)
-    meta = {'mode': a.mode, 'parent': a.parent, 'upto': a.upto, 'steps': log, 'rc': rc,
+    meta = {'mode': a.mode, 'parent': a.parent, 'from': a.from_index, 'upto': a.upto, 'what': a.what, 'steps': log,
+            'rc': rc,
             'driver_sha256': sha256(DRIVER), 'wrapper_sha256': sha256(pathlib.Path(__file__)),
             'evidence_files_changed': {rel: after[rel] for rel in files},
             'evidence_files_changed_were_committed': {rel: before.get(rel) for rel in files}}
     (out / 'm75_job.json').write_text(json.dumps(meta, indent=1, sort_keys=True) + '\n')
-    print(json.dumps({k: meta[k] for k in ('mode', 'parent', 'upto', 'steps', 'rc')}))
+    print(json.dumps({k: meta[k] for k in ('mode', 'parent', 'from', 'upto', 'steps', 'rc')}))
     return rc
 
 
