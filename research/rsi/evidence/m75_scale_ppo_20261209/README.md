@@ -110,3 +110,18 @@ be verified and committed from here.
 - Environment: library 48fb707a… (build_rebuilt_sim.sh + shared SDL3 taisei-3.4.12;
   validate_rebuilt_sim PASS), torch 2.9.1+cu128 CPU, Python 3.13.18.
 
+## CP0 result (ledger T-20261128-240): **PASS**
+
+REF (E28r children) and START (M68 CONTROL index 5) on V, deterministic, every episode rc 0 (1,143,076 decisions, hard stop 1,950,000; wall 74 min on 2 cores). Determinism re-run of REF 48500 on Stage 3 107000: report, trace, obs and laser rows **identical**.
+
+| model | S3 Easy mean S (8 seeds) | Normal clears | Easy-guard clears | val score | Bombs / fatal outward | decisions |
+|---|---|---|---|---|---|---|
+| REF 48500 | 7,486.250 (5149, 7273, 5304, 9311, 9037, 9042, 9469, 5305) | 4/8 (15 deaths) | 4/4 (2 deaths) | 11,486.250 | 0 / 0 | 185,132 |
+| REF 48600 | 7,176.375 (7372, 8499, 4112, 9728, 8843, 3875, 9695, 5287) | 3/8 (20 deaths) | 4/4 (3 deaths) | 10,176.375 | 0 / 0 | 175,938 |
+| REF 48700 | 6,564.875 (8795, 5305, 3995, 4220, 7068, 5427, 8796, 8913) | 6/8 (12 deaths) | 4/4 (2 deaths) | 12,564.875 | 0 / 0 | 197,712 |
+| START 48500 | 5,172.375 (2544, 5586, 5595, 6815, 5300, 9039, 2545, 3955) | 4/8 (18 deaths) | 4/4 (2 deaths) | 9,172.375 | 0 / 0 | 173,085 |
+| START 48600 | 8,510.875 (9033, 7321, 9328, 9027, 9028, 9040, 10000, 5310) | 5/8 (16 deaths) | 4/4 (4 deaths) | 13,510.875 | 0 / 0 | 207,510 |
+| START 48700 | 6,328.375 (5165, 10000, 3861, 8854, 9255, 3887, 5503, 4102) | 6/8 (13 deaths) | 4/4 (4 deaths) | 12,328.375 | 0 / 0 | 198,350 |
+
+**REF arm-mean val score 11,409.1667**; START arm mean 11,670.5417 (report only: START / REF = 1.023, the 6-phase effect on V). Thresholds fixed by CP0 for the next checkpoints: CP1 score ≥ 11,409.1667; S3 floors 5,989.0 / 5,741.1 / 5,251.9; Easy-guard clears ≥ 10 of 12 (REF 12); CP2 score ≥ 11,979.6250 (1.05 × REF) and ≥ 0.97 × ARM at CP1.
+
