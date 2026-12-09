@@ -104,3 +104,37 @@ but not item seeking (report label agreement). Any CP miss / borderline / infra 
 supervisor.
 
 **Budget:** M76 ≤ 15M decisions, ≤ 3 worker runs, by 2026-12-12 12:00 SGT; processes ≤ 2 h each (≤ 4 h job cap).
+
+## CP1 result — FAIL (pickup condition); survival conditions PASS → M76 stopped per the preregistration
+
+Preregistration **T-20261128-232** (commit 8610f1b6). CP1 run 12:26–12:52 SGT (26 min, 2 cores, 24 processes, all
+rc 0; driver unchanged since the preregistration). `cp1/cp1.json`, report-only `cp1/mechanism.json`.
+
+| Teacher (seeds 110000–110011, Stage 1 Easy 20k) | pickups | clears | deaths | alive share above y 160 | items lost | Bombs |
+|---|---|---|---|---|---|---|
+| v3-m3 | 11,302 | 12/12 | 2 | 0.0 % | 4,108 | 0 |
+| **T76** | **13,809 (1.222×)** | **12/12** | **4** | **17.0 %** | **1,315** | 0 |
+
+- pickups ≥ 1.30 × v3-m3 = 14,692.6 → **FAIL** (13,809; 1.222×);
+- clears ≥ 11/12 → PASS (12); deaths ≤ v3-m3 + 4 = 6 → PASS (4); alive share above the line ≥ 3 % → PASS (17.0 %).
+- G7 unambiguous rule: not applicable (CP1 failed) → **no CP2**; the session stops M76 and wakes the supervisor.
+
+**Mechanism (report only):** the veto removes T_B's survival failure (M74 T_B on 103000–103011: 8/12 clears, 24
+deaths; T76 here: 12/12, 4 deaths) while keeping the pull (17.0 % of alive time above the line; T_B 15.6 %). T_B ≠
+v3-m3 on 28.0 % of decisions (38,514 forks); the oracle vetoed only **196 (0.51 %)** of them, i.e. a few well-placed
+vetoes suffice. Items lost fell **−68 %** (4,108 → 1,315) and T76 picks up 91.3 % of the items it sees (v3-m3 73.3 %;
+3,690 pickups above the line, 10,119 below). But the items available barely change (pickups + lost: v3-m3 15,410,
+T76 15,124; T76 episodes are ~8 % shorter in alive frames, 11,456 vs 12,511 mean), so **the 1.30× threshold sits
+near the ceiling**: T76 would need 97.1 % of its 15,124 items, and collecting every one would give 1.338×. The
+pickup condition therefore tests near-perfect collection rather than reaching the line.
+
+**Decisions:** CP1 **2,587,084** (24 episodes: T76 12 × 187–238k incl. 2,299,055 lookahead decisions; v3-m3 12 ×
+12–13k) — 3.5 % above the 2.5M line, under the preregistered 2.75M hard stop. Checks 216,166. **M76 total 2,803,250**
+of 15M; worker runs 1 of ≤ 3.
+
+**Fallback (brief, preregistered):** CP1 FAIL on pickups with the line reached (≥ 3 %) → "the veto removes the pull
+where it matters; next = v4(T_B) labels (full backtracking)". The mechanism above suggests a different reading for
+the supervisor to weigh: the veto rarely fires (0.5 %) and does not remove the pull; the shortfall is the ratio
+ceiling (≈ 1.34× of v3-m3's pickups is the maximum on these seeds). A label source that already collects 91 % of the
+items and keeps 12/12 clears may be worth distilling (CP2) under a re-planned CP1 threshold — the supervisor decides
+(G6: first miss).
