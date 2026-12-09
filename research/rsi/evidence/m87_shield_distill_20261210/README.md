@@ -122,3 +122,55 @@ Normal clear. Mechanism: ARM rollout override rate on alive decisions, mean of t
 1,285,441) ≤ the 6.15M CP1 line; M87 total **6,455,617** (checks 202,752 + attempt 1 752,640 + attempt 2) of 9M.
 Post-preregistration edits (orchestration / reporting only, disclosed): `widen_request_block` (attempt-1 fix, above);
 `cp1_compute` reads the committed runner outputs instead of copies; criteria, seeds, arms and recipe unchanged.
+
+## CP2 — continuation and Amendment A (written before any dev episode)
+
+**Continuation:** the supervisor continued M87 under G6 rule 3 after the borderline CP1 pass (Cycle 53, brief
+`claude/taisei-rsi-worker-brief-20261210.md`). **Amendment A (supervisor Cycle 54, brief
+`claude/taisei-rsi-worker-brief-20261210-b.md`), quoted:** "CONTROL's Easy guard is dropped (it is report-only: the
+SUPPORTED criterion uses ARM Easy ≥ 46/48 only). CP2 = ARM: S3 20k + Normal 20k + Easy 20k; CONTROL: S3 20k +
+Normal 20k (240 episodes, policy only, index-71 models committed at CP1, sha-gated). CP2 hard stop 3.15M; M87 total
+hard stop 9.65M (+7 % over 9M; reason: the attempt-1 infrastructure charge). Criteria unchanged (prereg
+T-20261128-263)." The ledger addendum event **T-20261128-269** (kind experiment_plan, "M87 addendum (CP2 …") is appended in the same
+commit as this section and the CP2 code; the driver refuses any dev episode until it is in the ledger.
+
+**Criteria (unchanged, prereg T-20261128-263):** SUPPORTED iff ARM dev Stage 3 Easy arm-mean 20k value ≥ 1.05 ×
+CONTROL AND ARM Stage 1 Normal dev clears ≥ CONTROL AND ARM Stage 1 Easy ≥ 46/48. FALSIFIED: CP2 S3 ratio < 1.00 (CP1
+passed). Else INDETERMINATE. Readings fixed now: Stage 3 20k value = 20,000 if cleared, else alive frames
+(clear-as-cap, QA-15); lineage mean over the 16 dev seeds, arm mean = mean of the 3 lineage means; clears pooled over
+the 3 lineages (48 episodes per arm and block).
+
+**Design (code `m87_shield_distill.py` modes `dev-episode` / `m87-cp2` / `cp2-compute`):** dev seeds 42152–42167;
+models = the committed CP1 index-71 models `fanout/results/m87-cp1b-20261210/cp1-<p>/m87_<arm>_of_<p>/cp1_model_phase71.pt`,
+gated (file sha256 = committed state sha256 = runner manifest line) — CONTROL 4aa7992b… / 695cb60d… / f6a024d5…,
+ARM 4b7aa00d… / 257040a5… / 7cd7c4cc… (48500 / 48600 / 48700). Episode child = M75's validation child exactly as in
+CP1 (`m75.cmd_val_episode` path: m54 episode child, deterministic argmax, wall mask on, skills NONE, M56 difficulty
+observer failing closed on any difficulty change; Stage 3 Easy = difficulty 1, Normal = 2, Easy = 1) with the only
+change the episode cap 20,000 for Stage 3 (Stage 1 was already 20,000). Policy only, no shield.
+**Execution:** runners (M80 fan-out, per-vendor F0′), spec `m87-cp2-20261210`, one job per lineage running both arms'
+episodes (80 per lineage: CONTROL 32, ARM 48), CPU recorded; per-job hard stop 1,050,000 (= 3.15M / 3). Each episode
+reserves its worst case (20,015) only when it starts; when the job hard stop would be passed it waits for running
+episodes and is cut only if nothing is running. Any cut episode is run by a round-2 spec whose per-job hard stops sum
+to ≤ 3.15M − the round-1 charged total (never above the CP2 line); none of that changes what is measured.
+
+**Projection (`cp2/projection.json`, from committed costs):** Stage 3 20k 13,167.5 decisions per episode (M86 CP1's
+SHIELD-v1 mean on E28r at 20k — an upper-side proxy: those agents survive Stage 3 longer than the index-71 models'
+10k val), Normal 20k 12,049.1 (larger M87 CP1 val arm mean), Easy 20k 12,327.6 (larger of M75 CP3 dev / M87 CP1 ARM
+val) → **expected 3,012,515 ≤ 3.15M** (worst 4,803,600 is held by the hard stop). M87 through CP1 6,455,617 → ≤ 9,605,617
+≤ 9.65M.
+
+**Pipeline identity check (`cp2/identity/identity.json`, before the addendum, no dev seed):** the dev child on the
+ARM 48500 index-71 model's committed CP1 validation episodes — Stage 1 Easy 119400 (the CP1 cap was already 20k: the
+whole trace and report must be identical) and Stage 3 Easy 119200 (CP1 cap 10k: the first 10,000 decisions of the 20k
+run must be identical); decisions charged to M87.
+
+**Report (no scoreboard claim):** Stage 3 clears per arm at 20k, the 10k-truncated Stage 3 mean (10,000 if the episode
+lasted ≥ 10,000 decisions, else alive frames; comparable to M75 CP3's 8,396.15), Normal clears / deaths, ARM Easy clears
+/ deaths, deaths by fatal class and death decision indices, the ARM override-rate trend and rollout KL to the E28r
+reference per index (CP1 chains), Bombs, fatal outward.
+
+**Identity check result (PASS, 22,191 decisions charged to M87 → 6,477,808 before CP2):** Stage 1 Easy 119400 —
+11,870 decisions, trace (actions + post states) and report (frames, alive, deaths, cleared, digest) identical to the
+committed CP1 episode; Stage 3 Easy 119200 — first 10,000 decisions identical, the 20k run continued to 10,321
+decisions (game over, alive 10,121, not cleared). Difficulty [1] every step. Local build: library aa3129d0…
+(build_rebuilt_sim.sh + shared SDL3; validate_rebuilt_sim PASS), torch 2.9.1+cu128 CPU, Python 3.13.

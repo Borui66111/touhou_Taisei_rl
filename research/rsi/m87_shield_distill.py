@@ -40,7 +40,8 @@ Easy val episodes; Bombs 0 over all val episodes of both arms.
 Execution: GitHub-hosted runners (M80 fan-out, per-vendor F0'): one job per lineage running BOTH arms (same CPU, CPU
 recorded), each chain atomic in its job; outputs committed back and collected locally with manifests.
 
-Modes: phase / restore / val-episode (children), m87-cp1 (runner entry), collect / cp1-compute / recompute.
+Modes: phase / restore / val-episode / dev-episode (children), m87-cp1 / m87-cp2 (runner entries), collect / cp1-compute /
+  cp2-project / cp2-compute (worker side).
 """
 from __future__ import annotations
 
@@ -467,6 +468,7 @@ def cmd_checks(a):
 
 
 def _wj(path, obj):
+    pathlib.Path(path).parent.mkdir(parents=True, exist_ok=True)
     pathlib.Path(path).write_text(json.dumps(obj, indent=1, sort_keys=True, default=str) + '\n')
 
 
@@ -520,12 +522,403 @@ def cp1_compute(out_dir=OUT_DIR, results=HERE / 'fanout' / 'results' / CP1_JOB):
             'decisions': dec}
 
 
+# ------------------------------------------------------------------ CP2 (dev, policy only) -- Amendment A
+# Coded after the borderline CP1 pass, on the supervisor's G6 rule-3 continuation (Cycle 53) with Amendment A
+# (brief 2026-12-10-b, supervisor Cycle 54): CONTROL's Easy guard dropped (report-only reading of the prereg: the
+# SUPPORTED criterion uses ARM Easy only), CP2 hard stop 3.15M, M87 total hard stop 9.65M. Criteria unchanged
+# (prereg T-20261128-263). The driver refuses any dev episode before the addendum event is in the ledger.
+ADDENDUM_MARK = 'M87 addendum (CP2'
+CP2_JOB = 'm87-cp2-20261210'
+DEV_SEEDS = list(range(42152, 42168))
+DEV87 = {'s3e': (3, 1, DEV_SEEDS), 's1n': (1, 2, DEV_SEEDS), 's1e': (1, 1, DEV_SEEDS)}
+CP2_BLOCKS = {'ctrl': ('s3e', 's1n'), 'shield': ('s3e', 's1n', 's1e')}     # Amendment A: no CONTROL Easy guard
+CP2_CAP = 20_000
+CP10 = 10_000
+EP_SLACK87 = 15
+CP2_HARD_STOP = 3_150_000
+M87_TOTAL_HARD_STOP = 9_650_000
+M87_USED_THROUGH_CP1 = 6_455_617
+CP2_JOB_HARD_STOP = CP2_HARD_STOP // 3                                    # 1,050,000 per lineage job (round 1)
+CP2_RATIO = Fraction(105, 100)
+CP2_EASY_MIN = 46
+CP1_RESULTS = HERE / 'fanout' / 'results' / CP1_JOB
+# pipeline identity check before the addendum (no dev seed): the dev child on two committed CP1 validation episodes of
+# the ARM 48500 index-71 model -- Stage 1 Easy 119400 (20k cap = the CP1 cap: the whole episode must be identical) and
+# Stage 3 Easy 119200 (CP1 cap 10k: the first 10,000 decisions of the 20k run must be identical, then it continues)
+IDENTITY87 = {('s1e', 119400): 1, ('s3e', 119200): 3}
+
+
+def addendum_id():
+    if LEDGER.exists():
+        for line in LEDGER.read_text().splitlines():
+            e = json.loads(line)
+            if e.get('kind') == 'experiment_plan' and str(e.get('intervention', '')).startswith(ADDENDUM_MARK):
+                return e['event_id']
+    return None
+
+
+def index71_model(p, arm, results=None):
+    """(path, sha256) of the committed CP1 index-71 model; fail closed unless file sha256 == committed state sha256 ==
+    the runner manifest line."""
+    d = pathlib.Path(results or CP1_RESULTS) / f'cp1-{p}'
+    mf = d / cand(p, arm) / f'cp1_model_phase{HI}.pt'
+    st = json.loads((d / cand(p, arm) / f'cp1_state_phase{HI}.json').read_text())
+    man = {rel: h for h, _, rel in (l.partition('  ') for l in (d / 'SHA256SUMS').read_text().splitlines())}
+    h = sha256(mf)
+    if st.get('phase') != HI or h != st['model_sha256'] or man.get(f'{cand(p, arm)}/cp1_model_phase{HI}.pt') != h:
+        raise SystemExit(f'index-71 model sha256 gate failed for {cand(p, arm)}')
+    return mf, h
+
+
+def cp2_episodes():
+    """[(p, arm, block, seed)] in run order: Stage 3 (longest) first, arms interleaved, then Normal, then ARM Easy."""
+    out = []
+    for blk in ('s3e', 's1n', 's1e'):
+        for sd in DEV_SEEDS:
+            for arm in ARMS:
+                if blk in CP2_BLOCKS[arm]:
+                    out.append((arm, blk, sd))
+    return out
+
+
+def value20(rep):
+    """Clear-as-cap at the 20k cap (QA-15): 20,000 if cleared, else alive frames."""
+    return CP2_CAP if rep.get('cleared') else int(rep['alive_frames'])
+
+
+def value10(rep):
+    """10k-truncated value (comparable to M75 CP3's 10k-cap S16): 10,000 if the episode lasted >= 10,000 decisions,
+    else alive frames (report only)."""
+    return CP10 if int(rep['frames']) >= CP10 else int(rep['alive_frames'])
+
+
+def cp2_rule(vals):
+    """vals: {p: {'ctrl': {'s3_values': [16 x 20k value], 'n_clears'}, 'shield': {... , 'e_clears'}}}.
+    SUPPORTED iff ARM dev S3 arm-mean 20k value >= 1.05 x CONTROL AND ARM Normal dev clears >= CONTROL AND ARM Easy
+    >= 46/48; FALSIFIED iff the S3 ratio < 1.00 (CP1 passed); else INDETERMINATE. Arm mean = mean of the 3 lineage
+    means (16 seeds each); clears pooled over the 3 lineages."""
+    means = {p: {a: Fraction(sum(vals[p][a]['s3_values']), len(vals[p][a]['s3_values'])) for a in ARMS}
+             for p in PARENTS}
+    am = {a: sum(means[p][a] for p in PARENTS) / len(PARENTS) for a in ARMS}
+    ratio = am['shield'] / am['ctrl']
+    nc = {a: sum(int(vals[p][a]['n_clears']) for p in PARENTS) for a in ARMS}
+    easy = sum(int(vals[p]['shield']['e_clears']) for p in PARENTS)
+    c = {'s3_ratio': am['shield'] >= CP2_RATIO * am['ctrl'], 'normal_clears': nc['shield'] >= nc['ctrl'],
+         'arm_easy': easy >= CP2_EASY_MIN}
+    if all(c.values()):
+        verdict = 'SUPPORTED'
+    elif ratio < 1:
+        verdict = 'FALSIFIED'
+    else:
+        verdict = 'INDETERMINATE'
+    return {'conditions': c, 'verdict': verdict, 'arm_mean_20k': am, 's3_ratio': ratio,
+            'lineage_mean_20k': means, 'lineage_ratio': {p: means[p]['shield'] / means[p]['ctrl'] for p in PARENTS},
+            'normal_clears': nc, 'arm_easy_clears': easy}
+
+
+def cmd_dev_episode(argv):
+    """One CP2 dev episode, policy only: M75's validation child (m54 episode child, deterministic argmax, mask on,
+    skills NONE, M56 difficulty observer; as m75.cmd_val_episode) with the episode cap 20,000 for every block, the
+    model gated to the committed index-71 model of (lineage, arm), dev seeds 42152-42167 only, after the addendum."""
+    ap = argparse.ArgumentParser()
+    for k in ('library', 'resource-path', 'model', 'model-sha256', 'parent', 'arm', 'block', 'seed', 'out-prefix'):
+        ap.add_argument(f'--{k}', required=True)
+    ap.add_argument('--identity', action='store_true')
+    a = ap.parse_args(argv[1:])
+    p, arm, blk, seed = int(a.parent), a.arm, a.block, int(a.seed)
+    if a.identity:
+        if prereg_id() is None or (p, arm) != (48500, 'shield') or (blk, seed) not in IDENTITY87:
+            sys.exit('identity check: ARM 48500 on its committed CP1 validation episodes 119400 / 119200 only')
+    else:
+        if prereg_id() is None or addendum_id() is None:
+            sys.exit('M87 dev episodes need the preregistration and the CP2 addendum in the ledger')
+        if p not in PARENTS or arm not in ARMS or blk not in CP2_BLOCKS[arm]:
+            sys.exit('lineage / arm / block not in the CP2 design (Amendment A)')
+        if seed not in DEV_SEEDS or 43000 <= seed <= 43099:
+            sys.exit('development seeds 42152-42167 only')
+    mf, h = index71_model(p, arm)
+    if a.model_sha256 != h or sha256(a.model) != h:
+        sys.exit('dev episodes: only the committed CP1 index-71 model of this lineage and arm')
+    m75 = m75mod()
+    m75.apply()                                         # as M75's own validation child (m75.main applies first)
+    import m54_stage3_curriculum as m54
+    import m56_normal_gate as m56
+    stage, d, _ = DEV87[blk]
+    m54.S3_CAP = m54.S1_CAP = CP2_CAP                   # the only change vs m75.cmd_val_episode: Stage 3 at 20k
+    if stage == 3:
+        m54.S3_EVAL = [seed]
+    else:
+        m54.S1_EVAL = [seed]
+    prefix = pathlib.Path(a.out_prefix)
+    prefix.parent.mkdir(parents=True, exist_ok=True)
+    m54._install()
+    from native_rl import torch_ppo
+    from native_rl import env as nenv
+    torch_ppo.TaiseiEnv = m56.make_observer(torch_ppo.TaiseiEnv, prefix, d, {})
+    real = nenv.EnvConfig
+
+    def cfg_factory(*args, **kw):
+        if kw.get('difficulty') != 1 or kw.get('stage_id') != stage or kw.get('max_frames') != CP2_CAP:
+            raise RuntimeError('unexpected dev EnvConfig')
+        kw['difficulty'] = d
+        return real(*args, **kw)
+    nenv.EnvConfig = cfg_factory
+    orig_exit = os._exit
+
+    def _exit(code):
+        if code == 0:
+            m56._stamp_report(prefix, d)
+        orig_exit(code)
+    os._exit = _exit
+    ns = argparse.Namespace(library=a.library, resource_path=a.resource_path, model=a.model, model_sha256=h,
+                            stage=stage, seed=seed, cap=CP2_CAP, out_prefix=str(prefix), stop_after=None)
+    return m54.cmd_episode(ns)
+
+
+def _episode_files_ok(prefix):
+    return all(pathlib.Path(f'{prefix}.{s}').exists() for s in ('report.jsonl.gz', 'difficulty.json', 'fatal.json'))
+
+
+def cmd_runner_cp2(a):
+    """Runner entry: one lineage, both arms' dev episodes (CONTROL S3 + Normal, ARM S3 + Normal + Easy), nproc
+    episodes at a time. Each episode reserves its worst case (20,015) only when it can start; when the job hard stop
+    would be passed it waits for running episodes to settle and retries, and is cut only when nothing is running
+    (cut episodes -> a round-2 spec with the remaining CP2 budget, never above 3.15M in total)."""
+    import queue
+    import threading
+    if prereg_id() is None or addendum_id() is None:
+        sys.exit('M87 CP2 needs the preregistration and the CP2 addendum in the ledger')
+    m75 = m75mod()
+    p = int(a.parent)
+    out, t0 = pathlib.Path(a.out_dir), time.time()
+    hard = int(a.hard_stop)
+    if hard > CP2_JOB_HARD_STOP:
+        sys.exit('per-job hard stop above the CP2 line / 3')
+    (out / 'cp2').mkdir(parents=True, exist_ok=True)
+    bud = m75.m67.Budget(out / 'cp2' / f'budget_{p}.json', 0, hard)
+    bud.write()
+    models = {arm: index71_model(p, arm) for arm in ARMS}
+    rec = {'task': TASK_ID, 'checkpoint': 'CP2', 'parent': p, 'cpu': m75.cpu_record(), 'hard_stop': hard,
+           'models': {arm: models[arm][1] for arm in ARMS}, 'addendum': addendum_id(),
+           'starts_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+    q = queue.Queue()
+    for e in cp2_episodes():
+        q.put(e)
+    cut, failed, lock = [], [], threading.Lock()
+    worst = CP2_CAP + EP_SLACK87
+
+    def worker():
+        while True:
+            try:
+                arm, blk, sd = q.get_nowait()
+            except queue.Empty:
+                return
+            stage = DEV87[blk][0]
+            prefix = out / cand(p, arm) / f'dev_phase{HI}' / blk / f's{stage}_{sd}'
+            if _episode_files_ok(prefix):
+                continue
+            key = f'dev_{cand(p, arm)}_{blk}_{sd}'
+            while not bud.reserve(key, worst):
+                with bud.lock:
+                    running = bool(bud.meta['reserved'])
+                if not running:
+                    with lock:
+                        cut.append(key)
+                    bud.note({'job': key, 'skipped': 'hard_stop'})
+                    break
+                time.sleep(3)
+            else:
+                prefix.parent.mkdir(parents=True, exist_ok=True)
+                cmd = ME + ['dev-episode', '--library', a.library, '--resource-path', a.resource_path, '--model',
+                            str(models[arm][0]), '--model-sha256', models[arm][1], '--parent', str(p), '--arm', arm,
+                            '--block', blk, '--seed', str(sd), '--out-prefix', str(prefix)]
+                rc, wall = m75.m67._run(cmd, str(prefix) + '.stderr.txt')
+                used = worst
+                if rc == 0 and _episode_files_ok(prefix):
+                    used = m75.read_gz(str(prefix) + '.report.jsonl.gz')[0]['frames']
+                    pathlib.Path(str(prefix) + '.stderr.txt').unlink(missing_ok=True)
+                else:
+                    with lock:
+                        failed.append(key)
+                bud.settle(key, used, {'job': key, 'rc': rc, 'wall_s': wall, 'decisions': used})
+                print(f'{time.strftime("%H:%M:%S")} {key} rc {rc} wall {wall} used {used} total {bud.total()}',
+                      flush=True)
+    ths = [threading.Thread(target=worker) for _ in range(max(1, int(a.nproc)))]
+    for t in ths:
+        t.start()
+    for t in ths:
+        t.join()
+    rec.update(cut=sorted(cut), failed=sorted(failed), wall_s=round(time.time() - t0, 1),
+               finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
+               decisions=sum(json.loads(bud.path.read_text())['charged'].values()))
+    _wj(out / 'cp2' / f'runner_{p}.json', rec)
+    return 0 if not cut and not failed else 1
+
+
+def cp2_project(results=None):
+    """Expected CP2 cost from committed per-episode costs (written before any dev episode):
+    Stage 3 20k = M86 CP1's SHIELD-v1 mean decisions per 20k Stage 3 episode (E28r + shield; an upper-side proxy for
+    a policy-only index-71 model, whose 10k val survival is lower); Normal 20k = the larger of the two arms' M87 CP1
+    Normal val means; Easy 20k = the larger of M75 CP3's dev Easy mean and the ARM's M87 CP1 Easy val mean."""
+    import statistics as stt
+    m75 = m75mod()
+    res = pathlib.Path(results or CP1_RESULTS)
+    m86 = [json.loads(f.read_text())['decisions'] for f in sorted((HERE / 'evidence' / 'm86_shield_v13_20261210' /
+                                                                   'cp1' / 's3').glob('*/v1/*.json'))]
+
+    def frames(glob_root, pat):
+        return [m75.read_gz(f)[0]['frames'] for f in sorted(glob_root.glob(pat))]
+    n = {arm: frames(res, f'cp1-*/{cand_glob(arm)}/val_phase{HI}/s1_1193*.report.jsonl.gz') for arm in ARMS}
+    e_arm = frames(res, f'cp1-*/{cand_glob("shield")}/val_phase{HI}/s1_1194*.report.jsonl.gz')
+    e_m75 = frames(HERE / 'evidence' / 'm75_scale_ppo_20261209', 'm75_arm_of_*/dev_phase107/s1e/*.report.jsonl.gz')
+    per = {'s3_20k': stt.mean(m86), 's1n_20k': max(stt.mean(n['ctrl']), stt.mean(n['shield'])),
+           's1e_20k': max(stt.mean(e_arm), stt.mean(e_m75))}
+    counts = {'s3_20k': 2 * 48, 's1n_20k': 2 * 48, 's1e_20k': 48}
+    exp = sum(per[k] * counts[k] for k in per)
+    return {'per_episode': per, 'samples': {'m86_s3_v1': len(m86), 'n': {k: len(v) for k, v in n.items()},
+                                            'e_arm': len(e_arm), 'e_m75': len(e_m75)},
+            'episodes': counts, 'expected': round(exp), 'worst': 240 * (CP2_CAP + EP_SLACK87),
+            'cp2_hard_stop': CP2_HARD_STOP, 'within': exp <= CP2_HARD_STOP,
+            'm87_used_through_cp1': M87_USED_THROUGH_CP1, 'm87_total_hard_stop': M87_TOTAL_HARD_STOP}
+
+
+def cmd_cp2_identity(a):
+    """Local pipeline check before the addendum: run the dev child (--identity) on the two committed CP1 validation
+    episodes of ARM 48500 and compare with the committed traces (actions + post states; full / first 10,000)."""
+    m75 = m75mod()
+    out = pathlib.Path(a.out_dir) / 'cp2' / 'identity'
+    out.mkdir(parents=True, exist_ok=True)
+    mf, h = index71_model(48500, 'shield')
+    ref = CP1_RESULTS / 'cp1-48500' / cand(48500, 'shield') / f'val_phase{HI}'
+    res, dec = {}, 0
+    for (blk, seed), stage in sorted(IDENTITY87.items()):
+        prefix = out / f's{stage}_{seed}'
+        if not _episode_files_ok(prefix):
+            cmd = ME + ['dev-episode', '--library', a.library, '--resource-path', a.resource_path, '--model', str(mf),
+                        '--model-sha256', h, '--parent', '48500', '--arm', 'shield', '--block', blk, '--seed',
+                        str(seed), '--out-prefix', str(prefix), '--identity']
+            rc, wall = m75.m67._run(cmd, str(prefix) + '.stderr.txt')
+            if rc != 0:
+                sys.exit(f'identity episode {blk} {seed} rc {rc}')
+        mine = m75.read_gz(f'{prefix}.trace.jsonl.gz')
+        theirs = m75.read_gz(ref / f's{stage}_{seed}.trace.jsonl.gz')
+        n = len(theirs) if stage == 1 else min(len(theirs), CP10)
+
+        def key(r):
+            return [r['movement_action'], r['post']['logical_frame'], r['post']['alive'], r['post']['deaths'],
+                    r['post']['player_x'], r['post']['player_y']]
+        rep = m75.read_gz(f'{prefix}.report.jsonl.gz')[0]
+        rref = m75.read_gz(ref / f's{stage}_{seed}.report.jsonl.gz')[0]
+        same = len(mine) >= n and all(key(x) == key(y) for x, y in zip(mine[:n], theirs[:n]))
+        r = {'compared_decisions': n, 'prefix_identical': same, 'decisions': len(mine), 'cap': CP2_CAP,
+             'difficulty': json.loads(pathlib.Path(f'{prefix}.difficulty.json').read_text())['reported_difficulty_values']}
+        if stage == 1:
+            r['report_identical'] = {k: rep[k] for k in ('frames', 'alive_frames', 'deaths', 'cleared', 'digest')} == \
+                {k: rref[k] for k in ('frames', 'alive_frames', 'deaths', 'cleared', 'digest')}
+        else:
+            r.update(frames=rep['frames'], alive_frames=rep['alive_frames'], cleared=rep['cleared'],
+                     ref_frames=rref['frames'], value20=value20(rep))
+        res[f'{blk}_{seed}'] = r
+        dec += len(mine)
+    res['decisions'] = dec
+    res['pass'] = all(v['prefix_identical'] for k, v in res.items() if isinstance(v, dict)) and \
+        res['s1e_119400'].get('report_identical', False)
+    _wj(out / 'identity.json', res)
+    print(json.dumps(res, indent=1, default=str))
+    return 0 if res['pass'] else 1
+
+
+def cand_glob(arm):
+    return f'm87_{arm}_of_*'
+
+
+def cp2_compute(results_dirs, out_dir=OUT_DIR):
+    """CP2 from the committed runner outputs (manifests checked at collection)."""
+    import m54_stage3_curriculum as m54
+    m75 = m75mod()
+    vals, rep, dec, integrity = {}, {}, 0, {'difficulty_ok': True, 'complete': True}
+    for p in PARENTS:
+        root = next((pathlib.Path(r) / f'cp2-{p}' for r in results_dirs
+                     if (pathlib.Path(r) / f'cp2-{p}' / cand(p, 'shield')).exists()), None)
+        for r in results_dirs:
+            b = pathlib.Path(r) / f'cp2-{p}' / 'cp2' / f'budget_{p}.json'
+            dec += sum(json.loads(b.read_text())['charged'].values()) if b.exists() else 0
+        for arm in ARMS:
+            v, rr = {}, {}
+            for blk in CP2_BLOCKS[arm]:
+                stage, diff, seeds = DEV87[blk]
+                dd = None
+                for r in results_dirs:
+                    c = pathlib.Path(r) / f'cp2-{p}' / cand(p, arm) / f'dev_phase{HI}' / blk
+                    if c.exists():
+                        dd = c
+                if dd is None:
+                    integrity['complete'] = False
+                    return {'verdict': 'INCOMPLETE', 'decisions': dec}
+                ep = m54._episodes(dd, stage, seeds)
+                if not ep.get('complete'):
+                    integrity['complete'] = False
+                    return {'verdict': 'INCOMPLETE', 'decisions': dec, 'missing': [str(dd)]}
+                reps = {s: m75.read_gz(dd / f's{stage}_{s}.report.jsonl.gz')[0] for s in seeds}
+                difs = [json.loads((dd / f's{stage}_{s}.difficulty.json').read_text())['reported_difficulty_values']
+                        for s in seeds]
+                integrity['difficulty_ok'] &= all(x == [diff] for x in difs)
+                fat = {}
+                for s in seeds:
+                    for e in json.loads((dd / f's{stage}_{s}.fatal.json').read_text())['events']:
+                        fat[e['class']] = fat.get(e['class'], 0) + 1
+                rr[blk] = {'clears': ep['clears'], 'deaths': ep['deaths'], 'bombs': ep['bombs'],
+                           'fatal_outward': ep['fatal_outward'], 'deaths_by_class': fat,
+                           'decisions': sum(int(reps[s]['frames']) for s in seeds),
+                           'mean_alive': float(Fraction(sum(int(reps[s]['alive_frames']) for s in seeds), len(seeds)))}
+                if stage == 3:
+                    v['s3_values'] = [value20(reps[s]) for s in seeds]
+                    rr[blk].update(values_20k=v['s3_values'], mean_20k=float(Fraction(sum(v['s3_values']), 16)),
+                                   values_10k=[value10(reps[s]) for s in seeds],
+                                   mean_10k=float(Fraction(sum(value10(reps[s]) for s in seeds), 16)),
+                                   death_decisions=[e['action_index'] for s in seeds for e in json.loads(
+                                       (dd / f's{stage}_{s}.fatal.json').read_text())['events']])
+                elif blk == 's1n':
+                    v['n_clears'] = ep['clears']
+                else:
+                    v['e_clears'] = ep['clears']
+            vals.setdefault(p, {})[arm] = v
+            rep.setdefault(p, {})[arm] = rr
+    rule = cp2_rule(vals)
+    bombs = sum(rep[p][a][b]['bombs'] for p in PARENTS for a in ARMS for b in rep[p][a])
+    s3 = {a: {'clears': sum(rep[p][a]['s3e']['clears'] for p in PARENTS),
+              'mean_10k': float(sum(Fraction(sum(rep[p][a]['s3e']['values_10k']), 16) for p in PARENTS) / 3),
+              'deaths': sum(rep[p][a]['s3e']['deaths'] for p in PARENTS)} for a in ARMS}
+    verdict = rule['verdict'] if integrity['difficulty_ok'] else 'INFRA_FAIL'
+    return {'verdict': verdict, 'rule': rule, 'episodes': rep, 'stage3_summary': s3, 'bombs': bombs,
+            'integrity': integrity, 'decisions': dec}
+
+
+def cp2_mechanism(results=None):
+    """Report only, from CP1's committed chains: ARM override-rate trend (alive decisions, per index) and the
+    rollout KL to the E28r reference (m75.training_report) per arm, first vs last 4 Stage 3 / Stage 1 indices."""
+    m75 = m75mod()
+    res = pathlib.Path(results or CP1_RESULTS)
+    out = {}
+    for p in PARENTS:
+        d = res / f'cp1-{p}'
+        sh = {j: json.loads((d / cand(p, 'shield') / 'shield' / f'phase{j}.json').read_text())['override_rate_alive']
+              for j in range(LO, HI + 1)}
+        kl = {arm: {int(j): r['mean_kl_to_ref_on_rollout'] for j, r in
+                    m75.training_report(d / cand(p, arm), LO, HI).items()} for arm in ARMS}
+        out[p] = {'override_rate_alive': {str(j): round(v, 5) for j, v in sh.items()},
+                  'kl_to_ref_on_rollout': {arm: {str(j): kl[arm].get(j) for j in range(LO, HI + 1)} for arm in ARMS}}
+    return out
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == 'phase':
         return cmd_phase(argv)
     if argv and argv[0] == 'val-episode':
         return cmd_val_episode(argv)
+    if argv and argv[0] == 'dev-episode':
+        return cmd_dev_episode(argv)
     if argv and argv[0] == 'restore':
         return m75mod().main(argv)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -536,6 +929,21 @@ def main(argv=None):
     s.add_argument('--nproc', type=int, default=os.cpu_count() or 2)
     s.add_argument('--label-procs', type=int, default=1)
     s.add_argument('--wall-limit-s', type=float, default=JOB_WALL_S)
+    s = sub.add_parser('m87-cp2')
+    for k in ('library', 'resource-path', 'nothreads-shim', 'out-dir', 'work-dir', 'parent'):
+        s.add_argument(f'--{k}', required=True)
+    s.add_argument('--nproc', type=int, default=os.cpu_count() or 2)
+    s.add_argument('--label-procs', type=int, default=1)
+    s.add_argument('--hard-stop', type=int, default=CP2_JOB_HARD_STOP)
+    s = sub.add_parser('cp2-identity')
+    for k in ('library', 'resource-path'):
+        s.add_argument(f'--{k}', required=True)
+    s.add_argument('--out-dir', default=str(OUT_DIR))
+    s = sub.add_parser('cp2-project')
+    s.add_argument('--out-dir', default=str(OUT_DIR))
+    s = sub.add_parser('cp2-compute')
+    s.add_argument('--results', nargs='+', default=[str(HERE / 'fanout' / 'results' / CP2_JOB)])
+    s.add_argument('--out-dir', default=str(OUT_DIR))
     s = sub.add_parser('checks')
     for k in ('library', 'resource-path', 'work-dir'):
         s.add_argument(f'--{k}', required=True)
@@ -551,6 +959,22 @@ def main(argv=None):
         return cmd_runner_cp1(a)
     if a.mode == 'checks':
         return cmd_checks(a)
+    if a.mode == 'm87-cp2':
+        return cmd_runner_cp2(a)
+    if a.mode == 'cp2-identity':
+        return cmd_cp2_identity(a)
+    if a.mode == 'cp2-project':
+        r = cp2_project()
+        _wj(pathlib.Path(a.out_dir) / 'cp2' / 'projection.json', r)
+        print(json.dumps(r, indent=1, default=str))
+        return 0 if r['within'] else 1
+    if a.mode == 'cp2-compute':
+        r = cp2_compute(a.results, a.out_dir)
+        r['mechanism'] = cp2_mechanism()
+        _wj(pathlib.Path(a.out_dir) / 'cp2' / 'cp2.json', r)
+        print(json.dumps({k: r.get(k) for k in ('verdict', 'decisions', 'bombs', 'integrity')}, default=str))
+        print(json.dumps(r.get('rule'), default=str, indent=1))
+        return 0
     if a.mode == 'collect':
         r = collect(a.job_id, a.out_dir)
         (pathlib.Path(a.out_dir) / 'cp1' / 'runners.json').write_text(json.dumps(r, indent=1, sort_keys=True) + '\n')

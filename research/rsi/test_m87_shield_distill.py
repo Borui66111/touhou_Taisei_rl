@@ -99,5 +99,48 @@ class Rules(unittest.TestCase):
         self.assertFalse(m.check_rollout_rows(steps[:1], rows)['ok'])
 
 
+class CP2(unittest.TestCase):
+    @staticmethod
+    def vals(c3, s3, nc=(6, 6, 6), ns=(6, 6, 6), e=(16, 16, 16)):
+        return {p: {'ctrl': {'s3_values': [a] * 16, 'n_clears': x},
+                    'shield': {'s3_values': [b] * 16, 'n_clears': y, 'e_clears': z}}
+                for p, a, b, x, y, z in zip(m.PARENTS, c3, s3, nc, ns, e)}
+
+    def test_design_amendment_a(self):
+        eps = m.cp2_episodes()
+        self.assertEqual(len(eps), 80)                                      # per lineage: CONTROL 32 + ARM 48
+        self.assertFalse([e for e in eps if e[0] == 'ctrl' and e[1] == 's1e'])
+        self.assertEqual(sum(1 for e in eps if e[0] == 'shield' and e[1] == 's1e'), 16)
+        self.assertEqual({e[2] for e in eps}, set(range(42152, 42168)))
+        self.assertEqual(m.DEV87['s1n'][:2], (1, 2))
+        self.assertEqual((m.CP2_HARD_STOP, m.M87_TOTAL_HARD_STOP, 3 * m.CP2_JOB_HARD_STOP), (3_150_000, 9_650_000, 3_150_000))
+        self.assertLessEqual(m.M87_USED_THROUGH_CP1 + m.CP2_HARD_STOP, m.M87_TOTAL_HARD_STOP)
+
+    def test_values(self):
+        self.assertEqual(m.value20({'cleared': True, 'alive_frames': 14000, 'frames': 15000}), 20000)
+        self.assertEqual(m.value20({'cleared': False, 'alive_frames': 14000, 'frames': 20000}), 14000)
+        self.assertEqual(m.value10({'cleared': False, 'alive_frames': 9000, 'frames': 12000}), 10000)
+        self.assertEqual(m.value10({'cleared': False, 'alive_frames': 9000, 'frames': 9500}), 9000)
+
+    def test_rule(self):
+        self.assertEqual(m.cp2_rule(self.vals((10000,) * 3, (10500,) * 3))['verdict'], 'SUPPORTED')
+        self.assertEqual(m.cp2_rule(self.vals((10000,) * 3, (10499,) * 3))['verdict'], 'INDETERMINATE')
+        self.assertEqual(m.cp2_rule(self.vals((10000,) * 3, (9999,) * 3))['verdict'], 'FALSIFIED')
+        self.assertEqual(m.cp2_rule(self.vals((10000,) * 3, (11000,) * 3, ns=(6, 6, 5)))['verdict'], 'INDETERMINATE')
+        self.assertEqual(m.cp2_rule(self.vals((10000,) * 3, (11000,) * 3, e=(16, 15, 15)))['verdict'], 'SUPPORTED')
+        self.assertEqual(m.cp2_rule(self.vals((10000,) * 3, (11000,) * 3, e=(16, 15, 14)))['verdict'],
+                         'INDETERMINATE')
+        r = m.cp2_rule(self.vals((10000, 8000, 12000), (11000, 8000, 12000)))
+        self.assertEqual(r['arm_mean_20k']['ctrl'], 10000)
+        self.assertEqual(r['s3_ratio'], Fraction(31000, 30000))
+
+    def test_dev_child_gates_first(self):
+        f = next(n for n in ast.walk(ast.parse(SRC)) if isinstance(n, ast.FunctionDef) and n.name == 'cmd_dev_episode')
+        src = ast.get_source_segment(SRC, f)
+        self.assertLess(src.index('addendum_id()'), src.index('m54.cmd_episode'))
+        self.assertLess(src.index('index71_model('), src.index('m54.cmd_episode'))
+        self.assertIn('DEV_SEEDS', src)
+
+
 if __name__ == '__main__':
     unittest.main()
