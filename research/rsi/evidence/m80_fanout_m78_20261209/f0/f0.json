@@ -1,0 +1,276 @@
+{
+ "acceptance": {
+  "a_runner_validate_pass": true,
+  "b_m76_episode_110000_replay_digest_equal": true,
+  "c_detail": "attempt 1 (default torch math): the two runner smokes differ in train logs / model (step logs incl. T76 labels and fork logs identical). attempt 2 (pinned ATen default / MKL_CBWR=COMPAT / oneDNN SSE41): three runner smokes -- the two AMD runners (EPYC 9V74, EPYC 7763) are identical on every item incl. model sha256, the Intel runner (Xeon 6975P-C) differs from them in train logs / model; the Intel runner equals this session's local Intel run (pinned) and attempt 1's first runner equalled the local unpinned run. Numerics are deterministic per CPU vendor, not across vendors (PPO update values differ at ~1e-7 from the first update).",
+  "c_m78_smoke_A_twice_identical": false,
+  "pass": false
+ },
+ "artifact_download": "blocked from the worker session (productionresultssa18.blob.core.windows.net refused by the session proxy); outputs committed back by the jobs instead (research/rsi/fanout/results/), sha256 re-checked: all OK",
+ "checkpoint": "F0",
+ "local_reference": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz (AVX512)",
+  "pinned_model_state_sha256": "f2b8dee6750b2a2487d6925f49bfca5af5a1bc561edf97a0e6f695691b80ceda",
+  "unpinned_model_state_sha256": "2512f983967f008f54bf65629e0564bafd6f65c05712e2f0b25b8428eafa93ae"
+ },
+ "pairwise_identical": {
+  "f0-20261209/smoke-a1 vs f0-20261209/smoke-a2": {
+   "final_model": false,
+   "final_model_state": false,
+   "fork_logs": true,
+   "step_logs": true,
+   "train_logs": false
+  },
+  "f0b-20261209/smoke-b1 vs f0b-20261209/smoke-b2": {
+   "final_model": false,
+   "final_model_state": false,
+   "fork_logs": true,
+   "step_logs": true,
+   "train_logs": false
+  },
+  "f0b-20261209/smoke-b1 vs f0b-20261209/smoke-b3": {
+   "final_model": false,
+   "final_model_state": false,
+   "fork_logs": true,
+   "step_logs": true,
+   "train_logs": false
+  },
+  "f0b-20261209/smoke-b2 vs f0b-20261209/smoke-b3": {
+   "final_model": true,
+   "final_model_state": true,
+   "fork_logs": true,
+   "step_logs": true,
+   "train_logs": true
+  }
+ },
+ "runs": {
+  "f0-20261209/replay": {
+   "cpu": null,
+   "job_wall_s": 3.8,
+   "native_sha256": [
+    "a8e7beeee1aff883f99cb1bd3da2444374b7a8172f47a4fcef1f74be976fc546",
+    "/home/runner/work/_temp/liboracle_nothreads.so",
+    "b412cc68ed4a9c02edc07a7f00bbc2a4ab3935ac18f9b238fc02e2d0aa6c56d2",
+    "/home/runner/work/_temp/taisei-sim-rebuild/install/usr/local/lib/x86_64-linux-gnu/libtaisei_sim.so"
+   ],
+   "pinned_math_env": null,
+   "rc": 0,
+   "replay": {
+    "committed_digest": "12133588629830909405",
+    "digest_equal": true,
+    "final_digest": "12133588629830909405",
+    "frames_equal": true,
+    "pass": true,
+    "post_state_mismatches": 0,
+    "steps": 11759
+   },
+   "run_id": "48246835466",
+   "validate_rebuilt_sim_pass": true
+  },
+  "f0-20261209/smoke-a1": {
+   "cpu": null,
+   "job_wall_s": 453.5,
+   "native_sha256": [
+    "a8e7beeee1aff883f99cb1bd3da2444374b7a8172f47a4fcef1f74be976fc546",
+    "/home/runner/work/_temp/liboracle_nothreads.so",
+    "0217d8cfcd82c195934f85be5eab85379a1737dc39e28fee8ecf56d816ded380",
+    "/home/runner/work/_temp/taisei-sim-rebuild/install/usr/local/lib/x86_64-linux-gnu/libtaisei_sim.so"
+   ],
+   "pinned_math_env": null,
+   "rc": 0,
+   "run_id": "48246835466",
+   "smoke": {
+    "cpu_capability": null,
+    "decisions_charged": 191503,
+    "decisions_per_s": 1224.28,
+    "forks_sha256": "e17aa3a276041ded0b2be2110e082e3e5bafbe61ccba8659a34fceb166b4f2d7",
+    "model_sha256": "d98e3e0aa30117a54179a42ec71259d33197466d5fab3a079db5a493181bd32e",
+    "model_state_sha256": "2512f983967f008f54bf65629e0564bafd6f65c05712e2f0b25b8428eafa93ae",
+    "projection": {
+     "chain_training_incl_lookahead": 7117764,
+     "chain_training_wall_h": 1.615,
+     "chain_wall_h_incl_rebuild_val": 1.615,
+     "cp1_total_incl_rebuild_val": 22043474,
+     "decisions_per_s": 1224.28,
+     "fork_share": 0.66015625,
+     "lookahead_per_fork": 59.8801775147929,
+     "max_chain_wall_h": 5.0
+    },
+    "rc": 0,
+    "rebuild_wall_s": 418.4,
+    "train_log_sha256": "8b17c9d2ae096ddf640e2ed9bd87ea416a64153fb7b332457d81e7b11e1fc13d",
+    "wall_s": 33.9
+   },
+   "validate_rebuilt_sim_pass": true
+  },
+  "f0-20261209/smoke-a2": {
+   "cpu": null,
+   "job_wall_s": 744.3,
+   "native_sha256": [
+    "a8e7beeee1aff883f99cb1bd3da2444374b7a8172f47a4fcef1f74be976fc546",
+    "/home/runner/work/_temp/liboracle_nothreads.so",
+    "5d0789d40022313529e61d5ff7fffa794439e2c2de92d481f3245a6d19b72197",
+    "/home/runner/work/_temp/taisei-sim-rebuild/install/usr/local/lib/x86_64-linux-gnu/libtaisei_sim.so"
+   ],
+   "pinned_math_env": null,
+   "rc": 0,
+   "run_id": "48246835466",
+   "smoke": {
+    "cpu_capability": null,
+    "decisions_charged": 191503,
+    "decisions_per_s": 630.74,
+    "forks_sha256": "e17aa3a276041ded0b2be2110e082e3e5bafbe61ccba8659a34fceb166b4f2d7",
+    "model_sha256": "9890b3d3fe7bf64d0f5e01e097980dcc33f585776bb2cc1306d22ccf103f7485",
+    "model_state_sha256": "19fdbd7ecad55094c23ffeaed4787b1deac3b2d0f0ea83ab634a610debd9d15d",
+    "projection": {
+     "chain_training_incl_lookahead": 7117764,
+     "chain_training_wall_h": 3.135,
+     "chain_wall_h_incl_rebuild_val": 3.135,
+     "cp1_total_incl_rebuild_val": 22043474,
+     "decisions_per_s": 630.74,
+     "fork_share": 0.66015625,
+     "lookahead_per_fork": 59.8801775147929,
+     "max_chain_wall_h": 5.0
+    },
+    "rc": 0,
+    "rebuild_wall_s": 676.6,
+    "train_log_sha256": "30c37be05c2cad3416584f72786a85b06a9287f72ddd7fde2634c43f2f587d36",
+    "wall_s": 65.8
+   },
+   "validate_rebuilt_sim_pass": true
+  },
+  "f0b-20261209/smoke-b1": {
+   "cpu": {
+    "avx2": true,
+    "avx512f": true,
+    "model_name": "Intel(R) Xeon(R) 6975P-C"
+   },
+   "job_wall_s": 465.7,
+   "native_sha256": [
+    "a8e7beeee1aff883f99cb1bd3da2444374b7a8172f47a4fcef1f74be976fc546",
+    "/home/runner/work/_temp/liboracle_nothreads.so",
+    "c1b29d2df144cf0433f1f83fdbae5937ec8eb5a3f83ff211c7367d0f72620f05",
+    "/home/runner/work/_temp/taisei-sim-rebuild/install/usr/local/lib/x86_64-linux-gnu/libtaisei_sim.so"
+   ],
+   "pinned_math_env": {
+    "ATEN_CPU_CAPABILITY": "default",
+    "MKL_CBWR": "COMPAT",
+    "ONEDNN_MAX_CPU_ISA": "SSE41"
+   },
+   "rc": 0,
+   "run_id": "48251034345",
+   "smoke": {
+    "cpu_capability": "DEFAULT",
+    "decisions_charged": 191503,
+    "decisions_per_s": 1206.48,
+    "forks_sha256": "e17aa3a276041ded0b2be2110e082e3e5bafbe61ccba8659a34fceb166b4f2d7",
+    "model_sha256": "eb877a741f2c37f1e39e65e2c1225087fc52c81848bdc5f92a0f6a21d6b8ea85",
+    "model_state_sha256": "f2b8dee6750b2a2487d6925f49bfca5af5a1bc561edf97a0e6f695691b80ceda",
+    "projection": {
+     "chain_training_incl_lookahead": 7117764,
+     "chain_training_wall_h": 1.639,
+     "chain_wall_h_incl_rebuild_val": 1.639,
+     "cp1_total_incl_rebuild_val": 22043474,
+     "decisions_per_s": 1206.48,
+     "fork_share": 0.66015625,
+     "lookahead_per_fork": 59.8801775147929,
+     "max_chain_wall_h": 5.0
+    },
+    "rc": 0,
+    "rebuild_wall_s": 430.1,
+    "train_log_sha256": "4bf3b19f087bcaf9ca855ba70e5fe47e7a203ed1a56bc265760b1f2161dce68e",
+    "wall_s": 34.4
+   },
+   "validate_rebuilt_sim_pass": true
+  },
+  "f0b-20261209/smoke-b2": {
+   "cpu": {
+    "avx2": true,
+    "avx512f": true,
+    "model_name": "AMD EPYC 9V74 80-Core Processor"
+   },
+   "job_wall_s": 535.5,
+   "native_sha256": [
+    "a8e7beeee1aff883f99cb1bd3da2444374b7a8172f47a4fcef1f74be976fc546",
+    "/home/runner/work/_temp/liboracle_nothreads.so",
+    "fe581691230aaa767f4b4144b4ad35c9395d656a2de4e1e1a87188d5bc53fb59",
+    "/home/runner/work/_temp/taisei-sim-rebuild/install/usr/local/lib/x86_64-linux-gnu/libtaisei_sim.so"
+   ],
+   "pinned_math_env": {
+    "ATEN_CPU_CAPABILITY": "default",
+    "MKL_CBWR": "COMPAT",
+    "ONEDNN_MAX_CPU_ISA": "SSE41"
+   },
+   "rc": 0,
+   "run_id": "48251034345",
+   "smoke": {
+    "cpu_capability": "DEFAULT",
+    "decisions_charged": 191503,
+    "decisions_per_s": 918.21,
+    "forks_sha256": "e17aa3a276041ded0b2be2110e082e3e5bafbe61ccba8659a34fceb166b4f2d7",
+    "model_sha256": "c3b8ff824c60d4cfc13f5bdc12874b1e4ca30937336c6ed231705c1b6954512e",
+    "model_state_sha256": "af8f5be65ca076e1c4ad3410e0fb8281e98747cf7c3110a26f1236db92b07623",
+    "projection": {
+     "chain_training_incl_lookahead": 7117764,
+     "chain_training_wall_h": 2.153,
+     "chain_wall_h_incl_rebuild_val": 2.153,
+     "cp1_total_incl_rebuild_val": 22043474,
+     "decisions_per_s": 918.21,
+     "fork_share": 0.66015625,
+     "lookahead_per_fork": 59.8801775147929,
+     "max_chain_wall_h": 5.0
+    },
+    "rc": 0,
+    "rebuild_wall_s": 488.7,
+    "train_log_sha256": "353c674a6eb4cbae1644d8fdf7aa0030a95ab9cc66ec7d29b8d63b593434ea44",
+    "wall_s": 45.2
+   },
+   "validate_rebuilt_sim_pass": true
+  },
+  "f0b-20261209/smoke-b3": {
+   "cpu": {
+    "avx2": true,
+    "avx512f": false,
+    "model_name": "AMD EPYC 7763 64-Core Processor"
+   },
+   "job_wall_s": 705.4,
+   "native_sha256": [
+    "a8e7beeee1aff883f99cb1bd3da2444374b7a8172f47a4fcef1f74be976fc546",
+    "/home/runner/work/_temp/liboracle_nothreads.so",
+    "b39c5f08e5a8cc855407458cf0ae29c95f8cbd210033c591fdd32b02c123ad0d",
+    "/home/runner/work/_temp/taisei-sim-rebuild/install/usr/local/lib/x86_64-linux-gnu/libtaisei_sim.so"
+   ],
+   "pinned_math_env": {
+    "ATEN_CPU_CAPABILITY": "default",
+    "MKL_CBWR": "COMPAT",
+    "ONEDNN_MAX_CPU_ISA": "SSE41"
+   },
+   "rc": 0,
+   "run_id": "48251034345",
+   "smoke": {
+    "cpu_capability": "DEFAULT",
+    "decisions_charged": 191503,
+    "decisions_per_s": 677.05,
+    "forks_sha256": "e17aa3a276041ded0b2be2110e082e3e5bafbe61ccba8659a34fceb166b4f2d7",
+    "model_sha256": "c3b8ff824c60d4cfc13f5bdc12874b1e4ca30937336c6ed231705c1b6954512e",
+    "model_state_sha256": "af8f5be65ca076e1c4ad3410e0fb8281e98747cf7c3110a26f1236db92b07623",
+    "projection": {
+     "chain_training_incl_lookahead": 7117764,
+     "chain_training_wall_h": 2.92,
+     "chain_wall_h_incl_rebuild_val": 2.92,
+     "cp1_total_incl_rebuild_val": 22043474,
+     "decisions_per_s": 677.05,
+     "fork_share": 0.66015625,
+     "lookahead_per_fork": 59.8801775147929,
+     "max_chain_wall_h": 5.0
+    },
+    "rc": 0,
+    "rebuild_wall_s": 642.3,
+    "train_log_sha256": "353c674a6eb4cbae1644d8fdf7aa0030a95ab9cc66ec7d29b8d63b593434ea44",
+    "wall_s": 61.3
+   },
+   "validate_rebuilt_sim_pass": true
+  }
+ },
+ "task": "M80"
+}

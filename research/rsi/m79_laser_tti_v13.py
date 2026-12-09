@@ -678,7 +678,7 @@ def cmd_cp1(a):
     sp = out / 'cp1' / 'selection.json'
     sel = json.loads(sp.read_text())
     sel['rng'] = f'numpy default_rng({SELECT_RNG})'
-    sel['rule'] = sel['rule'].replace('7700', str(SELECT_RNG))
+    sel['rule'] = _M77_SELECT.__doc__.replace('7700', str(SELECT_RNG))   # the rebinding lambda has no docstring
     _w(sp, sel)
     rows, g = cp1_compute79(out)
     res = json.loads((out / 'cp1' / 'cp1.json').read_text())

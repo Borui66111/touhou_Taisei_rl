@@ -50,3 +50,27 @@ Ledger **T-20261128-241** (experiment_plan): CP1 thresholds as briefed (v1.3 mis
 numbers above, and the expectation written before any CP1 data that CP1 will most likely FAIL on misses
 (development 0.825 ×, oracle bound 0.48 ×). (The driver's `PREREGISTRATION` constant stays a placeholder so the
 preregistered driver sha256 6b163cf8… is unchanged; the ID is this event.)
+
+## CP1 — FAIL (misses condition; false-alarm condition PASS) → stopped per the preregistration
+
+Fresh ground truth exactly as M77 CP1 on **114000–114019** (E28r child 48500, Stage 3 Easy 10k; 400 laser-proximate
+states by `default_rng(7900)`; 18 hold-60 fork children per state, alive_drop; 7,200 pairs, 2,742 true hits):
+
+| model | misses | false alarms | mean |first-frame error| on true hits |
+|---|---|---|---|
+| v1.1 (static) | 771 | 615 | 6.98 |
+| **v1.3 (sliding window)** | **643 (0.834 × v1.1; needs ≤ 0.5 ×) — FAIL** | **523 (0.850 × v1.1; ≤ 1.10 ×) — PASS** | 4.92 |
+| v1.2 (index FD, report only) | 272 | 2,127 | 8.59 |
+
+As written in the preregistration before any CP1 data, v1.3 reproduces its development behaviour (0.825 ×
+misses, 0.857 × false alarms there): it is better than v1.1 on **both** error types and on first-frame accuracy, but
+far from halving misses; on the development states even the actual future laser geometry reaches only 0.48 ×.
+Brief fallback that applies: *CP1 FAIL with false alarms ≤ 1.10 × but misses > 0.5 × → motion features add little;
+retire laser-motion TTI.* No CP2 (student) work.
+
+Decisions: rollouts 147,569 + replays 112,075 + forks 343,819 = **603,463** ≤ 1.0M CP1 hard stop (native run 15:21–
+15:41 SGT, 2 cores; `cp1/budget.json` `wall_s` 0.7 is the idempotent re-run below). M79 total incl. development
+re-simulation 92,270 and checks 165,519 = **861,252** of 9M.
+Post-preregistration fix (reporting only, disclosed in `cp1/cp1.json`): the first `cp1` call wrote every rollout and
+label file, then crashed while rewriting `selection.json` (the seed-rebinding lambda has no docstring); fixed and
+re-run — M77's driver skips existing rollout / label files, so nothing was re-simulated.

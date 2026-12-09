@@ -54,7 +54,7 @@ import oracle_lookahead as ol  # noqa: E402
 from m58_oracle_relabel import sha256, read_gz, write_gz  # noqa: E402
 
 TASK_ID = 'M80'
-PREREGISTRATION = 'T-20261128-2xx'            # M78 preregistration event (set at preregistration time)
+PREREGISTRATION = 'T-20261128-2xx'            # placeholder; prereg_id() reads the M78 preregistration event
 EVIDENCE = HERE / 'evidence'
 OUT_DIR = EVIDENCE / 'm80_fanout_m78_20261209'
 M76_CP1 = EVIDENCE / 'm76_safe_pickup_teacher_20261209' / 'cp1' / 't76'
@@ -229,7 +229,19 @@ def install_async(n, ceiling):
 
 
 # ------------------------------------------------------------------ binding
+def prereg_id():
+    """Event ID of the M78 preregistration (kind experiment_plan carrying m78.PREREG_MARK and the task ID M78)."""
+    if m78.LEDGER.exists():
+        for line in m78.LEDGER.read_text().splitlines():
+            e = json.loads(line)
+            if e.get('kind') == 'experiment_plan' and m78.PREREG_MARK in json.dumps(e) and 'M78' in json.dumps(e):
+                return e['event_id']
+    return PREREGISTRATION
+
+
 def apply80():
+    global PREREGISTRATION
+    PREREGISTRATION = prereg_id()
     m78.ME = list(ME)
     m78.PREREGISTRATION = PREREGISTRATION
     m78.apply76()
@@ -604,6 +616,8 @@ def cp1_compute(out):
 
 
 def cmd_cp1(a):
+    global PREREGISTRATION
+    PREREGISTRATION = prereg_id()
     out = pathlib.Path(a.out_dir)
     vals, g = cp1_compute(out)
     res = {'task': 'M78', 'run_under': TASK_ID, 'checkpoint': 'CP1', 'preregistration': PREREGISTRATION, 'cp1': g,
