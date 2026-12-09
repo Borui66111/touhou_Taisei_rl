@@ -1,0 +1,104 @@
+{
+ "m61_TRAIN_CAP": {
+  "1": 20000,
+  "3": 10000
+ },
+ "m61_cfg_max_frames_is_cap": true,
+ "m61_phase_uses_TRAIN_CAP": true,
+ "m75_pin_ok": true,
+ "m75_sha256": "934813a30c94c715c949ab7ea65b317cc44a805ef41ce26081f55eb9be54fa72",
+ "premise_true": true,
+ "scan": {
+  "48500": {
+   "cap_segments_by_s3_phase": {
+    "102": 1,
+    "56": 1,
+    "6": 1,
+    "66": 1,
+    "76": 1,
+    "80": 1,
+    "82": 1,
+    "98": 1
+   },
+   "cap_segments_last_12_s3_phases": 2,
+   "decisions": {
+    "1": 1279488,
+    "3": 1279488
+   },
+   "files": 102,
+   "max_k": {
+    "1": 13280,
+    "3": 9999
+   },
+   "stage3_cap_share": 0.0417,
+   "stage3_decisions_k_ge_10000": 0,
+   "stage3_phases": 51,
+   "stage3_segment_ends": {
+    "cap": 8,
+    "game_over": 133,
+    "phase_end": 51
+   },
+   "stage3_segment_final_k_median": 7546,
+   "stage3_segments": 192
+  },
+  "48600": {
+   "cap_segments_by_s3_phase": {
+    "72": 1,
+    "92": 1
+   },
+   "cap_segments_last_12_s3_phases": 1,
+   "decisions": {
+    "1": 1279488,
+    "3": 1279488
+   },
+   "files": 102,
+   "max_k": {
+    "1": 13160,
+    "3": 9999
+   },
+   "stage3_cap_share": 0.01,
+   "stage3_decisions_k_ge_10000": 0,
+   "stage3_phases": 51,
+   "stage3_segment_ends": {
+    "cap": 2,
+    "game_over": 147,
+    "phase_end": 51
+   },
+   "stage3_segment_final_k_median": 6196,
+   "stage3_segments": 200
+  },
+  "48700": {
+   "cap_segments_by_s3_phase": {
+    "60": 1
+   },
+   "cap_segments_last_12_s3_phases": 0,
+   "decisions": {
+    "1": 1279488,
+    "3": 1279488
+   },
+   "files": 102,
+   "max_k": {
+    "1": 13188,
+    "3": 9999
+   },
+   "stage3_cap_share": 0.005,
+   "stage3_decisions_k_ge_10000": 0,
+   "stage3_phases": 51,
+   "stage3_segment_ends": {
+    "cap": 1,
+    "game_over": 147,
+    "phase_end": 51
+   },
+   "stage3_segment_final_k_median": 6558,
+   "stage3_segments": 199
+  },
+  "arm_effect_projection": {
+   "cap_share": 0.0186,
+   "expected_continued_episodes_per_lineage_in_12_s3_phases": 0.86,
+   "stage3_segments": 591,
+   "stage3_segments_reaching_cap": 11
+  },
+  "premise_true": true
+ },
+ "v31_label_inputs": "m54.v31_label(env, obs): risk_aware_scores_geom over the current snapshot's raw enemy bullets (m49.raw_enemy_bullets_v31 / m36.raw_enemy_bullets); no frame / time argument"
+}
