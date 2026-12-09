@@ -26,7 +26,7 @@ ground truth (7,200 pairs, 2,795 true hits):
 
 **Physical finding:** the exported point `.time` is relative to the laser's age; a point of relative time τ now sits
 where the previous decision's polyline had τ − speed·Δage. Under that correspondence ~95 % of collision-active points
-are fixed in space (94,7 % within 0.5 px): lasers are windows of length `timespan` sliding along a fixed path (τ = 0
+are fixed in space (279,887 of 294,129 matched points = 95.2 % within 0.5 px): lasers are windows of length `timespan` sliding along a fixed path (τ = 0
 trails and expires, τ = −timespan leads into new territory); a minority really move. The first three explored
 matchers used τ ↔ τ (no age shift) and were mis-specified; they are reported, not candidates.
 **Selection rule** (fixed in the preregistration, applied here): among the ≤ 3 final candidates with false alarms ≤
@@ -42,3 +42,11 @@ v1 / v1.1 bit-identical 300/300 on M77's fixture (generated with the pre-M77 mod
 `sliding_laser_hazard` = development `snake` on 400 / 400 states; block 114000–114999 free; M77's pipeline check on
 check seed 114500 (rollout 6,863 decisions, 2 labelled states, fresh-process fidelity 36 / 36).
 `test_m77_laser_tti.py::test_schema_options` now checks the three older LASER_MOTION entries (v1.3 added).
+
+## Preregistration
+
+Ledger **T-20261128-241** (experiment_plan): CP1 thresholds as briefed (v1.3 misses ≤ 0.5 × v1.1; false alarms
+≤ 1.10 × v1.1; hard stop 1.0M), CP2–3 = brief 2026-12-09 §M77 with v1.3, the selection rule and the development
+numbers above, and the expectation written before any CP1 data that CP1 will most likely FAIL on misses
+(development 0.825 ×, oracle bound 0.48 ×). (The driver's `PREREGISTRATION` constant stays a placeholder so the
+preregistered driver sha256 6b163cf8… is unchanged; the ID is this event.)
