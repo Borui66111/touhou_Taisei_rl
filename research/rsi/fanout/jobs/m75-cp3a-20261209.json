@@ -1,0 +1,5 @@
+{"job_id": "m75-cp3a-20261209", "entry": "research/rsi/m75_fanout.py", "timeout_minutes": 330,
+ "note": "M75 CP3 part 1 (indices 48-77), lane A run 2 (supervisor Cycle 49, F0' extended: one lineage per job, part atomic in one job, CPU vendor recorded). Each job: resume-prep (FIFO window 40-47 replayed from the committed steps logs) + cp3-train --upto 77. Preregistration T-20261128-234; CP2 PASS unambiguous T-20261128-252; CP3 code 6938b5c6.",
+ "matrix": [{"name": "train-48500", "args": ["m75-train", "--parent", "48500", "--upto", "77"]},
+            {"name": "train-48600", "args": ["m75-train", "--parent", "48600", "--upto", "77"]},
+            {"name": "train-48700", "args": ["m75-train", "--parent", "48700", "--upto", "77"]}]}
