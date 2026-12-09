@@ -1,0 +1,199 @@
+{
+ "all_pass": true,
+ "decisions": 162654,
+ "fixture_check": {
+  "generated_with_obs_tskill3_sha256": "7fc2835082b711fdfcb1baacc6a4725c1d398a3bc3a6346690c79fcb732b9171",
+  "n": 300,
+  "pass": true,
+  "v11_identical": 300,
+  "v11_identical_with_prev_snapshot": 300,
+  "v1_identical": 300
+ },
+ "library_sha256": "8fb874b9bebd1259a8f20d22192dc96c16736fcb905261332f0c33e1527e6161",
+ "obs_tskill3_sha256": "202d22d1011d12ae6fda0c95b70c0c7703f9c046ae643b5cf35d27a7289c1e13",
+ "oracle_lookahead_sha256": "558d2791420e9a142030deb225fafcd25cbb16a812f91d1c08f97164b3abd73f",
+ "parent": {
+  "model": "evidence/m63_e28r_replicate_20261203/e28r_s3ppo_of_48500/model.pt",
+  "sha256_ok": true
+ },
+ "pipeline": {
+  "alive_frames": 6814,
+  "deaths": 3,
+  "eligible_states": 316,
+  "fidelity": {
+   "matches": 36,
+   "n": 36
+  },
+  "frames": 7014,
+  "labelled": [
+   1382,
+   6683
+  ],
+  "per_state": [
+   {
+    "f11": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     56,
+     0,
+     0,
+     0,
+     0
+    ],
+    "f12": [
+     0,
+     43,
+     52,
+     0,
+     10,
+     57,
+     33,
+     28,
+     32,
+     0,
+     0,
+     52,
+     0,
+     56,
+     0,
+     0,
+     12,
+     8
+    ],
+    "k": 1382,
+    "moving_segments": 550,
+    "true": [
+     null,
+     54,
+     null,
+     null,
+     14,
+     null,
+     54,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     56,
+     null,
+     null,
+     null,
+     null
+    ]
+   },
+   {
+    "f11": [
+     0,
+     0,
+     0,
+     0,
+     11,
+     0,
+     17,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     24,
+     50,
+     0,
+     0,
+     0
+    ],
+    "f12": [
+     0,
+     23,
+     0,
+     0,
+     9,
+     31,
+     17,
+     0,
+     18,
+     0,
+     46,
+     0,
+     0,
+     19,
+     50,
+     30,
+     0,
+     33
+    ],
+    "k": 6683,
+    "moving_segments": 814,
+    "true": [
+     null,
+     49,
+     null,
+     null,
+     null,
+     25,
+     18,
+     null,
+     17,
+     null,
+     41,
+     null,
+     null,
+     35,
+     null,
+     30,
+     null,
+     null
+    ]
+   }
+  ],
+  "seed": 112500
+ },
+ "seed_scan": {
+  "block": [
+   112000,
+   112999
+  ],
+  "evidence_overlaps": 0,
+  "files_scanned": 7173,
+  "first": [],
+  "free": true,
+  "in_lane_b": true,
+  "ledger_seed_key_hits": [],
+  "seed_integers_scanned": 30229,
+  "used_or_forbidden_overlaps": []
+ },
+ "shim_sha256": "a8e7beeee1aff883f99cb1bd3da2444374b7a8172f47a4fcef1f74be976fc546",
+ "static_ok": true,
+ "synthetic": {
+  "pass": true,
+  "rotating": {
+   "block_matches": true,
+   "block_tti_a0": 0.85,
+   "expected_v12": 9,
+   "true_rotation_frame": 8,
+   "v11_first": 0,
+   "v12_first": 9
+  },
+  "translating": {
+   "block_matches": true,
+   "block_tti_a0": 0.4666666666666667,
+   "expected_v12": 32,
+   "true_rotation_frame": null,
+   "v11_first": 0,
+   "v12_first": 32
+  }
+ }
+}

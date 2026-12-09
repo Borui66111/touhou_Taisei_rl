@@ -25,6 +25,12 @@ features in the same order; only the 18 time-to-impact values change: (i) bullet
 velocity = position - previous_position instead of the exported (zero) velocity; (ii) laser segments use Taisei's
 collision radius max(hw - 4, 2) instead of the visual half-width hw (src/lasers/laser.c:706, QA-13).
 
+Schema tskill3_v1.2 (M77, brief 2026-12-09; opt-in via schema=SCHEMA_V12 plus the previous decision's snapshot,
+v1 / v1.1 unchanged): v1.1 plus laser motion -- each collision-active laser segment's endpoints move over the
+horizon by their finite-difference velocity (current - previous decision's position of the same point; segments
+matched by laser spawn_id and segment index among all lasers of the previous snapshot; an unmatched segment, or no
+previous snapshot, stays static). Same 612 features in the same order; only the 18 time-to-impact values can differ.
+
 Deviations from the brief's wording are listed in the M34 README. `expand_input(model, n_new)` wraps the
 first Linear layer so that new input columns start at exactly zero weight: the old columns are applied by
 the unchanged Linear on x[..., :n_old], the new ones by a separate zero-initialised weight on x[..., n_old:],
@@ -42,8 +48,11 @@ PFLAG_NOMOVE = 1 << 8         # Taisei 5668c41b src/projectile.h:73; task-moved 
 LASER_RADIUS_OFFSET, LASER_RADIUS_MIN = 4.0, 2.0   # src/lasers/laser.c:706 .radius = max(width * 0.5 - 4, 2)
 VELOCITY_MODES = ('exported', 'fd_nomove')
 LASER_RADII = ('visual', 'collision')
+SCHEMA_V12 = 'tskill3_v1.2'   # M77 (brief 2026-12-09), opt-in; laser endpoints extrapolated by finite differences
 SCHEMA_OPTIONS = {SCHEMA: {'velocity_mode': 'exported', 'laser_radius': 'visual'},
-                  SCHEMA_V11: {'velocity_mode': 'fd_nomove', 'laser_radius': 'collision'}}
+                  SCHEMA_V11: {'velocity_mode': 'fd_nomove', 'laser_radius': 'collision'},
+                  SCHEMA_V12: {'velocity_mode': 'fd_nomove', 'laser_radius': 'collision'}}
+LASER_MOTION = {SCHEMA: 'static', SCHEMA_V11: 'static', SCHEMA_V12: 'fd'}
 N_BASE = 546
 N_NEW = 66
 N_TOTAL = N_BASE + N_NEW
@@ -138,7 +147,11 @@ def first_hit_frames(paths, bullets, geometry='true', lasers=None):
             raise ValueError(geometry)
         hit |= inside.any(axis=2)
     if lasers:
-        for (ax_, ay_, bx_, by_, hw) in lasers:
+        for seg in lasers:
+            if len(seg) == 9:                       # v1.2 moving segment (endpoint velocities in px/frame)
+                hit |= _moving_segment_hit(paths, seg)
+                continue
+            (ax_, ay_, bx_, by_, hw) = seg
             sx, sy = bx_ - ax_, by_ - ay_
             L2 = sx * sx + sy * sy
             qx, qy = paths[..., 0] - ax_, paths[..., 1] - ay_
@@ -147,6 +160,56 @@ def first_hit_frames(paths, bullets, geometry='true', lasers=None):
             hit |= (dx * dx + dy * dy) <= hw * hw
     first = np.where(hit.any(axis=1), hit.argmax(axis=1) + 1, 0)
     return first.astype(np.int64)
+
+
+def _moving_segment_hit(paths, seg):
+    """(A, T) bool: path point at frame t within radius of the segment whose endpoints are a + va t, b + vb t."""
+    ax_, ay_, bx_, by_, r, vax, vay, vbx, vby = seg
+    T = paths.shape[1]
+    t = np.arange(1, T + 1, dtype=np.float64)
+    axt, ayt = ax_ + vax * t, ay_ + vay * t            # (T,)
+    bxt, byt = bx_ + vbx * t, by_ + vby * t
+    sx, sy = bxt - axt, byt - ayt
+    L2 = sx * sx + sy * sy
+    qx, qy = paths[..., 0] - axt[None, :], paths[..., 1] - ayt[None, :]    # (A, T)
+    with np.errstate(divide='ignore', invalid='ignore'):
+        s = np.where(L2[None, :] > 0, np.clip((qx * sx[None, :] + qy * sy[None, :]) / np.where(L2 > 0, L2, 1.0)[None, :],
+                                              0.0, 1.0), 0.0)
+    dx, dy = qx - s * sx[None, :], qy - s * sy[None, :]
+    return (dx * dx + dy * dy) <= r * r
+
+
+def moving_laser_segments(arrays, prev_arrays, laser_radius='collision'):
+    """v1.2: the collision-active segments of laser_segments(arrays, laser_radius) in the same order; a segment whose
+    (spawn_id, segment index) exists in prev_arrays (any laser) becomes (ax, ay, bx, by, r, vax, vay, vbx, vby) with
+    va = a - a_prev, vb = b - b_prev (px per decision = per frame); unmatched segments stay static 5-tuples."""
+    static = laser_segments(arrays, laser_radius=laser_radius)
+    if prev_arrays is None:
+        return static
+    prev = {}
+    ppts = prev_arrays['laser_points']
+    for las in prev_arrays['lasers']:
+        seg = ppts[las.first_point:las.first_point + las.point_count]
+        for k, (p, q) in enumerate(zip(seg[:-1], seg[1:])):
+            prev[(int(las.spawn_id), k)] = (p.position.x, p.position.y, q.position.x, q.position.y)
+    keys = []
+    pts = arrays['laser_points']
+    for las in arrays['lasers']:
+        if not las.collision_active:
+            continue
+        for k in range(max(int(las.point_count) - 1, 0)):
+            keys.append((int(las.spawn_id), k))
+    if len(keys) != len(static):
+        raise AssertionError('segment bookkeeping mismatch')
+    out = []
+    for key, seg in zip(keys, static):
+        pv = prev.get(key)
+        if pv is None:
+            out.append(seg)
+            continue
+        ax_, ay_, bx_, by_, r = seg
+        out.append((ax_, ay_, bx_, by_, r, ax_ - pv[0], ay_ - pv[1], bx_ - pv[2], by_ - pv[3]))
+    return out
 
 
 def collision_radius(half_width, laser_radius='visual'):
@@ -212,15 +275,20 @@ def schema_options(schema=SCHEMA, velocity_mode=None, laser_radius=None):
     return vm, lr
 
 
-def tskill3_block(snapshot, geometry='true', schema=SCHEMA, velocity_mode=None, laser_radius=None):
-    """The 66 new features from a raw snapshot (state, arrays). schema SCHEMA (v1, default) or SCHEMA_V11; only
-    the 18 time-to-impact values can differ between them."""
+def tskill3_block(snapshot, geometry='true', schema=SCHEMA, velocity_mode=None, laser_radius=None, prev_snapshot=None):
+    """The 66 new features from a raw snapshot (state, arrays). schema SCHEMA (v1, default), SCHEMA_V11 or SCHEMA_V12
+    (needs prev_snapshot = the previous decision's snapshot for laser motion; None -> static lasers); only the 18
+    time-to-impact values can differ between them. prev_snapshot is ignored by v1 / v1.1."""
     vm, lr = schema_options(schema, velocity_mode, laser_radius)
     st, arrays = snapshot
     p = st.player
     px, py = p.position.x, p.position.y
     b = bullet_arrays(arrays['projectiles'], velocity_mode=vm)
-    first = first_hit_frames(player_paths(px, py), b, geometry=geometry, lasers=laser_segments(arrays, laser_radius=lr))
+    if LASER_MOTION[schema] == 'fd':
+        segs = moving_laser_segments(arrays, None if prev_snapshot is None else prev_snapshot[1], laser_radius=lr)
+    else:
+        segs = laser_segments(arrays, laser_radius=lr)
+    first = first_hit_frames(player_paths(px, py), b, geometry=geometry, lasers=segs)
     walls = [(px - X_MIN) / (X_MAX - X_MIN), (X_MAX - px) / (X_MAX - X_MIN),
              (py - Y_MIN) / (Y_MAX - Y_MIN), (Y_MAX - py) / (Y_MAX - Y_MIN)]
     vel = [p.velocity.x / SPEED_UNFOCUSED, p.velocity.y / SPEED_UNFOCUSED]
@@ -235,13 +303,13 @@ def tskill3_block(snapshot, geometry='true', schema=SCHEMA, velocity_mode=None, 
     return out
 
 
-def tskill3_features(obs, snapshot, schema=SCHEMA):
+def tskill3_features(obs, snapshot, schema=SCHEMA, prev_snapshot=None):
     """float32 vector of N_TOTAL = TSKILL2 skill_features(obs) (unchanged) + tskill3_block(snapshot, schema)."""
     from .torch_ppo import skill_features
     base = skill_features(obs)
     if base.shape != (N_BASE,):
         raise AssertionError(base.shape)
-    return np.concatenate((base, np.asarray(tskill3_block(snapshot, schema=schema), dtype=np.float32)))
+    return np.concatenate((base, np.asarray(tskill3_block(snapshot, schema=schema, prev_snapshot=prev_snapshot), dtype=np.float32)))
 
 
 # ------------------------------------------------------------------ function-preserving warm start
