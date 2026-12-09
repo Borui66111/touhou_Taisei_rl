@@ -275,6 +275,9 @@ on:
       - "research/rsi/m74_gate_teacher.py"
       - "research/rsi/test_m74_gate_teacher.py"
       - "research/rsi/evidence/m74_gate_teacher_20261206/**"
+      - "research/rsi/m76_safe_pickup_teacher.py"
+      - "research/rsi/test_m76_safe_pickup_teacher.py"
+      - "research/rsi/evidence/m76_safe_pickup_teacher_20261209/**"
       - "research/rsi/m71b_lr3e5_ppo.py"
       - "research/rsi/test_m71b_lr3e5_ppo.py"
       - "research/rsi/evidence/m71b_lr3e5_ppo_20261206/**"
@@ -393,6 +396,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m73_poc_teacher.py' -v
           python -m unittest discover -s research/rsi -p 'test_m74_gate_teacher.py' -v
           python -m unittest discover -s research/rsi -p 'test_m71b_lr3e5_ppo.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m76_safe_pickup_teacher.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
           python -m unittest discover -s research/rsi -p 'test_human_demo_convert.py' -v
@@ -441,6 +445,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m73_poc_teacher.py' -v
           python -m unittest discover -s research/rsi -p 'test_m74_gate_teacher.py' -v
           python -m unittest discover -s research/rsi -p 'test_m71b_lr3e5_ppo.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m76_safe_pickup_teacher.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |
           set +e
