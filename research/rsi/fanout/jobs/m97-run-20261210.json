@@ -1,0 +1,5 @@
+{"job_id": "m97-run-20261210", "entry": "research/rsi/m97_s3_clear_confirm.py", "timeout_minutes": 180, "label_procs": 1,
+ "note": "M97 (preregistration T-20261128-306 in the ledger): per lineage COMBO = M75 index-107 + S30 (M93's episode child unchanged, pinned; read-only M97 native observer underneath), Stage 3 Easy 124000-124031, 20k cap, deterministic; per-job hard stop 650,000; CPU recorded",
+ "matrix": [{"name": "run-48500", "args": ["m97-run", "--parent", "48500"]},
+            {"name": "run-48600", "args": ["m97-run", "--parent", "48600"]},
+            {"name": "run-48700", "args": ["m97-run", "--parent", "48700"]}]}
