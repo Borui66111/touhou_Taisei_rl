@@ -54,3 +54,25 @@ check only (one seed), the shield choice follows M94's preregistered rule, and 1
 driver changed after step 0 only by writing `SHIELD = 's30'` (step 0's check mode accepts either arm).
 Environment: library `a6ce7546…d4af` (build_rebuilt_sim.sh + shared SDL3 taisei-3.4.12; validate_rebuilt_sim PASS in
 M94's checks), shim `a8e7beee…` (oracle_nothreads.c), torch 2.9.1+cu128 CPU, Python 3.13, Intel Xeon @ 2.10 GHz.
+
+## CP1 result (val 134300–134307, Stage 1 Lunatic 20k) — **FAIL (0/24) → stop; H95 INDETERMINATE (final, as preregistered)**
+
+Local run 16:40–17:15 SGT (2 cores, Intel Xeon @ 2.10 GHz), 56/56 jobs rc 0, nothing cut → `cp1/cp1.json`
+(`m95_lunatic_probe.py recompute` reproduces it), report-only `cp1/death_times.json`. **696,539 decisions** (≤ 1.0M CP1 line).
+
+| Agent (24 episodes unless noted) | Clears | Deaths | Mean 20k value | Other |
+|---|---|---|---|---|
+| **COMBO = M75 index-107 + S30** | **0/24** | 72 (every episode a game over) | **9,698.79** (48500 11,256.25 / 48600 8,684.38 / 48700 9,155.75) | Bombs 0; override 3.47 % of alive decisions; laser-proximate fatal share 0.278 |
+| NONE (policy alone; report) | 0/24 | 72 | 4,629.38 | Bombs 0; laser-proximate share 0.000 |
+| v4 teacher (8 seeds; report) | 0/8 | 24 | 6,743.5 (alive 5,101–10,099) | 2–7 backtracks each, search stopped by its 100k budget in all 8; replay checks 8/8 pass, difficulty [4] |
+
+CP1 rule: COMBO ≥ 1/24 clears AND Bombs 0 → **0/24 → FAIL → stop** (no CP2, no dev episode). Per the brief, a 0/24 CP1
+is **INDETERMINATE** (no capability yet).
+
+Report (death times, `cp1/death_times.json`; k = decision index of each death): COMBO deaths at k < 4,000: 19,
+4,000–9,999: 26, ≥ 10,000: 27; **14/24 COMBO episodes reached k ≥ 11,000** (Stage 1 ends ≈ 13,200; the longest game
+over at 12,275), so most COMBO games end in the late stage / boss section. NONE: 50 of 72 deaths before k = 4,000, none
+reached 10,000. The shield roughly doubles Lunatic survival (9,698.79 vs 4,629.38) but does not convert it into clears
+on these seeds. (Step 0's single S30F clear on 134350 remains a plumbing observation only.)
+
+**M95 total decisions 771,238** (step 0 74,699 + CP1 696,539) ≤ 1.5M; 1 worker run.
