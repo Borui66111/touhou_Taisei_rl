@@ -29,10 +29,12 @@ ALLOWED_ENTRIES = {'research/rsi/m80_fanout.py', 'research/rsi/m75_fanout.py',  
                    'research/rsi/m90_scale_distill.py',                          # m90: M90 training chains / CP2 dev (lane B)
                    'research/rsi/m91_hard_curriculum.py',                        # m91: M91 train / dev jobs (lane A)
                    'research/rsi/m92_long_s3.py',                                # m92: M92 CP1 / CP2 jobs (lane B)
-                   'research/rsi/m93_shield_sweep.py'}                           # m93: M93 CP1 / CP2 episodes (lane A)
+                   'research/rsi/m93_shield_sweep.py',                           # m93: M93 CP1 / CP2 episodes (lane A)
+                   'research/rsi/m94_s30f_confirm.py'}                           # m94: M94 S30F vs S30 episodes (lane A)
 ALLOWED_MODES = {'f0-replay', 'f0-smoke', 'chain', 'm75-train', 'm75-eval', 'm83-rollouts', 'm83-labels', 'm81-cp3',
                  'm86-cp1', 'm86-cp2', 'm87-cp1', 'm87-cp2', 'm85-cp1', 'm85-cp2',
-                 'm90-train', 'm90-cp2', 'm91-train', 'm91-dev', 'm92-cp1', 'm92-cp2', 'm93-cp1', 'm93-cp2'}
+                 'm90-train', 'm90-cp2', 'm91-train', 'm91-dev', 'm92-cp1', 'm92-cp2', 'm93-cp1', 'm93-cp2',
+                 'm94-run'}
 RESERVED = {'--library', '--resource-path', '--nothreads-shim', '--out-dir', '--work-dir', '--nproc'}
 MAX_JOBS, MAX_TIMEOUT = 3, 330
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')

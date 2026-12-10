@@ -235,6 +235,9 @@ on:
       - "research/rsi/test_m93_shield_sweep.py"
       - "research/rsi/tti_shield_ext.py"
       - "research/rsi/evidence/m93_shield_sweep_20261210/**"
+      - "research/rsi/m94_s30f_confirm.py"
+      - "research/rsi/test_m94_s30f_confirm.py"
+      - "research/rsi/evidence/m94_s30f_confirm_20261210/**"
       - "research/rsi/evidence/sealed_1_20261202/**"
       - "research/rsi/vid1_milestone_video.py"
       - "research/rsi/test_vid1_milestone_video.py"
@@ -473,6 +476,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m91_hard_curriculum.py' -v
           python -m unittest discover -s research/rsi -p 'test_sealed2_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m93_shield_sweep.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m94_s30f_confirm.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid2_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m92_long_s3.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
@@ -539,6 +543,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m91_hard_curriculum.py' -v
           python -m unittest discover -s research/rsi -p 'test_sealed2_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m93_shield_sweep.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m94_s30f_confirm.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid2_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m92_long_s3.py' -v
           python -m unittest discover -s research/rsi -p 'test_m79_laser_tti_v13.py' -v
