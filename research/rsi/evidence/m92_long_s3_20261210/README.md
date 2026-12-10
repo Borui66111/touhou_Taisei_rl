@@ -191,3 +191,32 @@ Implementation (orchestration only; every episode child unchanged):
 - Projection (from M92 CP1 val costs per episode): ARM dev ≈ 0.55M + CONTROL S3 ≈ 0.15M + COMBO ≈ 0.21M per lineage ≈
   0.91M > 0.867M → a few COMBO report episodes are expected to be cut; primary ARM worst case 32 × ~13k + 16 × 20,015 <
   0.866M. M92 total ≤ 3,738,350 + 2.6M = 6.34M ≤ 7.0M.
+
+## CP2 result (under Amendment B) — H92 FALSIFIED
+
+Fan-out run **48510569382** (spec `m92-cp2-20261210`, pinned math env, one job per lineage; 48500 Intel Xeon 6975P-C
+46 min, 48600 Intel Xeon 6975P-C 44 min, 48700 AMD EPYC 7763 67 min; per-job hard stop 866,666 held). Gate: prereg
+T-20261128-288 + CP1 T-20261128-295 (pass, borderline) + Amendment B T-20261128-303 (`cp2_gate`). All 144 primary ARM
+dev episodes and all 48 CONTROL S3 report episodes ran (rc 0); 10 of 48 COMBO report episodes were cut by the hard stop
+(48500: 4, 48600: 6, 48700: 0; COMBO runs last, cut first, as preregistered). `cp2/cp2.json` = `m92_long_s3.py
+cp2-compute` (manifests checked).
+
+| condition (ARM index 89, dev 42152–42167, policy only, 20k) | value | needed | |
+|---|---|---|---|
+| S3 Easy dev 20k arm mean | **8,491.75** (8,319.7 / 8,633.7 / 8,521.9) = 0.958 × M87 ARM-71 dev 8,861.31 | ≥ 9,304.38 | ✘ |
+| Normal clears | 40 / 48 (11 / 14 / 15) | ≥ 42 | ✘ |
+| Easy clears / deaths | 47 / 48, 18 deaths | ≥ 46, ≤ 24 | ✔ |
+| Bombs | 0 (144 episodes) | 0 | ✔ |
+
+→ S3 dev 8,491.75 < 8,861.31 → **FALSIFIED** (preregistered). Difficulty [1] / [2] / [1] at every step; fatal outward 0.
+
+**Report (Amendment B, no criterion):** CONTROL (M90 index 89, 10k training cap) on the same dev S3 seeds: 20k arm
+mean **9,517.52** (10,471.9 / 9,918.6 / 8,162.1) → ARM / CONTROL **0.892** (ARM lower on 2 of 3 lineages);
+10k-truncated ARM 8,015.8 vs CONTROL 8,793.6. Learned-only Stage 3 dev clears: ARM 0 / 48, CONTROL 0 / 48. So the CP1
+edge of the 20k-cap ARM over CONTROL (1.060 × on val) does not hold on dev; the 20k Stage 3 training cap is not
+credited with any gain. **COMBO-92 (ARM-89 + M81 shield h* = 30), report only, incomplete (38 / 48 episodes):** clears
+20 / 38 (48500 7 / 12, 48600 9 / 10, 48700 4 / 16); 20k means 16,762.8 / 19,234.3 / 11,394.75 over the episodes run.
+The cut COMBO episodes are the last seeds of the 48500 / 48600 queues (seed order), so the COMBO numbers are not a
+dev estimate.
+
+**Decisions:** CP2 + report 2,547,310 (≤ 2.6M) → **M92 total 6,285,660** (≤ 7.0M).
