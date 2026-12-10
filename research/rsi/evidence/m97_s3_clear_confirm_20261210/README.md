@@ -94,3 +94,31 @@ VID-3 (not this task).
   566 overrides, guard rows consistent, difficulty [1], Bombs 0) and genuine by the rule above. Nothing was changed
   after it.
 - Invulnerable-without-recovery/bomb alive frames: 0 in all four check episodes (baseline; stays report-only).
+
+## Result — H97 SUPPORTED (single checkpoint = final)
+
+Fan-out run **48513633619** (spec `m97-run-20261210`, pinned math env, one job per lineage): 48500 AMD EPYC 7763
+(35.7 min), 48600 AMD EPYC 7763 (34.6 min), 48700 Intel Xeon Platinum 8573C (31.5 min); 96/96 episodes rc 0, nothing
+cut; outputs committed back (`fanout/results/m97-run-20261210/run-<p>/`) and collected with manifests into `run/`
+(`m97_s3_clear_confirm.py collect` → `final.json`; `recompute` reproduces it).
+
+| condition | value | needed | |
+|---|---|---|---|
+| genuine clears | **23 / 96** (48500 **7**, 48600 **5**, 48700 **11** of 32) | ≥ 12 | ✔ |
+| lineages with ≥ 1 clear | 3 | ≥ 2 | ✔ |
+| Bombs | 0 (all 96) | 0 | ✔ |
+| every reported clear genuine | 23 / 23 (status WON, stage_clear 1, game_over 0, frames 16,789–18,169 < 20,000, practice 0, continues 0, bombs 0, difficulty [1], stock config) | all | ✔ |
+| replay of the lowest-seed clear (124002, lineage 48500) | open-loop re-simulation: 17,103 steps, digest 17185909355712677880 = committed, deaths 1 = 1, won = won | digest-equal | ✔ |
+
+→ **H97 SUPPORTED.** (FALSIFIED would need ≤ 3 clears.)
+
+**Report (no criterion):** mean 20k value **13,423.56** (48500 13,319.72 / 48600 12,427.0 / 48700 14,523.97);
+deaths per clear 1.70 (39 / 23; **every clear used ≥ 1 life**), deaths per game over 3.0 (73 game overs); fatal
+transitions 258: bullet-only 174, laser + bullet 54, laser-proximate only 5, neither 25 (laser-involved share 0.229);
+override rate 2.86 % of alive decisions (cleared episodes 3.25 %, failed 2.67 %); fallbacks 0 (S30); stay share 0.692,
+action-change rate 0.181 (no freeze); **all 73 non-clears reached the boss** (72 died at max boss phase index 3, 1 at
+phase 5); invulnerable-without-recovery/bomb alive frames 0 in all 96 episodes. Cleared seeds: 48500 124002 / 004 / 005 / 006 / 014 / 022 /
+024; 48600 124002 / 007 / 009 / 027 / 029; 48700 124003 / 009 / 010 / 013 / 015 / 017 / 019 / 020 / 024 / 025 / 027
+(19 distinct seeds of 32).
+
+**Decisions:** checks 56,047 + runs 1,247,320 + replay 17,103 = **1,320,470** (≤ 1.8M; hard stop 2.3M).
