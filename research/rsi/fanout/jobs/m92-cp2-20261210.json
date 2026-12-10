@@ -1,0 +1,5 @@
+{"job_id": "m92-cp2-20261210", "entry": "research/rsi/m92_long_s3.py", "timeout_minutes": 240, "label_procs": 1,
+ "note": "M92 CP2 under Amendment B (T-20261128-303; prereg T-20261128-288, CP1 T-20261128-295): per lineage ARM index 89 (committed, sha-gated) on dev 42152-42167, policy only, 20k caps: S3 Easy, S1 Normal, S1 Easy (primary); then CONTROL (M90 index 89) dev S3 Easy (report only); then COMBO-92 (ARM-89 + M81 shield h*=30) dev S3 Easy (report only, cut first); per-job hard stop 866,666 (CP2 + report 2.6M); CPU recorded",
+ "matrix": [{"name": "cp2-48500", "args": ["m92-cp2", "--parent", "48500", "--hard-stop", "866666"]},
+            {"name": "cp2-48600", "args": ["m92-cp2", "--parent", "48600", "--hard-stop", "866666"]},
+            {"name": "cp2-48700", "args": ["m92-cp2", "--parent", "48700", "--hard-stop", "866666"]}]}
