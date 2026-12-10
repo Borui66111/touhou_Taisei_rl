@@ -1,0 +1,5 @@
+{"job_id": "m93-cp1-20261210", "entry": "research/rsi/m93_shield_sweep.py", "timeout_minutes": 240, "label_procs": 1,
+ "note": "M93 CP1 (preregistration T-20261128-290): COMBO = M75 index-107 per lineage with shield arms S30 (m81 ShieldGuard h=30, reference), S45, S59, S30F (h=30 + fallback), all 4 arms in the same job (same CPU, recorded); Stage 3 Easy val 133000-133007 and Stage 1 Hard val 133100-133107 interleaved per seed, Normal guard 133200-133203 last; 20k caps, M56 observer fail closed; per-job hard stop 1,133,333; collected locally (collect --cp cp1)",
+ "matrix": [{"name": "cp1-48500", "args": ["m93-cp1", "--cand", "m75_arm_of_48500"]},
+            {"name": "cp1-48600", "args": ["m93-cp1", "--cand", "m75_arm_of_48600"]},
+            {"name": "cp1-48700", "args": ["m93-cp1", "--cand", "m75_arm_of_48700"]}]}
