@@ -59,3 +59,29 @@ interleaved per seed with all 4 arms side by side, Normal guard last.
 Pins (`pins.json`, checked in every child): tti_shield 1ceaa6d4…, m81_tti_shield ac5913c9…, m56_normal_gate
 7cfff759…, tti_shield_ext 4690b012…, m85_combo_shield 656c17a5…. Library `2947225e…b223`, torch 2.9.1 CPU,
 Intel Xeon @ 2.30 GHz (checks); runners record their own CPU.
+
+## CP1 result — **PASS (unambiguous)**, selected arm **S30F** (h = 30 + fallback)
+
+Fan-out run **48471574444** (spec `m93-cp1-20261210` @ c213e0c9; one job per lineage, all 4 arms in the job, pinned
+math env): 48500 Intel Xeon 6975P-C 38.6 min, 48600 AMD EPYC 9V45 37.0 min, 48700 Intel Xeon 6975P-C 38.2 min; all
+rc 0, 0 episodes cut; collected with `collect --cp cp1 --job-id m93-cp1-20261210` (per-job SHA256SUMS checked) →
+`cp1/cp1.json`, episodes under `cp1/{s3e,s1h,s1n}/<lineage>/<arm>/`. **2,923,325 decisions** (≤ 3.4M CP1 hard stop).
+
+| Arm | S3 Easy val 20k mean (24) | Hard val 20k mean (24) | Score | × S30 | S3 clears / deaths | Hard clears / deaths | Normal clears (12) / deaths | Override % alive | Bombs |
+|---|---|---|---|---|---|---|---|---|---|
+| S30 (ref) | 12,424.25 | 13,153.75 | 25,578.00 | 1.000 | 4 / 67 | 5 / 64 | 12 / 0 | 2.52 | 0 |
+| S45 | 12,493.67 | 13,484.79 | 25,978.46 | 1.016 | 5 / 67 | 6 / 61 | 12 / 1 | 4.35 | 0 |
+| S59 | 12,414.96 | 15,026.71 | 27,441.67 | 1.073 | 5 / 66 | 10 / 53 | 12 / 2 | 7.06 | 0 |
+| **S30F** | **13,495.88** | **15,485.33** | **28,981.21** | **1.133** | 6 / 65 | **12** / 50 | 12 / 0 | 2.47 | 0 |
+
+Selection (score, ties S45 → S59 → S30F): **S30F**. Conditions: score 1.133 ≥ 1.04 ✔; S3 1.086 × S30 ≥ 1.00 ✔; Hard
+1.177 × S30 ≥ 1.00 ✔; Normal clears 12 ≥ 12 − 1 ✔; override 2.47 % ≤ 15 % ✔; Bombs 0 in all 240 CP1 episodes ✔ →
+**PASS**. Unambiguous (preregistered margins): score 1.133 ≥ 1.0608, S3 1.086 and Hard 1.177 ≥ 1.02, Normal 12 ≥ 12,
+override 2.47 % × 1.02 = 2.52 % ≤ 15 %, Bombs 0 → **self-continue to CP2**.
+
+Report only: S30F fallback activations 851 (0.11 % of its alive decisions); per lineage S30F vs S30 S3 11,743.0 /
+16,240.8 / 12,503.9 vs 12,278.1 / 12,334.6 / 12,660.0 (48500 and 48700 lower, 48600 much higher) and Hard 15,818.9 /
+14,674.5 / 15,962.6 vs 14,800.5 / 11,420.1 / 13,240.6 (3/3 higher); 10k-truncated S3 9,294.6 vs 9,378.4 and Hard
+9,833.5 vs 9,986.2 (the gain is in the second half of the episodes); fatal transitions 115 vs 131, laser-proximate
+share 0.252 vs 0.267; action-change rate 0.184 vs 0.186; stay share 0.700 vs 0.697 (no freeze). S59 raised Hard
+(10 clears) but overrode 7.1 % of alive decisions and added Normal deaths; S45 ≈ S30.
