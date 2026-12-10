@@ -85,3 +85,30 @@ Report only: S30F fallback activations 851 (0.11 % of its alive decisions); per 
 9,833.5 vs 9,986.2 (the gain is in the second half of the episodes); fatal transitions 115 vs 131, laser-proximate
 share 0.252 vs 0.267; action-change rate 0.184 vs 0.186; stay share 0.700 vs 0.697 (no freeze). S59 raised Hard
 (10 clears) but overrode 7.1 % of alive decisions and added Normal deaths; S45 ≈ S30.
+
+## CP2 result (dev 42152–42167, S30F only) — **H93 INDETERMINATE** (final)
+
+Fan-out run **48478631805** (spec `m93-cp2-20261210` @ e015ae61; one job per lineage): 48500 AMD EPYC 7763 41.0 min,
+48600 AMD EPYC 7763 38.3 min, 48700 Intel Xeon 6975P-C 26.0 min; all rc 0, 0 episodes cut; collected with
+`collect --cp cp2 --job-id m93-cp2-20261210` (manifests checked) → `cp2/cp2.json`. **2,387,415 decisions** (≤ 3.0M).
+
+| Condition (preregistered) | Result | Threshold | |
+|---|---|---|---|
+| Stage 3 Easy dev 20k mean (48) | **13,680.44** (= 1.0327 × M85 COMBO 13,247.15) | ≥ 13,909.51 (1.05×) | ✘ |
+| Stage 1 Hard dev 20k mean (48) | **15,956.33** (= 1.2224 × M89 COMBO 13,053.6) | ≥ 13,053.6 | ✔ |
+| Stage 1 Normal clears | **48/48** (7 deaths) | ≥ 47/48 | ✔ |
+| Stage 1 Easy clears / deaths | **48/48**, 2 deaths | ≥ 46/48, ≤ 12 | ✔ |
+| Bombs | 0 | 0 | ✔ |
+
+S3 misses the SUPPORTED bar (−1.65 % short) but is not below 1.00 × 13,247.15 → not FALSIFIED → **INDETERMINATE**
+(preregistered: "Otherwise INDETERMINATE").
+
+Report only: **Stage 1 Hard dev clears 26/48** (M89 COMBO 12/48; per lineage 20k mean 16,212.0 / 14,462.2 / 17,194.8);
+Stage 3 Easy dev clears **11/48** (M85 COMBO 12/48; per lineage 15,381.3 / 12,572.2 / 13,087.8); 10k-truncated S3
+9,799.19 (M85 COMBO 9,678.71) and Hard 9,957.65; fatal transitions 236 (S3 131, Hard 96, Normal 7, Easy 2),
+laser-proximate share 0.186; override 1.86 % of alive decisions; fallback activations 2,009; action-change rate 0.172;
+stay share 0.715. Vendors differ from the M85 / M89 references (per-vendor F0′; each comparison is across runs, as
+preregistered).
+
+**M93 total decisions 5,354,869** (checks 44,129 + CP1 2,923,325 + CP2 2,387,415) ≤ 5.5M expected, 6.5M hard stop;
+1 worker run of ≤ 2.

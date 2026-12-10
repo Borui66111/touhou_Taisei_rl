@@ -1,0 +1,150 @@
+{
+ "decisions": 2387415,
+ "reference_clears_dev": {
+  "s1h_m89_combo": 12,
+  "s3e_m85_combo": 12
+ },
+ "report": {
+  "action_change_rate": "12393/71852",
+  "alive_decisions": 2371485,
+  "fallbacks": 2009,
+  "fatal": {
+   "both": 31,
+   "bullet_only": 144,
+   "fatal_transitions": 236,
+   "laser_proximate": 44,
+   "neither": 17
+  },
+  "laser_proximate_share": "11/59",
+  "override_rate_alive": "14731/790495",
+  "per_group": {
+   "s1e": {
+    "clears": 48,
+    "deaths_fatal": {
+     "bullet_only": 2,
+     "fatal_transitions": 2,
+     "laser_proximate": 0
+    },
+    "episodes": 48,
+    "mean_value10": "10000",
+    "per_lineage_mean_value20": {
+     "m75_arm_of_48500": "20000",
+     "m75_arm_of_48600": "20000",
+     "m75_arm_of_48700": "20000"
+    }
+   },
+   "s1h": {
+    "clears": 26,
+    "deaths_fatal": {
+     "bullet_only": 56,
+     "fatal_transitions": 96,
+     "laser_proximate": 36
+    },
+    "episodes": 48,
+    "mean_value10": "477967/48",
+    "per_lineage_mean_value20": {
+     "m75_arm_of_48500": "16212",
+     "m75_arm_of_48600": "231395/16",
+     "m75_arm_of_48700": "275117/16"
+    }
+   },
+   "s1n": {
+    "clears": 48,
+    "deaths_fatal": {
+     "bullet_only": 7,
+     "fatal_transitions": 7,
+     "laser_proximate": 0
+    },
+    "episodes": 48,
+    "mean_value10": "10000",
+    "per_lineage_mean_value20": {
+     "m75_arm_of_48500": "20000",
+     "m75_arm_of_48600": "20000",
+     "m75_arm_of_48700": "20000"
+    }
+   },
+   "s3e": {
+    "clears": 11,
+    "deaths_fatal": {
+     "bullet_only": 79,
+     "fatal_transitions": 131,
+     "laser_proximate": 8
+    },
+    "episodes": 48,
+    "mean_value10": "156787/16",
+    "per_lineage_mean_value20": {
+     "m75_arm_of_48500": "246101/16",
+     "m75_arm_of_48600": "201155/16",
+     "m75_arm_of_48700": "209405/16"
+    }
+   }
+  },
+  "stay_share": "1695169/2371485"
+ },
+ "rule": {
+  "conditions": {
+   "bombs": true,
+   "easy": true,
+   "hard": true,
+   "normal": true,
+   "s3": false
+  },
+  "hard_ratio_vs_m89": "239345/195804",
+  "s3_ratio_vs_m85": "1094435/1059772",
+  "verdict": "INDETERMINATE"
+ },
+ "runners": {
+  "cp2-48500": {
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "rc": 0,
+   "run": "48478631805",
+   "wall_s": 2457.3
+  },
+  "cp2-48600": {
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "rc": 0,
+   "run": "48478631805",
+   "wall_s": 2295.9
+  },
+  "cp2-48700": {
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "rc": 0,
+   "run": "48478631805",
+   "wall_s": 1557.4
+  }
+ },
+ "selected_arm": "s30f",
+ "stats": {
+  "bombs": 0,
+  "override_rate": "14731/790495",
+  "s1e": {
+   "bombs": 0,
+   "clears": 48,
+   "deaths": 2,
+   "episodes": 48,
+   "mean_value20": "20000"
+  },
+  "s1h": {
+   "bombs": 0,
+   "clears": 26,
+   "deaths": 96,
+   "episodes": 48,
+   "mean_value20": "47869/3"
+  },
+  "s1n": {
+   "bombs": 0,
+   "clears": 48,
+   "deaths": 7,
+   "episodes": 48,
+   "mean_value20": "20000"
+  },
+  "s3e": {
+   "bombs": 0,
+   "clears": 11,
+   "deaths": 131,
+   "episodes": 48,
+   "mean_value20": "218887/16"
+  }
+ },
+ "verdict": "INDETERMINATE"
+}
