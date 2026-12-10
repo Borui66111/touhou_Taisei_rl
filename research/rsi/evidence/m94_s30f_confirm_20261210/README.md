@@ -68,3 +68,38 @@ Hard and S3 Easy interleaved per seed index with both arms side by side (Hard fi
 The single pipeline seed (one S30F clear vs one S30 game over) is a plumbing check only; it is not part of any
 criterion and nothing was changed after it. Environment: library `a6ce7546…d4af` (build_rebuilt_sim.sh + shared SDL3
 taisei-3.4.12), torch 2.9.1+cu128 CPU, Python 3.13, Intel Xeon @ 2.10 GHz (checks); runners record their own CPU.
+
+## Result (single checkpoint = final) — **H94 INDETERMINATE**; default shield stays **S30**
+
+Fan-out run **48494284119** (spec `m94-run-20261210` @ 44078fb3; one job per lineage, both arms per job, pinned math
+env): 48500 Intel Xeon 6975P-C 37.5 min, 48600 Intel Xeon 6975P-C 35.9 min, 48700 Intel Xeon Platinum 8370C 61.4 min;
+all rc 0, 0 episodes cut (216/216); runner outputs committed back (fcd5429c, 1623507c, b2629240) and collected with
+`m94_s30f_confirm.py collect --job-id m94-run-20261210` (per-job SHA256SUMS checked) → `final/final.json`, episodes
+under `final/{s1h,s3e,s1n}/<lineage>/<arm>/`. **2,644,648 decisions** (≤ 3.4M run hard stop). `recompute` →
+final_reproduced true.
+
+| Condition (preregistered) | S30 | S30F | Threshold | |
+|---|---|---|---|---|
+| Stage 1 Hard clears (48) | 16 | **21** (+5) | ≥ S30 + 6 = 22 | ✘ |
+| Stage 1 Hard 20k mean (48) | 13,783.92 | **14,674.27** (1.0646 ×) | ≥ 1.08 × = 14,886.63 | ✘ |
+| Normal guard clears (12) | 12 (4 deaths) | 12 (3 deaths) | ≥ S30 − 1 | ✔ |
+| Bombs (all 216 episodes) | 0 | 0 | 0 | ✔ |
+| S30F override rate (alive decisions) | 2.51 % | 2.68 % | ≤ 15 % | ✔ |
+| Falsifiers: Hard mean < 1.00 × / Hard clears ≤ S30's | — | 1.0646 × / 21 > 16 | — | not falsified |
+
+→ **INDETERMINATE** (two SUPPORTED conditions missed; neither falsifier hit). Secondary (default rule): needs H94
+SUPPORTED → **S30 stays the default shield**; M95 runs with S30 (brief fallback).
+
+Report only:
+- Stage 3 Easy 20k mean S30F **13,788.10 vs 12,620.08 = 1.0926 ×**; S3 clears 12 vs 9 (48 each).
+- Per lineage Hard clears / 20k mean: 48500 S30F 11 / 17,185.7 vs S30 10 / 16,450.4; 48600 1 / 11,546.0 vs
+  1 / 11,573.2; 48700 9 / 15,291.1 vs 5 / 13,328.2. S3 Easy: 48500 6 / 15,021.1 vs 4 / 13,056.4; 48600 3 / 13,041.1 vs
+  3 / 12,201.4; 48700 3 / 13,302.2 vs 2 / 12,602.4.
+- Paired per seed (48 pairs): Hard S30F value20 higher 15 / lower 10 / tie 23; clears only-S30F 7, only-S30 2, both 14.
+  S3 Easy higher 24 / lower 14 / tie 10; clears only-S30F 7, only-S30 4, both 5. Normal 12 ties (12 / 12 both).
+- Deaths (fatal transitions) S30F 237 vs S30 257; laser-proximate share 0.211 vs 0.237; Hard fatal 106 vs 118
+  (laser-proximate 44 vs 58); fallback activations 1,932 (S30F); stay share 0.698 vs 0.697 (no freeze); action-change
+  rate 0.185 vs 0.185; 10k-truncated Hard 9,699.3 vs 9,684.2 and S3 9,787.6 vs 9,624.2 (the gain is late in the
+  episode, as in M93).
+
+**M94 total decisions 2,680,270** (checks 35,622 + runs 2,644,648) ≤ 2.8M expected, 3.5M hard stop; 1 worker run.
