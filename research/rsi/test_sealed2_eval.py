@@ -57,6 +57,22 @@ class Guards(unittest.TestCase):
         self.assertEqual(set(s2.PINS), {'tti_shield.py', 'm81_tti_shield.py', 'm56_normal_gate.py'})
 
 
+    def test_driver_not_imported_by_training_code(self):
+        import re
+        offenders = []
+        files = list(HERE.glob('*.py')) + list((HERE.parents[1] / 'my_test' / 'native_rl').glob('*.py'))
+        for f in files:
+            if f.name in ('sealed2_eval.py', 'sealed_eval.py') or f.name.startswith('test_'):
+                continue
+            txt = f.read_text(errors='ignore')
+            if f.name == 'vid2_milestone_video.py':      # G4 render driver: dev 42154 only, names no sealed seed
+                self.assertIsNone(re.search(r'\b430\d\d\b', txt), f.name)
+                continue
+            if re.search(r'\bsealed2_eval\b', txt) or re.search(r'\b430(1[6-9]|2\d|3[01])\b', txt):
+                offenders.append(f.name)
+        self.assertEqual(offenders, [])
+
+
 class Analysis(unittest.TestCase):
     def test_value20(self):
         self.assertEqual(s2.value20({'cleared': True, 'alive_frames': 13850}), 20000)

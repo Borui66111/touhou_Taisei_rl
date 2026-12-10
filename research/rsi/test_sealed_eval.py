@@ -71,6 +71,11 @@ class Guards(unittest.TestCase):
         for f in files:
             if f.name == 'sealed_eval.py' or f.name.startswith('test_'):
                 continue     # tests may name sealed seeds to assert that they are rejected
+            if f.name == 'sealed2_eval.py':
+                # SEALED-2 driver (G2, block 2 only): reuses this module's pure helpers (wilson, _per_seed with
+                # sealed_task='SEALED-2'); it must not name a block-1 seed
+                self.assertIsNone(re.search(r'\b430(0[1-9]|1[0-5])\b', f.read_text()), f.name)
+                continue
             if f.name == 'vid1_milestone_video.py':
                 # G4 render driver: reuses the agent eval path on dev 42152 via the check guard; it must not
                 # name a sealed seed
