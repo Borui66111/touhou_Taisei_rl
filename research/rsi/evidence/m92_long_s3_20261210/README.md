@@ -122,3 +122,45 @@ better teacher / labels; stop, wake the supervisor.
   on two of M90's committed V episodes (Intel 6975P-C runner): S1 Easy 119400 (20k cap in both) — report and all 12,548
   actions identical; S3 Easy 119200 (V cap 10k, here 20k) — the first 10,000 actions identical (the 20k episode ran to
   10,139). 22,687 decisions.
+
+## CP1 result — PASS, but borderline (not unambiguous) → stopped for supervisor review (no CP2 / dev episode)
+
+Fan-out run **48469726514** (spec `m92-cp1-20261210`, pinned math env, one job per lineage): 48500 AMD EPYC 9V74
+1.66 h, 48600 Intel Xeon Platinum 8370C 2.44 h, 48700 AMD EPYC 7763 2.18 h; all three chains complete to index 89
+(rc 0; window 64–71 replayed with 0 digest mismatches in each job; shield consistency OK and EnvConfig record = 20,000
+(S3) / 20,000 (S1) in 18/18 phases per lineage); outputs committed back by the runners to
+`research/rsi/fanout/results/m92-cp1-20261210/cp1-<p>/` (manifests checked by `cp1-compute`). `cp1/cp1.json` =
+`m92_long_s3.py cp1-compute`. CONTROL (M90 index 89) and PARENT (M87 ARM index 71) were evaluated in the same job as the
+lineage's ARM (same CPU), i.e. 48500's CONTROL (trained on Intel) was evaluated on AMD — reproducibility is per job vendor.
+
+| lineage | S3 val 20k mean (8 seeds) ARM / CONTROL / PARENT | Normal clears ARM / CTRL / PAR (of 4) | Easy ARM (of 4) |
+|---|---|---|---|
+| 48500 | 7,959.75 / 9,559.875 / 8,491.625 | 4 / 4 / 4 | 4 |
+| 48600 | **12,010.125** / 9,500.375 / 8,392.375 | 3 / 4 / 4 | 4 |
+| 48700 | 8,948.625 / 8,214.625 / 8,460.25 | 4 / 3 / 4 | 4 |
+| **arm mean** | **9,639.5 / 9,091.625 / 8,448.083** | **11 / 11 / 12 (of 12)** | **12/12** |
+
+- ARM ≥ 1.05 × CONTROL: 9,639.5 ≥ 9,546.206 → **pass (ratio 1.0603; margin +0.98 % — unambiguous needs > 2 %, i.e. > 9,737.13)**.
+- ARM ≥ 1.00 × PARENT: 9,639.5 ≥ 8,448.08 → pass (1.141; unambiguous).
+- ARM Normal clears 11 ≥ CONTROL 11 − 1 = 10 → pass (unambiguous, ≥ 1 count over).
+- Easy 12/12 ≥ 10 → pass (unambiguous). Bombs 0 (all 144 val episodes) → pass. Fatal outward 0; difficulty [1] / [2] / [1]
+  at every step of every episode.
+- **CP1 PASS (preregistered rule), not unambiguous** (S3-vs-CONTROL margin 0.98 % ≤ 2 %) → per the preregistration stop
+  and wake the supervisor; CP2 is not started.
+
+**Report (no criterion):**
+- Stage 3 val clears **0/24 for every model** (all 72 Stage 3 episodes per model end in game over; deaths 24 / 24 / 24);
+  10k-truncated (`value10`) S3 arm mean ARM 8,800.8 / CONTROL 8,975.7 / PARENT 8,336.1 — the ARM's edge over CONTROL is
+  entirely past 10k (20k-mean gain +547.9, 10k-truncated −174.9).
+- The ARM gain is uneven: 48600 +26.4 % vs CONTROL, 48700 +8.9 %, **48500 −16.7 %**.
+- Deaths by class (S3, ARM): bullet-only 57, both 4, laser-proximate 2, neither 9 (CONTROL 59 / 6 / 1 / 6).
+- **Training mechanism:** Stage 3 training segments reaching 10k: 10/19, 13/21, 10/23 (33/63 = 52 %, as M90's 52 %);
+  reaching the 20k cap: 0 / 0 / 2; Stage 3 training decisions at k ≥ 10,000: **166,704 of 677,376 (24.6 %)** — the
+  late-stage states the 10k cap never produced. Shield override rate on S3 phases first → last: 4.13 → 3.44 %,
+  2.98 → 3.01 %, 6.07 → 3.24 % of alive decisions.
+- `DATASET_CARD.json`: 54 phases, 1,354,752 states (S3 677,376 incl. 166,704 at k ≥ 10,000; S1 677,376), 36,178
+  shield-override labels.
+
+**Decisions:** checks 248,479 + CP1 jobs 3,489,871 (window 3 × 200,704 + training 3 × 451,584 + val 144 episodes
+1,533,007) = **M92 3,738,350** of 6.2M (hard stop 7.0M); CP1 per-job hard stop 1,615,000 held (max job 1,180,076).
+Remaining CP2 projection (if continued): dev ARM ≈ 1.5M + COMBO report ≈ 0.6M → ≈ 5.8M total.
