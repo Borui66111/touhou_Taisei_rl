@@ -126,3 +126,35 @@ jobs ≤ 6 h (runner wall limit 4.9 h, timeout 330 min).
   exactly this rebinding, on M75-107 (48500) and two of M75's committed index-107 V episodes (only the seed gate
   rebound to that seed): S1 Easy 107200 (20k) and S3 Easy 107000 (game over before 10k) — reports (frames, alive,
   deaths, cleared, digest) and every action identical.
+
+## CP1 result — FAIL (arm-score condition) → H90 FALSIFIED (preregistered: "FALSIFIED: CP1 FAIL")
+
+Training job `m90-train-20261210` (fan-out run **48431157700**, pinned math env): 48500 Intel Xeon 6975P-C 2.48 h,
+48600 AMD EPYC 9V74 3.39 h, 48700 AMD EPYC 9V74 2.71 h; all three chains complete to index 107 (rc 0; window replay
+0 digest mismatches; shield consistency OK in 36/36 phases per lineage); outputs committed back by the runners to
+`research/rsi/fanout/results/m90-train-20261210/train-<p>/` (manifests checked by `cp1-compute`).
+`cp1/cp1.json` = `m90_scale_distill.py cp1-compute`.
+
+| lineage | index-89 val score | S3 mean S | Normal clears (deaths) | Easy clears | M87 ARM-71 val score / S3 / Normal | ratio to own index 71 |
+|---|---|---|---|---|---|---|
+| 48500 | 15,335.75 | 9,335.75 | 6/8 (11) | 4/4 | 16,976.625 / 8,976.625 / 8 | 0.903 |
+| 48600 | 16,977.00 | 8,977.00 | 8/8 (3) | 4/4 | 16,545.125 / 8,545.125 / 8 | 1.026 |
+| 48700 | 15,507.25 | 7,507.25 | 8/8 (7) | 4/4 | 15,916.875 / 8,916.875 / 7 | 0.974 |
+
+- **ARM val score 15,940.00 < 16,149.95** (0.98 × 16,479.54) → **FAIL** (ratio to M87 ARM-71 0.967).
+- Lineages ≥ 0.97 × own index-71 score: 2/3 (48600, 48700) → pass (not unambiguous).
+- S3 val ≥ 0.80 × own index-71: 9,335.75 / 8,977.0 / 7,507.25 vs floors 7,181.3 / 6,836.1 / 7,133.5 → pass.
+- Easy 12/12 → pass; Bombs 0 over all 60 V episodes → pass; fatal outward 0; difficulty [1] / [2] every step.
+
+Per the preregistration the CP1 FAIL makes H90 **FALSIFIED**; brief fallback: distillation does not stack with scale at
+this budget → stop. **No dev episode of M90 was played**; the index-90–107 models (`cp2_model_phase107.pt` per
+lineage, committed by the runners) were trained before the verdict, as preregistered, and are **not evaluated**.
+
+**Mechanism (report only, `cp1.json` → mechanism):** ARM rollout override rate (alive decisions) first → last 4 Stage 3
+indices of 72–107: 3.32 → 2.92 % / 3.17 → 3.25 % / 2.80 → 2.63 %; Stage 1 Normal 1.60 → 1.48 % / 1.52 → 1.41 % /
+1.52 → 1.59 % (flat). **Share of Stage 3 training segments reaching the 10k training cap (for M88's re-plan): 29/55,
+25/54, 31/55 = 85/164 = 52 %** with shielded rollouts (M75 unshielded: 11/591 = 1.86 %). The CP1 loss vs index 71 is
+in 48500's Normal clears (6 vs 8) and 48700's Stage 3 val (7,507 vs 8,917); 48600 improved on both.
+
+**Decisions (M90 total 4,169,492 of 7.0M; hard stop 8.0M not approached):** checks 201,728 + CP2 identity 15,934 +
+training jobs 3,951,830 (window replays 3 × 200,704 + training 3 × 903,168 + V 640,214). No infrastructure failures.
