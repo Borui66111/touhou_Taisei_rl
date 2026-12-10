@@ -1,0 +1,31 @@
+{
+ "args": [
+  "m93-cp2",
+  "--cand",
+  "m75_arm_of_48600"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": false,
+  "model_name": "AMD EPYC 7763 64-Core Processor"
+ },
+ "job_id": "m93-cp2-20261210",
+ "name": "cp2-48600",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "48478631805",
+  "GITHUB_SHA": "e015ae61439f591c5856c1ef5392cb9c19c4da1c",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "2f4ad885d7adc5036a07100810e11d9553821334561976749f84182e12f171a7",
+ "wall_s": 2295.9
+}
