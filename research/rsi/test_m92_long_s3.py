@@ -54,7 +54,7 @@ class Seeds(unittest.TestCase):
         self.assertGreaterEqual(m.JOB_HARD_STOP, 8 * 25_088 + 18 * 25_088 + 48 * 20_015)
         self.assertLessEqual(m.CP1_HARD_STOP, m.TOTAL_HARD_STOP)
         self.assertEqual((m.BUDGET, m.TOTAL_HARD_STOP), (6_200_000, 7_000_000))
-        self.assertEqual(m.CP2_JOB_MAX, 64 * 20_015)
+        self.assertEqual(m.CP2_JOB_MAX, 80 * 20_015)     # Amendment B: + 16 CONTROL S3 dev episodes (report)
 
     def test_m90_pin(self):
         h = hashlib.sha256((HERE / 'm90_scale_distill.py').read_bytes()).hexdigest()
@@ -126,6 +126,58 @@ class CP2(unittest.TestCase):
         self.assertEqual(m.cp2_rule(self._arm(9400, n=13))['verdict'], 'INDETERMINATE')   # 39 < 42
         self.assertEqual(m.cp2_rule(self._arm(9400, ed=9))['verdict'], 'INDETERMINATE')   # 27 deaths > 24
         self.assertEqual(m.cp2_rule(self._arm(9400, bombs=1))['verdict'], 'INDETERMINATE')
+
+
+class Cp2GateAmendmentB(unittest.TestCase):
+    """CP2 gate: unambiguous CP1, or a passed CP1 followed by an 'M92 Amendment B' experiment_plan citing it."""
+    CP1 = {'event_id': 'T-1', 'kind': 'measurement', 'status': 'succeeded', 'intervention': 'M92 CP1 (cites M92)',
+           'metrics': {'cp1_pass': True, 'cp1_unambiguous': False}}
+
+    def _amend(self, parents=('T-1',), kind='experiment_plan', mark='M92 Amendment B (supervisor Cycle 61)'):
+        return {'event_id': 'T-2', 'kind': kind, 'intervention': mark, 'parent_ids': list(parents), 'metrics': {}}
+
+    def test_borderline_without_amendment_closed(self):
+        self.assertIsNone(m.cp2_gate([self.CP1]))
+
+    def test_borderline_with_amendment_opens(self):
+        self.assertEqual(m.cp2_gate([self.CP1, self._amend()]), 'T-1')
+
+    def test_amendment_before_cp1_or_not_citing_closed(self):
+        self.assertIsNone(m.cp2_gate([self._amend(), self.CP1]))
+        self.assertIsNone(m.cp2_gate([self.CP1, self._amend(parents=('T-0',))]))
+        self.assertIsNone(m.cp2_gate([self.CP1, self._amend(kind='measurement')]))
+        self.assertIsNone(m.cp2_gate([self.CP1, self._amend(mark='M93 Amendment B')]))
+
+    def test_failed_cp1_closed_even_with_amendment(self):
+        bad = dict(self.CP1, metrics={'cp1_pass': False, 'cp1_unambiguous': False})
+        self.assertIsNone(m.cp2_gate([bad, self._amend()]))
+        self.assertIsNone(m.cp2_gate([dict(self.CP1, status='failed'), self._amend()]))
+
+    def test_unambiguous_cp1_opens_alone(self):
+        ok = dict(self.CP1, metrics={'cp1_pass': True, 'cp1_unambiguous': True})
+        self.assertEqual(m.cp2_gate([ok]), 'T-1')
+
+    def test_queue_order_and_budget(self):
+        q = m.cp2_episodes()
+        self.assertEqual(len(q), 80)
+        self.assertEqual([w for w, _, _ in q[:48]], ['arm'] * 48)
+        self.assertEqual(q[48:64], [('ctrl', 's3e', s) for s in m.DEV_SEEDS])
+        self.assertEqual([w for w, _, _ in q[64:]], ['combo'] * 16)
+        self.assertEqual(len(m.cp2_episodes(combo=False, ctrl=False)), 48)
+        self.assertEqual(m.CP2_JOB_HARD_STOP_B, 866_666)
+        self.assertLessEqual(3 * m.CP2_JOB_HARD_STOP_B, m.CP2_TOTAL_HARD_STOP_B)
+        self.assertLessEqual(m.CP2_JOB_HARD_STOP_B, m.CP2_JOB_MAX)
+        self.assertNotEqual(m.dev_prefix('/o', 48500, 'ctrl', 's3e', 42152).parts[2],
+                            m.dev_prefix('/o', 48500, 'arm', 's3e', 42152).parts[2])
+
+    def test_real_ledger_gate_state(self):
+        """On the branch: the M92 CP1 event is a borderline pass; the gate is open iff Amendment B is in the ledger."""
+        ev = m._ledger_events()
+        cp1 = [e for e in ev if e.get('kind') == 'measurement' and str(e.get('intervention', '')).startswith('M92 CP1')]
+        self.assertEqual(len(cp1), 1)
+        self.assertFalse(cp1[0]['metrics']['cp1_unambiguous'])
+        has_b = any(str(e.get('intervention', '')).startswith('M92 Amendment B') for e in ev)
+        self.assertEqual(m.cp2_gate(ev) is not None, has_b)
 
 
 class Spec(unittest.TestCase):

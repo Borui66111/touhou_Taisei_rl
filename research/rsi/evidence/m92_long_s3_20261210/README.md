@@ -164,3 +164,30 @@ lineage's ARM (same CPU), i.e. 48500's CONTROL (trained on Intel) was evaluated 
 **Decisions:** checks 248,479 + CP1 jobs 3,489,871 (window 3 × 200,704 + training 3 × 451,584 + val 144 episodes
 1,533,007) = **M92 3,738,350** of 6.2M (hard stop 7.0M); CP1 per-job hard stop 1,615,000 held (max job 1,180,076).
 Remaining CP2 projection (if continued): dev ARM ≈ 1.5M + COMBO report ≈ 0.6M → ≈ 5.8M total.
+
+## Amendment B (supervisor Cycle 61, brief 2026-12-10-f rank 3) — written before any CP2 / dev episode
+
+Quoted from the brief: *"Commit a ledger event (kind `experiment_plan`, parent = current last event, citing M92 and
+prereg T-20261128-288) quoting this amendment **before any dev episode**; let the CP2 gate accept a CP1 pass plus this
+amendment event instead of `cp1_unambiguous` (smallest code change; test it). **CP2 criteria unchanged** (SUPPORTED iff
+ARM-89 S3 dev 20k arm mean ≥ 9,304.38 AND Normal ≥ 42/48 AND Easy ≥ 46/48 with ≤ 24 deaths AND Bombs 0; FALSIFIED iff
+S3 dev < 8,861.31; else INDETERMINATE). **Added, report-only (no criterion):** CONTROL (M90 index 89) on dev S3 Easy 20k,
+3 lineages (48 episodes), so the 20k-cap mechanism can be separated from "more indices" (if ARM ≈ CONTROL on dev, any
+gain is credited to continued training, not the cap). COMBO report as preregistered. CP2 + report hard stop 2.6M; M92
+total ≤ 7.0M."*
+
+Implementation (orchestration only; every episode child unchanged):
+- `cp2_gate(events)` (pure, tested in `test_m92_long_s3.Cp2GateAmendmentB`): the CP2 gate opens on an unambiguous CP1
+  event (old rule) **or** on a CP1 event with status succeeded and `cp1_pass` true that is followed in the ledger by an
+  `experiment_plan` event whose intervention starts with "M92 Amendment B" and that cites the CP1 event. Every dev
+  episode (ARM, CONTROL, COMBO) and the `m92-cp2` runner check it.
+- `val-episode --set dev` additionally accepts `--who ctrl` on the S3 Easy block only (model = M90's committed index-89
+  model, sha256-gated by `ctrl_model`); files under `m90ctrl_of_<p>/dev_phase89/s3e/`.
+- `m92-cp2` queue per lineage job, in priority order: ARM dev 48 (primary: S3 Easy, S1 Normal, S1 Easy × 16 dev seeds)
+  → CONTROL S3 dev 16 (report) → COMBO 16 (report, cut first). Per-job hard stop **866,666** (= ⌊2.6M / 3⌋);
+  `CP2_JOB_MAX` raised to 80 × 20,015 for the added CONTROL episodes. A primary (ARM) episode cut → incomplete CP2.
+- `cp2-compute` adds `stage3_summary.ctrl_dev_report` (CONTROL dev S3 20k / 10k means, clears, deaths, Bombs, ARM/CONTROL
+  ratio) — report only, never in the verdict.
+- Projection (from M92 CP1 val costs per episode): ARM dev ≈ 0.55M + CONTROL S3 ≈ 0.15M + COMBO ≈ 0.21M per lineage ≈
+  0.91M > 0.867M → a few COMBO report episodes are expected to be cut; primary ARM worst case 32 × ~13k + 16 × 20,015 <
+  0.866M. M92 total ≤ 3,738,350 + 2.6M = 6.34M ≤ 7.0M.

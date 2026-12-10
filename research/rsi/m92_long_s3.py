@@ -57,6 +57,7 @@ sys.path.insert(0, str(HERE))
 TASK_ID, EXPERIMENT = 'M92', 'E38longS3shield'
 PREREG_MARK = 'M92 preregistration'
 CP1_MARK = 'M92 CP1'
+AMEND_B_MARK = 'M92 Amendment B'   # supervisor Cycle 61 (brief 2026-12-10-f): CP2 after a borderline CP1 pass
 LEDGER = HERE / 'trajectory' / 'events.jsonl'
 OUT_DIR = HERE / 'evidence' / 'm92_long_s3_20261210'
 M90_SHA256 = '9ec04264a3d7f3863bd82bf6712e40367e3b7bdda57c90c2b87f0eaa6e2c2610'   # m90_scale_distill.py @ 6d71ac40
@@ -84,7 +85,9 @@ JOB_HARD_STOP = 1_615_000     # window 200,704 + train 18 x 25,088 = 451,584 + v
 CP1_HARD_STOP = 3 * JOB_HARD_STOP
 BUDGET = 6_200_000
 TOTAL_HARD_STOP = 7_000_000
-CP2_JOB_MAX = 64 * EP_WORST                                              # 48 ARM dev + 16 COMBO episodes = 1,280,960
+CP2_JOB_MAX = 80 * EP_WORST              # 48 ARM dev + 16 CONTROL S3 dev (Amendment B, report) + 16 COMBO = 1,601,200
+CP2_TOTAL_HARD_STOP_B = 2_600_000        # Amendment B: CP2 + report hard stop (M92 total <= 7.0M unchanged)
+CP2_JOB_HARD_STOP_B = CP2_TOTAL_HARD_STOP_B // 3                       # 866,666 per lineage job
 JOB_WALL_S = 4.9 * 3600
 ME = [sys.executable, str(pathlib.Path(__file__).resolve())]
 TRAIN_JOB = 'm92-cp1-20261210'
@@ -197,6 +200,33 @@ def cp1_unambiguous_id():
                 e.get('status') == 'succeeded' and (e.get('metrics') or {}).get('cp1_unambiguous') is True:
             return e['event_id']
     return None
+
+
+def cp2_gate(events):
+    """Pure CP2 gate (Amendment B, supervisor Cycle 61): the M92 CP1 measurement event id if it is an unambiguous pass
+    (preregistered self-continue rule), or a passed CP1 (status succeeded, cp1_pass true) followed in the ledger by an
+    experiment_plan event marked 'M92 Amendment B' that cites the CP1 event among its parents; else None."""
+    cp1 = None
+    for i, e in enumerate(events):
+        m = e.get('metrics') or {}
+        if e.get('kind') == 'measurement' and str(e.get('intervention', '')).startswith(CP1_MARK) and \
+                e.get('status') == 'succeeded':
+            if m.get('cp1_unambiguous') is True:
+                return e['event_id']
+            if m.get('cp1_pass') is True and cp1 is None:
+                cp1 = (i, e['event_id'])
+    if cp1 is None:
+        return None
+    for e in events[cp1[0] + 1:]:
+        if e.get('kind') == 'experiment_plan' and str(e.get('intervention', '')).startswith(AMEND_B_MARK) and \
+                cp1[1] in (e.get('parent_ids') or []) + list((e.get('metrics') or {}).get('cites', [])):
+            return cp1[1]
+    return None
+
+
+def cp2_gate_id():
+    """Gate for every M92 dev episode (CP2): see cp2_gate."""
+    return cp2_gate(_ledger_events())
 
 
 # ------------------------------------------------------------------ wiring
@@ -360,12 +390,13 @@ def cmd_val_episode(argv):
         mf, h = {'arm': lambda: arm_model_local(a.model), 'ctrl': lambda: ctrl_model(p),
                  'parent': lambda: parent_model(p)}[who]()
     elif a.set == 'dev':
-        if prereg_id() is None or cp1_unambiguous_id() is None:
-            sys.exit('M92 dev episodes need the preregistration and an unambiguous CP1 pass in the ledger')
-        if who != 'arm' or blk not in DEV92 or seed not in DEV_SEEDS:
-            sys.exit('M92 dev: ARM index 89 on 42152-42167 only')
+        if prereg_id() is None or cp2_gate_id() is None:
+            sys.exit('M92 dev episodes need the preregistration and a CP2 gate (unambiguous CP1 pass, or CP1 pass + '
+                     'Amendment B) in the ledger')
+        if blk not in DEV92 or seed not in DEV_SEEDS or not (who == 'arm' or (who == 'ctrl' and blk == 's3e')):
+            sys.exit('M92 dev: ARM index 89 on 42152-42167 (all blocks), CONTROL index 89 on S3 Easy only (report)')
         stage, d, _ = DEV92[blk]
-        mf, h = arm_model_committed(p)
+        mf, h = arm_model_committed(p) if who == 'arm' else ctrl_model(p)
     else:
         if (p, who) != (48500, 'ctrl') or (blk, seed) not in IDENTITY92:
             sys.exit('identity: CONTROL 48500 on its committed V episodes 119400 / 119200 only')
@@ -396,8 +427,8 @@ def cmd_combo_episode(argv):
         ap.add_argument(f'--{k}', required=True)
     a = ap.parse_args(argv[1:])
     p, seed = int(a.parent), int(a.seed)
-    if prereg_id() is None or cp1_unambiguous_id() is None:
-        sys.exit('M92 dev episodes need the preregistration and an unambiguous CP1 pass in the ledger')
+    if prereg_id() is None or cp2_gate_id() is None:
+        sys.exit('M92 dev episodes need the preregistration and a CP2 gate in the ledger')
     if p not in PARENTS or seed not in DEV_SEEDS:
         sys.exit('COMBO-92: dev seeds 42152-42167 and the 3 lineages only')
     mf, h = arm_model_committed(p)
@@ -515,14 +546,16 @@ def cmd_runner_cp1(a):
 
 
 # ------------------------------------------------------------------ runner: CP2 dev (ARM-89 policy only + COMBO)
-def cp2_episodes(combo=True):
+def cp2_episodes(combo=True, ctrl=True):
+    """Queue order = priority: ARM dev (primary) -> CONTROL S3 dev (Amendment B, report) -> COMBO (report, cut first)."""
     out = [('arm', blk, s) for blk in ('s3e', 's1n', 's1e') for s in DEV_SEEDS]
+    out += [('ctrl', 's3e', s) for s in DEV_SEEDS] if ctrl else []
     return out + ([('combo', 's3e', s) for s in DEV_SEEDS] if combo else [])
 
 
 def dev_prefix(out, p, who, blk, seed):
     stage = 3 if blk == 's3e' else 1
-    name = cand(p) if who == 'arm' else f'combo92_of_{p}'
+    name = {'arm': cand(p), 'ctrl': who_dir(p, 'ctrl'), 'combo': f'combo92_of_{p}'}[who]
     return pathlib.Path(out) / name / f'dev_phase{CP1_INDEX}' / blk / f's{stage}_{seed}'
 
 
@@ -531,8 +564,8 @@ def cmd_runner_cp2(a):
     the job hard stop it waits for running episodes and is cut only when nothing is running (as M87 / M90 CP2).
     COMBO episodes run last (report only; cut first)."""
     import queue
-    if prereg_id() is None or cp1_unambiguous_id() is None:
-        sys.exit('M92 CP2 needs the preregistration and an unambiguous CP1 pass in the ledger')
+    if prereg_id() is None or cp2_gate_id() is None:
+        sys.exit('M92 CP2 needs the preregistration and a CP2 gate (unambiguous CP1, or CP1 pass + Amendment B)')
     m75 = bind().m75mod()
     p, out, t0 = int(a.parent), pathlib.Path(a.out_dir), time.time()
     hard = int(a.hard_stop)
@@ -542,11 +575,13 @@ def cmd_runner_cp2(a):
     bud = m75.m67.Budget(out / 'cp2' / f'budget_{p}.json', 0, hard)
     bud.write()
     mf, h = arm_model_committed(p)
+    cmf, ch = ctrl_model(p)
     rec = {'task': TASK_ID, 'checkpoint': 'CP2', 'parent_lineage': p, 'cpu': m75.cpu_record(), 'hard_stop': hard,
-           'model_sha256': h, 'cp1_event': cp1_unambiguous_id(), 'combo': not a.no_combo,
+           'model_sha256': h, 'ctrl_model_sha256': ch, 'cp1_event': cp2_gate_id(), 'combo': not a.no_combo,
+           'ctrl_report': not a.no_ctrl,
            'starts_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
     q = queue.Queue()
-    for e in cp2_episodes(combo=not a.no_combo):
+    for e in cp2_episodes(combo=not a.no_combo, ctrl=not a.no_ctrl):
         q.put(e)
     cut, failed, lock = [], [], threading.Lock()
 
@@ -576,8 +611,9 @@ def cmd_runner_cp2(a):
                     cmd = ME + ['combo-episode', '--library', a.library, '--resource-path', a.resource_path,
                                 '--parent', str(p), '--seed', str(sd), '--out-prefix', str(prefix)]
                 else:
+                    m_, h_ = (mf, h) if who == 'arm' else (cmf, ch)
                     cmd = ME + ['val-episode', '--library', a.library, '--resource-path', a.resource_path,
-                                '--model', str(mf), '--model-sha256', h, '--parent', str(p), '--who', 'arm',
+                                '--model', str(m_), '--model-sha256', h_, '--parent', str(p), '--who', who,
                                 '--block', blk, '--seed', str(sd), '--out-prefix', str(prefix), '--set', 'dev']
                 rc, wall = m75.m67._run(cmd, str(prefix) + '.stderr.txt')
                 used = EP_WORST
@@ -601,7 +637,7 @@ def cmd_runner_cp2(a):
                finished_utc=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()),
                decisions=sum(json.loads(bud.path.read_text())['charged'].values()))
     bind()._wj(out / 'cp2' / f'runner_{p}.json', rec)
-    primary_cut = [k for k in cut + failed if not k.startswith('dev_combo_')]
+    primary_cut = [k for k in cut + failed if k.startswith('dev_arm_')]
     return 0 if not primary_cut else 1
 
 
@@ -875,7 +911,7 @@ def cp1_compute(results=None):
 def cp2_compute(results=None):
     m75 = bind().m75mod()
     res = pathlib.Path(results or HERE / 'fanout' / 'results' / CP2_JOB)
-    arm, rep, combo, dec, integ = {}, {}, {}, 0, {'difficulty_ok': True, 'fatal_outward': 0}
+    arm, rep, combo, ctrl, dec, integ = {}, {}, {}, {}, 0, {'difficulty_ok': True, 'fatal_outward': 0}
     for p in PARENTS:
         d = res / f'cp2-{p}'
         b = d / 'cp2' / f'budget_{p}.json'
@@ -891,6 +927,11 @@ def cp2_compute(results=None):
         rep[str(p)] = r
         arm[p] = {'s3_values': r['s3e']['values_20k'], 'n_clears': r['s1n']['clears'], 'e_clears': r['s1e']['clears'],
                   'e_deaths': r['s1e']['deaths'], 'bombs': sum(r[k]['bombs'] for k in r)}
+        ctd = dev_prefix(d, p, 'ctrl', 's3e', 0).parent
+        x = _episode_block(m75, ctd, 3, DEV_SEEDS) if ctd.exists() else None
+        if x is not None:
+            integ['difficulty_ok'] &= x['difficulty'] == [(1,)]
+            ctrl[str(p)] = x
         cdd = dev_prefix(d, p, 'combo', 's3e', 0).parent
         js = [json.loads(f.read_text()) for f in sorted(cdd.glob('s3_*.json'))] if cdd.exists() else []
         if js:
@@ -907,8 +948,15 @@ def cp2_compute(results=None):
     if len(combo) == 3 and all(c['episodes'] == 16 for c in combo.values()):
         s3['combo92'] = {'clears': sum(c['clears'] for c in combo.values()),
                          'mean_20k': sum(c['mean_20k'] for c in combo.values()) / 3}
+    if len(ctrl) == 3:          # Amendment B, report only: CONTROL (M90 index 89) on dev S3 Easy 20k
+        s3['ctrl_dev_report'] = {'mean_20k': arm_mean({p: ctrl[str(p)]['values_20k'] for p in PARENTS}),
+                                 'mean_10k': sum(ctrl[str(p)]['mean_10k'] for p in PARENTS) / 3,
+                                 'clears': sum(ctrl[str(p)]['clears'] for p in PARENTS),
+                                 'deaths': sum(ctrl[str(p)]['deaths'] for p in PARENTS),
+                                 'bombs': sum(ctrl[str(p)]['bombs'] for p in PARENTS)}
+        s3['ctrl_dev_report']['ratio_arm_ctrl'] = rule['s3_arm_mean_20k'] / s3['ctrl_dev_report']['mean_20k']
     return {'verdict': verdict, 'rule': rule, 'stage3_summary': s3, 'episodes': rep, 'combo92': combo,
-            'integrity': integ, 'decisions': dec}
+            'ctrl_dev_report': ctrl, 'integrity': integ, 'decisions': dec}
 
 
 def main(argv=None):
@@ -934,6 +982,7 @@ def main(argv=None):
             s.add_argument('--wall-limit-s', type=float, default=JOB_WALL_S)
         else:
             s.add_argument('--no-combo', action='store_true')
+            s.add_argument('--no-ctrl', action='store_true')
     for name in ('checks', 'identity'):
         s = sub.add_parser(name)
         for k in ('library', 'resource-path'):
