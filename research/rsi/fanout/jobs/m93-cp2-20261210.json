@@ -1,0 +1,5 @@
+{"job_id": "m93-cp2-20261210", "entry": "research/rsi/m93_shield_sweep.py", "timeout_minutes": 240, "label_procs": 1,
+ "note": "M93 CP2 (preregistration T-20261128-290; CP1 PASS unambiguous T-20261128-292, selected arm S30F): COMBO = M75 index-107 per lineage + S30F (h=30 + fallback) on dev 42152-42167, Stage 3 Easy 20k, Stage 1 Hard 20k, Stage 1 Normal 20k, Stage 1 Easy 20k; one lineage per job (CPU recorded); M56 observer fail closed; per-job hard stop 1,000,000; collected locally (collect --cp cp2)",
+ "matrix": [{"name": "cp2-48500", "args": ["m93-cp2", "--cand", "m75_arm_of_48500"]},
+            {"name": "cp2-48600", "args": ["m93-cp2", "--cand", "m75_arm_of_48600"]},
+            {"name": "cp2-48700", "args": ["m93-cp2", "--cand", "m75_arm_of_48700"]}]}
