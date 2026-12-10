@@ -1,0 +1,31 @@
+{
+ "args": [
+  "m94-run",
+  "--cand",
+  "m75_arm_of_48600"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6975P-C"
+ },
+ "job_id": "m94-run-20261210",
+ "name": "run-48600",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "48494284119",
+  "GITHUB_SHA": "44078fb3f219d69a45adea42063f011698caf47e",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "cb6eed7dc5cda9f994324d60be86ff7da4f71ce21b306857edb50fdc4e1d40e4",
+ "wall_s": 2152.5
+}
