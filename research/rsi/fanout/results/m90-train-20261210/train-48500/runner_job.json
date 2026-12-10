@@ -1,0 +1,31 @@
+{
+ "args": [
+  "m90-train",
+  "--parent",
+  "48500"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6975P-C"
+ },
+ "job_id": "m90-train-20261210",
+ "name": "train-48500",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "48431157700",
+  "GITHUB_SHA": "1dccf8bc3be32f3b540f67e933fa418ae3b64c2a",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "6b3103d373c75c2e48474fe7db7f4f1339f6e8ba00b8830388fc8506d9ffef65",
+ "wall_s": 8926.9
+}
