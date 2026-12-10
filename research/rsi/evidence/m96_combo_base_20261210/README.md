@@ -71,3 +71,31 @@ the next lane-B dispatch); by 2026-12-13 18:00 SGT.
 - **C71 pipeline (check seed 123250, lineage 48500):** Stage 1 Hard — difficulty [3] every step, 11,815 decisions,
   3 deaths, 298 overrides, 7 fallbacks, guard rows consistent, Bombs 0; Stage 3 Easy — difficulty [1], 13,873 decisions,
   3 deaths, 287 overrides, 59 fallbacks, consistent, Bombs 0; model sha256 = M87 ARM-71 48500 (4b7aa00d…).
+
+## CP1 result — FAIL → H96 FALSIFIED (preregistered: "FALSIFIED: CP1 FAIL"); no CP2 / dev episode
+
+Fan-out run **48495519300** (spec `m96-cp1-20261210`, pinned math env; one job per lineage, both arms per job):
+48500 Intel Xeon 6975P-C 21 min, 48600 AMD EPYC 7763 30 min, 48700 AMD EPYC 9V45 20 min; rc 0; 120 / 120 episodes;
+outputs committed back to `research/rsi/fanout/results/m96-cp1-20261210/cp1-<p>/` and collected with manifests
+(`m96_combo_base.py collect --cp cp1`) into `cp1/` (`cp1/cp1.json`). Every episode: difficulty as its block at every
+step, guard rows consistent, task id M96.
+
+| (24 episodes per stage, 12 Normal) | C107 (M75-107) + S30F | C71 (M87 ARM-71) + S30F | ratio C71 / C107 |
+|---|---|---|---|
+| Stage 3 Easy 20k mean (clears, deaths) | 15,263.54 (10/24, 57) | 15,291.58 (11/24, 56) | 1.0018 |
+| Stage 1 Hard 20k mean (clears, deaths) | 14,500.42 (10/24, 53) | 14,107.54 (9/24, 58) | **0.9729** |
+| score (S3 + Hard) | 29,763.96 | 29,399.13 | **0.9877** |
+| Stage 1 Normal clears (deaths) | 12/12 (2) | 12/12 (1) | |
+
+- Score ≥ 1.04 × C107: 29,399.13 vs 30,954.52 → **FAIL**; S3 ≥ 1.00 × → pass (1.0018); Hard ≥ 1.00 × → **FAIL** (0.973);
+  Normal 12 ≥ 11 → pass; Bombs 0 (all 120 episodes) → pass. **CP1 FAIL → H96 FALSIFIED** (brief fallback: distillation
+  helps the policy alone but not under the shield).
+- Per lineage (S3 / Hard 20k means), C107 vs C71: 48500 16,670 / 17,707 vs 15,451 / 15,132; 48600 14,750 / 11,721 vs
+  15,943 / 11,706; 48700 14,371 / 14,073 vs 14,481 / 15,485 — C71 wins 48600 S3 and 48700 Hard, loses 48500 on both.
+- Mechanism (report only): S30F override rate (alive decisions) C71 2.26 % (S3) / 2.40 % (Hard) vs C107 2.95 % / 2.78 %
+  (the distilled policy needs fewer overrides) but fallback activations on S3 917 vs 572; stay share C71 0.733 / 0.706
+  vs C107 0.694 / 0.686; fatal classes S3 C71 bullet-only 37 / both 8 / laser 4 / neither 7 (C107 32 / 13 / 6 / 6);
+  Hard C71 laser-proximate 28 of 58 deaths vs C107 19 of 53.
+
+**Decisions:** checks 38,348 + CP1 1,526,417 = **M96 1,564,765** of 4.0M (hard stop 5.0M); CP1 per-job hard stop
+820,000 held. 1 worker run.
