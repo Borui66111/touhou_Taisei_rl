@@ -238,6 +238,9 @@ on:
       - "research/rsi/m94_s30f_confirm.py"
       - "research/rsi/test_m94_s30f_confirm.py"
       - "research/rsi/evidence/m94_s30f_confirm_20261210/**"
+      - "research/rsi/m95_lunatic_probe.py"
+      - "research/rsi/test_m95_lunatic_probe.py"
+      - "research/rsi/evidence/m95_lunatic_probe_20261210/**"
       - "research/rsi/evidence/sealed_1_20261202/**"
       - "research/rsi/vid1_milestone_video.py"
       - "research/rsi/test_vid1_milestone_video.py"
@@ -480,6 +483,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_sealed2_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m93_shield_sweep.py' -v
           python -m unittest discover -s research/rsi -p 'test_m94_s30f_confirm.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m95_lunatic_probe.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid2_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m92_long_s3.py' -v
           python -m unittest discover -s research/rsi -p 'test_m96_combo_base.py' -v
@@ -548,6 +552,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_sealed2_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m93_shield_sweep.py' -v
           python -m unittest discover -s research/rsi -p 'test_m94_s30f_confirm.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m95_lunatic_probe.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid2_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m92_long_s3.py' -v
           python -m unittest discover -s research/rsi -p 'test_m96_combo_base.py' -v

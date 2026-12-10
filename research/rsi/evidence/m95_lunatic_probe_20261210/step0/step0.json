@@ -1,0 +1,177 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "cut": [],
+ "decisions": 74699,
+ "drivers": {
+  "m89": "8235d43cd9c731927272ebb2b859fe6d150d2c4c82da9eb2756e9ff558b913bd",
+  "m93": "3e2b8383c7fe181eac410b2d10fa4d1bda43e3bbf2dfe2a1b6415e9430e24d56"
+ },
+ "episodes": {
+  "combo_s30": {
+   "alive_frames": 11481,
+   "arm": "s30",
+   "bombs": 0,
+   "cand": "m75_arm_of_48500",
+   "cleared": false,
+   "death_decisions": null,
+   "deaths": 3,
+   "difficulty_values": [
+    4
+   ],
+   "fallbacks": 0,
+   "fatal": {
+    "both": 0,
+    "bullet_only": 2,
+    "fatal_transitions": 3,
+    "laser_proximate": 1,
+    "neither": 0
+   },
+   "frames": 11681,
+   "mechanism": {
+    "action_changes": 2620,
+    "alive_decisions": 11482,
+    "alive_overrides": 450,
+    "alive_pairs": 11479,
+    "hits": 3,
+    "overrides": 450,
+    "overrides_then_hit_60": 75,
+    "stay": 7365
+   },
+   "overrides": 450,
+   "seed": 134350,
+   "value20": 11481
+  },
+  "combo_s30f": {
+   "alive_frames": 13119,
+   "arm": "s30f",
+   "bombs": 0,
+   "cand": "m75_arm_of_48500",
+   "cleared": true,
+   "death_decisions": null,
+   "deaths": 2,
+   "difficulty_values": [
+    4
+   ],
+   "fallbacks": 17,
+   "fatal": {
+    "both": 0,
+    "bullet_only": 0,
+    "fatal_transitions": 2,
+    "laser_proximate": 2,
+    "neither": 0
+   },
+   "frames": 13261,
+   "mechanism": {
+    "action_changes": 2880,
+    "alive_decisions": 13119,
+    "alive_overrides": 623,
+    "alive_pairs": 13116,
+    "hits": 2,
+    "overrides": 623,
+    "overrides_then_hit_60": 33,
+    "stay": 8621
+   },
+   "overrides": 623,
+   "seed": 134350,
+   "value20": 20000
+  },
+  "none": {
+   "alive_frames": 3134,
+   "arm": "none",
+   "bombs": 0,
+   "cand": "m75_arm_of_48500",
+   "cleared": false,
+   "death_decisions": [
+    1437,
+    1910,
+    3276
+   ],
+   "deaths": 3,
+   "difficulty_values": [
+    4
+   ],
+   "fallbacks": null,
+   "fatal": {
+    "both": 0,
+    "bullet_only": 3,
+    "fatal_transitions": 3,
+    "laser_proximate": 0,
+    "neither": 0
+   },
+   "frames": 3334,
+   "mechanism": null,
+   "overrides": 0,
+   "seed": 134350,
+   "value20": 3134
+  }
+ },
+ "errors": [],
+ "lunatic_supported": true,
+ "m89_pins": {
+  "m56_normal_gate.py": "7cfff7599295c0401f3e1ee7f5d279164fccb5264a2791b13fd028a74698f00b",
+  "m65_teacher_v4.py": "93ccb7d126be93ca81ac0321afc1498ad84c41dd28cb2b0d6df59aabe89ea03c",
+  "m81_tti_shield.py": "ac5913c9b63656b18f6237b7eb5bbc184b5e2224f9942ed30586583d14450ea0",
+  "tti_shield.py": "1ceaa6d46690fd9d2448f484c836268509b892a1388c30b9eafadb419f055ccd"
+ },
+ "models_ok": true,
+ "pass": true,
+ "pins": {
+  "m56_normal_gate.py": "7cfff7599295c0401f3e1ee7f5d279164fccb5264a2791b13fd028a74698f00b",
+  "m81_tti_shield.py": "ac5913c9b63656b18f6237b7eb5bbc184b5e2224f9942ed30586583d14450ea0",
+  "m85_combo_shield.py": "656c17a58dd28d393e3ca6f5a17d5ed32acf3174ff4ad06435b67c53407df4a3",
+  "tti_shield.py": "1ceaa6d46690fd9d2448f484c836268509b892a1388c30b9eafadb419f055ccd",
+  "tti_shield_ext.py": "4690b0129d02af1f6cce4ee45f5e4e71bb39df3a1f2a46b9c301cc256938f2ab"
+ },
+ "seed_scan": {
+  "blocks": {
+   "134300-134307": {
+    "evidence_overlaps": 0,
+    "first": [],
+    "free": true,
+    "ledger_seed_key_hits": [],
+    "used_or_forbidden_overlaps": []
+   },
+   "134350-134350": {
+    "evidence_overlaps": 0,
+    "first": [],
+    "free": true,
+    "ledger_seed_key_hits": [],
+    "used_or_forbidden_overlaps": []
+   }
+  },
+  "files_scanned": 18682,
+  "free": true
+ },
+ "teachers": {
+  "v3m3": {
+   "alive_frames": 5892,
+   "backtracks": 0,
+   "base_only": true,
+   "charged": 6092,
+   "cleared": false,
+   "deaths": 3,
+   "decisions": 6092,
+   "difficulty_values": [
+    4
+   ],
+   "replay_pass": true,
+   "search_stop": null,
+   "value20": 5892
+  },
+  "v4": {
+   "alive_frames": 5097,
+   "backtracks": 3,
+   "base_only": false,
+   "charged": 28942,
+   "cleared": false,
+   "deaths": 3,
+   "decisions": 5297,
+   "difficulty_values": [
+    4
+   ],
+   "replay_pass": true,
+   "search_stop": "search_budget",
+   "value20": 5097
+  }
+ }
+}
