@@ -121,3 +121,28 @@ dev 42152–42167 only in CP2; sealed 43000–43099 never.
   report-only record; the harness is identical on the same vendor.
 - Re-scan after rebasing onto lane B's M90 commits (79be5714; `checks/seed_scan_after_rebase_79be5714.json`, 14,638
   files, 40,609 seed integers): still free.
+
+## Job 1 (fan-out run 48436955127, spec m91-train-20261210) — CP0 + CP1 result
+
+Collected from `research/rsi/fanout/results/m91-train-20261210/train-<p>/` (runner manifests checked, 0 mismatches);
+`cp1/cp01.json` = `m91_hard_curriculum.py cp01-compute --results research/rsi/fanout/results/m91-train-20261210`.
+All three chains reached index 95 (24/24 phases rc 0 each); window 64–71 replayed with 0 digest mismatches in every job;
+every Stage 1 phase reported difficulty 3 and every Stage 3 phase difficulty 1 at all 25,088 pre-step states; shield
+consistency ok in 72/72 phases. CPUs: 48500 Intel Xeon 6975P-C (1.80 h), 48600 AMD EPYC 7763 (2.49 h), 48700 AMD EPYC
+9V45 (1.52 h).
+
+| lineage | Hard 20k mean parent → idx83 | S3 20k mean parent → idx83 | Easy clears (deaths) parent / idx83 |
+|---|---|---|---|
+| 48500 | 5,499.75 → 6,526.5 | 9,840.75 → 8,077.0 | 4 (2) / 4 (0) |
+| 48600 | 5,634.125 → 10,357.25 | 9,073.75 → 8,262.625 | 4 (0) / 4 (0) |
+| 48700 | 8,722.5 → 8,886.5 | 9,953.5 → 8,840.125 | 4 (3) / 4 (0) |
+| pooled | **6,618.79 → 8,590.08 = 1.298×** (≥ 1.15 ✔, unambiguous) | **9,622.67 → 8,393.25 = 0.872×** (≥ 0.90 ✘) | 12/12 ✔ ; Bombs 0 ✔ |
+
+**CP1 FAIL** (S3 retention condition) → per the preregistration **H91 FALSIFIED** (CP1 FAIL); the index-95 models were
+trained in the same job but are evaluated on no seed (dev gate never opened); their 3 × 12 × 25,088 = 903,168 training
+decisions are spent and unused. Report only: Stage 1 Hard clears 0/24 for both the parent and index 83 (all 24 Hard
+val episodes of each are game overs, 3 deaths each); Hard deaths by class at index 83 bullet-only 62, laser-proximate 6,
+neither 4; Stage 3 clears 0/24 both; S3 10k-truncated means parent 9,101.96 → idx83 8,338.17; shield override rate on
+Hard phases ≈ 3.4–4.5 % of alive decisions with no downward trend over indices 73–95 (Stage 3 phases ≈ 2.1–4.3 %).
+Decisions: checks 244,896 + job 1 3,514,110 (window 602,112, training 1,806,336, CP0 val 544,303, CP1 val 561,359) =
+**M91 3,759,006** of 6.5M.
