@@ -59,3 +59,29 @@ including the fatal step → share 0.50 ≥ 0.25 gate** (49/106 = 0.46 with a fa
 - **Budget:** ≤ 3.0M expected (~2.5M), hard stop 3.5M = checks 0.1M (used 40,186) + runs 3 × 1,125,000 + replay 25k.
 - **Fallback (brief):** FALSIFIED → shield-foreseen deaths are not Bomb-preventable at this trigger; INDETERMINATE →
   M99 still runs (report-only interest); M99 is skipped on FALSIFIED.
+
+## Result — **H98 SUPPORTED** (`final.json`; `m98_shield_bomb.py recompute` → final_reproduced)
+Runners: spec `m98-run-20261211` → fan-out run **48712620235** (48500 Intel Xeon Platinum 8573C 28.5 min, 48600 Intel
+6975P-C 24.2 min, 48700 Intel 6975P-C 26.0 min); 192/192 episodes rc 0, none cut; collected with manifests.
+
+| Stage 1 Hard, 135000–135031 × 3 | BOMB | CONTROL (S30F) |
+|---|---|---|
+| genuine clears / 96 (48500 / 48600 / 48700) | **81** (28 / 29 / 24) | **45** (20 / 5 / 20) |
+| 20k mean | **18,517.17** | **15,324.20** |
+| deaths (life losses) | 118 | 215 |
+| native Bombs used (per episode / per clear) | 111 (1.16 / 1.35) | 0 |
+
+- **Criteria:** clears 81 ≥ 45 + 10 ✔ (gain **+36**); mean ratio **1.2084 ≥ 1.10** ✔; every BOMB reported clear genuine
+  (81/81; M97 observer: WON, stage_clear, game_over 0, frames 12,875–14,970 < 20,000, practice 0, continues 0, stock
+  config, difficulty [3]) ✔; **lowest-seed BOMB clear 135000 / 48500 replayed open-loop digest-equal** (13,252 steps,
+  1 Bomb at step 11,340, digest 14469703787441998024, deaths 1, won) ✔; 192 episodes ✔ → **SUPPORTED**.
+  CONTROL 0 Bombs (integrity ✔).
+- **Mechanism:** life losses with a shield fallback in the prior 30 decisions **13 (BOMB) vs 117 (CONTROL)**; Bomb
+  requests 111 = confirmed 111 (fallback decisions 778 vs 696); **wasted Bombs (death ≤ 60 frames after) 0**; BOMB life
+  losses at stock 0: 1 of 118; laser-proximate fatal share 0.093 vs 0.447; native bomb-active alive frames 33,189;
+  unexplained-invulnerable frames 0 in both arms.
+- **Paired:** BOMB higher 38 / lower **0** / tie 58; clears only-BOMB 36, only-CONTROL 0. Override rate 2.97 % vs
+  2.91 %; stay share 0.665 vs 0.690. CONTROL reproduces the M94 S30F level (45/96 vs M94 21/48).
+- **Decisions M98 2,504,370** (checks 40,186 + runs 2,450,932 + replay 13,252) ≤ 3.0M.
+- Scoreboard: a separate "with skills: Bombs" row (scripted test-time Bomb on the shield's no-escape signal; the 0-Bomb
+  rows are unchanged). Needs the auditor before it counts (new wrapper `tti_shield_bomb.py`).
