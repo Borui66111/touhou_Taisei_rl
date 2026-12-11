@@ -1,0 +1,280 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "decisions": 67277,
+ "errors": [],
+ "models": {
+  "m75_arm_of_48500": {
+   "committed": "57a8e07ca2e37e7c1334eaa1d69f10e281cd64ce0a79b3e94ce0a5f44e507030",
+   "sha256": "57a8e07ca2e37e7c1334eaa1d69f10e281cd64ce0a79b3e94ce0a5f44e507030"
+  },
+  "m75_arm_of_48600": {
+   "committed": "ee5f5890f7673abdf85e128ca924e3fd247468622c8dc17e61af43212b2efb7b",
+   "sha256": "ee5f5890f7673abdf85e128ca924e3fd247468622c8dc17e61af43212b2efb7b"
+  },
+  "m75_arm_of_48700": {
+   "committed": "29329b3d486e7cccf810a2585b3f32b38b71dbffe6eef5a05b419b5ee55bebfb",
+   "sha256": "29329b3d486e7cccf810a2585b3f32b38b71dbffe6eef5a05b419b5ee55bebfb"
+  }
+ },
+ "models_ok": true,
+ "pass_common": true,
+ "pinned_m89_sha256": "8235d43cd9c731927272ebb2b859fe6d150d2c4c82da9eb2756e9ff558b913bd",
+ "pinned_m98_sha256": "f40ef9069de5dfd080107e66b19f8fa14f929f2c8efc747872f3d2d7f781b797",
+ "pins": {
+  "m93_shield_sweep.py": "3e2b8383c7fe181eac410b2d10fa4d1bda43e3bbf2dfe2a1b6415e9430e24d56",
+  "m97_s3_clear_confirm.py": "dfb0df9710e2ee75e1844d8a3ac502134ab64fbae69d9b72e76c54eb4728f4cf",
+  "tti_shield_bomb.py": "c3c14a5b65377eda32ec18bdd0e3cb61cb44deb88661d5091b0548898b93ac1e"
+ },
+ "seed_scan": {
+  "block": [
+   125700,
+   125899
+  ],
+  "block_value_hits": [],
+  "files_scanned": 25283,
+  "free": true,
+  "in_lane_b": true,
+  "ledger_seed_key_hits": [],
+  "ledger_text_hits": [],
+  "n_block_value_hits": 0,
+  "seed_integers_scanned": 49426,
+  "used_overlaps": []
+ },
+ "stages": {
+  "s5": {
+   "bomb": {
+    "bombs_consistent": true,
+    "bombs_used": 4,
+    "boss_first_active_frame": 2900,
+    "boss_max_phase_index": 1,
+    "clear_flags_ok": true,
+    "cleared": false,
+    "confirmed_bombs": 4,
+    "deaths": 3,
+    "decisions": 9050,
+    "difficulty_values": [
+     1
+    ],
+    "fallbacks": 32,
+    "flags_present": true,
+    "frames": 9050,
+    "guard_rows": {
+     "inconsistent": 0,
+     "overrides": 486,
+     "pass": true,
+     "rows": 9050
+    },
+    "native_final": {
+     "bombs_used": 4,
+     "continues_used": 0,
+     "deaths": 3,
+     "difficulty": 1,
+     "digest": "16763597204779825113",
+     "episode_status": 3,
+     "game_over": 1,
+     "lives": -1,
+     "logical_frame": 9036,
+     "practice_mode": 0,
+     "stage_clear": 0,
+     "stage_id": 5
+    },
+    "requests": 4,
+    "stage_ok": true,
+    "stage_record": {
+     "at_reset": 5,
+     "configured_stage": 5,
+     "snapshots": 9051,
+     "values": [
+      5
+     ]
+    }
+   },
+   "none": {
+    "bombs_used": 0,
+    "boss_first_active_frame": null,
+    "boss_max_phase_index": -1,
+    "clear_flags_ok": true,
+    "cleared": false,
+    "deaths": 3,
+    "decisions": 2201,
+    "difficulty_values": [
+     1
+    ],
+    "flags_present": true,
+    "frames": 2201,
+    "native_final": {
+     "bombs_used": 0,
+     "continues_used": 0,
+     "deaths": 3,
+     "difficulty": 1,
+     "digest": "8032933211821885447",
+     "episode_status": 3,
+     "game_over": 1,
+     "lives": -1,
+     "logical_frame": 2187,
+     "practice_mode": 0,
+     "stage_clear": 0,
+     "stage_id": 5
+    },
+    "stage_ok": true,
+    "stage_record": {
+     "at_reset": 5,
+     "configured_stage": 5,
+     "snapshots": 2202,
+     "values": [
+      5
+     ]
+    }
+   },
+   "pass": true,
+   "replay": {
+    "arm": "bomb",
+    "bomb_json_sha256": "34395900b51ba72d9044c8698e982cc9869cd6686030f5e3d00d806a581ba79a",
+    "bomb_steps": [
+     553,
+     5579,
+     5884,
+     6185
+    ],
+    "bombs_used": 4,
+    "cand": "m75_arm_of_48500",
+    "committed_bombs_used": 4,
+    "committed_deaths": 3,
+    "committed_digest": "16763597204779825113",
+    "committed_frames": 9050,
+    "committed_won": false,
+    "deaths": 3,
+    "digest_equal": true,
+    "episode": "/home/claude/touhou_taisei_rl/research/rsi/evidence/m104_s56_easy_bomb_20261211/step0/s5/bomb/125790",
+    "episode_json_sha256": "cbe994164e40b47975994cd20daa75faa46dc8684aadce5e31b24c756d52c1f2",
+    "final_digest": "16763597204779825113",
+    "frames": 9050,
+    "pass": true,
+    "seed": 125790,
+    "steps": 9050,
+    "terminated": true,
+    "trace_rows": 9050,
+    "trace_sha256": "e9701c131c89537b6bf4d1ef22a5396e9b73c827e8f211623fc8c7a06145ce5e",
+    "wall_s": 7.1,
+    "won": false
+   }
+  },
+  "s6": {
+   "bomb": {
+    "bombs_consistent": true,
+    "bombs_used": 0,
+    "boss_first_active_frame": 3800,
+    "boss_max_phase_index": 9,
+    "clear_flags_ok": true,
+    "cleared": false,
+    "confirmed_bombs": 0,
+    "deaths": 3,
+    "decisions": 19533,
+    "difficulty_values": [
+     1
+    ],
+    "fallbacks": 70,
+    "flags_present": true,
+    "frames": 19533,
+    "guard_rows": {
+     "inconsistent": 0,
+     "overrides": 1312,
+     "pass": true,
+     "rows": 19533
+    },
+    "native_final": {
+     "bombs_used": 0,
+     "continues_used": 0,
+     "deaths": 3,
+     "difficulty": 1,
+     "digest": "7123735846951439130",
+     "episode_status": 3,
+     "game_over": 1,
+     "lives": -1,
+     "logical_frame": 19519,
+     "practice_mode": 0,
+     "stage_clear": 0,
+     "stage_id": 6
+    },
+    "requests": 0,
+    "stage_ok": true,
+    "stage_record": {
+     "at_reset": 6,
+     "configured_stage": 6,
+     "snapshots": 19534,
+     "values": [
+      6
+     ]
+    }
+   },
+   "none": {
+    "bombs_used": 0,
+    "boss_first_active_frame": 3800,
+    "boss_max_phase_index": 1,
+    "clear_flags_ok": true,
+    "cleared": false,
+    "deaths": 3,
+    "decisions": 7910,
+    "difficulty_values": [
+     1
+    ],
+    "flags_present": true,
+    "frames": 7910,
+    "native_final": {
+     "bombs_used": 0,
+     "continues_used": 0,
+     "deaths": 3,
+     "difficulty": 1,
+     "digest": "6436656225740290386",
+     "episode_status": 3,
+     "game_over": 1,
+     "lives": -1,
+     "logical_frame": 7896,
+     "practice_mode": 0,
+     "stage_clear": 0,
+     "stage_id": 6
+    },
+    "stage_ok": true,
+    "stage_record": {
+     "at_reset": 6,
+     "configured_stage": 6,
+     "snapshots": 7911,
+     "values": [
+      6
+     ]
+    }
+   },
+   "pass": true,
+   "replay": {
+    "arm": "bomb",
+    "bomb_json_sha256": "f4c8f4866c587d380bf95b7b4ea1e04bf3070d507309ec47a2c6a6d72f07e337",
+    "bomb_steps": [],
+    "bombs_used": 0,
+    "cand": "m75_arm_of_48500",
+    "committed_bombs_used": 0,
+    "committed_deaths": 3,
+    "committed_digest": "7123735846951439130",
+    "committed_frames": 19533,
+    "committed_won": false,
+    "deaths": 3,
+    "digest_equal": true,
+    "episode": "/home/claude/touhou_taisei_rl/research/rsi/evidence/m104_s56_easy_bomb_20261211/step0/s6/bomb/125890",
+    "episode_json_sha256": "5988335ae54342b0e3e02ebcef1758573fa330570a142c3f4d5870624b9fa6eb",
+    "final_digest": "7123735846951439130",
+    "frames": 19533,
+    "pass": true,
+    "seed": 125890,
+    "steps": 19533,
+    "terminated": true,
+    "trace_rows": 19533,
+    "trace_sha256": "74de381eaeed55d924a171ea951a63fcad0fc66c02fc661ea9ba1f6f56ef2e1c",
+    "wall_s": 20.7,
+    "won": false
+   }
+  }
+ },
+ "stages_passing": [
+  5,
+  6
+ ]
+}

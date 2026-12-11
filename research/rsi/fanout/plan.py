@@ -36,12 +36,13 @@ ALLOWED_ENTRIES = {'research/rsi/m80_fanout.py', 'research/rsi/m75_fanout.py',  
                    'research/rsi/m98_shield_bomb.py',                            # m98: M98 shield-triggered Bomb episodes (lane A)
                    'research/rsi/m101_s3_normal_probe.py',                       # m101: M101 S3 Normal probe CP1 / CP2 (lane B)
                    'research/rsi/m100_s3_bomb.py',                               # m100: M100 S3 Easy Bomb episodes (lane B)
-                   'research/rsi/m102_s3_normal_bomb.py'}                        # m102: M102 S3 Normal Bomb CP1 / CP2 (lane B)
+                   'research/rsi/m102_s3_normal_bomb.py',                        # m102: M102 S3 Normal Bomb CP1 / CP2 (lane B)
+                   'research/rsi/m104_s56_easy_bomb.py'}                         # m104: M104 S5 + S6 Easy Bomb CP1 / CP2 (lane B)
 ALLOWED_MODES = {'f0-replay', 'f0-smoke', 'chain', 'm75-train', 'm75-eval', 'm83-rollouts', 'm83-labels', 'm81-cp3',
                  'm86-cp1', 'm86-cp2', 'm87-cp1', 'm87-cp2', 'm85-cp1', 'm85-cp2',
                  'm90-train', 'm90-cp2', 'm91-train', 'm91-dev', 'm92-cp1', 'm92-cp2', 'm93-cp1', 'm93-cp2', 'm96-cp1', 'm96-cp2',
                  'm94-run', 'm97-run', 'm98-run', 'm101-cp1', 'm101-cp2', 'm100-run',
-                 'm102-cp1', 'm102-cp2'}
+                 'm102-cp1', 'm102-cp2', 'm104-cp1', 'm104-cp2'}
 RESERVED = {'--library', '--resource-path', '--nothreads-shim', '--out-dir', '--work-dir', '--nproc'}
 MAX_JOBS, MAX_TIMEOUT = 3, 330
 ALLOWED_ENTRIES |= {'research/rsi/m103_new_stages_bomb.py'}                     # m103: M103 Stage 2 / 4 Easy probe (lane A)
