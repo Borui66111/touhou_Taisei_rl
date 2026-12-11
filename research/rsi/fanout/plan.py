@@ -47,6 +47,8 @@ RESERVED = {'--library', '--resource-path', '--nothreads-shim', '--out-dir', '--
 MAX_JOBS, MAX_TIMEOUT = 3, 330
 ALLOWED_ENTRIES |= {'research/rsi/m103_new_stages_bomb.py'}                     # m103: M103 Stage 2 / 4 Easy probe (lane A)
 ALLOWED_MODES |= {'m103-cp1', 'm103-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m105_s56_cap30.py'}                          # m105: M105 S5 + S6 Easy 30k cap (lane B)
+ALLOWED_MODES |= {'m105-cp1', 'm105-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
