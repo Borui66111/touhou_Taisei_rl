@@ -73,3 +73,22 @@ Spec `m102-cp1-20261211` → fan-out run **48729429430** (cp1-48500 Intel Xeon P
   2: 4, 4: 2, 5: 1).
 - Decisions CP1 **457,118** (≤ 3 × 330,000); M102 so far 495,273 (step 0 38,155). CP2 launch check: 495,273 + 3 ×
   330,000 + 25,000 = 1,510,273 ≤ 2,500,000 ✔.
+
+## CP2 result and verdict (`cp2.json`, `cp2/`, `replay/`) — **H102 SUPPORTED**
+Spec `m102-cp2-20261211` → fan-out run **48733407383** (cp2-48500 Intel 6975P-C 14.0 min, cp2-48600 AMD EPYC 9V74
+16.8 min, cp2-48700 Intel Xeon Platinum 8573C 16.4 min; 48/48 rc 0, nothing cut); collected with manifests checked.
+- **Dev 42152–42167 Stage 3 Normal, BOMB: 8/48 genuine clears** (48500 0, 48600 6, 48700 2; 8/8 reported clears
+  genuine) **≥ 3 ✔**. Clears (frames, deaths, Bombs): 48600 / 42153 (17,464, 2, 3), 42154 (16,721, 2, 4), 42155
+  (17,286, 2, 2), 42157 (17,409, 2, 1), 42158 (17,293, 1, 2), 42165 (17,510, 2, 3); 48700 / 42154 (16,920, 1, 4),
+  42166 (17,908, 1, 2). Every clear used ≥ 1 Bomb and lost ≥ 1 life.
+- **Lowest-seed dev clear 42153 / 48600 replays digest-equal ✔** (fresh process, open loop: 17,464 movement steps +
+  Bomb steps 5,100 / 9,532 / 9,963; digest 17061483071759174536, frames, deaths 2, won, bombs_used 3 equal).
+- CP1 falsifier not hit (5/24, ratio 1.957) → **SUPPORTED** (preregistered rule).
+- Report: dev 20k mean 11,843.33 (11,609.44 / 13,651.44 / 10,269.13); 133 deaths; 96 rule requests → 96 Bombs
+  confirmed natively (2.0 per episode, 2.63 per clear), 0 wasted; life losses with a fallback in the prior 30
+  decisions 34 of 135; death decision quartiles 3,331 / 7,492 / 10,333; 71 of 135 life losses with the boss active.
+  Lineage 48500 cleared nothing on val or dev (0/8, 0/16); the capability sits in lineages 48600 / 48700.
+- M101 comparison (same policy, S30, no Bombs): CP1 0/24, mean 6,013.58 — the Bomb rule moves Stage 3 Normal from no
+  clear to 5/24 val and 8/48 dev.
+- `m102_s3_normal_bomb.py recompute` → cp1_reproduced true, cp2_reproduced true.
+- **Decisions M102: 1,067,730** (step 0 38,155 + CP1 457,118 + CP2 554,993 + replay 17,464) ≤ 2.0M.
