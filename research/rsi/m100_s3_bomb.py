@@ -34,7 +34,8 @@ Budget: <= 3.0M expected (~2.7M), hard stop 3.5M = checks 0.1M + runs 3 jobs x 1
   worst; a cut removes the last pairs -> INCOMPLETE, reported as such) + replay 0.025M.
 
 Modes: step0, episode / replay (children), checks, m100-run (runner entry, one lineage per job, both arms per seed),
-collect, recompute, seed-scan.
+collect, recompute, seed-scan, report-extra (report only: boss-phase deaths, death-time quartiles; added after the
+preregistration, no criterion).
 """
 from __future__ import annotations
 
@@ -164,6 +165,32 @@ def cmd_step0(a):
     return 0 if r['pass'] else 1
 
 
+# ------------------------------------------------------------------ report-only extra (no criterion)
+def report_extra(out_dir=OUT_DIR):
+    """Per arm: life losses with the M56 boss.active row set at the fatal decision, the boss phase-index histogram at
+    those deaths, and the decision-index quartiles of all life losses (report only)."""
+    eps = m98.load_episodes(out_dir)
+    if eps is None:
+        return {'verdict': 'INCOMPLETE'}
+    res = {}
+    for arm in (m98.BOMB, m98.CONTROL):
+        boss, hist, ks = 0, {}, []
+        for x in (e for e in eps if e['arm'] == arm):
+            pre = x['prefix']
+            losses = m98.life_loss_indices(m98.read_gz(f'{pre}.trace.jsonl.gz'))
+            rows = m98.read_gz(f'{pre}.m56obs.jsonl.gz')
+            ks += losses
+            for i in losses:
+                if i < len(rows) and rows[i][0]:
+                    boss += 1
+                    hist[str(rows[i][1])] = hist.get(str(rows[i][1]), 0) + 1
+        ks.sort()
+        res[arm] = {'life_losses': len(ks), 'life_losses_boss_active': boss,
+                    'boss_phase_hist_at_death': dict(sorted(hist.items())),
+                    'death_k_quartiles': [ks[len(ks) // 4], ks[len(ks) // 2], ks[3 * len(ks) // 4]] if ks else None}
+    return res
+
+
 # ------------------------------------------------------------------ main
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
@@ -197,7 +224,14 @@ def main(argv=None):
     s = sub.add_parser('recompute')
     s.add_argument('--out-dir', default=str(OUT_DIR))
     sub.add_parser('seed-scan')
+    s = sub.add_parser('report-extra')
+    s.add_argument('--out-dir', default=str(OUT_DIR))
     a = ap.parse_args(argv)
+    if a.mode == 'report-extra':
+        r = report_extra(a.out_dir)
+        (pathlib.Path(a.out_dir) / 'report_extra.json').write_text(json.dumps(r, indent=1, sort_keys=True) + '\n')
+        print(json.dumps(r))
+        return 0
     if a.mode == 'replay':
         return m98.cmd_replay(a)
     if a.mode == 'm100-run':

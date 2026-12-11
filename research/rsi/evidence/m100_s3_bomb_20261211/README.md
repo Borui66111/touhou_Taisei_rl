@@ -63,3 +63,42 @@ with a fallback whose t_new ≤ 10; report only).
   13,788.10) and M97 S30 (23/96, 13,423.56).
 - **Budget:** ≤ 3.0M expected (~2.7M), hard stop 3.5M = checks 0.1M (used 49,274) + runs 3 × 1,125,000 + replay 25k.
 - **Scoreboard note (brief):** a separate "with skills: Bombs" row; 0-Bomb rows unchanged.
+
+## Final result (runners; `final.json`, collected with manifests) — **H100 SUPPORTED**
+
+Spec `m100-run-20261211` → fan-out run **48714414176** (run-48500 Intel Xeon 6975P-C 54.6 min, run-48600 AMD EPYC
+9V45 48.8 min, run-48700 Intel Xeon 6975P-C 45.4 min; rc 0; 192/192 episodes, nothing cut). `m100_s3_bomb.py
+recompute` → `final_reproduced` true.
+
+| Stage 3 Easy, 125000–125031 × 3 lineages | BOMB | CONTROL (S30F) |
+|---|---|---|
+| genuine clears (reported) | **62/96** (62) — 48500 20 / 48600 23 / 48700 19 | **33/96** (33) — 13 / 11 / 9 |
+| mean 20k value | **17,487.59** (17,631.00 / 18,323.03 / 16,508.75) | **14,310.68** (14,742.38 / 14,838.72 / 13,350.94) |
+| report deaths | 186 | 239 |
+| Bombs (native `bombs_used`) | 122 (1.27 / episode; 1.50 / clear) | 0 (fail-closed check passed) |
+
+- **Rule:** clear gain **+29 ≥ +10** ✔; mean ratio 1678809/1373825 = **1.222 ≥ 1.08** ✔; **62/62 BOMB reported clears
+  genuine** (native WON, stage_clear, no game over, frames < 20,000, practice 0, continues 0, difficulty [1] every step,
+  stock config) ✔; **lowest-seed BOMB clear 125001 / 48600 replays digest-equal** (fresh process, open loop; 16,782
+  steps, digest 17036023292955504503, 1 death, won) ✔; 96 pairs ✔ → **SUPPORTED**. Falsifiers not hit.
+- **Disclosure:** the preregistered replay episode (125001 / 48600) cleared with **0 Bombs** (the rule never fired a
+  confirmed Bomb there). Report-only, the lowest-seed BOMB clear that used a Bomb (125001 / 48700, Bomb at step 9,424)
+  was also replayed open-loop: **digest-equal** (296558406059466898; 17,659 steps, 1 death, won, bombs_used 1;
+  `replay_extra/`). The Bomb replay path was also checked on 125090 before the preregistration (3 Bombs).
+- **Report / mechanism (no criterion):** paired value20 BOMB higher 48 / lower 4 / tie 44; clears only-BOMB 31,
+  only-CONTROL 2. Rule requests 421 → **122 confirmed Bombs** natively (299 requests produced no native
+  `bombs_used` change); wasted Bombs (life loss within 60 frames after a confirmed Bomb) **0**. Life losses
+  (trace alive→dead) BOMB 196 vs CONTROL 240; **with a shield fallback in the prior 30 decisions: BOMB 37 vs CONTROL
+  126** (the mechanism the rule targets fell by 71 %); BOMB life losses at stock 0: 5 / 196. Fallback decisions BOMB
+  5,583 vs CONTROL 2,777 (longer survival). Boss-active at the fatal decision (M56 rows; `report_extra.json`, added
+  after the preregistration, report only): BOMB 145 / 196, CONTROL 156 / 240; phase index at death BOMB {1: 60, 3: 38,
+  5: 25, 4: 10, 2: 7, 6: 3, 0: 2} vs CONTROL {1: 102, 3: 39, 2: 9, 4/5/6/0: 6}; death decision-index quartiles BOMB
+  7,633 / 10,280 / 14,267 vs CONTROL 5,378 / 9,620 / 10,723 (deaths move later). Laser-proximate fatal share 0.097 vs
+  0.050; override rate (alive) 4.22 % vs 3.11 %; stay share 0.692 vs 0.698 (no freeze); bomb-active alive frames 36,478.
+- **CONTROL vs references:** CONTROL S30F 33/96 (34 %), mean 14,310.68 — in line with M94 S30F S3 Easy 12/48 (25 %),
+  13,788.10 and M97 S30 23/96 (24 %), 13,423.56 on other fresh seeds.
+- **Decisions:** checks 49,274 + runs 2,862,153 + replay 16,782 = **2,928,209** (≤ 3.0M; per-job hard stop 1,125,000
+  held) + report-only extra replay 17,659 → **2,945,868** total.
+- **Scoreboard (brief):** a separate "with skills: Bombs" row — Stage 3 Easy, COMBO + shield-triggered Bomb, 62/96
+  genuine clears on fresh seeds; 0-Bomb rows unchanged. Needs the auditor before it counts (first verified skill
+  capability if confirmed).
