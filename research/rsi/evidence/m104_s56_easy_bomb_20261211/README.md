@@ -60,3 +60,26 @@ Run while M102's CP1 runners worked (before the M104 START; disclosed).
   330,000 per passing stage, launched only if decisions so far + (3 × 330,000 + 25,000) per stage ≤ 3,500,000.
 - Environment: local library `332d836a…` (build_rebuilt_sim.sh + shared SDL3 taisei-3.4.12; validate_rebuilt_sim
   PASS), torch 2.9.1+cu128 CPU, Python 3.13, Intel Xeon @ 2.30 GHz; runners use the pinned CI build, CPU recorded.
+
+## CP1 result (`cp1.json`, `cp1/`) — Stage 5 borderline PASS (1/24) → stop for supervisor review; Stage 6 0/24 → **M104-S6 INDETERMINATE**
+Spec `m104-cp1-20261211` → fan-out run **48739747083** (cp1-48500 Intel 6975P-C 13.9 min, cp1-48600 AMD EPYC 9V74
+22.6 min, cp1-48700 Intel Xeon Platinum 8573C 17.2 min; 96/96 rc 0, nothing cut); collected with manifests checked.
+Every episode (BOMB and NONE, both stages): stage observer == configured stage at reset and every step, difficulty
+[1]; NONE 0 Bombs.
+- **Stage 5:** **BOMB 1/24 genuine clear** (48700 / 125701: 19,373 frames, 1 death, 5 Bombs; WON, stage_clear 1) →
+  CP1 PASS but **exactly 1/24 = borderline (preregistered) → stop, supervisor review**; no CP2 / dev episode. BOMB 20k
+  mean **12,682.12** (11,303.62 / 13,589.12 / 13,153.62) vs NONE (report) **1,929.00** (2,240.12 / 1,669.12 / 1,877.75)
+  → ratio 6.574 (falsifier not hit). NONE 0/24. Mechanism: 80 rule requests → 73 Bombs confirmed natively (3.04 per
+  episode), 0 wasted; life losses 80 (21 with a fallback in the prior 30 decisions); death decision quartiles 5,158 /
+  8,366 / 13,230; 46 of 80 life losses with the boss active (phase index 3: 14, 0: 10, 5: 8, 2: 6, 4: 4, 6: 4); max
+  boss phase index reached 6. The one clear finished at 19,373 frames — 627 frames under the 20k cap.
+- **Stage 6:** **BOMB 0/24** → CP1 FAIL; BOMB 20k mean **14,886.54** (15,310.38 / 16,125.12 / 13,224.12) vs NONE
+  **3,900.54** (3,734.25 / 5,493.50 / 2,473.88) → ratio **3.817 ≥ 1.20 → not FALSIFIED → M104-S6 INDETERMINATE
+  (final, preregistered rule)**. **5 of 24 BOMB episodes were still alive at the 20k cap** (48500 / 125801, 125805;
+  48600 / 125801; 48700 / 125800, 125807; native status running, stage_clear 0, max boss phase index 8–10 — the final
+  boss), and 4 more died after frame 19,000 at boss phase 8–9: under the brief's 20k cap a Stage 6 clear is probably
+  not reachable at all (the cap, not the agent, may be the binding limit). 87 rule requests → 21 Bombs confirmed
+  natively (66 requests not confirmed; cause not diagnosed, report only; 0 wasted); 68 life losses (9 with a fallback
+  in the prior 30 decisions); 43 with the boss active (phase index 8: 11, 9: 6, 1: 6, 2: 6, …).
+- `m104_s56_easy_bomb.py recompute` → cp1_s5_reproduced true, cp1_s6_reproduced true.
+- **Decisions M104: 887,080** (step 0 67,277 + CP1 819,803) ≤ 3.0M.
