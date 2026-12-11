@@ -123,3 +123,47 @@ lane-A val seed, replayed, never counted): report, every (movement, skill) actio
 
 **Pipeline (ARM-B-89 48600, learned-only, never counted):** S5 128990 (30k cap): 3,815 frames, game over, 2 learned
 Bombs; stage [5] at the reset and every state; difficulty [1]. S6 128991: 9,659 frames, game over; stage [6].
+
+## CP1 result (index 98, val × 3 lineages, learned-only) — **CP1 MISS → stop for the supervisor**
+
+Fan-out run **48820954561** (spec `m111-cp1-20261212` @ 97509272): 48500 Intel Xeon 8573C 103 min, 48600 AMD EPYC
+9V74 107 min, 48700 AMD EPYC 7763 142 min; rc 0 all; windows digest-equal; chains 90→107 complete 3/3; every
+validation episode on the configured stage and difficulty at every state; training rows ok in all 54 phases; rule-Bomb
+labels = confirmed rule Bombs in every phase, 0 dead-state labels (`rule_bomb_labels_ok`). Collected with manifests;
+`m111_late_exposure.py cp1-compute` → `cp1/cp1.json`.
+
+| | ARM-L-98 | ARM-B-89 | ratio | bar (pass / unambiguous) |
+|---|---|---|---|---|
+| **S5+S6 30k mean (48 eps)** | **7,142.10** | 4,695.40 | **1.521×** | ≥ 1.25 / ≥ 1.35 ✔ |
+| **S3 Easy 20k mean (24)** | **13,795.58** | 14,664.17 | **0.941×** | ≥ 0.95 ✘ |
+| **S1 Easy clears** | **12/12** | 12/12 | — | ≥ 11 / 12 ✔ |
+
+→ **CP1 non-pass** (S3 Easy 0.941 < 0.95); the S5+S6 ratio is ≥ 1.10, so not FALSIFIED. Per the preregistration the
+task stops here for the supervisor (G6 rule 3): INDETERMINATE (final) unless a supervisor addendum continues it. No dev
+episode was run. Index 99..107 were trained in-job (ARM-L-107 models committed, never evaluated).
+
+**Per lineage (mean value; ARM-L vs ARM-B-89):**
+
+| lineage | S5 | S6 | S3 Easy | S1 Easy clears |
+|---|---|---|---|---|
+| 48500 | 5,364 vs 2,723 | 7,539 vs 4,899 | 12,007 vs 14,620 (0.82×) | 4/4 vs 4/4 |
+| 48600 | 6,106 vs 1,898 | 10,036 vs 5,628 | 16,750 vs 15,611 (1.07×) | 4/4 vs 4/4 |
+| 48700 | 4,734 vs 5,046 | 9,074 vs 7,979 | 12,629 vs 13,762 (0.92×) | 4/4 vs 4/4 |
+
+**Report (mechanism):**
+- Per stage, pooled: S5 5,401.5 vs 3,222.2 (1.68×), S6 8,882.7 vs 6,168.6 (1.44×); no S5/S6 clears (30k cap); S3 Easy
+  clears 6/24 vs 6/24; S1 Easy 12/12 vs 12/12.
+- Learned Bombs (all natively confirmed: requests = Bombs used in every block): ARM-L S5 62, S6 69, S3 56, S1E 2;
+  ARM-B-89 S5 30, S6 25, S3 45, S1E 1. No learned Bomb within the 30 decisions before any life loss in either model.
+- Deaths by fatal-transition class (ARM-L vs ARM-B-89): S5 bullet-only 37 vs 50, laser+bullet 21 vs 17, laser-only 11
+  vs 7; S6 bullet-only 47 vs 50, both 22 vs 8, laser-only 9 vs 3; S3 laser-proximate 7 vs 1 (both 3 vs 2).
+- Stay share / action-change: S5 0.567 / 0.297 vs 0.660 / 0.234; S6 0.783 / 0.150 vs 0.815 / 0.115; S3 0.714 / 0.174 vs
+  0.705 / 0.172 (no freeze).
+- Training (54 phases, 3 lineages): S30F override rate (alive) S5 7.4 %, S6 5.9 %, S3 2.7 %, S1N 1.6 %; confirmed rule
+  Bombs S5 37 (9 phases), S6 16 (9), S3 45 (27), S1N 0 (9) — the M98 rule does fire on S5/S6 in full phases (the 12k
+  smoke phases had 0).
+- Reading: the late-stage exposure works for S5/S6 (1.52×, 2/3 lineages strongly; 48700 S5 slightly down) but Stage 3
+  Easy dips 6 % pooled (48500 −18 %, 48700 −8 %, 48600 +7 %) despite the unchanged S3 share; S3 clears are equal.
+
+**Decisions:** checks 504,848 + CP1 jobs 3,488,030 (window 3 × 200,704, training 3 × 451,584, validation of both
+models) = **3,992,878** of 8M.
