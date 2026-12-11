@@ -1,0 +1,125 @@
+# M111 — late-stage exposure v2 on ARM-B-89 (lane B, LONG)
+
+Brief `claude/taisei-rsi-worker-brief-20261211-f.md`, task M111 (rank 1, lane B; supervisor Cycle 69). LONG, run 1 of ≤ 2.
+Driver `research/rsi/m111_late_exposure.py` (tests `test_m111_late_exposure.py`).
+
+## Preregistration (written before any counted episode)
+
+**H111:** continuing ARM-B-89 with Stage 5/6 Easy phases in place of HALF of its Stage 1 Normal phases (S3 share
+unchanged at 1/2) lifts learned-only Stage 5/6 survival ≥ 1.30× without losing Stage 3 Easy.
+
+**Design.**
+- One arm **ARM-L**, indices 90–107, per lineage 48500 / 48600 / 48700.
+- Parent = **M106 ARM-B index-89** chain state per lineage:
+  `fanout/results/m106-cp1-20261211/cp1-<lin>/m106_bomb_of_<lin>/cp2_model_phase89.pt` (model + Adam), gated
+  file == state == M106 runner manifest; read only. sha256: 48500 `a64701f3…`, 48600 `49891ff2…`,
+  48700 `e1cdcdd7…`.
+- Recipe = M106 ARM-B byte for byte (`m106.install106('bomb', …)`): S30F rollouts through BombGuard with the M98 rule
+  ON (executed by the pinned Bomb env), aux movement label = S30F action on overrides, skill head unforced (native
+  mask), executed skill = the rule's (1 on rule-Bomb decisions) stored with its log-probability, skill aux CE λ 1 on 64
+  uniform + 8 label-1 states from the arm's own labelled decisions (FIFO 200k), M87 ARM recipe otherwise (lr 1e-4 with
+  the saved Adam, γ .999, GAE .95, entropy .01, movement aux CE λ 1 / batch 64 / FIFO 200k, wall mask on).
+- **One change:** phase stage schedule of indices 90..107, `j mod 6`: 0 S3 Easy, 1 S5 Easy, 2 S1 Normal, 3 S3 Easy,
+  4 S6 Easy, 5 S3 Easy (18 phases: S3E 9, S1N 3, S5E 3, S6E 3). S5/S6 training cap 10k (as M109), Easy; their aux
+  movement labels = the recipe's non-Stage-3 teacher path (v3-m3) replaced by the S30F action on overrides (as M109).
+- FIFO windows at the start of index 90 = ARM-B's own indices 82..89 (movement and skill aux; 82 from row 704),
+  rebuilt by a digest-checked replay of ARM-B's committed steps logs with the committed Bomb-env steps as executed
+  input; labels from the committed files. Episode counter restarts at 0 in the M111 block. Index 90..107 trained in
+  one runner job per lineage.
+- **Reference = ARM-B-89 frozen** (the committed model), evaluated here on the same val / dev seeds.
+- Report-only matched-budget reference: lane A's M110 CONT-98/-107 if committed in time (never a criterion).
+
+**Evaluation (both models):** LEARNED-ONLY = M87 CP2's dev child (deterministic argmax, wall mask on, M56 difficulty
+observer) with the skill head unforced (native-masked argmax, stock-masked), no shield, no rule; M106's read-only val
+observer (report) and M109's read-only stage observer (fail closed); cap 30,000 on Stage 5 / 6 (clear = cap), 20,000 on
+Stage 1 / 3; value = cap if cleared else alive frames.
+
+**Seeds (lane B 128000–128999; scanned free before this preregistration):**
+- rollouts 48500 128000–128199, 48600 128200–128399, 48700 128400–128599 (torch request block widened to lo..lo+999
+  by M87's orchestration fix; never played outside the 200-seed block);
+- val S5 Easy 128800–128807, S6 Easy 128850–128857 (30k), S3 Easy 128900–128907, S1 Easy 128950–128953 (20k), each
+  × 3 lineages; pipeline 128990–128999 (checks only, never counted);
+- dev 42152–42167 only in CP2; sealed 43000–43099 never; lane A's 137000–137999 never.
+
+**Checkpoints and criteria (brief 2026-12-11-f, verbatim):**
+
+| CP | When | Content | Pass |
+|---|---|---|---|
+| 1 | index 98 | val × 3 lineages, ARM-L-98 vs ARM-B-89 | S5+S6 30k mean (48 eps/arm) ≥ **1.25×** AND S3 Easy ≥ 0.95× AND S1 Easy ≥ 11/12. Unambiguous iff ≥ 1.35×, ≥ 0.98×, 12/12; otherwise a pass stops for the supervisor |
+| 2 | index 107 | dev 42152–42167 × 3, ARM-L-107 vs ARM-B-89: S5 + S6 30k, S3 Easy 20k, S1 Normal + Easy 20k | — |
+
+- Means are pooled over the episodes of all three lineages (S5+S6: 48 per model at CP1, 96 at CP2; S3: 24 / 48).
+- **SUPPORTED** iff CP2 S5+S6 30k mean ≥ 1.30× ARM-B-89 AND S3 Easy dev ≥ 0.95× ARM-B-89 AND S1 Normal ≥ 42/48
+  AND S1 Easy ≥ 46/48 (ARM-L-107).
+- **FALSIFIED** iff CP1 ratio < 1.10 or CP2 ratio < 1.10. Else INDETERMINATE.
+- A CP1 non-pass (ratio ≥ 1.10) stops the task for the supervisor (G6 rule 3); without a supervisor addendum it is
+  INDETERMINATE (final). CP2 runs only after a ledger CP1 measurement event with `cp1_unambiguous: true`.
+- Bombs are allowed (learned). Report learned Bombs per stage, skill requests (incl. requests within 30 decisions
+  before a life loss), confirmed share.
+- **Mechanism (report):** per-stage alive gain; deaths by fatal-transition class; learned Bombs before S5/S6 deaths
+  (30-step window); stay / action-change shares (no freeze); S30F override rate and rule Bombs in S5/S6 training.
+
+**Budget:** ≤ 8M decisions, hard stop 9.6M (checks 650k + CP1 3 × 1.5M + CP2 3 × 1.45M = 9.5M worst); ≤ 2 worker
+runs; jobs ≤ 5.5 h (wall limit inside the job). Expected: checks ≈ 0.5M, CP1 ≈ 3 × (0.65M train + ≈ 0.4M val),
+CP2 ≈ 3 × 1.1M.
+
+**Execution:** GitHub-hosted runners (M80 fan-out, pinned math env, CPU recorded). CP1 job per lineage: window restore →
+ARM-B-89 val on spare slots → chain 90..107 (index-98 model saved and validated in-job; index-107 model saved for CP2,
+evaluated only after an unambiguous CP1 event). CP2 job per lineage: ARM-L-107 on all 5 dev blocks, ARM-B-89 on S5 /
+S6 / S3 dev (ARM-B-89's S1 Normal / Easy dev results are M106's committed CP2: 47/48, 48/48).
+
+## Step 0 / checks (before the preregistration; local, 2 cores; all PASS)
+
+All results are in `checks/checks.json`. **504,848 decisions** (charged = played): window restores 401,408 (16 phases),
+identity phases 50,176, smoke phases 32,768 (incl. a first 2 × 4,096 attempt, below), evaluation episodes 20,496.
+
+**Environment:** simulator library sha256 52b4d1af… (build_rebuilt_sim.sh + shared SDL3 taisei-3.4.12;
+validate_rebuilt_sim PASS); torch 2.9.1 CPU, Python 3.13.18; the runners' pinned math env
+(ATEN_CPU_CAPABILITY=default, MKL_CBWR=COMPAT, ONEDNN_MAX_CPU_ISA=SSE41).
+
+**Pins and gates:**
+- m106_learned_bomb.py **2e6ad936…** (the committed successor of 69ec8777: lane A's CP2 commit 4a3a75ef only added CP2
+  report fields; M106 pins m90 9ec04264…, tti_shield_bomb c3c14a5b…, tti_shield_ext 4690b012…, m98 f40ef906…, all
+  equal); m109_stage_exposure.py c3e08e47… (only its stage observer and smoke-argparse widening are used). None edited.
+- ARM-B gates (file == state == M106 runner manifest) pass 6/6: index 80 85b23407… / e62eb3f0… / 97c9c460…; index 89
+  a64701f3… / 49891ff2… / e1cdcdd7… (48500 / 48600 / 48700).
+- m61 seed audit OK: blocks 128000–128199 / 128200–128399 / 128400–128599, forbidden ranges include dev, sealed,
+  M106's 136750–136999 and M111's 128600–128999.
+- Schedule from index 90: 3,5,1,3,6,3 ×3. TRAIN_CAP {1: 20k, 3: 10k, 5: 10k, 6: 10k}; STAGE_DIFF {1: Normal, 3: Easy,
+  5: Easy, 6: Easy}.
+
+**Seed scan of 128000–128999:** free — 18,149 evidence + 17,705 runner-results files, 0 played overlaps, ledger seed
+keys 0. Ledger text: one 6-digit hit, T-20261128-226 `ta_alive: 128108` (an alive-frame count, not a seed).
+
+**Window restore (lineage 48600):** at index 89 (ARM-B 82..89) and at index 80 (73..80), all 16 phases digest-equal at
+every step (401,408 decisions), with the committed Bomb-env steps as executed input (82: 2, 84: 2, 86: 4, 89: 1 rule
+Bombs); committed v3.1 / skill labels equal to the steps logs; native skill masks equal to the committed masks at
+every row.
+
+**Resume identity (training child).** No M106 index 90 exists, so the identity is shown one step earlier with the same
+code path: from ARM-B 48600's committed index-80 state (model + Adam, window 73..80 replayed, skill labels 72..80, M106's
+schedule and blocks bound back with `--identity`), indices **81 and 82 reproduce M106's committed phases exactly**:
+steps logs (25,088 rows each; games 136277–136279 / 136280–136282), labels npz, S30F + skill rows, Bomb-env records
+(82: 2 rule Bombs, labelled 1 exactly there), skill summaries (FIFO parts 73(704)..80 / 74(704)..81, positives), torch
+seeds, episode counters, aux-buffer parts. Index 82's rollouts are sampled from the index-81 model, so they verify the
+index-81 update (PPO + movement aux + skill aux).
+- Disclosed: checkpoint files embed the EnvConfig library / resource paths, so the trained model file's sha256 cannot
+  equal M106's runner file (first check attempt compared it and failed for that reason; replaced by the index-82
+  rollout identity above, before any preregistration).
+
+**Smoke phases (index 90 from the index-89 window, M111 schedule, S5 / S6 Easy, m61 smoke block 47900–47999):** stage
+reported at the reset and every pre-step state, difficulty [1], S30F + skill rows consistent (`ok`), skill head
+unforced, skill FIFO 82(704)..89 with 9 positives. 12,288 decisions each (a first 4,096-decision attempt: same, 0 rule
+Bombs): S5 override rate 6.4 %, 11 fallbacks (predicted t_new 17–30 frames), 3 life losses; S6 7.3 %, 1 fallback
+(t_new 22), 1 life loss. **The M98 rule fired 0 times** (it needs a fallback with t_new ≤ 10), so the S5/S6 label check
+(labels = 1 exactly on confirmed rule Bombs, never on dead-state requests) is vacuously true here. Disclosed: the label
+path is stage-independent and is verified exactly on identity index 82 and the 8 restored window phases; CP1 adds
+the same label check over every training phase (`rule_bomb_labels_ok`, integrity). Expected consequence: S5/S6
+phases add few skill positives (as M105 found for the fixed rule on Stage 6).
+
+**Identity of the evaluation child:** ARM-B 48600 index 80, unforced, on M106's committed val episode s3e 136800 (a
+lane-A val seed, replayed, never counted): report, every (movement, skill) action and the M106 observer rows identical
+(7,022 frames).
+
+**Pipeline (ARM-B-89 48600, learned-only, never counted):** S5 128990 (30k cap): 3,815 frames, game over, 2 learned
+Bombs; stage [5] at the reset and every state; difficulty [1]. S6 128991: 9,659 frames, game over; stage [6].
