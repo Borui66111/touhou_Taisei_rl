@@ -92,3 +92,42 @@ seed-major (for each seed index: S5, S6, S3N; REF then B89), collected with mani
   - Learned "special" decisions: 0.
 - **Replays (fresh process, open loop: executed moves + Bomb steps): digest-equal 3/3** (S5 16,526 steps, S3N 14,144,
   S6 2,921; frames, deaths, won, bombs_used equal).
+
+## CP1 result (val × 3 lineages) — **PASS, not unambiguous → stopped for the supervisor**
+
+Spec `m112-cp1-20261212` @ 849d4fd2 → fan-out run **48866321808**: 48500 AMD EPYC 9V45 38.0 min, 48600 AMD EPYC 7763
+53.9 min, 48700 AMD EPYC 9V74 45.1 min; 144/144 episodes rc 0, nothing cut; collected with manifests
+(`collect --cp cp1` → `cp1.json`, `cp1/`). Every episode: stage and difficulty as configured at every state; every B89
+decision's learned skill == `evaluate`'s masked argmax; every reported clear genuine (both arms).
+
+| stage (24 eps per arm) | REF mean | B89 mean | ratio | clears REF / B89 (genuine) |
+|---|---|---|---|---|
+| S5 Easy 30k | 12,870.67 | 12,824.83 | **0.996** | 1 / 0 |
+| S6 Easy 30k | 17,341.92 | 16,750.29 | **0.966** | 0 / 0 |
+| S3 Normal 20k | 12,049.75 | 17,778.00 | **1.475** | **5 / 16** |
+| **score** (mean of ratios) | | | **1.146** | |
+
+→ score ≥ 1.10 AND no stage < 0.95 → **PASS**; not unambiguous (score < 1.15 and S5 / S6 < 1.00) → per the
+preregistration the task **stops for the supervisor** (G6 rule 3 / G7 2a); no dev episode. Not FALSIFIED (score ≥ 1.00).
+
+**Per lineage (mean value; REF vs B89):** S5 48500 15,253 vs 15,362, 48600 11,616 vs 10,809, 48700 11,743 vs 12,304;
+S6 48500 19,833 vs 15,706, 48600 17,761 vs 13,947, 48700 14,432 vs 20,598; S3N 48500 10,707 vs 15,996, 48600 12,084 vs
+17,338, 48700 13,358 vs 20,000 (8/8 cleared). S3N genuine clears per lineage REF 0/2/3, B89 3/5/8 (clear frames B89
+15,063–18,325). REF's single S5 clear: lineage 48600 seed 129002, 17,614 frames (genuine).
+
+**Report (mechanism):**
+- Bombs by source (natively confirmed / executed): B89 S5 rule 32/32, learned 42/42, both 10/10; S6 rule 25/202 (177
+  dead-state no-ops), learned 23/23; S3N rule 30/74 (44 dead-state no-ops), learned 71/71, both 2/2. REF: rule only,
+  S5 87/87, S6 28/130, S3N 47/47. Learned "special": 0. → B89's own head fires most of its Bombs (S3N 73 learned
+  decisions vs 76 rule requests), and every learned Bomb is accepted natively.
+- Deaths: S5 73 vs 74, S6 72 vs 72, S3N 66 vs 48 (REF vs B89).
+- S30F override rate (all decisions): S5 6.8 % vs 5.0 %, S6 8.1 % vs 6.4 %, S3N 5.3 % vs 3.5 % (B89 needs fewer
+  shield overrides on every stage).
+- Stay share / action-change share: S5 0.635 / 0.232 vs 0.665 / 0.221; S6 0.803 / 0.135 vs 0.781 / 0.153; S3N 0.683 /
+  0.194 vs 0.691 / 0.199 (no freeze).
+- Max boss phase index reached: S5 6 / 6, S6 9 / 9, S3N 5 / 6. No episode alive at a cap; deaths by boss phase in
+  `cp1.json` (`boss_at_death`).
+- Reading: B89 is a much better base on Stage 3 Normal (1.48×, 16 vs 5 genuine clears, all 3 lineages better) but
+  not on Stages 5 / 6 (equal on S5, −3 % on S6 with a mixed lineage picture: 48700 +43 %, 48500 / 48600 −21 %).
+
+**Decisions:** step 0 82,314 + CP1 2,091,425 = **2,173,739** of 6.0M.

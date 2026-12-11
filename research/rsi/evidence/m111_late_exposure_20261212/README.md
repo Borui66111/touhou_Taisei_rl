@@ -194,3 +194,32 @@ by then (matched-budget drift reference; never a criterion)."* Budget (brief): C
 - Genuine-clear check (report): S1 / S3 clears as the val / dev child records them (`cleared` from M87's dev child, with
   the M109 stage observer fail-closed); S5 / S6 clear = native clear before the 30k cap, reported per episode.
 - Report only: lane A's M110 CONT-107 dev S3 Easy, if committed when CP2 is computed.
+
+## CP2 under Amendment A — **INCOMPLETE (infra failure), stopped for the supervisor; no verdict**
+
+Spec `m111-cp2-20261212` @ a6c1fdd9 → fan-out run **48863058470** (per-job hard stop 1,400,000):
+- **cp2-48500: lost** — GitHub annotation "The hosted runner lost communication with the server" at 21:01Z, 64 min into
+  "Run the job" (started 20:05Z); no outputs uploaded or committed. Charged at its hard stop 1,400,000 (actual
+  unknown).
+- cp2-48600 (Intel 6975P-C, 58.6 min): 128/128 episodes, rc 0, nothing cut, 1,119,193 decisions.
+- cp2-48700 (72.8 min): 128/128 episodes, rc 0, nothing cut, 1,187,232 decisions.
+- `cp2-compute` needs all three lineages (criteria pool 48 episodes per block), so **no CP2 verdict is computed**.
+  A rerun of lineage 48500 (≈ 1.2M decisions) would take CP2 above the Amendment-A hard stop of 4.2M when the lost job
+  is charged at its stop (or ≈ 4.65M at an estimated 1.15M), so it is left to the supervisor.
+
+**Report only (two lineages, 48600 + 48700; no criterion, no verdict)** — `cp2/cp2_partial_report_only.json`:
+
+| | ARM-L-107 | ARM-B-89 | ratio |
+|---|---|---|---|
+| S5 Easy 30k mean (32 eps) | 5,640 | 2,874 | |
+| S6 Easy 30k mean (32) | 7,592 | 5,191 | |
+| S5+S6 (64) | 6,616 | 4,033 | **1.64×** |
+| S3 Easy 20k mean (32) | 13,423 | 13,142 | **1.02×** |
+| S1 Normal / Easy clears | 32/32, 32/32 | — | |
+
+Per lineage (S5 / S6 / S3E; ARM-L vs ARM-B-89): 48600 7,189 / 5,312 / 13,766 vs 2,020 / 4,257 / 13,214; 48700
+4,091 / 9,873 / 13,080 vs 3,728 / 6,126 / 13,070. Clears: S3E 5/32 vs 6/32; no S5/S6 clear. Learned Bombs (native):
+ARM-L S5 61, S6 73, S3E 73, S1N 6, S1E 2; ARM-B-89 S5 25, S6 43, S3E 57. Lane A's M110 CONT-107 was not committed.
+
+**Decisions:** CP2 charged 3,706,425 (2,306,425 played and committed + 1,400,000 charged for the lost job) → M111
+total charged 7,699,303 of 8M.
