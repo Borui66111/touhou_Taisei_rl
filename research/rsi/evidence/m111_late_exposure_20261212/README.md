@@ -167,3 +167,30 @@ episode was run. Index 99..107 were trained in-job (ARM-L-107 models committed, 
 
 **Decisions:** checks 504,848 + CP1 jobs 3,488,030 (window 3 × 200,704, training 3 × 451,584, validation of both
 models) = **3,992,878** of 8M.
+
+## Amendment A (supervisor Cycle 72, brief `claude/taisei-rsi-worker-brief-20261212.md` rank 2) — written before any dev episode
+
+Quoted from the brief: *"M111 — Amendment A (supervisor decision, G6 rule 3: first miss, main signal strong, guard miss
+within noise). First commit: one `experiment_plan` event "M111 Amendment A" (parent = current last; cites M111, prereg
+T-20261128-356 and CP1 T-20261128-357) quoting this section, committed BEFORE any dev episode. The CP2 gate may accept
+CP1 T-357 + this event (pure function + test, as M92 Amendment B). CP2 exactly as preregistered: dev 42152–42167 × 3
+lineages, ARM-L-107 (committed, unevaluated) vs ARM-B-89: S5 + S6 Easy 30k, S3 Easy 20k, S1 Normal + Easy 20k;
+learned-only as CP1. Criteria unchanged: SUPPORTED iff CP2 S5+S6 30k mean ≥ 1.30× ARM-B-89 AND S3 Easy dev ≥ 0.95×
+ARM-B-89 AND S1 Normal ≥ 42/48 AND S1 Easy ≥ 46/48; FALSIFIED iff CP2 ratio < 1.10; else INDETERMINATE. Report clears
+per stage (genuine checks), learned Bombs per stage, and — report only — lane A's M110 CONT-107 dev S3 Easy if committed
+by then (matched-budget drift reference; never a criterion)."* Budget (brief): CP2 ≤ 3.6M, hard stop 4.2M; M111 total
+≤ 8M unchanged.
+
+**Implementation (no change to criteria, models, seeds, children or queue):**
+- `m111_late_exposure.cp2_gate` (pure, tested in `test_cp2_gate_amendment_a`): returns the CP1 event id if it is an
+  unambiguous pass (unchanged path) **or** if an M111 CP1 measurement event is followed in the ledger by an
+  `experiment_plan` whose intervention starts with "M111 Amendment A" and that cites it (parent_ids or metrics.cites).
+  Every dev episode child and the CP2 runner entry check this gate.
+- CP2 per-job hard stop **1,400,000** (= 4.2M / 3; `CP2_JOB_HARD_STOP_A`, the runner refuses more), down from the
+  preregistered 1,450,000. Projection from CP1 / M106 CP2 frame means: per job ARM-L 16 × (S5 ≈ 5.4k + S6 ≈ 8.9k + S3 ≈
+  13.8k + S1N ≈ 12k + S1E ≈ 12k) ≈ 0.83M + ARM-B-89 16 × (3.2k + 6.2k + 14.7k) ≈ 0.39M ≈ 1.22M → ≈ 3.7M total.
+  Queue order unchanged (ARM-L S5, S6, S3, S1N, S1E, then ARM-B-89 S5, S6, S3); an episode cut by the hard stop makes
+  CP2 INCOMPLETE (no verdict), never a silent substitution.
+- Genuine-clear check (report): S1 / S3 clears as the val / dev child records them (`cleared` from M87's dev child, with
+  the M109 stage observer fail-closed); S5 / S6 clear = native clear before the 30k cap, reported per episode.
+- Report only: lane A's M110 CONT-107 dev S3 Easy, if committed when CP2 is computed.

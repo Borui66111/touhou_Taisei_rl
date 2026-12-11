@@ -60,6 +60,7 @@ sys.path.insert(0, str(HERE))
 TASK_ID, EXPERIMENT = 'M111', 'E41lateexposure2'
 PREREG_MARK = 'M111 preregistration'
 CP1_MARK = 'M111 CP1'
+AMEND_A_MARK = 'M111 Amendment A'   # supervisor Cycle 72 (brief 2026-12-12 rank 2): CP2 after the CP1 miss (G6 rule 3)
 LEDGER = HERE / 'trajectory' / 'events.jsonl'
 OUT_DIR = HERE / 'evidence' / 'm111_late_exposure_20261212'
 M106_SHA256 = '2e6ad936b57a602e35009a0909b329dcf4099f0a8b20a2f007bde04bdf6d785c'   # m106_learned_bomb.py @ 4a3a75ef
@@ -105,6 +106,8 @@ TRAIN_JOB = (HI - LO + 1) * PHASE_DECISIONS                                # 451
 VAL_ARM_WORST = sum(len(v[2]) * EP_WORST[v[3]] for v in VAL111.values())   # 720,420 per model
 JOB_HARD_STOP = 1_500_000          # window + training 652,288 + 2 x 28 validation episodes (realistic ~0.4M)
 CP2_JOB_HARD_STOP = 1_450_000      # 128 dev episodes (realistic ~1.1M); entries in queue order
+CP2_TOTAL_HARD_STOP_A = 4_200_000  # Amendment A: CP2 <= 3.6M, hard stop 4.2M (M111 total <= 8M unchanged)
+CP2_JOB_HARD_STOP_A = CP2_TOTAL_HARD_STOP_A // 3                           # 1,400,000 per lineage job
 CHECKS_HARD_STOP = 650_000
 BUDGET, TOTAL_HARD_STOP = 8_000_000, 9_600_000
 JOB_WALL_S = 4.75 * 3600         # chain launch cutoff (job timeout 330 min incl. setup)
@@ -222,12 +225,24 @@ def prereg_id():
 
 
 def cp2_gate(events):
-    """Gate for every dev episode: the M111 CP1 measurement event, if it records an unambiguous pass."""
-    for e in events:
+    """Gate for every dev episode (pure; tested): the M111 CP1 measurement event id if it records an unambiguous pass
+    (preregistered self-continue rule), or -- Amendment A, supervisor Cycle 72 -- an M111 CP1 measurement event (any
+    status) followed in the ledger by an experiment_plan event marked 'M111 Amendment A' that cites it (parent_ids or
+    metrics.cites); else None."""
+    cp1 = None
+    for i, e in enumerate(events):
         m = e.get('metrics') or {}
-        if e.get('kind') == 'measurement' and str(e.get('intervention', '')).startswith(CP1_MARK) and \
-                e.get('status') == 'succeeded' and m.get('cp1_unambiguous') is True:
-            return e['event_id']
+        if e.get('kind') == 'measurement' and str(e.get('intervention', '')).startswith(CP1_MARK):
+            if e.get('status') == 'succeeded' and m.get('cp1_unambiguous') is True:
+                return e['event_id']
+            if cp1 is None:
+                cp1 = (i, e['event_id'])
+    if cp1 is None:
+        return None
+    for e in events[cp1[0] + 1:]:
+        if e.get('kind') == 'experiment_plan' and str(e.get('intervention', '')).startswith(AMEND_A_MARK) and \
+                cp1[1] in list(e.get('parent_ids') or []) + list((e.get('metrics') or {}).get('cites', [])):
+            return cp1[1]
     return None
 
 
@@ -548,7 +563,7 @@ def cmd_val_episode(argv):
         mf, h = job_model(a.model, CP1_INDEX) if who == 'late' else ref_model(p)
     elif a.set == 'dev':
         if prereg_id() is None or cp2_gate_id() is None:
-            sys.exit('M111 dev episodes need the preregistration and an unambiguous CP1 pass in the ledger')
+            sys.exit('M111 dev episodes need the preregistration and an unambiguous CP1 pass or Amendment A in the ledger')
         if blk not in DEV111 or seed not in DEV_SEEDS or (who, blk) not in CP2_ENTRIES:
             sys.exit('M111 dev: the preregistered (model, block) entries on 42152-42167 only')
         stage, d, _, cap = DEV111[blk]
@@ -705,9 +720,9 @@ def cmd_runner_cp2(a):
     """Dev episodes in queue order on nproc slots; an episode that cannot reserve its worst case while nothing else
     runs is cut (recorded)."""
     if prereg_id() is None or cp2_gate_id() is None:
-        sys.exit('M111 CP2 needs the preregistration and an unambiguous CP1 pass in the ledger')
+        sys.exit('M111 CP2 needs the preregistration and an unambiguous CP1 pass or Amendment A in the ledger')
     hard = int(a.hard_stop)
-    if hard > CP2_JOB_HARD_STOP:
+    if hard > CP2_JOB_HARD_STOP_A:
         sys.exit('per-job hard stop above the preregistered CP2 line')
     m75 = bind().m75mod()
     p, out, t0 = int(a.parent), pathlib.Path(a.out_dir), time.time()
@@ -1164,7 +1179,7 @@ def main(argv=None):
         return cmd_val_episode(argv)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='mode', required=True)
-    for name, hs in (('m111-cp1', JOB_HARD_STOP), ('m111-cp2', CP2_JOB_HARD_STOP)):
+    for name, hs in (('m111-cp1', JOB_HARD_STOP), ('m111-cp2', CP2_JOB_HARD_STOP_A)):
         s = sub.add_parser(name)
         for k in ('library', 'resource-path', 'nothreads-shim', 'out-dir', 'work-dir', 'parent'):
             s.add_argument(f'--{k}', required=True)

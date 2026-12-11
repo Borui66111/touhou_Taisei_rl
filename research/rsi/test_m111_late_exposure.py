@@ -126,6 +126,24 @@ class Rules(unittest.TestCase):
         self.assertIsNone(m.cp2_gate([dict(ok, intervention='M109 CP1')]))
         self.assertIsNone(m.cp2_gate([dict(ok, kind='experiment_plan')]))
 
+    def test_cp2_gate_amendment_a(self):
+        cp1 = {'kind': 'measurement', 'intervention': 'M111 CP1 (lane B)', 'status': 'failed', 'event_id': 'T-1',
+               'metrics': {'cp1_pass': False, 'cp1_unambiguous': False}}
+
+        def amend(parents=('T-1',), kind='experiment_plan', mark='M111 Amendment A (supervisor Cycle 72)', cites=()):
+            return {'kind': kind, 'intervention': mark, 'event_id': 'T-2', 'parent_ids': list(parents),
+                    'metrics': {'cites': list(cites)}}
+        self.assertIsNone(m.cp2_gate([cp1]))
+        self.assertEqual(m.cp2_gate([cp1, amend()]), 'T-1')
+        self.assertEqual(m.cp2_gate([cp1, amend(parents=('T-0',), cites=('T-1',))]), 'T-1')
+        self.assertIsNone(m.cp2_gate([amend(), cp1]))                           # amendment must follow CP1
+        self.assertIsNone(m.cp2_gate([cp1, amend(parents=('T-0',))]))          # must cite the CP1 event
+        self.assertIsNone(m.cp2_gate([cp1, amend(kind='measurement')]))
+        self.assertIsNone(m.cp2_gate([cp1, amend(mark='M92 Amendment B')]))
+        self.assertIsNone(m.cp2_gate([dict(cp1, intervention='M109 CP1'), amend()]))
+        self.assertEqual((m.CP2_TOTAL_HARD_STOP_A, m.CP2_JOB_HARD_STOP_A), (4_200_000, 1_400_000))
+        self.assertLessEqual(m.CP2_JOB_HARD_STOP_A, m.CP2_JOB_HARD_STOP)
+
     def test_restore_inputs(self):
         self.assertEqual(m.restore_inputs(5, [1, 3]), [0, 1, 0, 1, 0])
         self.assertEqual(m.restore_inputs(3, []), [0, 0, 0])
