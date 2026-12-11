@@ -1,0 +1,195 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "decisions": 40186,
+ "errors": [],
+ "identity": {
+  "bomb_record": {
+   "bomb_active_alive_frames": 0,
+   "bomb_steps": [],
+   "bombs": [],
+   "confirmed": 0,
+   "decisions": 12924,
+   "forced_step": null,
+   "invulnerable_alive_frames": 150,
+   "life_losses": [
+    {
+     "bomb_active_before": 0,
+     "step": 11245,
+     "stock_before": 3
+    }
+   ],
+   "requests": [],
+   "rule": {
+    "fallback": true,
+    "h": 30,
+    "t_bomb": 10
+   },
+   "steps": 12924
+  },
+  "decisions": 12924,
+  "digest": 3553034842482160890,
+  "pass": true,
+  "reference": "fanout/results/m94-run-20261210/run-48500/final/s1h/m75_arm_of_48500/s30f/134000",
+  "report_identical": true,
+  "shield_identical": true,
+  "trace_identical": true
+ },
+ "models": {
+  "m75_arm_of_48500": {
+   "committed": "57a8e07ca2e37e7c1334eaa1d69f10e281cd64ce0a79b3e94ce0a5f44e507030",
+   "sha256": "57a8e07ca2e37e7c1334eaa1d69f10e281cd64ce0a79b3e94ce0a5f44e507030"
+  },
+  "m75_arm_of_48600": {
+   "committed": "ee5f5890f7673abdf85e128ca924e3fd247468622c8dc17e61af43212b2efb7b",
+   "sha256": "ee5f5890f7673abdf85e128ca924e3fd247468622c8dc17e61af43212b2efb7b"
+  },
+  "m75_arm_of_48700": {
+   "committed": "29329b3d486e7cccf810a2585b3f32b38b71dbffe6eef5a05b419b5ee55bebfb",
+   "sha256": "29329b3d486e7cccf810a2585b3f32b38b71dbffe6eef5a05b419b5ee55bebfb"
+  }
+ },
+ "models_ok": true,
+ "pass": true,
+ "pins": {
+  "m93_shield_sweep.py": "3e2b8383c7fe181eac410b2d10fa4d1bda43e3bbf2dfe2a1b6415e9430e24d56",
+  "m97_s3_clear_confirm.py": "dfb0df9710e2ee75e1844d8a3ac502134ab64fbae69d9b72e76c54eb4728f4cf",
+  "tti_shield_bomb.py": "c3c14a5b65377eda32ec18bdd0e3cb61cb44deb88661d5091b0548898b93ac1e"
+ },
+ "plumbing": {
+  "bomb_rule": {
+   "bomb_active_alive_frames": 598,
+   "bombs": [
+    {
+     "alive": [
+      true,
+      true
+     ],
+     "bomb_active": [
+      0,
+      1
+     ],
+     "bombs_after": 2,
+     "bombs_before": 3,
+     "bombs_used_delta": 1,
+     "forced": false,
+     "requested_skill": 1,
+     "step": 1208
+    },
+    {
+     "alive": [
+      true,
+      true
+     ],
+     "bomb_active": [
+      0,
+      1
+     ],
+     "bombs_after": 2,
+     "bombs_before": 3,
+     "bombs_used_delta": 1,
+     "forced": false,
+     "requested_skill": 1,
+     "step": 11694
+    }
+   ],
+   "cleared": true,
+   "deaths": 1,
+   "decisions": 13631,
+   "difficulty_values": [
+    3
+   ],
+   "fallbacks": 16,
+   "frames": 13631,
+   "genuine_if_cleared": [
+    true,
+    []
+   ],
+   "guard_rows": {
+    "inconsistent": 0,
+    "overrides": 348,
+    "pass": true,
+    "rows": 13631
+   },
+   "invulnerable_alive_frames": 748,
+   "observer_final_bombs_used": 2,
+   "observer_invulnerable_unexplained_alive_frames": 0,
+   "ok": true,
+   "report_bomb_attempts": 2,
+   "report_bomb_uses_confirmed": 2,
+   "report_bombs_used": 2,
+   "requests": [
+    [
+     1208,
+     3,
+     4
+    ],
+    [
+     11694,
+     3,
+     9
+    ]
+   ]
+  }
+ },
+ "plumbing_pass": true,
+ "plumbing_source": "plumbing/bomb/135090",
+ "replay": {
+  "arm": "bomb",
+  "bomb_json_sha256": "53f81436abf0eb523fcd5be0af5fd37ebec1924b598247e2336d32e432b4cb7b",
+  "bomb_steps": [
+   1208,
+   11694
+  ],
+  "bombs_used": 2,
+  "cand": "m75_arm_of_48500",
+  "committed_bombs_used": 2,
+  "committed_deaths": 1,
+  "committed_digest": "5556709482131908541",
+  "committed_frames": 13631,
+  "committed_won": true,
+  "deaths": 1,
+  "digest_equal": true,
+  "episode": "/home/claude/touhou_taisei_rl/research/rsi/evidence/m98_shield_bomb_20261211/checks/plumbing/bomb/135090",
+  "episode_json_sha256": "dd1d5f449c9e14fd86af84ffb1d273abb3aaa188f29419a8d921403dc11fe6a7",
+  "final_digest": "5556709482131908541",
+  "frames": 13631,
+  "pass": true,
+  "seed": 135090,
+  "steps": 13631,
+  "terminated": true,
+  "trace_rows": 13631,
+  "trace_sha256": "f7a3b9de66db2fb7bb8fb8e5ca95eacf2b9c30e972272bb3c749dccb76d463e0",
+  "wall_s": 11.9,
+  "won": true
+ },
+ "seed_scan": {
+  "blocks": {
+   "135000-135099": {
+    "block_value_hits": [],
+    "free": true,
+    "in_lane_a": true,
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "n_block_value_hits": 0,
+    "used_overlaps": []
+   },
+   "135500-135599": {
+    "block_value_hits": [],
+    "free": true,
+    "in_lane_a": true,
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "n_block_value_hits": 0,
+    "used_overlaps": []
+   }
+  },
+  "files_scanned": 21431,
+  "free": true,
+  "seed_integers_scanned": 47411
+ },
+ "source_sha256": {
+  "env.py": "dc3bd668d18d65a2dba0cc635cb3c35d9051a0ad8ed5e232ce8d8af1d8a579c7",
+  "taisei_ffi.py": "a62e82b85acb2b6596d847afd33f185c436e7b35b056d297e1a3bc87cfbf8bcc",
+  "torch_ppo.py": "53dc76077d592fda83f5cf7b29895c671e7ed5f6c3fb616f6b7384cda657409d"
+ }
+}
