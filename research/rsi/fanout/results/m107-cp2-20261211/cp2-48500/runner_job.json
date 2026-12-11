@@ -1,0 +1,31 @@
+{
+ "args": [
+  "m107-cp2",
+  "--parent",
+  "48500"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6975P-C"
+ },
+ "job_id": "m107-cp2-20261211",
+ "name": "cp2-48500",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "48769071003",
+  "GITHUB_SHA": "907c142122b6889462f013d7d6d24e02e386c875",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "2c299ae559376ba7b53731eb66cc1f82b88cf8cdf592a965cb84e1fe32471fd0",
+ "wall_s": 1197.6
+}
