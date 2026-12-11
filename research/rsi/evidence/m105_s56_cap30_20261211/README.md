@@ -90,3 +90,34 @@ alive before / after and the native `bombs_used` delta:
   30,015) ≤ 4,500,000. ≤ 4 h per job.
 - Environment: local library `c9eeafa3…` (build_rebuilt_sim.sh + shared SDL3 taisei-3.4.12; validate_rebuilt_sim
   PASS), torch 2.9.1+cu128 CPU, Python 3.13.18, Intel Xeon @ 2.30 GHz; runners use the pinned CI build, CPU recorded.
+
+## CP1 — Stage 5 **borderline (exactly 1/24) → STOP for supervisor review**; Stage 6 **FAIL (0/24) → M105-S6 INDETERMINATE (final)**
+`cp1.json` (`m105_s56_cap30.py collect --cp cp1`; `recompute` → cp1 S5 / S6 reproduced). Fan-out run **48751971502**
+(spec `m105-cp1-20261211` @ a2639253): cp1-48500 AMD EPYC 9V74 19.1 min, cp1-48600 Intel Xeon 6975P-C 15.4 min,
+cp1-48700 Intel Xeon Platinum 8573C 18.6 min; 96/96 episodes rc 0, nothing cut; **864,403 decisions**. Every episode
+file: cap 30000 and `value20` = 30k clear-as-cap value (checked); stage observer [stage] at reset and every step in all
+96 episodes; difficulty [1].
+
+| Easy, val × 3 lineages, 30k cap | BOMB genuine clears (48500/48600/48700) | BOMB 30k mean | BOMB deaths / confirmed Bombs | NONE (report) clears, 30k mean | BOMB / NONE |
+|---|---|---|---|---|---|
+| Stage 5, 126000–126007 | **1/24** (1/0/0) | 12,891.92 | 73 / 76 | 0/24, 1,886.29 | 6.83× |
+| Stage 6, 126100–126107 | **0/24** | 17,310.13 | 72 / 19 | 0/24, 3,643.96 | 4.75× |
+
+- **Stage 5:** the one clear is 48500 / **126002** at **17,673 frames** (2 deaths, 3 Bombs; native WON / stage_clear 1 /
+  stage_id 5) — i.e. also a clear under 20k. **No Stage 5 episode reached 20,000 frames** (latest death at k 18,249);
+  alive at the 30k cap 0. So on Stage 5 the cap was not what limited M104: the agent dies before the stage ends (median
+  death k 6,638; median last death 13,129; boss-active deaths at phase index 3 (16) and 5 (9) most often). Same result
+  as M104 CP1 (1/24) on fresh seeds. CP1 rule: **PASS but not unambiguous (exactly 1) → borderline → stop, no CP2,
+  wake the supervisor** (CP1-S5 measurement T-20261128-340, status review_required; no M105-S5 result event yet).
+- **Stage 6:** 0 clears; **7/24 BOMB episodes passed 20,000 frames, none alive at the 30k cap** (latest death at k
+  22,164); boss-active deaths mostly at phase index 8 (14) and 9 (10) = the final boss; median last death k 18,876.
+  At M104's 20k cap 5/24 were alive at the cap; with 10k more frames all of them died in the final boss. CP1 FAIL; BOMB
+  / NONE 4.75 ≥ 1.20 → not FALSIFIED → **M105-S6 INDETERMINATE (final)** (CP1-S6 T-20261128-341, result T-20261128-342).
+- **Bombs:** S5 76 rule Bomb steps, **76 confirmed** (70 alive + 6 inside the death-bomb window), 0 wasted, Bombs per
+  episode 0–5 (mean 3.17), 24 of 79 life losses with a fallback in the 30 decisions before; 58 of 79 life losses had
+  stock > 0 and no confirmed Bomb in the 30 steps before. S6 136 Bomb steps, **19 confirmed** (18 alive, 1 death-bomb),
+  **117 no-ops while the player was dead** (the M104 pattern), Bombs per episode 0–3 (mean 0.79); **73 of 73 life
+  losses had stock > 0 and no confirmed Bomb in the 30 steps before** — the fixed rule (fallback AND t ≤ 10) almost
+  never fires before a Stage 6 death.
+- NONE (report): S5 0/24 (max 5,940 frames), S6 0/24 (max 8,771 frames); 0 Bombs.
+- Decisions so far: step 0 76,034 + CP1 864,403 = **940,437** (≤ 4.0M).
