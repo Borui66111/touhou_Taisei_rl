@@ -35,3 +35,16 @@ M98 result T-20261128-318 = SUPPORTED → gate open.
 - 13/13 BOMB reported clears genuine (M97 observer checks, difficulty [4]); rule ≥ 2/24 → **PASS** (margin 11 counts)
   → CP2 dev in this session (G7 2a self-continue). Wasted Bombs 0; life losses with a fallback in the prior 30
   decisions 12 (BOMB) vs 46 (CONTROL); laser-proximate fatal share 0.00 vs 0.41. Reference: M95 COMBO S30 0/24.
+
+## CP2 + result — **H99 SUPPORTED** (`final.json`; `m99_lunatic_bomb.py recompute` → cp1 / final reproduced)
+Dev 42152–42167 Stage 1 Lunatic, BOMB only, 3 lineages (local 2 cores, 48/48 rc 0, nothing cut; 589,554 decisions).
+- **Dev genuine clears 31 / 48** (48500 **13**, 48600 **8**, 48700 **10**) ≥ 3 ✔; 31/31 reported clears genuine (M97
+  observer: WON, stage_clear, game_over 0, frames 12,592–14,773 < 20,000, practice 0, continues 0, stock config,
+  difficulty [4]); **lowest-seed dev clear 42152 / 48500 replayed open-loop digest-equal** (13,269 steps, 1 Bomb at
+  step 10,858, digest 1164490155083295296, deaths 0, won) ✔ → **SUPPORTED**.
+- Report: 20k mean 16,258.88; deaths 80 (22 / 29 / 29); native Bombs 84 (1.75 / episode), all confirmed, wasted 0;
+  life losses with a fallback in the prior 30 decisions 31 of 80; at stock 0: 1; laser-proximate fatal share 1/80;
+  unexplained-invulnerable frames 0 (all M99 episodes). Death steps per episode in `final.json` (`death_steps_bomb`).
+- **Decisions M99 1,162,450** (CP1 559,627 + CP2 589,554 + replay 13,269) ≤ 1.2M.
+- Scoreboard: "with skills: Bombs" row — first Stage 1 Lunatic clears (scripted test-time Bomb on the shield's
+  no-escape signal + learned policy + shield; M95 COMBO S30 without Bombs 0/24). Needs the auditor before it counts.
