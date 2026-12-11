@@ -45,3 +45,26 @@ genuine), ≥ 2 unambiguous → CP2, exactly 1 borderline → stop; CP2 dev 4215
 hard stop 590,000); SUPPORTED per stage iff dev ≥ 3/48 genuine AND the lowest-seed dev clear replays digest-equal;
 FALSIFIED per stage iff CP1 0/24 AND BOMB CP1 20k mean < 1.20 × NONE; else INDETERMINATE. Budget ≤ 3.0M, hard stop
 3.5M (step 0 used 64,780).
+
+## Preregistration (2026-12-11 ~18:35 SGT; lane B, supervisor Cycle 67, brief 2026-12-11-d rank 2 — M107 text = brief 2026-12-11-c verbatim)
+Fixed before any counted episode (ledger experiment_plan "M107 preregistration", parent = the M105-S5 result event of
+the same commit). Step 0 above (committed @ 165014e2) is unchanged; seed scan re-run right before this prereg:
+block 126200–126399 still free (29,809 files, 51,579 seed integers; `step0/seed_scan.json` refreshed). Pins:
+`pins.json` (m107 wrapper e1bb8f7d…, m103 d87ef01e…, m98 f40ef906…, m93 3e2b8383…, m97 dfb0df97…, tti_shield_bomb
+c3c14a5b…, m89 8235d43c…).
+- **Arms:** BOMB = COMBO (M75 index-107 per lineage 48500 / 48600 / 48700, sha-gated) + S30F + fixed M98 Bomb rule;
+  NONE (report only) = policy alone. Normal (difficulty 2), 20k cap, deterministic.
+- **CP1 per stage** (runners `m107-cp1-20261211`, one job per lineage, per-job hard stop 520,000; BOMB S2, BOMB S4,
+  then NONE, cut first): val S2 126200–126207, S4 126300–126307 × 3 lineages (BOMB 24 + NONE 24 per stage).
+  **Pass iff BOMB genuine clears ≥ 1/24** (and every reported BOMB clear genuine); **≥ 2 unambiguous → CP2** for that
+  stage; **exactly 1 borderline → stop, wake the supervisor**.
+- **CP2 per unambiguously passing stage** (runners `m107-cp2-20261211`, per-job hard stop 590,000; only after a
+  succeeded M107 CP1 measurement event with `cp2_stages`): dev 42152–42167, BOMB 48.
+- **SUPPORTED per stage iff dev ≥ 3/48 genuine AND the lowest-seed dev clear (ties: lowest lineage) replays
+  digest-equal. FALSIFIED per stage iff CP1 0/24 AND BOMB CP1 20k mean < 1.20 × NONE CP1 20k mean. Else
+  INDETERMINATE.** Results M107-S2, M107-S4.
+- Genuine = M98's reading of M97's checks (WON, stage_clear ≠ 0, game_over 0, frames < 20,000, practice 0,
+  continues 0, Bombs allowed for BOMB, difficulty values == [2]) AND stage observer values == [stage] AND M97 final
+  stage_id == stage.
+- **Budget ≤ 3.0M incl. step 0 (64,780), hard stop 3.5M** = checks 100,000 + CP1 3 × 520,000 + CP2 3 × 590,000 +
+  replays 2 × 25,000.
