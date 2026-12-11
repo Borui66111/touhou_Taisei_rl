@@ -1,0 +1,5 @@
+{"job_id": "m102-cp1-20261211", "entry": "research/rsi/m102_s3_normal_bomb.py", "timeout_minutes": 150, "label_procs": 1,
+ "note": "M102 CP1 (preregistration T-20261128-324): per lineage BOMB (S30F + fixed M98 Bomb rule, tti_shield_bomb.py pinned) then CONTROL (S30F, report) per seed, M75 index-107, Stage 3 Normal val 125600-125607, 20k cap, deterministic; per-job hard stop 330,000; CPU recorded",
+ "matrix": [{"name": "cp1-48500", "args": ["m102-cp1", "--parent", "48500"]},
+            {"name": "cp1-48600", "args": ["m102-cp1", "--parent", "48600"]},
+            {"name": "cp1-48700", "args": ["m102-cp1", "--parent", "48700"]}]}
