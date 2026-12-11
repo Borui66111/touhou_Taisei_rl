@@ -34,3 +34,28 @@ including the fatal step → share 0.50 ≥ 0.25 gate** (49/106 = 0.46 with a fa
   bombs_used equal).
 - Environment: local library 1e5d9206…dc49 (build_rebuilt_sim.sh + shared SDL3 taisei-3.4.12; validate_rebuilt_sim
   PASS), torch 2.9.1+cu128 CPU, Python 3.13.18.
+
+## Preregistration (ledger `experiment_plan` "M98 preregistration", committed before any counted episode)
+- **H98:** when the TTI shield finds no escape and a hit is imminent, firing a Bomb converts a large share of COMBO's
+  Stage 1 Hard deaths into survival, raising Hard clears — the first verified skill capability.
+- **Arms:** BOMB vs CONTROL (rule above), paired. **Seeds:** Stage 1 Hard (difficulty 3) **135000–135031** × 3 lineages
+  × 2 arms = 192 episodes, 20k cap, deterministic (argmax, no exploration noise). No dev, no sealed seed. Pipeline
+  135090 = plumbing only (not counted). M99's block 135500–135507 is reserved (scanned now; used only after M99's own
+  preregistration).
+- **Runners:** spec `m98-run-20261211`, one job per lineage, both arms per seed in the same job (same CPU), per-job hard
+  stop 1,125,000 decisions (if it cuts, the last pairs are missing → INCOMPLETE, reported as such).
+- **Genuine clear** (M97's observer + `m97.genuine_clear`, readings fixed): every M97 check except `difficulty_easy`
+  (replaced by difficulty values == [3] at reset and every step) and, for BOMB only, `no_bombs` → report cleared, native
+  final status WON, stage_clear ≠ 0, game_over 0, frames < 20,000, practice 0, continues 0, stock config.
+- **Single checkpoint = final (brief verbatim):** **SUPPORTED** iff BOMB genuine Hard clears ≥ CONTROL genuine clears
+  **+ 10** (of 96) AND BOMB 20k mean ≥ **1.10 ×** CONTROL AND every BOMB reported clear is genuine AND the lowest-seed BOMB
+  clear (ties: lowest lineage) replays digest-equal (fresh process, open loop: movement + Bomb steps; final digest,
+  frames, deaths, won, bombs_used equal). **FALSIFIED** iff clear gain ≤ **+2** OR BOMB 20k mean < **1.03 ×** CONTROL.
+  Else **INDETERMINATE**. value20 = 20,000 if cleared else alive frames. CONTROL must use 0 Bombs (fail closed).
+- **Report (no criterion):** clears / deaths per lineage per arm; Bombs per episode and per clear; wasted Bombs (life
+  loss within 60 frames after a confirmed Bomb); paired higher / lower / tie; S30F reference (M94 21/48); Bomb requests
+  vs fallback decisions; laser-proximate fatal share; mechanism: life losses with a fallback in the prior 30 decisions,
+  BOMB vs CONTROL (must fall); share of BOMB life losses at stock 0.
+- **Budget:** ≤ 3.0M expected (~2.5M), hard stop 3.5M = checks 0.1M (used 40,186) + runs 3 × 1,125,000 + replay 25k.
+- **Fallback (brief):** FALSIFIED → shield-foreseen deaths are not Bomb-preventable at this trigger; INDETERMINATE →
+  M99 still runs (report-only interest); M99 is skipped on FALSIFIED.
