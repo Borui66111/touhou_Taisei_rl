@@ -38,3 +38,11 @@ closed). No training, no tuning, no edit of a pinned file.
 - **Report:** clears / deaths per lineage, Bombs per episode, death steps, boss reached, clear frames, NONE numbers.
 - **Budget:** ≤ 3.0M expected, hard stop 3.5M = checks 0.1M (used 56,658) + CP1 3 × 520,000 + CP2 3 × 590,000 + replays
   2 × 25,000.
+
+## CP1 — **PASS, unambiguous for both stages** (`cp1.json`; fan-out run 48729638824: AMD EPYC 7763 / 9V45 / 9V45, 96/96 + 96/96 episodes rc 0, nothing cut; 1,158,507 decisions)
+| Easy, val × 3 lineages | BOMB genuine clears (48500/48600/48700) | BOMB 20k mean | BOMB deaths / Bombs | NONE (report) clears, mean, deaths |
+|---|---|---|---|---|
+| Stage 2, 135600–135607 | **24/24** (8/8/8) | 20,000.00 | 16 / 3 | 11/24, 14,339.67, 56 |
+| Stage 4, 135700–135707 | **20/24** (6/8/6) | 18,867.88 | 32 / 6 | 0/24, 7,285.92, 72 |
+- Every BOMB reported clear genuine (M97 checks + stage values == [stage] + final stage_id); clear frames S2 12,083–14,652,
+  S4 15,369–18,688; every BOMB episode reached the boss. → `cp2_stages` = [2, 4] → CP2 dev in this session.
