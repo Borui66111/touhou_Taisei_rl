@@ -68,3 +68,12 @@ c3c14a5b…, m89 8235d43c…).
   stage_id == stage.
 - **Budget ≤ 3.0M incl. step 0 (64,780), hard stop 3.5M** = checks 100,000 + CP1 3 × 520,000 + CP2 3 × 590,000 +
   replays 2 × 25,000.
+
+### Infra failure, CP1 attempt 1 (fan-out run 48762420493; no episode ran, 0 decisions)
+All three lineage jobs exited rc 1 after 0.1 s with `pinned file changed: ['m103_new_stages_bomb.py',
+'m107_s24_normal_bomb.py', 'm89_hard_probe.py', 'm98_shield_bomb.py']`: the prereg commit wrote `pins.json` with
+the full pin list above, but the pinned M98 driver reads `pins.json` in this OUT_DIR as ITS pin file and accepts only
+its own three keys (m93 / m97 / tti_shield_bomb). Fix (no code or criteria change): `pins.json` = exactly
+`m98.pins()` (identical to M103's pins.json; the full pin list stays in this README); the failed runner outputs were
+moved to `fanout/results/m107-cp1-20261211-attempt1-failed/`; the same spec is re-committed (attempt 2).
+`SHA256SUMS.prereg` still records the prereg-time pins.json (disclosed).
