@@ -46,3 +46,20 @@ closed). No training, no tuning, no edit of a pinned file.
 | Stage 4, 135700–135707 | **20/24** (6/8/6) | 18,867.88 | 32 / 6 | 0/24, 7,285.92, 72 |
 - Every BOMB reported clear genuine (M97 checks + stage values == [stage] + final stage_id); clear frames S2 12,083–14,652,
   S4 15,369–18,688; every BOMB episode reached the boss. → `cp2_stages` = [2, 4] → CP2 dev in this session.
+
+## CP2 + results — **M103-S2 SUPPORTED, M103-S4 SUPPORTED** (`final.json`; `recompute` → cp1 / final reproduced)
+Dev 42152–42167 Easy, BOMB only, 3 lineages; spec `m103-cp2-20261211` → fan-out run **48733649373** (AMD EPYC 9V74
+14.4 min / Intel 6975P-C 13.0 min / AMD EPYC 9V74 21.6 min); 96/96 rc 0, nothing cut; 1,413,794 decisions.
+| Easy, dev 42152–42167 × 3 | genuine clears (48500/48600/48700) | 20k mean | deaths | native Bombs |
+|---|---|---|---|---|
+| **Stage 2** | **47/48** (16/15/16) | 19,791.21 | 35 | 0 |
+| **Stage 4** | **38/48** (12/15/11) | 18,870.56 | 67 | 12 |
+- All reported clears genuine (M97 checks + stage values == [stage] + final stage_id); clear frames S2 11,991–14,741,
+  S4 14,824–18,311; every episode reached the boss; unexplained-invulnerable frames 0 in all M103 episodes.
+- **Replays (lowest-seed dev clear, open loop, fresh process): S2 42152 / 48500 digest-equal** (13,229 steps, deaths 1,
+  won); **S4 42152 / 48600 digest-equal** (16,797 steps, deaths 0, won). Disclosed: both replayed clears used 0 Bombs
+  (the Bomb replay path was verified with Bombs in M98 / M99 checks and replays).
+- → **SUPPORTED for both stages** (≥ 3/48 + replay). First Stage 2 and Stage 4 capabilities (Easy) — stages never used
+  in training. Note for interpretation: Stage 2 dev used 0 Bombs and the policy alone (NONE) cleared Stage 2 val 11/24,
+  so the Stage 2 capability is mostly policy + shield; Stage 4 NONE val 0/24.
+- **Decisions M103 2,658,985** (step 0 56,658 + CP1 1,158,507 + CP2 1,413,794 + replays 30,026) ≤ 3.0M.
