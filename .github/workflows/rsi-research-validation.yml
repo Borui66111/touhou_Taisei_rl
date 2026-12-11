@@ -368,6 +368,9 @@ on:
       - "research/rsi/m105_s56_cap30.py"
       - "research/rsi/test_m105_s56_cap30.py"
       - "research/rsi/evidence/m105_s56_cap30_20261211/**"
+      - "research/rsi/m107_s24_normal_bomb.py"
+      - "research/rsi/test_m107_s24_normal_bomb.py"
+      - "research/rsi/evidence/m107_s24_normal_bomb_20261211/**"
       - "research/rsi/m106_learned_bomb.py"
       - "research/rsi/test_m106_learned_bomb.py"
       - "research/rsi/evidence/m106_learned_bomb_20261211/**"
@@ -527,6 +530,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m102_s3_normal_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m104_s56_easy_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m105_s56_cap30.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m107_s24_normal_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m106_learned_bomb.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
@@ -606,6 +610,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m102_s3_normal_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m104_s56_easy_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m105_s56_cap30.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m107_s24_normal_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m106_learned_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m79_laser_tti_v13.py' -v
       - name: Diagnose pinned source access without running native Taisei

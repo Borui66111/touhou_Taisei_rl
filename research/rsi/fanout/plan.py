@@ -49,6 +49,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m103_new_stages_bomb.py'}                     
 ALLOWED_MODES |= {'m103-cp1', 'm103-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m105_s56_cap30.py'}                          # m105: M105 S5 + S6 Easy 30k cap (lane B)
 ALLOWED_MODES |= {'m105-cp1', 'm105-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m107_s24_normal_bomb.py'}                    # m107: M107 S2 + S4 Normal probe (lane B)
+ALLOWED_MODES |= {'m107-cp1', 'm107-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m106_learned_bomb.py'}                       # m106: M106 learned Bomb CP1 / CP2 (lane A)
 ALLOWED_MODES |= {'m106-cp1', 'm106-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
