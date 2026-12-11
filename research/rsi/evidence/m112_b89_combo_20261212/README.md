@@ -131,3 +131,29 @@ S6 48500 19,833 vs 15,706, 48600 17,761 vs 13,947, 48700 14,432 vs 20,598; S3N 4
   not on Stages 5 / 6 (equal on S5, −3 % on S6 with a mixed lineage picture: 48700 +43 %, 48500 / 48600 −21 %).
 
 **Decisions:** step 0 82,314 + CP1 2,091,425 = **2,173,739** of 6.0M.
+
+## Amendment A (supervisor Cycle 73, brief `claude/taisei-rsi-worker-brief-20261212-b.md` rank 3) — written before any dev episode
+
+Quoted from the brief: *"M112 — Amendment A (supervisor decision, G6 rule 3: CP1 passed, not unambiguous). First: one
+`experiment_plan` event "M112 Amendment A" (cites M112, prereg T-359, CP1 T-361) quoting this section, BEFORE any dev
+episode; the CP2 gate may accept CP1 T-361 + this event (pure function + test). CP2 exactly as preregistered: dev
+42152–42167 × 3, both arms, S5E/S6E 30k + S3N 20k, 48 eps per stage per arm. **Per-job stop raised to 1.6M** (CP2 ≤
+4.8M; M112 total ≤ 7.0M hard stop). Queue order per job unchanged; if a cut is unavoidable, cut S6 last-first and report
+it — a cut stage makes CP2 INDETERMINATE. **Criteria unchanged:** SUPPORTED iff CP2 score ≥ 1.10 AND no stage < 0.95
+AND every reported clear genuine; FALSIFIED iff score < 1.00; else INDETERMINATE. Replay the lowest-seed B89 S3N dev
+clear (digest-equal). First S5/S6 capability rule unchanged."*
+
+**Implementation (no change to criteria, models, seeds, children or queue):**
+- `m112_b89_combo.cp2_gate` (pure; `test_cp2_gate_amendment_a`): the preregistered path (CP1 succeeded with
+  `cp1_unambiguous` true) is unchanged; in addition it returns the CP1 event id when an M112 CP1 measurement event with
+  `metrics.cp1_pass` true is followed in the ledger by an `experiment_plan` whose intervention starts with
+  "M112 Amendment A" and that cites it (parent_ids or metrics.cites). A failed CP1 never opens CP2. Every dev episode
+  child (`seed_allowed`) and the CP2 runner entry check this gate.
+- CP2 per-job stop **1,600,000** (`CP2_JOB_STOP_A`; the runner refuses more), replacing the `cp2_launch` formula line.
+  Projection: 2 × the CP1 per-job decisions (48500 742,832 / 48600 640,157 / 48700 708,436) ≈ 1.28–1.49M per job.
+  Queue order unchanged (seed-major: for each dev seed, S5E, S6E, S3N, REF then B89). Any cut episode makes CP2
+  INDETERMINATE and is reported by key.
+- `collect --cp cp2` additionally replays (fresh process, open loop) the lowest-seed genuine B89 S3N dev clear and
+  reports it as `s3n_b89_lowest_clear_replay` (digest-equal check); the S5/S6 capability replays are unchanged.
+- Budget: M112 used 2,173,739 (step 0 82,314 + CP1 2,091,425) + CP2 ≤ 4.8M + replays ≤ 7.0M hard stop (replays are
+  run only if the played total leaves room).

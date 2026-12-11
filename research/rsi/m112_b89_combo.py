@@ -81,6 +81,7 @@ M93_SHA = '3e2b8383c7fe181eac410b2d10fa4d1bda43e3bbf2dfe2a1b6415e9430e24d56'
 M104_SHA = '3dac73515c14c7ea32edb440b00aad9be39491b156e14fd753118b4a8803392f'
 M105_SHA = 'acf74bbcd680c5b75893d0452ff74aa121655d7f65c1f47bae1934532e374333'
 TASK_ID, PREREG_MARK, CP1_MARK = 'M112', 'M112 preregistration', 'M112 CP1'
+AMEND_A_MARK = 'M112 Amendment A'   # supervisor Cycle 73 (brief 2026-12-12-b rank 3): CP2 after a non-unambiguous CP1 pass
 LEDGER = HERE / 'trajectory' / 'events.jsonl'
 OUT_DIR = HERE / 'evidence' / 'm112_b89_combo_20261212'
 RESULTS = HERE / 'fanout' / 'results'
@@ -123,6 +124,7 @@ CP2_JOB_WORST = 2 * sum(len(DEV_SEEDS) * EP_WORST[v[2]] for v in STAGES.values()
 REPLAY_RESERVE = 2 * (CAP30 + EP_SLACK)
 BUDGET, TOTAL_HARD_STOP = 6_000_000, 7_000_000
 CP2_PROJECTION_MARGIN = Fraction(110, 100)
+CP2_JOB_STOP_A = 1_600_000          # Amendment A: per-job stop 1.6M (CP2 <= 4.8M; M112 total hard stop 7.0M unchanged)
 JOBS = {'cp1': 'm112-cp1-20261212', 'cp2': 'm112-cp2-20261212'}
 ME = [sys.executable, str(pathlib.Path(__file__).resolve())]
 # criteria (brief 2026-12-12, verbatim)
@@ -251,12 +253,24 @@ def prereg_id(events=None):
 
 
 def cp2_gate(events):
-    """The M112 CP1 measurement event id if it records an unambiguous pass (status succeeded); else None."""
-    for e in events:
+    """The M112 CP1 measurement event id if it records an unambiguous pass (status succeeded) -- the preregistered
+    self-continue rule -- or (Amendment A, supervisor Cycle 73) an M112 CP1 measurement event recording a pass
+    (metrics.cp1_pass true) followed in the ledger by an experiment_plan whose intervention starts with
+    'M112 Amendment A' and that cites it (parent_ids or metrics.cites); else None."""
+    cp1 = None
+    for i, e in enumerate(events):
         m = e.get('metrics') or {}
-        if e.get('kind') == 'measurement' and str(e.get('intervention', '')).startswith(CP1_MARK) and \
-                e.get('status') == 'succeeded' and m.get('cp1_unambiguous') is True:
-            return e['event_id']
+        if e.get('kind') == 'measurement' and str(e.get('intervention', '')).startswith(CP1_MARK):
+            if e.get('status') == 'succeeded' and m.get('cp1_unambiguous') is True:
+                return e['event_id']
+            if cp1 is None and m.get('cp1_pass') is True:
+                cp1 = (i, e['event_id'])
+    if cp1 is None:
+        return None
+    for e in events[cp1[0] + 1:]:
+        if e.get('kind') == 'experiment_plan' and str(e.get('intervention', '')).startswith(AMEND_A_MARK) and \
+                cp1[1] in list(e.get('parent_ids') or []) + list((e.get('metrics') or {}).get('cites') or []):
+            return cp1[1]
     return None
 
 
@@ -502,11 +516,11 @@ def cmd_runner(a, cp):
     if prereg_id() is None:
         sys.exit('M112 needs its preregistration in the ledger')
     if cp == 'cp2' and cp2_gate(_events()) is None:
-        sys.exit('M112 CP2 needs an unambiguous CP1 pass measurement event')
+        sys.exit('M112 CP2 needs an unambiguous CP1 pass measurement event or Amendment A')
     p = int(a.parent)
     if p not in PARENTS:
         sys.exit('unknown lineage')
-    line = CP1_JOB_STOP if cp == 'cp1' else CP2_JOB_WORST
+    line = CP1_JOB_STOP if cp == 'cp1' else CP2_JOB_STOP_A
     if int(a.hard_stop) > line:
         sys.exit('per-job hard stop above the line')
     out = pathlib.Path(a.out_dir) / cp
@@ -643,6 +657,13 @@ def compute(out_dir, cp):
             rok[k] = bool(rj and rj.get('pass') and low is not None
                           and [int(rj['seed']), lineage_of(rj['cand'])] == low and who_of(rj['cand']) == w)
         out['capability'] = {'genuine_dev_clears': gb, 'replay_ok': rok, 'claim': capability(gb, rok)}
+        rp = pathlib.Path(out_dir) / f'replay_{B89}_s3n' / 'replay.json'     # Amendment A: lowest-seed B89 S3N clear
+        rj, low = (json.loads(rp.read_text()) if rp.exists() else None), rep['s3n'][B89]['lowest_clear']
+        out['s3n_b89_lowest_clear_replay'] = {
+            'lowest_clear': low, 'replayed': rj is not None,
+            'ok': bool(rj and rj.get('pass') and low is not None and [int(rj['seed']), lineage_of(rj['cand'])] == low
+                       and who_of(rj['cand']) == B89),
+            'digest_equal': None if rj is None else rj.get('digest_equal'), 'steps': None if rj is None else rj['steps']}
     b = pathlib.Path(out_dir) / cp / 'budget.json'
     out['decisions'] = sum(json.loads(b.read_text())['charged'].values()) if b.exists() else None
     return out
@@ -677,21 +698,21 @@ def cmd_collect(a):
     if a.cp == 'cp2':
         r0 = compute(a.out_dir, 'cp2')
         if 'report' in r0:
-            for g in ('s5e', 's6e'):
-                for w in WHO:
-                    rp = r0['report'][g][w]
-                    low = rp['lowest_clear']
-                    rd = pathlib.Path(a.out_dir) / f'replay_{w}_{g}'
-                    if low is None or rp['genuine_clears'] < CAPABILITY_MIN or (rd / 'replay.json').exists():
-                        continue
-                    pre = out / g / cand(low[1], w) / BOMB / str(low[0])
-                    rd.mkdir(parents=True, exist_ok=True)
-                    rc, _ = m93._run(ME + ['replay', '--library', a.library, '--resource-path', a.resource_path,
-                                           '--episode-prefix', str(pre), '--out-prefix', str(rd / 'replay')],
-                                     str(rd / 'replay.log'))
-                    if rc != 0:
-                        sys.exit(f'replay child rc {rc}')
-                    (rd / 'replay.log').unlink(missing_ok=True)
+            for g, w in [(g, w) for g in ('s5e', 's6e') for w in WHO] + [('s3n', B89)]:
+                rp = r0['report'][g][w]
+                low = rp['lowest_clear']
+                rd = pathlib.Path(a.out_dir) / f'replay_{w}_{g}'
+                need = 1 if g == 's3n' else CAPABILITY_MIN   # Amendment A: lowest-seed B89 S3N dev clear
+                if low is None or rp['genuine_clears'] < need or (rd / 'replay.json').exists():
+                    continue
+                pre = out / g / cand(low[1], w) / BOMB / str(low[0])
+                rd.mkdir(parents=True, exist_ok=True)
+                rc, _ = m93._run(ME + ['replay', '--library', a.library, '--resource-path', a.resource_path,
+                                       '--episode-prefix', str(pre), '--out-prefix', str(rd / 'replay')],
+                                 str(rd / 'replay.log'))
+                if rc != 0:
+                    sys.exit(f'replay child rc {rc}')
+                (rd / 'replay.log').unlink(missing_ok=True)
         for rp in pathlib.Path(a.out_dir).glob('replay_*/replay.json'):
             rdec += json.loads(rp.read_text())['steps']
     res = compute(a.out_dir, a.cp)
@@ -820,7 +841,7 @@ def main(argv=None):
     s = sub.add_parser('replay')
     for k in ('library', 'resource-path', 'episode-prefix', 'out-prefix'):
         s.add_argument(f'--{k}', required=True)
-    for name, stop in (('m112-cp1', CP1_JOB_STOP), ('m112-cp2', CP2_JOB_WORST)):
+    for name, stop in (('m112-cp1', CP1_JOB_STOP), ('m112-cp2', CP2_JOB_STOP_A)):
         s = sub.add_parser(name)
         for k in ('library', 'resource-path', 'nothreads-shim', 'out-dir', 'work-dir', 'parent'):
             s.add_argument(f'--{k}', required=True)
