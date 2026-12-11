@@ -23,3 +23,15 @@ rebound (task, out dir, Stage 1, difficulty 4, seeds, seed gate). No training, n
 - **Report:** Bombs per episode (native bombs_used), death times (step of each life loss), clears / deaths per lineage;
   CONTROL CP1 numbers; reference M95 COMBO S30 Lunatic 0/24, 20k mean 9,698.79.
 - **Budget:** ≤ 1.2M expected, hard stop 1.5M = CP1 700,000 + CP2 750,000 + replay 25,000.
+
+## CP1 — **PASS** (unambiguous; `cp1.json`; local 2 cores, 48/48 episodes rc 0, nothing cut; 559,627 decisions)
+M98 result T-20261128-318 = SUPPORTED → gate open.
+| Stage 1 Lunatic, 135500–135507 × 3 | BOMB | CONTROL S30F (report only) |
+|---|---|---|
+| genuine clears / 24 (48500 / 48600 / 48700) | **13** (7 / 3 / 3) | 1 (0 / 1 / 0) |
+| 20k mean | 15,420.79 | 11,180.08 |
+| deaths | 45 | 71 |
+| native Bombs (per episode) | 37 (1.54) | 0 |
+- 13/13 BOMB reported clears genuine (M97 observer checks, difficulty [4]); rule ≥ 2/24 → **PASS** (margin 11 counts)
+  → CP2 dev in this session (G7 2a self-continue). Wasted Bombs 0; life losses with a fallback in the prior 30
+  decisions 12 (BOMB) vs 46 (CONTROL); laser-proximate fatal share 0.00 vs 0.41. Reference: M95 COMBO S30 0/24.
