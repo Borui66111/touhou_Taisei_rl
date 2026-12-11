@@ -1,0 +1,46 @@
+{
+ "family": {
+  "A": "policy-chosen TTI <= T",
+  "B": "played TTI <= T",
+  "C": "min-valid TTI <= T"
+ },
+ "T": [
+  2,
+  4,
+  6,
+  8,
+  10
+ ],
+ "window": 30,
+ "rate_max_per_1000": 2.0,
+ "coverage_basis": [
+  "m105_s56_cap30_20261211/cp1/s5e/m75_arm_of_48500/bomb/126000",
+  "m105_s56_cap30_20261211/cp1/s5e/m75_arm_of_48500/bomb/126001",
+  "m105_s56_cap30_20261211/cp1/s5e/m75_arm_of_48500/bomb/126002",
+  "m105_s56_cap30_20261211/cp1/s5e/m75_arm_of_48500/bomb/126003",
+  "m105_s56_cap30_20261211/cp1/s5e/m75_arm_of_48500/bomb/126004",
+  "m105_s56_cap30_20261211/cp1/s5e/m75_arm_of_48500/bomb/126005",
+  "m105_s56_cap30_20261211/cp1/s5e/m75_arm_of_48500/bomb/126006",
+  "m105_s56_cap30_20261211/cp1/s5e/m75_arm_of_48500/bomb/126007",
+  "m105_s56_cap30_20261211/cp1/s6e/m75_arm_of_48500/bomb/126100",
+  "m105_s56_cap30_20261211/cp1/s6e/m75_arm_of_48500/bomb/126101",
+  "m105_s56_cap30_20261211/cp1/s6e/m75_arm_of_48500/bomb/126102",
+  "m105_s56_cap30_20261211/cp1/s6e/m75_arm_of_48500/bomb/126103",
+  "m105_s56_cap30_20261211/cp1/s6e/m75_arm_of_48500/bomb/126104",
+  "m105_s56_cap30_20261211/cp1/s6e/m75_arm_of_48500/bomb/126105",
+  "m105_s56_cap30_20261211/cp1/s6e/m75_arm_of_48500/bomb/126106",
+  "m105_s56_cap30_20261211/cp1/s6e/m75_arm_of_48500/bomb/126107"
+ ],
+ "rate_basis": [
+  "m100_s3_bomb_20261211/final/s3e/m75_arm_of_48500/bomb/125000",
+  "m100_s3_bomb_20261211/final/s3e/m75_arm_of_48500/bomb/125001",
+  "m100_s3_bomb_20261211/final/s3e/m75_arm_of_48500/bomb/125002",
+  "m100_s3_bomb_20261211/final/s3e/m75_arm_of_48500/bomb/125003",
+  "m100_s3_bomb_20261211/final/s3e/m75_arm_of_48500/bomb/125004",
+  "m100_s3_bomb_20261211/final/s3e/m75_arm_of_48500/bomb/125005",
+  "m100_s3_bomb_20261211/final/s3e/m75_arm_of_48500/bomb/125006",
+  "m100_s3_bomb_20261211/final/s3e/m75_arm_of_48500/bomb/125007"
+ ],
+ "declared_utc": "2026-12-11T10:22:19Z",
+ "text": "M108 step 0 (lane B): choose ONE extra Bomb trigger on SPENT logs only (selection, no counted episode).\n\nBrief claude/taisei-rsi-worker-brief-20261211-d.md task M108 (\"Bomb-rule coverage v2\"). This file is written and\ncommitted with its declaration BEFORE any member of the family was computed (the selection table is its output).\n\nPre-declared family (all computed from the S30F shield's existing read-only TTI = tti_shield.predicted_first_hit of\nthe policy's TSKILL3 v1 observation; t in 1..59 or None = no hit predicted within 60 frames), T in {2, 4, 6, 8, 10}:\n  A(T)  policy-chosen TTI <= T   -- the policy's own pick a* (before the shield) is predicted hit within T frames\n        (logged: shield row col 3 = t_chosen);\n  B(T)  played TTI <= T          -- the action actually played after the shield's pick is predicted hit within T\n        (logged: row col 4 = t_new if the shield overrode / fell back, else col 3);\n  C(T)  min-valid TTI <= T       -- min over the valid (wall-masked) movement actions of the predicted first hit <= T\n        (NOT logged: recomputed by open-loop re-simulation of spent episodes, see SUBSAMPLE; every recomputed\n        t_chosen / t_new must equal the logged row, else fail closed).\nA member \"fires\" at a decision iff the player is alive at that decision (trace col 3 = pre-alive) and its condition\nholds (stock / Bomb-active gates are not applied here; they only lower firing counts).\nMetrics per member:\n  coverage = share of life losses (trace pre-alive 1 -> post-alive 0) with stock_before > 0 (bomb.json life_losses)\n             at which the member fires on >= 1 decision among the 30 decisions before the fatal step (k-30 .. k-1),\n             on the Stage 5 / Stage 6 Easy BOMB logs;\n  rate     = firings per 1,000 alive decisions on the M100 Stage 3 Easy BOMB logs.\nSelection basis (common to all members, because C needs re-simulation, <= 0.5M decisions):\n  SUBSAMPLE = coverage on M105 CP1 S5 + S6 BOMB, lineage 48500 (16 episodes, seeds 126000-126007 / 126100-126107);\n              rate on M100 final S3 Easy BOMB, lineage 48500, the 8 lowest seeds (125000-125007).\nRule: eligible iff rate <= 2.0; choose the eligible member with the highest coverage; ties -> lower rate -> family\norder A, B, C -> smaller T. No eligible member -> M108 stops: FALSIFIED at step 0 (risk signal not separable).\nReport only (not used for the choice): A and B on ALL spent logs (M104 + M105 S5/S6 BOMB, all 3 lineages; M100 S3\nBOMB, all 96 episodes); the union with the M98 rule (fallback AND t_new <= 10).\nModes: declare | replay-tti (one episode per process) | run-subsample | select\n"
+}
