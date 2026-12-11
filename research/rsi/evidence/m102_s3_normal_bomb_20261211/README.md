@@ -1,0 +1,59 @@
+# M102 — Stage 3 Normal with the fixed M98 Bomb rule (lane B, no training, no tuning)
+
+Brief `claude/taisei-rsi-worker-brief-20261211-b.md`, task M102 (rank 1, lane B). Dispatched by the supervisor
+(Cycle 64, 2026-12-11 ~14:25 SGT). Driver `research/rsi/m102_s3_normal_bomb.py`, tests
+`research/rsi/test_m102_s3_normal_bomb.py`.
+
+**H102:** the Bomb rule turns M101's Stage 3 Normal mid-boss deaths into the first Stage 3 Normal clears.
+
+## Code (no new episode code, no copy of the rule)
+- **Bomb rule** = `research/rsi/tti_shield_bomb.py`, **pinned by sha256 `c3c14a5b…`** (not edited).
+- **Driver** = `research/rsi/m98_shield_bomb.py`, **pinned by sha256 `f40ef906…`**; its episode child, replay child,
+  `load_episodes` / `arm_report` / `genuine` / `lowest_clear` run unchanged. `m102_s3_normal_bomb.py` rebinds module
+  constants only (task, prereg mark, out dir, child path, Stage 3 / **Normal (2)** / group `s3n`, seeds, pipeline seed,
+  identity episode, checkpoint dir) plus the seed gate and seed scan (lane-B block and rule) — the M99 / M100 binding
+  pattern. `m100_s3_bomb.py` (`648205c6…`) is pinned as the reference binding. Through it: M93's pinned episode child
+  (`3e2b8383…`; deterministic argmax, wall mask on, TSKILL3 v1, M56 difficulty observer fail closed), M97's read-only
+  observer + `genuine_clear` (`dfb0df97…`), `tti_shield_bomb.make_bomb_env` and `BombGuard(M93 ExtGuard(h 30,
+  fallback on))`. `pins.json` = M93 / M97 / tti_shield_bomb shas (checked in every child).
+- **Arms:** base COMBO = M75 index-107 per lineage 48500 / 48600 / 48700 (sha-gated) + S30F.
+  **BOMB** = Bomb iff shield reason `fallback` AND the fallback action's predicted first hit t ≤ 10 AND stock > 0 AND
+  no Bomb active (movement = the fallback action). **CONTROL** = S30F unchanged (0 Bombs, fail closed; report-only).
+- Stage 3, Normal (2), Reimu A, deterministic, 20k cap; value20 = 20,000 if cleared else alive frames (QA-15).
+- **Genuine clear** = `m98.genuine` (M97's checks: report cleared, native final status WON, stage_clear ≠ 0,
+  game_over 0, frames < 20,000, practice 0, continues 0, stock config; difficulty values == [2] at reset and every
+  step; `no_bombs` waived for the BOMB arm only).
+
+## Step 0 (before the preregistration; `step0/step0.json`) — PASS, 38,155 decisions (local 2 cores)
+- Pins OK; models 3/3 = M75 `SHA256SUMS`.
+- **Seed scan** 125600–125699: free (49,415 seed-keyed integers in evidence + fan-out results; ledger seed keys and
+  raw 6-digit ledger text: no hit; no overlap with used ranges incl. M100's 125000–125099 and M101's 125500–125599);
+  lane B.
+- **Identity:** M100's committed BOMB Stage 3 Easy episode 48700 / 125001 (Intel runner; one rule Bomb at step
+  9,424; cleared) re-simulated through this binding with Stage 3 Easy constants → report, trace, shield rows and Bomb
+  record identical (17,659 decisions, digest 296558406059466898).
+- **Pipeline 125690** (not counted; BOMB, Normal, lineage 48500): difficulty **[2]** at reset and every step (M56
+  observer; M97 observer final difficulty 2); 17 fallbacks, 1 with t ≤ 10 → 1 rule request at step 2,653 → **1 Bomb
+  confirmed natively** (stock 3 → 2, bomb_active 0 → 1, bombs_used 1 in report and observer, 299 Bomb-active alive
+  frames, 0 unexplained invulnerable frames); game over at 10,248 frames (3 deaths); guard rows consistent;
+  **open-loop replay digest-equal** (fresh process; digest 11075468355127630258, frames / deaths / Bombs equal).
+
+## Preregistration (criteria verbatim from the brief; fixed before any counted episode)
+- **Seeds (lane B):** CP1 val **125600–125607** × 3 lineages; pipeline 125690 (step 0 only); CP2 dev
+  **42152–42167** × 3 lineages, BOMB only. No sealed seed.
+- **CP1** (runners, spec `m102-cp1-20261211`, one job per lineage; per seed BOMB then CONTROL; 48 episodes):
+  **PASS iff BOMB ≥ 1/24 genuine clears.** ≥ 2/24 = unambiguous → self-continue into CP2; exactly 1/24 = borderline →
+  stop and wake the supervisor.
+- **CP2** (dev 42152–42167 Stage 3 Normal, BOMB only, 48 episodes; the child refuses dev seeds unless a succeeded
+  CP1 measurement event with `cp1_pass` and `cp1_unambiguous` true is on the ledger): **SUPPORTED iff dev ≥ 3/48
+  genuine clears AND the lowest-seed dev clear (ties: lowest lineage) replays digest-equal** (fresh process, open
+  loop: movement + Bomb steps; digest, frames, deaths, won, bombs_used equal).
+- **FALSIFIED iff CP1 0/24 AND BOMB CP1 20k mean < 1.05 × CONTROL CP1 20k mean.** Else INDETERMINATE.
+- **Report:** clears / deaths per lineage, Bombs per episode, death times k and boss phase (M56 boss row at each
+  life loss), M101 comparison (M101 CP1 COMBO S30 no Bombs 0/24, mean 6,013.58; NONE 4,248.00).
+- **Budget:** ≤ 2.0M expected (~1.2M), hard stop 2.5M: step 0 ≤ 80,000 (used 38,155); CP1 3 jobs × 330,000
+  (16 × 20,015 = 320,240 worst); CP2 3 jobs × 330,000, launched only if decisions so far + 3 × 330,000 + 25,000
+  (replay) ≤ 2,500,000; replay ≤ 25,000.
+- Environment: local library `332d836a…` (build_rebuilt_sim.sh + shared SDL3 taisei-3.4.12; validate_rebuilt_sim
+  PASS), torch 2.9.1+cu128 CPU, Python 3.13, Intel Xeon @ 2.30 GHz; runners use the pinned CI build, CPU recorded per
+  job.
