@@ -1,0 +1,5 @@
+{"job_id": "m109-cp1-20261211", "entry": "research/rsi/m109_stage_exposure.py", "timeout_minutes": 330, "label_procs": 1,
+ "note": "M109 CP1 ARM side (preregistration in the ledger): per lineage, from M87 ARM's committed index-71 chain state (window 64-71 replayed digest-checked), one chain 72-89 on M106's CONTROL stack (S30F rollouts, skill forced NONE) with the stage schedule j mod 4: S5 Easy, S1 Normal, S6 Easy, S3 Easy (S5/S6 training cap 10k); index-80 model validated learned-only (forced NONE): S5 Easy 127800-127807 / S6 Easy 127850-127857 (30k), S3 Easy 127900-127907 / S1 Easy 127950-127953 (20k); index-89 model saved for CP2 (dev only after an unambiguous CP1 pass); rollout blocks 127000-127199 / 127200-127399 / 127400-127599; per-job hard stop 1,300,000; CPU recorded",
+ "matrix": [{"name": "cp1-48500", "args": ["m109-cp1", "--parent", "48500"]},
+            {"name": "cp1-48600", "args": ["m109-cp1", "--parent", "48600"]},
+            {"name": "cp1-48700", "args": ["m109-cp1", "--parent", "48700"]}]}
