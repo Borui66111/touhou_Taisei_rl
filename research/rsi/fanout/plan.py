@@ -59,6 +59,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m111_late_exposure.py'}                     # 
 ALLOWED_MODES |= {'m111-cp1', 'm111-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m112_b89_combo.py'}                         # m112: M112 ARM-B-89 as BOMB-stack base (lane B)
 ALLOWED_MODES |= {'m112-cp1', 'm112-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m110_hn_bomb.py'}                          # m110: M110 learned Bomb on Hard/Normal + scale CP1 / CP2 (lane A)
+ALLOWED_MODES |= {'m110-cp1', 'm110-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
