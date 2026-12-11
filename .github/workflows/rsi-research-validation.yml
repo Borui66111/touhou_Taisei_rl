@@ -350,6 +350,9 @@ on:
       - "research/rsi/m99_lunatic_bomb.py"
       - "research/rsi/test_m99_lunatic_bomb.py"
       - "research/rsi/evidence/m99_lunatic_bomb_20261211/**"
+      - "research/rsi/m103_new_stages_bomb.py"
+      - "research/rsi/test_m103_new_stages_bomb.py"
+      - "research/rsi/evidence/m103_new_stages_bomb_20261211/**"
       - "research/rsi/m101_s3_normal_probe.py"
       - "research/rsi/test_m101_s3_normal_probe.py"
       - "research/rsi/evidence/m101_s3_normal_probe_20261211/**"
@@ -509,6 +512,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m97_s3_clear_confirm.py' -v
           python -m unittest discover -s research/rsi -p 'test_m98_shield_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m99_lunatic_bomb.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m103_new_stages_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m101_s3_normal_probe.py' -v
           python -m unittest discover -s research/rsi -p 'test_m100_s3_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m102_s3_normal_bomb.py' -v
@@ -584,6 +588,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m97_s3_clear_confirm.py' -v
           python -m unittest discover -s research/rsi -p 'test_m98_shield_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m99_lunatic_bomb.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m103_new_stages_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m101_s3_normal_probe.py' -v
           python -m unittest discover -s research/rsi -p 'test_m100_s3_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m102_s3_normal_bomb.py' -v

@@ -44,6 +44,8 @@ ALLOWED_MODES = {'f0-replay', 'f0-smoke', 'chain', 'm75-train', 'm75-eval', 'm83
                  'm102-cp1', 'm102-cp2'}
 RESERVED = {'--library', '--resource-path', '--nothreads-shim', '--out-dir', '--work-dir', '--nproc'}
 MAX_JOBS, MAX_TIMEOUT = 3, 330
+ALLOWED_ENTRIES |= {'research/rsi/m103_new_stages_bomb.py'}                     # m103: M103 Stage 2 / 4 Easy probe (lane A)
+ALLOWED_MODES |= {'m103-cp1', 'm103-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 

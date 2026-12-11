@@ -1,0 +1,40 @@
+# M103 — Stage 2 + Stage 4 Easy first-capability probe with the M98 Bomb rule (lane A)
+
+Brief `claude/taisei-rsi-worker-brief-20261211-b.md` task M103 (rank 2, lane A; supervisor Cycle 64). Driver
+`research/rsi/m103_new_stages_bomb.py` — thin wrapper, constants only: BOMB = pinned `m98_shield_bomb.py` f40ef906…
+(pins m93 3e2b8383…, m97 dfb0df97…, tti_shield_bomb c3c14a5b… in `pins.json`) with stage / difficulty / seeds rebound;
+NONE (report-only; the policy alone, no shield, no Bombs) = pinned `m89_hard_probe.py` 8235d43c… with stage /
+difficulty / seeds rebound; plus a read-only stage observer (native stage_id at reset and every observed state, fail
+closed). No training, no tuning, no edit of a pinned file.
+
+## Step 0 (before the preregistration; `step0/step0.json`) — PASS for both stages, 56,658 decisions
+- Seed scan 135600–135799 free (25,270 files, 49,415 seed integers; ledger seed keys / raw text 0; no used-range
+  overlap); lane A range.
+- **Stage 2** (pipeline 135690, lineage 48500, BOMB): stage 2 reported at reset and all 12,985 observed states;
+  difficulty [1]; **cleared** at 12,984 frames, 0 deaths, 0 Bombs (0 fallbacks); native final WON / stage_clear 1 /
+  game_over 0 / stage_id 2 → genuine reading passes; boss first active at frame 2,701; open-loop replay digest-equal.
+- **Stage 4** (pipeline 135790): stage 4 reported at reset and all 15,346 states; difficulty [1]; **cleared** at 15,345
+  frames, 0 deaths, 0 Bombs (4 fallbacks, none with t ≤ 10 and a trigger); native WON / stage_clear 1 / stage_id 4;
+  replay digest-equal. Pipeline clears are plumbing only (not counted).
+
+## Preregistration (ledger `experiment_plan` "M103 preregistration", before any counted episode)
+- **H103:** the COMBO + Bomb-rule agent clears stages it has never trained on (Stage 2, Stage 4; Easy).
+- **BOMB** = COMBO (M75 index-107 per lineage, sha-gated) + S30F + the fixed M98 rule (Bomb iff fallback AND
+  t_new ≤ 10 AND stock > 0 AND no Bomb active). **NONE** (report only) = the policy alone. Easy (1), 20k cap,
+  deterministic.
+- **Genuine clear:** M98's reading of M97's checks (WON, stage_clear ≠ 0, game_over 0, frames < 20,000, practice 0,
+  continues 0, stock config, difficulty [1]; Bombs allowed for BOMB) AND stage values == [stage] AND observer final
+  stage_id == stage.
+- **CP1 per stage** (runners `m103-cp1-20261211`, one job per lineage, per-job hard stop 520,000; order: BOMB S2, BOMB
+  S4, then NONE S2, NONE S4 — NONE is cut first): val S2 135600–135607, S4 135700–135707 × 3 lineages; BOMB 24 + NONE
+  24 per stage. **Pass iff BOMB genuine ≥ 1/24** (and every BOMB reported clear genuine); **≥ 2 = unambiguous** →
+  CP2 in this session; exactly 1 = borderline → stop for that stage and wake the supervisor. The CP1 measurement event
+  lists `cp2_stages` (unambiguous stages); dev episodes are gated on it.
+- **CP2 per opened stage:** dev 42152–42167, BOMB only, 48 episodes (runners `m103-cp2-20261211`, per-job hard stop
+  590,000).
+- **SUPPORTED per stage** iff dev BOMB genuine clears ≥ **3/48** AND the lowest-seed dev clear (ties: lowest lineage)
+  replays digest-equal. **FALSIFIED per stage** iff CP1 BOMB **0/24** AND BOMB CP1 20k mean < **1.20 ×** NONE CP1 20k
+  mean. Else **INDETERMINATE**. One result event per stage (M103-S2, M103-S4).
+- **Report:** clears / deaths per lineage, Bombs per episode, death steps, boss reached, clear frames, NONE numbers.
+- **Budget:** ≤ 3.0M expected, hard stop 3.5M = checks 0.1M (used 56,658) + CP1 3 × 520,000 + CP2 3 × 590,000 + replays
+  2 × 25,000.
