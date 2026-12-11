@@ -240,3 +240,30 @@ INDETERMINATE (infra)**, no third attempt."*
 outputs to `fanout/results/m111-cp2-20261212/cp2-48500/` (empty since the loss), so the unchanged `cp2-compute` pools
 the rerun with the committed 48600 / 48700 outputs. The 48500 dev episodes of the lost job were never committed or
 seen. Budget: M111 charged so far 7,699,303 (incl. 1,400,000 for the lost job) + rerun ≤ 1,400,000 ≤ 9.6M.
+
+## CP2 under Amendments A + A2 — **H111 SUPPORTED (final; review_required — auditor before it counts)**
+
+Rerun spec `m111-cp2-20261212-a2.json` @ ec710be9 → fan-out run **48884992116**: cp2-48500 (AMD EPYC 9V45, 57.8 min),
+128/128 episodes rc 0, nothing cut, **1,263,628 decisions**, manifest checked. Pooled with the committed 48600 (Intel
+6975P-C, run 48863058470) and 48700 (AMD EPYC 9V74) outputs by the unchanged `cp2-compute` → `cp2/cp2.json`
+(integrity: difficulty and stage as configured at every state).
+
+| Criterion (unchanged) | ARM-L-107 | ARM-B-89 | Result |
+|---|---|---|---|
+| S5+S6 Easy 30k dev mean (96 vs 96 eps) | 7,274.55 | 4,199.78 | **1.732×** ≥ 1.30 ✔ |
+| S3 Easy 20k dev mean (48) | 13,946.79 | 13,576.00 | **1.027×** ≥ 0.95 ✔ |
+| S1 Normal clears | **48/48** | — | ≥ 42 ✔ |
+| S1 Easy clears | **48/48** | — | ≥ 46 ✔ |
+
+→ **SUPPORTED** (FALSIFIED would need S5+S6 < 1.10). ARM-B-89's S3 Easy dev mean reproduces M106's committed CP2
+value 13,576.00 exactly (same model, same seeds).
+
+Report: per stage S5 5,757.2 vs 2,801.8 (2.05×), S6 8,791.9 vs 5,597.8 (1.57×). Per lineage S5 / S6 / S3E (ARM-L vs
+ARM-B-89): 48500 5,992 / 11,192 / 14,994 vs 2,658 / 6,410 / 14,444 (S5+S6 1.90×); 48600 7,189 / 5,312 / 13,766 vs
+2,020 / 4,257 / 13,214 (1.99×); 48700 4,091 / 9,873 / 13,080 vs 3,728 / 6,126 / 13,070 (1.42×). Clears: S3E 12/48 vs
+10/48; no S5 / S6 clear. Learned Bombs (natively executed): ARM-L S5 88, S6 126, S3E 118, S1N 9, S1E 2; ARM-B-89 S5 39,
+S6 59, S3E 94. Deaths ARM-L S5 155 / S6 144 / S3E 126 vs 144 / 144 / 128.
+
+**Decisions:** rerun 1,263,628 (charged as played) → CP2 charged 4,970,053 (3,570,053 played + 1,400,000 for the lost
+job) → **M111 total charged 8,962,931** (≤ 9.6M hard stop of Amendment A2). `cp2-compute` reproduces cp2.json from the
+committed runner outputs.
