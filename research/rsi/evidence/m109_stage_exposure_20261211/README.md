@@ -190,3 +190,78 @@ action and the M106 observer rows (7,018 frames).
   `cp1_compute` (an M56 difficulty-stamp fix for Hard). None of these are used by M109. Every function M109 calls —
   `bind`, `apply106`, `install106`, `cmd_restore`, `install_val_observer`, `parent_model`, `committed_model` — is
   byte-identical. M109 pins 69ec8777…; any further change makes M109's children refuse to run (fail closed).
+
+## CP1 result (index 80, val × 3 lineages, learned-only) — FAIL → **H109 INDETERMINATE (final)**
+
+`cp1/cp1.json` comes from `m109_stage_exposure.py cp1-compute`. It collects with manifest checks: every runner
+SHA256SUMS line verified.
+
+**Runs:**
+
+| Spec | Fan-out run | Jobs (CPU, wall) | Result |
+|---|---|---|---|
+| ARM side `m109-cp1-20261211` @ 64e7fcbe | 48786636186 | 48500 AMD EPYC 9V74 84.5 min; 48600 Intel 6975P-C 75.7 min; 48700 Intel 6975P-C 76.7 min | chains 72→89 complete 3/3, all phase-row checks ok, schedule as preregistered |
+| CONTROL side `m109-ctrl-20261211` @ 725b6613 | 48786863917 | AMD EPYC 7763 / Intel 8573C / Intel 6975P-C, 11–16 min | — |
+
+Every episode: rc 0, nothing cut; difficulty and stage reported as configured at every state; 0 Bombs.
+
+**Criteria:**
+
+| Criterion | ARM-S56-80 | CONTROL-80 (M106) | Ratio | Bar | |
+|---|---|---|---|---|---|
+| S5 + S6 30k mean (48 episodes / arm) | **3,925.00** | 2,967.46 | **1.323** | ≥ 1.30 (unambiguous ≥ 1.40) | ✔ (not unambiguous) |
+| S3 Easy 20k mean (24) | **7,760.83** | 8,919.38 | **0.870** | ≥ 0.95 | ✘ |
+| S1 Easy clears | 12/12 | 12/12 | — | ≥ 11 | ✔ |
+
+→ **CP1 FAIL**. The S5+S6 ratio is ≥ 1.10, so the result is not FALSIFIED → **INDETERMINATE (final, as preregistered;
+no CP2, no dev episode)**.
+
+**Per stage** (ARM vs CONTROL, mean value):
+
+| Stage | ARM | CONTROL | Ratio |
+|---|---|---|---|
+| S5 | 3,285.42 | 2,196.46 | 1.496× |
+| S6 | 4,564.58 | 3,738.46 | 1.221× |
+| S3 Easy | 7,760.83 | 8,919.38 | 0.870× |
+
+No S5 / S6 / S3 clears in either arm.
+
+**Per lineage** (ARM / CONTROL):
+
+| Lineage | S5 | S6 | S3 |
+|---|---|---|---|
+| 48500 | 3,994 / 2,274 | 7,341 / 3,604 | 7,833 / 8,516 |
+| 48600 | 3,440 / 1,637 | 1,951 / 4,574 | 5,600 / 8,926 |
+| 48700 | 2,422 / 2,678 | 4,402 / 3,037 | 9,850 / 9,316 |
+
+The S5/S6 gain is not uniform: 48600 lost on S6, 48700 lost slightly on S5. Stage 3 lost on 2 of 3 lineages (48600
+−37 %).
+
+**Mechanism (report):**
+- **Training exposure.** By index 80 the ARM had trained 9 phases: S5 × 3, S6 × 2, S1 × 2, S3 × 2. CONTROL had S3 × 5
+  and S1 × 4. Over 72–89 the ARM's S5/S6 share of training decisions is 50 % (S5 376,320 + S6 301,056 of 1,354,752
+  across the 3 lineages). The schedule takes Stage 3 phases away, and Stage 3 survival dropped. That fits forgetting
+  or under-exposure on Stage 3, not a deficiency of the new phases.
+- **S30F override rate in training** (alive decisions, mean over phases): S5 7.5 %, S6 5.8 %, S3 3.1 %, S1 Normal
+  1.7 %. The shield overrides the policy 2–4× more often on the new stages.
+- **Learned-only deaths by fatal-transition class** (ARM vs CONTROL): S5 bullet-only 49 vs 53, laser+bullet 10 vs 7,
+  neither 11 vs 7; S6 bullet-only 44 vs 40, laser+bullet 15 vs 27; S3 bullet-only 63 vs 58.
+- **Stay share** (no freeze): S5 0.567 vs 0.657, S6 0.857 vs 0.831, S3 0.757 vs 0.737.
+- Interpretation (report only): ~10 Stage 5/6 exposure phases lift the policy-alone S5 survival by ~1.5× and S6 by
+  ~1.2×. In absolute terms both stay far below a clear (≈ 3–5k frames of ≈ 17–20k). At this budget the extra stages
+  cost Stage 3.
+
+**Decisions:**
+
+| Item | Decisions |
+|---|---|
+| Checks (charged) | 364,205 |
+| CP1 ARM jobs: window 3 × 200,704 + training 72–89 3 × 451,584 (81–89 trained in-job for a CP2 that does not run) + ARM val | 2,493,532 |
+| CP1 CONTROL jobs | 517,069 |
+| **M109 total** | **3,374,806** ≤ 8M |
+
+The index-89 models (`cp2_model_phase89.pt`) are committed but never evaluated.
+
+Ledger:
+- **T-20261128-354** — measurement "M109 CP1"; status failed, review_required, `cp1_unambiguous` false.
+- **T-20261128-355** — result **INDETERMINATE (final)**.
