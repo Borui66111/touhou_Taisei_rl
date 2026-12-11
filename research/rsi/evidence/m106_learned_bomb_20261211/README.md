@@ -126,3 +126,34 @@ stamp with the name table extended to Hard / Lunatic; tested). Their budget char
 **Decisions:** CP1 jobs charged 5,952,453 (window 200,704 + training 903,168 + validation per job; the 72 Hard episodes
 charged at 20,015 each); actual 5,079,891. M106 so far: checks 310,972 + CP1 5,952,453 charged = 6,263,425 (actual
 5,390,863) ≤ 10M; CP2 per-job hard stop 1,580,000 keeps the total ≤ 11.0M charged (hard stop 12M).
+
+## CP2 result (index 89, dev 42152–42167, learned-only) — H106 SUPPORTED
+
+Fan-out run **48785032948** (spec `m106-cp2-20261211` @ 4dd8b39f, gated by the unambiguous CP1 event T-20261128-350;
+index-89 models of both arms manifest-gated from `fanout/results/m106-cp1-20261211`; 48500 AMD EPYC 9V74 71 min,
+48600 AMD EPYC 9V74 71 min, 48700 Intel Xeon 6975P-C 59 min; 384/384 episodes rc 0, 0 cut, 0 failed; difficulty
+stamped by the fixed stamp, 0 recovered). `cp2/cp2.json` (`cp2-compute`).
+
+| dev, 20k cap, learned-only | ARM-B (unforced skill) | CONTROL (skill forced NONE) |
+|---|---|---|
+| **S3 Easy 20k arm mean** (48500 / 48600 / 48700) | **13,576.00** (14,444.0 / 13,214.5 / 13,069.5) | **9,945.10** (10,373.4 / 9,459.9 / 10,002.1) |
+| S3 Easy clears | **10/48** (4 / 3 / 3) | 1/48 (0 / 0 / 1) |
+| S1 Normal clears | **47/48** | 48/48 (report) |
+| S1 Easy clears | **48/48** | 48/48 (report) |
+| S1 Hard clears / 20k mean (report) | 5/48 / 10,196.02 | 0/48 / 8,365.81 |
+| Learned Bombs (S3 / Normal / Easy / Hard), all natively confirmed | 94 / 6 / 6 / 62 | 0 |
+
+- **S3 ratio 1.3651 ≥ 1.10** ✔ (13,576.00 vs 1.10 × 9,945.10 = 10,939.61); ARM-B higher in 3/3 lineages.
+- **S3 ≥ 8,861.31** (M87 ARM-71, best previously verified learned-only) ✔.
+- **ARM-B Normal 47/48 ≥ 42** ✔; **Easy 48/48 ≥ 46** ✔.
+- → **H106 SUPPORTED** (falsifier: ratio < 1.02 — not hit).
+
+Report: learned Bombs ≈ 1.96 per S3 dev episode; Bomb precision (read-only S30F reason): 31 of 94 S3 learned Bombs
+within 30 decisions before a fallback decision (Hard 35 / 62); S3 deaths ARM-B 128 vs CONTROL 143; integrity:
+difficulty every decision = configured, CONTROL 0 Bombs, every learned Bomb natively confirmed (`bombs_used` ==
+confirmed skill events). **These are learned-only Stage 3 Easy clears (10/48) — no shield and no rule at test time**;
+earlier learned-only S3 dev results were 0/48 (M87 / M92).
+
+**Decisions:** CP2 4,325,449 (≤ 3 × 1,580,000). **M106 total charged 10,588,874** = checks 310,972 + CP1 5,952,453 +
+CP2 4,325,449 (actual 9,716,312: the 72 CP1 Hard episodes were charged 20,015 each); above the 10M budget on the
+charged count only because of that worst-case charge, below the 12M hard stop on both counts. 1 worker run.

@@ -1288,6 +1288,36 @@ def cp2_compute(results):
     out['rule'] = cp2_rule(v)
     out['verdict'] = out['rule']['verdict']
     out['decisions'] = sum(per[p]['runner']['decisions'] for p in PARENTS)
+    keys = sorted({k for p in PARENTS for k in per[p] if k != 'runner'})
+    out['integrity'] = {
+        'difficulty_ok': all(e['difficulty'] == [DEV106[b][1]] for p in PARENTS for k in keys for b, eps in
+                             per[p][k].items() for e in eps.values()),
+        'forced_no_bombs': all(e['bombs_used'] == 0 for p in PARENTS for eps in per[p].get('ctrl_forced', {}).values()
+                               for e in eps.values()),
+        'bombs_native': all(e['bombs_used'] == e['bombs_confirmed'] for p in PARENTS for k in keys
+                            for eps in per[p][k].values() for e in eps.values()),
+        'stamp_recovered': sum(e['stamp_recovered'] for p in PARENTS for k in keys for eps in per[p][k].values()
+                               for e in eps.values()),
+        'cut': [x for p in PARENTS for x in per[p]['runner']['cut']],
+        'failed': [x for p in PARENTS for x in per[p]['runner']['failed']]}
+    rep = {}
+    for k in keys:
+        for b in DEV106:
+            eps = [e for p in PARENTS for e in per[p][k].get(b, {}).values()]
+            if not eps:
+                continue
+            rep[f'{k}_{b}'] = {
+                'n': len(eps), 'clears': sum(e['cleared'] for e in eps),
+                'mean_value20': Fraction(sum(e['value20'] for e in eps), len(eps)),
+                'per_lineage_mean_value20': {p: Fraction(sum(e['value20'] for e in per[p][k][b].values()),
+                                                         len(per[p][k][b])) for p in PARENTS if per[p][k].get(b)},
+                'per_lineage_clears': {p: sum(e['cleared'] for e in per[p][k][b].values()) for p in PARENTS
+                                       if per[p][k].get(b)},
+                'deaths': sum(e['deaths'] for e in eps), 'bombs': sum(e['bombs_used'] for e in eps),
+                'bomb_decisions_within_30_of_fallback': sum((e['bomb_precision'] or {}).get(
+                    'within_window_of_fallback', 0) for e in eps),
+                'bomb_decisions': sum((e['bomb_precision'] or {}).get('bomb_decisions', 0) for e in eps)}
+    out['report'] = rep
     return out
 
 
