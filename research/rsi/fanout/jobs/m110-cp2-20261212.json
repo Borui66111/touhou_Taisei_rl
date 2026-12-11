@@ -1,0 +1,5 @@
+{"job_id": "m110-cp2-20261212", "entry": "research/rsi/m110_hn_bomb.py", "timeout_minutes": 330, "label_procs": 1,
+ "note": "M110 CP2 (gate: unambiguous CP1 event T-20261128-364; prereg T-20261128-360): per lineage, dev 42152-42167 learned-only (skill head unforced, no shield / rule), HN-107 vs CONT-107 (committed in fanout/results/m110-cp1-20261212, gated file == state == manifest): queue HN S1 Hard, S3 Normal, S3 Easy, CONT S1 Hard, S3 Normal, S3 Easy, HN S1 Normal, S1 Easy (criteria + scale), then CONT S1 Normal, S1 Easy (report only, cut first); 20k cap; per-job hard stop 1,900,000; CPU recorded",
+ "matrix": [{"name": "cp2-48500", "args": ["m110-cp2", "--parent", "48500"]},
+            {"name": "cp2-48600", "args": ["m110-cp2", "--parent", "48600"]},
+            {"name": "cp2-48700", "args": ["m110-cp2", "--parent", "48700"]}]}
