@@ -1,0 +1,5 @@
+{"job_id": "m106-cp2-20261211", "entry": "research/rsi/m106_learned_bomb.py", "timeout_minutes": 330, "label_procs": 1,
+ "note": "M106 CP2 (after the unambiguous CP1 pass T-20261128-350): per lineage, the committed index-89 models of both arms (manifest-gated, fanout/results/m106-cp1-20261211) on dev 42152-42167, learned-only (no shield, no rule), 20k caps: primary ARM-B unforced S3 Easy / S1 Normal / S1 Easy + CONTROL forced S3 Easy; report (cut first) both arms S1 Hard + CONTROL S1 Normal / Easy; per-job hard stop 1,580,000; CPU recorded",
+ "matrix": [{"name": "cp2-48500", "args": ["m106-cp2", "--parent", "48500"]},
+            {"name": "cp2-48600", "args": ["m106-cp2", "--parent", "48600"]},
+            {"name": "cp2-48700", "args": ["m106-cp2", "--parent", "48700"]}]}
