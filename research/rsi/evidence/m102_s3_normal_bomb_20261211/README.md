@@ -57,3 +57,19 @@ Brief `claude/taisei-rsi-worker-brief-20261211-b.md`, task M102 (rank 1, lane B)
 - Environment: local library `332d836a…` (build_rebuilt_sim.sh + shared SDL3 taisei-3.4.12; validate_rebuilt_sim
   PASS), torch 2.9.1+cu128 CPU, Python 3.13, Intel Xeon @ 2.30 GHz; runners use the pinned CI build, CPU recorded per
   job.
+
+## CP1 result (`cp1.json`, `cp1/`) — PASS, unambiguous → CP2
+Spec `m102-cp1-20261211` → fan-out run **48729429430** (cp1-48500 Intel Xeon Platinum 8573C 9.9 min, cp1-48600 Intel
+6975P-C 11.6 min, cp1-48700 AMD EPYC 9V45 11.4 min; 48/48 rc 0, nothing cut); collected with manifests checked.
+- **BOMB 5/24 genuine Stage 3 Normal clears** (48500 0, 48600 3, 48700 2; 5/5 reported clears genuine) → **PASS
+  (≥ 1), unambiguous (≥ 2)** → self-continue into CP2. First Stage 3 Normal clears (M101 COMBO without Bombs: 0/24).
+  Clears: 48600 / 125600 (18,965 frames, 2 deaths, 2 Bombs), 48600 / 125601 (17,701, 2, 3), 48600 / 125604 (16,730,
+  1, 3), 48700 / 125604 (17,797, 2, 2), 48700 / 125605 (18,614, 2, 3).
+- BOMB 20k mean **12,650.17** (11,035.88 / 13,441.63 / 13,473.00) vs CONTROL S30F (report) **6,462.71** (5,492.75 /
+  6,786.88 / 7,108.50), ratio 1.957 (falsifier not hit); CONTROL 0/24 clears, 0 Bombs.
+- Mechanism (report): 50 rule requests → 50 Bombs confirmed natively (2.08 per episode), 0 wasted (life loss within
+  60 frames); life losses with a fallback in the prior 30 decisions 20 of 67 (BOMB) vs 50 of 72 (CONTROL). BOMB death
+  decision quartiles 2,679 / 7,184 / 10,316; 35 of 67 BOMB life losses with the boss active (phase index 1: 19, 3: 9,
+  2: 4, 4: 2, 5: 1).
+- Decisions CP1 **457,118** (≤ 3 × 330,000); M102 so far 495,273 (step 0 38,155). CP2 launch check: 495,273 + 3 ×
+  330,000 + 25,000 = 1,510,273 ≤ 2,500,000 ✔.
