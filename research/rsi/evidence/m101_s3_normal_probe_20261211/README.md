@@ -69,3 +69,28 @@ only (48). No sealed seed, no lane-A seed.
 - Models 3/3 match M75's `SHA256SUMS`; pins OK.
 - Environment: local library `7144bfd5…` (build_rebuilt_sim.sh + shared SDL3 taisei-3.4.12; validate_rebuilt_sim
   smoke / determinism / demo_replay PASS), torch 2.9.1+cu128 CPU, Python 3.13.18, Intel Xeon @ 2.10 GHz.
+
+## CP1 result (runners; `cp1.json`, collected with manifests) — CP1 FAIL (0/24) → **H101 INDETERMINATE (final)**
+
+Spec `m101-cp1-20261211` → fan-out run **48713559708** (cp1-48500 / 48600 / 48700: all Intel Xeon 6975P-C, 5.3 /
+6.0 / 5.9 min, rc 0; 48/48 episodes, nothing cut). `m101_s3_normal_probe.py recompute` → `cp1_reproduced` true.
+
+| Stage 3 Normal, val 125500–125507 × 3 | COMBO (S30) | NONE (policy alone) |
+|---|---|---|
+| genuine clears (reported) | **0/24** (0) | 0/24 (0) |
+| deaths | 72 (every episode a game over) | 72 |
+| mean 20k value | **6,013.58** (48500 4,898.38 / 48600 6,152.00 / 48700 6,990.38) | **4,248.00** (4,377.25 / 4,310.63 / 4,056.13) |
+| Bombs (report + native) | 0 | 0 |
+
+- **CP1 rule:** ≥ 1/24 genuine COMBO clears AND Bombs 0 → **FAIL** (0/24). No CP2, no dev episode.
+- **FALSIFIED rule:** CP1 0/24 AND COMBO mean < 1.20 × NONE → COMBO / NONE = 72163/50976 = **1.416 ≥ 1.20** → not
+  FALSIFIED → **INDETERMINATE** (as preregistered).
+- **Report:** COMBO death times (decision index k of alive→dead transitions, 72 deaths): quartiles 2,132 / 5,100 /
+  5,584, max 13,860; the last death of 20/24 episodes falls in k 4,140–6,257, 4 episodes reached k 9,945–13,860; NONE
+  median death k 3,333, max 5,945. M56 boss-active rows start at decision 2,699 in every COMBO episode (the same
+  decision as on Easy, i.e. the Stage 3 mid-stage boss); 23/24 COMBO non-clears reached it (max phase index 3 in 20, 2
+  in 3); NONE 22/24. Laser-proximate fatal share COMBO 1/72, NONE 0/72 (Stage 3 Normal deaths here are bullet deaths).
+  Shield override rate 2.49 % of alive decisions (3,591 / 144,350). Unexplained-invulnerable frames 0 everywhere.
+  Reading: the shield lifts survival by 1.42× over the policy alone, but on Normal COMBO dies mostly around the
+  mid-stage boss (≈ k 5,100–5,800), far short of the ~17k frames an Easy clear takes.
+- **Decisions:** step 0 20,297 + CP1 255,878 = **276,175** (≤ 1.5M).
