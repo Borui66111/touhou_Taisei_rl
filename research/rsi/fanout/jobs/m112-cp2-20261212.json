@@ -1,0 +1,39 @@
+{
+ "job_id": "m112-cp2-20261212",
+ "entry": "research/rsi/m112_b89_combo.py",
+ "timeout_minutes": 300,
+ "label_procs": 1,
+ "note": "M112 CP2 under Amendment A (T-20261128-363; prereg T-20261128-359, CP1 T-20261128-361): per lineage, dev 42152-42167, REF (M75-107 BOMB stack) vs B89 (M106 ARM-B-89 + S30F + M98 rule, skill head unforced), S5 Easy / S6 Easy 30k + S3 Normal 20k, 96 episodes per job, seed-major queue; per-job stop 1,600,000 (CP2 <= 4.8M); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp2-48500",
+   "args": [
+    "m112-cp2",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1600000"
+   ]
+  },
+  {
+   "name": "cp2-48600",
+   "args": [
+    "m112-cp2",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1600000"
+   ]
+  },
+  {
+   "name": "cp2-48700",
+   "args": [
+    "m112-cp2",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1600000"
+   ]
+  }
+ ]
+}
