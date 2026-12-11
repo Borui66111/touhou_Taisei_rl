@@ -1,0 +1,5 @@
+{"job_id": "m107-cp2-20261211", "entry": "research/rsi/m107_s24_normal_bomb.py", "timeout_minutes": 200, "label_procs": 1,
+ "note": "M107 CP2 (prereg T-20261128-344; CP1 T-20261128-345 cp2_stages [2, 4]): per lineage BOMB (M75 index-107 + S30F + pinned M98 Bomb rule) dev 42152-42167, Stage 2 Normal and Stage 4 Normal; difficulty 2, 20k cap, deterministic; per-job hard stop 590,000; CPU recorded",
+ "matrix": [{"name": "cp2-48500", "args": ["m107-cp2", "--parent", "48500"]},
+            {"name": "cp2-48600", "args": ["m107-cp2", "--parent", "48600"]},
+            {"name": "cp2-48700", "args": ["m107-cp2", "--parent", "48700"]}]}
