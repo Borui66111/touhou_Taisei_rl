@@ -1,0 +1,332 @@
+{
+ "decisions": 120087,
+ "identity": {
+  "s1l": {
+   "bombs": 1,
+   "cleared": true,
+   "digest": 16494895969694811616,
+   "equal": {
+    "bomb_record": true,
+    "cap": true,
+    "decisions": true,
+    "m97obs": true,
+    "report": true,
+    "shield": true,
+    "trace": true,
+    "value20": true
+   },
+   "frames": 13963,
+   "pass": true,
+   "ref": "evidence/m99_lunatic_bomb_20261211/cp1/s1l/m75_arm_of_48600/bomb/135500"
+  },
+  "s4n": {
+   "bombs": 1,
+   "cleared": true,
+   "digest": 8894299814547240358,
+   "equal": {
+    "bomb_record": true,
+    "cap": true,
+    "decisions": true,
+    "m97obs": true,
+    "report": true,
+    "shield": true,
+    "trace": true,
+    "value20": true
+   },
+   "frames": 17331,
+   "pass": true,
+   "ref": "fanout/results/m107-cp1-20261211/cp1-48600/cp1/s4n/m75_arm_of_48600/bomb/126301"
+  }
+ },
+ "learned_bombs_confirmed": 4,
+ "m112_sha256": "4f580ac7a5ccdc1da50b246ae9357ec3b7bbaa364559a56e326c7ad76e0505a9",
+ "models": {
+  "m106_bomb_of_48500": {
+   "committed": "a64701f3b7aafb3be3b2c80afb3f7da273f214cf77fbc013d0e5b02f1240e08d",
+   "sha256": "a64701f3b7aafb3be3b2c80afb3f7da273f214cf77fbc013d0e5b02f1240e08d"
+  },
+  "m106_bomb_of_48600": {
+   "committed": "49891ff2a5fede53699e4c7460ffffd5b6ef0eb2b917c29a266a03ae5b9f148a",
+   "sha256": "49891ff2a5fede53699e4c7460ffffd5b6ef0eb2b917c29a266a03ae5b9f148a"
+  },
+  "m106_bomb_of_48700": {
+   "committed": "e1cdcdd751df0e25222c671242b9d62e034dd65207f9fcb1448b1536946f6ad3",
+   "sha256": "e1cdcdd751df0e25222c671242b9d62e034dd65207f9fcb1448b1536946f6ad3"
+  },
+  "m75_arm_of_48500": {
+   "committed": "57a8e07ca2e37e7c1334eaa1d69f10e281cd64ce0a79b3e94ce0a5f44e507030",
+   "sha256": "57a8e07ca2e37e7c1334eaa1d69f10e281cd64ce0a79b3e94ce0a5f44e507030"
+  },
+  "m75_arm_of_48600": {
+   "committed": "ee5f5890f7673abdf85e128ca924e3fd247468622c8dc17e61af43212b2efb7b",
+   "sha256": "ee5f5890f7673abdf85e128ca924e3fd247468622c8dc17e61af43212b2efb7b"
+  },
+  "m75_arm_of_48700": {
+   "committed": "29329b3d486e7cccf810a2585b3f32b38b71dbffe6eef5a05b419b5ee55bebfb",
+   "sha256": "29329b3d486e7cccf810a2585b3f32b38b71dbffe6eef5a05b419b5ee55bebfb"
+  }
+ },
+ "models_ok": true,
+ "pass": true,
+ "pipeline": {
+  "s1l/b89": {
+   "bombs_by_source": {
+    "both": {
+     "confirmed": 0,
+     "dead_state": 0,
+     "steps": 0
+    },
+    "learned": {
+     "confirmed": 3,
+     "dead_state": 0,
+     "steps": 3
+    },
+    "rule": {
+     "confirmed": 1,
+     "dead_state": 0,
+     "steps": 1
+    }
+   },
+   "bombs_used": 4,
+   "cap": 20000,
+   "cleared": true,
+   "deaths": 1,
+   "difficulty_values": [
+    4
+   ],
+   "frames": 12767,
+   "genuine": [
+    true,
+    []
+   ],
+   "learned": {
+    "both": [],
+    "decisions": 12767,
+    "learned_bomb_decisions": [
+     939,
+     1925,
+     5422
+    ],
+    "learned_only_injected": [
+     939,
+     1925,
+     5422
+    ],
+    "learned_special_decisions": [],
+    "mask_version": "taisei_skill_mask_v2_respawn",
+    "trace_checked": 12767
+   },
+   "learned_ok": true,
+   "rule_requests": 1,
+   "seed": 140990,
+   "stage": {
+    "at_reset": 1,
+    "configured_stage": 1,
+    "snapshots": 12768,
+    "values": [
+     1
+    ]
+   },
+   "stage_ok": true
+  },
+  "s1l/ref": {
+   "bombs_by_source": {
+    "both": {
+     "confirmed": 0,
+     "dead_state": 0,
+     "steps": 0
+    },
+    "learned": {
+     "confirmed": 0,
+     "dead_state": 0,
+     "steps": 0
+    },
+    "rule": {
+     "confirmed": 3,
+     "dead_state": 0,
+     "steps": 3
+    }
+   },
+   "bombs_used": 3,
+   "cap": 20000,
+   "cleared": true,
+   "deaths": 2,
+   "difficulty_values": [
+    4
+   ],
+   "frames": 13461,
+   "genuine": [
+    true,
+    []
+   ],
+   "learned": null,
+   "learned_ok": true,
+   "rule_requests": 3,
+   "seed": 140990,
+   "stage": {
+    "at_reset": 1,
+    "configured_stage": 1,
+    "snapshots": 13462,
+    "values": [
+     1
+    ]
+   },
+   "stage_ok": true
+  },
+  "s4n/b89": {
+   "bombs_by_source": {
+    "both": {
+     "confirmed": 0,
+     "dead_state": 0,
+     "steps": 0
+    },
+    "learned": {
+     "confirmed": 1,
+     "dead_state": 0,
+     "steps": 1
+    },
+    "rule": {
+     "confirmed": 0,
+     "dead_state": 0,
+     "steps": 0
+    }
+   },
+   "bombs_used": 1,
+   "cap": 20000,
+   "cleared": true,
+   "deaths": 1,
+   "difficulty_values": [
+    2
+   ],
+   "frames": 17465,
+   "genuine": [
+    true,
+    []
+   ],
+   "learned": {
+    "both": [],
+    "decisions": 17465,
+    "learned_bomb_decisions": [
+     1042
+    ],
+    "learned_only_injected": [
+     1042
+    ],
+    "learned_special_decisions": [],
+    "mask_version": "taisei_skill_mask_v2_respawn",
+    "trace_checked": 17465
+   },
+   "learned_ok": true,
+   "rule_requests": 0,
+   "seed": 140991,
+   "stage": {
+    "at_reset": 4,
+    "configured_stage": 4,
+    "snapshots": 17466,
+    "values": [
+     4
+    ]
+   },
+   "stage_ok": true
+  },
+  "s4n/ref": {
+   "bombs_by_source": {
+    "both": {
+     "confirmed": 0,
+     "dead_state": 0,
+     "steps": 0
+    },
+    "learned": {
+     "confirmed": 0,
+     "dead_state": 0,
+     "steps": 0
+    },
+    "rule": {
+     "confirmed": 0,
+     "dead_state": 0,
+     "steps": 0
+    }
+   },
+   "bombs_used": 0,
+   "cap": 20000,
+   "cleared": false,
+   "deaths": 3,
+   "difficulty_values": [
+    2
+   ],
+   "frames": 14868,
+   "genuine": null,
+   "learned": null,
+   "learned_ok": true,
+   "rule_requests": 0,
+   "seed": 140991,
+   "stage": {
+    "at_reset": 4,
+    "configured_stage": 4,
+    "snapshots": 14869,
+    "values": [
+     4
+    ]
+   },
+   "stage_ok": true
+  }
+ },
+ "replay": {
+  "s1l": {
+   "bomb_steps": [
+    939,
+    1925,
+    5422,
+    11092
+   ],
+   "bombs_used": 4,
+   "deaths": 1,
+   "digest_equal": true,
+   "frames": 12767,
+   "pass": true,
+   "steps": 12767,
+   "won": true
+  },
+  "s4n": {
+   "bomb_steps": [
+    1042
+   ],
+   "bombs_used": 1,
+   "deaths": 1,
+   "digest_equal": true,
+   "frames": 17465,
+   "pass": true,
+   "steps": 17465,
+   "won": true
+  }
+ },
+ "rule_bombs_confirmed": 4,
+ "seed_scan": {
+  "block": [
+   140000,
+   140999
+  ],
+  "block_value_hits": [],
+  "files_scanned": 40070,
+  "free": true,
+  "in_lane_b": true,
+  "ledger_seed_key_hits": [],
+  "ledger_text_hits": [],
+  "ledger_text_hits_classified_non_seed": [
+   [
+    "T-20261128-122",
+    140832,
+    "metrics.c0_decisions (a decision count)"
+   ],
+   [
+    "T-20261128-203",
+    140000,
+    "metrics.demo_ceilings.s3e20 (a frame ceiling)"
+   ]
+  ],
+  "n_block_value_hits": 0,
+  "reservation_mentions_next_action": [],
+  "seed_integers_scanned": 57413,
+  "used_overlaps": []
+ }
+}
