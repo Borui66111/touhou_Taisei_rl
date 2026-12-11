@@ -53,6 +53,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m107_s24_normal_bomb.py'}                    #
 ALLOWED_MODES |= {'m107-cp1', 'm107-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m106_learned_bomb.py'}                       # m106: M106 learned Bomb CP1 / CP2 (lane A)
 ALLOWED_MODES |= {'m106-cp1', 'm106-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m109_stage_exposure.py'}                     # m109: M109 Stage 5/6 exposure CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m109-cp1', 'm109-ctrl', 'm109-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
