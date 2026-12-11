@@ -88,3 +88,16 @@ cp1-48700 AMD EPYC 9V74 14.2 min; 96/96 episodes rc 0, nothing cut); collected w
 - **Stage 4 Normal: BOMB 16/24 genuine** (3 / 5 / 8), 16/16 genuine, mean 17,564.08, 45 deaths, 13 Bombs, clear
   frames 15,809–19,280; NONE 0/24, mean 3,155.63 (5.566).
 → both ≥ 2/24 → unambiguous → CP2 dev 42152–42167 (BOMB 48 per stage), spec `m107-cp2-20261211`.
+
+## CP2 (dev 42152–42167, Normal, 20k cap, BOMB 48 per stage) and result — **M107-S2 SUPPORTED, M107-S4 SUPPORTED**
+Fan-out run **48769071003** (cp2-48500 Intel 6975P-C 20.0 min, cp2-48600 AMD EPYC 9V74 19.6 min, cp2-48700 AMD EPYC
+7763 27.5 min; 96/96 episodes rc 0, nothing cut); collected with manifests (`cp2/`, `final.json`). **1,395,212
+decisions.** Lowest-seed dev clears replayed open-loop locally (`replay/`, 29,985 decisions).
+- **Stage 2 Normal dev: 33/48 genuine** (48500 12 / 48600 8 / 48700 13), 33/33 reported clears genuine, mean 20k
+  17,265.38, 75 deaths, 6 Bombs, clear frames 12,531–15,532; lowest-seed clear **42152 / 48500 replays digest-equal**
+  (13,944 steps, 1 death, 0 Bombs, won) → **SUPPORTED** (≥ 3/48 AND replay).
+- **Stage 4 Normal dev: 29/48 genuine** (10 / 12 / 7), 29/29 genuine, mean 17,180.98, 95 deaths, 33 Bombs, clear
+  frames 15,289–19,584; lowest-seed clear **42152 / 48600 replays digest-equal** (16,041 steps, 1 death, 1 Bomb, won)
+  → **SUPPORTED**.
+`m107_s24_normal_bomb.py recompute` → cp1 / final reproduced. **M107 decisions 2,457,161** (step 0 64,780 + CP1
+967,184 + CP2 1,395,212 + replays 29,985) ≤ 3.0M. Disclosed: the S2 replayed clear used 0 Bombs.
