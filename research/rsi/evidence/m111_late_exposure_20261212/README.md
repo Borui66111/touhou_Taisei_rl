@@ -223,3 +223,20 @@ ARM-L S5 61, S6 73, S3E 73, S1N 6, S1E 2; ARM-B-89 S5 25, S6 43, S3E 57. Lane A'
 
 **Decisions:** CP2 charged 3,706,425 (2,306,425 played and committed + 1,400,000 charged for the lost job) → M111
 total charged 7,699,303 of 8M.
+
+## Amendment A2 (supervisor Cycle 73, brief `claude/taisei-rsi-worker-brief-20261212-b.md` rank 2) — written before the rerun
+
+Quoted from the brief: *"M111 — Amendment A2 (supervisor decision: infra failure, G6 rule 2 resume). First commit: one
+`experiment_plan` event "M111 Amendment A2" (cites M111, T-356, T-357, Amendment A T-358) quoting this section, BEFORE
+the rerun. One spec with **only cp2-48500**, byte-identical job definition to m111-cp2-20261212 (same models, children,
+queue, per-job stop 1.4M). The lost job stays charged at 1.4M; the rerun is charged as played. M111 total ≤ 9.6M (hard
+stop; ≈ 7.70M + ≤ 1.4M). `cp2-compute` over the three lineages (48500 rerun + committed 48600/48700) with **criteria
+unchanged** (Amendment A). Write CP2 measurement + result event. If the rerun is lost again: record **H111
+INDETERMINATE (infra)**, no third attempt."*
+
+**Implementation (no code change):** spec file `research/rsi/fanout/jobs/m111-cp2-20261212-a2.json` with the same
+`job_id` (`m111-cp2-20261212`), entry, timeout, label_procs and the byte-identical matrix entry `cp2-48500`
+(`m111-cp2 --parent 48500 --hard-stop 1400000`); only the spec's file name and `note` differ. The runner commits its
+outputs to `fanout/results/m111-cp2-20261212/cp2-48500/` (empty since the loss), so the unchanged `cp2-compute` pools
+the rerun with the committed 48600 / 48700 outputs. The 48500 dev episodes of the lost job were never committed or
+seen. Budget: M111 charged so far 7,699,303 (incl. 1,400,000 for the lost job) + rerun ≤ 1,400,000 ≤ 9.6M.
