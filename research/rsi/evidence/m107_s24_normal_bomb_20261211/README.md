@@ -77,3 +77,14 @@ its own three keys (m93 / m97 / tti_shield_bomb). Fix (no code or criteria chang
 `m98.pins()` (identical to M103's pins.json; the full pin list stays in this README); the failed runner outputs were
 moved to `fanout/results/m107-cp1-20261211-attempt1-failed/`; the same spec is re-committed (attempt 2).
 `SHA256SUMS.prereg` still records the prereg-time pins.json (disclosed).
+
+## CP1 (val, Normal, 20k cap) — PASS, unambiguous for both stages → CP2 on stages 2 and 4
+Fan-out run **48764549809** (attempt 2; cp1-48500 Intel 6975P-C 11.0 min, cp1-48600 Intel 6975P-C 11.3 min,
+cp1-48700 AMD EPYC 9V74 14.2 min; 96/96 episodes rc 0, nothing cut); collected with manifests (`cp1/`, `cp1.json`;
+`m107_s24_normal_bomb.py compute --cp1-only`). **967,184 decisions.**
+- **Stage 2 Normal: BOMB 18/24 genuine** (48500 7 / 48600 6 / 48700 5), 18/18 reported clears genuine, mean 20k
+  value 17,419.21, 34 deaths, 7 native Bombs, clear frames 12,430–15,038; NONE (report) 1/24, mean 8,069.88
+  (BOMB / NONE 2.159).
+- **Stage 4 Normal: BOMB 16/24 genuine** (3 / 5 / 8), 16/16 genuine, mean 17,564.08, 45 deaths, 13 Bombs, clear
+  frames 15,809–19,280; NONE 0/24, mean 3,155.63 (5.566).
+→ both ≥ 2/24 → unambiguous → CP2 dev 42152–42167 (BOMB 48 per stage), spec `m107-cp2-20261211`.
