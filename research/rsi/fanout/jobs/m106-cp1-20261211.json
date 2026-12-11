@@ -1,0 +1,5 @@
+{"job_id": "m106-cp1-20261211", "entry": "research/rsi/m106_learned_bomb.py", "timeout_minutes": 330, "label_procs": 1,
+ "note": "M106 CP1 (preregistration in the ledger): per lineage, from M87 ARM's committed index-71 chain state (window 64-71 replayed digest-checked), two chains 72-89 in parallel on the same runner: CONTROL (S30F rollouts, skill forced NONE) and ARM-B (same rollouts through the pinned M98 Bomb wrapper, skill head unforced, aux skill label 1 on rule-Bomb decisions); index-80 models validated learned-only (ARM-B unforced, CONTROL forced + CONTROL unforced report): S3 Easy 136800-136807, S1 Hard 136850-136857, S1 Easy 136900-136903 (20k caps); index-89 models saved for CP2 (dev only after an unambiguous CP1 pass); rollout blocks 136000-136249 / 136250-136499 / 136500-136749; per-job hard stop 2,305,000; CPU recorded",
+ "matrix": [{"name": "cp1-48500", "args": ["m106-cp1", "--parent", "48500"]},
+            {"name": "cp1-48600", "args": ["m106-cp1", "--parent", "48600"]},
+            {"name": "cp1-48700", "args": ["m106-cp1", "--parent", "48700"]}]}
