@@ -94,3 +94,40 @@ ONEDNN_MAX_CPU_ISA=SSE41.
   (7,022 frames, 3 deaths) and TTI rows identical.
 - **Pipeline (ARM-B-89 48600, learned-only, not counted):** S1 Hard 137990 — 11,585 frames, 3 deaths, 3 learned Bombs,
   difficulty [3], stage [1]; S3 Normal 137991 — 6,477 frames, 3 deaths, 2 learned Bombs, difficulty [2], stage [3].
+
+## CP1 result (index 98, val × 3 lineages, learned-only) — `cp1/cp1.json` — **PASS, unambiguous → self-continue to CP2**
+
+Fan-out run **48870692752** (spec @ 8bf5ca3d): 48500 Intel 6975P-C 2.05 h, 48600 Intel 6975P-C 2.04 h, 48700 Intel
+6975P-C 1.97 h; rc 0; both chains 90→107 complete in all lineages (index-107 models saved for CP2); every val episode
+present (168 of 168). Integrity: difficulty and stage as configured at every state, training rows ok, rule-Bomb labels
+exact in every phase, schedule (stage, difficulty, reported difficulty) as preregistered for 90..98, windows ok.
+`m110_hn_bomb.py cp1-compute` reproduces cp1.json from the committed runner outputs.
+
+| Criterion | HN-98 | CONT-98 | Ratio | Bar (pass / unambiguous) |
+|---|---|---|---|---|
+| (S1 Hard + S3 Normal) 20k mean, 48 eps/arm | **12,602.00** | 9,160.33 | **1.3757×** | ≥ 1.08 / ≥ 1.12 ✔ |
+| S3 Easy 20k mean, 24 eps/arm | 15,238.13 | 14,216.58 | **1.0719×** | ≥ 0.95 / ≥ 0.98 ✔ |
+| HN S1 Easy clears | **12/12** | (12/12) | — | ≥ 11 / 12 ✔ |
+
+**Report (val, learned-only, own skill head):**
+
+| Block | HN-98 clears / mean / Bombs | CONT-98 clears / mean / Bombs |
+|---|---|---|
+| S1 Hard (24) | **9** / 13,394.6 / 41 | 2 / 10,225.9 / 30 |
+| S3 Normal (24) | **3** / 11,809.4 / 99 | 0 / 8,094.8 / 62 |
+| S3 Easy (24) | **8** / 15,238.1 / 50 | 4 / 14,216.6 / 44 |
+| S1 Easy (12) | 12 / 20,000 / 1 | 12 / 20,000 / 3 |
+
+Per lineage (S1H / S3N / S3E 20k mean), HN vs CONT: 48500 14,220 / 12,060 / 15,058 vs 11,112 / 8,173 / 15,445;
+48600 13,360 / 11,838 / 14,954 vs 9,892 / 7,916 / 13,397; 48700 12,604 / 11,530 / 15,703 vs 9,674 / 8,196 / 13,807 —
+HN is higher on S1 Hard and S3 Normal in all three lineages (S3 Easy 2 of 3). All Bombs above are the policy's own
+(learned-only; no shield, no rule) and natively confirmed. Stay share 0.68–0.79 in both arms (no freeze).
+Training (indices 90–107, 3 lineages): HN S3 Easy phases 27 (rule Bombs 50, S30F override 2.9 %), S3 Normal 15
+(89, 5.4 %), S1 Hard 12 (18, 4.0 %); CONT S3 Easy 27 (42, 2.9 %), S1 Normal 27 (0, 1.5 %).
+
+**CONT-98 summary (matched-budget continuation of ARM-B-89 on M106's schedule; report only, for lane B's M111):**
+S3 Easy val 4/24 clears, 20k mean 14,216.58; S1 Hard 2/24, 10,225.9; S3 Normal 0/24, 8,094.8; S1 Easy 12/12.
+
+**Decisions:** CP1 jobs 5,247,264 (1,749,921 / 1,736,196 / 1,761,147; per-job hard stop 2,225,000 held) + checks
+493,052 = **5,740,316** of 11M. CP2 (dev 42152–42167 × 3, HN-107 vs CONT-107, queue as preregistered, per-job hard
+stop 1,900,000) follows in this session; projected ≈ 1.5M primary + 0.4M report per job from the CP1 episode lengths.
