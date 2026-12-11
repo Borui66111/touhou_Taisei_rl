@@ -131,3 +131,15 @@ S3 Easy val 4/24 clears, 20k mean 14,216.58; S1 Hard 2/24, 10,225.9; S3 Normal 0
 **Decisions:** CP1 jobs 5,247,264 (1,749,921 / 1,736,196 / 1,761,147; per-job hard stop 2,225,000 held) + checks
 493,052 = **5,740,316** of 11M. CP2 (dev 42152–42167 × 3, HN-107 vs CONT-107, queue as preregistered, per-job hard
 stop 1,900,000) follows in this session; projected ≈ 1.5M primary + 0.4M report per job from the CP1 episode lengths.
+
+## Replay child (report only; added after the CP1 event, before any CP2 result)
+
+`m110_hn_bomb.py replay` (new, report only; pins M97's read-only native observer `m97_s3_clear_confirm.py`
+dfb0df97…, never edited): open-loop replay of a committed M110 learned-only episode in a fresh process (native
+TaiseiEnv, the episode block's stage / difficulty, 20k cap, executed (movement, skill) actions from the trace);
+compares digest / frames / deaths / cleared with the committed report and applies `genuine_learned` (M97's checks with
+learned Bombs allowed and native Bombs == reported Bombs). It serves the preregistered report item "replay of the
+lowest-seed learned-only HN S1 Hard and S3 Normal dev clears". No criterion uses it; the CP2 runners (spec @ e4eeae96)
+do not call it. Plumbing check on the committed CP1 val clear HN-98 48500 S1 Hard 137800 (`replay_check/`):
+digest-equal, 12,527 steps, 2 deaths, 4 learned Bombs natively == reported, **genuine** (WON, stage_clear 1,
+game_over 0, difficulty 3, no continues / practice); 12,527 decisions.

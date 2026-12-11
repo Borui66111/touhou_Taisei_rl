@@ -57,6 +57,7 @@ OUT_DIR = HERE / 'evidence' / 'm110_hn_bomb_20261212'
 M106_SHA256 = '2e6ad936b57a602e35009a0909b329dcf4099f0a8b20a2f007bde04bdf6d785c'   # m106_learned_bomb.py @ 4a3a75ef
 M109_SHA256 = 'c3e08e47cffcb288d099d44f98c8f1243ac4b7ad3fb4a40a30d88ea4d913f13d'   # m109 (stage observer)
 M111_SHA256 = 'f180d4f7628447a1c9b187f8cff41998c510de62832a77a344156932ad8cfa98'                                                     # m111 (prepare / restore only)
+M97_SHA256 = 'dfb0df9710e2ee75e1844d8a3ac502134ab64fbae69d9b72e76c54eb4728f4cf'    # m97 (read-only native observer; replay)
 M106_CP1_JOB = 'm106-cp1-20261211'
 M106_RESULTS = HERE / 'fanout' / 'results' / M106_CP1_JOB
 PARENTS = [48500, 48600, 48700]
@@ -215,6 +216,24 @@ def smoke_label_check(labels, bomb_rec):
     return {'label1': len(lab1), 'confirmed': len(conf), 'labels_equal_confirmed': lab1 == conf,
             'dead_state_requests': len(dead), 'dead_state_labelled': sum(1 for g in dead if g in set(lab1)),
             'ok': bool(lab1 == conf and not any(g in set(lab1) for g in dead))}
+
+
+def genuine_learned(rep, obs, difficulty, cap=CAP20):
+    """Report-only genuine-clear check of a learned-only episode replayed under M97's read-only native observer
+    (M97's checks with Bombs allowed -- learned Bombs are the policy's own -- and the configured difficulty):
+    -> (bool, failed checks)."""
+    fin = obs.get('final') or {}
+    checks = {'report_cleared': bool(rep.get('cleared')),
+              'status_won': fin.get('episode_status') == 2,
+              'stage_clear_flag': int(fin.get('stage_clear', 0)) != 0,
+              'no_game_over': int(fin.get('game_over', 1)) == 0,
+              'before_cap': int(rep['frames']) < cap,
+              'not_practice': int(fin.get('practice_mode', 1)) == 0,
+              'no_continues': int(fin.get('continues_used', 1)) == 0,
+              'bombs_native_equal_report': int(fin.get('bombs_used', -1)) == int(rep.get('bombs_used', -2)),
+              'difficulty': int(fin.get('difficulty', -1)) == int(difficulty),
+              'stock_config': obs.get('config_stock') is True}
+    return all(checks.values()), sorted(k for k, v in checks.items() if not v)
 
 
 def _ledger_events():
@@ -523,6 +542,79 @@ def _phase_cmd(a, p, j, w, cdir, arm, extra=()):
     return ME + ['phase', '--library', a.library, '--resource-path', a.resource_path, '--parent', str(p),
                  '--phase', str(j), '--work-dir', str(w), '--cdir', str(cdir), '--buffer-dir', str(w / 'rebuild'),
                  '--arm', arm] + list(extra)
+
+
+# ------------------------------------------------------------------ replay child (report only)
+def m97mod():
+    if sha256(HERE / 'm97_s3_clear_confirm.py') != M97_SHA256:
+        raise SystemExit('m97_s3_clear_confirm.py differs from its pin (sha256)')
+    import m97_s3_clear_confirm as m97
+    return m97
+
+
+def cmd_replay(argv):
+    """Open-loop replay of one committed M110 learned-only episode (report only): fresh process, native TaiseiEnv with
+    the episode's (stage, difficulty, 20k cap) from its block, executed (movement, skill) actions from the trace, M97's
+    read-only native observer underneath; compares final digest, frames, deaths, Bombs and cleared with the committed
+    report; genuine_learned on the native final flags."""
+    ap = argparse.ArgumentParser()
+    for k in ('library', 'resource-path', 'episode-prefix', 'out-prefix'):
+        ap.add_argument(f'--{k}', required=True)
+    a = ap.parse_args(argv[1:])
+    pre = pathlib.Path(a.episode_prefix).resolve()
+    res_root = (HERE / 'fanout' / 'results').resolve()
+    if not any(str(pre).startswith(str(res_root / j)) for j in (CP1_JOB, CP2_JOB)):
+        sys.exit('replay: committed M110 runner episodes only')
+    blk, seed = pre.parent.name, int(pre.name.split('_')[1])
+    design = DEV110 if '/dev_phase' in str(pre) else VAL110
+    if blk not in design or seed not in design[blk][2]:
+        sys.exit('replay: unknown block / seed')
+    stage, d = design[blk][0], design[blk][1]
+    m97 = m97mod()
+    from native_rl.env import EnvConfig, REWARD_PRESETS, TaiseiEnv
+    rep = read_gz(f'{pre}.report.jsonl.gz')[0]
+    trace = read_gz(f'{pre}.trace.jsonl.gz')
+    if len(trace) > EP_WORST:
+        sys.exit('replay longer than its limit')
+    out = pathlib.Path(a.out_prefix)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    cls = m97.make_obs_class(TaiseiEnv, f'{out}.m97obs.json')
+    cfg = EnvConfig(library_path=a.library, resource_path=a.resource_path, stage_id=stage, difficulty=d,
+                    practice=False, max_frames=CAP20, **REWARD_PRESETS['v2.1'])
+    t0, steps, info, term, obs = time.time(), 0, {}, False, {}
+    with cls(cfg) as env:
+        obs, info = env.reset(seed=seed)
+        for row in trace:
+            obs, _, term, trunc, info = env.step((int(row['movement_action']), int(row['skill_action'])))
+            steps += 1
+            if term or trunc:
+                break
+        deaths = int(obs['deaths'])
+    ob = json.loads(pathlib.Path(f'{out}.m97obs.json').read_text())
+    g, failed = genuine_learned(rep, ob, d)
+    res = {'episode': str(pre.relative_to(HERE)), 'block': blk, 'seed': seed, 'stage': stage, 'difficulty': d,
+           'trace_rows': len(trace), 'steps': steps, 'final_digest': str(int(info['digest'])),
+           'committed_digest': str(rep.get('digest')), 'frames': int(info['frames']),
+           'committed_frames': int(rep['frames']), 'deaths': deaths, 'committed_deaths': int(rep['deaths']),
+           'won': bool(info.get('won')), 'committed_cleared': bool(rep.get('cleared')),
+           'native_bombs_used': (ob.get('final') or {}).get('bombs_used'), 'committed_bombs_used': rep.get('bombs_used'),
+           'native_final': ob.get('final'), 'genuine': g, 'genuine_failed_checks': failed,
+           'trace_sha256': sha256(f'{pre}.trace.jsonl.gz'), 'report_sha256': sha256(f'{pre}.report.jsonl.gz'),
+           'wall_s': round(time.time() - t0, 1)}
+    res['digest_equal'] = res['final_digest'] == res['committed_digest']
+    res['pass'] = bool(res['digest_equal'] and res['frames'] == res['committed_frames'] and steps == len(trace) and
+                       deaths == res['committed_deaths'] and res['won'] == res['committed_cleared'])
+    pathlib.Path(f'{out}.json').write_text(json.dumps(res, sort_keys=True) + '\n')
+    print(json.dumps(res))
+    sys.stdout.flush()
+    os._exit(0)
+
+
+def lowest_clear(per, who, blk):
+    """per = cp2 per_lineage {p: {who: {blk: {seed: episode}}}} -> (seed, lineage) of the lowest-seed clear (ties:
+    lowest lineage) or None."""
+    c = sorted((int(s), int(p)) for p in per for s, e in per[p][who].get(blk, {}).items() if e['cleared'])
+    return c[0] if c else None
 
 
 # ------------------------------------------------------------------ runner: window + 2 chains 90..107 + CP1 val
@@ -1056,6 +1148,8 @@ def main(argv=None):
         return cmd_phase(argv)
     if argv and argv[0] == 'val-episode':
         return cmd_val_episode(argv)
+    if argv and argv[0] == 'replay':
+        return cmd_replay(argv)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='mode', required=True)
     for name, hs in (('m110-cp1', JOB_HARD_STOP), ('m110-cp2', CP2_JOB_HARD_STOP)):

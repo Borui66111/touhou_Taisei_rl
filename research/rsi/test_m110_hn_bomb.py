@@ -155,6 +155,25 @@ class Rules(unittest.TestCase):
         self.assertFalse(m.smoke_label_check(lab, rec)['ok'])
         self.assertTrue(m.smoke_label_check([0] * 5, {})['ok'])
 
+    def test_genuine_learned(self):
+        rep = {'cleared': True, 'frames': 12_527, 'bombs_used': 4}
+        obs = {'config_stock': True, 'final': {'episode_status': 2, 'stage_clear': 1, 'game_over': 0,
+                                               'practice_mode': 0, 'continues_used': 0, 'bombs_used': 4,
+                                               'difficulty': 3}}
+        self.assertEqual(m.genuine_learned(rep, obs, 3), (True, []))
+        self.assertEqual(m.genuine_learned(rep, obs, 2), (False, ['difficulty']))
+        bad = {'config_stock': True, 'final': dict(obs['final'], episode_status=1, bombs_used=3)}
+        self.assertEqual(m.genuine_learned(rep, bad, 3)[1], ['bombs_native_equal_report', 'status_won'])
+        self.assertFalse(m.genuine_learned(dict(rep, frames=20_000), obs, 3)[0])
+        self.assertFalse(m.genuine_learned(rep, {'final': obs['final']}, 3)[0])
+
+    def test_lowest_clear(self):
+        per = {48500: {'hn': {'s1h': {42155: {'cleared': True}, 42152: {'cleared': False}}}},
+               48600: {'hn': {'s1h': {42155: {'cleared': True}}}},
+               48700: {'hn': {'s1h': {42153: {'cleared': True}}, 's3n': {}}}}
+        self.assertEqual(m.lowest_clear(per, 'hn', 's1h'), (42153, 48700))
+        self.assertIsNone(m.lowest_clear(per, 'hn', 's3n'))
+
     def test_plan_allowlist(self):
         txt = (HERE / 'fanout' / 'plan.py').read_text()
         self.assertIn("'research/rsi/m110_hn_bomb.py'", txt)
