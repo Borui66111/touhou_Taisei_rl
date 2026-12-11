@@ -86,3 +86,43 @@ PASS), torch 2.9.1+cu128 CPU, Python 3.13.18.
   logit bias +30 (136792) issued 9 Bombs, **9/9 natively confirmed with a stock decrement**.
 - Identity: PARENT 48500, skill forced, through the M106 val child == M92's committed PARENT CP1 val episode
   s1e 122940 (12,824 frames; every action and the report identical).
+
+## CP1 result (index 80, val, learned-only) — PASS, unambiguous → CP2
+
+Fan-out run **48755084613** (spec `m106-cp1-20261211` @ 46216fb8; 3/3 jobs rc 0, both chains 72→89 complete in every
+lineage; 48500 Intel Xeon 8370C 2.80 h, 48600 Intel Xeon 6975P-C 1.67 h, 48700 Intel Xeon 6975P-C 1.68 h; outputs
+`research/rsi/fanout/results/m106-cp1-20261211/`, manifests verified by `cp1-compute`). `cp1/cp1.json`,
+`DATASET_CARD.json`.
+
+| per lineage (S3 Easy val 20k mean, 8 seeds) | ARM-B unforced | CONTROL forced | learned Bombs (ARM-B) |
+|---|---|---|---|
+| 48500 | 11,769.50 | 9,729.63 | 13 |
+| 48600 | 11,192.75 | 9,153.88 | 14 |
+| 48700 | 12,477.88 | 9,995.50 | 18 |
+| **arm mean** | **11,813.38** | **9,626.33** | **45 / 24 = 1.875 per episode** |
+
+- **S3 ratio 1.2272 ≥ 1.05** ✔ (threshold 10,107.65; unambiguous > 10,309.80 ✔); ARM-B higher in 3/3 lineages.
+- **Learned Bombs per S3 episode 1.875 ∈ [0.3, 4.0]** ✔ (unambiguous band [0.306, 3.92] ✔); every learned Bomb natively
+  confirmed (`bombs_used` == confirmed skill events in every unforced episode).
+- **ARM-B Easy guard 12/12** ✔ (unambiguous ≥ 11 ✔).
+- → **CP1 PASS, unambiguous** → self-continue to CP2 (dev, index 89) per the preregistration.
+
+Report: S3 clears 0/24 in every model (learned-only); S1 Hard 20k mean ARM-B 7,517.50 vs CONTROL 7,785.38 (0.966;
+per lineage 7,890 / 7,796 / 6,866 vs 5,592 / 8,803 / 8,962), 0/24 clears each, ARM-B 13 Bombs; Easy deaths ARM-B 7 vs
+CONTROL 2 (all 12 cleared in both). CONTROL unforced (report) is identical to CONTROL forced in every episode (its skill
+head never takes a Bomb: 0 Bombs). Bomb precision (read-only S30F reason): 19 of 45 S3 learned Bombs within 30
+decisions before a fallback decision (Hard 6 / 13). Training: rule-Bomb labels over indices 72–89 = 14 / 17 / 12
+(48500 / 48600 / 48700), every one Bomb-valid and natively confirmed, 0 requests masked; CONTROL 0 requests; all 108
+phase-row checks ok; S30F override rate at index 80 ≈ 3.2–3.4 % (ARM-B) vs 2.6–3.7 % (CONTROL) of alive decisions.
+
+**Infrastructure note (report-only block, disclosed):** every S1 Hard val episode (72 = 8 seeds × 3 models × 3
+lineages) ran to its end but its child exited rc 1 at the very last step: the pinned M56 difficulty stamp
+(`m56._stamp_report`) has names only for Easy / Normal (`KeyError: 3`), so `<prefix>.difficulty.json` was not written.
+The episodes' report, trace, fatal, skill and `m56meta.json` files (reported difficulty [3] at every decision) are
+complete; `cp1-compute` reads the Hard block from them (`stamp_recovered_episodes`: s1h 72, s3e 0, s1e 0). The Hard
+block is not part of any CP1 criterion. Fix before any CP2 episode: the val child now uses `stamp_report` (the same
+stamp with the name table extended to Hard / Lunatic; tested). Their budget charge stays the worst case (20,015 each).
+
+**Decisions:** CP1 jobs charged 5,952,453 (window 200,704 + training 903,168 + validation per job; the 72 Hard episodes
+charged at 20,015 each); actual 5,079,891. M106 so far: checks 310,972 + CP1 5,952,453 charged = 6,263,425 (actual
+5,390,863) ≤ 10M; CP2 per-job hard stop 1,580,000 keeps the total ≤ 11.0M charged (hard stop 12M).

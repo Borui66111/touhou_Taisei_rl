@@ -121,6 +121,29 @@ class Rules(unittest.TestCase):
         self.assertIsNone(m.cp2_gate(ev))
 
 
+class Stamp(unittest.TestCase):
+    def test_stamp_report_hard(self):
+        import json
+        with tempfile.TemporaryDirectory() as d:
+            pre = pathlib.Path(d) / 's1_1'
+            pathlib.Path(f'{pre}.m56meta.json').write_text(json.dumps({'reported_difficulty_values': [3], 'stage_id': 1}))
+            m.stamp_report(pre, 3)
+            out = json.loads(pathlib.Path(f'{pre}.difficulty.json').read_text())
+            self.assertEqual((out['difficulty_name'], out['reported_difficulty_values']), ('Hard', [3]))
+            with self.assertRaises(RuntimeError):
+                m.stamp_report(pre, 2)
+            self.assertFalse(m._recoverable(pre))                 # stamp now present
+
+    def test_recoverable(self):
+        with tempfile.TemporaryDirectory() as d:
+            pre = pathlib.Path(d) / 's1_2'
+            for suf in ('report.jsonl.gz', 'fatal.json', 'skill.json', 'm56meta.json'):
+                pathlib.Path(f'{pre}.{suf}').write_text('x')
+            self.assertTrue(m._recoverable(pre))
+            pathlib.Path(f'{pre}.skill.json').unlink()
+            self.assertFalse(m._recoverable(pre))
+
+
 class Rows(unittest.TestCase):
     @staticmethod
     def _row(move, req=0, valid=1, stored=None, arm='bomb'):

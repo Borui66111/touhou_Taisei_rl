@@ -680,6 +680,23 @@ def install_val_observer(prefix, mode):
     torch_ppo.evaluate = evaluate
 
 
+DIFFICULTY_NAME = {1: 'Easy', 2: 'Normal', 3: 'Hard', 4: 'Lunatic'}
+
+
+def stamp_report(prefix, d):
+    """m56._stamp_report with the difficulty name table extended to Hard / Lunatic (the pinned M56 table has only Easy /
+    Normal and raised KeyError 3 after every completed Hard episode of CP1 run 48755084613); otherwise identical:
+    configured + reported difficulty into <prefix>.difficulty.json, fail closed on a reported mismatch."""
+    meta = json.loads(pathlib.Path(str(prefix) + '.m56meta.json').read_text())
+    out = {'configured_difficulty': d, 'difficulty_name': DIFFICULTY_NAME[d],
+           'reported_difficulty_values': meta['reported_difficulty_values'],
+           'reported_field': 'taisei_ffi.State.difficulty (pre-step snapshot env.prev[0], every decision)',
+           'stage_id_reported': meta['stage_id']}
+    if out['reported_difficulty_values'] != [d]:
+        raise RuntimeError('reported difficulty mismatch')
+    pathlib.Path(str(prefix) + '.difficulty.json').write_text(json.dumps(out, sort_keys=True) + '\n')
+
+
 def cmd_val_episode(argv):
     """One learned-only episode = M87 CP2's dev child (m87.cmd_dev_episode unchanged) with the skill mode set and the
     read-only observer underneath; gates: val (CP1; index-80 job-local models, after the preregistration), dev (CP2;
@@ -738,6 +755,8 @@ def cmd_val_episode(argv):
     m87.DEV87 = {blk: (stage, d, [seed])}
     m87.index71_model = lambda q, arm, results=None: (mf, h)
     install_val_observer(a.out_prefix, mode)
+    import m56_normal_gate as m56
+    m56._stamp_report = stamp_report          # infra fix (CP1 run 48755084613): M56's stamp names only Easy / Normal
     return m87.cmd_dev_episode(['dev-episode', '--library', a.library, '--resource-path', a.resource_path,
                                 '--model', str(mf), '--model-sha256', h, '--parent', str(p), '--arm', who,
                                 '--block', blk, '--seed', str(seed), '--out-prefix', a.out_prefix])
@@ -1138,10 +1157,19 @@ def collect(job_id, results=HERE / 'fanout' / 'results'):
     return m90mod().collect(job_id, results)
 
 
+def _recoverable(prefix):
+    """A completed episode whose only missing file is the difficulty stamp (CP1 Hard block, KeyError 3 in M56's
+    stamp after the episode): report, fatal, skill and m56meta present."""
+    return not pathlib.Path(f'{prefix}.difficulty.json').exists() and all(
+        pathlib.Path(f'{prefix}.{s}').exists() for s in ('report.jsonl.gz', 'fatal.json', 'skill.json', 'm56meta.json'))
+
+
 def _episode(m75, prefix):
     rep = m75.read_gz(f'{prefix}.report.jsonl.gz')[0]
     sk = json.loads(pathlib.Path(f'{prefix}.skill.json').read_text())
-    diff = json.loads(pathlib.Path(f'{prefix}.difficulty.json').read_text())['reported_difficulty_values']
+    recovered = _recoverable(prefix)
+    diff = json.loads(pathlib.Path(f'{prefix}.m56meta.json' if recovered else
+                                   f'{prefix}.difficulty.json').read_text())['reported_difficulty_values']
     fat = json.loads(pathlib.Path(f'{prefix}.fatal.json').read_text())
     ev = rep.get('skill_events', [])
     return {'frames': int(rep['frames']), 'alive_frames': int(rep['alive_frames']), 'cleared': bool(rep.get('cleared')),
@@ -1149,7 +1177,10 @@ def _episode(m75, prefix):
             'bombs_confirmed': sum(1 for e in ev if e.get('bomb_use_confirmed')), 'value20': value20(rep),
             'difficulty': diff, 'bomb_precision': sk.get('bomb_precision'), 'skill_requests': sk.get('skill_requests'),
             'fallback_decisions': sk.get('fallback_decisions'), 'nonfinite': sk.get('nonfinite_valid_skill_logits'),
-            'deaths_by_class': [e['class'] for e in fat['events']]}
+            'deaths_by_class': [e['class'] for e in fat['events']], 'stamp_recovered': recovered}
+
+
+REPORT_ONLY_BLOCKS = ('s1h',)
 
 
 def _blocks(m75, d, p, who, mode, what, index, design):
@@ -1158,7 +1189,7 @@ def _blocks(m75, d, p, who, mode, what, index, design):
         eps = {}
         for s in seeds:
             pre = ep_prefix(d, p, who, mode, blk, s, what, index)
-            if _ep_done(pre):
+            if _ep_done(pre) or (blk in REPORT_ONLY_BLOCKS and _recoverable(pre)):
                 eps[s] = _episode(m75, pre)
         r[blk] = eps
     return r
@@ -1200,7 +1231,10 @@ def cp1_compute(results):
              'bombs_native': all(e['bombs_used'] == e['bombs_confirmed'] for p in PARENTS for k in
                                  ('bomb_unforced', 'ctrl_unforced') for b in VAL106 for e in per[p][k][b].values()),
              'training_rows_ok': all(v.get('ok') for p in PARENTS for arm in ARMS
-                                     for v in per[p]['mechanism'][arm].values())}
+                                     for v in per[p]['mechanism'][arm].values()),
+             'stamp_recovered_episodes': {b: sum(e['stamp_recovered'] for p in PARENTS for k in
+                                                 ('bomb_unforced', 'ctrl_forced', 'ctrl_unforced')
+                                                 for e in per[p][k][b].values()) for b in VAL106}}
     out['integrity'] = integ
     if not complete:
         out['verdict'] = 'INCOMPLETE'
