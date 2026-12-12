@@ -49,3 +49,48 @@ fork exactly (checked against the logged shield rows).
 shield log, 0 mismatches) and one learned-only val episode (M111 S3 Easy 48600 / 128900, 11,899 steps, every pre-state
 equal). Both passed; their deaths are Stage 3, not part of any table. One fix after it: M92's S1 logs have no
 stage.json / difficulty.json (fallback to the s1e group, guarded by the per-step checks).
+
+## Result (computed after the declaration; `result.json`, `diag/`, `budget.json`)
+
+**Finding (preregistered rule, S6 primary classes): fork fidelity gap on S5/S6 (modal C entity type: projectile/nonlinear).** Every S5 / S6 / S1 episode re-simulated with
+all fidelity checks passing (0 skipped; BOMB logs: recomputed fork == logged shield row at every checked decision;
+learned-only logs: every pre-state equal). **Decisions: 1,011,564** (≤ 1.5M; forks are analytic).
+
+| group | life losses | primary class (j0 = k − 10) |
+|---|---|---|
+| **S6 Easy** | 77 | D 8 (10.4 %), S 0 (0.0 %), A 24 (31.2 %), B 5 (6.5 %), C 40 (51.9 %) |
+| S5 Easy | 82 | D 4 (4.9 %), S 0 (0.0 %), A 19 (23.2 %), B 11 (13.4 %), C 48 (58.5 %) |
+| S1 Easy control (learned-only) | 38 | D 0 (0.0 %), S 14 (36.8 %), A 0 (0.0 %), B 20 (52.6 %), C 4 (10.5 %) |
+
+- Rules triggered on S6: ['fork fidelity gap on S5/S6'] (C 51.9 % ≥ 30 %; B 6.5 %; A 31.2 % < 50 %). S5 gives the same verdict (C 58.5 %).
+- **S6 class-C entity types:** {'laser': 3, 'projectile/linear': 15, 'projectile/nonlinear': 22} — **22 of the 40 are nonlinear-moving enemy bullets with
+  flags 19 (NOSPAWNFLARE | NOSPAWNFADE | NOCLEAR; collision 12.6 × 12.6) in boss phase 9 (the final spell)**: their
+  position at the fatal step is 5.5–53.8 px (20 of 22: > 24 px) away from where the exported-velocity extrapolation from 10 decisions earlier puts them, and
+  the fork (even with the exact played path, even restricted to the killer) predicts no hit at any of the 10 forks,
+  including 1 frame before. NOCLEAR also means a Bomb cannot clear them. The remaining C killers: linear projectiles
+  15 (contact metric at death ≈ 0.25, i.e. grazing-boundary hits the fork's ellipse misses) and lasers 3.
+- **S5 class-C entity types:** {'laser': 21, 'projectile/linear': 11, 'projectile/nonlinear': 16} — lasers (boss phases 2 / 6; the v1 fork's lasers are
+  static) and nonlinear projectiles (boss phase 5).
+- **Class A (report):** S6 23 / 24 and S5 17 / 19 are **lasers** that are not collision-active in any of the 10 fork
+  snapshots (they become active at the fatal step; S6: 17 outside boss fights). The v1 fork ignores lasers until they
+  are collision-active, so these are also a fork blind spot (telegraph not modelled), counted as A under the declared
+  rule.
+- **Any-fork (secondary):** S6 {'A': 18, 'B': 8, 'C': 42, 'D': 8, 'S': 1}; S5 {'A': 17, 'B': 16, 'C': 41, 'D': 4, 'S': 4}. Per offset on S6
+  the const fork predicts the death in ≤ 1 / 77 at every offset 1..10 and the exact fork in ≤ 10 / 77.
+- **S1 control:** the fork sees Stage 1 deaths: any-fork class S 33 / 38 (const fork
+  predicts the death 30 / 38 one frame before; exact fork 33 / 38 at every offset 1..10); only 4 / 38 are C, 0 A,
+  0 D. At the reference fork (10 frames before) 20 / 38 are B: the learned-only policy (no shield) changes direction
+  inside the last 10 frames, so the held-action path misses a hit the exact path sees. The brief expected B / C ≈ 0
+  on S1; C is ≈ 0, B is not (no shield there). 38 control deaths, not 40 (all spent S1 Easy val deaths).
+- Killer kinds S6: {'enemy': 3, 'laser': 26, 'projectile': 43, 'unidentified': 5}; S5: {'enemy': 4, 'laser': 39, 'projectile': 39}. Unidentified S6 5 (metric > 1.0).
+  Boss active at the fatal step: S6 73 %, S5 67 %.
+- Per-lineage S6 classes: {'48500': {'A': 8, 'B': 1, 'C': 13, 'D': 3, 'S': 0}, '48600': {'A': 9, 'B': 2, 'C': 13, 'D': 1, 'S': 0}, '48700': {'A': 7, 'B': 2, 'C': 14, 'D': 4, 'S': 0}} (C is the largest class on all three).
+
+**Next (brief):** fix the fork + shield retest (core module → auditor): candidate fixes named by this table —
+(1) bullet motion beyond constant exported velocity (S6 final spell NOCLEAR bullets: e.g. finite-difference /
+second-order extrapolation from the previous snapshot), (2) moving lasers (the existing opt-in tskill3 v1.2 / v1.3
+laser models), (3) not-yet-active lasers (telegraphs) as hazards. Not a capability result.
+
+Limits: analytic fork only (no engine fork); killer identification by contact metric (5 / 77 S6 unidentified → D);
+A uses collision-active laser segments only; 77 S6 / 82 S5 deaths from two tasks' val logs (B89, LATE, M75-107
+bases), lineage-stratified; S1 control is learned-only and 38 deaths.
