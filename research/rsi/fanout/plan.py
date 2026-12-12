@@ -63,6 +63,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m110_hn_bomb.py'}                          # m
 ALLOWED_MODES |= {'m110-cp1', 'm110-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m113_b89_frontier.py'}                      # m113: M113 B89 BOMB base on S1 Lunatic + S4 Normal (lane B)
 ALLOWED_MODES |= {'m113-cp1', 'm113-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m115_late_combo.py'}                        # m115: M115 LATE-107 vs B89 BOMB base on S5/S6 Easy + S3 Normal (lane B)
+ALLOWED_MODES |= {'m115-cp1', 'm115-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 

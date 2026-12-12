@@ -1,0 +1,78 @@
+# M115 — LATE-107 vs B89 as the BOMB-stack base on the Stage 5/6 frontier (lane B)
+
+Brief `claude/taisei-rsi-worker-brief-20261212-c.md` rank 2 (supervisor Cycle 74). Eval only, no training.
+
+**H115:** M111's late-stage exposure (learned-only S5+S6 1.73× over ARM-B-89) carries into the BOMB stack: LATE-107 +
+S30F + M98 rule survives Stage 5/6 Easy longer and clears Stage 5 more often than B89-COMBO (M112 dev S5 7/48, S6 0/48),
+without losing Stage 3 Normal.
+
+## Driver — `research/rsi/m115_late_combo.py` (thin wrapper over pinned `m112_b89_combo.py` 4f580ac7…)
+
+- Episode / replay children are M112's (pinned M98 child → M93 child 3e2b8383…, M97 observer dfb0df97…,
+  tti_shield_bomb c3c14a5b… BombGuard(ExtGuard h 30, fallback) + make_bomb_env; M104 stage observer 3dac7351…; M105 30k
+  rebinds acf74bbc…) with M112's learned-request layer (`install_learned`: own skill head unforced, executed Bomb =
+  rule OR learned, evaluate's masked skill argmax checked at every decision, fail closed). No pinned file is edited.
+- **Both arms are learned-Bomb policies**, so the learned layer is installed for both. `cmd_episode` is
+  `m112.cmd_episode` with that one difference (same M112 calls in the same order). Inside M112's code `who_of` maps
+  both M115 candidates to M112's learned-arm label (so `m112.load` requires a learned record for every episode); this
+  file splits the arms with `who_of_arm`.
+- Rebinds only (`bind()`): task / marks, out dir, stages and seeds, identities, scan block, job names, budgets,
+  ME = this file, and the arm naming (cand, ALL_CANDS, WHO, model_path, committed_model_sha).
+- New code: score-based CP1 / final rules (brief verbatim), compute over M112's `load` / `arm_report`, the runner loop
+  (M112's queue: seed-major, per seed S5E → S6E → S3N, REF then ARM), `cp2-launch` (M112's `cp2_launch` with M115's
+  constants), step 0, collect (manifests checked; CP2 replays of the lowest-seed ARM dev clear per cleared stage), seed
+  scan. Tests: `test_m115_late_combo.py` (14), CI-registered; `fanout/plan.py` allowlist (additive `|=` lines).
+
+**Arms (per lineage 48500 / 48600 / 48700), identical BOMB stack (S30F + pinned M98 rule, skill head unforced):**
+
+| Arm | Model | sha256 (pinned = runner manifest) |
+|---|---|---|
+| REF = B89 | M106 ARM-B index-89, `fanout/results/m106-cp1-20261211/cp1-<p>/m106_bomb_of_<p>/cp2_model_phase89.pt` | M112's pins a64701f3 / 49891ff2 / e1cdcdd7 |
+| ARM = LATE-107 | M111 ARM-L index-107, `fanout/results/m111-cp1-20261212/cp1-<p>/m111_late_of_<p>/cp2_model_phase107.pt` | 4672d401 / 8995cd24 / c3298e4a |
+
+**Seeds (lane B block 141000–141999, scanned free):** val S5 Easy 141000–141007, S6 Easy 141100–141107 (30k cap, value
+30,000 on a clear), S3 Normal 141200–141207 (20k cap); pipeline 141990–141999 (step 0 only, never counted); dev
+42152–42167 only in CP2, only after an M115 CP1 measurement with `cp1_unambiguous` true. Sealed never; lane A's
+137000–139999 never.
+
+## Step 0 (before the preregistration; local, pinned math env; **PASS**) — `step0/step0.json`
+
+122,315 decisions (limit 250,000). Local library e0845372… (build_rebuilt_sim.sh + shared SDL3; validate_rebuilt_sim
+PASS), torch 2.9.1 CPU, Python 3.13, `ATEN_CPU_CAPABILITY=default MKL_CBWR=COMPAT ONEDNN_MAX_CPU_ISA=SSE41`.
+
+- **Pins / models:** m112 4f580ac7…; all 6 model files equal their pinned sha256 and their runner manifests.
+- **Seed scan 141000–141999:** free (48,965 files, 61,353 seed integers; no ledger seed keys). Two ledger text hits,
+  T-20261128-288 and T-20261128-339 `141781`, are the numerator of the fraction 141781/16 = 8,861.31 (M87 ARM-71
+  dev-mean threshold), not seeds; classified in the driver (`NON_SEED_LEDGER_HITS`) and reported.
+- **REF identity (exact):** B89 through this binding reproduces the committed M112 CP1 B89 episodes (lineage 48600, AMD
+  EPYC 7763 runner) on all three stages — report, decisions, value, cap, trace, shield rows, Bomb record, M97 observer
+  and the learned record are identical: S5E 129001 (5,239 frames), S6E 129106 (2,686), S3N 129205 (9,202).
+- **ARM pipeline (LATE-107 48600; never counted):** difficulty reported [1] / [1] / [2] and stage 5 / 6 / 3 at reset and
+  every step; learned skill == evaluate's masked argmax at every decision (15,274 / 21,149 / 16,171 checked).
+  - S5E 141990: game over at 15,274 frames (4 deaths); 3 learned-only Bombs confirmed natively + 1 rule Bomb (a
+    death-bomb, confirmed).
+  - S6E 141991: game over at 21,149 (3 deaths); 2 learned-only Bombs confirmed + 1 rule Bomb confirmed; 23 rule
+    requests while dead (no-ops, as M105/M112).
+  - S3N 141992: **cleared** at 16,171 (1 death), genuine; 2 learned-only + 1 rule Bomb confirmed.
+  - → learned Bombs confirmed 7, rule Bombs confirmed 3 (both sources confirmed; no extra pipeline seed needed).
+- **Replays (fresh process, open loop):** all three ARM pipeline episodes digest-equal (Bomb steps replayed).
+
+## Preregistration (criteria verbatim from the brief)
+
+| CP | Content | Pass |
+|---|---|---|
+| 1 | val × 3 lineages, 24 eps per stage per arm; S5E/S6E 30k, S3N 20k | score = mean(S5E ratio, S6E ratio) of 30k clear-as-cap means ARM/REF ≥ **1.08** AND S3N ratio ≥ 0.95. Unambiguous iff score ≥ 1.15 AND S3N ≥ 1.00 AND both S5/S6 ratios ≥ 1.00 |
+| 2 | dev 42152–42167 × 3, both arms, three stages (48 per stage per arm) | — |
+
+**SUPPORTED** iff CP2 score ≥ 1.10 AND S3N ≥ 0.95× AND ARM S5 genuine clears ≥ REF's AND every reported clear genuine AND
+the lowest-seed ARM dev clear per cleared stage replays digest-equal. **FALSIFIED** iff CP1 or CP2 score < 1.00. Else
+INDETERMINATE. First-capability rule (report): Stage 6 Easy counts as a first capability iff ARM ≥ 3/48 genuine dev
+clears + replay. Ratio = ARM pooled mean value / REF pooled mean value per stage. A non-unambiguous CP1 pass stops for the
+supervisor (G6). Report: clears, deaths, Bombs by source (learned / rule / both / dead-state no-ops), override rate, stay
+share, boss phase at death.
+
+**Budget:** ≤ 6.0M, hard stop 7.0M. Step 0 ≤ 250,000; CP1 3 jobs × per-job stop 1,281,000 (worst 1,280,720; nothing can
+be cut). CP2 is launched only if decisions so far + 3 × CP2 per-job stop + 80,045 (replay reserve) ≤ 7,000,000, with
+per-job stop = min(2,561,440, (7,000,000 − so far − 80,045) // 3) AND each lineage's projection 2 × (its CP1 decisions) ×
+1.05 ≤ the per-job stop (M112's rule; margin 1.05 because M112's measured CP2/CP1 per job was 1.93–2.00); otherwise stop
+for the supervisor.
