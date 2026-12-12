@@ -70,3 +70,27 @@ ONEDNN_MAX_CPU_ISA=SSE41) — PASS, 37,778 decisions
 
 Ledger **T-20261128-385** (experiment_plan), committed with this README, before any dev episode. Driver at
 preregistration: `m117_s3h_confirm.py` sha256 `af9fcfd1b7791b8f2a50292e0c0cb4a3d6103e749977e81336320932177418e6`, tests `test_m117_s3h_confirm.py` sha256 `7cfc4d69e053d5fca246136bb4e3e6e6a926f1ad04d3a32a04e1cb584385c06f` (10 tests).
+
+## CP2 (dev) result — **H117 SUPPORTED** (review_required; counts only via the auditor, run 23)
+
+Spec `fanout/jobs/m117-cp2-20261212.json` @ 8f18201b → fan-out run **48940349794** (48500 Intel 6975P-C 33.1 min,
+48600 Intel 6975P-C 28.9 min, 48700 AMD EPYC 9V45 24.0 min; 96/96 episodes rc 0, nothing cut). Collected with manifests
+checked (`cp2/`, `cp2.json`); `recompute` → cp2_reproduced true.
+
+- **B89-COMBO (primary) dev S3 Hard genuine clears 8/48** (48500 **2**, 48600 **3**, 48700 **3**) ≥ 3 ✔; reported
+  clears 8, **all 8 genuine** ✔ (clear frames [15236, 16265, 16449, 16617, 16739, 16955, 17305, 17430]); **lowest-seed B89 clear 42152 / 48600 replays
+  open-loop digest-equal** (17,305 steps, 8 Bombs, won; `replay_b89_s3h/`) ✔ → **SUPPORTED** — candidate first Stage 3
+  Hard capability ("with skills: Bombs" row): learned base + S30F shield + fixed M98 rule + learned Bombs (test-time
+  stack, not learned-only).
+- B89 20k mean 10,735.98 (per lineage 10,390.94, 10,878.12, 10,938.88); deaths 134;
+  Bombs natively confirmed 202 (learned 171, rule 30, both 1; 6 learned requests while dead = no-ops);
+  shield override rate 5.73 %; boss-active life losses 59 / 140 (42 %; boss phase 1: 47); 0 alive at the cap.
+- **Report only — LATE-107-COMBO** on the same seeds: genuine clears **7/48** (2 / 2 / 3), all genuine, lowest-seed
+  clear 42152 / 48700 replays digest-equal (15,857 steps, 8 Bombs); 20k mean 11,312.33 (per lineage
+  12,141.19, 9,885.88, 11,909.94); deaths 137; Bombs 213
+  (learned 180, rule 29, both 4); override 4.84 %;
+  boss-active life losses 67 / 138 (49 %). LATE cannot be promoted by this task (selection on dev).
+- Val → dev: B89 3/24 val (M116) → 8/48 dev, consistent.
+
+**Decisions M117: 1,092,468** (step 0 37,778 + CP2 1,021,528 + replays 33,162) ≤ 1.6M.
+Ledger: CP2 measurement **T-20261128-387** + result **T-20261128-388** (both review_required).
