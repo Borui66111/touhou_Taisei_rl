@@ -413,6 +413,8 @@ on:
       - "research/rsi/test_tti_fork2.py"
       - "research/rsi/m119_step0_select.py"
       - "research/rsi/test_m119_step0_select.py"
+      - "research/rsi/m119_kinematic_fork.py"
+      - "research/rsi/test_m119_kinematic_fork.py"
       - "research/rsi/evidence/m119_kinematic_fork_20261212/**"
       - "research/rsi/m88_long_horizon.py"
       - "research/rsi/test_m88_long_horizon.py"
@@ -584,6 +586,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m118_fork_fidelity.py' -v
           python -m unittest discover -s research/rsi -p 'test_tti_fork2.py' -v
           python -m unittest discover -s research/rsi -p 'test_m119_step0_select.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m119_kinematic_fork.py' -v
           python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
@@ -677,6 +680,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m118_fork_fidelity.py' -v
           python -m unittest discover -s research/rsi -p 'test_tti_fork2.py' -v
           python -m unittest discover -s research/rsi -p 'test_m119_step0_select.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m119_kinematic_fork.py' -v
           python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
           python -m unittest discover -s research/rsi -p 'test_m79_laser_tti_v13.py' -v
       - name: Diagnose pinned source access without running native Taisei
