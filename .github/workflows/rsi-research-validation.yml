@@ -394,6 +394,9 @@ on:
       - "research/rsi/m113_b89_frontier.py"
       - "research/rsi/test_m113_b89_frontier.py"
       - "research/rsi/evidence/m113_b89_frontier_20261212/**"
+      - "research/rsi/m114_mix_curriculum.py"
+      - "research/rsi/test_m114_mix_curriculum.py"
+      - "research/rsi/evidence/m114_mix_curriculum_20261212/**"
       - "research/rsi/m115_late_combo.py"
       - "research/rsi/test_m115_late_combo.py"
       - "research/rsi/evidence/m115_late_combo_20261212/**"
@@ -562,6 +565,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m110_hn_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m113_b89_frontier.py' -v
           python -m unittest discover -s research/rsi -p 'test_m115_late_combo.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
           python -m unittest discover -s research/rsi -p 'test_human_demo_convert.py' -v
@@ -649,6 +653,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m110_hn_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m113_b89_frontier.py' -v
           python -m unittest discover -s research/rsi -p 'test_m115_late_combo.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
           python -m unittest discover -s research/rsi -p 'test_m79_laser_tti_v13.py' -v
       - name: Diagnose pinned source access without running native Taisei
         run: |
