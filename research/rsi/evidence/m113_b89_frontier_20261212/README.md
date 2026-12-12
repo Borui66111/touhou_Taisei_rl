@@ -7,8 +7,32 @@ m93 3e2b8383…, m104 3dac7351…, m105 acf74bbc…). Episode / replay children 
 constants are rebound (`bind()`). New code: clears-based rules, compute over M112's `load` / `arm_report`, runner
 loop, step 0, collect (replays), seed scan (M112's rule, own dirs skipped). Tests `test_m113_b89_frontier.py` (11).
 
-**Status: step 0 only — NOT preregistered.** M113 runs only if M112 is not FALSIFIED (brief); the preregistration is
-committed after M112's CP2 result, before any counted episode.
+**Status:** step 0 committed @ eb239656 before M112's result (not preregistered then). M112 → **SUPPORTED** (T-20261128-368
+@ 63f5fc37), so M113 is eligible; the preregistration below was committed before any counted episode.
+
+## Preregistration (written before any counted episode)
+
+**H113** (brief, verbatim): B89's S3 Normal gain (M112 CP1: 16 vs 5 genuine clears) carries to the other frontier
+settings where the BOMB stack still fails a third of games: S1 Lunatic (M99 dev 31/48) and S4 Normal (M107 dev 29/48).
+- **Arms** (per lineage 48500 / 48600 / 48700), exactly as M112: REF = M75 index-107 + S30F + M98 rule (skill forced 0);
+  B89 = M106 ARM-B index-89 (sha-pinned) + the same S30F + M98 rule, own skill head unforced (executed Bomb = rule OR
+  learned; sources logged).
+- **Groups:** s1l = Stage 1 Lunatic (difficulty 4), s4n = Stage 4 Normal (difficulty 2); cap 20,000; value = 20,000 on
+  a clear else alive frames. Genuine clear = M112's `genuine` (pinned m98.genuine: M97's native checks, Bombs allowed,
+  difficulty values == [d]; AND M104's stage check).
+- **Seeds (lane B, block 140000–140999, scanned free twice):** val S1L 140000–140007, S4N 140100–140107 (× 3 lineages ×
+  2 arms = 24 eps per stage per arm); pipeline 140990–140999 (step 0 only); dev 42152–42167 only in CP2, only after a
+  succeeded M113 CP1 measurement with `cp1_unambiguous` true. Sealed never; lane A's 137000–139999 never.
+- **CP1** (val, GitHub-hosted runners, one job per lineage, both arms, seed-major queue): **PASS iff pooled genuine
+  clears B89 − REF ≥ +5 of 48 AND each stage B89 ≥ REF − 1. Unambiguous iff ≥ +8 AND each stage B89 ≥ REF.** A
+  non-unambiguous pass stops for the supervisor; a non-pass stops (FALSIFIED if pooled B89 ≤ REF, else INDETERMINATE).
+- **CP2** (dev 42152–42167 × 3, both arms, both stages, 48 per stage per arm).
+- **SUPPORTED iff CP2 pooled genuine clears B89 ≥ REF + 8 of 96 AND each stage B89 ≥ REF − 2 AND every reported clear
+  genuine AND the lowest-seed B89 dev clear per stage replays digest-equal. FALSIFIED iff CP1 or CP2 pooled B89 clears
+  ≤ REF. Else INDETERMINATE.** Report: 20k means, deaths, Bombs by source, override rate, stay share.
+- **Budget:** ≤ 5.5M, hard stop 6.5M; step 0 120,087 (done); CP1 per-job stop 640,480 (= worst case, 32 eps); CP2
+  per-job stop 1,280,960 (= worst, 64 eps); replays ≤ 2 × 20,015. No episode can be cut.
+- **Fallback:** FALSIFIED → M75-107 stays the BOMB base outside Stage 3 Normal.
 
 ## Step 0 (before the preregistration; local, 2 cores, pinned math env; PASS) — `step0/step0.json`
 
