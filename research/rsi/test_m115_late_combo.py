@@ -195,5 +195,83 @@ class Gates(unittest.TestCase):
         self.assertFalse(m112.seed_allowed(_ns(seed=43000), events=[PRE]))
 
 
+class AmendmentA(unittest.TestCase):
+    """Supervisor Cycle 76 (brief 2026-12-12-d rank 1): CP2 with REF reused from the M112 CP2 B89 dev episodes."""
+
+    def test_cp2_gate_amendment_a(self):
+        # the real M115 CP1 (T-378) is status review_required with cp1_unambiguous true: only Amendment A opens CP2
+        cp1 = dict(CP1_OK, status='review_required', metrics={'cp1_unambiguous': True, 'cp1_pass': True})
+        amend = {'kind': 'experiment_plan', 'intervention': 'M115 Amendment A (supervisor Cycle 76)', 'event_id': 'T-3',
+                 'parent_ids': ['T-2', 'T-1'], 'metrics': {'cites': ['T-2', 'T-1']}}
+        self.assertIsNone(m112.cp2_gate([PRE, cp1]))                                   # no amendment: stop
+        self.assertEqual(m112.cp2_gate([PRE, cp1, amend]), 'T-2')
+        self.assertIsNone(m112.cp2_gate([PRE, amend, cp1]))                            # amendment must follow CP1
+        self.assertIsNone(m112.cp2_gate([PRE, cp1, dict(amend, parent_ids=['T-1'], metrics={})]))   # must cite CP1
+        self.assertIsNone(m112.cp2_gate([PRE, cp1, dict(amend, intervention='M113 Amendment A')]))  # other task
+        self.assertIsNone(m112.cp2_gate([PRE, cp1, dict(amend, kind='measurement')]))
+        self.assertIsNone(m112.cp2_gate([PRE, dict(cp1, metrics={'cp1_pass': False}), amend]))     # CP1 must pass
+        self.assertTrue(m112.seed_allowed(_ns(seed=42152, dev=True), events=[PRE, cp1, amend]))
+        self.assertTrue(m112.seed_allowed(_ns(seed=42152, dev=True, cand='m106_bomb_of_48600', stage=3, difficulty=2),
+                                          events=[PRE, cp1, amend]))              # identity-gate REF dev episode
+        self.assertFalse(m112.seed_allowed(_ns(seed=42152, dev=True), events=[PRE, cp1]))
+
+    def test_run_specs_arm_only_on_cp2(self):
+        self.assertEqual(m.run_specs('cp1', 48600), m112.specs('cp1', 48600))
+        s = m.run_specs('cp2', 48700)
+        self.assertEqual(len(s), 48)
+        self.assertTrue(all(x[1] == 'm111_late_of_48700' and x[5] and x[4] in m.DEV_SEEDS for x in s))
+        self.assertEqual(s[0], ('s5e', 'm111_late_of_48700', 5, 1, 42152, True, 30015))
+        self.assertEqual(s[2], ('s3n', 'm111_late_of_48700', 3, 2, 42152, True, 20015))
+        self.assertEqual(sum(x[-1] for x in s), m.CP2_ARM_JOB_WORST)
+
+    def test_budget_amendment_a(self):
+        self.assertEqual(m.CP2_ARM_JOB_WORST, 1_280_720)
+        self.assertEqual(m.IDENTITY_WORST, 80_045)
+        used = 2_352_873                                     # through CP1 (T-378)
+        self.assertLessEqual(m.CP2_ARM_JOB_WORST, (m.TOTAL_HARD_STOP - used - m.IDENTITY_WORST) // 3)
+        # worst case 6,355,123 <= the unchanged 7.0M hard stop (expected about 4.8M, the brief)
+        self.assertLessEqual(used + m.IDENTITY_WORST + 3 * m.CP2_ARM_JOB_WORST + m.REPLAY_RESERVE, m.TOTAL_HARD_STOP)
+
+    def test_rebound_restores(self):
+        before = (m112.TASK_ID, list(m112.ALL_CANDS))
+        with self.assertRaises(RuntimeError):
+            with m.rebound(TASK_ID='M112', ALL_CANDS=['x']):
+                self.assertEqual(m112.TASK_ID, 'M112')
+                raise RuntimeError('boom')
+        self.assertEqual((m112.TASK_ID, list(m112.ALL_CANDS)), before)
+        self.assertEqual(before[0], 'M115')
+
+    def test_identity_passed(self):
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            self.assertFalse(m.identity_passed(d))
+            f = pathlib.Path(d) / m.ID_DIR / 'identity.json'
+            f.parent.mkdir()
+            ok = {g: {'pass': True, 'equal': {'report': True, 'trace': True}} for g in m.GROUPS}
+            f.write_text(json.dumps({'pass': True, 'identity': ok}))
+            self.assertTrue(m.identity_passed(d))
+            f.write_text(json.dumps({'pass': True, 'identity': dict(ok, s6e={'pass': True, 'equal': {'trace': False}})}))
+            self.assertFalse(m.identity_passed(d))
+            f.write_text(json.dumps({'pass': True, 'identity': {'s5e': ok['s5e']}}))
+            self.assertFalse(m.identity_passed(d))
+
+    def test_ref_dev_reuse(self):
+        # the committed M112 CP2 B89 dev episodes (manifests checked, M112's integrity checks): 48 per stage, means =
+        # the supervisor's recount (S5E 15,448.81, S6E 16,813.08, S3N 15,264.85)
+        ref = m.load_ref_dev()
+        self.assertIsNotNone(ref)
+        want = {'s5e': '15448.81', 's6e': '16813.08', 's3n': '15264.85'}
+        for g in m.GROUPS:
+            self.assertEqual(len(ref[g]), 48)
+            self.assertTrue(all(m.who_of_arm(x['cand']) == 'b89' and x['ep']['task'] == 'M112' for x in ref[g]))
+            self.assertEqual(sorted({x['seed'] for x in ref[g]}), m.DEV_SEEDS)
+            self.assertEqual(f"{float(m112.mean([x['ep']['value20'] for x in ref[g]])):.2f}", want[g])
+        for g in m.GROUPS:
+            for suf in ('json', 'bomb.json', 'learned.json', 'm97obs.json', 'stage.json', 'trace.jsonl.gz',
+                        'shield.jsonl.gz'):
+                self.assertTrue(pathlib.Path(f'{m.ref_dev_prefix(g, m.ID_LINEAGE, m.ID_SEED)}.{suf}').exists())
+
+
 if __name__ == '__main__':
     unittest.main()

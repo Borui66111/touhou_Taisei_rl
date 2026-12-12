@@ -47,12 +47,29 @@ Budget: <= 6.0M, hard stop 7.0M = step 0 <= 250,000; CP1 3 jobs x 1,281,000 (48 
   stop = min(2,561,440, (7,000,000 - so far - 80,045) // 3) AND each lineage's projection 2 x (its CP1 decisions) x 1.05
   <= the per-job stop (M112's rule; M112's measured CP2/CP1 per job was 1.93-2.00); otherwise stop for the supervisor.
 
-Modes: episode / replay (children), step0, m115-cp1 / m115-cp2 (runner entries), cp2-launch, collect, recompute,
-  seed-scan.
+Amendment A (supervisor Cycle 76, brief claude/taisei-rsi-worker-brief-20261212-d.md rank 1; criteria UNCHANGED):
+  CP2 halves its cost by reusing REF. M115's REF (B89 in the identical BOMB stack) was already played on exactly the CP2
+  configuration (dev 42152-42167 x 3 lineages; S5E/S6E 30k, S3N 20k) as M112 CP2's B89 arm. The CP2 gate (pinned
+  m112.cp2_gate with the mark 'M115 Amendment A') opens on CP1 T-20261128-378 (cp1_pass) + the 'M115 Amendment A'
+  experiment_plan citing it. Then:
+  * identity gate (`cp2-identity`, before any ARM dev episode): REF through this file's episode child on lineage 48600,
+    dev seed 42152, one episode per stage; report, decisions, value, cap, trace, shield rows, Bomb record, learned
+    record, M97 observer final and M104 stage record must equal the committed M112 CP2 files
+    (fanout/results/m112-cp2-20261212/cp2-48600/cp2/<g>/m106_bomb_of_48600/bomb/42152.*); writes
+    OUT_DIR/cp2_identity/identity.json. All equal -> REF dev = the 144 committed M112 CP2 B89 episodes (read only;
+    every M112 runner SHA256SUMS line checked first; loaded with M112's own integrity checks under task 'M112').
+    Any mismatch -> stop (the brief's fallback -- REF also on dev, hard stop 7.2M -- needs its own launch).
+  * CP2 runner (`m115-cp2`): ARM = LATE-107 only (48 dev episodes per lineage, seed-major); refuses to start without a
+    passing identity.json; per-job line = the ARM-only worst case 1,280,720 (<= (7.0M - used - identity) // 3).
+  * compute / collect for CP2: ARM from this task's runs, REF from the M112 files; rules unchanged.
+
+Modes: episode / replay (children), step0, m115-cp1 / m115-cp2 (runner entries), cp2-launch, cp2-identity, collect,
+  recompute, seed-scan.
 """
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import json
 import os
@@ -81,7 +98,7 @@ import m112_b89_combo as m112  # noqa: E402  (pinned above; imports the pinned m
 
 m98, m104 = m112.m98, m112.m104
 TASK_ID, PREREG_MARK, CP1_MARK = 'M115', 'M115 preregistration', 'M115 CP1'
-AMEND_A_MARK = 'M115 Amendment A'      # not issued; M112's gate needs the name
+AMEND_A_MARK = 'M115 Amendment A'      # supervisor Cycle 76 (brief 2026-12-12-d rank 1): REF reused from M112 CP2
 OUT_DIR = HERE / 'evidence' / 'm115_late_combo_20261212'
 RESULTS = m112.RESULTS
 M111_RESULTS = RESULTS / 'm111-cp1-20261212'
@@ -126,6 +143,13 @@ REPLAY_RESERVE = sum(EP_WORST[v[2]] for v in STAGES.values())                   
 BUDGET, TOTAL_HARD_STOP = 6_000_000, 7_000_000
 CP2_PROJECTION_MARGIN = Fraction(105, 100)
 JOBS = {'cp1': 'm115-cp1-20261212', 'cp2': 'm115-cp2-20261212'}
+# Amendment A: REF dev episodes = M112 CP2 B89 arm (committed runner outputs, read only)
+M112_CP2 = RESULTS / 'm112-cp2-20261212'
+M112_TASK = 'M112'
+ID_LINEAGE, ID_SEED = 48600, 42152
+CP2_ARM_JOB_WORST = sum(len(DEV_SEEDS) * EP_WORST[v[2]] for v in STAGES.values())       # 1,280,720
+IDENTITY_WORST = REPLAY_RESERVE                                                          # 80,045 (one per stage)
+ID_DIR = 'cp2_identity'
 ME = [sys.executable, str(pathlib.Path(__file__).resolve())]
 # ledger text hits in the block that are not seeds (classified by reading the events; reported, never ignored silently)
 NON_SEED_LEDGER_HITS = {('T-20261128-288', 141781): 'numerator of the fraction 141781/16 = 8,861.31 (M87 ARM-71 dev mean '
@@ -299,6 +323,83 @@ def cmd_episode(argv):
     return m98.cmd_episode(argv)
 
 
+# ------------------------------------------------------------------ Amendment A: REF reuse (pure parts tested)
+def run_specs(cp, p):
+    """M112's seed-major queue; CP2 (Amendment A): ARM only (REF comes from the M112 CP2 files)."""
+    s = m112.specs(cp, p)
+    return s if cp == 'cp1' else [x for x in s if who_of_arm(x[1]) == ARM]
+
+
+@contextlib.contextmanager
+def rebound(**kw):
+    """Temporarily rebind M112 module names (restored on exit, also on error)."""
+    old = {k: getattr(m112, k) for k in kw}
+    for k, v in kw.items():
+        setattr(m112, k, v)
+    try:
+        yield m112
+    finally:
+        for k, v in old.items():
+            setattr(m112, k, v)
+
+
+def check_manifest(d):
+    """Every SHA256SUMS line of a committed runner output dir -> list of mismatches (empty = ok)."""
+    bad = []
+    for line in (pathlib.Path(d) / 'SHA256SUMS').read_text().splitlines():
+        hsh, _, rel = line.partition('  ')
+        if not (pathlib.Path(d) / rel).is_file() or _sha256(pathlib.Path(d) / rel) != hsh:
+            bad.append(rel)
+    return bad
+
+
+def ref_dev_dir(p):
+    return M112_CP2 / f'cp2-{p}'
+
+
+def ref_dev_prefix(g, p, seed):
+    return ref_dev_dir(p) / 'cp2' / g / cand(p, REF) / BOMB / str(seed)
+
+
+def identity_compare(pre, ref):
+    """Field-wise equality of one REF episode played here vs the committed M112 CP2 episode (task id excluded)."""
+    mine, theirs = (json.loads(pathlib.Path(f'{x}.json').read_text()) for x in (pre, ref))
+    eq = {k: mine[k] == theirs[k] for k in ('report', 'decisions', 'value20', 'cap', 'cand', 'seed', 'stage',
+                                            'model_sha256', 'difficulty', 'difficulty_values', 'guard_rows')}
+    eq['trace'] = m98.read_gz(f'{pre}.trace.jsonl.gz') == m98.read_gz(f'{ref}.trace.jsonl.gz')
+    eq['shield'] = m98.read_gz(f'{pre}.shield.jsonl.gz') == m98.read_gz(f'{ref}.shield.jsonl.gz')
+    for suf in ('bomb', 'learned', 'm97obs', 'stage'):
+        eq[f'{suf}_record'] = json.loads(pathlib.Path(f'{pre}.{suf}.json').read_text()) == json.loads(
+            pathlib.Path(f'{ref}.{suf}.json').read_text())
+    return eq
+
+
+def identity_passed(out_dir=None):
+    f = pathlib.Path(out_dir or OUT_DIR) / ID_DIR / 'identity.json'
+    if not f.exists():
+        return False
+    j = json.loads(f.read_text())
+    return bool(j.get('pass')) and sorted(j.get('identity', {})) == sorted(GROUPS) and \
+        all(v.get('pass') and all(v['equal'].values()) for v in j['identity'].values())
+
+
+def load_ref_dev():
+    """REF dev episodes = the committed M112 CP2 B89 episodes, per lineage: runner manifest checked, then M112's own
+    load (all integrity checks) with task 'M112' and only that lineage's REF candidate. -> {group: [eps]} or None."""
+    res = {g: [] for g in GROUPS}
+    for p in PARENTS:
+        bad = check_manifest(ref_dev_dir(p))
+        if bad:
+            raise RuntimeError(f'M112 CP2 manifest mismatch in cp2-{p}: {bad[:3]}')
+        with rebound(TASK_ID=M112_TASK, ALL_CANDS=[cand(p, REF)]):
+            eps = m112.load(ref_dev_dir(p), 'cp2')
+        if eps is None:
+            return None
+        for g in GROUPS:
+            res[g] += eps[g]
+    return res
+
+
 # ------------------------------------------------------------------ runner (M112's loop and queue)
 def cmd_runner(a, cp):
     m93 = m112.apply(GROUPS[0], cp)
@@ -309,9 +410,11 @@ def cmd_runner(a, cp):
     p = int(a.parent)
     if p not in PARENTS:
         sys.exit('unknown lineage')
-    line = CP1_JOB_STOP if cp == 'cp1' else CP2_JOB_WORST
+    line = CP1_JOB_STOP if cp == 'cp1' else CP2_ARM_JOB_WORST
     if int(a.hard_stop) > line:
         sys.exit('per-job hard stop above the line')
+    if cp == 'cp2' and not identity_passed():
+        sys.exit('M115 CP2 (Amendment A) needs a passing REF identity gate (cp2_identity/identity.json)')
     out = pathlib.Path(a.out_dir) / cp
     out.mkdir(parents=True, exist_ok=True)
     bud = m93.Budget(out / f'budget_{p}.json', int(a.hard_stop))
@@ -332,7 +435,7 @@ def cmd_runner(a, cp):
         if rc != 0:
             raise RuntimeError(f'{key} rc {rc}')
         pathlib.Path(f'{prefix}.log').unlink(missing_ok=True)
-    errs = m93.pool_run([lambda s=s: job(*s) for s in m112.specs(cp, p)], a.nproc)
+    errs = m93.pool_run([lambda s=s: job(*s) for s in run_specs(cp, p)], a.nproc)
     (pathlib.Path(a.out_dir) / f'{cp}_summary.json').write_text(json.dumps(
         {'parent': p, 'errors': errs, 'cut': cut, 'cpu': m93.m85_cpu(), 'hard_stop': int(a.hard_stop)},
         default=str) + '\n')
@@ -341,7 +444,13 @@ def cmd_runner(a, cp):
 
 # ------------------------------------------------------------------ compute
 def load(out_dir, cp):
-    eps = m112.load(out_dir, cp)          # integrity checks incl. a learned record for every episode (both arms)
+    if cp == 'cp1':
+        eps = m112.load(out_dir, cp)      # integrity checks incl. a learned record for every episode (both arms)
+    else:                                 # Amendment A: ARM from this task's dev runs, REF from the M112 CP2 files
+        with rebound(ALL_CANDS=[cand(p, ARM) for p in PARENTS]):
+            arm = m112.load(out_dir, cp)
+        ref = load_ref_dev() if arm is not None else None
+        eps = None if ref is None else {g: ref[g] + arm[g] for g in GROUPS}
     if eps is None:
         return None
     for g in eps:
@@ -432,6 +541,58 @@ def cmd_collect(a):
     print(json.dumps({k: res.get(k) for k in ('verdict', 'rule', 'decisions', 'replay_decisions', 'replays',
                                               's6_first_capability')}, default=str, indent=1))
     return 0
+
+
+# ------------------------------------------------------------------ Amendment A identity gate
+def cmd_identity(a):
+    """REF (B89, lineage 48600) on dev seed 42152, one episode per stage, through this file's episode child (gate
+    open only after the Amendment A event); compare with the committed M112 CP2 files."""
+    if m112.cp2_gate(m112._events()) is None:
+        sys.exit('identity gate needs the M115 Amendment A event (CP2 gate closed)')
+    bad = check_manifest(ref_dev_dir(ID_LINEAGE))
+    if bad:
+        sys.exit(f'M112 CP2 manifest mismatch: {bad[:3]}')
+    m93 = m112.apply(GROUPS[0], 'cp2')
+    out = pathlib.Path(a.out_dir) / ID_DIR
+    out.mkdir(parents=True, exist_ok=True)
+    bud = m93.Budget(out / 'budget.json', IDENTITY_WORST)
+    c = cand(ID_LINEAGE, REF)
+
+    def job(g):
+        st, d, cap, _ = STAGES[g]
+        pre = out / g / c / BOMB / str(ID_SEED)
+        if pathlib.Path(f'{pre}.json').exists():
+            return
+        m93_ = m112.apply(g, 'cp2')
+        if not bud.reserve(f'identity_{g}', EP_WORST[cap]):
+            raise RuntimeError(f'identity budget at {g}')
+        pre.parent.mkdir(parents=True, exist_ok=True)
+        rc, wall = m93_._run(m93_.episode_cmd(a, c, st, d, ID_SEED, BOMB, pre, dev=True), f'{pre}.log')
+        used = json.loads(pathlib.Path(f'{pre}.json').read_text())['decisions'] if rc == 0 else EP_WORST[cap]
+        bud.settle(f'identity_{g}', used, {'job': g, 'rc': rc, 'wall_s': wall})
+        if rc != 0:
+            raise RuntimeError(f'identity {g} rc {rc}')
+    errs = m93.pool_run([lambda g=g: job(g) for g in GROUPS], a.nproc)
+    if errs:
+        sys.exit(f'identity episodes failed: {errs}')
+    res = {'lineage': ID_LINEAGE, 'seed': ID_SEED, 'cand': c, 'm112_cp2_manifest_ok': True,
+           'm112_cp2_runner_cpu': json.loads((ref_dev_dir(ID_LINEAGE) / 'runner_job.json').read_text())['cpu'],
+           'local_cpu': m93.m85_cpu(),
+           'math_env': {k: os.environ.get(k) for k in ('ATEN_CPU_CAPABILITY', 'MKL_CBWR', 'ONEDNN_MAX_CPU_ISA')},
+           'identity': {}}
+    for g in GROUPS:
+        pre, ref = out / g / c / BOMB / str(ID_SEED), ref_dev_prefix(g, ID_LINEAGE, ID_SEED)
+        eq = identity_compare(pre, ref)
+        e = json.loads(pathlib.Path(f'{pre}.json').read_text())
+        res['identity'][g] = {'ref': str(ref.relative_to(HERE)), 'equal': eq, 'pass': all(eq.values()),
+                              'frames': e['report']['frames'], 'cleared': bool(e['report'].get('cleared')),
+                              'bombs': e['report'].get('bombs_used'), 'decisions': e['decisions']}
+    res['decisions'] = sum(json.loads((out / 'budget.json').read_text())['charged'].values())
+    res['pass'] = all(v['pass'] for v in res['identity'].values())
+    (out / 'identity.json').write_text(json.dumps(res, indent=1, sort_keys=True, default=str) + '\n')
+    print(json.dumps({'pass': res['pass'], 'decisions': res['decisions'],
+                      'identity': {g: v['equal'] for g, v in res['identity'].items()}}, default=str, indent=1))
+    return 0 if res['pass'] else 1
 
 
 # ------------------------------------------------------------------ step 0
@@ -585,7 +746,7 @@ def main(argv=None):
     s = sub.add_parser('replay')
     for k in ('library', 'resource-path', 'episode-prefix', 'out-prefix'):
         s.add_argument(f'--{k}', required=True)
-    for name, stop in (('m115-cp1', CP1_JOB_STOP), ('m115-cp2', CP2_JOB_WORST)):
+    for name, stop in (('m115-cp1', CP1_JOB_STOP), ('m115-cp2', CP2_ARM_JOB_WORST)):
         s = sub.add_parser(name)
         for k in ('library', 'resource-path', 'nothreads-shim', 'out-dir', 'work-dir', 'parent'):
             s.add_argument(f'--{k}', required=True)
@@ -593,6 +754,11 @@ def main(argv=None):
         s.add_argument('--label-procs', type=int, default=1)
         s.add_argument('--hard-stop', type=int, default=stop)
     s = sub.add_parser('step0')
+    s.add_argument('--library', required=True)
+    s.add_argument('--resource-path', required=True)
+    s.add_argument('--out-dir', default=str(OUT_DIR))
+    s.add_argument('--nproc', type=int, default=2)
+    s = sub.add_parser('cp2-identity')
     s.add_argument('--library', required=True)
     s.add_argument('--resource-path', required=True)
     s.add_argument('--out-dir', default=str(OUT_DIR))
@@ -615,6 +781,8 @@ def main(argv=None):
         return cmd_runner(a, a.mode.split('-')[1])
     if a.mode == 'step0':
         return cmd_step0(a)
+    if a.mode == 'cp2-identity':
+        return cmd_identity(a)
     if a.mode == 'collect':
         return cmd_collect(a)
     if a.mode == 'cp2-launch':

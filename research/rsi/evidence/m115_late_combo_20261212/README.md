@@ -112,3 +112,33 @@ Report:
   0.709 vs 0.672 / 0.772 / 0.672 (no freeze).
 
 **Decisions M115:** step 0 122,315 + CP1 2,230,558 = **2,352,873** (≤ 6.0M; hard stop 7.0M).
+
+## Amendment A (supervisor Cycle 76, brief claude/taisei-rsi-worker-brief-20261212-d.md rank 1) — CP2 with REF reused
+
+Committed before any M115 dev episode; ledger experiment_plan "M115 Amendment A" (cites M115, prereg T-20261128-374,
+CP1 T-20261128-378). **Criteria unchanged** (prereg T-374): SUPPORTED iff CP2 score = mean(S5E, S6E ratio) ≥ 1.10 AND
+S3N ≥ 0.95× AND ARM S5 genuine clears ≥ REF's AND every reported clear genuine AND the lowest-seed ARM dev clear per
+cleared stage replays digest-equal; FALSIFIED iff score < 1.00; else INDETERMINATE.
+
+Quoted from the brief: "Fix: halve CP2 cost instead of raising the budget. M115's REF (B89 = ARM-B-89 in the identical
+BOMB stack) has ALREADY been played on exactly the CP2 configuration (dev 42152–42167 × 3 lineages; S5E/S6E 30k, S3N
+20k) as M112 CP2's B89 arm, and M115 step 0 showed REF identity exact vs committed M112 episodes."
+
+What changes (code: `m115_late_combo.py`; tests `AmendmentA` in `test_m115_late_combo.py`):
+1. **CP2 gate:** the pinned `m112.cp2_gate` with M115's rebound mark `'M115 Amendment A'` opens on T-378 (cp1_pass) +
+   this event (`test_cp2_gate_amendment_a`). No gate code change.
+2. **Identity gate** (`cp2-identity`, before any ARM dev episode): REF (`m106_bomb_of_48600`) on dev seed 42152, one
+   episode per stage, through this file's episode child; report, decisions, value, cap, model sha, guard rows, trace,
+   shield rows, Bomb record, learned record, M97 observer final and M104 stage record must equal
+   `fanout/results/m112-cp2-20261212/cp2-48600/cp2/<g>/m106_bomb_of_48600/bomb/42152.*` → `cp2_identity/identity.json`.
+   All equal → **REF dev = the 144 committed M112 CP2 B89 episodes** (read only; every line of the three M112 runner
+   SHA256SUMS checked first; loaded with M112's own integrity checks under task `M112`; test `test_ref_dev_reuse`
+   reproduces the supervisor recount S5E 15,448.81 / S6E 16,813.08 / S3N 15,264.85). A confirmed mismatch (after a
+   same-CPU-family runner re-run) → stop; the brief's fallback (REF also on dev, M115 hard stop 7.2M) needs its own launch.
+3. **CP2 runner:** ARM = LATE-107 only, 48 dev episodes per lineage (seed-major), one job per lineage; refuses to start
+   without a passing `identity.json`; per-job stop = the ARM-only worst case **1,280,720** (≤ (7,000,000 − 2,352,873 −
+   80,045) // 3 = 1,522,360), so nothing can be cut.
+4. **Compute / collect:** ARM from M115's dev runs, REF from the M112 files; collect replays the lowest-seed ARM genuine
+   dev clear per cleared stage (M97 observer, open loop). Rules unchanged.
+
+Budget: identity ≤ 80,045 + ARM ≤ 3 × 1,280,720 + replays ≤ 80,045 → worst 6,355,123 ≤ 7.0M hard stop; expected ≈ 4.8M.
