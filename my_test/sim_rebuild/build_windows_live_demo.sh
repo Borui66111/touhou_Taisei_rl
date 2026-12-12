@@ -87,8 +87,10 @@ for _ in 1 2 3; do
   done
 done
 
-mkdir -p "$PKG/runner/my_test/native_rl" "$PKG/runner/my_test/scripts" "$PKG/models"
+mkdir -p "$PKG/runner/my_test/native_rl" "$PKG/runner/my_test/scripts" "$PKG/runner/research/rsi" "$PKG/models"
 cp "$REPO"/my_test/native_rl/*.py "$PKG/runner/my_test/native_rl/"
+# env.py imports the E2 risk model for its reward shaping (report only; never used for the action).
+cp "$REPO/research/rsi/risk_aware_teacher.py" "$PKG/runner/research/rsi/"
 cp "$REPO/my_test/scripts/live_tskill3_demo.py" "$PKG/runner/my_test/scripts/"
 cp "$RELEASE"/hn107_lineage*.pt "$RELEASE/SHA256SUMS" "$RELEASE/manifest.json" "$PKG/models/"
 
