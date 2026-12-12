@@ -80,3 +80,30 @@ FORK2 = fd2_m0, checked against `step0/selection.json`; tests `test_m119_kinemat
 - Budget ≤ 6.5M, hard stop 7.8M: step 0 1,017,670 + smoke 15,719 + checks 148,091; CP1 3 × 1,281,000; CP2 launched
   only per `cp2-launch` (used + 3 × stop + 140,075 ≤ 7.8M; stop = min(1,280,720, …); 2 × ARM CP1 per lineage × 1.05 ≤
   stop). Jobs ≤ 330 min. ≤ 2 worker runs.
+
+## CP1 result (`cp1.json`, `cp1/`; fan-out run 48953090002) — PASS, not unambiguous → stop for the supervisor
+
+Spec `m119-cp1-20261212` @ 44fe26d9 → run **48953090002**: cp1-48500 AMD EPYC 9V45 57.9 min, cp1-48600 AMD EPYC 7763
+93.2 min, cp1-48700 Intel 6975P-C 64.8 min; 144/144 episodes rc 0, nothing cut; collected with manifests checked;
+`recompute --cp cp1` → reproduced. **2,351,239 decisions.**
+
+| stage (val, 24 eps per arm) | REF (v1 fork) mean | ARM (fd2_m0) mean | ARM/REF | bar | genuine clears REF / ARM |
+|---|---|---|---|---|---|
+| S6 Easy 30k | 16,990.50 | 19,274.54 | **1.134** | ≥ 1.08 ✔ (unambiguous ≥ 1.15 ✘) | 0 / 0 |
+| S5 Easy 30k | 18,873.71 | 20,075.08 | **1.064** | ≥ 1.00 ✔ (≥ 1.03 ✔) | 7 / 10 |
+| S3 Normal 20k | 17,873.83 | 18,356.38 | **1.027** | ≥ 0.97 ✔ (≥ 1.00 ✔) | 17 / 18 |
+
+All reported clears genuine (35/35). → **PASS_STOP** (pass, but S6E 1.134 < 1.15) → no CP2 / dev episode; the CP2 gate
+(unambiguous CP1) stays closed. Pooled S5E+S6E ratio (the CP2 statistic) on val: 1.097.
+
+Report: per lineage S6E REF / ARM 18,402.9 / 19,699.9 (48500), 15,783.5 / 20,421.6 (48600), 16,785.1 / 17,702.1 (48700);
+S5E 18,437.2 / 16,681.5, 18,203.5 / 20,377.2, 19,980.4 / 23,166.5 (48500 lower); S3N 16,699.0 / 19,355.9,
+16,922.5 / 16,916.2, 20,000.0 / 18,797.0. Override rate REF / ARM: S6E 4.85 % / 6.87 %, S5E 4.02 % / 5.29 %, S3N 2.92 % /
+3.91 % (all ≤ 15 %). Fork2: FD2 used for 98.6–99.0 % of projectile rows (FD1 0.5–0.7 %, v1 fallback 0.5–0.8 %); the
+fork2 guard's action differs from the v1 guard's on the same states on 1.8–2.8 % of decisions; 120,541 sync checks, all
+equal. Confirmed Bombs (rule / learned / both) REF vs ARM: S6E 12/49/1 vs 16/62/0; S5E 17/61/12 vs 32/37/10; S3N
+13/87/5 vs 17/82/0. Stay share S6E 0.798 vs 0.774 (no freeze). Mechanism: S6 life losses with an override in the 30
+decisions before death REF 60/73 (0.82) vs ARM 60/75 (0.80) — fork2 overrides more but S6 deaths are not removed;
+the gain is later deaths (no S6 clear; no episode alive at the 30k cap).
+Budget so far: step 0 1,017,670 + smoke 15,719 + checks 148,091 + CP1 2,351,239 = **3,532,719** (≤ 6.5M).
+`cp2-launch` (report): ok, per-job stop 1,280,720, projections 2 × ARM CP1 × 1.05 = 845,920 / 861,519 / 823,320.
