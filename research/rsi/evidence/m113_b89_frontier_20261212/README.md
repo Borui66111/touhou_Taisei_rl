@@ -53,3 +53,26 @@ default, MKL_CBWR=COMPAT, ONEDNN_MAX_CPU_ISA=SSE41 (the runners' pinned math env
   (1 death, 1 learned-only Bomb confirmed). B89 learned skill == evaluate's masked argmax at every decision (12,767 /
   17,465 checked); mask version taisei_skill_mask_v2_respawn. Both B89 clears genuine (M97 native checks + stage).
 - **Replays (fresh process, open loop):** both B89 pipeline episodes digest-equal (Bomb steps replayed).
+
+## CP1 (val × 3 lineages) — **PASS, not unambiguous → stop for the supervisor (G6); no dev episode**
+
+Spec `m113-cp1-20261212` @ dd01d488 → fan-out run **48903922177**: cp1-48500 Intel Xeon 8573C 25 min, cp1-48600 AMD
+EPYC 7763 25 min, cp1-48700 AMD EPYC 7763 23 min; 96/96 episodes rc 0, nothing cut (per-job 454,104 / 463,702 /
+403,687 ≤ 640,480). Collected with manifests checked → `cp1.json`, `cp1/`; `recompute --cp cp1` → cp1_reproduced true.
+
+| Stage (24 eps per arm) | REF genuine clears | B89 genuine clears | REF 20k mean | B89 20k mean |
+|---|---|---|---|---|
+| S1 Lunatic 140000–140007 | 11 (4 / 5 / 2) | **23** (8 / 8 / 7) | 14,029.79 | **19,529.67** |
+| S4 Normal 140100–140107 | 14 (4 / 6 / 4) | 13 (5 / 6 / 2) | 16,990.96 | 16,838.67 |
+| **pooled (48)** | **25** | **36** | | |
+
+Rule: margin **+11** ≥ +5 ✔; each stage B89 ≥ REF − 1 ✔ (S4N 13 vs 14) → **PASS**. Unambiguous needs ≥ +8 ✔ AND each
+stage B89 ≥ REF — **S4N 13 < 14 ✘** → **not unambiguous → stop** (preregistered). Every reported clear genuine (36 + 25;
+no genuine failures).
+
+Report: S1L B89 per lineage 20k means 20,000 / 20,000 / 18,589 (REF 15,162 / 16,116 / 10,811); deaths B89 / REF S1L
+33 / 53, S4N 55 / 52. Bombs (natively confirmed) B89 S1L learned 34 + both 2 + rule 31 (REF rule 30); S4N learned 35 +
+both 1 + rule 4 (REF rule 14). Shield override rate B89 vs REF: S1L 3.3 % vs 3.9 %, S4N 4.5 % vs 5.3 %. Stay share
+0.66 / 0.78 vs 0.64 / 0.80.
+
+**Decisions:** step 0 120,087 + CP1 1,321,493 = **1,441,580** of 5.5M.
