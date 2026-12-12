@@ -1,0 +1,39 @@
+{
+ "job_id": "m117-cp2-20261212",
+ "entry": "research/rsi/m117_s3h_confirm.py",
+ "timeout_minutes": 300,
+ "label_procs": 1,
+ "note": "M117 CP2 dev (preregistration T-20261128-385, lane B): per lineage, BOMB stack (S30F + M98 rule + M112 learned-request layer, skill head unforced) with PRIMARY B89 (M106 ARM-B-89) and REPORT-ONLY LATE-107 (M111 ARM-L-107) on dev 42152-42167, Stage 3 Hard (difficulty 3), 20k cap; seed-major queue; per-job hard stop 640,480 (= worst, 32 eps); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp2-48500",
+   "args": [
+    "m117-cp2",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "640480"
+   ]
+  },
+  {
+   "name": "cp2-48600",
+   "args": [
+    "m117-cp2",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "640480"
+   ]
+  },
+  {
+   "name": "cp2-48700",
+   "args": [
+    "m117-cp2",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "640480"
+   ]
+  }
+ ]
+}
