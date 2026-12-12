@@ -1,0 +1,307 @@
+{
+ "block": [
+  138200,
+  138399
+ ],
+ "chain": {
+  "checkpoint": "cp2_model_phase131.pt",
+  "complete": true,
+  "last_completed_index": 131
+ },
+ "cpu": {
+  "math_env": {
+   "ATEN_CPU_CAPABILITY": "default",
+   "MKL_CBWR": "COMPAT",
+   "ONEDNN_MAX_CPU_ISA": "SSE41"
+  },
+  "model_name": "Intel(R) Xeon(R) 6975P-C",
+  "vendor": "Intel"
+ },
+ "decisions": 1763026,
+ "finished_utc": "2026-12-12T05:46:44Z",
+ "parent": {
+  "m110_state": {
+   "model_sha256": "37059edd9eeddd192f11fc9cdf14d666dbbf50a0c5f166af23723b4a31262370",
+   "next_episode_index": 51,
+   "phase": 107
+  },
+  "model": "research/rsi/fanout/results/m110-cp1-20261212/cp1-48600/m110_hn_of_48600/cp2_model_phase107.pt",
+  "sha256": "37059edd9eeddd192f11fc9cdf14d666dbbf50a0c5f166af23723b4a31262370"
+ },
+ "parent_lineage": 48600,
+ "pins": {
+  "m106": "2e6ad936b57a602e35009a0909b329dcf4099f0a8b20a2f007bde04bdf6d785c",
+  "m109": "c3e08e47cffcb288d099d44f98c8f1243ac4b7ad3fb4a40a30d88ea4d913f13d",
+  "m110": "8199fb56ddd81278aed01a4f069fc2e2f24040a33b167f8c7df496d49fa2ef44",
+  "m111": "f180d4f7628447a1c9b187f8cff41998c510de62832a77a344156932ad8cfa98"
+ },
+ "prereg": "T-20261128-377",
+ "schedule": {
+  "108": [
+   3,
+   1
+  ],
+  "109": [
+   6,
+   1
+  ],
+  "110": [
+   3,
+   1
+  ],
+  "111": [
+   3,
+   2
+  ],
+  "112": [
+   3,
+   1
+  ],
+  "113": [
+   5,
+   1
+  ],
+  "114": [
+   3,
+   1
+  ],
+  "115": [
+   1,
+   3
+  ],
+  "116": [
+   3,
+   1
+  ],
+  "117": [
+   6,
+   1
+  ],
+  "118": [
+   3,
+   1
+  ],
+  "119": [
+   3,
+   2
+  ],
+  "120": [
+   3,
+   1
+  ],
+  "121": [
+   5,
+   1
+  ],
+  "122": [
+   3,
+   1
+  ],
+  "123": [
+   1,
+   3
+  ],
+  "124": [
+   3,
+   1
+  ],
+  "125": [
+   6,
+   1
+  ],
+  "126": [
+   3,
+   1
+  ],
+  "127": [
+   3,
+   2
+  ],
+  "128": [
+   3,
+   1
+  ],
+  "129": [
+   5,
+   1
+  ],
+  "130": [
+   3,
+   1
+  ],
+  "131": [
+   1,
+   3
+  ]
+ },
+ "starts_utc": "2026-12-12T03:17:48Z",
+ "task": "M114",
+ "wall_s": 8936.7,
+ "window": {
+  "indices": [
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107
+  ],
+  "ok": true,
+  "summaries": {
+   "100": {
+    "bomb_steps": 3,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "99a53b5041ddb1c4f360dfa877eb7d71f5cf86a1befef13545ae8c556d72d078",
+    "labels_npz_sha256": "f592c3de5d5398d6e53e8668a6bc669c6f587849b306a5c081783bcefb4d3462",
+    "labels_sha256": "d33bb07dffbdf7995f406a4bb82a4bf0ff1e0668f76532e760cca35e117d0654",
+    "masks_sha256": "4e1bd1d3f13c9d7ed72c6d366169c9f08f01b415b6669fa53d0cc4b76aa131a3",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 3,
+    "skill_npz_sha256": "5dc06338a5d28e90443d27bada3b56409a6f8d33ed4ad35263700ffc3093c277",
+    "stage": 3,
+    "states": 25088,
+    "steps_log_sha256": "0356733e08830c5bfe7803940946089f8aed4f971d3958747be6266c4201151e"
+   },
+   "101": {
+    "bomb_steps": 2,
+    "difficulty": 3,
+    "digest_mismatches": 0,
+    "episodes": 2,
+    "features_sha256": "8f482ae3cfb0e5bd9dbbd318a81f9c2126f69036b8cb866170168b0d5fc9da00",
+    "labels_npz_sha256": "8f47b8e8bf2176be7c3ff8b1104cfffa7faaf18904b79666843a78726e2eda61",
+    "labels_sha256": "a24952566e621611d37186c90fc4b2a18d5cb4f10c2843abccfaa3000223c50b",
+    "masks_sha256": "8b2b3eeacc1f90b99b4f215fa1816bcad088a092a14ffe6dbeca71911caeb549",
+    "max_frames": 20000,
+    "reported_difficulty": [
+     3
+    ],
+    "skill_label1": 2,
+    "skill_npz_sha256": "75af23f326470913681993ca46f43a3acde0be1354d247d3e584f8baaff28f39",
+    "stage": 1,
+    "states": 25088,
+    "steps_log_sha256": "c53ff48837ecd209a11bad70ec49515960f4d6c404b209f12f25164bb5591c75"
+   },
+   "102": {
+    "bomb_steps": 2,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "7183d52f7dab91498b580f6429adb12e2c4876358e9c253a855ef7ac4f294f1d",
+    "labels_npz_sha256": "cf5973a32bddabad2d037ea73a309a2a7adcca62bcbc8d046031bceea03c0d3d",
+    "labels_sha256": "887e66c0e023d3a8228b78acf45723ab3b15880e9a788e88e07e3bbce16c0c1d",
+    "masks_sha256": "4d1aa8b8b9d97d0c9c46ff54126a4928842f54b5929dba64714a2b95c4e560c5",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 2,
+    "skill_npz_sha256": "567c1c408c53dfce0059bd21f6f2204466ad0115bb1170f5ce11e1181054ec0c",
+    "stage": 3,
+    "states": 25088,
+    "steps_log_sha256": "285c2c1d49dfccb744f46544a66f1ad6c2992e9cb9d3faf9ce79a9f71aac9188"
+   },
+   "103": {
+    "bomb_steps": 5,
+    "difficulty": 2,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "8dfc8bea1ea1e6a7ef05e307c0fcfedd11afbe2effec96bb19dd9ab53b1f1164",
+    "labels_npz_sha256": "0dbe9039d7823d8568d39ae0a2d47937380c731c6c0cd737808a0dda262e7be9",
+    "labels_sha256": "1f0b21b5a9a0508f41d3f2b58cbbb33911939de800fac7aa904ee4fa02ce8d9d",
+    "masks_sha256": "32179e819cbe02a22f88b336447c17a59aac4bd8209042764254f4c58d6763be",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     2
+    ],
+    "skill_label1": 5,
+    "skill_npz_sha256": "c31a60d8ff223b6f31a81c958bebaf595b659f9de645e2dfc18cd5b2aee6af89",
+    "stage": 3,
+    "states": 25088,
+    "steps_log_sha256": "6908289c8dad0e3eeea45b954eba4ef5e9ea526d8d2033eb034ec3fb897f4d46"
+   },
+   "104": {
+    "bomb_steps": 0,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "d04c27ce69b9e869d069316d86324583379f7b38df91ee6c227c162946225328",
+    "labels_npz_sha256": "429f9e555c35d1cba8fc142993f864feeed772c04e3581af88f03e337f56e9e9",
+    "labels_sha256": "23c595efbcfe3e5a9432294091399255a2b0ab50fab0af61d112f9e7c97fb569",
+    "masks_sha256": "5dae4bf14e81ce882ae2437f4a93a6ff54e390792fab5c0342a38aca95279df6",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 0,
+    "skill_npz_sha256": "92f1b34db7b14ffb2ee406aa2bff29c8d11b67f4fdf0acd2882d3a9647bce81c",
+    "stage": 3,
+    "states": 25088,
+    "steps_log_sha256": "179c92ecf9ddb1bf39bbdf28b666ac691f44c3331c5f3209d441e20403022917"
+   },
+   "105": {
+    "bomb_steps": 1,
+    "difficulty": 3,
+    "digest_mismatches": 0,
+    "episodes": 2,
+    "features_sha256": "dcb8486b5eb17a9d8d69e668436075d28fd8e04da7fba343492d3ab88d667f00",
+    "labels_npz_sha256": "2ec33914640c2217e66e64e6e335346465a7985d576c1e8074c2a5bb894f4045",
+    "labels_sha256": "23158f0c72ddf1c374c189e2ffdcc11442b7ca25c3f9d6dee94586f60f27f8e6",
+    "masks_sha256": "7082c4896a36c2bad131978d558bc64283fa77b68da7e237d1ef667545833092",
+    "max_frames": 20000,
+    "reported_difficulty": [
+     3
+    ],
+    "skill_label1": 1,
+    "skill_npz_sha256": "53a48bcc5c5a19aadb1bb2065b1e99df477d41677a448652b95a579b1d7688a0",
+    "stage": 1,
+    "states": 25088,
+    "steps_log_sha256": "3ed9f0e4a7bb8a0b1e1babd2308b0ec25f988e69dc701b342173803524bb04e0"
+   },
+   "106": {
+    "bomb_steps": 4,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "ec5a699189e1cce754dce177d3a956ba7c2481f4773fa3bc5ddf8a21f66d1728",
+    "labels_npz_sha256": "2d554fcee1cae7586f2a6c667af0313c79892d7770080f7635567085cc5dcb20",
+    "labels_sha256": "56d1e6bee65b628791d6a5970b7edc88ad1da6cbabe45a786af5aecf39a53fdb",
+    "masks_sha256": "cfcf92373d5535df54f53da6a7e762c87c68cf8b18891c359057e8a249f93f34",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 4,
+    "skill_npz_sha256": "a2eafd7528c80a08ec11d94fbdde0377a30ef681beb73884c1a277dc1f1ab691",
+    "stage": 3,
+    "states": 25088,
+    "steps_log_sha256": "aba76640352cc0ccc24be5a8f41b3a518c0c3e2cc5db950cc121057fbbd89969"
+   },
+   "107": {
+    "bomb_steps": 6,
+    "difficulty": 2,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "d233f36d2dd4761ab6769bc953c2a639272463c0d03fd0e3b082abc902b1b625",
+    "labels_npz_sha256": "7232dd28f752e3a7dc9cda3cbf586e75b68e0f4db7b2e1aeb81638a92b19f3f5",
+    "labels_sha256": "29e141653a25d5d2425dfda93fd5fedb50831e79d874dcf312eb2049814b02eb",
+    "masks_sha256": "5b802fdeca6d2710a0cb4a3e463aa8b2b790a969d8718a99fa673a6083eb9c9c",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     2
+    ],
+    "skill_label1": 6,
+    "skill_npz_sha256": "9d9c0fc3c2896c842b6edeeb71d5701ed87a4b1cf20f393d9048abd73ee9fcc0",
+    "stage": 3,
+    "states": 25088,
+    "steps_log_sha256": "d3fdd9ae40355160f22d357067e2a1b7b26407a3b563247872613d45ed4b9e74"
+   }
+  }
+ }
+}
