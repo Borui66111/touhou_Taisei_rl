@@ -157,3 +157,36 @@ clear (digest-equal). First S5/S6 capability rule unchanged."*
   reports it as `s3n_b89_lowest_clear_replay` (digest-equal check); the S5/S6 capability replays are unchanged.
 - Budget: M112 used 2,173,739 (step 0 82,314 + CP1 2,091,425) + CP2 ≤ 4.8M + replays ≤ 7.0M hard stop (replays are
   run only if the played total leaves room).
+
+## CP2 under Amendment A — **H112 SUPPORTED (final; review_required — auditor before it counts)**
+
+Spec `m112-cp2-20261212` @ d0c1ae4b → fan-out run **48885354314**: cp2-48500 AMD EPYC 9V45 66 min, cp2-48600 AMD EPYC
+9V45 74 min, cp2-48700 AMD EPYC 7763 107 min; 288/288 episodes rc 0, **nothing cut** (per-job charged 1,404,311 /
+1,345,856 / 1,336,954 ≤ 1.6M). Collected with manifests checked (`collect --cp cp2`) → `cp2.json`, `cp2/`;
+`recompute --cp cp2` → cp2_reproduced true.
+
+| Stage (dev 42152–42167 × 3, 48 eps per arm) | REF (M75-107) | B89 (ARM-B-89) | ratio | genuine clears REF / B89 |
+|---|---|---|---|---|
+| S5 Easy 30k mean | 12,892.02 | 15,448.81 | **1.198** | 2 / **7** |
+| S6 Easy 30k mean | 16,101.90 | 16,813.08 | **1.044** | 0 / 0 |
+| S3 Normal 20k mean | 11,843.33 | 15,264.85 | **1.289** | 8 / **24** |
+| **score** (mean of ratios) | | | **1.177** | |
+
+Criteria (unchanged): score ≥ 1.10 ✔, no stage < 0.95 ✔ (min 1.044), every reported clear genuine ✔ (all 41) →
+**SUPPORTED**. REF's S3N dev mean and clears reproduce M102's committed CP2 exactly (11,843.33, 8/48).
+
+- **Lowest-seed B89 S3N dev clear replayed** (Amendment A): 42152 / 48500, open loop, **digest-equal** (17,367 steps,
+  2 deaths, 5 Bombs incl. learned ones, won).
+- **First Stage 5 capability rule (unchanged):** B89 S5 Easy **7/48 genuine dev clears** (48500 1, 48600 4, 48700 2;
+  ≥ 3 ✔) and its lowest-seed clear 42152 / 48500 **replays digest-equal** (18,177 steps, 2 deaths, 4 Bombs, won) →
+  **claim true for B89 / S5 Easy** (REF 2/48 → no claim). No Stage 6 clear in either arm.
+- Per lineage 20k/30k means (REF → B89): S3N 11,609 / 13,651 / 10,269 → 14,972 / 14,859 / 15,964; S5 14,169 / 12,587 /
+  11,920 → 13,763 / 15,495 / 17,088; S6 17,958 / 16,946 / 13,402 → 17,616 / 15,140 / 17,683. B89 S3N clears 7 / 8 / 9
+  (REF 0 / 6 / 2).
+- Bombs by source (natively confirmed): B89 S3N learned 142 + both 2 + rule 37 (REF rule 96); S5 learned 81 + both 14
+  + rule 95 (REF 146); S6 learned 52 + both 2 + rule 36 (REF 34); dead-state no-op requests B89 S6 247 (REF 122).
+  Deaths B89 / REF: S3N 106 / 133, S5 145 / 149, S6 144 / 144. Shield override rate B89 vs REF: S3N 3.7 % vs 5.5 %,
+  S5 5.0 % vs 6.7 %, S6 6.0 % vs 6.8 %. Stay share 0.68 / 0.67 / 0.79 vs 0.68 / 0.64 / 0.82 (no freeze).
+
+**Decisions:** CP2 4,087,121 + replays 35,544 → **M112 total 6,296,404** (step 0 82,314 + CP1 2,091,425 + CP2 +
+replays) ≤ 7.0M hard stop.
