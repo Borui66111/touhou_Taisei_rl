@@ -1,0 +1,139 @@
+name: RSI live demo package (Windows) — HN-107 TSKILL3 runner + render-mode simulator DLL
+
+# Builds the Windows live-demo package (my_test/sim_rebuild/build_windows_live_demo.sh): research simulator library
+# (Taisei 5668c41b + pinned reconstruction patch) + 0002-sim-render-mode.patch as libtaisei_sim.dll, the TSKILL3 runner
+# and the HN-107 checkpoints. Then, on Windows with the packaged files only:
+#   1. parity: two committed M110 HN-107 dev episodes replayed live (headless) must reproduce their committed digests;
+#   2. render: a short run with TAISEI_SIM_RENDER=1 (Mesa llvmpipe) must equal the same run headless (digest).
+# Dev seeds only; never sealed seeds. Runs on a push that changes its own files, or manually.
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [research/rsi-automation-v1]
+    paths:
+      - ".github/workflows/rsi-live-demo-windows.yml"
+      - "my_test/sim_rebuild/build_windows_live_demo.sh"
+      - "my_test/sim_rebuild/0002-sim-render-mode.patch"
+      - "my_test/scripts/live_tskill3_demo.py"
+
+concurrency:
+  group: rsi-live-demo-windows-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  live-demo-windows:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    steps:
+      - name: Keep LF line endings (patches are sha256-pinned)
+        shell: pwsh
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/rsi-live-demo-windows.yml
+            /my_test/sim_rebuild/
+            /my_test/native_rl/
+            /my_test/scripts/live_tskill3_demo.py
+            /release/demo-hn107-20261212/
+      - uses: msys2/setup-msys2@v2
+        id: msys2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            git zip unzip
+            mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-meson mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-python-pip mingw-w64-ucrt-x86_64-sdl3 mingw-w64-ucrt-x86_64-freetype
+            mingw-w64-ucrt-x86_64-libwebp mingw-w64-ucrt-x86_64-zstd mingw-w64-ucrt-x86_64-zlib
+            mingw-w64-ucrt-x86_64-libpng mingw-w64-ucrt-x86_64-openssl mingw-w64-ucrt-x86_64-opusfile
+            mingw-w64-ucrt-x86_64-mesa
+      - name: Optional packages (meson falls back to Taisei's wraps if missing)
+        shell: msys2 {0}
+        run: |
+          for p in mingw-w64-ucrt-x86_64-cglm mingw-w64-ucrt-x86_64-libunibreak mingw-w64-ucrt-x86_64-gettext-tools; do
+            pacman -S --needed --noconfirm "$p" || echo "optional package $p unavailable"
+          done
+      - name: Python zstd for the build (compression.zstd on 3.14+, else backports.zstd)
+        shell: msys2 {0}
+        run: |
+          python -c "import compression.zstd" 2>/dev/null || python -m pip install --break-system-packages backports.zstd
+      - name: Build the live-demo package
+        shell: msys2 {0}
+        run: |
+          bash my_test/sim_rebuild/build_windows_live_demo.sh "$(cygpath -u "$RUNNER_TEMP")/taisei-src" "$(cygpath -u "$RUNNER_TEMP")/pkg" 2>&1 | tee build.log
+          grep -E '^PACKAGE_(DLL|RES)=' build.log | sed 's#^PACKAGE_##' > pkgpaths.env
+          cat pkgpaths.env
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Runner dependencies (CPU torch from PyPI)
+        shell: pwsh
+        run: |
+          python -m pip install torch==2.9.1 numpy
+          python -c "import torch, numpy; print('torch', torch.__version__, 'numpy', numpy.__version__)"
+      - name: Parity — committed HN-107 dev episodes reproduce their digests (headless)
+        shell: pwsh
+        run: |
+          $pkg = Join-Path $env:RUNNER_TEMP 'pkg\taisei-hn107-live-demo'
+          $info = Get-Content (Join-Path $pkg 'BUILD_INFO.txt')
+          $dll = Join-Path $pkg (($info | Select-String '^libtaisei_sim.dll=(\S+)').Matches[0].Groups[1].Value)
+          $res = Join-Path $pkg (($info | Select-String '^resources=(\S+)').Matches[0].Groups[1].Value)
+          $run = Join-Path $pkg 'runner\my_test\scripts\live_tskill3_demo.py'
+          $model = Join-Path $pkg 'models\hn107_lineage48600.pt'
+          New-Item -ItemType Directory -Force out | Out-Null
+          # (stage, difficulty, seed, committed digest) of M110 CP2 HN-107 lineage 48600 (both clears)
+          $cases = @(@(1, 3, 42152, '4971575196514335556'), @(3, 2, 42161, '11058431291717710368'))
+          $fail = 0
+          foreach ($c in $cases) {
+            python $run --library $dll --resource-path $res --model $model --stage $c[0] --difficulty $c[1] --seed $c[2] --expect-digest $c[3] --report "out/parity_s$($c[0])d$($c[1])_$($c[2]).json"
+            if ($LASTEXITCODE -ne 0) { $fail = 1 }
+          }
+          Get-Content out/parity_*.json
+          exit $fail
+      - name: Render mode — same digest with a real window (Mesa llvmpipe), 900 frames
+        shell: pwsh
+        run: |
+          $pkg = Join-Path $env:RUNNER_TEMP 'pkg\taisei-hn107-live-demo'
+          $info = Get-Content (Join-Path $pkg 'BUILD_INFO.txt')
+          $dll = Join-Path $pkg (($info | Select-String '^libtaisei_sim.dll=(\S+)').Matches[0].Groups[1].Value)
+          $res = Join-Path $pkg (($info | Select-String '^resources=(\S+)').Matches[0].Groups[1].Value)
+          $run = Join-Path $pkg 'runner\my_test\scripts\live_tskill3_demo.py'
+          $model = Join-Path $pkg 'models\hn107_lineage48600.pt'
+          python $run --library $dll --resource-path $res --model $model --stage 1 --difficulty 3 --seed 42153 --max-frames 900 --report out/render_off.json
+          $off = (Get-Content out/render_off.json | ConvertFrom-Json).digest
+          $msys = '${{ steps.msys2.outputs.msys2-location }}'
+          $env:PATH = "$msys\ucrt64\bin;$env:PATH"
+          $env:SDL_OPENGL_LIBRARY = "$msys\ucrt64\bin\opengl32.dll"
+          $env:GALLIUM_DRIVER = 'llvmpipe'
+          $env:TAISEI_SIM_RENDER = '1'
+          $env:TAISEI_SIM_LOGLVLS = '+a'
+          python $run --library $dll --resource-path $res --model $model --stage 1 --difficulty 3 --seed 42153 --max-frames 900 --expect-digest $off --report out/render_on.json 2> out/render_on.log
+          $rc = $LASTEXITCODE
+          Select-String -Path out/render_on.log -Pattern 'Using driver|backend|render mode|Created a new window|initialized \(' | Select-Object -First 8
+          Get-Content out/render_on.json
+          exit $rc
+      - name: Package zip + sha256
+        if: success()
+        shell: msys2 {0}
+        run: |
+          cd "$(cygpath -u "$RUNNER_TEMP")/pkg"
+          zip -qr taisei-hn107-live-demo-win64.zip taisei-hn107-live-demo
+          sha256sum taisei-hn107-live-demo-win64.zip | tee taisei-hn107-live-demo-win64.zip.sha256
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp taisei-hn107-live-demo-win64.zip taisei-hn107-live-demo-win64.zip.sha256 taisei-hn107-live-demo/BUILD_INFO.txt "$GITHUB_WORKSPACE/out/"
+      - name: Keep the build log
+        if: always()
+        shell: msys2 {0}
+        run: mkdir -p out && cp build.log out/ || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: taisei-hn107-live-demo-win64-${{ github.run_id }}
+          path: out/
+          retention-days: 30

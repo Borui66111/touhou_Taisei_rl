@@ -1,0 +1,119 @@
+--- a/src/sim/taisei_sim.c
++++ b/src/sim/taisei_sim.c
+@@ -67,7 +67,12 @@
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
++#ifndef _WIN32
+ #include <unistd.h>
++#else
++#include <direct.h>
++#include <io.h>
++#endif
+ 
+ /* ---------------------------------------------------------------------------------------- */
+ /* ABI self-checks                                                                          */
+@@ -157,6 +162,7 @@
+ 	ResourceGroup rg;
+ 	TaiseiSim *sim;
+ 	char *temp_storage;
++	bool render;  // TAISEI_SIM_RENDER=1: draw every logic frame to a real window (demo only)
+ 	char global_error[SIM_ERRBUF_SIZE];
+ } simg;
+ 
+@@ -312,14 +318,37 @@
+ 	char *path = malloc(len);
+ 	snprintf(path, len, "%s/taisei-sim-XXXXXX", tmp);
+ 
++#ifdef _WIN32
++	if(_mktemp_s(path, len) != 0 || _mkdir(path) != 0) {
++		free(path);
++		return NULL;
++	}
++#else
+ 	if(!mkdtemp(path)) {
+ 		free(path);
+ 		return NULL;
+ 	}
++#endif
+ 
+ 	return path;
+ }
+ 
++static bool SDLCALL sim_render_event_filter(void *arg, SDL_Event *e) {
++	// The policy is the only input source: drop real keyboard / mouse / pad / touch input so a viewer cannot
++	// change the episode. Window and quit events still pass (closing the window ends the episode).
++	switch(e->type) {
++		case SDL_EVENT_KEY_DOWN: case SDL_EVENT_KEY_UP: case SDL_EVENT_TEXT_INPUT: case SDL_EVENT_TEXT_EDITING:
++		case SDL_EVENT_MOUSE_MOTION: case SDL_EVENT_MOUSE_BUTTON_DOWN: case SDL_EVENT_MOUSE_BUTTON_UP:
++		case SDL_EVENT_MOUSE_WHEEL: case SDL_EVENT_FINGER_DOWN: case SDL_EVENT_FINGER_UP: case SDL_EVENT_FINGER_MOTION:
++		case SDL_EVENT_GAMEPAD_AXIS_MOTION: case SDL_EVENT_GAMEPAD_BUTTON_DOWN: case SDL_EVENT_GAMEPAD_BUTTON_UP:
++		case SDL_EVENT_JOYSTICK_AXIS_MOTION: case SDL_EVENT_JOYSTICK_BUTTON_DOWN: case SDL_EVENT_JOYSTICK_BUTTON_UP:
++		case SDL_EVENT_JOYSTICK_HAT_MOTION: case SDL_EVENT_JOYSTICK_BALL_MOTION:
++			return false;
++		default:
++			return true;
++	}
++}
++
+ TAISEI_SIM_API int32_t taisei_sim_global_init(const TaiseiSimGlobalConfig *cfg) {
+ 	if(simg.initialized) {
+ 		return sim_fail(NULL, TAISEI_SIM_E_ALREADY_INITIALIZED, "already initialized");
+@@ -364,10 +393,17 @@
+ 		env_set("TAISEI_CACHE_PATH", cfg->cache_path, true);
+ 	}
+ 
++	// Render mode (demo only; 0002-sim-render-mode.patch): keep a real video driver and renderer so every logic
++	// frame can be drawn to a window. Game logic is unchanged: rendering never feeds back into gameplay state, real
++	// input events are filtered out (sim_render_event_filter), and audio stays off.
++	simg.render = env_get("TAISEI_SIM_RENDER", false);
+ 	env_set("SDL_AUDIODRIVER", "dummy", true);
+-	env_set("SDL_VIDEODRIVER", "dummy", true);
+ 	env_set("TAISEI_AUDIO_BACKEND", "null", true);
+-	env_set("TAISEI_RENDERER", "null", true);
++
++	if(!simg.render) {
++		env_set("SDL_VIDEODRIVER", "dummy", true);
++		env_set("TAISEI_RENDERER", "null", true);
++	}
+ 
+ 	thread_init();
+ 	coroutines_init();
+@@ -410,6 +446,11 @@
+ 	progress_unlock_all();  // every stage/spell selectable, like --unlock-all
+ 	video_post_init();
+ 
++	if(simg.render) {
++		SDL_SetEventFilter(sim_render_event_filter, NULL);
++		log_info("taisei_sim: render mode (TAISEI_SIM_RENDER=1)");
++	}
++
+ 	sim_install_hooks();
+ 	simg.initialized = true;
+ 	simg.global_error[0] = 0;
+@@ -931,6 +972,12 @@
+ 		sim->snap_frozen = true;
+ 	}
+ 
++	if(simg.render && evloop.stack_ptr == frame) {
++		// Demo render mode: draw the frame the logic just produced (after all gameplay state of this frame is final).
++		events_poll(NULL, 0);
++		run_render_frame(frame);
++	}
++
+ 	return true;
+ }
+ 
+--- a/src/sim/taisei_sim.h
++++ b/src/sim/taisei_sim.h
+@@ -20,7 +20,9 @@
+ #include <stddef.h>
+ #include <stdint.h>
+ 
+-#ifdef TAISEI_SIM_BUILDING
++#if defined(TAISEI_SIM_BUILDING) && defined(_WIN32)
++	#define TAISEI_SIM_API __declspec(dllexport)
++#elif defined(TAISEI_SIM_BUILDING)
+ 	#define TAISEI_SIM_API __attribute__((visibility("default")))
+ #else
+ 	#define TAISEI_SIM_API
