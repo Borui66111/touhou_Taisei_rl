@@ -76,3 +76,39 @@ be cut). CP2 is launched only if decisions so far + 3 × CP2 per-job stop + 80,0
 per-job stop = min(2,561,440, (7,000,000 − so far − 80,045) // 3) AND each lineage's projection 2 × (its CP1 decisions) ×
 1.05 ≤ the per-job stop (M112's rule; margin 1.05 because M112's measured CP2/CP1 per job was 1.93–2.00); otherwise stop
 for the supervisor.
+
+## CP1 (val × 3 lineages) — **PASS, unambiguous; CP2 NOT launched: the preregistered CP2 budget check fails → stop for the supervisor**
+
+Spec `m115-cp1-20261212` @ 515f5329 → fan-out run **48916599738**: cp1-48500 Intel Xeon 6975P-C 38 min, cp1-48600 AMD
+EPYC 7763 61 min, cp1-48700 AMD EPYC 9V45 37 min; 144/144 episodes rc 0, nothing cut (per job 719,637 / 730,377 /
+780,544 ≤ 1,281,000). Collected with manifests checked → `cp1.json`, `cp1/`; `recompute --cp cp1` → cp1_reproduced true.
+
+| Stage (24 eps per arm) | REF = B89 mean | ARM = LATE-107 mean | ratio | genuine clears REF / ARM |
+|---|---|---|---|---|
+| S5 Easy 141000–141007 (30k) | 12,160.79 | **18,024.46** | **1.482** | 1 / **6** (ARM 1 / 2 / 3 per lineage) |
+| S6 Easy 141100–141107 (30k) | 17,933.00 | 18,061.67 | **1.007** | 0 / 0 |
+| S3 Normal 141200–141207 (20k) | 16,615.25 | 17,582.75 | **1.058** | 16 / 16 |
+
+**Score = mean(S5E, S6E) = 1.2447** ≥ 1.08 ✔; S3N 1.058 ≥ 0.95 ✔ → PASS. Unambiguous: score ≥ 1.15 ✔, S3N ≥ 1.00 ✔,
+S5E ≥ 1.00 ✔, S6E 1.007 ≥ 1.00 ✔ → **PASS_UNAMBIGUOUS**. Every reported clear genuine (6 + 1 S5E, 16 + 16 S3N).
+
+**CP2 launch check (preregistered, `cp2_launch.json`): FAIL.** Used so far 2,352,873 (step 0 122,315 + CP1 2,230,558) →
+per-job stop = (7,000,000 − 2,352,873 − 80,045) // 3 = **1,522,360**; projections 2 × CP1 × 1.05: 48500 1,511,238 ✔,
+48600 1,533,792 ✘, **48700 1,639,142 ✘** → stop for the supervisor (no dev episode played). A full CP2 is expected to
+cost ≈ 2 × 2.23M ≈ 4.4–4.6M, i.e. M115 total ≈ 6.8–7.0M against the 7.0M hard stop.
+
+Report:
+- S5E per lineage, ARM vs REF means: 15,612 / 17,828 / 20,634 vs 9,811 / 15,099 / 11,572 (ARM ahead on all three).
+  Deaths 72 vs 75. Life-loss rows (`boss_at_death`): ARM 70 of 80 boss-active, median k 12,487; REF 43 of 77,
+  median k 6,185 — LATE-107 gets through the mid-stage and dies in the Stage 5 boss fight (phases 0–6).
+- S6E: ratio 1.007, per lineage 16,808 / 18,472 / 18,905 vs 19,291 / 14,433 / 20,075 (mixed). No clear; no episode alive
+  at the 30k cap. Life-loss rows at final-boss phases ≥ 8: ARM 33 of 74, REF 29 of 75; median k 15,456 vs 13,374.
+- S3N: 16 vs 16 clears (ARM 6 / 3 / 7, REF 4 / 5 / 7); means 18,278 / 15,197 / 19,273 vs 14,584 / 16,643 / 18,618.
+- Bombs (natively confirmed, learned / both / rule; dead-state no-ops in brackets): S5E ARM 63 / 10 / 25 vs REF 40 / 8 /
+  36; S6E ARM 59 / 1 / 12 (rule requests while dead 83) vs REF 32 / 1 / 18 (105); S3N ARM 88 / 2 / 17 vs REF 74 / 2 / 18.
+  ARM's S3N "both" rows: 138 steps with a learned AND a rule request, 2 confirmed (the rest during an active Bomb or
+  while dead) — report only.
+- Shield override rate ARM vs REF: S5E 4.0 % vs 5.3 %, S6E 4.8 % vs 7.0 %, S3N 3.1 % vs 3.7 %. Stay share 0.644 / 0.790 /
+  0.709 vs 0.672 / 0.772 / 0.672 (no freeze).
+
+**Decisions M115:** step 0 122,315 + CP1 2,230,558 = **2,352,873** (≤ 6.0M; hard stop 7.0M).
