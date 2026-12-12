@@ -63,3 +63,31 @@ replays ≤ 40,030 → worst 6,004,350. Per-job stops = worst case, so no episod
 
 Ledger experiment_plan "M116 preregistration" (this commit); `SHA256SUMS.prereg` = the evidence at preregistration.
 CP1 spec `fanout/jobs/m116-cp1-20261212.json` follows (3 lineage jobs, per-job stop 640,480).
+
+## CP1 — **miss with pooled > 0 → INDETERMINATE at CP1 → stop for the supervisor** (`cp1.json`; `recompute --cp cp1` → cp1_reproduced true)
+
+Spec `m116-cp1-20261212` → fan-out run **48930252442** (cp1-48500 AMD EPYC 7763 40 min, cp1-48600 AMD EPYC 9V45 27 min,
+cp1-48700 Intel 6975P-C 30 min; 96/96 rc 0, nothing cut). Genuine val clears (24 per stage per arm):
+
+| Stage | REF = B89 | ARM = HN-107 | 20k mean REF / ARM |
+|---|---|---|---|
+| S3 Normal 142000–142007 | 13 (2 / 3 / 8) | **18** (6 / 7 / 5) | 15,634.62 / **17,593.88** (1.125) |
+| S3 Hard 142100–142107 | **3** (1 / 1 / 1) | 0 | **10,192.75** / 9,599.92 (0.942) |
+| **pooled** | 16 | 18 | margin **+2** |
+
+Rule: PASS needs pooled ≥ +5 ✘ (+2) AND each stage ARM ≥ REF − 1 ✘ (S3H 0 < 3 − 1). FALSIFIED needs pooled ≤ 0 ✘ →
+**miss with pooled > 0 → stop, wake the supervisor** (preregistered). No dev episode played. All reported clears genuine
+(13 + 18 S3N, 3 S3H).
+
+Report:
+- **First Stage 3 Hard clears ever observed: REF (B89-COMBO) 3/24 val** — 142101/48700 (lowest seed), one per lineage, at
+  15,888 / 16,411 / 16,498 frames; all genuine (native WON, stage_clear 1, game_over 0, difficulty [3]). Val only; the
+  capability rule needs ≥ 3/48 dev + replay.
+- S3N: HN-107 ahead on 2 of 3 lineages (48500 16,556 vs 12,951; 48600 19,201 vs 13,953; 48700 17,025 vs 20,000 —
+  B89 cleared 8/8 on 48700). Deaths 42 vs 52.
+- Mechanism: shield override rate ARM vs REF S3N 2.5 % vs 3.4 %, S3H 4.6 % vs 6.1 %. Life losses with an active boss
+  (M104 rows): S3N 27 of 43 vs 38 of 53; **S3H 42 of 75 vs 27 of 70** (mostly boss phase 1 in both). Natively confirmed
+  Bombs (learned / both / rule): S3N ARM 72 / 10 / 19 vs REF 70 / 0 / 25; S3H ARM 95 / 2 / 8 vs REF 82 / 1 / 18. ARM S3N
+  had 62 rule requests while dead (no-ops). Stay share S3N 0.714 vs 0.684, S3H 0.672 vs 0.670 (no freeze).
+
+**Decisions M116:** step 0 79,248 + CP1 1,169,308 = **1,248,556** (≤ 5.5M; hard stop 6.5M).
