@@ -1,0 +1,39 @@
+{
+ "job_id": "m113-cp1-20261212",
+ "entry": "research/rsi/m113_b89_frontier.py",
+ "timeout_minutes": 200,
+ "label_procs": 1,
+ "note": "M113 CP1 (preregistration M113, lane B): per lineage, BOMB stack (S30F + M98 rule) with base REF = M75 index-107 (skill forced 0) and B89 = M106 ARM-B-89 (own skill head unforced) on val S1 Lunatic 140000-140007 and S4 Normal 140100-140107 (20k cap); seed-major queue; per-job hard stop 640,480 (= worst, 32 eps); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp1-48500",
+   "args": [
+    "m113-cp1",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "640480"
+   ]
+  },
+  {
+   "name": "cp1-48600",
+   "args": [
+    "m113-cp1",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "640480"
+   ]
+  },
+  {
+   "name": "cp1-48700",
+   "args": [
+    "m113-cp1",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "640480"
+   ]
+  }
+ ]
+}
