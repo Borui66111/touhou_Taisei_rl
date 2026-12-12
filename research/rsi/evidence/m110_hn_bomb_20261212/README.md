@@ -143,3 +143,53 @@ lowest-seed learned-only HN S1 Hard and S3 Normal dev clears". No criterion uses
 do not call it. Plumbing check on the committed CP1 val clear HN-98 48500 S1 Hard 137800 (`replay_check/`):
 digest-equal, 12,527 steps, 2 deaths, 4 learned Bombs natively == reported, **genuine** (WON, stage_clear 1,
 game_over 0, difficulty 3, no continues / practice); 12,527 decisions.
+
+## CP2 result (index 107, dev 42152–42167 × 3 lineages, learned-only) — `cp2/cp2.json` — **H110 SUPPORTED; scale secondary FALSIFIED**
+
+Fan-out run **48893374575** (spec @ e4eeae96, gate = CP1 event T-20261128-364): 48500 Intel 6975P-C 86 min
+(1,757,891), 48600 Intel Platinum 8573C 131 min (1,796,589), 48700 Intel 6975P-C 85 min (1,689,653); rc 0; all 480
+dev episodes present, **nothing cut**, 0 failed (report entries complete too). Integrity: difficulty and stage as
+configured at every state. `m110_hn_bomb.py cp2-compute` reproduces cp2.json from the committed runner outputs.
+
+| Criterion (preregistered) | HN-107 | CONT-107 | Ratio / count | Bar |
+|---|---|---|---|---|
+| (S1 Hard + S3 Normal) 20k mean, 96 eps/arm | **12,216.97** | 8,194.18 | **1.4909×** | ≥ 1.15 ✔ (FALSIFIED < 1.03) |
+| S3 Easy 20k mean, 48 eps/arm | 13,991.17 | 11,235.15 | **1.2453×** | ≥ 0.95 ✔ |
+| HN S1 Normal clears | **42/48** | — | — | ≥ 42 ✔ (**exactly at the bar**) |
+| HN S1 Easy clears | **48/48** | — | — | ≥ 46 ✔ |
+
+→ **H110 SUPPORTED (final).**
+
+**Scale secondary (preregistered):** CONT-107 S3 Easy dev 20k mean **11,235.15**, clears **2/48** < 13,576.00
+(ARM-B-89's dev mean) → **FALSIFIED (final)**: continuing M106's own schedule from 89 to 107 does not keep
+improving; it regresses learned-only Stage 3 Easy by 17 %.
+
+**Report (dev, learned-only, own skill head; Bombs natively confirmed):**
+
+| Block | HN-107 clears / mean / Bombs | CONT-107 clears / mean / Bombs |
+|---|---|---|
+| S1 Hard (48) | **26** / 14,718.6 / 104 | 4 / 9,080.9 / 22 |
+| S3 Normal (48) | **2** / 9,715.3 / 166 | 0 / 7,307.5 / 77 |
+| S3 Easy (48) | **9** / 13,991.2 / 111 | 2 / 11,235.1 / 67 |
+| S1 Normal (48) | 42 / 18,475.8 / 14 | 45 / 19,248.8 / 1 (report) |
+| S1 Easy (48) | 48 / 20,000 / 0 | 47 / 19,774.1 / 1 (report) |
+
+Per lineage (S1H / S3N / S3E 20k mean), HN vs CONT: 48500 15,993 / 8,272 / 13,261 vs 11,105 / 7,689 / 11,842;
+48600 14,593 / 11,840 / 16,101 vs 7,834 / 7,548 / 11,841; 48700 13,570 / 9,034 / 12,612 vs 8,304 / 6,686 / 10,023 —
+HN higher on all three blocks in all three lineages. HN S1 Normal is lower than CONT's (42 vs 45 clears; 48600
+12/16). Stay share 0.66–0.78 (no freeze).
+
+**Reading (report only):** relative to the frozen parent ARM-B-89 (M106 CP2 dev, same seeds): HN-107 S3 Easy 13,991 vs
+13,576 (1.03×; clears 9 vs 10/48) and S1 Hard 14,719 / 26 clears vs M106's 10,196 / 5 — so most of HN's S3 Easy margin
+over CONT is CONT's drift (scale FALSIFIED), while the Hard gain is real against both. **CONT-107 dev S3 Easy =
+11,235.15 (2/48 clears)** is the matched-budget drift reference lane B's M111 asked for.
+
+**Replays (preregistered report item; `replay/`):** lowest-seed learned-only HN-107 dev clears, open-loop, fresh
+process, M97 native observer: **S1 Hard 42152 / 48500** — digest-equal, 12,780 steps, 0 deaths, 2 learned Bombs
+(native == reported), **genuine** (WON, stage_clear 1, game_over 0, difficulty 3); **S3 Normal 42158 / 48700** —
+digest-equal, 16,663 steps, 2 deaths, 2 learned Bombs, **genuine** (difficulty 2). The other reported clears were not
+re-checked natively (report counts are the env's `cleared` = native WON at termination).
+
+**Decisions M110: 11,026,419** = checks 493,052 + CP1 5,247,264 + CP2 5,244,133 + replays 41,970 (val plumbing
+12,527 + 12,780 + 16,663). That is 0.24 % above the 11M budget and below the 13M hard stop (every per-job hard stop
+held). 1 worker run of ≤ 2.
