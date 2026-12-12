@@ -106,3 +106,38 @@ Python 3.13.18. `checks/checks.json`:
   brief; no new dev information).
 - **Pipeline (checks only, never counted):** HN-107 learned-only S5 Easy 138990 (30k): 5,220 frames, difficulty [1],
   stage [5]; S6 Easy 138991: 2,686 frames, difficulty [1], stage [6].
+
+## CP1 (index 119, val × 3 lineages, learned-only) — S5+S6 0.945× < 1.10 → **H114 FALSIFIED (final, as preregistered)**
+
+Spec `m114-cp1-20261212` @ 6eb8f098 → fan-out run **48922616317**: 48500 AMD EPYC 9V74 (2.79 h), 48600 Intel 6975P-C
+(2.48 h), 48700 Intel 8370C (3.84 h); all rc 0; windows 100..107 digest-equal; chains 108→131 complete 3/3 (index-131
+models committed, unevaluated); 264/264 val episodes complete; difficulty and stage as configured in every episode;
+schedule and S30F training rows ok at every index. `cp1-compute` → `cp1/cp1.json`.
+
+| Pooled (3 lineages) | MIX-119 | HN-107 | Ratio | Bar (pass / unambiguous) |
+|---|---|---|---|---|
+| **S5+S6 30k mean** (48 eps) | 8,173.21 | 8,651.19 | **0.945** | ≥ 1.20 / 1.30 ✘ — **< 1.10 → FALSIFIED** |
+| (S1H+S3N) 20k mean (48) | 13,413.88 | 13,133.33 | 1.021 | ≥ 0.92 / 0.97 ✔ |
+| S3E 20k mean (24) | 15,307.67 | 14,876.58 | 1.029 | ≥ 0.92 / 0.97 ✔ |
+| S1E clears (12) | 12 | 12 | — | ≥ 11 / 12 ✔ |
+
+Report (pooled mean / genuine-reported clears / learned Bombs): S5E MIX 5,908.54 vs 5,698.42 (1.037), 0 / 0 clears;
+**S6E 10,437.88 vs 11,603.96 (0.900)**, 0 / 0; S1H 15,407.54 vs 15,872.62, clears 15 / 15; S3N 11,420.21 vs 10,394.04,
+clears 3 / 1; S3E clears 9 / 7. Learned Bombs MIX / HN-107: S5E 52 / 68, S6E 52 / 52, S1H 42 / 50, S3N 95 / 83,
+S3E 68 / 66. Per lineage S5E / S6E (MIX vs HN-107): 48500 5,766 / 8,682 vs 4,851 / 13,548; 48600 7,078 / 11,684 vs
+4,643 / 10,253; 48700 4,882 / 10,948 vs 7,601 / 11,012 — no consistent late-stage gain (two of three lineages up on
+S5+S6, 48500 down 21 %). By index 119 MIX had trained 1 S5E and 2 S6E phases.
+
+Context (report only, different val seeds): HN-107's own S5+S6 val level (8,651) is already far above ARM-B-89's in
+M111 CP1 (4,695) and close to M111's LATE-98 (7,142) — HN's Hard/Normal training appears to have carried much of the
+late-stage gain already, leaving little for three more S5/S6 phases to add.
+
+Integrity note (disclosed; no criterion uses it): `rule_bomb_labels_ok` is false because of ONE of 72 training phases
+(48700 index 123, S1 Hard): a rule Bomb requested on a dead pre-step state (death-bomb window) that the game
+confirmed (stock −1) is labelled 1. This equals the recipe's label rule (request AND Bomb mask-valid; M106
+`check_phase_rows` ok in every phase); only M111's stricter report check (never label a dead-state request) flags it.
+
+Decisions: CP1 jobs charged **5,260,981** (1,719,277 / 1,763,026 / 1,778,678; per-job stop 2.6M held) + checks 494,625
+= **M114 5,755,606** (≤ 12M). Per the preregistration (FALSIFIED iff CP1 or CP2 S5+S6 ratio < 1.10): **H114
+FALSIFIED (final)**; no CP2, no dev episode. Fallback (brief): keep the specialists (HN-107, LATE-107) and test a
+multi-head / stage-conditioned merge later.
