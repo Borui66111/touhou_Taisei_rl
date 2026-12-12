@@ -1,5 +1,6 @@
 """Tests for research/rsi/m118_fork_fidelity.py (M118: S5/S6 fork-fidelity diagnosis; pure geometry, classes, decision
 rule, declared sample)."""
+import importlib.util
 import math
 import pathlib
 import sys
@@ -30,6 +31,7 @@ class Geometry(unittest.TestCase):
         self.assertAlmostEqual(m.seg_dist(13, 4, -10, 0, 10, 0), 5.0)
         self.assertAlmostEqual(m.seg_dist(1, 1, 0, 0, 0, 0), math.sqrt(2))
 
+    @unittest.skipUnless(importlib.util.find_spec('numpy'), 'obs_tskill3 needs numpy (absent in the light CI job)')
     def test_exact_path(self):
         from native_rl import obs_tskill3 as t3
         p = m.exact_path(240.0, 300.0, [0, 4, 4], 4)          # stay, right, right, (held) right
