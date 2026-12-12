@@ -142,3 +142,12 @@ What changes (code: `m115_late_combo.py`; tests `AmendmentA` in `test_m115_late_
    dev clear per cleared stage (M97 observer, open loop). Rules unchanged.
 
 Budget: identity ≤ 80,045 + ARM ≤ 3 × 1,280,720 + replays ≤ 80,045 → worst 6,355,123 ≤ 7.0M hard stop; expected ≈ 4.8M.
+
+### Amendment A identity gate — PASS (`cp2_identity/identity.json`)
+
+REF `m106_bomb_of_48600` on dev seed 42152 through the M115 episode child (local Intel Xeon, pinned math env
+ATEN_CPU_CAPABILITY=default / MKL_CBWR=COMPAT / ONEDNN_MAX_CPU_ISA=SSE41; library dae3a05b…, validate_rebuilt_sim PASS)
+vs the committed M112 CP2 episodes (M112 runner cp2-48600, AMD EPYC 9V45; manifest checked): **S5E, S6E and S3N all
+equal** — report, decisions, value, cap, model sha, guard rows, trace, shield rows, Bomb record, learned record, M97
+observer final, M104 stage record. 22,386 decisions. → REF dev = the 144 committed M112 CP2 B89 episodes. CP2 spec
+`fanout/jobs/m115-cp2-20261212.json` (ARM only, 3 lineage jobs, per-job stop 1,280,720).
