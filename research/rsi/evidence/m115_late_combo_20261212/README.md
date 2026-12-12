@@ -151,3 +151,30 @@ vs the committed M112 CP2 episodes (M112 runner cp2-48600, AMD EPYC 9V45; manife
 equal** — report, decisions, value, cap, model sha, guard rows, trace, shield rows, Bomb record, learned record, M97
 observer final, M104 stage record. 22,386 decisions. → REF dev = the 144 committed M112 CP2 B89 episodes. CP2 spec
 `fanout/jobs/m115-cp2-20261212.json` (ARM only, 3 lineage jobs, per-job stop 1,280,720).
+
+## CP2 result under Amendment A — **H115 SUPPORTED** (`cp2.json`; `recompute --cp cp2` → cp2_reproduced true)
+
+ARM = LATE-107 dev runs: spec `m115-cp2-20261212` → fan-out run **48929267873** (cp2-48500 AMD EPYC 9V45 41 min,
+cp2-48600 Intel 6973P-C 44 min, cp2-48700 Intel 6975P-C 45 min; 144/144 rc 0, nothing cut). REF = the 144 committed
+M112 CP2 B89 dev episodes (manifests checked; identity gate PASS above). 20k/30k clear-as-cap means:
+
+| Stage (48 eps per arm, dev 42152–42167 × 3) | REF = B89 | ARM = LATE-107 | ratio | genuine clears REF / ARM (ARM per lineage) |
+|---|---|---|---|---|
+| S5 Easy (30k) | 15,448.81 | **17,462.00** | **1.1303** | 7 / **11** (8 / 1 / 2) |
+| S6 Easy (30k) | 16,813.08 | 18,294.50 | **1.0881** | 0 / 0 |
+| S3 Normal (20k) | 15,264.85 | **17,864.02** | **1.1703** | 24 / **36** (14 / 8 / 14) |
+
+Conditions: **score = mean(S5E, S6E) = 1.1092 ≥ 1.10** ✔ (margin 0.009); S3N 1.170 ≥ 0.95 ✔; ARM S5 clears 11 ≥ REF 7
+✔; every reported clear genuine (11 + 7 S5E, 36 + 24 S3N) ✔; lowest-seed ARM dev clears replay open-loop digest-equal:
+**S5E 42152/48500** (17,094 steps, won, 2 deaths, 4 Bombs) and **S3N 42152/48500** (17,096 steps, won, 2 deaths, 3 Bombs)
+✔ → **SUPPORTED**. S6 first-capability rule (ARM ≥ 3/48): not met (0).
+
+Report: per-lineage means ARM vs REF — S5E 22,754 / 14,555 / 15,077 vs 13,763 / 15,495 / 17,088 (ARM ahead only on
+48500, which also holds 8 of ARM's 11 S5E clears); S6E 19,809 / 15,091 / 19,984 vs 17,616 / 15,140 / 17,683; S3N 18,867 /
+15,617 / 19,108 vs 14,972 / 14,859 / 15,964 (ahead on all three). Shield override rate ARM vs REF: S5E 3.9 % vs 5.0 %, S6E
+5.4 % vs 6.0 %, S3N 3.1 % vs 3.7 %. Natively confirmed Bombs ARM (learned / both / rule) S5E 121 / 11 / 39, S6E 107 / 2 /
+32, S3N 173 / 7 / 40 vs REF 81 / 14 / 95, 52 / 2 / 36, 142 / 2 / 37 — LATE-107 relies more on its own learned Bombs and
+less on the rule. No episode alive at the 30k cap.
+
+**Decisions M115:** step 0 122,315 + CP1 2,230,558 + identity 22,386 + CP2 (ARM) 2,330,396 + replays 34,190 =
+**4,739,845** (≤ 6.0M budget; hard stop 7.0M).
