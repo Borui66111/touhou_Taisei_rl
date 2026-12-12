@@ -96,3 +96,28 @@ lowest-seed B89 dev clear per stage replays digest-equal; FALSIFIED iff pooled B
   per-job stop 1,280,960 = worst case (no episode can be cut). Children, models, queue, caps, genuine test and criteria
   are the preregistered ones (T-20261128-369). Collect replays the lowest-seed genuine B89 dev clear per stage.
 - **Budget:** used through CP1 1,441,580 + CP2 ≤ 3,842,880 + replays ≤ 40,030 = ≤ 5,324,490 ≤ 6.5M total hard stop.
+
+## CP2 under Amendment A (dev 42152–42167 × 3) — **H113 SUPPORTED**
+
+Spec `m113-cp2-20261212` @ 0a65834c → fan-out run **48914471609**: cp2-48500 Intel Xeon 6975P-C 38 min, cp2-48600
+Intel 6975P-C 35 min, cp2-48700 AMD EPYC 9V74 37 min; 576/576 episodes rc 0, nothing cut (per job 949,977 / 930,705 /
+860,744 ≤ 1,280,960). Collected with manifests checked → `cp2.json`, `cp2/`; `recompute --cp cp2` → cp2_reproduced true.
+
+| Stage (48 eps per arm) | REF genuine clears | B89 genuine clears | REF 20k mean | B89 20k mean |
+|---|---|---|---|---|
+| S1 Lunatic | 31 (13 / 8 / 10) | **40** (14 / 14 / 12) | 16,258.88 | **18,274.98** |
+| S4 Normal | 29 (10 / 12 / 7) | **39** (12 / 15 / 12) | 17,180.98 | **18,820.44** |
+| **pooled (96)** | **60** | **79** | | |
+
+Rule (unchanged): margin **+19** ≥ +8 ✔; each stage B89 ≥ REF − 2 ✔ (S1L +9, S4N +10); every reported clear genuine ✔
+(79 + 60, no genuine failures); lowest-seed B89 dev clear per stage replays digest-equal ✔ — S1L 42152 / 48500 (12,723
+steps, won, 1 death, 3 Bombs), S4N 42152 / 48500 (16,820 steps, won, 2 deaths, 1 Bomb) → **SUPPORTED**.
+
+Report: REF reproduces the committed M99 CP2 (S1L 31/48, mean 16,258.88) and M107 CP2 S4 (29/48, 17,180.98) numbers
+exactly (same models, stack and dev seeds). Deaths B89 / REF S1L 72 / 80, S4N 76 / 95. Bombs (natively confirmed)
+B89 S1L learned 82 + both 4 + rule 49 (REF rule 84), S4N learned 78 + both 1 + rule 19 (REF rule 34); 2 learned S4N
+requests while dead (no-ops). Shield override rate B89 vs REF: S1L 3.3 % vs 4.1 %, S4N 4.8 % vs 6.0 %. Stay share
+S1L 0.657 vs 0.635, S4N 0.784 vs 0.785. B89 is ahead on every lineage and both stages.
+
+**Decisions M113:** step 0 120,087 + CP1 1,321,493 + CP2 2,741,426 + replays 29,543 = **4,212,549** (≤ 5.5M; hard stop
+6.5M).
