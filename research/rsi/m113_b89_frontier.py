@@ -31,6 +31,8 @@ Criteria (brief 2026-12-12-b, verbatim):
   SUPPORTED iff CP2 pooled genuine clears B89 >= REF + 8 of 96 AND each stage B89 >= REF - 2 AND every reported clear
     genuine AND the lowest-seed B89 dev clear per stage replays digest-equal. FALSIFIED iff CP1 or CP2 pooled B89 clears
     <= REF. Else INDETERMINATE. Report: 20k means, deaths, Bombs by source, override rate, stay share.
+Amendment A (supervisor Cycle 74, brief 2026-12-12-c rank 1): CP1 T-20261128-370 passed, not unambiguous -> CP2 opens
+  through M112's gate (rebound mark 'M113 Amendment A' citing T-370); CP2 and criteria unchanged; per-job stop 1,280,960.
 Budget: <= 5.5M, hard stop 6.5M = step 0 <= 200,000 + CP1 3 x 640,480 (worst; 96 eps) + CP2 3 x 1,280,960 (worst; 192
   eps) + replays 2 x 20,015 = 6.0M worst; per-job stops = worst case, so no episode can be cut.
 

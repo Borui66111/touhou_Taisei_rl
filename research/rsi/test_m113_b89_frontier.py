@@ -128,6 +128,22 @@ class Gates(unittest.TestCase):
         self.assertIsNone(m112.cp2_gate([PRE, dict(CP1_OK, metrics={'cp1_unambiguous': False, 'cp1_pass': True})]))
         self.assertIsNone(m112.cp2_gate([PRE, dict(CP1_OK, intervention='M112 CP1 (lane B)')]))
 
+    def test_cp2_gate_amendment_a(self):
+        # supervisor Cycle 74 (brief 2026-12-12-c rank 1): a passed, not unambiguous M113 CP1 (T-370) + an experiment_plan
+        # 'M113 Amendment A' that cites it opens CP2; nothing else does
+        cp1 = dict(CP1_OK, status='review_required', metrics={'cp1_unambiguous': False, 'cp1_pass': True})
+        amend = {'kind': 'experiment_plan', 'intervention': 'M113 Amendment A (supervisor Cycle 74)', 'event_id': 'T-3',
+                 'parent_ids': ['T-2', 'T-1'], 'metrics': {'cites': ['T-2', 'T-1']}}
+        self.assertIsNone(m112.cp2_gate([PRE, cp1]))                                   # no amendment: stop
+        self.assertEqual(m112.cp2_gate([PRE, cp1, amend]), 'T-2')
+        self.assertIsNone(m112.cp2_gate([PRE, amend, cp1]))                            # amendment must follow CP1
+        self.assertIsNone(m112.cp2_gate([PRE, cp1, dict(amend, parent_ids=['T-1'], metrics={})]))   # must cite CP1
+        self.assertIsNone(m112.cp2_gate([PRE, cp1, dict(amend, intervention='M112 Amendment A')]))  # other task
+        self.assertIsNone(m112.cp2_gate([PRE, cp1, dict(amend, kind='measurement')]))
+        self.assertIsNone(m112.cp2_gate([PRE, dict(cp1, metrics={'cp1_pass': False}), amend]))     # CP1 must pass
+        self.assertTrue(m112.seed_allowed(_ns(seed=42152, dev=True), events=[PRE, cp1, amend]))
+        self.assertFalse(m112.seed_allowed(_ns(seed=42152, dev=True), events=[PRE, cp1]))
+
     def test_seed_allowed(self):
         self.assertFalse(m112.seed_allowed(_ns(), events=[]))
         self.assertTrue(m112.seed_allowed(_ns(), events=[PRE]))

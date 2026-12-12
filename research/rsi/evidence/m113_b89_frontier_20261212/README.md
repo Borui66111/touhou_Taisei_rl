@@ -76,3 +76,23 @@ both 1 + rule 4 (REF rule 14). Shield override rate B89 vs REF: S1L 3.3 % vs 3.9
 0.66 / 0.78 vs 0.64 / 0.80.
 
 **Decisions:** step 0 120,087 + CP1 1,321,493 = **1,441,580** of 5.5M.
+
+## Amendment A (supervisor Cycle 74, brief `claude/taisei-rsi-worker-brief-20261212-c.md` rank 1) — committed BEFORE any dev episode
+
+Quoted from the brief: "M113 — Amendment A (supervisor decision, G6 rule 3: CP1 passed, not unambiguous). Verified: own
+recount of the 96 committed CP1 episodes (m97obs genuine, stage/difficulty as configured, < 20k, unexplained-invulnerable
+0): S1L B89 23 vs REF 11, S4N 13 vs 14; matches T-370. First commit: one `experiment_plan` event "M113 Amendment A"
+(cites M113, prereg T-369, CP1 T-370) quoting this section, BEFORE any dev episode; the CP2 gate may accept CP1 T-370 +
+this event (pure function + test, as M112's). CP2 exactly as preregistered (dev 42152–42167 × 3, both arms, both stages,
+48 per stage per arm; per-job stop = the preregistered worst case 1,280,960). **Criteria unchanged:** SUPPORTED iff
+pooled genuine clears B89 ≥ REF + 8 of 96 AND each stage B89 ≥ REF − 2 AND every reported clear genuine AND the
+lowest-seed B89 dev clear per stage replays digest-equal; FALSIFIED iff pooled B89 ≤ REF; else INDETERMINATE."
+
+- **Gate:** no code change was needed. M113 already rebinds `m112.AMEND_A_MARK = 'M113 Amendment A'`, so the pinned
+  `m112_b89_combo.cp2_gate` (4f580ac7…, pure) returns CP1 **T-20261128-370** once an `experiment_plan` whose intervention
+  starts with "M113 Amendment A" follows it in the ledger and cites it. New test
+  `test_m113_b89_frontier.Gates.test_cp2_gate_amendment_a` (order, citation, task mark, kind, CP1-pass and dev-seed cases).
+- **CP2:** spec `m113-cp2-20261212`, 3 lineage jobs, 192 episodes per job (REF + B89 × S1L + S4N × 48 dev seeds),
+  per-job stop 1,280,960 = worst case (no episode can be cut). Children, models, queue, caps, genuine test and criteria
+  are the preregistered ones (T-20261128-369). Collect replays the lowest-seed genuine B89 dev clear per stage.
+- **Budget:** used through CP1 1,441,580 + CP2 ≤ 3,842,880 + replays ≤ 40,030 = ≤ 5,324,490 ≤ 6.5M total hard stop.
