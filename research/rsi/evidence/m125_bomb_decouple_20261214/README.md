@@ -77,3 +77,21 @@ does not match it, so nothing needed excusing (disclosed).
 ## Preregistration — T-20261128-414 (driver sha 80f66cbe…), before any CP1 episode
 
 `SHA256SUMS.prereg` = this directory at the preregistration commit.
+
+## CP1 (val, ARM1 vs ARM2) — H125 FALSIFIED (`cp1.json`; `recompute --cp cp1` reproduced) · ledger T-20261128-416 / -417
+
+Spec `fanout/jobs/m125-cp1-20261214.json` → fan-out run **49141762332**: cp1-48500 Intel Xeon 6975P-C 91.2 min,
+cp1-48600 AMD EPYC 9V74 98.3 min, cp1-48700 AMD EPYC 7763 129.6 min; 144/144 rc 0, nothing cut; **2,083,196 decisions**.
+
+| stage | ARM1 comb mean (clears) | ARM2 decoupled mean (clears) | ratio |
+|---|---|---|---|
+| S4 Normal (48 eps / arm) | 17,761.21 (31) | 17,539.92 (28) | **0.988** |
+| S3 Hard (24 eps / arm) | 11,758.29 (6) | 12,390.83 (8) | 1.054 |
+
+- **S4N ratio 0.988 < 1.00 → FALSIFIED** (final; no CP2). All reported clears genuine.
+- **The decoupling works as a mechanism:** S4N confirmed rule Bombs ARM2 17 vs ARM1 57 (learned 103 vs 94); Bomb
+  stock empty at death 9 vs 29; life losses 92 vs 98. But S4N value and clears do not improve.
+- Per lineage S4N mean ARM2 / ARM1: 48500 17,039 / 16,382; 48600 18,198 / 19,111; 48700 17,383 / 17,791. Clears
+  11/8, 10/13, 7/10.
+- S3H: rule Bombs 16 vs 22; clears 48700 5 vs 3.
+- **M125 decisions 2,300,092** (checks 121,902 + attempt 1 charged 94,994 + CP1 2,083,196) ≤ 4.5M.
