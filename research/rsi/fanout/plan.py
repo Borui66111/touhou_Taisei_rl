@@ -73,6 +73,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m117_s3h_confirm.py'}                      # m
 ALLOWED_MODES |= {'m117-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m119_kinematic_fork.py'}                   # m119: M119 kinematic fork v2 in the S30F shield, CP1 / CP2 (lane A)
 ALLOWED_MODES |= {'m119-cp1', 'm119-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m120_laser_telegraph.py'}                  # m120: M120 laser telegraphs as fork hazards in the S30F shield, CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m120-cp1', 'm120-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
