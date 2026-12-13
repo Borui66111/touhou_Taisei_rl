@@ -79,6 +79,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m121_combined_fork.py'}                   # m1
 ALLOWED_MODES |= {'m121-cp1', 'm121-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m123_comb_frontier.py'}                   # m123: M123 combined fork in the B89-COMBO stack on S1L / S4N / S3H, CP1 / CP2 (lane A)
 ALLOWED_MODES |= {'m123-cp1', 'm123-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m126_bomb_decouple.py'}                   # m126: M126 Bomb-rule decoupling (rule on fork2 fields, move on comb) on LATE-107-COMBO, CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m126-cp1', 'm126-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
