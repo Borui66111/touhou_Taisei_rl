@@ -131,3 +131,38 @@ MKL_CBWR=COMPAT / ONEDNN_MAX_CPU_ISA=SSE41; library b26f261c…, validate_rebuil
 3.13): report, decisions, value, trace, shield rows, Bomb / learned / m97obs / stage records all **equal** the committed
 M115 CP2 LATE files (`fanout/results/m115-cp2-20261212/cp2-48600/`, manifest checked) on 3/3 stages. **40,465
 decisions.** → REF dev = the 144 committed M115 CP2 LATE-107 episodes. Next: spec `m119-cp2-20261212` (ARM only).
+
+## CP2 result (`cp2.json`, `cp2/`; fan-out run 49066603293) — **H119 SUPPORTED** (criteria unchanged, Amendment A)
+
+Spec `m119-cp2-20261212` @ d7ee3d7f → run **49066603293**: cp2-48500 Intel Xeon Platinum 8573C 110.2 min, cp2-48600
+AMD EPYC 7763 119.0 min, cp2-48700 Intel 6975P-C 82.5 min; 144/144 ARM episodes rc 0, nothing cut; collected with
+manifests checked; REF = the 144 committed M115 CP2 LATE-107 dev episodes (M115 runner manifests checked; identity
+gate above). `recompute --cp cp2` → reproduced. **2,451,802 decisions.**
+
+| stage (dev 42152–42167 × 3 lineages, 48 eps) | REF LATE-107 (v1 fork; M115 CP2) | ARM (fd2_m0 fork2) | ARM/REF | bar | genuine clears REF / ARM |
+|---|---|---|---|---|---|
+| S5 Easy 30k | 17,462.00 | 20,349.75 | 1.165 | — | 11 / **17** (≥ 9 ✔) |
+| S6 Easy 30k | 18,294.50 | 19,601.02 | 1.071 | — | 0 / 0 |
+| **S5E + S6E pooled 30k** | 17,878.25 | 19,975.39 | **1.117** | ≥ 1.08 ✔ | — |
+| S3 Normal 20k | 17,864.02 | 17,861.31 | **0.9998** | ≥ 0.97 ✔ | 36 / 35 |
+
+All 52 reported ARM clears genuine (M112 genuine: M97 native checks + M104 stage check) ✔ → **SUPPORTED** (pooled
+1.117 ≥ 1.08, S3N 0.9998 ≥ 0.97, ARM S5E genuine clears 17 ≥ 9, all genuine). **First S6 capability: not claimed**
+(ARM S6E genuine clears 0/48; no replay).
+Replays (open loop, digest-equal, local, pinned math env): lowest-seed ARM S5E clear 42153 / 48500 (17,623 steps, won)
+`replay_fork2_s5e/`; lowest-seed ARM S3N clear 42152 / 48500 (17,183 steps, won) `replay_fork2_s3n/` (brief 2026-12-13;
+outside the collect rule, does not enter `cp2.json`).
+Report: per lineage ARM vs REF mean value S5E 22,104 / 22,609.9 / 16,335.4 vs 22,753.9 / 14,555.4 / 15,076.6
+(48500 / 48600 / 48700; 48500 slightly lower, 48600 +55 %); S6E 20,185.6 / 18,813.2 / 19,804.2 vs 19,808.6 / 15,090.8 /
+19,984.1; S3N 18,580.4 / 15,869.1 / 19,134.5 vs 18,866.7 / 15,617.4 / 19,108.0. ARM S5E clears per lineage 7 / 8 / 2
+(REF 8 / 1 / 2). Override rate ARM / REF: S5E 5.22 % / 3.93 %, S6E 6.60 % / 5.35 %, S3N 3.78 % / 3.06 % (all ≤ 15 %).
+Fork2: FD2 on 98.6–99.0 % of projectile rows, FD1 0.5–0.7 %, v1 fallback 0.5–0.7 %; the fork2 guard's action differs from
+the v1 guard's on the same states on 1.8–2.7 % of decisions; 245,244 sync checks, all equal. Confirmed Bombs (rule /
+learned / both) ARM vs REF: S5E 53 / 80 / 25 vs 39 / 121 / 11; S6E 39 / 105 / 1 vs 32 / 107 / 2; S3N 31 / 165 / 2 vs 40 /
+173 / 7. Stay share S5E 0.652 vs 0.648, S6E 0.780 vs 0.793, S3N 0.704 vs 0.708 (no freeze). Mechanism: S6 life losses
+with a shield override in the 30 decisions before death ARM 131/150 (0.87) vs REF 113/150 (0.75) — as at CP1, fork2
+overrides more but does not remove S6 deaths; the S6 gain is later deaths (boss phase index reached up to 16 in both
+arms; no episode alive at the 30k cap).
+**M119 budget:** step 0 1,017,670 + smoke 15,719 + checks 148,091 + CP1 2,351,239 + identity 40,465 + CP2 2,451,802 +
+replays 34,806 = **6,059,792** (≤ 6.5M; hard stop 7.8M); 2 of ≤ 2 worker runs. tti_fork2.py is a new shield method:
+auditor run 23 must pass before this result counts.
