@@ -72,3 +72,10 @@ Report only (ARM vs REF):
 - Override rate: S5E 7.9 vs 4.9 %, S6E 9.6 vs 6.2 %, S3N 4.8 vs 3.9 % (no stage > 15 %). Guard action ≠ fork2 guard on the same states: 2.7 / 3.0 / 1.5 % of decisions; a telegraph was visible on 5.6 / 4.8 / 2.1 %.
 - Confirmed Bombs by source (rule / learned / both): S6E 125 / 11 / 0 vs 22 / 61 / 0; S5E 79 / 39 / 10 vs 33 / 42 / 6; S3N 25 / 69 / 5 vs 13 / 78 / 0. As in M120, the combined fork moves S6 Bombs to the M98 rule.
 - S6E life losses 70 vs 71; with an override in the prior 30 decisions 50 vs 46. Stock empty at death: S6E 40/70 vs 18/71. At boss phase 9 (final spell): 7 (stock empty 1) vs 8 (3). S6E episodes alive at the 30k cap: 3 vs 1; no S6 clear in either arm.
+
+## CP2 launch
+
+- **REF identity gate PASS** (`cp2_identity/identity.json`; 44,986 decisions, local Intel Xeon, pinned math env): REF m121_f2_of_48600 on dev 42152 × S5E / S6E / S3N equals the committed M119 CP2 fork2 dev files (`fanout/results/m119-cp2-20261212/cp2-48600`, manifest checked) on every field, including trace, shield rows, Bomb / learned / m97obs / stage records and the fork2 record.
+- **`cp2-launch` ok:** used so far 3,743,661 (step 0 1,060,362 + smoke 14,317 + checks 179,331 + CP1 2,489,651); per-job stop = min(1,280,720, (7.2M − 3,743,661 − 160,090) // 3) = **1,098,749**; projections 2 × ARM CP1 × 1.05 = 1,002,439 / 888,493 / 879,732 ≤ stop.
+- Projected M121 total ≈ 6.5M (≈ 8 % over the 6.0M soft budget, under the 7.2M hard stop; the preregistered launch rule binds).
+- Spec m121-cp2-20261213: ARM only, dev 42152–42167 × 3 lineages, 144 episodes.
