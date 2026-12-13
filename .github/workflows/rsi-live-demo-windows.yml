@@ -109,7 +109,8 @@ jobs:
           $res = Join-Path $pkg (($info | Select-String '^resources=(\S+)').Matches[0].Groups[1].Value)
           $run = Join-Path $pkg 'runner\my_test\scripts\live_tskill3_demo.py'
           $model = Join-Path $pkg 'models\hn107_lineage48600.pt'
-          python $run --library $dll --resource-path $res --model $model --stage 1 --difficulty 3 --seed 42153 --max-frames 900 --report out/render_off.json
+          $py = Join-Path $env:pythonLocation 'python.exe'
+          & $py $run --library $dll --resource-path $res --model $model --stage 1 --difficulty 3 --seed 42153 --max-frames 900 --report out/render_off.json
           $off = (Get-Content out/render_off.json | ConvertFrom-Json).digest
           $msys = '${{ steps.msys2.outputs.msys2-location }}'
           $env:PATH = "$msys\ucrt64\bin;$env:PATH"
@@ -117,10 +118,10 @@ jobs:
           $env:GALLIUM_DRIVER = 'llvmpipe'
           $env:TAISEI_SIM_RENDER = '1'
           $env:TAISEI_SIM_LOGLVLS = '+a'
-          python $run --library $dll --resource-path $res --model $model --stage 1 --difficulty 3 --seed 42153 --max-frames 900 --expect-digest $off --report out/render_on.json 2> out/render_on.log
+          & $py $run --library $dll --resource-path $res --model $model --stage 1 --difficulty 3 --seed 42153 --max-frames 900 --expect-digest $off --report out/render_on.json 2> out/render_on.log
           $rc = $LASTEXITCODE
           Write-Output "render run exit code: $rc"
-          Get-Content out/render_on.log | Select-String -NotMatch -Pattern 'Failed to (locate|load) (sfx|bgm)|texture_loader|refcount|Loaded (shader|font|texture|animation|sprite|model|material)' | Select-Object -Last 60
+          Get-Content out/render_on.log | Select-String -Pattern 'Using driver|backend|render mode|Created a new window|initialized \(|Traceback|Error|error:' | Select-Object -First 25
           if (Test-Path out/render_on.json) { Get-Content out/render_on.json }
           exit $rc
       - name: Package zip + sha256
