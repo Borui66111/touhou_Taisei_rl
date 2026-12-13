@@ -1,0 +1,569 @@
+{
+ "decisions": 200464,
+ "identity": {
+  "a1_s3n": {
+   "bombs": 4,
+   "cleared": true,
+   "decisions": 16334,
+   "equal": {
+    "bomb_record": true,
+    "cap": true,
+    "comb_record": true,
+    "decisions": true,
+    "difficulty": true,
+    "difficulty_values": true,
+    "fallbacks": true,
+    "guard_rows": true,
+    "learned_record": true,
+    "m97obs_record": true,
+    "mechanism": true,
+    "model_sha256": true,
+    "no_decouple_record": true,
+    "overrides": true,
+    "phase_record": true,
+    "report": true,
+    "seed": true,
+    "shield": true,
+    "stage": true,
+    "stage_record": true,
+    "trace": true,
+    "value20": true
+   },
+   "frames": 16334,
+   "pass": true,
+   "ref": "fanout/results/m121-cp1-20261213/cp1-48600/cp1/s3n/m121_comb_of_48600/bomb/146200"
+  },
+  "a1_s5e": {
+   "bombs": 4,
+   "cleared": false,
+   "decisions": 6227,
+   "equal": {
+    "bomb_record": true,
+    "cap": true,
+    "comb_record": true,
+    "decisions": true,
+    "difficulty": true,
+    "difficulty_values": true,
+    "fallbacks": true,
+    "guard_rows": true,
+    "learned_record": true,
+    "m97obs_record": true,
+    "mechanism": true,
+    "model_sha256": true,
+    "no_decouple_record": true,
+    "overrides": true,
+    "phase_record": true,
+    "report": true,
+    "seed": true,
+    "shield": true,
+    "stage": true,
+    "stage_record": true,
+    "trace": true,
+    "value20": true
+   },
+   "frames": 6227,
+   "pass": true,
+   "ref": "fanout/results/m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146000"
+  },
+  "a1_s6e": {
+   "bombs": 6,
+   "cleared": false,
+   "decisions": 23967,
+   "equal": {
+    "bomb_record": true,
+    "cap": true,
+    "comb_record": true,
+    "decisions": true,
+    "difficulty": true,
+    "difficulty_values": true,
+    "fallbacks": true,
+    "guard_rows": true,
+    "learned_record": true,
+    "m97obs_record": true,
+    "mechanism": true,
+    "model_sha256": true,
+    "no_decouple_record": true,
+    "overrides": true,
+    "phase_record": true,
+    "report": true,
+    "seed": true,
+    "shield": true,
+    "stage": true,
+    "stage_record": true,
+    "trace": true,
+    "value20": true
+   },
+   "frames": 23967,
+   "pass": true,
+   "ref": "fanout/results/m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146100"
+  },
+  "a2f2_s6e": {
+   "bombs": 1,
+   "cleared": false,
+   "decisions": 9342,
+   "equal": {
+    "bomb_record": true,
+    "cap": true,
+    "comb_record_fork2_only": true,
+    "decisions": true,
+    "decouple_record_no_disagreement": true,
+    "difficulty": true,
+    "difficulty_values": true,
+    "fallbacks": true,
+    "guard_rows": true,
+    "learned_record": true,
+    "m97obs_record": true,
+    "mechanism": true,
+    "model_sha256": true,
+    "overrides": true,
+    "phase_record": true,
+    "report": true,
+    "seed": true,
+    "shield": true,
+    "stage": true,
+    "stage_record": true,
+    "trace": true,
+    "value20": true
+   },
+   "frames": 9342,
+   "pass": true,
+   "ref": "fanout/results/m121-cp1-20261213/cp1-48600/cp1/s6e/m121_f2_of_48600/bomb/146100"
+  }
+ },
+ "m121_cp1_manifest_mismatches": {
+  "fanout/results/m121-cp1-20261213/cp1-48600": []
+ },
+ "math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "models": {
+  "m126_a1_of_48500": {
+   "committed": "4672d401da24900f560e380c3ed217a8ae9b18dce06329b071ae3fc9d4e9c65f",
+   "path": "fanout/results/m111-cp1-20261212/cp1-48500/m111_late_of_48500/cp2_model_phase107.pt",
+   "sha256": "4672d401da24900f560e380c3ed217a8ae9b18dce06329b071ae3fc9d4e9c65f"
+  },
+  "m126_a1_of_48600": {
+   "committed": "8995cd246ec3429c68a5a1c570a76c2e78f79ca4a00d4d45b9b9c879807d472a",
+   "path": "fanout/results/m111-cp1-20261212/cp1-48600/m111_late_of_48600/cp2_model_phase107.pt",
+   "sha256": "8995cd246ec3429c68a5a1c570a76c2e78f79ca4a00d4d45b9b9c879807d472a"
+  },
+  "m126_a1_of_48700": {
+   "committed": "c3298e4a6ad21c7211be3ee3ab946e032c1c386ee414a71b2db5495b7896ca13",
+   "path": "fanout/results/m111-cp1-20261212/cp1-48700/m111_late_of_48700/cp2_model_phase107.pt",
+   "sha256": "c3298e4a6ad21c7211be3ee3ab946e032c1c386ee414a71b2db5495b7896ca13"
+  },
+  "m126_a2_of_48500": {
+   "committed": "4672d401da24900f560e380c3ed217a8ae9b18dce06329b071ae3fc9d4e9c65f",
+   "path": "fanout/results/m111-cp1-20261212/cp1-48500/m111_late_of_48500/cp2_model_phase107.pt",
+   "sha256": "4672d401da24900f560e380c3ed217a8ae9b18dce06329b071ae3fc9d4e9c65f"
+  },
+  "m126_a2_of_48600": {
+   "committed": "8995cd246ec3429c68a5a1c570a76c2e78f79ca4a00d4d45b9b9c879807d472a",
+   "path": "fanout/results/m111-cp1-20261212/cp1-48600/m111_late_of_48600/cp2_model_phase107.pt",
+   "sha256": "8995cd246ec3429c68a5a1c570a76c2e78f79ca4a00d4d45b9b9c879807d472a"
+  },
+  "m126_a2_of_48700": {
+   "committed": "c3298e4a6ad21c7211be3ee3ab946e032c1c386ee414a71b2db5495b7896ca13",
+   "path": "fanout/results/m111-cp1-20261212/cp1-48700/m111_late_of_48700/cp2_model_phase107.pt",
+   "sha256": "c3298e4a6ad21c7211be3ee3ab946e032c1c386ee414a71b2db5495b7896ca13"
+  }
+ },
+ "models_ok": true,
+ "pass": true,
+ "pins": {
+  "m112_b89_combo.py": "4f580ac7a5ccdc1da50b246ae9357ec3b7bbaa364559a56e326c7ad76e0505a9",
+  "m115_late_combo.py": "6ac5d535944b2bdec41a9f130e66684beb6c16e58b4d39251d526ac2fd3cd20f",
+  "m119_kinematic_fork.py": "2fd81dbf551be68c837ee5093f9c21c50a44461224986a9701ccd5ebbb62def8",
+  "m121_combined_fork.py": "4c46d14c87d8407984aa821f900fffe9858f284f86affa6a48c60a9801f3b695",
+  "m98_shield_bomb.py": "f40ef9069de5dfd080107e66b19f8fa14f929f2c8efc747872f3d2d7f781b797",
+  "oracle_lookahead.py": "558d2791420e9a142030deb225fafcd25cbb16a812f91d1c08f97164b3abd73f",
+  "tti_fork2.py": "3e2597d1986a0f2e95c25d615ed34ac25948229321bcb77672843ede0ff420f9",
+  "tti_fork_comb.py": "6711c4e340bf6a3aa1b9b9cd05df2ff610b42ea9df8c155282c3cf8c6f737896",
+  "tti_fork_tele.py": "93599bb2b29c3b9fe9daff5bdf6c8818a82cfad19b72fe202a6ae5420c6faa6b",
+  "tti_shield_bomb.py": "c3c14a5b65377eda32ec18bdd0e3cb61cb44deb88661d5091b0548898b93ac1e",
+  "tti_shield_ext.py": "4690b0129d02af1f6cce4ee45f5e4e71bb39df3a1f2a46b9c301cc256938f2ab"
+ },
+ "pipeline": {
+  "s3n": {
+   "arm1": {
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 0,
+      "dead_state": 0,
+      "steps": 0
+     },
+     "learned": {
+      "confirmed": 3,
+      "dead_state": 0,
+      "steps": 3
+     },
+     "rule": {
+      "confirmed": 0,
+      "dead_state": 0,
+      "steps": 0
+     }
+    },
+    "bombs_used": 3,
+    "cleared": false,
+    "comb_record_ok": true,
+    "deaths": 3,
+    "difficulty_values": [
+     2
+    ],
+    "frames": 10204,
+    "genuine": null,
+    "learned_ok": true,
+    "override_rate": "151/5102",
+    "phase_record_ok": true,
+    "seed": 162992,
+    "stage_ok": true
+   },
+   "arm2": {
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 0,
+      "dead_state": 0,
+      "steps": 0
+     },
+     "learned": {
+      "confirmed": 3,
+      "dead_state": 0,
+      "steps": 3
+     },
+     "rule": {
+      "confirmed": 0,
+      "dead_state": 0,
+      "steps": 0
+     }
+    },
+    "bombs_used": 3,
+    "cleared": false,
+    "comb_record_ok": true,
+    "deaths": 3,
+    "decouple": {
+     "comb_only": 0,
+     "decisions": 10204,
+     "fallback_disagreements": 8,
+     "field_disagreements": 26,
+     "fires_both": 0,
+     "fires_comb": 0,
+     "fires_fork2": 0,
+     "first_field_disagreement": 4242,
+     "first_outcome_divergence": null,
+     "fork2_only": 0,
+     "rule_calls": 10204
+    },
+    "decouple_record_ok": true,
+    "difficulty_values": [
+     2
+    ],
+    "frames": 10204,
+    "genuine": null,
+    "learned_ok": true,
+    "override_rate": "151/5102",
+    "phase_record_ok": true,
+    "rule_steps_are_fork2_fires": true,
+    "seed": 162992,
+    "stage_ok": true
+   },
+   "prefix_agreement": {
+    "agree": true,
+    "arm1_decisions": 10204,
+    "arm2_decisions": 10204,
+    "first_outcome_divergence": null
+   }
+  },
+  "s5e": {
+   "arm1": {
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 0,
+      "dead_state": 0,
+      "steps": 0
+     },
+     "learned": {
+      "confirmed": 1,
+      "dead_state": 0,
+      "steps": 1
+     },
+     "rule": {
+      "confirmed": 2,
+      "dead_state": 0,
+      "steps": 2
+     }
+    },
+    "bombs_used": 3,
+    "cleared": false,
+    "comb_record_ok": true,
+    "deaths": 4,
+    "difficulty_values": [
+     1
+    ],
+    "frames": 7489,
+    "genuine": null,
+    "learned_ok": true,
+    "override_rate": "468/7489",
+    "phase_record_ok": true,
+    "seed": 162990,
+    "stage_ok": true
+   },
+   "arm2": {
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 0,
+      "dead_state": 0,
+      "steps": 0
+     },
+     "learned": {
+      "confirmed": 2,
+      "dead_state": 0,
+      "steps": 2
+     },
+     "rule": {
+      "confirmed": 2,
+      "dead_state": 0,
+      "steps": 2
+     }
+    },
+    "bombs_used": 4,
+    "cleared": false,
+    "comb_record_ok": true,
+    "deaths": 3,
+    "decouple": {
+     "comb_only": 70,
+     "decisions": 11803,
+     "fallback_disagreements": 85,
+     "field_disagreements": 90,
+     "fires_both": 2,
+     "fires_comb": 72,
+     "fires_fork2": 2,
+     "first_field_disagreement": 1393,
+     "first_outcome_divergence": 3689,
+     "fork2_only": 0,
+     "rule_calls": 11803
+    },
+    "decouple_record_ok": true,
+    "difficulty_values": [
+     1
+    ],
+    "frames": 11803,
+    "genuine": null,
+    "learned_ok": true,
+    "override_rate": "562/11803",
+    "phase_record_ok": true,
+    "rule_steps_are_fork2_fires": true,
+    "seed": 162990,
+    "stage_ok": true
+   },
+   "prefix_agreement": {
+    "agree": true,
+    "arm1_decisions": 7489,
+    "arm2_decisions": 11803,
+    "first_outcome_divergence": 3689
+   }
+  },
+  "s6e": {
+   "arm1": {
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 2,
+      "dead_state": 0,
+      "steps": 2
+     },
+     "learned": {
+      "confirmed": 0,
+      "dead_state": 0,
+      "steps": 0
+     },
+     "rule": {
+      "confirmed": 4,
+      "dead_state": 56,
+      "steps": 60
+     }
+    },
+    "bombs_used": 6,
+    "cleared": false,
+    "comb_record_ok": true,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "frames": 24265,
+    "genuine": null,
+    "learned_ok": true,
+    "override_rate": "2526/24265",
+    "phase_record_ok": true,
+    "seed": 162991,
+    "stage_ok": true
+   },
+   "arm2": {
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 0,
+      "dead_state": 0,
+      "steps": 0
+     },
+     "learned": {
+      "confirmed": 2,
+      "dead_state": 0,
+      "steps": 2
+     },
+     "rule": {
+      "confirmed": 4,
+      "dead_state": 10,
+      "steps": 14
+     }
+    },
+    "bombs_used": 6,
+    "cleared": true,
+    "comb_record_ok": true,
+    "deaths": 2,
+    "decouple": {
+     "comb_only": 113,
+     "decisions": 29311,
+     "fallback_disagreements": 278,
+     "field_disagreements": 671,
+     "fires_both": 14,
+     "fires_comb": 127,
+     "fires_fork2": 14,
+     "first_field_disagreement": 1431,
+     "first_outcome_divergence": 1431,
+     "fork2_only": 0,
+     "rule_calls": 29311
+    },
+    "decouple_record_ok": true,
+    "difficulty_values": [
+     1
+    ],
+    "frames": 29311,
+    "genuine": [
+     true,
+     []
+    ],
+    "learned_ok": true,
+    "override_rate": "2689/29311",
+    "phase_record_ok": true,
+    "rule_steps_are_fork2_fires": true,
+    "seed": 162991,
+    "stage_ok": true
+   },
+   "prefix_agreement": {
+    "agree": true,
+    "arm1_decisions": 24265,
+    "arm2_decisions": 29311,
+    "first_outcome_divergence": 1431
+   }
+  }
+ },
+ "replay": {
+  "s3n": {
+   "bomb_steps": [
+    4429,
+    5237,
+    6140
+   ],
+   "bombs_used": 3,
+   "deaths": 3,
+   "digest_equal": true,
+   "frames": 10204,
+   "pass": true,
+   "steps": 10204,
+   "won": false
+  },
+  "s5e": {
+   "bomb_steps": [
+    456,
+    5574,
+    6161,
+    8499
+   ],
+   "bombs_used": 4,
+   "deaths": 3,
+   "digest_equal": true,
+   "frames": 11803,
+   "pass": true,
+   "steps": 11803,
+   "won": false
+  },
+  "s6e": {
+   "bomb_steps": [
+    7523,
+    10868,
+    19636,
+    20195,
+    20226,
+    20227,
+    20228,
+    20229,
+    20231,
+    20232,
+    20233,
+    20237,
+    20238,
+    20474,
+    23238,
+    26951
+   ],
+   "bombs_used": 6,
+   "deaths": 2,
+   "digest_equal": true,
+   "frames": 29311,
+   "pass": true,
+   "steps": 29311,
+   "won": true
+  }
+ },
+ "rule_fields": {
+  "bomb_active_from_obs": true,
+  "comb_calls_order": true,
+  "comb_row_layout": true,
+  "row_fallback_index": 5,
+  "row_source": true,
+  "row_t_new_index": 4,
+  "rule_call": true,
+  "rule_global_lookup": true,
+  "stock_from_obs": true,
+  "t_bomb": 10
+ },
+ "rule_reads_guard_row": true,
+ "seed_scan": {
+  "block": [
+   162000,
+   162999
+  ],
+  "block_value_hits": [],
+  "files_scanned": 73504,
+  "free": true,
+  "in_lane_b": true,
+  "ledger_seed_key_hits": [],
+  "ledger_text_hits": [],
+  "ledger_text_not_seed": [
+   [
+    "T-20261026-41",
+    162246,
+    "sha256_hex"
+   ],
+   [
+    "T-20261128-77",
+    162396,
+    "metrics.decisions_per_candidate.e9_off_of_48600"
+   ],
+   [
+    "T-20261128-235",
+    162654,
+    "metrics.checks_decisions"
+   ],
+   [
+    "T-20261128-247",
+    162722,
+    "metrics.decisions_cp1"
+   ]
+  ],
+  "n_block_value_hits": 0,
+  "reservation_mentions_next_action": [],
+  "seed_integers_scanned": 70256,
+  "used_overlaps": []
+ }
+}
