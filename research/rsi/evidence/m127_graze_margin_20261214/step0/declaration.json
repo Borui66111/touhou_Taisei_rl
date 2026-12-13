@@ -1,0 +1,290 @@
+{
+ "budget": 1200000,
+ "cost": {
+  "deaths": 557885,
+  "guard": 318976,
+  "total": 876861
+ },
+ "coverage_min": 0.3,
+ "death_sample": {
+  "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146100": [
+   18565,
+   27929,
+   29196
+  ],
+  "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146101": [
+   930,
+   16266,
+   24926
+  ],
+  "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146102": [
+   9850,
+   27971,
+   28916
+  ],
+  "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146103": [
+   932,
+   2628,
+   25948
+  ],
+  "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146104": [
+   19555,
+   20201,
+   24775
+  ],
+  "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146105": [
+   19960,
+   23813,
+   26833
+  ],
+  "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146106": [
+   930,
+   18456,
+   21873
+  ],
+  "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146107": [
+   20271,
+   28233
+  ],
+  "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146100": [
+   7642,
+   18827,
+   23909
+  ],
+  "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146101": [
+   20772,
+   24950,
+   28135
+  ],
+  "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146102": [
+   7613,
+   18395,
+   22148
+  ],
+  "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146103": [
+   9806,
+   18800,
+   19810
+  ],
+  "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146104": [
+   21158,
+   24091
+  ],
+  "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146105": [
+   18982,
+   20399,
+   23837
+  ],
+  "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146106": [
+   9465,
+   18639,
+   23137
+  ],
+  "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146107": [
+   15017,
+   20322,
+   24130
+  ],
+  "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146100": [
+   922,
+   17996,
+   21350
+  ],
+  "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146101": [
+   924,
+   2629,
+   3207
+  ],
+  "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146102": [
+   16568,
+   20874,
+   25167
+  ],
+  "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146103": [
+   15925,
+   19892,
+   24015
+  ],
+  "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146104": [
+   923,
+   15625,
+   20374
+  ],
+  "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146105": [
+   923,
+   22485,
+   22762
+  ],
+  "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146106": [
+   923,
+   9453,
+   19370
+  ],
+  "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146107": [
+   18706,
+   20890,
+   21767
+  ]
+ },
+ "doc": "M127 step 0 (lane A): offline margin selection + gate for the graze-margin fork (tti_fork_margin: the combined fork\nwith an extra radius on FD-extrapolated LINEAR projectiles) on SPENT VAL logs (no training, no counted episode, no dev\nseed, no sealed seed). Brief claude/taisei-rsi-worker-brief-20261214.md section 2 (supervisor dispatch Cycle 90).\n\nThis file, tti_fork_margin.py and the declaration (`declare` -> evidence/m127_graze_margin_20261214/step0/\ndeclaration.json) are committed BEFORE any step-0 metric is computed (as M118 / M119 / M120 / M121).\n\nH127: a small extra radius applied only to FD-extrapolated linear projectiles in the comb fork's contact test converts\n  grazes into predicted hits without the alarm cost of a global margin (fd2_m1 global +1: 4.7 %).\nMEMBERS (brief): margin in {0.5, 1.0, 1.5} px on linear projectiles (tti_fork_margin.first_hit(..., margin)); reported\n  beside them: v1 (the S30F shield's own fork) and comb (= margin 0, tti_fork_comb, the M121 ARM's fork).\nSAMPLES (declared here, before any metric):\n  GUARD: = M121's step-0 guard set (m121_step0.guard_sample(): spent val BOMB logs M100 final s3e 125000-125003 + M98\n    final s1h 135000-135003 x lineages 48500 / 48600 / 48700 -> 24 episodes; every alive decision, trace col 3 == 1;\n    M121: 315,921 alive decisions).\n  DEATHS (GATED): the M124 U-linear life losses: M124's committed per_life_loss.jsonl.gz (T-20261128-411), sample\n    'primary', class 'U', entity_type 'projectile/linear' -> 21 life losses in 16 M121 CP1 ARM (comb) S6E episodes.\n  DEATHS (REPORT ONLY): every other M124 primary life loss (49; all 24 episodes), coverage by class / killer.\nMETRICS (horizon 30 = the S30F shield horizon; 'predicts a hit within 30' = first-hit frame in 1..30 for the PLAYED\n  movement action HELD = trace col 0 at that decision; fork history = every observed decision snapshot up to and\n  including that decision, pushed at every decision as the M119 / M121 drivers do):\n  new-alarm rate(member) = share of alive GUARD decisions where the member predicts a hit within 30 and v1 does not\n    (M119's / M120's / M121's definition; M121 comb 2.11 %); also reported: new alarms vs comb, hit rates, per stage.\n  coverage(member) = share of the 21 gated deaths where the member at decision j0 = k - 5 (k = the fatal decision)\n    predicts a hit within 30 (gated); reported also at every offset 1..10, within 59 (M122's U horizon), per lineage /\n    boss phase, and on the report deaths by class / killer.\nSELECTION + GATE (brief, verbatim): select the LARGEST margin whose new-alarm rate <= 3.0 %; gate: that member's\n  coverage at k - 5 >= 0.30 -> PASS (go on to the checks and the preregistration); else -- or if no member has a\n  new-alarm rate <= 3.0 % -- M127 FALSIFIED at step 0 (stop, report the table).\nFIDELITY (fail closed per episode -> the episode is skipped and counted; no metric from it): open-loop re-simulation of\n  the committed actions (trace col 0 + Bomb steps = m118.load_episode, M118's / M121's pipeline); before every step\n  trace col 3 (pre-alive) == native player.alive; at every window decision and every 10th decision: fork 'v1' encodes\n  EXACTLY to obs_tskill3.tskill3_block's TTI entries (the policy's own observation), AND the logged shield row is\n  reproduced by the ARM's fork: GUARD episodes (v1-shield logs) by v1, DEATH episodes (M121 ARM = comb-shield logs) by\n  comb (tti_fork_comb.first_hit, all 18 actions): t of trace col 1 == row col 3; overridden / fallback rows: t of row\n  col 1 == row col 4 (M118's check). Also checked (report + integrity flag): comb at j0 predicts no hit within 59 for\n  the played action on every gated death (M124's U classification).\nBUDGET: <= 1,200,000 re-simulation decisions (M121's step-0 line); the exact cost is known before launch from the\n  committed traces (DEATHS: last fatal decision of each episode - 1; GUARD: full trace), refused above.\nModes: declare | child (one episode per process) | run | compute\n",
+ "gate_rule": "select the largest margin whose new-alarm rate (hit within 30 for the played action where v1 has none, share of alive GUARD decisions) <= 3.0 %; gate: its coverage at k - 5 of the M124 U-linear deaths >= 0.30 -> PASS; else (or no eligible member) M127 FALSIFIED at step 0.",
+ "gated_deaths": [
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146102",
+   9850
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146103",
+   25948
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146105",
+   26833
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146106",
+   18456
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146106",
+   21873
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146107",
+   20271
+  ],
+  [
+   "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146100",
+   7642
+  ],
+  [
+   "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146100",
+   18827
+  ],
+  [
+   "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146101",
+   20772
+  ],
+  [
+   "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146101",
+   28135
+  ],
+  [
+   "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146103",
+   9806
+  ],
+  [
+   "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146105",
+   18982
+  ],
+  [
+   "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146106",
+   9465
+  ],
+  [
+   "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146107",
+   15017
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146100",
+   17996
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146102",
+   16568
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146104",
+   15625
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146104",
+   20374
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146106",
+   9453
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146107",
+   18706
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146107",
+   20890
+  ]
+ ],
+ "guard_sample": [
+  "m100-run-20261211/run-48500/final/s3e/m75_arm_of_48500/bomb/125000",
+  "m100-run-20261211/run-48500/final/s3e/m75_arm_of_48500/bomb/125001",
+  "m100-run-20261211/run-48500/final/s3e/m75_arm_of_48500/bomb/125002",
+  "m100-run-20261211/run-48500/final/s3e/m75_arm_of_48500/bomb/125003",
+  "m100-run-20261211/run-48600/final/s3e/m75_arm_of_48600/bomb/125000",
+  "m100-run-20261211/run-48600/final/s3e/m75_arm_of_48600/bomb/125001",
+  "m100-run-20261211/run-48600/final/s3e/m75_arm_of_48600/bomb/125002",
+  "m100-run-20261211/run-48600/final/s3e/m75_arm_of_48600/bomb/125003",
+  "m100-run-20261211/run-48700/final/s3e/m75_arm_of_48700/bomb/125000",
+  "m100-run-20261211/run-48700/final/s3e/m75_arm_of_48700/bomb/125001",
+  "m100-run-20261211/run-48700/final/s3e/m75_arm_of_48700/bomb/125002",
+  "m100-run-20261211/run-48700/final/s3e/m75_arm_of_48700/bomb/125003",
+  "m98-run-20261211/run-48500/final/s1h/m75_arm_of_48500/bomb/135000",
+  "m98-run-20261211/run-48500/final/s1h/m75_arm_of_48500/bomb/135001",
+  "m98-run-20261211/run-48500/final/s1h/m75_arm_of_48500/bomb/135002",
+  "m98-run-20261211/run-48500/final/s1h/m75_arm_of_48500/bomb/135003",
+  "m98-run-20261211/run-48600/final/s1h/m75_arm_of_48600/bomb/135000",
+  "m98-run-20261211/run-48600/final/s1h/m75_arm_of_48600/bomb/135001",
+  "m98-run-20261211/run-48600/final/s1h/m75_arm_of_48600/bomb/135002",
+  "m98-run-20261211/run-48600/final/s1h/m75_arm_of_48600/bomb/135003",
+  "m98-run-20261211/run-48700/final/s1h/m75_arm_of_48700/bomb/135000",
+  "m98-run-20261211/run-48700/final/s1h/m75_arm_of_48700/bomb/135001",
+  "m98-run-20261211/run-48700/final/s1h/m75_arm_of_48700/bomb/135002",
+  "m98-run-20261211/run-48700/final/s1h/m75_arm_of_48700/bomb/135003"
+ ],
+ "h_shield": 30,
+ "h_u": 59,
+ "m124_per_life_loss_sha256": "38998e8961b79a2142de8cbc20215c4bc148d8c5f6628d0e4b27e5fc51882814",
+ "margins": [
+  0.5,
+  1.0,
+  1.5
+ ],
+ "members": [
+  "v1",
+  "comb",
+  "margin_0.5",
+  "margin_1",
+  "margin_1.5"
+ ],
+ "n_deaths": 70,
+ "n_gated": 21,
+ "obs_tskill3_sha256": "a054c1a08efd06dc21a785c1c247954db6880c6f2abb4d63adca396a0ecc2d5c",
+ "offset": 5,
+ "offsets": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "pins": {
+  "m118_fork_fidelity.py": "9be75736b814ae0a069104f95bd90162337d2c19b02960dc8d67311eacf24ef8",
+  "m121_step0.py": "ad8184e31067ec28a4120a6fc025f686e187adeb758a95b475772f9cdde746b4",
+  "oracle_lookahead.py": "558d2791420e9a142030deb225fafcd25cbb16a812f91d1c08f97164b3abd73f",
+  "tti_fork2.py": "3e2597d1986a0f2e95c25d615ed34ac25948229321bcb77672843ede0ff420f9",
+  "tti_fork_comb.py": "6711c4e340bf6a3aa1b9b9cd05df2ff610b42ea9df8c155282c3cf8c6f737896",
+  "tti_fork_tele.py": "93599bb2b29c3b9fe9daff5bdf6c8818a82cfad19b72fe202a6ae5420c6faa6b",
+  "tti_shield.py": "1ceaa6d46690fd9d2448f484c836268509b892a1388c30b9eafadb419f055ccd",
+  "tti_shield_bomb.py": "c3c14a5b65377eda32ec18bdd0e3cb61cb44deb88661d5091b0548898b93ac1e",
+  "tti_shield_ext.py": "4690b0129d02af1f6cce4ee45f5e4e71bb39df3a1f2a46b9c301cc256938f2ab"
+ },
+ "rate_max": 0.03,
+ "script": "research/rsi/m127_step0.py",
+ "script_sha256": "1956ec7b81245500090c6f89ce7348ba9fb8471373d2898834f0371a01312437",
+ "task": "M127",
+ "tti_fork_margin_sha256": "19f89703f272876cc63aaa07a7616c7f8c5d531579c7ab9527b767626c865e04"
+}
