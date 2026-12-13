@@ -64,3 +64,32 @@ only in CP2 after an unambiguous CP1 pass (or an M123 Amendment A). No sealed se
 - Budget ≤ 5.0M decisions, hard stop 6.0M; CP2 launched only if `cp2-launch` passes (used + 3 × per-job stop + replay
   reserve 60,045 ≤ 6.0M and each lineage's projection 2 × ARM CP1 decisions × 1.05 ≤ the per-job stop). Jobs ≤ 330 min.
 - `SHA256SUMS.prereg` = this directory at the preregistration commit.
+
+## CP1 (val, both arms) — MISS_STOP (`cp1.json`; `recompute --cp cp1` reproduced)
+
+Spec `fanout/jobs/m123-cp1-20261213.json` → fan-out run **49107210306**: cp1-48500 AMD EPYC 9V45 49.9 min,
+cp1-48600 AMD EPYC 7763 81.8 min, cp1-48700 AMD EPYC 7763 86.1 min; 144/144 rc 0, nothing cut; **1,880,949 decisions**.
+
+| stage | REF B89-COMBO mean (clears) | ARM comb mean (clears) | ratio |
+|---|---|---|---|
+| S1 Lunatic | 18,961.04 (22/24) | 20,000.00 (24/24) | 1.055 |
+| S4 Normal | 17,957.04 (15/24) | 17,012.17 (12/24) | **0.947** |
+| S3 Hard | 9,787.00 (2/24) | 12,527.04 (8/24) | 1.280 |
+| pooled (72 pairs) | 1,120,922 Σ | 1,188,941 Σ | **1.061** |
+
+Genuine clears ARM 44 vs REF 39 (all 83 reported clears genuine). **S4N stage ratio 0.947 < 0.97 → not a PASS;
+pooled ≥ 1.00 → not FALSIFIED → MISS_STOP** (stop and wake the supervisor; no CP2 / no dev ARM episode).
+
+Per lineage (ARM / REF mean value; clears):
+- S1L: 48500 20,000 / 20,000 (8 / 8); 48600 20,000 / 18,755 (8 / 7); 48700 20,000 / 18,128 (8 / 7).
+- S4N: 48500 16,675 / 15,842 (4 / 2); **48600 15,745 / 19,441 (3 / 7)**; 48700 18,616 / 18,588 (5 / 6).
+- S3H: 48500 9,200 / 8,522 (1 / 0); 48600 12,297 / 10,499 (2 / 1); 48700 16,084 / 10,340 (5 / 1).
+
+Report only (mechanism, pooled; per lineage in `cp1.json` → `mechanism`):
+- Override rate ARM / REF: S1L 4.25 / 3.47 %, S4N 5.43 / 4.58 %, S3H 7.55 / 6.12 %. Guard ≠ v1 on 1.5 / 0.85 / 2.2 % of ARM
+  decisions; telegraph seen on 3.0 / 1.75 / 1.6 %.
+- Confirmed Bombs rule / learned / both: S1L ARM 45 / 42 / 0 vs REF 25 / 38 / 5; **S4N ARM 28 / 47 / 0 vs REF 3 / 47 / 0**;
+  S3H ARM 26 / 70 / 1 vs REF 13 / 78 / 1 (the comb fork's longer hazard set triggers the M98 rule more often, as in M121).
+- Life losses ARM / REF: S1L 25 / 34, S4N 54 / 46, S3H 62 / 71. Killer class (M93 fatal classifier) bullet-only /
+  laser-proximate / both / neither: S4N ARM 39 / 5 / 2 / 8 vs REF 33 / 0 / 1 / 12; S3H ARM 37 / 5 / 6 / 14 vs REF
+  40 / 12 / 11 / 8. S4N deaths outside a boss fight ARM 14 vs REF 5; Bomb stock empty at death S4N 13 vs 6.
