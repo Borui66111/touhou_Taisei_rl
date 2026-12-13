@@ -1,0 +1,39 @@
+{
+ "job_id": "m119-cp2-20261212",
+ "entry": "research/rsi/m119_kinematic_fork.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M119 CP2 under Amendment A (T-20261128-393, lane A): per lineage, ARM = LATE-107-COMBO with the tti_fork2 fd2_m0 fork in the S30F guard only, dev 42152-42167 on S5 Easy / S6 Easy (30k) and S3 Normal (20k), seed-major; REF dev = committed M115 CP2 LATE-107 episodes (identity gate PASS, cp2_identity/identity.json); per-job hard stop 1,280,720 (= worst case, 48 eps); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp2-48500",
+   "args": [
+    "m119-cp2",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1280720"
+   ]
+  },
+  {
+   "name": "cp2-48600",
+   "args": [
+    "m119-cp2",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1280720"
+   ]
+  },
+  {
+   "name": "cp2-48700",
+   "args": [
+    "m119-cp2",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1280720"
+   ]
+  }
+ ]
+}
