@@ -98,7 +98,7 @@ class Binding(unittest.TestCase):
         self.assertEqual(b.TASK_ID, 'M123')
         self.assertIs(b.cand, m.cand)
         self.assertIs(b.seed_allowed, m.seed_allowed)
-        self.assertIs(b.cp2_gate, m._PRISTINE['cp2_gate'])       # not M117's dev-only gate
+        self.assertIs(b.cp2_gate, m.cp2_gate)                    # Amendment A gate (wraps M112's pinned gate)
         self.assertIs(b.load, m._PRISTINE['load'])
         self.assertEqual(b.GROUPS, m.GROUPS)
         self.assertEqual(b.who_of('m123_comb_of_48500'), m._PRISTINE['B89'])
@@ -172,6 +172,48 @@ class SeedGate(unittest.TestCase):
         self.assertTrue(m.seed_allowed(ns(seed=152990, check=True), events=[]))
         self.assertFalse(m.seed_allowed(ns(seed=152990, check=True, cand='m106_bomb_of_48600'), events=[]))
         self.assertFalse(m.seed_allowed(ns(seed=152000, check=True), events=[]))
+
+
+CP1MISS = {'kind': 'measurement', 'intervention': 'M123 CP1 (lane A)', 'event_id': 'T-407',
+           'status': 'review_required', 'metrics': {'cp1_unambiguous': False, 'cp1_pass': False, 'verdict': 'MISS_STOP'}}
+AMD = {'kind': 'experiment_plan', 'intervention': 'M123 Amendment A (supervisor Cycle 87)', 'event_id': 'T-410',
+       'parent_ids': ['T-407', 'T-406'], 'metrics': {'cites': ['T-407', 'T-406']}}
+
+
+class AmendmentA(unittest.TestCase):
+    def setUp(self):
+        m.bind()
+
+    def test_gate_order_and_citation(self):
+        self.assertIsNone(m.cp2_gate([PRE, CP1MISS]))                                   # no amendment yet
+        self.assertEqual(m.cp2_gate([PRE, CP1MISS, AMD]), 'T-407')
+        self.assertIsNone(m.cp2_gate([PRE, AMD, CP1MISS]))                              # amendment before CP1
+        self.assertIsNone(m.cp2_gate([PRE, CP1MISS, dict(AMD, parent_ids=[], metrics={})]))   # does not cite
+        self.assertIsNone(m.cp2_gate([PRE, CP1MISS, dict(AMD, kind='measurement')]))
+        self.assertIsNone(m.cp2_gate([PRE, CP1MISS, dict(AMD, intervention='M119 Amendment A')]))
+        fals = dict(CP1MISS, metrics=dict(CP1MISS['metrics'], verdict='FALSIFIED'))
+        self.assertIsNone(m.cp2_gate([PRE, fals, AMD]))                                 # FALSIFIED never opens
+        self.assertEqual(m.cp2_gate([PRE, CP1U]), 'T-2')                                # pinned gate still first
+
+    def test_dev_seed_gate_uses_amendment(self):
+        self.assertFalse(m.seed_allowed(ns(seed=42152, dev=True), events=[PRE, CP1MISS]))
+        self.assertTrue(m.seed_allowed(ns(seed=42152, dev=True), events=[PRE, CP1MISS, AMD]))
+        self.assertFalse(m.seed_allowed(ns(seed=42152, dev=True, cand='m106_bomb_of_48500'),
+                                        events=[PRE, CP1MISS, AMD]))
+        self.assertFalse(m.seed_allowed(ns(seed=43000, dev=True), events=[PRE, CP1MISS, AMD]))
+
+    def test_secondary(self):
+        v = vals(105, 90, 105)
+        rep = {'s1l': True, 's3h': True}
+        r = m.secondary_rule(v, clears((43, 30, 12), (40, 39, 8)), rep)
+        self.assertEqual((r['s3h']['verdict'], r['s1l']['verdict']), ('SUPPORTED', 'SUPPORTED'))
+        self.assertNotIn('s4n', r)
+        r = m.secondary_rule(v, clears((42, 30, 11), (40, 39, 8)), rep)
+        self.assertEqual((r['s3h']['verdict'], r['s1l']['verdict']), ('NOT_SUPPORTED', 'NOT_SUPPORTED'))
+        r = m.secondary_rule(vals(100, 100, 104), clears((43, 39, 12), (40, 39, 8)), rep)
+        self.assertEqual((r['s3h']['verdict'], r['s1l']['verdict']), ('NOT_SUPPORTED', 'SUPPORTED'))   # 1.04 < 1.05
+        r = m.secondary_rule(vals(99, 100, 110), clears((48, 39, 20), (40, 39, 8)), {'s3h': False, 's1l': True})
+        self.assertEqual((r['s3h']['verdict'], r['s1l']['verdict']), ('NOT_SUPPORTED', 'NOT_SUPPORTED'))
 
 
 if __name__ == '__main__':

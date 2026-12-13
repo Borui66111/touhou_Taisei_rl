@@ -57,6 +57,21 @@ BUDGET (brief): <= 5.0M decisions, hard stop 6.0M; jobs <= 330 min. Step 0 check
   2 x (its ARM CP1 decisions) x 1.05 <= the per-job stop; else stop for the supervisor.
 Modes: episode / replay (children), step0, m123-cp1 / m123-cp2 (runner entries), cp2-launch, collect, recompute,
   seed-scan.
+AMENDMENT A (brief 2026-12-13-e lane A section 1, supervisor Cycle 87; added before any M123 dev ARM episode; the
+  preregistered driver was sha d0accdd2...): CP1 T-20261128-407 was a MISS (S4N 0.947 < 0.97), not FALSIFIED. The
+  supervisor continues to CP2 under G6 rule 3 (first miss). Two code changes only, both tested:
+  * CP2 gate (`cp2_gate`, bound into M112 by `bind`): M112's pinned gate unchanged first (unambiguous CP1 pass, or a CP1
+    pass + Amendment A); otherwise the first M123 CP1 measurement event that is not FALSIFIED (metrics.verdict !=
+    'FALSIFIED' and metrics.cp1_pass present) followed in the ledger by an experiment_plan whose intervention starts
+    with 'M123 Amendment A' and that cites it (parent_ids or metrics.cites). The pinned gate requires cp1_pass true,
+    which a MISS does not have.
+  * Secondary, stage-scoped claims (`secondary_rule`; computed in CP2 next to the unchanged primary `final_rule`): the
+    comb fork is the stack for S3H and S1L only (fixed from CP1 val, never from dev); S4N keeps v1 (report only).
+    S3H: SUPPORTED iff ARM S3H genuine dev clears >= 12/48 (REF 8) AND S3H dev value ratio >= 1.05 AND the
+    lowest-seed ARM S3H clear replays open-loop digest-equal. S1L: SUPPORTED iff ARM S1L genuine dev clears >= 43/48
+    (REF 40) AND S1L dev value ratio >= 1.00 AND the lowest-seed ARM S1L clear replays digest-equal. Otherwise
+    NOT_SUPPORTED (no falsification claim). The collect step already replays the lowest-seed ARM clear of every stage.
+  Primary criteria, models, children, seeds, caps, genuine test, REF dev files and budget are unchanged.
 """
 from __future__ import annotations
 
@@ -110,7 +125,7 @@ import m121_combined_fork as m121  # noqa: E402  (pinned; binds M112 for M121 at
 
 m98, m104, m115 = m112.m98, m112.m104, m121.m115
 TASK_ID, PREREG_MARK, CP1_MARK = 'M123', 'M123 preregistration', 'M123 CP1'
-AMEND_A_MARK = 'M123 Amendment A'          # no amendment exists; m112.cp2_gate also opens on an unambiguous CP1 pass
+AMEND_A_MARK = 'M123 Amendment A'          # brief 2026-12-13-e (supervisor Cycle 87): opens CP2 after the CP1 MISS
 OUT_DIR = HERE / 'evidence' / 'm123_comb_frontier_20261213'
 RESULTS = _PRISTINE['RESULTS']
 PARENTS = list(_PRISTINE['PARENTS'])
@@ -164,6 +179,8 @@ CP1_POOLED, CP1_STAGE, CP1_CLEAR_SLACK = Fraction(103, 100), Fraction(97, 100), 
 UN_POOLED, UN_STAGE = Fraction(106, 100), Fraction(1)
 FALSIFY_POOLED = Fraction(1)
 CP2_CLEARS_MIN, CP2_REF_CLEARS, CP2_STAGE_SLACK, CP2_VALUE = 93, 87, 2, Fraction(102, 100)
+# Amendment A secondary, stage-scoped claims (brief 2026-12-13-e): group -> (min ARM genuine dev clears, min value ratio)
+SECONDARY = {'s3h': (12, Fraction(105, 100)), 's1l': (43, Fraction(1))}
 
 
 def cand(p, who):
@@ -229,6 +246,31 @@ def seed_allowed(a, events=None):
     return seed in STAGES[group][3] and m112.prereg_id(evs) is not None
 
 
+# ------------------------------------------------------------------ CP2 gate (Amendment A; tested)
+def cp2_gate(events):
+    """M112's pinned gate (with M123's marks) first; else (Amendment A) the first M123 CP1 measurement event that records
+    a checkpoint outcome (metrics.cp1_pass present) and is not FALSIFIED, followed in the ledger by an experiment_plan
+    whose intervention starts with 'M123 Amendment A' and that cites it (parent_ids or metrics.cites); else None."""
+    g = _PRISTINE['cp2_gate'](events)
+    if g is not None:
+        return g
+    cp1 = None
+    for i, e in enumerate(events):
+        m = e.get('metrics') or {}
+        if e.get('kind') == 'measurement' and str(e.get('intervention', '')).startswith(CP1_MARK) and 'cp1_pass' in m:
+            if m.get('verdict') == 'FALSIFIED':
+                return None
+            cp1 = (i, e['event_id'])
+            break
+    if cp1 is None:
+        return None
+    for e in events[cp1[0] + 1:]:
+        if e.get('kind') == 'experiment_plan' and str(e.get('intervention', '')).startswith(AMEND_A_MARK) and \
+                cp1[1] in list(e.get('parent_ids') or []) + list((e.get('metrics') or {}).get('cites') or []):
+            return cp1[1]
+    return None
+
+
 # ------------------------------------------------------------------ binding
 def _restore():
     """M112's module namespace exactly as it was right after its own import (undoes M113 / M117 / M121 bindings)."""
@@ -251,7 +293,7 @@ def bind(extra_cands=()):
                      TOTAL_HARD_STOP=TOTAL_HARD_STOP, CP2_PROJECTION_MARGIN=CP2_PROJECTION_MARGIN, WHO=WHO,
                      ALL_CANDS=ALL_CANDS + list(extra_cands), cand=cand, who_of=_m112_who, lineage_of=lineage_of,
                      model_path=model_path, committed_model_sha=committed_model_sha, seed_allowed=seed_allowed,
-                     seed_scan=seed_scan).items():
+                     seed_scan=seed_scan, cp2_gate=cp2_gate).items():
         setattr(m112, k, v)
     return m112
 
@@ -304,6 +346,20 @@ def final_rule(v, clears, arm_all_genuine, replay_ok, cp1_pooled):
             'conditions': cond, 'verdict': verdict,
             'thresholds': {'arm_clears_min': CP2_CLEARS_MIN, 'ref_clears': CP2_REF_CLEARS,
                            'stage_slack': CP2_STAGE_SLACK, 'pooled_value': CP2_VALUE}}
+
+
+def secondary_rule(v, clears, replay_ok):
+    """Amendment A stage-scoped claims (S3H, S1L): v / clears as final_rule (ARM vs committed REF dev), replay_ok =
+    {group: bool} for the lowest-seed ARM clear of that group. No falsification claim."""
+    out = {}
+    for g, (cmin, rmin) in SECONDARY.items():
+        r = ratio(v[g][ARM], v[g][REF])
+        cond = {'arm_clears_min': clears[g][ARM] >= cmin, 'value_ratio': r >= rmin,
+                'lowest_clear_replay': bool(replay_ok.get(g))}
+        out[g] = {'arm_clears': clears[g][ARM], 'ref_clears': clears[g][REF], 'value_ratio': r, 'conditions': cond,
+                  'thresholds': {'arm_clears_min': cmin, 'value_ratio': rmin},
+                  'verdict': 'SUPPORTED' if all(cond.values()) else 'NOT_SUPPORTED'}
+    return out
 
 
 def cp2_launch(used_so_far, arm_cp1_per_job):
@@ -555,6 +611,7 @@ def compute(out_dir, cp, cp1_pooled=None):
         if cp1_pooled is None:
             cp1_pooled = Fraction(json.loads((pathlib.Path(out_dir) / 'cp1.json').read_text())['rule']['pooled_ratio'])
         out['rule'] = final_rule(v, c, arm_gen, rok, cp1_pooled)
+        out['secondary'] = secondary_rule(v, c, rok)
         out['ref_dev_clears_match_brief'] = {g: c[g][REF] == REF_DEV_CLEARS[g] for g in GROUPS}
     out['verdict'] = out['rule']['verdict']
     b = pathlib.Path(out_dir) / cp / 'budget.json'
@@ -792,8 +849,9 @@ def main(argv=None):
     if a.mode == 'recompute':
         r = compute(a.out_dir, a.cp)
         prev = json.loads((pathlib.Path(a.out_dir) / f'{a.cp}.json').read_text())
-        same = json.dumps(r.get('rule'), default=str, sort_keys=True) == json.dumps(prev.get('rule'), default=str,
-                                                                                   sort_keys=True)
+        same = all(json.dumps(r.get(k), default=str, sort_keys=True) == json.dumps(prev.get(k), default=str,
+                                                                                  sort_keys=True)
+                   for k in ('rule', 'secondary'))
         print(json.dumps({'verdict': r.get('verdict'), f'{a.cp}_reproduced': same}, default=str))
         return 0 if same else 1
     if a.mode == 'seed-scan':

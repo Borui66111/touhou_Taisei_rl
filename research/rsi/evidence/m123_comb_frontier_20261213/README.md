@@ -93,3 +93,25 @@ Report only (mechanism, pooled; per lineage in `cp1.json` → `mechanism`):
 - Life losses ARM / REF: S1L 25 / 34, S4N 54 / 46, S3H 62 / 71. Killer class (M93 fatal classifier) bullet-only /
   laser-proximate / both / neither: S4N ARM 39 / 5 / 2 / 8 vs REF 33 / 0 / 1 / 12; S3H ARM 37 / 5 / 6 / 14 vs REF
   40 / 12 / 11 / 8. S4N deaths outside a boss fight ARM 14 vs REF 5; Bomb stock empty at death S4N 13 vs 6.
+
+## Amendment A (run 2 of ≤ 2) — CP2 after the CP1 miss (ledger T-20261128-410, before any dev ARM episode)
+
+Supervisor Cycle 87, brief `claude/taisei-rsi-worker-brief-20261213-e.md` lane A §1 (G6 rule 3, first miss). Cites
+prereg T-20261128-406 and CP1 T-20261128-407.
+
+- **Primary criteria: unchanged, verbatim from T-406** (≥ 93/144 genuine dev clears AND no stage loses > 2 clears vs
+  REF AND pooled dev value ratio ≥ 1.02 AND every ARM reported clear genuine AND lowest-seed clear of each improved
+  stage replays digest-equal → SUPPORTED; FALSIFIED iff CP2 ARM clears ≤ 87; else INDETERMINATE).
+- **Secondary, stage-scoped claims (new; stack choice fixed from CP1 val, never from dev):** comb fork for S3H and S1L
+  only, S4N keeps v1 (report only).
+  - S3H: SUPPORTED iff ARM S3H genuine dev clears ≥ 12/48 (REF 8) AND S3H dev value ratio ≥ 1.05 AND lowest-seed ARM
+    S3H clear replays digest-equal.
+  - S1L: SUPPORTED iff ARM S1L genuine dev clears ≥ 43/48 (REF 40) AND S1L dev value ratio ≥ 1.00 AND lowest-seed ARM
+    S1L clear replays digest-equal.
+  - Otherwise NOT_SUPPORTED (no falsification claim).
+- **Code change (disclosed; driver d0accdd2… → 53663715…):** the pinned `m112.cp2_gate` opens only on a CP1 event with
+  `cp1_pass` true, which this MISS does not have (run 1's note "no driver change" was wrong). `m123.cp2_gate`, bound
+  into M112, keeps the pinned gate first, else opens on the first M123 CP1 measurement that is not FALSIFIED followed by
+  an `M123 Amendment A` experiment_plan citing it. `secondary_rule` adds the stage-scoped verdicts to `cp2.json`;
+  `recompute` checks `rule` and `secondary`. Tests: `test_m123_comb_frontier.AmendmentA` (3 tests).
+- `cp2-launch`: ok, per-job stop **960,720**, used 2,017,801; projections 633,828 / 653,909 / 732,890 ≤ stop.
