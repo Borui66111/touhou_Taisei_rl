@@ -105,3 +105,30 @@ Ratios = pooled mean value ARM2 / pooled mean value ARM1 (value = cap if cleared
 * **Budget:** ≤ 6.0M, hard stop 7.2M; checks 200,464; CP1 3 × 1,281,000 worst; CP2 (ARM2 only) launched only if used +
   3 × stop + 160,090 ≤ 7.2M with stop = min(1,280,720, (7.2M − used − 160,090) // 3) AND each lineage's 2 × ARM2 CP1 ×
   1.05 ≤ stop; jobs ≤ 330 min; ≤ 2 worker runs.
+
+## CP1 — FALSIFIED (final) — `cp1.json`, ledger T-20261128-418 (measurement) + T-20261128-419 (result)
+
+Fan-out run **49142910926** (spec `m126-cp1-20261214` @ 916062a3): cp1-48500 AMD EPYC 7763 190 min, cp1-48600 Intel
+Xeon Platinum 8573C 180 min, cp1-48700 AMD EPYC 9V45 110 min; 144/144 rc 0, manifests checked, nothing cut;
+**2,556,439 decisions**. `collect --cp cp1` + `recompute` → cp1_reproduced true.
+
+| stage | ARM1 (M121 ARM) mean | ARM2 (rule on fork2) mean | ratio | genuine clears ARM1 / ARM2 |
+|---|---|---|---|---|
+| S5E (30k) | 20,059.62 | 18,944.75 | **0.944** | 9 / 9 |
+| S6E (30k) | 23,500.46 | 22,581.38 | **0.961** (< 1.00 → FALSIFIED) | 0 / 1 (48600) |
+| S3N (20k) | 17,860.67 | 17,723.92 | 0.992 | 18 / 18 |
+
+Pooled S5E+S6E 0.953. All reported clears genuine. S6E lower on all three lineages (48500 23,257 vs 24,323; 48600
+22,635 vs 23,945; 48700 21,852 vs 22,234).
+
+**Mechanism (report only):**
+* The decoupling did what it was built to do: S6E confirmed rule Bombs 46 vs 128 (S5E 33 vs 71); ARM2's fork2 trigger
+  fired on 127 S6E decisions where the comb row would have fired on 3,811 (counterfactual, ARM2 trajectories); the
+  learned head took over part of the load (S6E learned Bombs 43 vs 15).
+* Stock was conserved: S6E stock empty at death 22/75 vs 40/74. But it did not buy survival: boss phase 11 was reached in
+  11 / 11 S6E episodes, with similar stock at entry (ARM2 {0: 3, 1: 7, 3: 1} vs ARM1 {0: 2, 1: 6, 2: 1, 3: 2}) and
+  phase-11 life losses 4 vs 2. Overrides unchanged (S6E 9.5 vs 9.6 %), guard ≠ fork2 2.9 % in both.
+* Reading: the comb-row rule's extra Bombs were not waste — they bought survival earlier in S6 / S5 — and the saved
+  stock did not prevent the phase-11 deaths. M121's ARM (comb for move and rule) stays the better stack.
+
+**Decisions M126: 2,756,903** (checks 200,464 + CP1 2,556,439) ≤ 6.0M.
