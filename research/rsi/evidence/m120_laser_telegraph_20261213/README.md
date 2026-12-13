@@ -52,3 +52,54 @@ All 75 episodes re-simulated with **0 skipped** (every v1-vs-observation and v1-
   - S6E: 25,874 frames.
 - **Replays digest-equal 3/3.**
 - Driver: `research/rsi/m120_laser_telegraph.py`, a thin wrapper over pinned m115 6ac5d535 → m112 4f580ac7, structured like M119's driver, with ARM = tele_r6 in the S30F guard.
+
+## Preregistration
+
+T-20261128-396 @ 8419fc8a; CP1 spec m120-cp1-20261213 @ acabcba1.
+
+## CP1 — MISS_STOP (`cp1.json`, `cp1/`; fan-out run 49069958265)
+
+**Run:** 3 runner jobs, all rc 0, 144/144 val episodes, nothing cut, 2,296,600 decisions.
+
+| job | CPU | wall time |
+|---|---|---|
+| 48500 | Intel 6975P-C | 63.5 min |
+| 48600 | Intel 6975P-C | 55.9 min |
+| 48700 | AMD EPYC 9V74 | 71.4 min |
+
+`recompute --cp cp1` reproduces the verdict.
+
+| stage | ARM (tele_r6) mean | REF (v1) mean | ARM/REF | needed (pass / unambiguous) | genuine clears ARM / REF |
+|---|---|---|---|---|---|
+| S6E 30k | 20,532.38 | 17,634.46 | **1.164** | ≥ 1.08 / ≥ 1.15 ✔ | 0 / 0 |
+| S5E 30k | 16,889.79 | 18,053.79 | **0.936** | ≥ 1.00 ✘ | 6 / 7 |
+| S3N 20k | 17,249.92 | 15,723.96 | **1.097** | ≥ 0.97 / ≥ 1.00 ✔ | 17 / 12 |
+
+- **Rule result:** S5E < 1.00 → **miss**. S6E ≥ 1.00, so it is not FALSIFIED. Per the preregistration this is **MISS_STOP**: stop and wake the supervisor. No CP2 or dev episode was played.
+- All 42 reported clears are genuine. The pooled S5E+S6E ratio is 1.049 (report only).
+- **Per lineage, ARM/REF:**
+
+| stage | 48500 | 48600 | 48700 |
+|---|---|---|---|
+| S5E | 1.073 | **0.739** | 1.019 |
+| S6E | 1.021 | 1.428 | 1.111 |
+| S3N | 1.127 | 1.018 | 1.141 |
+
+  The S5E miss comes entirely from lineage 48600: 14,401 vs 19,494, with clears 1 vs 3.
+- **Report only:**
+  - **Override rate:** S5E 6.2 % vs 3.9 %; S6E 7.5 % vs 4.9 %; S3N 3.7 % vs 3.0 %.
+  - **Telegraph seen** on 6.0 % (S5E) / 4.0 % (S6E) / 1.8 % (S3N) of ARM decisions.
+  - **Guard action differs from v1's** on 2.2 % / 1.7 % / 0.7 % of decisions.
+  - **Confirmed Bombs (rule / learned / both):**
+
+| stage | ARM | REF |
+|---|---|---|
+| S5E | 55 / 54 / 12 | 24 / 54 / 17 |
+| S6E | 91 / 16 / 0 | 9 / 50 / 2 |
+
+  - **Mechanism** (life losses with an override in the prior 30 decisions):
+
+| stage | ARM | REF |
+|---|---|---|
+| S6E | 54/74 | 57/75 |
+| S5E | 59/73 | 62/78 |
