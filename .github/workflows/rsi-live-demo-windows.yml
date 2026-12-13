@@ -118,8 +118,15 @@ jobs:
           $env:GALLIUM_DRIVER = 'llvmpipe'
           $env:TAISEI_SIM_RENDER = '1'
           $env:TAISEI_SIM_LOGLVLS = '+a'
-          & $py $run --library $dll --resource-path $res --model $model --stage 1 --difficulty 3 --seed 42153 --max-frames 900 --expect-digest $off --report out/render_on.json 2> out/render_on.log
-          $rc = $LASTEXITCODE
+          $pargs = @($run, '--library', $dll, '--resource-path', $res, '--model', $model, '--stage', '1', '--difficulty', '3', '--seed', '42153', '--max-frames', '900', '--expect-digest', $off, '--report', 'out/render_on.json')
+          $p = Start-Process -FilePath $py -ArgumentList $pargs -NoNewWindow -PassThru -RedirectStandardError out/render_on.log -RedirectStandardOutput out/render_on.out
+          if (-not $p.WaitForExit(240000)) {
+            Write-Output 'render run did not finish within 240 s (killed); last log lines:'
+            Stop-Process -Id $p.Id -Force
+            Get-Content out/render_on.log -Tail 40
+            exit 3
+          }
+          $rc = $p.ExitCode
           Write-Output "render run exit code: $rc"
           Get-Content out/render_on.log | Select-String -Pattern 'Using driver|backend|render mode|Created a new window|initialized \(|Traceback|Error|error:' | Select-Object -First 25
           if (Test-Path out/render_on.json) { Get-Content out/render_on.json }

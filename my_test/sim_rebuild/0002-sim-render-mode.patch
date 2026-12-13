@@ -79,7 +79,19 @@
  
  	thread_init();
  	coroutines_init();
-@@ -410,6 +446,11 @@
+@@ -386,6 +422,11 @@
+ 
+ 	config_load();
+ 
++	if(simg.render) {
++		// The demo runner paces frames itself (--fps); a blocking vsync swap could stall a headless or remote session.
++		config_set_int(CONFIG_VSYNC, 0);
++	}
++
+ 	if(!SDL_Init(SDL_INIT_EVENTS)) {
+ 		return sim_fail(NULL, TAISEI_SIM_E_INTERNAL, "SDL_Init failed: %s", SDL_GetError());
+ 	}
+@@ -410,6 +451,11 @@
  	progress_unlock_all();  // every stage/spell selectable, like --unlock-all
  	video_post_init();
  
@@ -91,7 +103,7 @@
  	sim_install_hooks();
  	simg.initialized = true;
  	simg.global_error[0] = 0;
-@@ -931,6 +972,12 @@
+@@ -931,6 +977,12 @@
  		sim->snap_frozen = true;
  	}
  
