@@ -1,0 +1,39 @@
+{
+ "job_id": "m130-cp1-20261214",
+ "entry": "research/rsi/m130_poc_layer.py",
+ "timeout_minutes": 240,
+ "label_procs": 1,
+ "note": "M130 CP1 (preregistration T-20261128-422, lane A): per lineage, E28r child + M81 shield (REF) vs + poc_layer (ARM), Stage 1 Easy 20k on val 155000-155015, both arms in the same job (32 eps, seed-major); per-job hard stop 641,000 (>= worst 640,480); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp1-48500",
+   "args": [
+    "m130-cp1",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "641000"
+   ]
+  },
+  {
+   "name": "cp1-48600",
+   "args": [
+    "m130-cp1",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "641000"
+   ]
+  },
+  {
+   "name": "cp1-48700",
+   "args": [
+    "m130-cp1",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "641000"
+   ]
+  }
+ ]
+}
