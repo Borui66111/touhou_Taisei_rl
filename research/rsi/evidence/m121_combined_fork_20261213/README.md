@@ -47,3 +47,28 @@ All 72 episodes re-simulated, **0 skipped** (every v1-vs-observation and v1-vs-l
 ## Preregistration
 
 T-20261128-403 (criteria = brief 2026-12-13-b, verbatim in substance; see the driver docstring). Budget so far: step 0 1,060,362 + smoke 14,317 + checks 179,331 = **1,254,010** decisions. `SHA256SUMS.prereg` = this directory at the preregistration commit.
+
+## CP1 — PASS_UNAMBIGUOUS → self-continue to CP2 (`cp1.json`, `cp1/`; fan-out run 49087724914)
+
+Spec m121-cp1-20261213 @ d2297164. Runners: 48500 AMD EPYC 9V74 133.0 min, 48600 AMD EPYC 9V74 113.8 min, 48700 Intel Xeon 6975P-C 101.8 min; 144/144 rc 0, nothing cut; **2,489,651 decisions**. `recompute --cp cp1` reproduced.
+
+| stage (val, 24 eps / arm) | REF fork2 mean | ARM comb mean | ARM/REF | threshold (pass / unambiguous) | genuine clears REF / ARM |
+|---|---|---|---|---|---|
+| S6 Easy 30k | 18,667.79 | 23,466.25 | **1.257** | ≥ 1.05 / ≥ 1.10 ✔ | 0 / 0 |
+| S5 Easy 30k | 19,946.42 | 23,013.17 | **1.154** | ≥ 0.97 / ≥ 1.00 ✔ | 9 / 14 |
+| S3 Normal 20k | 16,821.21 | 18,781.79 | **1.117** | ≥ 0.97 / ≥ 1.00 ✔ | 16 / 21 |
+
+All 60 reported clears are genuine. Pooled S5E+S6E val ratio 1.204.
+
+Per lineage (REF → ARM mean value):
+
+| lineage | S5E | S6E | S3N |
+|---|---|---|---|
+| 48500 | 20,716 → 26,649 | 20,513 → 26,543 | 19,328 → 18,624 |
+| 48600 | 18,475 → 19,576 | 16,212 → 24,246 | 14,570 → 17,722 |
+| 48700 | 20,648 → 22,814 | 19,279 → 19,610 | 16,566 → 20,000 |
+
+Report only (ARM vs REF):
+- Override rate: S5E 7.9 vs 4.9 %, S6E 9.6 vs 6.2 %, S3N 4.8 vs 3.9 % (no stage > 15 %). Guard action ≠ fork2 guard on the same states: 2.7 / 3.0 / 1.5 % of decisions; a telegraph was visible on 5.6 / 4.8 / 2.1 %.
+- Confirmed Bombs by source (rule / learned / both): S6E 125 / 11 / 0 vs 22 / 61 / 0; S5E 79 / 39 / 10 vs 33 / 42 / 6; S3N 25 / 69 / 5 vs 13 / 78 / 0. As in M120, the combined fork moves S6 Bombs to the M98 rule.
+- S6E life losses 70 vs 71; with an override in the prior 30 decisions 50 vs 46. Stock empty at death: S6E 40/70 vs 18/71. At boss phase 9 (final spell): 7 (stock empty 1) vs 8 (3). S6E episodes alive at the 30k cap: 3 vs 1; no S6 clear in either arm.
