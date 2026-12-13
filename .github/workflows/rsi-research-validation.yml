@@ -614,6 +614,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m120_laser_telegraph.py' -v
           python -m unittest discover -s research/rsi -p 'test_tti_fork_comb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m121_step0.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m121_combined_fork.py' -v
           python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
@@ -715,6 +716,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m120_laser_telegraph.py' -v
           python -m unittest discover -s research/rsi -p 'test_tti_fork_comb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m121_step0.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m121_combined_fork.py' -v
           python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
           python -m unittest discover -s research/rsi -p 'test_m79_laser_tti_v13.py' -v
       - name: Diagnose pinned source access without running native Taisei
