@@ -43,3 +43,29 @@ Environment: library sha256 `b26f261c…ffb8` (`build_rebuilt_sim.sh` + shared S
 `validate_rebuilt_sim` PASS), torch 2.9.1+cu128 CPU, Python 3.13, CPU Intel Xeon @ 2.30 GHz, pinned math env
 (ATEN_CPU_CAPABILITY=default, MKL_CBWR=COMPAT, ONEDNN_MAX_CPU_ISA=SSE41). The M85 dev reference was produced on an
 Intel 6975P-C runner; identity above.
+
+## Result — REPORT-ONLY (G2), run 2026-12-13 07:00:23 → 07:15:47 UTC (15:00–15:16 SGT)
+
+**No verdict, no selection.** These numbers are a generalisation report on sealed block 3 and must never be used for
+training, tuning, early stopping, checkpoint selection or method choice. Full per-seed rows: `result.json`
+(`per_seed_sealed`, `per_seed_dev`); per-job decisions and wall time: `run_meta.json`; every file: `SHA256SUMS`
+(`sealed3_eval.py recompute` → `result_reproduced: true`, 0 manifest mismatches). Ledger: human_review T-20261128-394,
+preregistration T-20261128-395, result measurement (this commit).
+
+| Stage 3 Easy, 20k cap | Clears (genuine) | Deaths | Mean 20k value | Mean alive (report only) | Bombs | Fatal outward | Distinct first hits | Wilson 95 % (clear rate) | Decisions |
+|---|---|---|---|---|---|---|---|---|---|
+| COMBO-48700, **sealed** 43032–43047 | **6/16 (6 genuine)** | **40** | **14,949.75** | 13,956.38 | 0 | 0 | 14 | [0.185, 0.614] | 226,012 |
+| COMBO-48700, dev 42152–42167 (M85 CP2) | 4/16 | 44 | 13,326.19 | 12,700.69 | 0 | — | — | [0.102, 0.495] | 206,179 |
+| teacher v3-m3, **sealed** 43032–43047 | 0/16 | 48 | 2,512.00 | 2,512.00 | 0 | 0 | 1 | [0.000, 0.194] | 43,392 |
+
+**Generalisation gap (dev − sealed), agent:** clears −2, deaths +4, mean 20k value −1,623.56, mean alive −1,255.69 —
+i.e. **no generalisation loss** on this block: the sealed block went slightly better than dev (well inside the
+overlapping Wilson intervals; 16 seeds each).
+Agent detail: the 6 sealed clears (43032, 43037, 43040, 43042, 43046, 43047) all pass the M97 native checks (status won,
+stage_clear, no game over, before the cap, not practice, no continues, 0 Bombs, Easy, final stage 3, 0 unexplained
+invulnerable frames), each with 1–2 deaths, and reach boss phase index 5; the 10 non-clears are game overs with 3 deaths
+(boss phase index ≤ 3). Fatal transitions 40: bullet-only 26, both (bullet + laser near) 8, laser-proximate 1, neither 5 (`m7.classify_fatal`).
+Shield overrides 7,629 of 226,012 decisions (3.4 %). Teacher v3-m3 (wall mask off) dies 3 times within 1,900–4,300
+frames on every seed (first hit at the same decision, 635, on all 16 seeds; consistent with its committed 10k-cap dev
+run, M37 `s3_m3` 42152: 2,336 frames). All 32 jobs rc 0; nothing cut (269,404 sealed decisions ≤ 500,000).
+Auditor before the sealed result counts.
