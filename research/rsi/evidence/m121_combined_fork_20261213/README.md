@@ -79,3 +79,23 @@ Report only (ARM vs REF):
 - **`cp2-launch` ok:** used so far 3,743,661 (step 0 1,060,362 + smoke 14,317 + checks 179,331 + CP1 2,489,651); per-job stop = min(1,280,720, (7.2M − 3,743,661 − 160,090) // 3) = **1,098,749**; projections 2 × ARM CP1 × 1.05 = 1,002,439 / 888,493 / 879,732 ≤ stop.
 - Projected M121 total ≈ 6.5M (≈ 8 % over the 6.0M soft budget, under the 7.2M hard stop; the preregistered launch rule binds).
 - Spec m121-cp2-20261213: ARM only, dev 42152–42167 × 3 lineages, 144 episodes.
+
+## CP2 — dev, ARM only → **H121 SUPPORTED** (`cp2.json`, `cp2/`; fan-out run 49103810837; collected in worker run 2)
+
+Runners: cp2-48500 Intel Xeon 6975P-C 141 min, cp2-48600 AMD EPYC 9V45 116 min, cp2-48700 Intel Xeon 6973P-C 135 min; 144/144 rc 0, nothing cut, manifests checked; **2,614,318 decisions**. REF = the committed M119 CP2 fork2 dev files (identity gated above). `collect --cp cp2` then `recompute --cp cp2` → reproduced.
+
+| stage (dev 42152–42167 × 3, 48 eps) | REF fork2 mean | ARM comb mean | ARM/REF | criterion | genuine clears REF / ARM |
+|---|---|---|---|---|---|
+| S6 Easy 30k | 19,601.02 | 22,992.40 | **1.173** | ≥ 1.05 ✔ | 0 / **2** |
+| S5 Easy 30k | 20,349.75 | 21,396.00 | 1.051 | — | 17 / **22** (≥ 14 ✔) |
+| S3 Normal 20k | 17,861.31 | 18,284.54 | **1.024** | ≥ 0.97 ✔ | 35 / 38 |
+| pooled S5E+S6E | | | **1.111** | ≥ 1.02 ✔ | |
+
+All 62 reported ARM clears are genuine ✔ → **SUPPORTED**. FALSIFIED conditions (S6E < 1.00 or pooled < 0.98) do not hold.
+
+- **First genuine Stage 6 Easy clears of the project (report; not the separate capability claim):** ARM 48600 / 42164 (29,675 frames) and 48600 / 42165 (29,998 frames). 2/48 < 3/48, so **s6_first_capability = false** as preregistered. The lowest-seed S6E clear (42164 / 48600) replays open-loop **digest-equal** (29,675 steps, 8 Bombs, won).
+- Replays (lowest-seed ARM dev clears, fresh process): S5E 42152 / 48500 (16,203 steps) and S3N 42152 / 48500 (15,468) digest-equal; **61,346** replay decisions.
+- Per lineage ARM/REF: S6E 48500 1.241, 48600 1.242, 48700 1.038; S5E 0.950 / 1.039 / 1.206; S3N 1.030 / 1.170 / 0.896.
+- Report: S6E ARM alive at the 30k cap 3 episodes. Confirmed Bombs (rule / learned / both): S6E 236 / 29 / 0, S5E 143 / 79 / 28, S3N 53 / 135 / 1. S6E life losses 141 vs REF 150; stock empty at death 75 vs 29; at final-spell phase 9: 27 vs 36.
+
+**M121 decisions: 6,464,311** (run 1 3,788,647 + CP2 2,614,318 + replays 61,346) ≤ 7.2M hard stop; 7.7 % over the 6.0M soft budget (accepted by the supervisor, Cycle 86).
