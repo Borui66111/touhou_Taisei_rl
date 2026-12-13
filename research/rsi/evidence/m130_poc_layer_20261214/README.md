@@ -86,3 +86,57 @@ The criteria are copied verbatim from the brief into the ledger `experiment_plan
   * Otherwise INDETERMINATE.
 * **Budget:** ≤ 4.0M decisions, hard stop 4.8M. Each fan-out job covers one lineage with both arms: 32 episodes, worst
   case 640,480, per-job hard stop 641,000. Jobs are ≤ 330 min.
+
+## CP1 (val, both arms): FALSIFIED (final)
+Spec @ c68c00ff → fan-out run **49174025007**:
+
+| job | CPU | wall |
+|---|---|---|
+| cp1-48500 | Intel Xeon 6973P-C | 324 s |
+| cp1-48600 | Intel Xeon 6975P-C | 299 s |
+| cp1-48700 | AMD EPYC 9V45 | 262 s |
+
+All 96/96 episodes returned rc 0, manifests were checked, and nothing was cut. The checkpoint used **763,024 decisions**.
+`collect --cp cp1` and `recompute --cp cp1` give the same result (`cp1.json`).
+
+| pooled (48 eps / arm) | REF (M81 shield) | ARM (+ POC layer) |
+|---|---|---|
+| confirmed pickups | 50,978 | **26,425 (0.518×)** |
+| items lost | 16,953 | 1,257 |
+| share | 0.750 | **0.955 (+0.204)** |
+| clears (all genuine) | **48** | **1** |
+| deaths | 3 | 143 |
+| Bombs | 0 | 0 |
+| alive decisions | 579,488 | 173,828 |
+
+**Rule:** ARM pickups < 1.05 × REF (0.518) AND ARM clears ≤ REF − 4 (1 vs 48) → **FALSIFIED**. Both falsifiers hold.
+The share criterion passed (+0.204).
+
+Per lineage, pickups / lost / clears / deaths:
+
+| lineage | REF | ARM |
+|---|---|---|
+| 48500 | 16,800 / 5,595 / 16 / 1 | 7,133 / 326 / 0 / 48 |
+| 48600 | 16,817 / 5,722 / 16 / 1 | 10,535 / 609 / 1 / 47 |
+| 48700 | 17,361 / 5,636 / 16 / 1 | 8,757 / 322 / 0 / 48 |
+
+### Mechanism (report only)
+* **The layer does what it says, but survival does not hold.**
+  * Pickups per alive decision: ARM 0.152 vs REF 0.088 (1.73×).
+  * Almost nothing is lost (1,257 vs 16,953).
+  * Pickups above POC: 14,239 for ARM; REF never went above the line.
+  * The ARM was alive above POC on 32.4 % of alive decisions; REF on 0 %.
+* **Deaths happen in the upper screen.**
+  * 115 of the 143 ARM deaths are above POC (REF: 0 of 3).
+  * Killer class (m7.classify_fatal): bullet only 105, and 38 "neither" (enemy body or unmeasured).
+* **The shield fires but cannot save the climb.**
+  * Override rate: ARM 6.68 % vs REF 0.55 %.
+  * 11,705 of the 12,248 ARM overrides fall on decisions the layer changed.
+* **Gate and layer activity:**
+  * The gate is true on 97,104 alive decisions; the layer changed 97,102 of them. No proposal was masked.
+  * Final stored power, mean: ARM 216.4 vs REF 447.0. The ARM runs end early.
+* **Brief fallback:** this is FALSIFIED on clears. With the v1 shield, the upper screen of Stage 1 Easy is unsafe. A
+  comb-fork variant is the supervisor's call. The pickup ceiling argument still stands: the ARM loses only 4.5 % of items.
+
+Decisions M130: **847,353** (step 0 84,329 + CP1 763,024), within the 4.0M budget. M131 does not apply: it needs M130
+SUPPORTED.
