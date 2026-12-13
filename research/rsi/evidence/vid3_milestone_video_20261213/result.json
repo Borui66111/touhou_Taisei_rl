@@ -1,0 +1,369 @@
+{
+  "acceptance": {
+    "captured_frames_offset0": true,
+    "full_mp4_le_30MB": true,
+    "highlight_60_90s": true,
+    "mapping_offset0": true,
+    "pass": true,
+    "pipeline_identity_digest_equal": true,
+    "render_rc0": true,
+    "tamper_desyncs": true,
+    "verify_rc0": true
+  },
+  "agent": {
+    "bombs": "none",
+    "model": "research/rsi/evidence/m75_scale_ppo_20261209/m75_arm_of_48700/cp3_model_phase107.pt",
+    "name": "COMBO-48700",
+    "sha256": "29329b3d486e7cccf810a2585b3f32b38b71dbffe6eef5a05b419b5ee55bebfb",
+    "shield_h": 30
+  },
+  "captured_frame_check": {
+    "captured_frames_not_in_sim": 0,
+    "captured_position_mismatches": 0,
+    "captured_swaps": 17299,
+    "captured_with_stage": 17299,
+    "distinct_frames_captured": 17285,
+    "first_mismatch": [],
+    "pass": true,
+    "sim_frames_never_captured": 15
+  },
+  "decisions": {
+    "hard_stop": 50000,
+    "resim": 17299
+  },
+  "difficulty": 1,
+  "encode": {
+    "full": {
+      "bytes": 26512780,
+      "command": "ffmpeg -loglevel error -y -i research/rsi/evidence/vid3_milestone_video_20261213/master_crf16.mp4 -vf scale=480:360:flags=lanczos -c:v libx264 -preset veryfast -crf 30 -pix_fmt yuv420p -movflags +faststart research/rsi/evidence/videos/G2-3_combo48700_s3e/combo48700_s3e_42158_full.mp4",
+      "file": "combo48700_s3e_42158_full.mp4",
+      "probe": {
+        "format": {
+          "duration": "288.316667",
+          "size": "26512780"
+        },
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "height": 360,
+            "nb_frames": "17299",
+            "r_frame_rate": "60/1",
+            "width": 480
+          }
+        ]
+      },
+      "sha256": "d55c2ccf4c59e0db5422b4bc2961fa1998213ca7e6abdbdf8adb83da1b8325ff"
+    },
+    "highlight": {
+      "bytes": 33787104,
+      "command": "ffmpeg -loglevel error -y -i research/rsi/evidence/vid3_milestone_video_20261213/master_crf16.mp4 -vf 'select=between(n\\,9782\\,15182),setpts=N/60/TB,scale=640:480:flags=lanczos' -an -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -movflags +faststart research/rsi/evidence/videos/G2-3_combo48700_s3e/combo48700_s3e_42158_boss_highlight.mp4",
+      "file": "combo48700_s3e_42158_boss_highlight.mp4",
+      "master_frame_index": [
+        9782,
+        15182
+      ],
+      "probe": {
+        "format": {
+          "duration": "90.016667",
+          "size": "33787104"
+        },
+        "programs": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "height": 480,
+            "nb_frames": "5401",
+            "r_frame_rate": "60/1",
+            "width": 640
+          }
+        ]
+      },
+      "rc": 0,
+      "sha256": "93b5916acb0e02beaf0f96dfde2a7d0a6e52b0cd2f2ab4ec135cecbe40b2a799",
+      "sim_frames": [
+        9783,
+        15183
+      ],
+      "swaps": [
+        9784,
+        15184
+      ]
+    },
+    "master": {
+      "format": {
+        "duration": "288.316667",
+        "size": "409332310"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "height": 600,
+          "nb_frames": "17299",
+          "r_frame_rate": "60/1",
+          "width": 800
+        }
+      ]
+    },
+    "stills": [
+      {
+        "frames": 7935,
+        "label": "boss_appearance",
+        "mean_pixel": 53.31,
+        "png": "still_f007935_boss_appearance.png",
+        "png_sha256": "be68531081625aebc2c4fcee183348dc21ed3ab53ddfdd1d0c780e51e256446a",
+        "ppm_sha256": "76903da00f7bf347088247d2ba1f883341210c38f1b94f04bec68ec7a26f11ff",
+        "swap": 7936
+      },
+      {
+        "frames": 7995,
+        "label": "boss_appearance_plus60",
+        "mean_pixel": 64.7,
+        "png": "still_f007995_boss_appearance_plus60.png",
+        "png_sha256": "96f73b5b61ac6dd9e7db55a79ced6ba63af35a0a87a8e18816d4ece57ca09b1e",
+        "ppm_sha256": "a9c05250312fed70372e433e45d46daacc61f492cb15c0af00ed91f1b808af31",
+        "swap": 7996
+      },
+      {
+        "frames": 9842,
+        "label": "first_death_last_alive",
+        "mean_pixel": 59.51,
+        "png": "still_f009842_first_death_last_alive.png",
+        "png_sha256": "2acdbc293e3ef39e729e85bda82d9025d48cc4dee005e53530dd774c388f2fa0",
+        "ppm_sha256": "5c1eed40605676d4fd1c1b49974faf8f732eacfcce15c590c61064ab9dd51ed9",
+        "swap": 9843
+      },
+      {
+        "frames": 9873,
+        "label": "first_death_plus30",
+        "mean_pixel": 74.64,
+        "png": "still_f009873_first_death_plus30.png",
+        "png_sha256": "ed8f4fad9c28607bcb3e60448e1a6d58ef7273864cfa885a7a74218e66c63761",
+        "ppm_sha256": "8064cb39686096f7aff63e45c5e182ace4c6a7580132468920059f09326ff11e",
+        "swap": 9874
+      },
+      {
+        "frames": 17165,
+        "label": "defeat_minus10",
+        "mean_pixel": 80.45,
+        "png": "still_f017165_defeat_minus10.png",
+        "png_sha256": "536fa1676487d90cd06e097f9137a8332022f0b57629b852128d3bcfbd8d17e3",
+        "ppm_sha256": "f117b24aec50b086994eb9c6c3246d0a827420f50bb919fb396094f2d701c161",
+        "swap": 17166
+      },
+      {
+        "frames": 17175,
+        "label": "defeat_spell_card_captured",
+        "mean_pixel": 76.68,
+        "png": "still_f017175_defeat_spell_card_captured.png",
+        "png_sha256": "e33e75bbf7722e9c9b4ab5c59d060d75c882053e723bbc61613819f8b17db0a3",
+        "ppm_sha256": "4533bc858e4d6a2ba1a5a467e27c1aff244dfdd9b28a23248bb79516fbccdad4",
+        "swap": 17176
+      }
+    ]
+  },
+  "events": {
+    "B": 7935,
+    "C": 17300,
+    "C_source": "stage_clear_or_won",
+    "D": 17175,
+    "boss_segments": [
+      [
+        2700,
+        4784
+      ],
+      [
+        7934,
+        17174
+      ]
+    ],
+    "last_observed_frame": 17300,
+    "stage_boss_attacks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "stage_boss_segment": [
+      7934,
+      17174
+    ]
+  },
+  "mapping": {
+    "events_logged_in_game": {
+      "B": true,
+      "C": false,
+      "D": true
+    },
+    "first_position_mismatch": [],
+    "frame_offset_game_minus_sim": 0,
+    "frames_compared": 17285,
+    "game_frames_after_last_sim_frame": [],
+    "game_frames_logged": 17285,
+    "laser_count_mismatches": 0,
+    "pass": true,
+    "position_mismatches": 0,
+    "position_pairs_matched": 17285,
+    "projectile_mismatches": 0,
+    "sim_frames_not_in_game": 15,
+    "sim_frames_observed": 17300
+  },
+  "pipeline_identity": {
+    "committed_digest": 16601932143920804579,
+    "difficulty_values": [
+      1
+    ],
+    "digest": 16601932143920804579,
+    "digest_equal": true,
+    "genuine_clear": true,
+    "genuine_failed": [],
+    "highlight_window": [
+      9783,
+      15183
+    ],
+    "hits": [
+      {
+        "boss_active": 1,
+        "frame": 9843,
+        "last_alive_frame": 9842,
+        "player": [
+          27.87335437613077,
+          482.83096558298587
+        ]
+      },
+      {
+        "boss_active": 1,
+        "frame": 13492,
+        "last_alive_frame": 13491,
+        "player": [
+          452.50353961157606,
+          466.8349408477388
+        ]
+      }
+    ],
+    "new_tsr_sha256": "f24c839e1f8fbec0636d264a9b135fe2a7c09073af79596e888444653af8d863",
+    "overrides_identical": true,
+    "pass": true,
+    "report": {
+      "alive_frames": 17157,
+      "bombs_used": 0,
+      "boss_damage": 320001.0,
+      "cleared": true,
+      "deaths": 2,
+      "frames": 17299,
+      "won": true
+    },
+    "report_identical": true,
+    "shield_first_difference": null,
+    "shield_identical": true,
+    "shield_ref_rows": 17299,
+    "shield_rows": 17299,
+    "stage_steps_checked": 17299,
+    "trace_first_difference": null,
+    "trace_identical": true,
+    "trace_ref_rows": 17299,
+    "trace_rows": 17299
+  },
+  "render_meta": {
+    "command": "xvfb-run -a -s '-screen 0 1280x960x24' /home/claude/touhou_taisei_rl/my_test/upstream/taisei-sim-rebuild/build/src/taisei --replay /home/claude/touhou_taisei_rl/research/rsi/evidence/vid3_milestone_video_20261213/resim/42158.tsr --width 800 --height 600",
+    "ffmpeg_rc": 0,
+    "global_symbol_offset": "0x00000000003e42e0",
+    "keep_frames": [
+      7935,
+      7995,
+      9842,
+      9873,
+      17165,
+      17175
+    ],
+    "kept_swaps": [
+      [
+        7936,
+        7935
+      ],
+      [
+        7996,
+        7995
+      ],
+      [
+        9843,
+        9842
+      ],
+      [
+        9874,
+        9873
+      ],
+      [
+        17166,
+        17165
+      ],
+      [
+        17176,
+        17175
+      ]
+    ],
+    "master_ffmpeg": "ffmpeg -loglevel error -y -f image2pipe -framerate 60 -c:v ppm -i - -c:v libx264 -preset veryfast -crf 16 -pix_fmt yuv420p /home/claude/touhou_taisei_rl/research/rsi/evidence/vid3_milestone_video_20261213/master_crf16.mp4",
+    "master_sha256_not_committed": "d3a2e24c525664987c297d093d9c199a6ea00f9ac0cc77a63080ae86ad30bef1",
+    "ppm_fed_to_master": 17299,
+    "probe_so_sha256": "524ff92ec3f53fc07899ed3c277307cff58b4569054d7b95453957b6b801b856",
+    "returncode": 0,
+    "sdl_x11_libdir": "/tmp/sdl3x11-prefix/lib",
+    "swap_max": 40000,
+    "swap_tail": 180,
+    "taisei_exe_sha256": "d80a1f53f122cc966ee57c1f79711874bdfbaf71a3d36707c2ac58da6ca34a54",
+    "tsr_sha256": "f24c839e1f8fbec0636d264a9b135fe2a7c09073af79596e888444653af8d863",
+    "wall_s": 1554.5
+  },
+  "seed": 42158,
+  "stage": 3,
+  "swap_capture": {
+    "cap_hit": false,
+    "contiguous": true,
+    "first_swap_captured": 2,
+    "last_swap_captured": 17300,
+    "last_swap_logged": 17300,
+    "swap_captures": 17299,
+    "swap_of_last_frames_change": 17286,
+    "tail_exhausted": false
+  },
+  "task": "VID-3",
+  "verify": {
+    "argv": [
+      "/home/claude/touhou_taisei_rl/my_test/upstream/taisei-sim-rebuild/install/usr/local/bin/taisei",
+      "--verify-replay",
+      "research/rsi/evidence/vid3_milestone_video_20261213/resim/42158.tsr"
+    ],
+    "desync_lines": [],
+    "env": {
+      "SDL_AUDIODRIVER": "dummy",
+      "SDL_VIDEODRIVER": "dummy",
+      "TAISEI_SIM_SKIP_DIALOG_WAITS": "1"
+    },
+    "pass": true,
+    "returncode": 0,
+    "tsr_bytes": 36186,
+    "tsr_sha256": "f24c839e1f8fbec0636d264a9b135fe2a7c09073af79596e888444653af8d863"
+  },
+  "verify_tampered": {
+    "argv": [
+      "/home/claude/touhou_taisei_rl/my_test/upstream/taisei-sim-rebuild/install/usr/local/bin/taisei",
+      "--verify-replay",
+      "research/rsi/evidence/vid3_milestone_video_20261213/verify/42158_tampered.tsr"
+    ],
+    "desync_lines": [
+      "W: replay/state>replay_state_check_desync: Frame 1200: replay desync detected! 0x9946 != 0x6799"
+    ],
+    "env": {
+      "SDL_AUDIODRIVER": "dummy",
+      "SDL_VIDEODRIVER": "dummy",
+      "TAISEI_SIM_SKIP_DIALOG_WAITS": "1"
+    },
+    "pass": false,
+    "returncode": 1,
+    "tsr_bytes": 45870,
+    "tsr_sha256": "056ed738d4d83bc47ed7adac9ad9cda83d3a65fe076d007676dd25f8684cf571"
+  }
+}

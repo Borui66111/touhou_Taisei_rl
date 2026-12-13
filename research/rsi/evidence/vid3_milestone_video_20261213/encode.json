@@ -1,0 +1,131 @@
+{
+  "full": {
+    "bytes": 26512780,
+    "command": "ffmpeg -loglevel error -y -i research/rsi/evidence/vid3_milestone_video_20261213/master_crf16.mp4 -vf scale=480:360:flags=lanczos -c:v libx264 -preset veryfast -crf 30 -pix_fmt yuv420p -movflags +faststart research/rsi/evidence/videos/G2-3_combo48700_s3e/combo48700_s3e_42158_full.mp4",
+    "file": "combo48700_s3e_42158_full.mp4",
+    "probe": {
+      "format": {
+        "duration": "288.316667",
+        "size": "26512780"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "height": 360,
+          "nb_frames": "17299",
+          "r_frame_rate": "60/1",
+          "width": 480
+        }
+      ]
+    },
+    "sha256": "d55c2ccf4c59e0db5422b4bc2961fa1998213ca7e6abdbdf8adb83da1b8325ff"
+  },
+  "highlight": {
+    "bytes": 33787104,
+    "command": "ffmpeg -loglevel error -y -i research/rsi/evidence/vid3_milestone_video_20261213/master_crf16.mp4 -vf 'select=between(n\\,9782\\,15182),setpts=N/60/TB,scale=640:480:flags=lanczos' -an -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -movflags +faststart research/rsi/evidence/videos/G2-3_combo48700_s3e/combo48700_s3e_42158_boss_highlight.mp4",
+    "file": "combo48700_s3e_42158_boss_highlight.mp4",
+    "master_frame_index": [
+      9782,
+      15182
+    ],
+    "probe": {
+      "format": {
+        "duration": "90.016667",
+        "size": "33787104"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "height": 480,
+          "nb_frames": "5401",
+          "r_frame_rate": "60/1",
+          "width": 640
+        }
+      ]
+    },
+    "rc": 0,
+    "sha256": "93b5916acb0e02beaf0f96dfde2a7d0a6e52b0cd2f2ab4ec135cecbe40b2a799",
+    "sim_frames": [
+      9783,
+      15183
+    ],
+    "swaps": [
+      9784,
+      15184
+    ]
+  },
+  "master": {
+    "format": {
+      "duration": "288.316667",
+      "size": "409332310"
+    },
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "height": 600,
+        "nb_frames": "17299",
+        "r_frame_rate": "60/1",
+        "width": 800
+      }
+    ]
+  },
+  "stills": [
+    {
+      "frames": 7935,
+      "label": "boss_appearance",
+      "mean_pixel": 53.31,
+      "png": "still_f007935_boss_appearance.png",
+      "png_sha256": "be68531081625aebc2c4fcee183348dc21ed3ab53ddfdd1d0c780e51e256446a",
+      "ppm_sha256": "76903da00f7bf347088247d2ba1f883341210c38f1b94f04bec68ec7a26f11ff",
+      "swap": 7936
+    },
+    {
+      "frames": 7995,
+      "label": "boss_appearance_plus60",
+      "mean_pixel": 64.7,
+      "png": "still_f007995_boss_appearance_plus60.png",
+      "png_sha256": "96f73b5b61ac6dd9e7db55a79ced6ba63af35a0a87a8e18816d4ece57ca09b1e",
+      "ppm_sha256": "a9c05250312fed70372e433e45d46daacc61f492cb15c0af00ed91f1b808af31",
+      "swap": 7996
+    },
+    {
+      "frames": 9842,
+      "label": "first_death_last_alive",
+      "mean_pixel": 59.51,
+      "png": "still_f009842_first_death_last_alive.png",
+      "png_sha256": "2acdbc293e3ef39e729e85bda82d9025d48cc4dee005e53530dd774c388f2fa0",
+      "ppm_sha256": "5c1eed40605676d4fd1c1b49974faf8f732eacfcce15c590c61064ab9dd51ed9",
+      "swap": 9843
+    },
+    {
+      "frames": 9873,
+      "label": "first_death_plus30",
+      "mean_pixel": 74.64,
+      "png": "still_f009873_first_death_plus30.png",
+      "png_sha256": "ed8f4fad9c28607bcb3e60448e1a6d58ef7273864cfa885a7a74218e66c63761",
+      "ppm_sha256": "8064cb39686096f7aff63e45c5e182ace4c6a7580132468920059f09326ff11e",
+      "swap": 9874
+    },
+    {
+      "frames": 17165,
+      "label": "defeat_minus10",
+      "mean_pixel": 80.45,
+      "png": "still_f017165_defeat_minus10.png",
+      "png_sha256": "536fa1676487d90cd06e097f9137a8332022f0b57629b852128d3bcfbd8d17e3",
+      "ppm_sha256": "f117b24aec50b086994eb9c6c3246d0a827420f50bb919fb396094f2d701c161",
+      "swap": 17166
+    },
+    {
+      "frames": 17175,
+      "label": "defeat_spell_card_captured",
+      "mean_pixel": 76.68,
+      "png": "still_f017175_defeat_spell_card_captured.png",
+      "png_sha256": "e33e75bbf7722e9c9b4ab5c59d060d75c882053e723bbc61613819f8b17db0a3",
+      "ppm_sha256": "4533bc858e4d6a2ba1a5a467e27c1aff244dfdd9b28a23248bb79516fbccdad4",
+      "swap": 17176
+    }
+  ]
+}
