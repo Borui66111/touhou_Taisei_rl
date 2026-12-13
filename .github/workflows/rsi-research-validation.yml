@@ -448,6 +448,9 @@ on:
       - "research/rsi/m126_bomb_decouple.py"
       - "research/rsi/test_m126_bomb_decouple.py"
       - "research/rsi/evidence/m126_bomb_decouple_20261214/**"
+      - "research/rsi/m125_bomb_decouple.py"
+      - "research/rsi/test_m125_bomb_decouple.py"
+      - "research/rsi/evidence/m125_bomb_decouple_20261214/**"
       - "research/rsi/m88_long_horizon.py"
       - "research/rsi/test_m88_long_horizon.py"
       - "research/rsi/evidence/m88_long_horizon_20261210/**"
@@ -631,6 +634,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m124_comb_anatomy.py' -v
           python -m unittest discover -s research/rsi -p 'test_m123_comb_frontier.py' -v
           python -m unittest discover -s research/rsi -p 'test_m126_bomb_decouple.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m125_bomb_decouple.py' -v
           python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
@@ -737,6 +741,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m124_comb_anatomy.py' -v
           python -m unittest discover -s research/rsi -p 'test_m123_comb_frontier.py' -v
           python -m unittest discover -s research/rsi -p 'test_m126_bomb_decouple.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m125_bomb_decouple.py' -v
           python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
           python -m unittest discover -s research/rsi -p 'test_m79_laser_tti_v13.py' -v
       - name: Diagnose pinned source access without running native Taisei
