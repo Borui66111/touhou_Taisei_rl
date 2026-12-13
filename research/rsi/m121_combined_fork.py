@@ -139,6 +139,8 @@ SCAN_BLOCK = (146000, 146999)
 LANE_B = (146000, 146999)                  # brief: lane B 146000-146999 (M121)
 SEALED = set(range(43000, 43100))
 USED = [(104000, 109999), (120000, 129999), (130000, 139999), (140000, 145999), (42152, 42167), (43000, 43099)]
+# seed-scan text hits that are NOT seeds (checked by event id, value AND the metrics key that holds it; disclosed):
+TEXT_NOT_SEED = {('T-20261128-223', 146285): 'tpoc_alive'}   # M73 CP1 metrics.tpoc_alive = alive frames of T_poc
 _M119_CP1 = RESULTS / 'm119-cp1-20261212' / 'cp1-48600' / 'cp1'
 IDENTITIES = {
     's5e': ('m121_f2_of_48600', 5, EASY, 139000, _M119_CP1 / 's5e' / 'm119_f2_of_48600' / 'bomb' / '139000'),
@@ -146,8 +148,8 @@ IDENTITIES = {
     's3n': ('m121_f2_of_48600', 3, NORMAL, 139200, _M119_CP1 / 's3n' / 'm119_f2_of_48600' / 'bomb' / '139200'),
     'f2chk_s5e': ('m121_f2chk_of_48600', 5, EASY, 139000,
                   _M119_CP1 / 's5e' / 'm119_f2_of_48600' / 'bomb' / '139000')}
-STEP0 = 1_060_386                          # step-0 re-simulation (declared exact cost; + smoke, set at prereg)
-STEP0_SMOKE = 0
+STEP0 = 1_060_362                          # step-0 re-simulation (committed step0/selection.json 'decisions')
+STEP0_SMOKE = 14_317                       # plumbing smoke outside every sample (committed smoke/)
 CHECKS_LIMIT = 300_000
 CP1_JOB_WORST = 2 * sum(len(v[3]) * EP_WORST[v[2]] for v in STAGES.values())          # 1,280,720
 CP1_JOB_STOP = 1_281_000
@@ -309,16 +311,24 @@ def seed_scan(block=SCAN_BLOCK):
     led = [(e['event_id'], v) for e in evs for v in m64._seed_values(e)]
     lo, hi = block
     pat = r'(?<![\d.])\d{6}(?![\d.])'
-    txt, resv = [], []
+    txt, resv, excused = [], [], []
     for e in evs:
         body = {k: v for k, v in e.items() if k != 'next_action'}
-        txt += [(e['event_id'], int(x)) for x in re.findall(pat, json.dumps(body)) if lo <= int(x) <= hi]
+        for x in re.findall(pat, json.dumps(body)):
+            if lo <= int(x) <= hi:
+                key = TEXT_NOT_SEED.get((e['event_id'], int(x)))
+                if key is not None and (e.get('metrics') or {}).get(key) == int(x) and \
+                        json.dumps(body).count(x) == 1:
+                    excused.append([e['event_id'], int(x), f'metrics.{key}'])
+                else:
+                    txt.append((e['event_id'], int(x)))
         resv += [(e['event_id'], int(x)) for x in re.findall(pat, str(e.get('next_action', ''))) if lo <= int(x) <= hi]
     hits = [[f, v] for f, v in vals + rv if lo <= v <= hi]
     lh = [[i, v] for i, v in led if lo <= v <= hi]
     uo = [u for u in USED if u[0] <= hi and lo <= u[1]]
     return {'block': [lo, hi], 'n_block_value_hits': len(hits), 'block_value_hits': hits[:10],
-            'ledger_seed_key_hits': lh, 'ledger_text_hits': txt[:10], 'reservation_mentions_next_action': resv,
+            'ledger_seed_key_hits': lh, 'ledger_text_hits': txt[:10], 'ledger_text_not_seed': excused,
+            'reservation_mentions_next_action': resv,
             'used_overlaps': uo, 'files_scanned': files + rf, 'seed_integers_scanned': len(vals) + len(rv),
             'in_lane_b': LANE_B[0] <= lo and hi <= LANE_B[1],
             'free': not hits and not lh and not txt and not uo and LANE_B[0] <= lo and hi <= LANE_B[1]}

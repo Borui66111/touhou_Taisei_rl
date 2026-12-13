@@ -88,6 +88,11 @@ class Wiring(unittest.TestCase):
         self.assertEqual(m.JOBS, {'cp1': 'm121-cp1-20261213', 'cp2': 'm121-cp2-20261213'})
         self.assertNotIn(43032, m.STAGES['s5e'][3] + m.DEV_SEEDS + m.PIPELINE_SEEDS)
 
+    def test_text_not_seed_exception_is_exact(self):
+        self.assertEqual(m.TEXT_NOT_SEED, {('T-20261128-223', 146285): 'tpoc_alive'})
+        for _, v in m.TEXT_NOT_SEED:
+            self.assertNotIn(v, m.STAGES['s5e'][3] + m.STAGES['s6e'][3] + m.STAGES['s3n'][3] + m.PIPELINE_SEEDS)
+
     def test_arms_same_model(self):
         for p in m.PARENTS:
             self.assertEqual(m.model_path(m.cand(p, m.REF)), m.model_path(m.cand(p, m.ARM)))
