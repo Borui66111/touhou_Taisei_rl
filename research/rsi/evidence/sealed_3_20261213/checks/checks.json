@@ -1,0 +1,180 @@
+{
+ "agent_42152_s3e": {
+  "alive": 10580,
+  "cap": 20000,
+  "cleared": false,
+  "deaths": 3,
+  "difficulty_values": [
+   1
+  ],
+  "frames": 10780,
+  "genuine_clear": false,
+  "genuine_failed": [
+   "no_game_over",
+   "report_cleared",
+   "stage_clear_flag",
+   "status_won"
+  ],
+  "m97obs_final": {
+   "bombs_used": 0,
+   "continues_used": 0,
+   "deaths": 3,
+   "difficulty": 1,
+   "digest": "2948059907280730594",
+   "episode_status": 3,
+   "game_over": 1,
+   "lives": -1,
+   "logical_frame": 10766,
+   "practice_mode": 0,
+   "stage_clear": 0,
+   "stage_id": 3
+  },
+  "overrides_identical": true,
+  "pass": true,
+  "rc": 0,
+  "report_identical": true,
+  "seed": 42152,
+  "shield": {
+   "first_difference": null,
+   "identical": true,
+   "ref_rows": 10780,
+   "rows": 10780
+  },
+  "stage_guard": {
+   "difficulty_at_reset": 1,
+   "stage_at_reset": 3,
+   "steps_checked": 10780
+  },
+  "trace": {
+   "first_difference": null,
+   "identical": true,
+   "ref_rows": 10780,
+   "rows": 10780
+  },
+  "wall_s": 93.8,
+  "won": false
+ },
+ "agent_42158_s3e": {
+  "alive": 17157,
+  "cap": 20000,
+  "cleared": true,
+  "deaths": 2,
+  "difficulty_values": [
+   1
+  ],
+  "frames": 17299,
+  "genuine_clear": true,
+  "genuine_failed": [],
+  "m97obs_final": {
+   "bombs_used": 0,
+   "continues_used": 0,
+   "deaths": 2,
+   "difficulty": 1,
+   "digest": "16601932143920804579",
+   "episode_status": 2,
+   "game_over": 0,
+   "lives": 0,
+   "logical_frame": 17300,
+   "practice_mode": 0,
+   "stage_clear": 1,
+   "stage_id": 3
+  },
+  "overrides_identical": true,
+  "pass": true,
+  "rc": 0,
+  "report_identical": true,
+  "seed": 42158,
+  "shield": {
+   "first_difference": null,
+   "identical": true,
+   "ref_rows": 17299,
+   "rows": 17299
+  },
+  "stage_guard": {
+   "difficulty_at_reset": 1,
+   "stage_at_reset": 3,
+   "steps_checked": 17299
+  },
+  "trace": {
+   "first_difference": null,
+   "identical": true,
+   "ref_rows": 17299,
+   "rows": 17299
+  },
+  "wall_s": 144.6,
+  "won": true
+ },
+ "agent_model_sha256": "29329b3d486e7cccf810a2585b3f32b38b71dbffe6eef5a05b419b5ee55bebfb",
+ "all_pass": true,
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "decisions": {
+  "agent_42152_s3e": 10780,
+  "agent_42158_s3e": 17299,
+  "teacher_42152_s3e_10k": 2336,
+  "total": 30415
+ },
+ "library_sha256": "b26f261c2d2ca08b72cac62206d6b2727f3f5de3c5bb038a732048c8a5b5ffb8",
+ "math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "pins": {
+  "m56_normal_gate.py": "7cfff7599295c0401f3e1ee7f5d279164fccb5264a2791b13fd028a74698f00b",
+  "m81_tti_shield.py": "ac5913c9b63656b18f6237b7eb5bbc184b5e2224f9942ed30586583d14450ea0",
+  "tti_shield.py": "1ceaa6d46690fd9d2448f484c836268509b892a1388c30b9eafadb419f055ccd"
+ },
+ "task": "SEALED-3",
+ "teacher_42152_s3e_10k": {
+  "alive": 2136,
+  "cap": 10000,
+  "cleared": false,
+  "deaths": 3,
+  "difficulty_values": [
+   1
+  ],
+  "frames": 2336,
+  "lasercount": {
+   "first_difference": null,
+   "identical": true,
+   "ref_rows": 2337,
+   "rows": 2337
+  },
+  "m97obs_final": {
+   "bombs_used": 0,
+   "continues_used": 0,
+   "deaths": 3,
+   "difficulty": 1,
+   "digest": "5760713487370420512",
+   "episode_status": 3,
+   "game_over": 1,
+   "lives": -1,
+   "logical_frame": 2322,
+   "practice_mode": 0,
+   "stage_clear": 0,
+   "stage_id": 3
+  },
+  "pass": true,
+  "rc": 0,
+  "report": {
+   "first_difference": null,
+   "identical": true,
+   "ref_rows": 1,
+   "rows": 1
+  },
+  "seed": 42152,
+  "stage_guard": {
+   "difficulty_at_reset": 1,
+   "stage_at_reset": 3,
+   "steps_checked": 2336
+  },
+  "trace": {
+   "first_difference": null,
+   "identical": true,
+   "ref_rows": 2336,
+   "rows": 2336
+  },
+  "wall_s": 16.8,
+  "won": false
+ }
+}
