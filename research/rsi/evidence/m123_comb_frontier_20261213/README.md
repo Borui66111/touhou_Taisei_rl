@@ -115,3 +115,28 @@ prereg T-20261128-406 and CP1 T-20261128-407.
   an `M123 Amendment A` experiment_plan citing it. `secondary_rule` adds the stage-scoped verdicts to `cp2.json`;
   `recompute` checks `rule` and `secondary`. Tests: `test_m123_comb_frontier.AmendmentA` (3 tests).
 - `cp2-launch`: ok, per-job stop **960,720**, used 2,017,801; projections 633,828 / 653,909 / 732,890 ≤ stop.
+
+## CP2 (dev, ARM only) — H123 FALSIFIED (`cp2.json`; `recompute --cp cp2` reproduced) · ledger T-20261128-412 / -413
+
+Spec `fanout/jobs/m123-cp2-20261213.json` → fan-out run **49122227877**: cp2-48500 AMD EPYC 9V45 72.8 min,
+cp2-48600 Intel Xeon Platinum 8573C 112.5 min, cp2-48700 AMD EPYC 9V45 72.3 min; 144/144 rc 0, nothing cut;
+**1,912,374 decisions**. Collect + replays local (library e509c624…, validate_rebuilt_sim PASS); replays 47,082 steps.
+
+| stage | REF B89-COMBO dev mean (clears) | ARM comb dev mean (clears) | ratio |
+|---|---|---|---|
+| S1 Lunatic | 18,274.98 (40/48) | 17,682.40 (38/48) | 0.968 |
+| S4 Normal | 18,820.44 (39/48) | 18,106.15 (32/48) | **0.962** |
+| S3 Hard | 10,735.98 (8/48) | 11,861.21 (11/48) | 1.105 |
+| pooled | 2,295,907 Σ | 2,287,188 Σ | **0.996** |
+
+- REF dev recount 40 / 39 / 8 = 87 (= brief). All 81 ARM reported clears genuine. Lowest-seed ARM clears replay
+  open-loop digest-equal: S1L 42152/48500, S4N 42152/48600, S3H 42154/48500.
+- **Primary:** ARM 81 < 93; S4N loses 7 (> 2); pooled 0.996 < 1.02 → **ARM clears 81 ≤ 87 → FALSIFIED.**
+- **Secondary (Amendment A):** S3H 11 < 12 (ratio 1.105 ≥ 1.05, replay ok) → **NOT_SUPPORTED**; S1L 38 < 43, ratio
+  0.968 → **NOT_SUPPORTED**.
+- Per lineage clears ARM / REF: S1L 10/14, 16/14, 12/12; **S4N 10/12, 13/15, 9/12** (all down); S3H 2/2, 5/3, 4/3.
+- Mechanism (report only, pooled): **S4N confirmed rule / learned Bombs ARM 61 / 85 vs REF 19 / 78**; life losses
+  95 vs 78; Bomb stock empty at death 21 vs 6; deaths outside a boss fight 24 vs 17; override 5.31 vs 4.77 %.
+  S1L rule Bombs 75 vs 49, stock empty 3 vs 13; S3H rule 45 vs 30, override 7.48 vs 5.73 %.
+- **M123 decisions 3,977,257** (checks 136,852 + CP1 1,880,949 + CP2 1,912,374 + replays 47,082) ≤ 5.0M.
+- M125 (Bomb-rule decoupling) is triggered: ARM S4N genuine dev clears 32 < 39.
