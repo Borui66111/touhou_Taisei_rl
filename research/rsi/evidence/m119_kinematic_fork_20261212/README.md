@@ -123,3 +123,11 @@ SUPPORTED iff pooled S5E+S6E 30k ARM/REF ≥ 1.08 AND S3N ≥ 0.97 AND ARM S5E g
 genuine. First S6 capability (separate): ARM S6E genuine clears ≥ 3/48 AND lowest-seed clear replays digest-equal.
 FALSIFIED iff pooled < 1.00. Else INDETERMINATE. Replay the lowest-seed ARM S5E and S3N dev clears (digest-equal).
 Budget: M119 ≤ 6.5M (used 3,532,719), hard stop 7.8M; `cp2-launch` ok (per-job stop 1,280,720).
+
+### CP2 identity gate (`cp2_identity/identity.json`) — **PASS**
+REF `m111_late_of_48600` (LATE-107-COMBO, v1 fork) on dev seed 42152, one episode per stage (S5E 30k, S6E 30k, S3N 20k),
+through this driver's REF child (local Intel Xeon @ 2.30 GHz, pinned math env ATEN_CPU_CAPABILITY=default /
+MKL_CBWR=COMPAT / ONEDNN_MAX_CPU_ISA=SSE41; library b26f261c…, validate_rebuilt_sim PASS; torch 2.9.1 CPU, Python
+3.13): report, decisions, value, trace, shield rows, Bomb / learned / m97obs / stage records all **equal** the committed
+M115 CP2 LATE files (`fanout/results/m115-cp2-20261212/cp2-48600/`, manifest checked) on 3/3 stages. **40,465
+decisions.** → REF dev = the 144 committed M115 CP2 LATE-107 episodes. Next: spec `m119-cp2-20261212` (ARM only).
