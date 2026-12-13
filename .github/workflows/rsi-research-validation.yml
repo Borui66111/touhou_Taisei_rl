@@ -228,6 +228,12 @@ on:
       - "research/rsi/sealed2_eval.py"
       - "research/rsi/test_sealed2_eval.py"
       - "research/rsi/evidence/sealed_2_20261210/**"
+      - "research/rsi/sealed3_eval.py"
+      - "research/rsi/test_sealed3_eval.py"
+      - "research/rsi/evidence/sealed_3_20261213/**"
+      - "research/rsi/vid3_milestone_video.py"
+      - "research/rsi/test_vid3_milestone_video.py"
+      - "research/rsi/evidence/vid3_milestone_video_20261213/**"
       - "research/rsi/vid2_milestone_video.py"
       - "research/rsi/test_vid2_milestone_video.py"
       - "research/rsi/evidence/vid2_milestone_video_20261210/**"
@@ -562,6 +568,8 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m88_long_horizon.py' -v
           python -m unittest discover -s research/rsi -p 'test_m91_hard_curriculum.py' -v
           python -m unittest discover -s research/rsi -p 'test_sealed2_eval.py' -v
+          python -m unittest discover -s research/rsi -p 'test_sealed3_eval.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid3_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m93_shield_sweep.py' -v
           python -m unittest discover -s research/rsi -p 'test_m94_s30f_confirm.py' -v
           python -m unittest discover -s research/rsi -p 'test_m95_lunatic_probe.py' -v
@@ -658,6 +666,8 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m88_long_horizon.py' -v
           python -m unittest discover -s research/rsi -p 'test_m91_hard_curriculum.py' -v
           python -m unittest discover -s research/rsi -p 'test_sealed2_eval.py' -v
+          python -m unittest discover -s research/rsi -p 'test_sealed3_eval.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid3_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m93_shield_sweep.py' -v
           python -m unittest discover -s research/rsi -p 'test_m94_s30f_confirm.py' -v
           python -m unittest discover -s research/rsi -p 'test_m95_lunatic_probe.py' -v
