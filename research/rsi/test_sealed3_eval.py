@@ -50,6 +50,12 @@ class Guards(unittest.TestCase):
         self.assertFalse(s3.can_launch(450_000, 2 * w))
         self.assertEqual(s3.SEALED_BUDGET, 500_000)
 
+    def test_block_3_spent(self):
+        if not (HERE / 'evidence' / 'sealed_3_20261213' / 'result.json').exists():
+            self.skipTest('no SEALED-3 result yet')
+        with self.assertRaises(SystemExit):
+            s3.refuse_if_done()
+
     def test_refuse_if_done(self):
         with tempfile.TemporaryDirectory() as d:
             s3.refuse_if_done(d)
@@ -78,9 +84,9 @@ class Guards(unittest.TestCase):
             out = pathlib.Path(d) / 'sealed_3_20261213'
             (out / 'checks').mkdir(parents=True)
             (out / 'checks' / 'checks.json').write_text(json.dumps({'all_pass': True}))
-            orig = s3.EVID
+            orig = s3.refuse_if_done        # its default evidence dir is bound at import; point it at the tmp dir
             try:
-                s3.EVID = pathlib.Path(d)
+                s3.refuse_if_done = lambda evid=pathlib.Path(d): orig(evid)
                 with self.assertRaises(SystemExit):
                     s3.run_preconditions(out, [hr, plan], now=late - datetime.timedelta(hours=2))   # 14:00 SGT
                 with self.assertRaises(SystemExit):
@@ -91,8 +97,13 @@ class Guards(unittest.TestCase):
                 (out / 'checks' / 'checks.json').write_text(json.dumps({'all_pass': False}))
                 with self.assertRaises(SystemExit):
                     s3.run_preconditions(out, [hr, plan], now=late)
+                (pathlib.Path(d) / 'sealed_3_x').mkdir()
+                (pathlib.Path(d) / 'sealed_3_x' / 'result.json').write_text('{}')
+                (out / 'checks' / 'checks.json').write_text(json.dumps({'all_pass': True}))
+                with self.assertRaises(SystemExit):                                               # one-shot
+                    s3.run_preconditions(out, [hr, plan], now=late)
             finally:
-                s3.EVID = orig
+                s3.refuse_if_done = orig
 
     def test_agent_pins(self):
         self.assertEqual(s3.AGENT_SHA256, '29329b3d486e7cccf810a2585b3f32b38b71dbffe6eef5a05b419b5ee55bebfb')
