@@ -445,6 +445,11 @@ on:
       - "research/rsi/m128_s5_anatomy.py"
       - "research/rsi/test_m128_s5_anatomy.py"
       - "research/rsi/evidence/m128_s5_anatomy_20261214/**"
+      - "research/rsi/tti_fork_lasermo.py"
+      - "research/rsi/test_tti_fork_lasermo.py"
+      - "research/rsi/m129_step0.py"
+      - "research/rsi/test_m129_step0.py"
+      - "research/rsi/evidence/m129_laser_motion_20261214/**"
       - "research/rsi/m123_comb_frontier.py"
       - "research/rsi/test_m123_comb_frontier.py"
       - "research/rsi/evidence/m123_comb_frontier_20261213/**"
@@ -645,6 +650,8 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m122_s6_anatomy.py' -v
           python -m unittest discover -s research/rsi -p 'test_m124_comb_anatomy.py' -v
           python -m unittest discover -s research/rsi -p 'test_m128_s5_anatomy.py' -v
+          python -m unittest discover -s research/rsi -p 'test_tti_fork_lasermo.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m129_step0.py' -v
           python -m unittest discover -s research/rsi -p 'test_m123_comb_frontier.py' -v
           python -m unittest discover -s research/rsi -p 'test_m126_bomb_decouple.py' -v
           python -m unittest discover -s research/rsi -p 'test_m125_bomb_decouple.py' -v
@@ -756,6 +763,8 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m122_s6_anatomy.py' -v
           python -m unittest discover -s research/rsi -p 'test_m124_comb_anatomy.py' -v
           python -m unittest discover -s research/rsi -p 'test_m128_s5_anatomy.py' -v
+          python -m unittest discover -s research/rsi -p 'test_tti_fork_lasermo.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m129_step0.py' -v
           python -m unittest discover -s research/rsi -p 'test_m123_comb_frontier.py' -v
           python -m unittest discover -s research/rsi -p 'test_m126_bomb_decouple.py' -v
           python -m unittest discover -s research/rsi -p 'test_m125_bomb_decouple.py' -v
