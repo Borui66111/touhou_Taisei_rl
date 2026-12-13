@@ -85,6 +85,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m125_bomb_decouple.py'}                   # m1
 ALLOWED_MODES |= {'m125-cp1', 'm125-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m130_poc_layer.py'}                       # m130: M130 shield-gated POC pickup layer on the M81 S1 Easy stack, CP1 / CP2 (lane A)
 ALLOWED_MODES |= {'m130-cp1', 'm130-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m129_laser_motion.py'}                   # m129: M129 laser-motion hazards (FD on collision-active lasers) in the combined fork on LATE-107-COMBO, CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m129-cp1', 'm129-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
