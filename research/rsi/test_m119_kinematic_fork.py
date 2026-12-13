@@ -85,5 +85,55 @@ class Wiring(unittest.TestCase):
         self.assertEqual(sorted({x[4] for x in q2}), list(range(42152, 42168)))
 
 
+class AmendmentA(unittest.TestCase):
+    """Supervisor Cycle 82 (brief 2026-12-13 lane A §1): CP1 passed but not unambiguous -> CP2 only via 'M119 Amendment
+    A' (pinned m112.cp2_gate with M119's rebound marks); criteria unchanged."""
+    PRE = {'kind': 'experiment_plan', 'intervention': 'M119 preregistration (lane A)', 'event_id': 'T-391'}
+    # the real M119 CP1 (T-392): status review_required, cp1_pass true, cp1_unambiguous false
+    CP1 = {'kind': 'measurement', 'intervention': 'M119 CP1 (lane A)', 'status': 'review_required', 'event_id': 'T-392',
+           'metrics': {'cp1_unambiguous': False, 'cp1_pass': True}}
+    AMEND = {'kind': 'experiment_plan', 'intervention': 'M119 Amendment A (supervisor Cycle 82)', 'event_id': 'T-393',
+             'parent_ids': ['T-392'], 'metrics': {'cites': ['T-392', 'T-391']}}
+
+    @staticmethod
+    def _ns(**kw):
+        import types
+        d = dict(seed=42152, stage=5, difficulty=1, arm='bomb', cand='m119_f2_of_48600', identity=False, dev=True,
+                 check=False)
+        d.update(kw)
+        return types.SimpleNamespace(**d)
+
+    def test_marks(self):
+        self.assertEqual(m.AMEND_A_MARK, 'M119 Amendment A')
+        self.assertEqual((m.m112.AMEND_A_MARK, m.m112.CP1_MARK, m.m112.PREREG_MARK),
+                         ('M119 Amendment A', 'M119 CP1', 'M119 preregistration'))
+
+    def test_cp2_gate_amendment_a(self):
+        g, P, C, A = m.m112.cp2_gate, self.PRE, self.CP1, self.AMEND
+        self.assertIsNone(g([P, C]))                                                  # no amendment: stop
+        self.assertEqual(g([P, C, A]), 'T-392')
+        self.assertIsNone(g([P, A, C]))                                               # amendment must follow CP1
+        self.assertIsNone(g([P, C, dict(A, parent_ids=['T-391'], metrics={'cites': ['T-391']})]))   # must cite CP1
+        self.assertEqual(g([P, C, dict(A, parent_ids=['T-392'], metrics={})]), 'T-392')  # parent citation suffices
+        self.assertIsNone(g([P, C, dict(A, intervention='M115 Amendment A')]))       # other task
+        self.assertIsNone(g([P, C, dict(A, kind='measurement')]))                     # kind
+        self.assertIsNone(g([P, dict(C, metrics={'cp1_pass': False, 'cp1_unambiguous': False}), A]))  # CP1 must pass
+        self.assertTrue(m.m112.seed_allowed(self._ns(), events=[P, C, A]))
+        self.assertFalse(m.m112.seed_allowed(self._ns(), events=[P, C]))
+        self.assertFalse(m.m112.seed_allowed(self._ns(seed=43032), events=[P, C, A]))  # sealed never
+
+    def test_real_ledger_order(self):
+        """On the committed ledger the gate opens only if an Amendment A event follows T-20261128-392 and cites it."""
+        evs = m.m112._events()
+        ids = [e['event_id'] for e in evs]
+        if 'T-20261128-392' not in ids:
+            self.skipTest('ledger without M119 CP1')
+        amend = [e for e in evs if e.get('kind') == 'experiment_plan'
+                 and str(e.get('intervention', '')).startswith('M119 Amendment A')]
+        self.assertEqual(m.m112.cp2_gate(evs), 'T-20261128-392' if amend else None)
+        for e in amend:
+            self.assertGreater(ids.index(e['event_id']), ids.index('T-20261128-392'))
+
+
 if __name__ == '__main__':
     unittest.main()

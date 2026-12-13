@@ -107,3 +107,19 @@ decisions before death REF 60/73 (0.82) vs ARM 60/75 (0.80) — fork2 overrides 
 the gain is later deaths (no S6 clear; no episode alive at the 30k cap).
 Budget so far: step 0 1,017,670 + smoke 15,719 + checks 148,091 + CP1 2,351,239 = **3,532,719** (≤ 6.5M).
 `cp2-launch` (report): ok, per-job stop 1,280,720, projections 2 × ARM CP1 × 1.05 = 845,920 / 861,519 / 823,320.
+
+## Amendment A (supervisor Cycle 82, brief `claude/taisei-rsi-worker-brief-20261213.md` lane A §1) — CP2 dev, criteria unchanged
+
+Committed as ledger `experiment_plan` "M119 Amendment A" (cites prereg T-20261128-391 and CP1 T-20261128-392) **before
+any M119 dev episode**. Supervisor verdict on CP1: PASS, not unambiguous (S6E 1.134 < 1.15) → G6 rule 3: continue to
+CP2. The pinned `m112.cp2_gate` (rebound mark `AMEND_A_MARK = 'M119 Amendment A'`) opens on a CP1 measurement with
+`cp1_pass` true followed by this event citing it; tested in `test_m119_kinematic_fork.AmendmentA` (order, citation,
+mark, kind, CP1-pass, sealed refused). No driver or criteria change.
+CP2 exactly as preregistered: (1) 3-episode REF identity gate (`cp2-identity`: LATE-107 48600 / 42152 × S5E, S6E, S3N
+through this driver's REF child == the committed M115 CP2 LATE dev files; mismatch → stop, wake the supervisor);
+(2) ARM only on dev 42152–42167 × 3 lineages (S5E 30k, S6E 30k, S3N 20k = 144 eps), per-job stop 1,280,720;
+REF = the committed M115 CP2 LATE dev (S5E 17,462.00 / 11 clears, S6E 18,294.50 / 0, S3N 17,864.02 / 36).
+SUPPORTED iff pooled S5E+S6E 30k ARM/REF ≥ 1.08 AND S3N ≥ 0.97 AND ARM S5E genuine clears ≥ 9 AND all reported clears
+genuine. First S6 capability (separate): ARM S6E genuine clears ≥ 3/48 AND lowest-seed clear replays digest-equal.
+FALSIFIED iff pooled < 1.00. Else INDETERMINATE. Replay the lowest-seed ARM S5E and S3N dev clears (digest-equal).
+Budget: M119 ≤ 6.5M (used 3,532,719), hard stop 7.8M; `cp2-launch` ok (per-job stop 1,280,720).
