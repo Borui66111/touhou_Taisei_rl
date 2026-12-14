@@ -1,0 +1,39 @@
+{
+ "job_id": "m136-cp2-20261214",
+ "entry": "research/rsi/m136_new_rows.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M136 CP2 (prereg T-20261128-435, CP1 T-20261128-439 OPEN_CP2, lane B): per lineage, dev 42152-42167 on the CP1-open rows with the CP1-chosen stack only: S2H (stage 2 Hard, 20k) K1 B89-COMBO, S4H (stage 4 Hard, 20k) K2 M121 ARM, S1H (stage 1 Hard, 20k) K2 M121 ARM; 48 eps per job; per-job hard stop 960,720 (= worst); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp2-48500",
+   "args": [
+    "m136-cp2",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "960720"
+   ]
+  },
+  {
+   "name": "cp2-48600",
+   "args": [
+    "m136-cp2",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "960720"
+   ]
+  },
+  {
+   "name": "cp2-48700",
+   "args": [
+    "m136-cp2",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "960720"
+   ]
+  }
+ ]
+}
