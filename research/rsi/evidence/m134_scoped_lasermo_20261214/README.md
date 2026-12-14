@@ -25,3 +25,33 @@ Stage 5 Easy survival and clears of the M121 ARM stack, with Stage 6 Easy held.
 - Plumbing smoke (outside the sample; computed before the declaration): `smoke/` = M126 CP1 ARM1 (= M121 ARM exactly)
   S5E 48500 / 162005: re-simulated 6,708 decisions, comb shield rows reproduced at every checked decision, v1 == the
   policy's TTI, pass.
+
+## 2. Step-0 result — **H134 FALSIFIED at step 0 (final)**
+
+Run 2026-12-14 00:49–01:52 UTC, local 2 cores, pinned `m134_step0.py` (sha 1166a1d2… = the declaration), one
+episode per process. **48/48 episodes passed every fidelity check, 0 skipped**: pre-alive == native alive at every step;
+v1 == the policy's TTI and the logged comb shield row reproduced by `tti_fork_comb` at every checked decision; every
+M128 k is a fatal decision of its trace (S5E fatal decisions == M128's 67 exactly; S6E 70 == M124's count).
+**944,118 re-simulation decisions** (+ smoke 6,708).
+
+GUARD_S56: 935,223 alive decisions, 8,357 excluded (k − 60 … k of 137 life losses) → **926,866 guard decisions**
+(S5E 367,925; S6E 558,941); a moving laser is present on 118,725 of them (12.8 %).
+
+| member | increment vs comb (all) | S5E | S6E | new vs v1 | coverage k − 5 (35 R1 deaths) |
+|---|---|---|---|---|---|
+| comb | — | — | — | 0.67 % (S5E 0.46, S6E 0.81) | 0.143 |
+| lm_fd1_m0 | **3.63 %** ✘ | 2.57 % | 4.33 % | 4.31 % | 0.800 |
+| lm_fd1_m1 | **3.78 %** ✘ | 2.77 % | 4.45 % | 4.45 % | 0.857 |
+
+- **No member has an increment ≤ 2.5 points → FALSIFIED at step 0 (declared rule; final).** Even restricted to S5E
+  (report only) both members exceed the line.
+- Coverage reproduces M129's committed step-0 values exactly (comb 0.143, fd1_m0 0.800, fd1_m1 0.857), so the
+  perception side is unchanged: FD1 sees 28–30 of the 35 moving-laser killers five decisions ahead.
+- Per lineage coverage (fd1_m1): 48500 0.79, 48600 0.89, 48700 0.92.
+- Reading (brief fallback): **moving-laser hazards are retired for the shield.** On the very stages where they kill,
+  the FD1 laser hazard raises a hit-within-30 alarm on ≈ 3.6 % of alive decisions that comb does not — 5× comb's own
+  S5/S6 alarm cost over v1 (0.67 %). The S5 frontier lever list is now empty of perception fixes.
+
+Files: `step0/selection.json` (all rates, per stage, coverage blocks), `step0/deaths.json`, `step0/child/` (48 per-episode
+records). The driver `m134_scoped_lasermo.py` (+ 11 tests; thin wrapper over pinned m129_laser_motion.py with the stage
+scope) is committed for the record; **it ran no episode** (no checks, no prereg, no CP1/CP2); no 165xxx seed was played.
