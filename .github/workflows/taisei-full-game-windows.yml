@@ -1,0 +1,54 @@
+name: Full Taisei game (Windows)
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/taisei-full-game-windows.yml'
+      - 'my_test/full_game/**'
+
+permissions:
+  contents: read
+
+jobs:
+  full-game-win64:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - run: git config --global core.autocrlf false
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /my_test/full_game/
+            /my_test/sim_rebuild/
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          update: true
+          install: >-
+            git zip unzip
+            mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-meson mingw-w64-ucrt-x86_64-ninja
+            mingw-w64-ucrt-x86_64-pkgconf mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-python
+            mingw-w64-ucrt-x86_64-python-pip mingw-w64-ucrt-x86_64-sdl3 mingw-w64-ucrt-x86_64-freetype
+            mingw-w64-ucrt-x86_64-libwebp mingw-w64-ucrt-x86_64-zstd mingw-w64-ucrt-x86_64-zlib
+            mingw-w64-ucrt-x86_64-libpng mingw-w64-ucrt-x86_64-openssl mingw-w64-ucrt-x86_64-opusfile
+            mingw-w64-ucrt-x86_64-mesa
+      - name: Build full Windows executable
+        shell: msys2 {0}
+        run: |
+          set -eo pipefail
+          for p in cglm libunibreak gettext-tools; do
+            pacman -S --needed --noconfirm "mingw-w64-ucrt-x86_64-$p" || echo "Optional $p unavailable"
+          done
+          python -c "import compression.zstd" 2>/dev/null || python -m pip install --break-system-packages backports.zstd
+          bash my_test/full_game/build_full_windows.sh "$(cygpath -u "$RUNNER_TEMP")/source" "$PWD/out/full-game"
+          test -s out/full-game/taisei.exe
+          test -n "$(find out/full-game -name 00-taisei.zip -print -quit)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: taisei-full-game-win64
+          path: out/
+          if-no-files-found: error
+          retention-days: 30

@@ -1,6 +1,8 @@
 # Taisei RL
 
-**Current Windows HN-107 demo / local worker:** [From checkout to live gameplay](WINDOWS_LIVE_DEMO.md). For the older controller, see [legacy Windows setup](my_test/README_WINDOWS.md).
+**Full Taisei app with HN-107:** [Build and run the normal game](FULL_GAME.md).
+
+**Lightweight Windows HN-107 demo / local worker:** [From checkout to live gameplay](WINDOWS_LIVE_DEMO.md). For the older controller, see [legacy Windows setup](my_test/README_WINDOWS.md).
 
 > **Branch roles:** Use `main` for the Windows demo. Research, experiments, and scheduled jobs remain on `research/rsi-automation-v1`.
 
