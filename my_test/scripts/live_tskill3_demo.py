@@ -70,7 +70,7 @@ def load_tskill3_policy(path):
     return model, obj
 
 
-def play(a):
+def play(a, control=None):
     import numpy as np
     import torch
     from native_rl import obs_tskill3 as t3
@@ -81,7 +81,7 @@ def play(a):
     model, meta = load_tskill3_policy(a.model)
     library = str(pathlib.Path(a.library).resolve())
     if os.name == 'nt':  # let Windows find SDL3.dll and the other DLLs shipped next to libtaisei_sim.dll
-        os.add_dll_directory(str(pathlib.Path(library).parent))
+        dll_scope = os.add_dll_directory(str(pathlib.Path(library).parent))
     # A fresh, empty storage directory per run, as the research runs' temporary storage (no saved config/progress).
     storage = tempfile.mkdtemp(prefix='taisei-live-')
     cfg = EnvConfig(library_path=library, resource_path=a.resource_path, storage_path=storage, stage_id=a.stage,
@@ -93,13 +93,17 @@ def play(a):
         obs, _ = env.reset(seed=a.seed)
         info, nxt = {}, time.perf_counter()
         while True:
-            x = np.concatenate((torch_ppo.skill_features(obs),
-                                np.asarray(t3.tskill3_block(env.prev), dtype=np.float32)))
-            with torch.no_grad():
-                logits, skill_logits, _ = model(torch.as_tensor(x, dtype=torch.float32).unsqueeze(0))
-            logits = apply_movement_mask(logits, [movement_action_mask(obs)])
-            skill_logits = torch_ppo.apply_skill_action_mask(skill_logits, [torch_ppo.skill_action_mask(obs)])
-            move, skill = int(logits.argmax(dim=1).item()), int(skill_logits.argmax(dim=1).item())
+            manual = control.poll() if control is not None else None
+            if manual is None:
+                x = np.concatenate((torch_ppo.skill_features(obs),
+                                    np.asarray(t3.tskill3_block(env.prev), dtype=np.float32)))
+                with torch.no_grad():
+                    logits, skill_logits, _ = model(torch.as_tensor(x, dtype=torch.float32).unsqueeze(0))
+                logits = apply_movement_mask(logits, [movement_action_mask(obs)])
+                skill_logits = torch_ppo.apply_skill_action_mask(skill_logits, [torch_ppo.skill_action_mask(obs)])
+                move, skill = int(logits.argmax(dim=1).item()), int(skill_logits.argmax(dim=1).item())
+            else:
+                move, skill = manual
             obs, _, term, trunc, info = env.step((move, skill))
             steps += 1
             bombs += int(skill == 1)
@@ -120,6 +124,9 @@ def play(a):
            'deaths': deaths, 'cleared': bool(info.get('won')), 'bomb_requests': bombs,
            'digest': str(int(info['digest'])), 'wall_s': round(time.time() - t0, 1),
            'rendered': os.environ.get('TAISEI_SIM_RENDER') == '1'}
+    if control is not None:
+        rep.update(human_frames=control.human_frames, takeovers=control.takeovers,
+                   rl_frames=steps-control.human_frames)
     if a.expect_digest:
         rep['expected_digest'] = a.expect_digest
         rep['digest_equal'] = rep['digest'] == a.expect_digest
@@ -140,10 +147,20 @@ def main(argv=None):
     ap.add_argument('--save-replay', help='write a .tsr replay playable by the matching game build')
     ap.add_argument('--expect-digest', help='committed evaluation digest; reports digest_equal')
     ap.add_argument('--report', help='write the JSON report here too')
+    ap.add_argument('--keyboard-takeover', action='store_true', help='Windows render: tap Tab to switch control')
     a = ap.parse_args(argv)
     if a.seed in SEALED:
         sys.exit('sealed seeds 43000-43099 are reserved for G2 sealed checks')
-    rep = play(a)
+    control = None
+    if a.keyboard_takeover:
+        if os.name != 'nt' or os.environ.get('TAISEI_SIM_RENDER') != '1':
+            ap.error('--keyboard-takeover requires a rendered Windows run')
+        if a.expect_digest:
+            ap.error('Keyboard takeover cannot be combined with --expect-digest')
+        from windows_demo_keys import KeyboardTakeover
+        control = KeyboardTakeover.windows()
+        print('Tap Tab to switch control. Arrows move, Shift focuses, X bombs, C uses Special.', flush=True)
+    rep = play(a, control)
     txt = json.dumps(rep, sort_keys=True)
     print(txt)
     if a.report:
@@ -155,3 +172,4 @@ def main(argv=None):
 
 if __name__ == '__main__':
     sys.exit(main())
+

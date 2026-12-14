@@ -1,6 +1,6 @@
 # Taisei RL: Windows-ready integration + PyTorch PPO (Phase 2)
 
-**Windows user:** START HERE: [README_WINDOWS.md](README_WINDOWS.md).
+**Current Windows HN-107 demo / local worker:** [From checkout to live gameplay](WINDOWS_LIVE_DEMO.md). For the older controller, see [legacy Windows setup](my_test/README_WINDOWS.md).
 
 **Status:** native game NOT built in this assistant environment, so real-game RL training has not occurred. See [EVIDENCE.md](EVIDENCE.md) and [STATE.md](STATE.md).
 
@@ -86,3 +86,4 @@ python scripts/train_sb3.py \
 - Original full game: https://github.com/taisei-project/taisei
 - Upstream headless API: https://github.com/touhourl/taisei-sim/blob/master/src/sim/taisei_sim.h
 - Building: https://github.com/taisei-project/taisei/blob/master/doc/BUILD.rst
+
