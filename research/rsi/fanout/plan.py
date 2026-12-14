@@ -89,6 +89,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m129_laser_motion.py'}                   # m12
 ALLOWED_MODES |= {'m129-cp1', 'm129-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m132_old_rows.py'}                        # m132: M132 frontier S5/S6 stack (M121 ARM) vs the M75-107 BOMB stack on S3E / S2N / S4E, CP1 / CP2 (lane A)
 ALLOWED_MODES |= {'m132-cp1', 'm132-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m133_intercept_layer.py'}                 # m133: M133 lower-band horizontal intercept layer on the M81 S1 Easy stack, CP1 / CP2 (lane A)
+ALLOWED_MODES |= {'m133-cp1', 'm133-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
