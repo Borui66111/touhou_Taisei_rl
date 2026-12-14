@@ -87,3 +87,35 @@ worst, (7.2M − used − reserve) // 3) AND each lineage's projection 2 × (its
 
 - Open-loop replays of the four K2 pipeline episodes digest-equal 4/4 (K1 uses the same `m112.cmd_replay`; the CP2
   replay re-checks the chosen stack).
+
+## Preregistration
+
+**T-20261128-435 @ 4fe15e82** (criteria above, verbatim from the brief). Spec m136-cp1-20261214 @ d84c1b4d.
+
+## CP1 — S2H, S4H, S1H OPEN; S5N FALSIFIED (closed); self-continue to CP2
+
+Fan-out run **49203477006** (cp1-48500 Xeon Platinum 8573C 55.2 min, cp1-48600 Xeon 6975P-C 62.7 min, cp1-48700 AMD
+EPYC 7763 80.1 min); 192/192 rc 0, nothing cut, **2,353,574 decisions**; `collect` → `cp1.json`; `recompute --cp cp1`
+reproduced.
+
+| row | K1 B89-COMBO clears / mean | K2 M121 ARM clears / mean | chosen | chosen clears | verdict |
+|---|---|---|---|---|---|
+| S2H (20k) | **8** / 13,286.71 | 6 / 10,080.29 | **K1** | 8/24 (≥ 1) | **OPEN** |
+| S4H (20k) | 11 / 15,699.21 | 11 / **16,316.83** | **K2** (tie on clears → higher mean) | 11/24 (≥ 1) | **OPEN** |
+| S5N (30k) | 0 / 11,089.92 | 0 / 11,149.00 | K2 (report) | 0 | **FALSIFIED** (0 in both) |
+| S1H (20k) | 23 / 19,646.46 | **24** / 20,000.00 | **K2** | 24/24 (≥ 14) | **OPEN** |
+
+All 83 reported clears genuine; no INDETERMINATE row → **OPEN_CP2** (self-continue). Stack choice fixed here and in the
+CP1 measurement: S2H → K1, S4H → K2, S1H → K2.
+
+Per-lineage genuine val clears (48500 / 48600 / 48700): S2H K1 0 / 6 / 2, K2 1 / 4 / 1; S4H K1 2 / 6 / 3, K2 3 / 6 / 2;
+S1H K1 8 / 8 / 7, K2 8 / 8 / 8; S5N 0 everywhere.
+
+Report only: deaths K1 / K2 S2H 62 / 63, S4H 58 / 59, S5N 73 / 75, S1H 26 / 19; confirmed Bombs rule + learned + both:
+S2H K1 8 + 42 + 0 vs K2 2 + 35 + 0; S4H 16 + 98 + 0 vs 41 + 83 + 0; S5N 38 + 73 + 6 vs 68 + 43 + 10; S1H 22 + 24 + 0 vs
+49 + 23 + 1; override rate S2H 4.2 / 4.9 %, S4H 6.5 / 5.8 %, S5N 6.9 / 10.0 %, S1H 2.2 / 2.9 %. S5N furthest boss phase
+index 6 in both stacks; no S5N episode alive at the 30k cap.
+
+`cp2-launch`: used 2,532,166 (checks 178,592 + CP1 2,353,574); pairs per job = S2H K1 + S4H K2 + S1H K2 (48 dev
+episodes); per-job stop **960,720** (= job worst; 7.2M − used − reserve 60,045 allows more); projections 608,723 /
+710,390 / 651,332 ≤ stop → ok.
