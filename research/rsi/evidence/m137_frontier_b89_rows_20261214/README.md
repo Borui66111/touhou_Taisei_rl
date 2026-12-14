@@ -107,3 +107,29 @@ override rate S1L 3.2 vs 3.9 %, S4N 4.8 vs 4.9 %, S3H 5.8 vs 6.4 %.
 CP2 launch (`cp2-launch`): used 1,967,207 (checks 138,233 + CP1 1,828,974); rows S4N + S3H; per-job worst 640,480 =
 per-job stop; projections 2 × ARM CP1 decisions × 1.05 ≤ 467,301 ✔; used + 3 × 640,480 + reserve 40,030 = 3,928,677 ≤
 6.0M ✔.
+
+## CP2 (dev 42152–42167, ARM only, S4N + S3H) — H137 SUPPORTED (S3H); S4N FALSIFIED
+
+Spec `fanout/jobs/m137-cp2-20261214.json` @ 791d8fa3 (after CP1 T-20261128-440 opened S4N / S3H) → fan-out run
+**49223927140**: cp2-48500 Intel Xeon 6975P-C 77.1 min, cp2-48600 AMD EPYC 7763 86.6 min, cp2-48700 Intel Xeon 6975P-C
+72.1 min. 96/96 rc 0, nothing cut, **1,315,617 decisions**. `collect --cp cp2` (manifests checked) replayed the
+lowest-seed ARM clear of each row in a fresh process: S4N 42152 / 48500 (17,806 steps) and S3H 42153 / 48700 (14,829
+steps), both open-loop **digest-equal** (32,635 replay decisions). `recompute --cp cp2` → reproduced. REF = the committed
+M113 CP2 (S4N) / M117 CP2 (S3H) B89 dev files (manifests intact; recount 39 / 8 = brief).
+
+| row | REF B89 dev clears | ARM dev clears | value ratio | per-lineage ARM clears (48500/48600/48700) | verdict |
+|---|---|---|---|---|---|
+| S4N | 39 | 32 | 0.957 | 13 / 9 / 10 (REF 12 / 15 / 12) | **FALSIFIED** (clears < REF; ratio < 0.98) |
+| S3H | 8 | **12** | **1.115** | 8 / 1 / 3 (REF 2 / 3 / 3) | **SUPPORTED** (≥ 11, ≥ 1.02, all genuine, replay ✔) |
+
+S1L was closed FALSIFIED at CP1. **H137 SUPPORTED** (a row is SUPPORTED): the M121 ARM stack is the better S3 Hard stack
+(12/48 vs 8/48 dev genuine clears, value +11.5 %). B89-COMBO keeps S1L and S4N. All ARM reported clears genuine.
+
+Report (mechanism, pooled REF vs ARM, dev): S4N deaths 76 vs 98, confirmed Bombs rule / learned 19/78 vs 64/94, stock
+empty at death 6 vs 29, override 4.8 vs 4.7 %; S3H deaths 134 vs 128, Bombs 30/171 vs 40/161, stock empty 44 vs 47,
+override 5.7 vs 6.7 %. Limit: 8 of the 12 S3H ARM clears come from lineage 48500.
+
+Side by side with M123 (comb fork inside B89, same dev seeds; report only): S4N M123 32 / M137 32 (REF 39); S3H M123
+11 (ratio 1.105) / M137 12 (ratio 1.115) (REF 8); S1L M123 38 (REF 40) / M137 not run on dev (FALSIFIED at CP1).
+
+**Decisions M137: 3,315,459** (checks 138,233 + CP1 1,828,974 + CP2 1,315,617 + replays 32,635) ≤ 5.0M; 1 of ≤ 2 runs.
