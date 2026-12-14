@@ -119,3 +119,33 @@ index 6 in both stacks; no S5N episode alive at the 30k cap.
 `cp2-launch`: used 2,532,166 (checks 178,592 + CP1 2,353,574); pairs per job = S2H K1 + S4H K2 + S1H K2 (48 dev
 episodes); per-job stop **960,720** (= job worst; 7.2M − used − reserve 60,045 allows more); projections 608,723 /
 710,390 / 651,332 ≤ stop → ok.
+
+CP1 measurement **T-20261128-439 @ 64e44407** (succeeded). Spec m136-cp2-20261214 @ 44b0bfd4.
+
+## CP2 — S2H, S4H, S1H SUPPORTED → H136 SUPPORTED (first capabilities on Stage 2 Hard and Stage 4 Hard)
+
+Fan-out run **49215214174** (cp2-48500 AMD EPYC 9V74 52.7 min, cp2-48600 AMD EPYC 7763 71.0 min). Its cp2-48700 job
+failed in the runner's apt setup (packages.microsoft.com InRelease 403) **before any episode** (0 decisions, no outputs);
+it was relaunched unchanged (same job_id, name, args, per-job stop) by spec `m136-cp2-20261214-relaunch-48700.json` @
+e07159ca → run **49216524594** (cp2-48700 Intel Xeon 6975P-C 50.0 min). 144/144 rc 0, nothing cut, manifests checked,
+**1,814,449 decisions**; `collect --cp cp2` (replays 44,627 decisions) → `cp2.json`; `recompute --cp cp2` reproduced.
+
+| row | stack (from CP1) | genuine dev clears / 48 | per lineage 48500 / 48600 / 48700 | mean value | lowest-seed clear replay | verdict |
+|---|---|---|---|---|---|---|
+| S2H (20k) | K1 B89-COMBO | **21** (≥ 3) | 4 / 12 / 5 | 14,684.65 | 42153 / 48600 digest-equal ✔ | **SUPPORTED — first Stage 2 Hard capability** |
+| S4H (20k) | K2 M121 ARM | **7** (≥ 3) | 2 / 4 / 1 | 12,929.19 | 42152 / 48600 digest-equal ✔ | **SUPPORTED — first Stage 4 Hard capability** |
+| S1H (20k) | K2 M121 ARM | **45** (≥ 29) | 16 / 15 / 14 | 19,398.21 | 42152 / 48500 digest-equal ✔ | **SUPPORTED** (vs best dev today 26/48, learned-only HN-107) |
+| S5N (30k) | — | — | — | — | — | FALSIFIED at CP1 (0 val clears in both stacks) |
+
+All 73 reported dev clears genuine (M97 checks, stage + difficulty every step). **H136 SUPPORTED** (claims per row:
+S2H, S4H, S1H SUPPORTED; S5N FALSIFIED).
+
+Report only: deaths S2H 116, S4H 135, S1H 44; confirmed Bombs rule + learned + both: S2H 8 + 82 + 0, S4H 68 + 161 + 0,
+S1H 91 + 38 + 0; override rate S2H 4.4 %, S4H 5.2 %, S1H 2.9 %; Bomb stock empty at the life loss: S2H 9/116, S4H 55/137,
+S1H 9/44; life losses outside a boss fight S2H 26, S4H 47, S1H 13. Other stack's val numbers: see CP1.
+
+**Decisions M136: 4,391,242** (checks 178,592 + CP1 2,353,574 + CP2 1,814,449 + replays 44,627) ≤ 6.0M budget.
+
+Limits: dev seeds 42152–42167 only; a stack choice per row (model, learned Bomb head and fork differ between K1 and K2),
+not an ablation. The m136 wrapper needs the auditor (LIGHT) before any row counts; a new-row capability is a G2
+milestone candidate (SEALED-4 / G4 video are the supervisor's call; no sealed seed was touched).
