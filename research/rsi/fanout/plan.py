@@ -87,6 +87,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m130_poc_layer.py'}                       # m1
 ALLOWED_MODES |= {'m130-cp1', 'm130-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m129_laser_motion.py'}                   # m129: M129 laser-motion hazards (FD on collision-active lasers) in the combined fork on LATE-107-COMBO, CP1 / CP2 (lane B)
 ALLOWED_MODES |= {'m129-cp1', 'm129-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m132_old_rows.py'}                        # m132: M132 frontier S5/S6 stack (M121 ARM) vs the M75-107 BOMB stack on S3E / S2N / S4E, CP1 / CP2 (lane A)
+ALLOWED_MODES |= {'m132-cp1', 'm132-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
