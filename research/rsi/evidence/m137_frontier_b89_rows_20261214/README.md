@@ -81,3 +81,29 @@ side by side.
 961,000 (48 eps worst 960,720). CP2 launched only if used + 3 × per-job stop + replay reserve (one worst episode per
 open row) ≤ 6.0M, per-job stop = min(job worst, (6.0M − used − reserve) // 3), and each lineage's projection 2 × (its
 ARM CP1 decisions on the open rows) × 1.05 ≤ the per-job stop.
+
+## CP1 (val, both arms) — OPEN_CP2 (S4N, S3H open; S1L FALSIFIED)
+
+Spec `fanout/jobs/m137-cp1-20261214.json` @ 07787835 → fan-out run **49213551313**: cp1-48500 AMD EPYC 9V74 62.8 min,
+cp1-48600 AMD EPYC 9V74 63.0 min, cp1-48700 AMD EPYC 9V45 55.0 min. 144/144 rc 0, nothing cut, **1,828,974
+decisions**. `collect --cp cp1` (runner manifests checked) → `cp1.json`; `recompute --cp cp1` → reproduced.
+
+| row | REF B89 mean | ARM mean | ratio | REF clears | ARM clears | verdict |
+|---|---|---|---|---|---|---|
+| S1L | 19,130.96 | 17,646.83 | 0.922 | 22 | 19 | **FALSIFIED** (row) |
+| S4N | 16,970.00 | 18,804.54 | 1.108 | 13 | 19 | **OPEN** |
+| S3H | 8,332.62 | 10,642.00 | 1.277 | 0 | 2 | **OPEN** |
+
+All 75 reported clears genuine → self-continue to CP2 on S4N and S3H (ARM dev only).
+
+Per lineage (48500 / 48600 / 48700), clears REF vs ARM: S1L 7/8/7 vs 6/6/7; S4N 4/5/4 vs 6/6/7; S3H 0/0/0 vs 2/0/0.
+Mean value REF vs ARM: S1L 18,754/20,000/18,639 vs 17,276/17,704/17,960; S4N 15,191/18,189/17,530 vs
+18,629/18,761/19,023; S3H 7,139/8,813/9,045 vs 11,547/9,802/10,577.
+
+Report (mechanism, pooled REF vs ARM): deaths S1L 28 vs 35, S4N 49 vs 40, S3H 72 vs 70; confirmed Bombs rule / learned
+S1L 25/37 vs 39/38, S4N 9/40 vs 29/41, S3H 7/69 vs 19/89; stock empty at death S1L 4 vs 7, S4N 6 vs 13, S3H 16 vs 27;
+override rate S1L 3.2 vs 3.9 %, S4N 4.8 vs 4.9 %, S3H 5.8 vs 6.4 %.
+
+CP2 launch (`cp2-launch`): used 1,967,207 (checks 138,233 + CP1 1,828,974); rows S4N + S3H; per-job worst 640,480 =
+per-job stop; projections 2 × ARM CP1 decisions × 1.05 ≤ 467,301 ✔; used + 3 × 640,480 + reserve 40,030 = 3,928,677 ≤
+6.0M ✔.
