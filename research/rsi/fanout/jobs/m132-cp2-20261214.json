@@ -1,0 +1,39 @@
+{
+ "job_id": "m132-cp2-20261214",
+ "entry": "research/rsi/m132_old_rows.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M132 CP2 (prereg T-20261128-426; CP1 T-20261128-432 opened S3E / S2N / S4E): per lineage, dev 42152-42167: ARM (M121 stack) on S3E, S2N, S4E + REF (M75-107 BOMB) on S3E only (S2N / S4E REF = committed M107 / M103 CP2); 64 eps per job; per-job hard stop 1,197,256 (cp2-launch)",
+ "matrix": [
+  {
+   "name": "cp2-48500",
+   "args": [
+    "m132-cp2",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1197256"
+   ]
+  },
+  {
+   "name": "cp2-48600",
+   "args": [
+    "m132-cp2",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1197256"
+   ]
+  },
+  {
+   "name": "cp2-48700",
+   "args": [
+    "m132-cp2",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1197256"
+   ]
+  }
+ ]
+}
