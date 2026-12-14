@@ -65,3 +65,28 @@ Budget ≤ 5.0M decisions, hard stop 6.0M; checks ≤ 350,000; CP1 3 jobs × 961
   and comb sync checks (every 10th decision) OK. Pooled confirmed Bombs: 1, requested by the rule and the learned head
   at the same decision (`both`) — the only Bomb in the three pipelines (disclosed).
 - Open-loop replays of the three pipeline episodes digest-equal 3/3.
+
+## Preregistration
+
+**T-20261128-426 @ 3cd916e1** (criteria above, verbatim from the brief). Spec m132-cp1-20261214 @ f2bfd85d.
+
+## CP1 — all three stages OPEN (self-continue to CP2)
+
+Fan-out run **49182447883** (cp1-48500 AMD EPYC 9V74 57.0 min, cp1-48600 Xeon 6975P-C 49.3 min, cp1-48700 EPYC 7763
+72.2 min); 144/144 rc 0, nothing cut, **2,204,709 decisions**; `collect` → `cp1.json`; `recompute --cp cp1` reproduced.
+
+| stage | REF mean (M75-107 BOMB) | ARM mean (M121 stack) | ratio | genuine clears REF / ARM | verdict |
+|---|---|---|---|---|---|
+| S3E | 17,372.79 | 19,707.21 | **1.134** | 16 / **23** | OPEN |
+| S2N | 18,190.21 | 19,492.04 | **1.072** | 19 / **23** | OPEN |
+| S4E | 18,589.21 | 19,681.92 | **1.059** | 18 / **23** | OPEN |
+
+All reported clears genuine. Per lineage ARM clears 7 / 8 / 8 (S3E), 8 / 7 / 8 (S2N), 7 / 8 / 8 (S4E); every lineage
+and stage ≥ REF.
+
+Report only: deaths REF / ARM S3E 47 / 13, S2N 29 / 24, S4E 41 / 26; confirmed Bombs REF rule 25 / 4 / 7 vs ARM
+rule + learned + both 16 + 48 + 3 / 3 + 17 / 5 + 34; override rate REF 3.8 / 2.7 / 3.1 % vs ARM 3.8 / 2.9 / 2.9 %.
+
+`cp2-launch`: used 2,348,187 (checks 143,478 + CP1 2,204,709); pairs per job = S3E REF + S3E / S2N / S4E ARM (64 dev
+episodes); per-job stop **1,197,256** (worst 1,280,960; 6.0M − used − reserve 60,045, ÷ 3); projections 1,052,476 /
+1,054,234 / 1,011,946 ≤ stop → ok.
