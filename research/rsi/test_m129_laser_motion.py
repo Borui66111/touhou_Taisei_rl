@@ -132,6 +132,11 @@ class Wiring(unittest.TestCase):
             self.assertEqual(m.who_of_arm(v[0]), m.ALD if k.startswith('ald') else m.A1)
         self.assertIn('m121-cp2-20261213', str(m.ref_dev_prefix('s5e', 48600, 42152)))
 
+    @unittest.skipUnless(HAVE_TORCH, 'numpy needed (tti_fork_lasermo import)')
+    def test_members_match_module(self):
+        import tti_fork_lasermo as lm
+        self.assertEqual(m.MEMBERS, lm.MEMBERS)
+
     def test_selected_member(self):
         with tempfile.TemporaryDirectory() as d:
             f = pathlib.Path(d) / 's.json'

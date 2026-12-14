@@ -109,7 +109,6 @@ def check_pins():
 
 check_pins()
 import m121_combined_fork as m121  # noqa: E402  (pinned; binds M112 for M121 at import -- rebound below by `bind`)
-import tti_fork_lasermo as lm  # noqa: E402  (M129 step 0 module, pinned above)
 
 m115, m112 = m121.m115, m121.m112
 m98, m104 = m112.m98, m112.m104
@@ -180,13 +179,16 @@ CAPABILITY_MIN = 3
 OVERRIDE_NOTE = Fraction(15, 100)
 
 
+MEMBERS = (('fd1', 0.0), ('fd1', 1.0), ('fd2', 0.0), ('fd2', 1.0))     # = tti_fork_lasermo.MEMBERS (tested)
+
+
 def selected_member(path=None):
     """(mode, margin) of the step-0 selection (fail closed unless verdict PASS)."""
     j = json.loads(pathlib.Path(path or SELECTION).read_text())
     if j.get('verdict') != 'PASS' or not j.get('selected_member'):
         raise SystemExit('M129: no passing step-0 selection (fail closed)')
     mode, margin = j['selected_member']
-    if (mode, float(margin)) not in lm.MEMBERS:
+    if (mode, float(margin)) not in MEMBERS:
         raise SystemExit('M129: selected member not in the declared family')
     return mode, float(margin)
 
@@ -390,6 +392,7 @@ def install_lasermo(prefix, mode, margin, enabled=True):
     the laser-motion frames are computed and recorded but forced to 0, so the combined frames ARE comb's."""
     import numpy as np
     import tti_fork_comb as fc
+    import tti_fork_lasermo as lm
     from native_rl import torch_ppo
     if getattr(fc.first_hit, '_m129', False):
         raise RuntimeError('lasermo: already installed (fail closed)')
