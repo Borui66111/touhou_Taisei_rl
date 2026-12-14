@@ -93,6 +93,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m132_old_rows.py'}                        # m1
 ALLOWED_MODES |= {'m132-cp1', 'm132-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m133_intercept_layer.py'}                 # m133: M133 lower-band horizontal intercept layer on the M81 S1 Easy stack, CP1 / CP2 (lane A)
 ALLOWED_MODES |= {'m133-cp1', 'm133-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m136_new_rows.py'}                        # m136: M136 first capabilities on never-evaluated rows S2H / S4H / S5N + S1H dev row, K1 B89-COMBO vs K2 M121 ARM, CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m136-cp1', 'm136-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
