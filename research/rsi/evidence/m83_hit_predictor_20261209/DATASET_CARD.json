@@ -1,0 +1,317 @@
+{
+ "dataset": "M83 hit-predictor states (E28r children, Stage 3 Easy 10k)",
+ "decisions": {
+  "labels_incl_fidelity": 3563851,
+  "rollouts": 298161
+ },
+ "features": "612-float policy input (torch_ppo.skill_features with TSKILL3 v1), float32 bytes (base64) per state",
+ "fidelity": {
+  "matches": 20,
+  "rows": [
+   {
+    "action": 8,
+    "k": 769,
+    "match": true,
+    "rc": 0,
+    "seed": 116007
+   },
+   {
+    "action": 4,
+    "k": 902,
+    "match": true,
+    "rc": 0,
+    "seed": 116007
+   },
+   {
+    "action": 8,
+    "k": 3400,
+    "match": true,
+    "rc": 0,
+    "seed": 116007
+   },
+   {
+    "action": 6,
+    "k": 4970,
+    "match": true,
+    "rc": 0,
+    "seed": 116004
+   },
+   {
+    "action": 4,
+    "k": 4326,
+    "match": true,
+    "rc": 0,
+    "seed": 117003
+   },
+   {
+    "action": 4,
+    "k": 7737,
+    "match": true,
+    "rc": 0,
+    "seed": 117002
+   },
+   {
+    "action": 0,
+    "k": 26,
+    "match": true,
+    "rc": 0,
+    "seed": 116010
+   },
+   {
+    "action": 4,
+    "k": 1813,
+    "match": true,
+    "rc": 0,
+    "seed": 116014
+   },
+   {
+    "action": 4,
+    "k": 2090,
+    "match": true,
+    "rc": 0,
+    "seed": 116010
+   },
+   {
+    "action": 4,
+    "k": 3217,
+    "match": true,
+    "rc": 0,
+    "seed": 116012
+   },
+   {
+    "action": 0,
+    "k": 3671,
+    "match": true,
+    "rc": 0,
+    "seed": 116017
+   },
+   {
+    "action": 3,
+    "k": 5897,
+    "match": true,
+    "rc": 0,
+    "seed": 117006
+   },
+   {
+    "action": 4,
+    "k": 8589,
+    "match": true,
+    "rc": 0,
+    "seed": 116017
+   },
+   {
+    "action": 1,
+    "k": 8776,
+    "match": true,
+    "rc": 0,
+    "seed": 117005
+   },
+   {
+    "action": 4,
+    "k": 950,
+    "match": true,
+    "rc": 0,
+    "seed": 116028
+   },
+   {
+    "action": 5,
+    "k": 1199,
+    "match": true,
+    "rc": 0,
+    "seed": 116025
+   },
+   {
+    "action": 8,
+    "k": 523,
+    "match": true,
+    "rc": 0,
+    "seed": 116029
+   },
+   {
+    "action": 8,
+    "k": 521,
+    "match": true,
+    "rc": 0,
+    "seed": 117009
+   },
+   {
+    "action": 6,
+    "k": 3263,
+    "match": true,
+    "rc": 0,
+    "seed": 116028
+   },
+   {
+    "action": 4,
+    "k": 5308,
+    "match": true,
+    "rc": 0,
+    "seed": 116021
+   }
+  ],
+  "states": 20
+ },
+ "game_seeds": {
+  "dev_eval_used": [],
+  "held_out": [
+   117000,
+   117001,
+   117002,
+   117003,
+   117004,
+   117005,
+   117006,
+   117007,
+   117008,
+   117009,
+   117010,
+   117011
+  ],
+  "sealed_used": [],
+  "train": [
+   116000,
+   116001,
+   116002,
+   116003,
+   116004,
+   116005,
+   116006,
+   116007,
+   116008,
+   116009,
+   116010,
+   116011,
+   116012,
+   116013,
+   116014,
+   116015,
+   116016,
+   116017,
+   116018,
+   116019,
+   116020,
+   116021,
+   116022,
+   116023,
+   116024,
+   116025,
+   116026,
+   116027,
+   116028,
+   116029
+  ]
+ },
+ "known_defects": [
+  "Hold-60 ground truth: the action is held for the whole horizon (no reaction); \"safe\" means safe under holding.",
+  "Selection over-represents hazard states (half of the sample by design).",
+  "Rollouts include the policy forward on runner CPUs (per-vendor numerics); labels re-simulate the committed actions.",
+  "The \"M54 fatal class\" is reported via the per-state laser-proximity proxy."
+ ],
+ "label": "per action first-hit frame under hold-60 (M77 hold_continuation via oracle_lookahead.fork_lookahead, alive_drop); target hit within 30",
+ "pools": {
+  "held": {
+   "eligible": 94126,
+   "hazard": 80797
+  },
+  "train": {
+   "eligible": 183092,
+   "hazard": 155083
+  }
+ },
+ "runners": {
+  "e28r_s3ppo_of_48500": {
+   "labels_cpu": "AMD EPYC 9V74 80-Core Processor",
+   "labels_run": "48312764149",
+   "rollouts_cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "rollouts_run": "48308816840"
+  },
+  "e28r_s3ppo_of_48600": {
+   "labels_cpu": "Intel(R) Xeon(R) 6975P-C",
+   "labels_run": "48312764149",
+   "rollouts_cpu": "AMD EPYC 9V45 96-Core Processor",
+   "rollouts_run": "48308816840"
+  },
+  "e28r_s3ppo_of_48700": {
+   "labels_cpu": "Intel(R) Xeon(R) 6975P-C",
+   "labels_run": "48312764149",
+   "rollouts_cpu": "AMD EPYC 7763 64-Core Processor",
+   "rollouts_run": "48308816840"
+  }
+ },
+ "sampling": "default_rng(8300): 1,500 train hazard + 1,500 train uniform + 300 held hazard + 300 held uniform (eligible = alive, not invulnerable, k > 0)",
+ "splits": {
+  "held": {
+   "hazard_sampled": 300,
+   "laser_proximate_states": 62,
+   "pairs": 10800,
+   "per_action_hit30": [
+    23,
+    246,
+    24,
+    135,
+    186,
+    216,
+    267,
+    103,
+    146,
+    23,
+    91,
+    22,
+    96,
+    123,
+    115,
+    144,
+    69,
+    87
+   ],
+   "states": 600,
+   "states_with_any_hit30": 485,
+   "true_hit30_pairs": 2116,
+   "true_hit60_pairs": 3488,
+   "v1_hit30_pairs": 2081,
+   "v1_vs_true": {
+    "false_alarms": 399,
+    "misses": 434,
+    "tn": 8285,
+    "tp": 1682
+   }
+  },
+  "train": {
+   "hazard_sampled": 1500,
+   "laser_proximate_states": 209,
+   "pairs": 54000,
+   "per_action_hit30": [
+    107,
+    1194,
+    165,
+    647,
+    921,
+    1044,
+    1307,
+    545,
+    816,
+    107,
+    488,
+    149,
+    384,
+    583,
+    532,
+    721,
+    231,
+    444
+   ],
+   "states": 3000,
+   "states_with_any_hit30": 2426,
+   "true_hit30_pairs": 10385,
+   "true_hit60_pairs": 17495,
+   "v1_hit30_pairs": 10236,
+   "v1_vs_true": {
+    "false_alarms": 1860,
+    "misses": 2009,
+    "tn": 41755,
+    "tp": 8376
+   }
+  }
+ },
+ "task": "M83"
+}

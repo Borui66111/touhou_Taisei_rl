@@ -1,0 +1,5 @@
+{"job_id": "m87-cp1b-20261210", "entry": "research/rsi/m87_shield_distill.py", "timeout_minutes": 330, "label_procs": 1,
+ "note": "M87 CP1 attempt 2 (attempt 1 infra fix widen_request_block) (preregistration in the ledger): per lineage both arms (CONTROL, ARM = shielded rollouts + shield labels on overrides) indices 48-71 from M75's committed index-47 checkpoints (window 40-47 replayed, digest-checked), then val (policy only) 119200-119207 / 119300-119307 / 119400-119403; same CPU for both arms (recorded); per-job hard stop 2,050,000",
+ "matrix": [{"name": "cp1-48500", "args": ["m87-cp1", "--parent", "48500"]},
+            {"name": "cp1-48600", "args": ["m87-cp1", "--parent", "48600"]},
+            {"name": "cp1-48700", "args": ["m87-cp1", "--parent", "48700"]}]}

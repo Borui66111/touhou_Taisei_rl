@@ -1,0 +1,66 @@
+{
+ "addendum": {
+  "h25_verdict": "SUPPORTED",
+  "m19_card_sha256": "d07353a6385dbb6f0a120652957bc93f6a89fac085b106255f02901c6a08d28f",
+  "note": "M19 committed evidence is not edited; this addendum quantifies its continuation caveat.",
+  "preregistration": "T-20261128-110",
+  "written_by": "M25"
+ },
+ "episodes": 4,
+ "file": "oracle_labels_h120.jsonl.gz",
+ "game_seeds": {
+  "dev_eval_used": [],
+  "sealed_used": [],
+  "train": [
+   47000,
+   47001,
+   47002,
+   47003
+  ]
+ },
+ "known_defects": [
+  "Stratified sample (100 pre-hit + 100 uniform): rates are not population rates.",
+  "Oracle continuation follows the E2 teacher after the 8-frame hold, so \"safe\" means safe under the teacher continuation, not under an optimal continuation; it under-counts safe actions.",
+  "Horizon 120 frames: deaths later than 120 frames are not seen.",
+  "\"Teacher oracle-fatal\" means the teacher's action held for K_HOLD = 8 frames, then the teacher policy, not the teacher's own per-frame policy; a fatal label may die after the hold (QA-4). See qa4_hold_split and k0_teacher_policy_reference in M19 result.json.",
+  "A continuation that ends before H without a hit (stage end) counts as not alive (see horizon_sensitivity.outcomes_ended_without_hit_h120).",
+  "Minimum bullet distance is a centre distance over the 64 observed projectiles, not a hitbox clearance.",
+  "M25: a second continuation (E13 ORACLE-48500 student) witnesses as safe 275 of the 658 teacher-continuation-fatal outcomes on danger states (share 0.41793313069908816); M19 \"fatal\" therefore partly reflects the teacher continuation."
+ ],
+ "name": "m19_oracle_audit_labels_h120",
+ "oracle_action_histogram": [
+  76,
+  4,
+  0,
+  3,
+  5,
+  1,
+  0,
+  0,
+  0,
+  0,
+  1,
+  9,
+  26,
+  26,
+  17,
+  8,
+  9,
+  15
+ ],
+ "oracle_fatal_label_rate_oracle": 0.0,
+ "oracle_fatal_label_rate_teacher": 0.18,
+ "oracle_fatal_sample_size": 200,
+ "oracle_stay_share": 0.38,
+ "share_within_120_frames_before_death_of_labelling_policy": 0.545,
+ "source_checkpoint_sha256": "bdd4270578e97a2a2317169517b10423e20d936ac0931dcad13aee1d88e53ee9",
+ "source_policy": "E8 child-48600 (state distribution; M16 pass-1 rollouts replayed); labels: simulator lookahead oracle (K=8 hold + E2 teacher to H=120; also K=0 teacher-policy reference); teacher = risk_aware_teacher E2",
+ "state_source": "research/rsi/evidence/m16_oracle_hitfix_20261129",
+ "states": 200,
+ "strata": {
+  "pre_hit": 100,
+  "uniform": 100
+ },
+ "task": "M19",
+ "teacher_near_tie_share_top2_margin_lt_1": 0.64
+}

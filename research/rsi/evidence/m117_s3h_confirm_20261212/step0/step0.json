@@ -1,0 +1,182 @@
+{
+ "bombs_confirmed_both_sources": true,
+ "decisions": 37778,
+ "identity": {
+  "s3h": {
+   "bombs": 7,
+   "cleared": true,
+   "digest": 2618210907280126237,
+   "equal": {
+    "bomb_record": true,
+    "cap": true,
+    "decisions": true,
+    "learned_record": true,
+    "m97obs_record": true,
+    "model_sha256": true,
+    "report": true,
+    "shield": true,
+    "stage_record": true,
+    "trace": true,
+    "value20": true
+   },
+   "frames": 15888,
+   "pass": true,
+   "ref": "fanout/results/m116-cp1-20261212/cp1-48600/cp1/s3h/m106_bomb_of_48600/bomb/142102"
+  }
+ },
+ "learned_bombs_confirmed": 4,
+ "m112_sha256": "4f580ac7a5ccdc1da50b246ae9357ec3b7bbaa364559a56e326c7ad76e0505a9",
+ "m113_sha256": "11552eb28471b4231f5ba1f295e649251b9ae0eb2179c98e9ae9b55d26d2906e",
+ "m115_sha256": "6ac5d535944b2bdec41a9f130e66684beb6c16e58b4d39251d526ac2fd3cd20f",
+ "m116_sha256": "0dbce5be9d1f2c4442d939f099e4b3ef5da53a017cf6b48985c3579f2b176a7f",
+ "math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "models": {
+  "m106_bomb_of_48500": {
+   "committed": "a64701f3b7aafb3be3b2c80afb3f7da273f214cf77fbc013d0e5b02f1240e08d",
+   "path": "fanout/results/m106-cp1-20261211/cp1-48500/m106_bomb_of_48500/cp2_model_phase89.pt",
+   "sha256": "a64701f3b7aafb3be3b2c80afb3f7da273f214cf77fbc013d0e5b02f1240e08d"
+  },
+  "m106_bomb_of_48600": {
+   "committed": "49891ff2a5fede53699e4c7460ffffd5b6ef0eb2b917c29a266a03ae5b9f148a",
+   "path": "fanout/results/m106-cp1-20261211/cp1-48600/m106_bomb_of_48600/cp2_model_phase89.pt",
+   "sha256": "49891ff2a5fede53699e4c7460ffffd5b6ef0eb2b917c29a266a03ae5b9f148a"
+  },
+  "m106_bomb_of_48700": {
+   "committed": "e1cdcdd751df0e25222c671242b9d62e034dd65207f9fcb1448b1536946f6ad3",
+   "path": "fanout/results/m106-cp1-20261211/cp1-48700/m106_bomb_of_48700/cp2_model_phase89.pt",
+   "sha256": "e1cdcdd751df0e25222c671242b9d62e034dd65207f9fcb1448b1536946f6ad3"
+  },
+  "m111_late_of_48500": {
+   "committed": "4672d401da24900f560e380c3ed217a8ae9b18dce06329b071ae3fc9d4e9c65f",
+   "path": "fanout/results/m111-cp1-20261212/cp1-48500/m111_late_of_48500/cp2_model_phase107.pt",
+   "sha256": "4672d401da24900f560e380c3ed217a8ae9b18dce06329b071ae3fc9d4e9c65f"
+  },
+  "m111_late_of_48600": {
+   "committed": "8995cd246ec3429c68a5a1c570a76c2e78f79ca4a00d4d45b9b9c879807d472a",
+   "path": "fanout/results/m111-cp1-20261212/cp1-48600/m111_late_of_48600/cp2_model_phase107.pt",
+   "sha256": "8995cd246ec3429c68a5a1c570a76c2e78f79ca4a00d4d45b9b9c879807d472a"
+  },
+  "m111_late_of_48700": {
+   "committed": "c3298e4a6ad21c7211be3ee3ab946e032c1c386ee414a71b2db5495b7896ca13",
+   "path": "fanout/results/m111-cp1-20261212/cp1-48700/m111_late_of_48700/cp2_model_phase107.pt",
+   "sha256": "c3298e4a6ad21c7211be3ee3ab946e032c1c386ee414a71b2db5495b7896ca13"
+  }
+ },
+ "models_ok": true,
+ "pass": true,
+ "pipeline": {
+  "s3h/late/143990": {
+   "bombs_by_source": {
+    "both": {
+     "confirmed": 1,
+     "dead_state": 0,
+     "steps": 1
+    },
+    "learned": {
+     "confirmed": 3,
+     "dead_state": 0,
+     "steps": 3
+    },
+    "rule": {
+     "confirmed": 0,
+     "dead_state": 0,
+     "steps": 0
+    }
+   },
+   "bombs_used": 4,
+   "cap": 20000,
+   "clear_flags_present": true,
+   "cleared": false,
+   "deaths": 3,
+   "difficulty": 3,
+   "difficulty_values": [
+    3
+   ],
+   "final_difficulty_stage_ok": true,
+   "frames": 10945,
+   "genuine": null,
+   "group": "s3h",
+   "learned": {
+    "both": [
+     9463
+    ],
+    "decisions": 10945,
+    "learned_bomb_decisions": [
+     1321,
+     3431,
+     4460,
+     9463
+    ],
+    "learned_only_injected": [
+     1321,
+     3431,
+     4460
+    ],
+    "learned_special_decisions": [],
+    "mask_version": "taisei_skill_mask_v2_respawn",
+    "trace_checked": 10945
+   },
+   "learned_ok": true,
+   "m97obs_final": {
+    "continues_used": 0,
+    "difficulty": 3,
+    "episode_status": 3,
+    "game_over": 1,
+    "practice_mode": 0,
+    "stage_clear": 0,
+    "stage_id": 3
+   },
+   "rule_requests": 1,
+   "seed": 143990,
+   "stage": {
+    "at_reset": 3,
+    "configured_stage": 3,
+    "snapshots": 10946,
+    "values": [
+     3
+    ]
+   },
+   "stage_ok": true,
+   "who": "late"
+  }
+ },
+ "replay": {
+  "s3h/late/143990": {
+   "bomb_steps": [
+    1321,
+    3431,
+    4460,
+    9463
+   ],
+   "bombs_used": 4,
+   "deaths": 3,
+   "digest_equal": true,
+   "frames": 10945,
+   "pass": true,
+   "steps": 10945,
+   "won": false
+  }
+ },
+ "rule_bombs_confirmed": 1,
+ "seed_scan": {
+  "block": [
+   143000,
+   143999
+  ],
+  "block_value_hits": [],
+  "files_scanned": 56497,
+  "free": true,
+  "in_lane_b": true,
+  "ledger_seed_key_hits": [],
+  "ledger_text_hits": [],
+  "ledger_text_hits_classified_non_seed": [],
+  "n_block_value_hits": 0,
+  "reservation_mentions_next_action": [],
+  "seed_integers_scanned": 64275,
+  "used_overlaps": []
+ }
+}

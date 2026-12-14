@@ -1,0 +1,505 @@
+{
+  "all_t66_match": true,
+  "arms": {
+    "e2_risk_teacher": {
+      "audit_v2": {
+        "bounds_px": {
+          "bottom": 544.0,
+          "left": 16.0,
+          "right": 464.0,
+          "top": 16.0
+        },
+        "classification": "read_only_native_trace_diagnostic_not_gameplay_improvement",
+        "edge_margin_px": 12.0,
+        "first_vulnerable_death_action_index_by_seed": {
+          "42152": 1995
+        },
+        "game_seeds": [
+          42152
+        ],
+        "limits": [
+          "Boundary collision box must be checked in pinned native C source.",
+          "Linear projectile closest approach is a proxy, not verified collision risk.",
+          "Fatal decisions count toward pre-vulnerable death attribution and fatal_* boundary/outward counts (pre position + command), but not post-displacement/pinned metrics because death/respawn may teleport the player.",
+          "Missing invulnerability is counted as unknown_vulnerability_* and excluded from vulnerable denominators; traces written before trace-writer v2 encoded unknown as False and cannot be distinguished.",
+          "Laser proxy uses only the nearest sampled laser point (point_samples), not segment geometry; deaths with lasers active but unmeasured are counted separately. Damage source (bullet vs laser) is still not observed.",
+          "Death attribution uses the alive->not-alive hit transition (the deaths counter increments after the 12-frame deathbomb window, when the player is already not alive); a hit cancelled by a deathbomb is still counted as a fatal decision.",
+          "Per-seed trace continuity and real native game/library provenance need independent validation.",
+          "Logit/command or motion diversity alone is not a genuine dodge.",
+          "No replay/video or learned-model promotion is established by this audit."
+        ],
+        "metrics": {
+          "boundary_steps": 10,
+          "death_increments": 3,
+          "distinct_movement_actions": 14,
+          "eligible_vulnerable_steps": 2882,
+          "fatal_boundary_decisions": 1,
+          "fatal_outward_command_decisions": 0,
+          "fatal_outward_command_under_threat_decisions": 0,
+          "fraction_fatal_decisions_command_outward": 0.0,
+          "fraction_pre_vulnerable_decisions_with_death_increment": 0.0010398613518197574,
+          "fraction_threat_proxy_steps_command_outward": 0.0,
+          "fraction_vulnerable_steps_command_outward": 0.0,
+          "fraction_vulnerable_steps_near_boundary": 0.0034698126301179735,
+          "fraction_vulnerable_steps_pinned": 0.0,
+          "hit_transitions": 3,
+          "linear_threat_steps": 101,
+          "max_identical_movement_action_streak": 353,
+          "max_outward_wall_streak": 0,
+          "max_wall_pinned_streak": 0,
+          "outward_command_steps": 0,
+          "outward_command_under_threat_steps": 0,
+          "pinned_commands": 0,
+          "pre_vulnerable_death_transitions": 3,
+          "pre_vulnerable_death_transitions_lasers_unmeasured": 0,
+          "pre_vulnerable_death_transitions_no_threat_proxy": 0,
+          "pre_vulnerable_decisions": 2885,
+          "pre_vulnerable_laser_proxy_death_transitions": 0,
+          "pre_vulnerable_laser_proxy_steps": 0,
+          "pre_vulnerable_lasers_unmeasured_steps": 0,
+          "pre_vulnerable_projectile_proxy_death_transitions": 3,
+          "pre_vulnerable_projectile_proxy_steps": 104,
+          "skill_requested": 0,
+          "total_steps": 3384,
+          "unknown_vulnerability_death_transitions": 0,
+          "unknown_vulnerability_decisions": 0
+        },
+        "min_projected_progress_px": 0.25,
+        "schema": "taisei_survival_dodge_wall_audit_v2",
+        "scope": "one-frame, no-skill, actual native evaluation traces"
+      },
+      "bombs_used": 0,
+      "checkpoint": null,
+      "clears": 0,
+      "decisions": 3384,
+      "mean_alive_frames": 3184.0,
+      "mean_boss_damage": 2251.505859375,
+      "mean_deaths": 3.0,
+      "median_alive_frames": 3184,
+      "per_seed_alive_frames": [
+        3184
+      ],
+      "per_seed_deaths": [
+        3
+      ],
+      "per_seed_digest": [
+        11884552320538580514
+      ],
+      "per_seed_frames": [
+        3384
+      ],
+      "seeds": [
+        42152
+      ],
+      "t66_comparison": {
+        "all_match": true,
+        "per_seed": [
+          {
+            "match": true,
+            "rerun": 3184,
+            "seed": 42152,
+            "t66": 3184
+          }
+        ]
+      },
+      "timeouts_10k_not_clears": 0
+    },
+    "e7_dagger_seed48700": {
+      "audit_v2": {
+        "bounds_px": {
+          "bottom": 544.0,
+          "left": 16.0,
+          "right": 464.0,
+          "top": 16.0
+        },
+        "classification": "read_only_native_trace_diagnostic_not_gameplay_improvement",
+        "edge_margin_px": 12.0,
+        "first_vulnerable_death_action_index_by_seed": {
+          "42152": 3662,
+          "42153": 1660
+        },
+        "game_seeds": [
+          42152,
+          42153
+        ],
+        "limits": [
+          "Boundary collision box must be checked in pinned native C source.",
+          "Linear projectile closest approach is a proxy, not verified collision risk.",
+          "Fatal decisions count toward pre-vulnerable death attribution and fatal_* boundary/outward counts (pre position + command), but not post-displacement/pinned metrics because death/respawn may teleport the player.",
+          "Missing invulnerability is counted as unknown_vulnerability_* and excluded from vulnerable denominators; traces written before trace-writer v2 encoded unknown as False and cannot be distinguished.",
+          "Laser proxy uses only the nearest sampled laser point (point_samples), not segment geometry; deaths with lasers active but unmeasured are counted separately. Damage source (bullet vs laser) is still not observed.",
+          "Death attribution uses the alive->not-alive hit transition (the deaths counter increments after the 12-frame deathbomb window, when the player is already not alive); a hit cancelled by a deathbomb is still counted as a fatal decision.",
+          "Per-seed trace continuity and real native game/library provenance need independent validation.",
+          "Logit/command or motion diversity alone is not a genuine dodge.",
+          "No replay/video or learned-model promotion is established by this audit."
+        ],
+        "metrics": {
+          "boundary_steps": 59,
+          "death_increments": 6,
+          "distinct_movement_actions": 14,
+          "eligible_vulnerable_steps": 6228,
+          "fatal_boundary_decisions": 1,
+          "fatal_outward_command_decisions": 0,
+          "fatal_outward_command_under_threat_decisions": 0,
+          "fraction_fatal_decisions_command_outward": 0.0,
+          "fraction_pre_vulnerable_decisions_with_death_increment": 0.0009624639076034649,
+          "fraction_threat_proxy_steps_command_outward": 0.03017241379310345,
+          "fraction_vulnerable_steps_command_outward": 0.00497752087347463,
+          "fraction_vulnerable_steps_near_boundary": 0.00947334617854849,
+          "fraction_vulnerable_steps_pinned": 0.0003211303789338471,
+          "hit_transitions": 6,
+          "linear_threat_steps": 464,
+          "max_identical_movement_action_streak": 404,
+          "max_outward_wall_streak": 7,
+          "max_wall_pinned_streak": 2,
+          "outward_command_steps": 31,
+          "outward_command_under_threat_steps": 14,
+          "pinned_commands": 2,
+          "pre_vulnerable_death_transitions": 6,
+          "pre_vulnerable_death_transitions_lasers_unmeasured": 0,
+          "pre_vulnerable_death_transitions_no_threat_proxy": 0,
+          "pre_vulnerable_decisions": 6234,
+          "pre_vulnerable_laser_proxy_death_transitions": 0,
+          "pre_vulnerable_laser_proxy_steps": 0,
+          "pre_vulnerable_lasers_unmeasured_steps": 0,
+          "pre_vulnerable_projectile_proxy_death_transitions": 6,
+          "pre_vulnerable_projectile_proxy_steps": 470,
+          "skill_requested": 0,
+          "total_steps": 7232,
+          "unknown_vulnerability_death_transitions": 0,
+          "unknown_vulnerability_decisions": 0
+        },
+        "min_projected_progress_px": 0.25,
+        "schema": "taisei_survival_dodge_wall_audit_v2",
+        "scope": "one-frame, no-skill, actual native evaluation traces"
+      },
+      "bombs_used": 0,
+      "checkpoint": "research/rsi/checkpoints/e7_20261127/e7_dagger_seed48700.pt",
+      "clears": 0,
+      "decisions": 7232,
+      "mean_alive_frames": 3416.0,
+      "mean_boss_damage": 12000.0,
+      "mean_deaths": 3.0,
+      "median_alive_frames": 3416.0,
+      "per_seed_alive_frames": [
+        4797,
+        2035
+      ],
+      "per_seed_deaths": [
+        3,
+        3
+      ],
+      "per_seed_digest": [
+        1462323373581285063,
+        15996969275363308056
+      ],
+      "per_seed_frames": [
+        4997,
+        2235
+      ],
+      "seeds": [
+        42152,
+        42153
+      ],
+      "t66_comparison": {
+        "all_match": true,
+        "per_seed": [
+          {
+            "match": true,
+            "rerun": 4797,
+            "seed": 42152,
+            "t66": 4797
+          },
+          {
+            "match": true,
+            "rerun": 2035,
+            "seed": 42153,
+            "t66": 2035
+          }
+        ]
+      },
+      "timeouts_10k_not_clears": 0
+    },
+    "heuristic": {
+      "audit_v2": {
+        "bounds_px": {
+          "bottom": 544.0,
+          "left": 16.0,
+          "right": 464.0,
+          "top": 16.0
+        },
+        "classification": "read_only_native_trace_diagnostic_not_gameplay_improvement",
+        "edge_margin_px": 12.0,
+        "first_vulnerable_death_action_index_by_seed": {
+          "42152": 691,
+          "42153": 691,
+          "42154": 691,
+          "42155": 691
+        },
+        "game_seeds": [
+          42152,
+          42153,
+          42154,
+          42155
+        ],
+        "limits": [
+          "Boundary collision box must be checked in pinned native C source.",
+          "Linear projectile closest approach is a proxy, not verified collision risk.",
+          "Fatal decisions count toward pre-vulnerable death attribution and fatal_* boundary/outward counts (pre position + command), but not post-displacement/pinned metrics because death/respawn may teleport the player.",
+          "Missing invulnerability is counted as unknown_vulnerability_* and excluded from vulnerable denominators; traces written before trace-writer v2 encoded unknown as False and cannot be distinguished.",
+          "Laser proxy uses only the nearest sampled laser point (point_samples), not segment geometry; deaths with lasers active but unmeasured are counted separately. Damage source (bullet vs laser) is still not observed.",
+          "Death attribution uses the alive->not-alive hit transition (the deaths counter increments after the 12-frame deathbomb window, when the player is already not alive); a hit cancelled by a deathbomb is still counted as a fatal decision.",
+          "Per-seed trace continuity and real native game/library provenance need independent validation.",
+          "Logit/command or motion diversity alone is not a genuine dodge.",
+          "No replay/video or learned-model promotion is established by this audit."
+        ],
+        "metrics": {
+          "boundary_steps": 3041,
+          "death_increments": 12,
+          "distinct_movement_actions": 16,
+          "eligible_vulnerable_steps": 6316,
+          "fatal_boundary_decisions": 12,
+          "fatal_outward_command_decisions": 9,
+          "fatal_outward_command_under_threat_decisions": 9,
+          "fraction_fatal_decisions_command_outward": 0.75,
+          "fraction_pre_vulnerable_decisions_with_death_increment": 0.0018963337547408343,
+          "fraction_threat_proxy_steps_command_outward": 0.8670820353063343,
+          "fraction_vulnerable_steps_command_outward": 0.44252691576947434,
+          "fraction_vulnerable_steps_near_boundary": 0.48147561747941736,
+          "fraction_vulnerable_steps_pinned": 0.39487017099430016,
+          "hit_transitions": 12,
+          "linear_threat_steps": 963,
+          "max_identical_movement_action_streak": 351,
+          "max_outward_wall_streak": 178,
+          "max_wall_pinned_streak": 148,
+          "outward_command_steps": 2795,
+          "outward_command_under_threat_steps": 835,
+          "pinned_commands": 2494,
+          "pre_vulnerable_death_transitions": 12,
+          "pre_vulnerable_death_transitions_lasers_unmeasured": 0,
+          "pre_vulnerable_death_transitions_no_threat_proxy": 0,
+          "pre_vulnerable_decisions": 6328,
+          "pre_vulnerable_laser_proxy_death_transitions": 0,
+          "pre_vulnerable_laser_proxy_steps": 0,
+          "pre_vulnerable_lasers_unmeasured_steps": 0,
+          "pre_vulnerable_projectile_proxy_death_transitions": 12,
+          "pre_vulnerable_projectile_proxy_steps": 975,
+          "skill_requested": 0,
+          "total_steps": 8324,
+          "unknown_vulnerability_death_transitions": 0,
+          "unknown_vulnerability_decisions": 0
+        },
+        "min_projected_progress_px": 0.25,
+        "schema": "taisei_survival_dodge_wall_audit_v2",
+        "scope": "one-frame, no-skill, actual native evaluation traces"
+      },
+      "bombs_used": 0,
+      "checkpoint": null,
+      "clears": 0,
+      "decisions": 8324,
+      "mean_alive_frames": 1881.0,
+      "mean_boss_damage": 2248.7255859375,
+      "mean_deaths": 3.0,
+      "median_alive_frames": 1576.5,
+      "per_seed_alive_frames": [
+        1191,
+        3233,
+        1962,
+        1138
+      ],
+      "per_seed_deaths": [
+        3,
+        3,
+        3,
+        3
+      ],
+      "per_seed_digest": [
+        17190408730329080365,
+        3054735800155205857,
+        13029023554779310075,
+        8792330185957316723
+      ],
+      "per_seed_frames": [
+        1391,
+        3433,
+        2162,
+        1338
+      ],
+      "seeds": [
+        42152,
+        42153,
+        42154,
+        42155
+      ],
+      "t66_comparison": {
+        "all_match": true,
+        "per_seed": [
+          {
+            "match": true,
+            "rerun": 1191,
+            "seed": 42152,
+            "t66": 1191
+          },
+          {
+            "match": true,
+            "rerun": 3233,
+            "seed": 42153,
+            "t66": 3233
+          },
+          {
+            "match": true,
+            "rerun": 1962,
+            "seed": 42154,
+            "t66": 1962
+          },
+          {
+            "match": true,
+            "rerun": 1138,
+            "seed": 42155,
+            "t66": 1138
+          }
+        ]
+      },
+      "timeouts_10k_not_clears": 0
+    }
+  },
+  "brief_task": "M1",
+  "commands": [
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        "/home/claude/touhou_taisei_rl/my_test/scripts/evaluate_native.py",
+        "--library",
+        "/home/claude/build/taisei-sim-rebuild/install/usr/local/lib/x86_64-linux-gnu/libtaisei_sim.so",
+        "--resource-path",
+        "/home/claude/build/taisei-sim-rebuild/install/usr/local/share/taisei",
+        "--stage",
+        "1",
+        "--difficulty",
+        "1",
+        "--max-frames",
+        "10000",
+        "--policy",
+        "ppo",
+        "--seed",
+        "42152",
+        "--episodes",
+        "2",
+        "--out",
+        "/home/claude/out/m1_work/e7_dagger_seed48700_42152_2.report.jsonl",
+        "--trace-out",
+        "/home/claude/out/m1_work/e7_dagger_seed48700_42152_2.trace.jsonl",
+        "--model",
+        "/home/claude/touhou_taisei_rl/research/rsi/checkpoints/e7_20261127/e7_dagger_seed48700.pt",
+        "--no-skills"
+      ],
+      "arm": "e7_dagger_seed48700",
+      "returncode": 0,
+      "wall_seconds": 7.5
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        "/home/claude/touhou_taisei_rl/my_test/scripts/evaluate_native.py",
+        "--library",
+        "/home/claude/build/taisei-sim-rebuild/install/usr/local/lib/x86_64-linux-gnu/libtaisei_sim.so",
+        "--resource-path",
+        "/home/claude/build/taisei-sim-rebuild/install/usr/local/share/taisei",
+        "--stage",
+        "1",
+        "--difficulty",
+        "1",
+        "--max-frames",
+        "10000",
+        "--policy",
+        "risk_teacher",
+        "--seed",
+        "42152",
+        "--episodes",
+        "1",
+        "--out",
+        "/home/claude/out/m1_work/e2_risk_teacher_42152_1.report.jsonl",
+        "--trace-out",
+        "/home/claude/out/m1_work/e2_risk_teacher_42152_1.trace.jsonl"
+      ],
+      "arm": "e2_risk_teacher",
+      "returncode": 0,
+      "wall_seconds": 3.4
+    },
+    {
+      "argv": [
+        "/usr/local/bin/python3",
+        "/home/claude/touhou_taisei_rl/my_test/scripts/evaluate_native.py",
+        "--library",
+        "/home/claude/build/taisei-sim-rebuild/install/usr/local/lib/x86_64-linux-gnu/libtaisei_sim.so",
+        "--resource-path",
+        "/home/claude/build/taisei-sim-rebuild/install/usr/local/share/taisei",
+        "--stage",
+        "1",
+        "--difficulty",
+        "1",
+        "--max-frames",
+        "10000",
+        "--policy",
+        "heuristic",
+        "--seed",
+        "42152",
+        "--episodes",
+        "4",
+        "--out",
+        "/home/claude/out/m1_work/heuristic_42152_4.report.jsonl",
+        "--trace-out",
+        "/home/claude/out/m1_work/heuristic_42152_4.trace.jsonl"
+      ],
+      "arm": "heuristic",
+      "returncode": 0,
+      "wall_seconds": 4.5
+    }
+  ],
+  "compares_to": "T-20261127-66",
+  "planned_decisions_upper_bound": 70000,
+  "provenance": {
+    "checkpoints_sha256": {
+      "e1repro_challenger_no_skills": "094f40316c917f251e248d8643e686108fe342168ea458bab9b80fe12e9a6f2d",
+      "e1repro_control_no_skills": "a9c0d7ebd71269ea4d540adee4969055e6adb6bb021c867f4806604cd1ab4cc7",
+      "e7_dagger_seed48500": "a9bff271ae546ee7b93e5f611ec3bebb04980c11e137dcb0a299b55d5dec06a2",
+      "e7_dagger_seed48600": "3df02bf8ceeea4a1cd0e6c3ba503ab92384dbb79cee6840c796a5d10a5f7730c",
+      "e7_dagger_seed48700": "85c480bcc27519f015fb9ebf5fc8fe4d007a3a159c61051235b42deaad68a71d"
+    },
+    "cpu_count": 2,
+    "library_path": "/home/claude/build/taisei-sim-rebuild/install/usr/local/lib/x86_64-linux-gnu/libtaisei_sim.so",
+    "library_sha256": "4517456f1abb170433c5cc70878feca951851ba0f03e9ff3dd41697979c827d8",
+    "patch_sha256_on_disk": "15c5defc44e7c59e5b789d5aadd71a43301749d5aee462e253396fa10a4e209a",
+    "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+    "python": "3.13.18",
+    "repo_head_at_run": "8aced5fd813f75086acdc2a1a6f78c6f280308ed",
+    "resource_path": "/home/claude/build/taisei-sim-rebuild/install/usr/local/share/taisei",
+    "torch": {
+      "cuda_build": "12.8",
+      "device": "cpu",
+      "git_version": "5811a8d7da873dd699ff6687092c225caffcf1bb",
+      "num_threads": 2,
+      "version": "2.9.1+cu128"
+    },
+    "upstream_public_lock": {
+      "COMMIT": "5668c41b41f7227d21fc80cf56997d4d30356ce7",
+      "PATCH": "0001-libtaisei_sim-taisei-sim-ABI-v1-reconstruction.patch",
+      "PATCH_SHA256": "15c5defc44e7c59e5b789d5aadd71a43301749d5aee462e253396fa10a4e209a",
+      "REPO_URL": "https://github.com/taisei-project/taisei.git",
+      "SDL_TAG": "taisei-3.4.12"
+    }
+  },
+  "schema": "e7_dagger_and_a3_baselines_v2",
+  "sealed_final_seeds_used": 0,
+  "t66_evidence": "research/rsi/evidence/e7_dagger_a3_baselines_20261127.json",
+  "task": {
+    "character": "Reimu A",
+    "difficulty_id": 1,
+    "frames_per_action": 1,
+    "max_frames": 10000,
+    "policy": "deterministic argmax (no --sampled)",
+    "skills": "forced NONE for PPO (--no-skills); planners are movement-only",
+    "stage_id": 1
+  },
+  "total_decisions": 18940
+}

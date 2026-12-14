@@ -1,0 +1,5 @@
+{"job_id": "m112-cp1-20261212", "entry": "research/rsi/m112_b89_combo.py", "timeout_minutes": 200, "label_procs": 1,
+ "note": "M112 CP1 (preregistration T-20261128-359): per lineage, BOMB stack (S30F + M98 rule; pinned m98 / tti_shield_bomb child) with base REF = M75 index-107 (skill forced 0) and B89 = M106 ARM-B-89 (own skill head unforced, executed Bomb = rule OR learned, sources logged) on val S5 Easy 129000-129007 / S6 Easy 129100-129107 (30k cap) and S3 Normal 129200-129207 (20k cap); seed-major queue; per-job hard stop 1,281,000 (worst 1,280,720); CPU recorded",
+ "matrix": [{"name": "cp1-48500", "args": ["m112-cp1", "--parent", "48500", "--hard-stop", "1281000"]},
+            {"name": "cp1-48600", "args": ["m112-cp1", "--parent", "48600", "--hard-stop", "1281000"]},
+            {"name": "cp1-48700", "args": ["m112-cp1", "--parent", "48700", "--hard-stop", "1281000"]}]}

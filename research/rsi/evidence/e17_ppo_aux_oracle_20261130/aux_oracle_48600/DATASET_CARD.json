@@ -1,0 +1,87 @@
+{
+ "action_histogram": [
+  53903,
+  2188,
+  0,
+  1819,
+  1999,
+  243,
+  257,
+  3,
+  4,
+  0,
+  1528,
+  1618,
+  9880,
+  10526,
+  2391,
+  2661,
+  3244,
+  3480
+ ],
+ "arm": "ORACLE",
+ "episodes": 19,
+ "features_note": "features (95744 states x the skill_features vector, float32) exceed the 60 MB limit; states are reproducible by replaying steps.jsonl.gz moves from each episode seed (digests checked)",
+ "features_saved": false,
+ "files": [
+  "buffer_labels.npz",
+  "steps.jsonl.gz",
+  "relabel/"
+ ],
+ "game_seeds": {
+  "dev_eval_used": [],
+  "sealed_used": [],
+  "train": [
+   47000,
+   47001,
+   47002,
+   47003,
+   47004,
+   47005,
+   47006,
+   47007,
+   47008,
+   47009,
+   47010,
+   47011,
+   47012,
+   47013,
+   47014,
+   47015,
+   47016,
+   47017,
+   47018
+  ]
+ },
+ "known_defects": [
+  "Oracle continuation = 8-frame hold then the E2 teacher: \"safe\" means safe under that continuation (QA-4; M19: the teacher policy itself is hit on 37% of pre-hit states within 120 frames).",
+  "Horizon 60 frames (M19 found H = 120 changes 14.9% of danger-state safe sets).",
+  "Pruned oracle: non-danger states inside windows keep the teacher label without lookahead.",
+  "Labels for states that are not alive (respawn) are teacher labels and carry no information."
+ ],
+ "label_boundaries": [
+  "warmup_end_20480",
+  "ppo_phase_1",
+  "ppo_phase_2",
+  "ppo_phase_3"
+ ],
+ "labels": "teacher (risk_aware_teacher E2 first argmax) everywhere except the 120-decision pre-hit windows, which carry the M16 pruned oracle label",
+ "labels_differing_from_teacher": 886,
+ "name": "aux_oracle_48600_final_aux_buffer",
+ "near_tie_share_top2_margin_lt_1_on_sample": 0.82,
+ "oracle_fatal_label_rate_sample": {
+  "final_label_fatal": 0,
+  "final_label_fatal_rate": 0.0,
+  "nonempty_safe_set": 100,
+  "sample_size": 100,
+  "sampling": "uniform over pre-step-alive vulnerable buffer states, seed 1717; full 18-action lookahead H=60, K_HOLD=8, alive_drop",
+  "teacher_label_fatal_rate": 0.02
+ },
+ "share_within_120_decisions_before_a_hit_of_labelling_policy": 0.06768048128342247,
+ "source_checkpoint_sha256": "bdd4270578e97a2a2317169517b10423e20d936ac0931dcad13aee1d88e53ee9",
+ "source_policy": "PPO v2.1 student warm-started from the E8 child of 48600, stochastic training rollouts (critic warm-up rollouts = frozen parent policy), wall mask on",
+ "states": 95744,
+ "stay_share": 0.5629908923796791,
+ "task": "M23",
+ "teacher_label_stay_share": 0.5649649064171123
+}

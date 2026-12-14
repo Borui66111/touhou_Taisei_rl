@@ -1,0 +1,754 @@
+{
+ "brief": "claude/taisei-rsi-worker-brief-20261213-c.md (carries -b section 2)",
+ "budget": 1500000,
+ "classes": [
+  "B",
+  "N",
+  "T",
+  "U",
+  "E-sel",
+  "E-pass"
+ ],
+ "constants": {
+  "FORK2": [
+   "fd2",
+   0.0
+  ],
+  "H": 120,
+  "HALF_SEED": 122,
+  "H_PREFIX": 60,
+  "J0_OFFSET": 5,
+  "K_HOLD": 8,
+  "NOCLEAR": 16,
+  "N_FIDELITY": 4,
+  "TELE_RADIUS": 6.0,
+  "TOL": 2,
+  "VERDICT_K": 15,
+  "hit_rule": "alive_drop"
+ },
+ "functions_cited": {
+  "m25_best_of_continuation.continuation_policy": "research/rsi/m25_best_of_continuation.py",
+  "m25_best_of_continuation.fork_jobs": "research/rsi/m25_best_of_continuation.py",
+  "m57_death_anatomy.best_of_safe": "research/rsi/m57_death_anatomy.py"
+ },
+ "hard_stop": 2000000,
+ "life_losses": {
+  "primary": 75,
+  "report": 74
+ },
+ "pins": {
+  "m118_fork_fidelity.py": "9be75736b814ae0a069104f95bd90162337d2c19b02960dc8d67311eacf24ef8",
+  "m119_kinematic_fork.py": "2fd81dbf551be68c837ee5093f9c21c50a44461224986a9701ccd5ebbb62def8",
+  "m25_best_of_continuation.py": "cd3d83d53bc6b483ceca8324c13abf66fe0349a5904b4e4cab1fa8028c393a95",
+  "m57_death_anatomy.py": "c3b9e962d718ce57c7a4253f6d051316bc2961193f5bd820338bb6801fc1a028",
+  "oracle_lookahead.py": "558d2791420e9a142030deb225fafcd25cbb16a812f91d1c08f97164b3abd73f",
+  "tti_fork2.py": "3e2597d1986a0f2e95c25d615ed34ac25948229321bcb77672843ede0ff420f9",
+  "tti_fork_tele.py": "93599bb2b29c3b9fe9daff5bdf6c8818a82cfad19b72fe202a6ae5420c6faa6b",
+  "tti_shield_bomb.py": "c3c14a5b65377eda32ec18bdd0e3cb61cb44deb88661d5091b0548898b93ac1e",
+  "tti_shield_ext.py": "4690b0129d02af1f6cce4ee45f5e4e71bb39df3a1f2a46b9c301cc256938f2ab"
+ },
+ "plan": {
+  "primary": [
+   {
+    "decisions": 18063,
+    "episode": "m119-cp1-20261212/cp1-48500/cp1/s6e/m119_f2_of_48500/bomb/139100",
+    "life_losses": [
+     2628,
+     3151,
+     18005
+    ]
+   },
+   {
+    "decisions": 21085,
+    "episode": "m119-cp1-20261212/cp1-48500/cp1/s6e/m119_f2_of_48500/bomb/139101",
+    "life_losses": [
+     1548,
+     19772,
+     20653,
+     21027
+    ]
+   },
+   {
+    "decisions": 20260,
+    "episode": "m119-cp1-20261212/cp1-48500/cp1/s6e/m119_f2_of_48500/bomb/139102",
+    "life_losses": [
+     1548,
+     19148,
+     20202
+    ]
+   },
+   {
+    "decisions": 27214,
+    "episode": "m119-cp1-20261212/cp1-48500/cp1/s6e/m119_f2_of_48500/bomb/139103",
+    "life_losses": [
+     17730,
+     18502,
+     27156
+    ]
+   },
+   {
+    "decisions": 22618,
+    "episode": "m119-cp1-20261212/cp1-48500/cp1/s6e/m119_f2_of_48500/bomb/139104",
+    "life_losses": [
+     929,
+     2268,
+     22183,
+     22560
+    ]
+   },
+   {
+    "decisions": 20697,
+    "episode": "m119-cp1-20261212/cp1-48500/cp1/s6e/m119_f2_of_48500/bomb/139105",
+    "life_losses": [
+     1548,
+     17831,
+     20639
+    ]
+   },
+   {
+    "decisions": 19893,
+    "episode": "m119-cp1-20261212/cp1-48500/cp1/s6e/m119_f2_of_48500/bomb/139106",
+    "life_losses": [
+     1548,
+     19577,
+     19835
+    ]
+   },
+   {
+    "decisions": 9371,
+    "episode": "m119-cp1-20261212/cp1-48500/cp1/s6e/m119_f2_of_48500/bomb/139107",
+    "life_losses": [
+     930,
+     2268,
+     9313
+    ]
+   },
+   {
+    "decisions": 21330,
+    "episode": "m119-cp1-20261212/cp1-48600/cp1/s6e/m119_f2_of_48600/bomb/139100",
+    "life_losses": [
+     1548,
+     21009,
+     21272
+    ]
+   },
+   {
+    "decisions": 20787,
+    "episode": "m119-cp1-20261212/cp1-48600/cp1/s6e/m119_f2_of_48600/bomb/139101",
+    "life_losses": [
+     2268,
+     2797,
+     20729
+    ]
+   },
+   {
+    "decisions": 20059,
+    "episode": "m119-cp1-20261212/cp1-48600/cp1/s6e/m119_f2_of_48600/bomb/139102",
+    "life_losses": [
+     2268,
+     4892,
+     20001
+    ]
+   },
+   {
+    "decisions": 17446,
+    "episode": "m119-cp1-20261212/cp1-48600/cp1/s6e/m119_f2_of_48600/bomb/139103",
+    "life_losses": [
+     2268,
+     4892,
+     17388
+    ]
+   },
+   {
+    "decisions": 18908,
+    "episode": "m119-cp1-20261212/cp1-48600/cp1/s6e/m119_f2_of_48600/bomb/139104",
+    "life_losses": [
+     1548,
+     2687,
+     18850
+    ]
+   },
+   {
+    "decisions": 19836,
+    "episode": "m119-cp1-20261212/cp1-48600/cp1/s6e/m119_f2_of_48600/bomb/139105",
+    "life_losses": [
+     1548,
+     11867,
+     19778
+    ]
+   },
+   {
+    "decisions": 18956,
+    "episode": "m119-cp1-20261212/cp1-48600/cp1/s6e/m119_f2_of_48600/bomb/139106",
+    "life_losses": [
+     1548,
+     6658,
+     18898
+    ]
+   },
+   {
+    "decisions": 27651,
+    "episode": "m119-cp1-20261212/cp1-48600/cp1/s6e/m119_f2_of_48600/bomb/139107",
+    "life_losses": [
+     1548,
+     24873,
+     27593
+    ]
+   },
+   {
+    "decisions": 18677,
+    "episode": "m119-cp1-20261212/cp1-48700/cp1/s6e/m119_f2_of_48700/bomb/139100",
+    "life_losses": [
+     4485,
+     15256,
+     18619
+    ]
+   },
+   {
+    "decisions": 15534,
+    "episode": "m119-cp1-20261212/cp1-48700/cp1/s6e/m119_f2_of_48700/bomb/139101",
+    "life_losses": [
+     927,
+     12123,
+     15476
+    ]
+   },
+   {
+    "decisions": 19399,
+    "episode": "m119-cp1-20261212/cp1-48700/cp1/s6e/m119_f2_of_48700/bomb/139102",
+    "life_losses": [
+     923,
+     11272,
+     19341
+    ]
+   },
+   {
+    "decisions": 18619,
+    "episode": "m119-cp1-20261212/cp1-48700/cp1/s6e/m119_f2_of_48700/bomb/139103",
+    "life_losses": [
+     922,
+     12000,
+     16908,
+     18561
+    ]
+   },
+   {
+    "decisions": 17756,
+    "episode": "m119-cp1-20261212/cp1-48700/cp1/s6e/m119_f2_of_48700/bomb/139104",
+    "life_losses": [
+     923,
+     11468,
+     17698
+    ]
+   },
+   {
+    "decisions": 14301,
+    "episode": "m119-cp1-20261212/cp1-48700/cp1/s6e/m119_f2_of_48700/bomb/139105",
+    "life_losses": [
+     923,
+     12137,
+     14243
+    ]
+   },
+   {
+    "decisions": 17894,
+    "episode": "m119-cp1-20261212/cp1-48700/cp1/s6e/m119_f2_of_48700/bomb/139106",
+    "life_losses": [
+     922,
+     11443,
+     17836
+    ]
+   },
+   {
+    "decisions": 21038,
+    "episode": "m119-cp1-20261212/cp1-48700/cp1/s6e/m119_f2_of_48700/bomb/139107",
+    "life_losses": [
+     13283,
+     20754,
+     20980
+    ]
+   }
+  ],
+  "report": [
+   {
+    "decisions": 20485,
+    "episode": "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145100",
+    "life_losses": [
+     19950,
+     20172,
+     20427
+    ]
+   },
+   {
+    "decisions": 21559,
+    "episode": "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145101",
+    "life_losses": [
+     20697,
+     21204,
+     21501
+    ]
+   },
+   {
+    "decisions": 18525,
+    "episode": "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145102",
+    "life_losses": [
+     933,
+     7431,
+     18467
+    ]
+   },
+   {
+    "decisions": 20196,
+    "episode": "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145103",
+    "life_losses": [
+     9705,
+     18899,
+     20138
+    ]
+   },
+   {
+    "decisions": 23317,
+    "episode": "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145104",
+    "life_losses": [
+     20862,
+     21349,
+     23259
+    ]
+   },
+   {
+    "decisions": 19563,
+    "episode": "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145105",
+    "life_losses": [
+     10707,
+     19274,
+     19505
+    ]
+   },
+   {
+    "decisions": 20549,
+    "episode": "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145106",
+    "life_losses": [
+     18140,
+     20267,
+     20491
+    ]
+   },
+   {
+    "decisions": 17777,
+    "episode": "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145107",
+    "life_losses": [
+     6123,
+     17068,
+     17719
+    ]
+   },
+   {
+    "decisions": 21821,
+    "episode": "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145100",
+    "life_losses": [
+     20251,
+     20766,
+     21763
+    ]
+   },
+   {
+    "decisions": 20748,
+    "episode": "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145101",
+    "life_losses": [
+     11526,
+     20216,
+     20690
+    ]
+   },
+   {
+    "decisions": 21530,
+    "episode": "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145102",
+    "life_losses": [
+     19626,
+     20390,
+     21472
+    ]
+   },
+   {
+    "decisions": 20699,
+    "episode": "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145103",
+    "life_losses": [
+     18732,
+     20172,
+     20641
+    ]
+   },
+   {
+    "decisions": 20255,
+    "episode": "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145104",
+    "life_losses": [
+     7535,
+     18864,
+     20197
+    ]
+   },
+   {
+    "decisions": 22453,
+    "episode": "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145105",
+    "life_losses": [
+     21122,
+     21903,
+     22395
+    ]
+   },
+   {
+    "decisions": 17737,
+    "episode": "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145106",
+    "life_losses": [
+     1255,
+     9663,
+     17679
+    ]
+   },
+   {
+    "decisions": 21187,
+    "episode": "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145107",
+    "life_losses": [
+     20074,
+     20623,
+     21129
+    ]
+   },
+   {
+    "decisions": 18942,
+    "episode": "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145100",
+    "life_losses": [
+     922,
+     9547,
+     18884
+    ]
+   },
+   {
+    "decisions": 19677,
+    "episode": "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145101",
+    "life_losses": [
+     9901,
+     19049,
+     19619
+    ]
+   },
+   {
+    "decisions": 22871,
+    "episode": "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145102",
+    "life_losses": [
+     923,
+     16736,
+     22232,
+     22813
+    ]
+   },
+   {
+    "decisions": 19742,
+    "episode": "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145103",
+    "life_losses": [
+     923,
+     16176,
+     19684
+    ]
+   },
+   {
+    "decisions": 19284,
+    "episode": "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145104",
+    "life_losses": [
+     923,
+     15876,
+     19226
+    ]
+   },
+   {
+    "decisions": 21363,
+    "episode": "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145105",
+    "life_losses": [
+     923,
+     18500,
+     21305
+    ]
+   },
+   {
+    "decisions": 21526,
+    "episode": "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145106",
+    "life_losses": [
+     922,
+     16432,
+     21468
+    ]
+   },
+   {
+    "decisions": 25781,
+    "episode": "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145107",
+    "life_losses": [
+     21223,
+     21722,
+     22312,
+     25723
+    ]
+   }
+  ],
+  "report_t_selected": [
+   [
+    "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145101",
+    21204
+   ],
+   [
+    "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145101",
+    21501
+   ],
+   [
+    "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145102",
+    7431
+   ],
+   [
+    "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145103",
+    9705
+   ],
+   [
+    "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145104",
+    21349
+   ],
+   [
+    "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145105",
+    10707
+   ],
+   [
+    "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145105",
+    19505
+   ],
+   [
+    "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145106",
+    18140
+   ],
+   [
+    "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145106",
+    20491
+   ],
+   [
+    "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145107",
+    6123
+   ],
+   [
+    "m120-cp1-20261213/cp1-48500/cp1/s6e/m120_tele_of_48500/bomb/145107",
+    17719
+   ],
+   [
+    "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145100",
+    20251
+   ],
+   [
+    "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145100",
+    20766
+   ],
+   [
+    "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145101",
+    11526
+   ],
+   [
+    "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145101",
+    20216
+   ],
+   [
+    "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145102",
+    19626
+   ],
+   [
+    "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145102",
+    20390
+   ],
+   [
+    "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145103",
+    18732
+   ],
+   [
+    "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145103",
+    20641
+   ],
+   [
+    "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145104",
+    20197
+   ],
+   [
+    "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145105",
+    21122
+   ],
+   [
+    "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145105",
+    21903
+   ],
+   [
+    "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145107",
+    20074
+   ],
+   [
+    "m120-cp1-20261213/cp1-48600/cp1/s6e/m120_tele_of_48600/bomb/145107",
+    20623
+   ],
+   [
+    "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145100",
+    9547
+   ],
+   [
+    "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145102",
+    923
+   ],
+   [
+    "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145102",
+    22232
+   ],
+   [
+    "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145102",
+    22813
+   ],
+   [
+    "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145103",
+    923
+   ],
+   [
+    "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145104",
+    19226
+   ],
+   [
+    "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145105",
+    923
+   ],
+   [
+    "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145105",
+    18500
+   ],
+   [
+    "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145106",
+    922
+   ],
+   [
+    "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145106",
+    16432
+   ],
+   [
+    "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145106",
+    21468
+   ],
+   [
+    "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145107",
+    21223
+   ],
+   [
+    "m120-cp1-20261213/cp1-48700/cp1/s6e/m120_tele_of_48700/bomb/145107",
+    21722
+   ]
+  ],
+  "smoke": [
+   {
+    "decisions": 3635,
+    "episode": "m119-cp1-20261212/cp1-48500/cp1/s5e/m119_f2_of_48500/bomb/139005",
+    "life_losses": [
+     1142
+    ]
+   },
+   {
+    "decisions": 3825,
+    "episode": "m119-cp1-20261212/cp1-48700/cp1/s5e/m119_f2_of_48700/bomb/139005",
+    "life_losses": [
+     1139
+    ]
+   }
+  ]
+ },
+ "reading": [
+  [
+   "T",
+   0.4,
+   "S6 needs earlier positioning"
+  ],
+  [
+   "E-sel",
+   0.4,
+   "shield escape selection"
+  ],
+  [
+   "U",
+   0.3,
+   "perception still blind"
+  ]
+ ],
+ "rules": "M122 (lane A): Stage 6 death anatomy under fork2 -- diagnosis on SPENT VAL logs (no training, no new seed, no dev,\nno sealed seed; no counted episode).\n\nBrief claude/taisei-rsi-worker-brief-20261213-c.md (supervisor Cycle 84; carries brief -b section 2 with the T class\nruled exactly). This file and its declaration (`declare` mode -> declaration.json) are committed BEFORE any sample\nlife loss is classified; the plumbing smoke (`smoke` mode) runs on 2 episodes outside both samples.\n\nQuestion: are Stage 6 Easy life losses of the M119 ARM (LATE-107-COMBO + S30F shield on the kinematic fork fd2_m0 +\nM112 learned layer + M98 rule) now TRAPPED (no dodge exists 15 decisions before the death), UNSEEN by the arm's active\nfork, or ESCAPABLE but mis-escaped by the shield?\n\nSAMPLE (fixed by the brief; val only):\n  primary  = M119 CP1 ARM S6E: fanout/results/m119-cp1-20261212/cp1-<p>/cp1/s6e/m119_f2_of_<p>/bomb/139100..139107,\n             lineages 48500 / 48600 / 48700 (24 episodes; every life loss; 75 by the committed traces);\n  report   = M120 CP1 ARM S6E: fanout/results/m120-cp1-20261213/cp1-<p>/cp1/s6e/m120_tele_of_<p>/bomb/145100..145107\n             (24 episodes; 74 life losses); report only.\n  smoke    = M119 CP1 ARM S5E 48500 / 139005 and 48700 / 139005 (outside both samples; first life loss only).\nPIPELINE (one episode per process, single-threaded Taisei: oracle_nothreads.c shim, TAISEI_LOG_ASYNC=0, 1 torch\n  thread): open-loop re-simulation of the committed actions (trace col 0, Bomb at the committed bomb_steps; = the\n  committed replay child's input, as M118) through torch_ppo.TaiseiEnv with TSKILL3 v1 installed (m54._install) and a\n  history layer (pushes every observed native snapshot into a tti_fork2.ProjectileHistory, as M119's Fork2Env does).\n  Fidelity (fail closed per episode -> skipped and counted): before every step native player.alive == trace col 3;\n  primary + smoke: at EVERY decision the M119 ARM stack recomputed here (STUDENT below) reproduces the committed shield\n  row [move, a, over, t_chosen, t_new, fallback] exactly and a == trace col 0 (the policy identity of the student);\n  report: at every window decision and every 10th decision the tele_r6 fork (tti_fork_tele radius 6, the M120 ARM's\n  fork) reproduces the committed row (t of trace col 1 == row col 3; if overridden / fallback, t of row col 1 ==\n  row col 4; M118's check).\nLIFE LOSS at decision k: trace col 3 == 1 and col 4 == 0 (pre alive, post not alive).\nCLASSES per life loss (first match in this order; precedence declared here):\n  B      Bomb active at S_k (native player.bomb_active before the fatal step) OR the killer (M118 find_killer, from\n         native S_k / S_{k+1}) is an enemy body or unidentified (\"Bomb active / other\").\n  N      T not evaluable: j = k - 15 < 0 or j before the previous life loss's respawn end (M57 state_plan rule: first\n         decision after the previous hit whose pre-state is alive and not invulnerable).\n  T      trapped: at j = k - 15 (M57 VERDICT_K), from the native state, each of the 18 moves is held K_HOLD = 8 frames\n         and continued up to H = 120 frames with m25_best_of_continuation.continuation_policy (hit rule alive_drop,\n         H_PREFIX 60), continuation set {v3-m3 teacher (unmasked first argmax of risk_aware_scores_geom(obs, raw\n         bullets, margin 3), as M37 / M57), STUDENT}; safe iff a continuation survives (m57_death_anatomy.best_of_safe:\n         teacher first, student only for teacher-fatal actions); T iff the safe set is empty. Skill 0 everywhere\n         (continuation_policy steps (move, 0); no Bomb in the hold or either continuation).\n  U      unseen: at j0 = k - 5 the arm's ACTIVE fork (primary: fd2_m0 fork2 with the replay's history; report: tele_r6)\n         predicts no hit for the PLAYED action (trace col 0 at j0, held) within its 60-frame horizon (decoded None).\n  E-sel  escapable (not T), fork saw it (not U), and the shield overrode (row col 2 == 1) at some decision j0..k.\n  E-pass escapable, fork saw it, the shield did not override at any decision j0..k (safe / fallback / Bomb rule).\nSTUDENT = the M119 ARM full stack's movement with the Bomb channel forced 0: LATE-107-COMBO (model file + sha =\n  m119.model_path / committed_model_sha of m119_f2_of_<p>) masked deterministic argmax -> tti_shield_ext.\n  shield_action_ext(x2, masked logits, move, H = tsb.H 30, fallback = tsb.FALLBACK) with x2 = tti_fork2.substitute_tti\n  (x, fork2 fd2_m0 first hits of the current snapshot and history) -- M119's Fork2Guard computation; the M112 learned\n  layer and the M98 rule only add Bomb requests, which are forced 0 here. Same student for the report sample (ruling b).\nT COVERAGE: primary = every life loss. Report sample = a seeded random half (random.Random(122) sample of\n  ceil(74 / 2) = 37 of its life-loss keys, sorted; fallback of brief -b section 2 applied where it costs the primary\n  nothing: the full-T worst case 1.66M exceeds 1.5M, this plan's worst case does not). Report-sample life losses without\n  T get no primary class (reported separately: their B / U / E view ignoring T).\nREPORT ONLY: the arm's fork predicts the death at j0 (t <= d + 2, d = 6; M118's rule); M118's exact played-path fork at\n  j0; killer kind, NOCLEAR share (killer projectile flags & 16), nonlinear (M118 motion > 2 px over k-10..k), boss phase\n  index at death and the class table by boss phase; safe-set size histogram and witnesses; T x U cross table (and the\n  classes with U before T); Bomb stock and Bomb active at k - 15 and committed Bomb steps in k-15..k for every T life\n  loss; overrides / fallbacks j0..k; per lineage. Not computed (budget): T with LATE-107 argmax alone as the student.\nPREREGISTERED READING (brief -b section 2, on the PRIMARY classes; shares of all S6 life losses in the primary sample):\n  T >= 40 % -> \"S6 needs earlier positioning\"; E-sel >= 40 % -> \"shield escape selection\"; U >= 30 % -> \"perception\n  still blind\"; otherwise \"mixed\". Every rule that holds is reported; the reading is the first in this order. No\n  SUPPORTED / FALSIFIED claim.\nBUDGET: <= 1.5M decisions (replay steps + continuation frames + smoke + fidelity), hard stop 2.0M; the declared worst\n  case is checked before launching.\nModes: declare | smoke | run (orchestration) | diag / fresh (children) | compute | recompute\n",
+ "sample": {
+  "primary": [
+   "m119-cp1-20261212",
+   "s6e",
+   "m119_f2_of",
+   [
+    139100,
+    139101,
+    139102,
+    139103,
+    139104,
+    139105,
+    139106,
+    139107
+   ]
+  ],
+  "report": [
+   "m120-cp1-20261213",
+   "s6e",
+   "m120_tele_of",
+   [
+    145100,
+    145101,
+    145102,
+    145103,
+    145104,
+    145105,
+    145106,
+    145107
+   ]
+  ]
+ },
+ "script": "research/rsi/m122_s6_anatomy.py",
+ "script_sha256": "bf6ebd0512e6ac5768ff9b9046db4688882a714cd13c633b297cc47ab0c5f96f",
+ "smoke": [
+  [
+   "m119-cp1-20261212",
+   "s5e",
+   "m119_f2_of",
+   48500,
+   139005
+  ],
+  [
+   "m119-cp1-20261212",
+   "s5e",
+   "m119_f2_of",
+   48700,
+   139005
+  ]
+ ],
+ "task": "M122",
+ "worst_case": {
+  "fidelity": {
+   "pairs": 4,
+   "total": 4992
+  },
+  "full_t_everywhere_total": 1665376,
+  "primary": {
+   "fork_worst": 345600,
+   "replay": 466048,
+   "t_states": 75,
+   "total": 811648
+  },
+  "report": {
+   "fork_worst": 170496,
+   "replay": 496243,
+   "t_states": 37,
+   "total": 666739
+  },
+  "smoke": {
+   "fork_worst": 9216,
+   "replay": 2285,
+   "t_states": 2,
+   "total": 11501
+  },
+  "total": 1494880
+ }
+}

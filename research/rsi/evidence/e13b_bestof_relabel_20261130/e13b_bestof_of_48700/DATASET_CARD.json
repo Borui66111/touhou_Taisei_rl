@@ -1,0 +1,87 @@
+{
+ "action_histogram": [
+  42810,
+  1676,
+  1,
+  1396,
+  1721,
+  157,
+  94,
+  2,
+  25,
+  10,
+  1352,
+  1566,
+  9656,
+  8769,
+  2853,
+  2535,
+  3003,
+  2374
+ ],
+ "arm": "BESTOF",
+ "episodes": 15,
+ "features_note": "features (80000 x 546 float32 = 175 MB) exceed the 60 MB limit; states are reproducible from the episode seeds and the recorded moves (relabel/it*.steps.jsonl.gz, digests checked)",
+ "features_saved": false,
+ "files": [
+  "aggregate_labels.npz",
+  "relabel/"
+ ],
+ "game_seeds": {
+  "dev_eval_used": [],
+  "sealed_used": [],
+  "train": [
+   55700,
+   55701,
+   55702,
+   55703,
+   55704,
+   55705,
+   55706,
+   55707,
+   55708,
+   55709,
+   55710,
+   55711,
+   55712,
+   55713,
+   55714
+  ]
+ },
+ "known_defects": [
+  "Best-of \"safe\" is a lower bound: an action fatal under both continuations is not proven fatal (M25).",
+  "Continuation student (E13 ORACLE-48500) was trained on the 48500 E13 training-seed block (disclosed; no dev seeds).",
+  "Pruned oracle: non-danger states inside windows keep the teacher label without lookahead.",
+  "The model.pt training_state \"labels\" string is inherited from e13 (pruned oracle text); this card is authoritative."
+ ],
+ "labels": "teacher (risk_aware_teacher E2) everywhere except the 120-decision pre-hit windows, which carry the M25_BESTOF_H120 best-of-continuation label (M16 pruned rule; H = 120, K_HOLD = 8, continuations {E2 teacher, E13 ORACLE-48500 student}, lazy evaluation)",
+ "labels_differing_from_teacher": 762,
+ "name": "e13b_bestof_of_48700_final_aggregate",
+ "near_tie_share_top2_margin_lt_1_on_sample": 0.89,
+ "oracle_fatal_label_rate_sample": {
+  "final_label_fatal": 3,
+  "final_label_fatal_rate": 0.03,
+  "nonempty_safe_set": 100,
+  "oracle": "M16 (H = 60, teacher continuation; full 18-action lookahead)",
+  "sample_size": 100,
+  "sampling": "uniform over pre-step-alive vulnerable states of the aggregate, seed 1717; full 18-action lookahead H=60, K_HOLD=8, alive_drop",
+  "teacher_label_fatal_rate": 0.03
+ },
+ "oracle_fatal_label_rate_sample_bestof_h120": {
+  "final_label_fatal": 2,
+  "final_label_fatal_rate": 0.02,
+  "nonempty_safe_set": 100,
+  "oracle": "M25_BESTOF_H120",
+  "sample_size": 100,
+  "sampling": "same 100 states as the M16 sample; lazy best-of query (label and teacher actions + non-empty scan)",
+  "teacher_label_fatal_rate": 0.02
+ },
+ "relabelled_states": 4560,
+ "share_within_120_decisions_before_a_hit_of_labelling_policy": 0.057,
+ "source_checkpoint_sha256": "3a0725a1325a82ee5f9bd64d95b801ef9a9b9a5526451b0d7e528b525c523480",
+ "source_policy": "E8 child of 48700 (init), on-policy DAgger rollouts, beta = 0",
+ "states": 80000,
+ "stay_share": 0.53525,
+ "task": "M27",
+ "teacher_label_stay_share": 0.5383625
+}

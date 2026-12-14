@@ -1,0 +1,932 @@
+{
+ "config": {
+  "H_long": 120,
+  "H_short": 60,
+  "K_hold": 8,
+  "budget": 1000000,
+  "danger_max_score": -1.0,
+  "differ_threshold": 0.1,
+  "fidelity_seed": 1919,
+  "hit_rule": "alive_drop",
+  "train_seeds": [
+   47000,
+   47001,
+   47002,
+   47003
+  ]
+ },
+ "decisions": {
+  "fidelity_processes": 37343,
+  "lookahead_frames_label_processes": 451193,
+  "replay": 18662,
+  "total": 507198
+ },
+ "dev_eval_seeds_used": 0,
+ "h19": {
+  "danger_share_differs": 0.14857142857142858,
+  "future_oracle_horizon": 120,
+  "threshold": 0.1,
+  "verdict": "FALSIFIED"
+ },
+ "headline": {
+  "k0_teacher_policy_hit_prehit_h120": 0.37,
+  "k0_teacher_policy_hit_prehit_h60": 0.22,
+  "k0_teacher_policy_hit_uniform_h120": 0.02,
+  "k0_teacher_policy_hit_uniform_h60": 0.0,
+  "teacher_prehit_oracle_fatal_h120": 0.34,
+  "teacher_prehit_oracle_fatal_h60": 0.2,
+  "teacher_prehit_within_hold_h120": 0.08,
+  "teacher_prehit_within_hold_h60": 0.08
+ },
+ "horizon_sensitivity": {
+  "all_states_safe_set_differs": 26,
+  "by_stratum_differs": {
+   "all": 26,
+   "danger_states": 26,
+   "pre_hit_stratum": 21,
+   "uniform_stratum": 5
+  },
+  "danger_share_differs": 0.14857142857142858,
+  "danger_states": 175,
+  "danger_states_safe_set_differs": 26,
+  "empty_safe_set_h120": 0,
+  "empty_safe_set_h60": 0,
+  "flip_h120_death_frame_bins": {
+   "101-110": 39,
+   "111-120": 24,
+   "61-70": 45,
+   "71-80": 46,
+   "81-90": 24,
+   "91-100": 6
+  },
+  "mean_safe_set_size_h120": 14.71,
+  "mean_safe_set_size_h60": 15.63,
+  "oracle_label_changed": 16,
+  "oracle_label_changed_danger": 16,
+  "outcomes_ended_without_hit_h120": 0,
+  "outcomes_safe_h60_fatal_h120": 184,
+  "pruned_label_changed": 16,
+  "pruned_vs_full_disagreement_h120": 1,
+  "safe_h120_subset_of_h60_all": true
+ },
+ "k0_teacher_policy_reference": {
+  "h120": {
+   "all": {
+    "rate": 0.195,
+    "states": 200,
+    "teacher_policy_hit": 39
+   },
+   "danger_states": {
+    "rate": 0.22285714285714286,
+    "states": 175,
+    "teacher_policy_hit": 39
+   },
+   "pre_hit_stratum": {
+    "rate": 0.37,
+    "states": 100,
+    "teacher_policy_hit": 37
+   },
+   "uniform_stratum": {
+    "rate": 0.02,
+    "states": 100,
+    "teacher_policy_hit": 2
+   }
+  },
+  "h60": {
+   "all": {
+    "rate": 0.11,
+    "states": 200,
+    "teacher_policy_hit": 22
+   },
+   "danger_states": {
+    "rate": 0.12571428571428572,
+    "states": 175,
+    "teacher_policy_hit": 22
+   },
+   "pre_hit_stratum": {
+    "rate": 0.22,
+    "states": 100,
+    "teacher_policy_hit": 22
+   },
+   "uniform_stratum": {
+    "rate": 0.0,
+    "states": 100,
+    "teacher_policy_hit": 0
+   }
+  }
+ },
+ "label_quality": {
+  "student": {
+   "h120": {
+    "all": {
+     "nonempty_safe_set": 200,
+     "oracle_fatal": 42,
+     "oracle_fatal_rate": 0.21,
+     "oracle_fatal_stay_share": 0.40476190476190477,
+     "oracle_fatal_that_are_stays": 17,
+     "states": 200
+    },
+    "danger_states": {
+     "nonempty_safe_set": 175,
+     "oracle_fatal": 42,
+     "oracle_fatal_rate": 0.24,
+     "oracle_fatal_stay_share": 0.40476190476190477,
+     "oracle_fatal_that_are_stays": 17,
+     "states": 175
+    },
+    "pre_hit_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 38,
+     "oracle_fatal_rate": 0.38,
+     "oracle_fatal_stay_share": 0.39473684210526316,
+     "oracle_fatal_that_are_stays": 15,
+     "states": 100
+    },
+    "uniform_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 4,
+     "oracle_fatal_rate": 0.04,
+     "oracle_fatal_stay_share": 0.5,
+     "oracle_fatal_that_are_stays": 2,
+     "states": 100
+    }
+   },
+   "h60": {
+    "all": {
+     "nonempty_safe_set": 200,
+     "oracle_fatal": 25,
+     "oracle_fatal_rate": 0.125,
+     "oracle_fatal_stay_share": 0.52,
+     "oracle_fatal_that_are_stays": 13,
+     "states": 200
+    },
+    "danger_states": {
+     "nonempty_safe_set": 175,
+     "oracle_fatal": 25,
+     "oracle_fatal_rate": 0.14285714285714285,
+     "oracle_fatal_stay_share": 0.52,
+     "oracle_fatal_that_are_stays": 13,
+     "states": 175
+    },
+    "pre_hit_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 24,
+     "oracle_fatal_rate": 0.24,
+     "oracle_fatal_stay_share": 0.5,
+     "oracle_fatal_that_are_stays": 12,
+     "states": 100
+    },
+    "uniform_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 1,
+     "oracle_fatal_rate": 0.01,
+     "oracle_fatal_stay_share": 1.0,
+     "oracle_fatal_that_are_stays": 1,
+     "states": 100
+    }
+   }
+  },
+  "teacher": {
+   "h120": {
+    "all": {
+     "nonempty_safe_set": 200,
+     "oracle_fatal": 36,
+     "oracle_fatal_rate": 0.18,
+     "oracle_fatal_stay_share": 0.1111111111111111,
+     "oracle_fatal_that_are_stays": 4,
+     "states": 200
+    },
+    "danger_states": {
+     "nonempty_safe_set": 175,
+     "oracle_fatal": 36,
+     "oracle_fatal_rate": 0.2057142857142857,
+     "oracle_fatal_stay_share": 0.1111111111111111,
+     "oracle_fatal_that_are_stays": 4,
+     "states": 175
+    },
+    "pre_hit_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 34,
+     "oracle_fatal_rate": 0.34,
+     "oracle_fatal_stay_share": 0.11764705882352941,
+     "oracle_fatal_that_are_stays": 4,
+     "states": 100
+    },
+    "uniform_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 2,
+     "oracle_fatal_rate": 0.02,
+     "oracle_fatal_stay_share": 0.0,
+     "oracle_fatal_that_are_stays": 0,
+     "states": 100
+    }
+   },
+   "h60": {
+    "all": {
+     "nonempty_safe_set": 200,
+     "oracle_fatal": 20,
+     "oracle_fatal_rate": 0.1,
+     "oracle_fatal_stay_share": 0.2,
+     "oracle_fatal_that_are_stays": 4,
+     "states": 200
+    },
+    "danger_states": {
+     "nonempty_safe_set": 175,
+     "oracle_fatal": 20,
+     "oracle_fatal_rate": 0.11428571428571428,
+     "oracle_fatal_stay_share": 0.2,
+     "oracle_fatal_that_are_stays": 4,
+     "states": 175
+    },
+    "pre_hit_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 20,
+     "oracle_fatal_rate": 0.2,
+     "oracle_fatal_stay_share": 0.2,
+     "oracle_fatal_that_are_stays": 4,
+     "states": 100
+    },
+    "uniform_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 0,
+     "oracle_fatal_rate": 0.0,
+     "oracle_fatal_stay_share": null,
+     "oracle_fatal_that_are_stays": 0,
+     "states": 100
+    }
+   }
+  }
+ },
+ "preregistration": "T-20261128-101",
+ "qa4_hold_split": {
+  "student": {
+   "h120": {
+    "all": {
+     "after_hold_rate": 0.175,
+     "death_after_hold": 35,
+     "death_frames": [
+      2,
+      4,
+      6,
+      6,
+      7,
+      7,
+      7,
+      9,
+      11,
+      12,
+      13,
+      15,
+      19,
+      26,
+      26,
+      27,
+      31,
+      34,
+      39,
+      40,
+      41,
+      49,
+      54,
+      57,
+      58,
+      62,
+      62,
+      63,
+      68,
+      70,
+      74,
+      75,
+      77,
+      86,
+      87,
+      102,
+      106,
+      107,
+      109,
+      112,
+      114,
+      120
+     ],
+     "death_within_hold": 7,
+     "nonempty_safe_set": 200,
+     "oracle_fatal": 42,
+     "oracle_fatal_rate": 0.21,
+     "within_hold_rate": 0.035
+    },
+    "pre_hit_stratum": {
+     "after_hold_rate": 0.31,
+     "death_after_hold": 31,
+     "death_frames": [
+      2,
+      4,
+      6,
+      6,
+      7,
+      7,
+      7,
+      9,
+      11,
+      12,
+      13,
+      15,
+      19,
+      26,
+      27,
+      31,
+      34,
+      39,
+      40,
+      41,
+      49,
+      54,
+      57,
+      58,
+      62,
+      62,
+      63,
+      68,
+      70,
+      74,
+      75,
+      77,
+      86,
+      87,
+      102,
+      106,
+      107,
+      109
+     ],
+     "death_within_hold": 7,
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 38,
+     "oracle_fatal_rate": 0.38,
+     "within_hold_rate": 0.07
+    },
+    "uniform_stratum": {
+     "after_hold_rate": 0.04,
+     "death_after_hold": 4,
+     "death_frames": [
+      26,
+      112,
+      114,
+      120
+     ],
+     "death_within_hold": 0,
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 4,
+     "oracle_fatal_rate": 0.04,
+     "within_hold_rate": 0.0
+    }
+   },
+   "h60": {
+    "all": {
+     "after_hold_rate": 0.09,
+     "death_after_hold": 18,
+     "death_frames": [
+      2,
+      4,
+      6,
+      6,
+      7,
+      7,
+      7,
+      9,
+      11,
+      12,
+      13,
+      15,
+      19,
+      26,
+      26,
+      27,
+      31,
+      34,
+      39,
+      40,
+      41,
+      49,
+      54,
+      57,
+      58
+     ],
+     "death_within_hold": 7,
+     "nonempty_safe_set": 200,
+     "oracle_fatal": 25,
+     "oracle_fatal_rate": 0.125,
+     "within_hold_rate": 0.035
+    },
+    "pre_hit_stratum": {
+     "after_hold_rate": 0.17,
+     "death_after_hold": 17,
+     "death_frames": [
+      2,
+      4,
+      6,
+      6,
+      7,
+      7,
+      7,
+      9,
+      11,
+      12,
+      13,
+      15,
+      19,
+      26,
+      27,
+      31,
+      34,
+      39,
+      40,
+      41,
+      49,
+      54,
+      57,
+      58
+     ],
+     "death_within_hold": 7,
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 24,
+     "oracle_fatal_rate": 0.24,
+     "within_hold_rate": 0.07
+    },
+    "uniform_stratum": {
+     "after_hold_rate": 0.01,
+     "death_after_hold": 1,
+     "death_frames": [
+      26
+     ],
+     "death_within_hold": 0,
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 1,
+     "oracle_fatal_rate": 0.01,
+     "within_hold_rate": 0.0
+    }
+   }
+  },
+  "teacher": {
+   "h120": {
+    "all": {
+     "after_hold_rate": 0.14,
+     "death_after_hold": 28,
+     "death_frames": [
+      2,
+      3,
+      5,
+      5,
+      6,
+      6,
+      7,
+      7,
+      13,
+      18,
+      20,
+      23,
+      31,
+      34,
+      39,
+      40,
+      51,
+      54,
+      57,
+      58,
+      63,
+      63,
+      67,
+      68,
+      70,
+      71,
+      72,
+      75,
+      77,
+      81,
+      87,
+      105,
+      107,
+      109,
+      112,
+      120
+     ],
+     "death_within_hold": 8,
+     "nonempty_safe_set": 200,
+     "oracle_fatal": 36,
+     "oracle_fatal_rate": 0.18,
+     "within_hold_rate": 0.04
+    },
+    "pre_hit_stratum": {
+     "after_hold_rate": 0.26,
+     "death_after_hold": 26,
+     "death_frames": [
+      2,
+      3,
+      5,
+      5,
+      6,
+      6,
+      7,
+      7,
+      13,
+      18,
+      20,
+      23,
+      31,
+      34,
+      39,
+      40,
+      51,
+      54,
+      57,
+      58,
+      63,
+      63,
+      67,
+      68,
+      70,
+      71,
+      72,
+      75,
+      77,
+      81,
+      87,
+      105,
+      107,
+      109
+     ],
+     "death_within_hold": 8,
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 34,
+     "oracle_fatal_rate": 0.34,
+     "within_hold_rate": 0.08
+    },
+    "uniform_stratum": {
+     "after_hold_rate": 0.02,
+     "death_after_hold": 2,
+     "death_frames": [
+      112,
+      120
+     ],
+     "death_within_hold": 0,
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 2,
+     "oracle_fatal_rate": 0.02,
+     "within_hold_rate": 0.0
+    }
+   },
+   "h60": {
+    "all": {
+     "after_hold_rate": 0.06,
+     "death_after_hold": 12,
+     "death_frames": [
+      2,
+      3,
+      5,
+      5,
+      6,
+      6,
+      7,
+      7,
+      13,
+      18,
+      20,
+      23,
+      31,
+      34,
+      39,
+      40,
+      51,
+      54,
+      57,
+      58
+     ],
+     "death_within_hold": 8,
+     "nonempty_safe_set": 200,
+     "oracle_fatal": 20,
+     "oracle_fatal_rate": 0.1,
+     "within_hold_rate": 0.04
+    },
+    "pre_hit_stratum": {
+     "after_hold_rate": 0.12,
+     "death_after_hold": 12,
+     "death_frames": [
+      2,
+      3,
+      5,
+      5,
+      6,
+      6,
+      7,
+      7,
+      13,
+      18,
+      20,
+      23,
+      31,
+      34,
+      39,
+      40,
+      51,
+      54,
+      57,
+      58
+     ],
+     "death_within_hold": 8,
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 20,
+     "oracle_fatal_rate": 0.2,
+     "within_hold_rate": 0.08
+    },
+    "uniform_stratum": {
+     "after_hold_rate": 0.0,
+     "death_after_hold": 0,
+     "death_frames": [],
+     "death_within_hold": 0,
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 0,
+     "oracle_fatal_rate": 0.0,
+     "within_hold_rate": 0.0
+    }
+   }
+  }
+ },
+ "reference": "research/rsi/evidence/m16_oracle_hitfix_20261129",
+ "sealed_final_seeds_used": 0,
+ "task": "M19",
+ "teacher_label_vs_policy_pre_hit": {
+  "h120": {
+   "pre_hit_nonempty": 100,
+   "teacher_label_fatal": 34,
+   "teacher_label_fatal_and_teacher_policy_hit": 32,
+   "teacher_label_fatal_but_teacher_policy_survives": 2,
+   "teacher_label_safe_but_teacher_policy_hit": 5
+  },
+  "h60": {
+   "pre_hit_nonempty": 100,
+   "teacher_label_fatal": 20,
+   "teacher_label_fatal_and_teacher_policy_hit": 18,
+   "teacher_label_fatal_but_teacher_policy_survives": 2,
+   "teacher_label_safe_but_teacher_policy_hit": 4
+  }
+ },
+ "validity": {
+  "complete": true,
+  "fidelity": {
+   "checked": 12,
+   "mismatches": 0,
+   "pass": true,
+   "rows": [
+    {
+     "action": 7,
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 9168163652251696329,
+      "digest_seq_sha256": "767ae16a53c990f76c48c1f638f8bee9d659c5c6794843c1db4f3b418e8cc1d8",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 9168163652251696329,
+      "digest_seq_sha256": "767ae16a53c990f76c48c1f638f8bee9d659c5c6794843c1db4f3b418e8cc1d8",
+      "frames": 120
+     },
+     "i": 6082,
+     "match": true,
+     "seed": 47001
+    },
+    {
+     "action": 12,
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 17748562419549704948,
+      "digest_seq_sha256": "3fa245ddaf54389afa1b0f310f169d680ae921a621d02e1ab615db0be2824c6e",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 17748562419549704948,
+      "digest_seq_sha256": "3fa245ddaf54389afa1b0f310f169d680ae921a621d02e1ab615db0be2824c6e",
+      "frames": 120
+     },
+     "i": 2317,
+     "match": true,
+     "seed": 47000
+    },
+    {
+     "action": 6,
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 5189040958435040899,
+      "digest_seq_sha256": "4d2d9949ecabf50436f7b172145d2f9c8c870b864b55f8be5727eb58df013e50",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 5189040958435040899,
+      "digest_seq_sha256": "4d2d9949ecabf50436f7b172145d2f9c8c870b864b55f8be5727eb58df013e50",
+      "frames": 120
+     },
+     "i": 6750,
+     "match": true,
+     "seed": 47001
+    },
+    {
+     "action": 9,
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 17900036308224542425,
+      "digest_seq_sha256": "35e86faa1c0284b0c9e46451f1dea80454ce7afb5fa676b75861c69f5f2fd8ff",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 17900036308224542425,
+      "digest_seq_sha256": "35e86faa1c0284b0c9e46451f1dea80454ce7afb5fa676b75861c69f5f2fd8ff",
+      "frames": 120
+     },
+     "i": 1938,
+     "match": true,
+     "seed": 47002
+    },
+    {
+     "action": 7,
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 13835044858895650749,
+      "digest_seq_sha256": "da424529497353c95205d916d8c6a461717fe52b425abddde57408c4c131537c",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 13835044858895650749,
+      "digest_seq_sha256": "da424529497353c95205d916d8c6a461717fe52b425abddde57408c4c131537c",
+      "frames": 120
+     },
+     "i": 1686,
+     "match": true,
+     "seed": 47001
+    },
+    {
+     "action": 12,
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 6845250327788843381,
+      "digest_seq_sha256": "415f6bd1f434e9cb3ce1e492ffeb8d1c1230aed54f3df3fd7d92e54138180818",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 6845250327788843381,
+      "digest_seq_sha256": "415f6bd1f434e9cb3ce1e492ffeb8d1c1230aed54f3df3fd7d92e54138180818",
+      "frames": 120
+     },
+     "i": 323,
+     "match": true,
+     "seed": 47001
+    },
+    {
+     "action": 7,
+     "fork": {
+      "alive": false,
+      "death_frame": 60,
+      "digest_end": 16530647397302629547,
+      "digest_seq_sha256": "9df90d4ba8fcc2deb09d73bcd7006ae7287e3666bd14aadf1f612d929f0b67ae",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": false,
+      "death_frame": 60,
+      "digest_end": 16530647397302629547,
+      "digest_seq_sha256": "9df90d4ba8fcc2deb09d73bcd7006ae7287e3666bd14aadf1f612d929f0b67ae",
+      "frames": 120
+     },
+     "i": 3263,
+     "match": true,
+     "seed": 47003
+    },
+    {
+     "action": 8,
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 16470590362398190777,
+      "digest_seq_sha256": "d21e69fe55685ead6aae8ee815b1f87996eb1b29033c00fd7415fc7fff5f30c3",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 16470590362398190777,
+      "digest_seq_sha256": "d21e69fe55685ead6aae8ee815b1f87996eb1b29033c00fd7415fc7fff5f30c3",
+      "frames": 120
+     },
+     "i": 379,
+     "match": true,
+     "seed": 47003
+    },
+    {
+     "action": 15,
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 3465427762330456271,
+      "digest_seq_sha256": "604a211c227d52020443ed1ad8529934e4eb3a4267204fc60c051c43dc965f09",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 3465427762330456271,
+      "digest_seq_sha256": "604a211c227d52020443ed1ad8529934e4eb3a4267204fc60c051c43dc965f09",
+      "frames": 120
+     },
+     "i": 4101,
+     "match": true,
+     "seed": 47001
+    },
+    {
+     "action": 9,
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 6389651619801820687,
+      "digest_seq_sha256": "c3d725c3d20f55009f5c7ae56e5633a07327a8533a628107670217ffbde88934",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 6389651619801820687,
+      "digest_seq_sha256": "c3d725c3d20f55009f5c7ae56e5633a07327a8533a628107670217ffbde88934",
+      "frames": 120
+     },
+     "i": 1957,
+     "match": true,
+     "seed": 47002
+    },
+    {
+     "action": "k0",
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 7575368200910144805,
+      "digest_seq_sha256": "af0e8b51458809c40060047d1a231341f3fe861598f80282918d7233a90ec076",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 7575368200910144805,
+      "digest_seq_sha256": "af0e8b51458809c40060047d1a231341f3fe861598f80282918d7233a90ec076",
+      "frames": 120
+     },
+     "i": 4491,
+     "match": true,
+     "seed": 47002
+    },
+    {
+     "action": "k0",
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 3341320544309453132,
+      "digest_seq_sha256": "0db5c02db27a24e2b6130f4a2b52d548d33323bb8d563059599eb5a3d716e1b0",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 3341320544309453132,
+      "digest_seq_sha256": "0db5c02db27a24e2b6130f4a2b52d548d33323bb8d563059599eb5a3d716e1b0",
+      "frames": 120
+     },
+     "i": 2616,
+     "match": true,
+     "seed": 47000
+    }
+   ]
+  },
+  "prefix_mismatch_rows": [],
+  "prefix_mismatches": 0,
+  "prefix_pairs_checked": 3600,
+  "states": 200,
+  "threads_at_start": {
+   "47000": 1,
+   "47001": 1,
+   "47002": 1,
+   "47003": 1
+  },
+  "valid": true
+ }
+}

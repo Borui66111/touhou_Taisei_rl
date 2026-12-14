@@ -1,0 +1,56 @@
+{
+ "all_ok": true,
+ "cases": [
+  {
+   "case": "teacher",
+   "desync_lines": [],
+   "expect_pass": true,
+   "log_tail": "gr:global/3   W: resource/texture_loader/basisu>texture_loader_basisu_sanitize_levels: stage1/horizon: Mip level 2 dimensions are not multiples of 4 (910x364); number of levels reduced 12 -> 2\nstage_comain[1]    W: video>video_update_mode_lists: No available fullscreen modes\nE: thread>thread_shutdown: Thread 'taskmgr:global/1' had non-zero refcount of 3\nE: thread>thread_shutdown: Thread 'taskmgr:global/3' had non-zero refcount of 37\nE: thread>thread_shutdown: Thread 'taskmgr:global/2' had non-zero refcount of 48\nE: thread>thread_shutdown: Thread 'taskmgr:global/0' had non-zero refcount of 105\n",
+   "ok": true,
+   "returncode": 0,
+   "tsr": "e2_risk_teacher.tsr",
+   "tsr_sha256": "27d6bbbda0931cda6a540004bc03733ae25f1a8c8f46138ea0fd49bc60a77e6b"
+  },
+  {
+   "case": "e7",
+   "desync_lines": [],
+   "expect_pass": true,
+   "log_tail": "mgr:global/2   W: resource/texture_loader/basisu>texture_loader_basisu_sanitize_levels: stage1/horizon: Mip level 2 dimensions are not multiples of 4 (910x364); number of levels reduced 12 -> 2\nstage_comain[1]    W: video>video_update_mode_lists: No available fullscreen modes\nE: thread>thread_shutdown: Thread 'taskmgr:global/0' had non-zero refcount of 8\nE: thread>thread_shutdown: Thread 'taskmgr:global/2' had non-zero refcount of 75\nE: thread>thread_shutdown: Thread 'taskmgr:global/3' had non-zero refcount of 70\nE: thread>thread_shutdown: Thread 'taskmgr:global/1' had non-zero refcount of 40\n",
+   "ok": true,
+   "returncode": 0,
+   "tsr": "e7_dagger_seed48700.tsr",
+   "tsr_sha256": "d5f347c87e6d0ef44922ff5fa8ba90f7286dd7deeaa32b82b632044d5893fe38"
+  },
+  {
+   "case": "e7_tampered",
+   "desync_lines": [
+    "W: replay/state>replay_state_check_desync: Frame 1200: replay desync detected! 0x5cb1 != 0x5823"
+   ],
+   "expect_pass": false,
+   "log_tail": " references\nW: resource>res_shutdown: atlas 'huge' still has 2 references\nW: resource>res_shutdown: atlas 'portraits' still has 39 references\nW: resource>res_shutdown: atlas 'common' still has 146 references\nW: resource>res_shutdown: atlas 'common_ui' still has 11 references\nE: thread>thread_shutdown: Thread 'taskmgr:global/0' had non-zero refcount of 102\nE: thread>thread_shutdown: Thread 'taskmgr:global/3' had non-zero refcount of 40\nE: thread>thread_shutdown: Thread 'taskmgr:global/1' had non-zero refcount of 7\nE: thread>thread_shutdown: Thread 'taskmgr:global/2' had non-zero refcount of 47\n",
+   "ok": true,
+   "returncode": 1,
+   "tsr": "e7_tampered_event.tsr",
+   "tsr_sha256": "030326d9ad4d65e6d4264e0c25d81f4eb80ca0bba86b280b035c64a686b99a6d"
+  },
+  {
+   "case": "teacher_tamper",
+   "desync_lines": [
+    "W: replay/state>replay_state_check_desync: Frame 1200: replay desync detected! 0xa6f2 != 0x3b3f"
+   ],
+   "expect_pass": false,
+   "log_tail": " references\nW: resource>res_shutdown: atlas 'huge' still has 2 references\nW: resource>res_shutdown: atlas 'portraits' still has 39 references\nW: resource>res_shutdown: atlas 'common' still has 146 references\nW: resource>res_shutdown: atlas 'common_ui' still has 11 references\nE: thread>thread_shutdown: Thread 'taskmgr:global/3' had non-zero refcount of 49\nE: thread>thread_shutdown: Thread 'taskmgr:global/0' had non-zero refcount of 30\nE: thread>thread_shutdown: Thread 'taskmgr:global/1' had non-zero refcount of 77\nE: thread>thread_shutdown: Thread 'taskmgr:global/2' had non-zero refcount of 40\n",
+   "ok": true,
+   "returncode": 1,
+   "tsr": "teacher_tampered.tsr",
+   "tsr_sha256": "660201293902afa2bb5a1e72d5384f2176bce396d1bb8c16cc81d67af5853617"
+  }
+ ],
+ "exe": "/home/claude/rt/taisei-sim-rebuild/build/src/taisei",
+ "exe_sha256": "9e33f533a412ac1a4c615b7b8d810a271e2a81c8edd443e280004a421c42f811",
+ "tamper_step": {
+  "rc": 0,
+  "stderr": "",
+  "stdout": "{\"event_index\": 1113, \"events\": 4053, \"frame\": 1002, \"new_value\": 0, \"old_value\": 3, \"source_sha256\": \"27d6bbbda0931cda6a540004bc03733ae25f1a8c8f46138ea0fd49bc60a77e6b\", \"tampered_sha256\": \"660201293902afa2bb5a1e72d5384f2176bce396d1bb8c16cc81d67af5853617\", \"trailer_bytes\": 1}\n"
+ }
+}

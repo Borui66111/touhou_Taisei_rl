@@ -1,0 +1,5 @@
+{"job_id": "m101-cp1-20261211", "entry": "research/rsi/m101_s3_normal_probe.py", "timeout_minutes": 150, "label_procs": 1,
+ "note": "M101 CP1 (preregistration T-20261128-313): per lineage 8 COMBO (M75 index-107 + S30 via the pinned M97 child, Stage 3 Normal) then 8 NONE (policy alone, report/falsifier reference), val 125500-125507, 20k cap, deterministic; per-job hard stop 330,000; CPU recorded",
+ "matrix": [{"name": "cp1-48500", "args": ["m101-cp1", "--parent", "48500"]},
+            {"name": "cp1-48600", "args": ["m101-cp1", "--parent", "48600"]},
+            {"name": "cp1-48700", "args": ["m101-cp1", "--parent", "48700"]}]}

@@ -1,0 +1,39 @@
+{
+ "job_id": "m115-cp2-20261212",
+ "entry": "research/rsi/m115_late_combo.py",
+ "timeout_minutes": 300,
+ "label_procs": 1,
+ "note": "M115 CP2 under Amendment A (T-20261128-379, lane B): per lineage, ARM = LATE-107 (M111 ARM-L-107) only, BOMB stack (S30F + M98 rule, skill head unforced), dev 42152-42167 on S5 Easy / S6 Easy (30k) and S3 Normal (20k), seed-major; REF dev = committed M112 CP2 B89 episodes (identity gate PASS, cp2_identity/identity.json); per-job hard stop 1,280,720 (= worst case, 48 eps); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp2-48500",
+   "args": [
+    "m115-cp2",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1280720"
+   ]
+  },
+  {
+   "name": "cp2-48600",
+   "args": [
+    "m115-cp2",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1280720"
+   ]
+  },
+  {
+   "name": "cp2-48700",
+   "args": [
+    "m115-cp2",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1280720"
+   ]
+  }
+ ]
+}

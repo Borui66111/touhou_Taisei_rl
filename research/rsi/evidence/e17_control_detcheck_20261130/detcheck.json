@@ -1,0 +1,86 @@
+{
+ "boundaries_identical_excluding_wall_s": true,
+ "candidate": "aux_teacher_48500",
+ "check": "C0 (brief 2026-11-30-b): determinism of the committed E17 AUX-TEACHER control",
+ "checkpoint_tensors_identical": true,
+ "decisions": 140832,
+ "files": {
+  "buffer_labels.npz": {
+   "committed": "4f2a980ea75cc80f7c637bb7eeb9287672ae0547c4e17c9ba033c93f7400d956",
+   "identical": true,
+   "new": "4f2a980ea75cc80f7c637bb7eeb9287672ae0547c4e17c9ba033c93f7400d956"
+  },
+  "model.pt": {
+   "committed": "d72ca9de8266192d4275c1ffd7a5c2c915f1c1d6f0be2392a463b7219ad11248",
+   "identical": false,
+   "metadata_differences": [
+    {
+     "committed": "'/home/claude/taisei-sim-rebuild/install/usr/local/lib/x86_64-linux-gnu/libtaisei_sim.so'",
+     "new": "'/home/claude/work/my_test/upstream/taisei-sim-rebuild/install/usr/local/lib/x86_64-linux-gnu/libtaisei_sim.so'",
+     "path": "config.library_path"
+    },
+    {
+     "committed": "'/home/claude/taisei-sim-rebuild/install/usr/local/share/taisei'",
+     "new": "'/home/claude/work/my_test/upstream/taisei-sim-rebuild/install/usr/local/share/taisei'",
+     "path": "config.resource_path"
+    },
+    {
+     "only_in": "new",
+     "path": "config.stay_min_displacement_px"
+    },
+    {
+     "only_in": "new",
+     "path": "config.stay_rule"
+    },
+    {
+     "only_in": "new",
+     "path": "config.stay_window_frames"
+    }
+   ],
+   "new": "e92d75bada1d87ef6c1b581eaa351e5ff3db1e0cf295f4f5a6a7dc6da9b99e09",
+   "tensor_differences": [],
+   "tensors_compared": 42,
+   "tensors_identical": true
+  },
+  "steps.jsonl.gz": {
+   "committed": "6c43fb96392e61e88f769ed8999f08d15a1d01201980f38d0c6068d2d5c9dee8",
+   "identical": true,
+   "new": "6c43fb96392e61e88f769ed8999f08d15a1d01201980f38d0c6068d2d5c9dee8"
+  }
+ },
+ "first_difference": null,
+ "identical": true,
+ "provenance": {
+  "cpu_count": 2,
+  "library_sha256": "fecd9e76357618c42a2b945b5440f3fa5896ec45e811f1baebb23d4b6cd9bba2",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39",
+  "python": "3.13.18",
+  "repo_head_at_run": "9447c3030dfe096d50f8312d546628296a5770a2",
+  "torch": {
+   "cuda_build": "12.8",
+   "device": "cpu",
+   "git_version": "5811a8d7da873dd699ff6687092c225caffcf1bb",
+   "num_threads": 2,
+   "version": "2.9.1+cu128"
+  },
+  "upstream_public_lock": {
+   "COMMIT": "5668c41b41f7227d21fc80cf56997d4d30356ce7",
+   "PATCH": "0001-libtaisei_sim-taisei-sim-ABI-v1-reconstruction.patch",
+   "PATCH_SHA256": "15c5defc44e7c59e5b789d5aadd71a43301749d5aee462e253396fa10a4e209a",
+   "REPO_URL": "https://github.com/taisei-project/taisei.git",
+   "SDL_REPO": "https://github.com/taisei-project/SDL.git",
+   "SDL_TAG": "taisei-3.4.12",
+   "SUBMODULE_external/basis_universal": "380ef9389b38ec42506d5728dd05e94ac2f3c301",
+   "SUBMODULE_external/gamecontrollerdb": "7988b5e84c31616200ee2ffd2347386c6b3165a8",
+   "SUBMODULE_external/koishi": "5701d88c413508c75b5ac69faf1de7dc629e0f7d",
+   "SUBMODULE_external/openlibm": "8f5d88c270e4a46b152635dedad2eb4bc17a1dc2"
+  }
+ },
+ "rows_committed": 276,
+ "rows_compared": 276,
+ "rows_identical": 276,
+ "rows_new": 276,
+ "scope": "full re-train (all rows), more than the brief minimum (critic warm-up + first PPO phase)",
+ "task": "M29",
+ "wall_s": 1.2
+}

@@ -1,0 +1,5 @@
+{"job_id": "m83-rollouts-20261209", "entry": "research/rsi/m83_hit_predictor.py", "timeout_minutes": 120, "label_procs": 4,
+ "note": "M83 data step 1 (brief 2026-12-09-e; preregistration T-20261128-253): per child, the 10 train + 4 held-out Stage 3 Easy 10k rollouts (116000-116029 / 117000-117011) through torch_ppo.evaluate with the read-only spy; CPU vendor recorded",
+ "matrix": [{"name": "roll-48500", "args": ["m83-rollouts", "--cand", "e28r_s3ppo_of_48500"]},
+            {"name": "roll-48600", "args": ["m83-rollouts", "--cand", "e28r_s3ppo_of_48600"]},
+            {"name": "roll-48700", "args": ["m83-rollouts", "--cand", "e28r_s3ppo_of_48700"]}]}

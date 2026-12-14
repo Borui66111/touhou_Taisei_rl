@@ -1,0 +1,100 @@
+{
+ "m61_projection_method_report_only": {
+  "cpu_s": 16153.147069826671,
+  "inputs": {
+   "eval_s_per_job": {
+    "card": 112.10000000000001,
+    "maskoff": 36.0,
+    "mech": 224.0,
+    "s1": 38.04270833333333,
+    "s3": 72.05208333333333
+   },
+   "m60_rollout_decisions_per_s": {
+    "n": [
+     12,
+     12
+    ],
+    "s1": 329.1278113000549,
+    "s3": 110.7297087808659
+   },
+   "ppo_overhead_s_per_decision": 0.0018250068086761995,
+   "probe_rates": {
+    "s1": 205.62,
+    "s3": 101.19
+   },
+   "rates_used": {
+    "s1": 205.62,
+    "s3": 92.11490169670792
+   },
+   "s3_rate_from_m60_plus_overhead": 92.11490169670792
+  },
+  "limit_s": 12600,
+  "per_candidate_cpu_s": {
+   "card": 112.10000000000001,
+   "lc": 288.2083333333333,
+   "maskoff": 288.0,
+   "mech": 224.0,
+   "primary_eval": 1761.5166666666664,
+   "train": 2710.5573566088906
+  },
+  "projected_wall_s": 8076.573534913336,
+  "projected_wall_s_without_report_only": 6708.111034913336,
+  "within_limit": true
+ },
+ "projection": {
+  "chain_s": 5766.420134228188,
+  "cpu_s": 17291.98988911584,
+  "limit_s": 12600,
+  "m61_per_candidate_wall_s": {
+   "e28_s3ppo_of_48500": {
+    "card": 126.5,
+    "eval_s1": 762.8999999999999,
+    "eval_s3": 1444.6999999999998,
+    "lc_s1": 190.72499999999997,
+    "lc_s3": 354.40000000000003,
+    "maskoff": 279.3,
+    "train": 3033.7000000000003
+   },
+   "e28_s3ppo_of_48600": {
+    "card": 118.30000000000001,
+    "eval_s1": 717.5,
+    "eval_s3": 1398.6,
+    "lc_s1": 179.375,
+    "lc_s3": 353.1,
+    "maskoff": 262.3,
+    "train": 2964.2999999999997
+   },
+   "e28_s3ppo_of_48700": {
+    "card": 129.5,
+    "eval_s1": 755.8,
+    "eval_s3": 1469.0,
+    "lc_s1": 188.95,
+    "lc_s3": 318.4,
+    "maskoff": 274.5,
+    "train": 2872.7000000000003
+   }
+  },
+  "note": "mechanism replay cut (budget); Stage 1 learning curve added",
+  "projected_wall_s": 8645.99494455792,
+  "scale_by_stage": {
+   "s1": 0.9503939305515027,
+   "s3": 0.9165925486708173
+  },
+  "scale_vs_m61": 0.9503939305515027,
+  "within_limit": true
+ },
+ "s1": {
+  "decisions": 5120,
+  "decisions_per_s": 205.62,
+  "process_wall_s": 26.1,
+  "rc": 0,
+  "train_wall_s": 24.9
+ },
+ "s3": {
+  "decisions": 5120,
+  "decisions_per_s": 101.19,
+  "process_wall_s": 51.9,
+  "rc": 0,
+  "train_wall_s": 50.6
+ }
+}

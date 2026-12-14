@@ -1,0 +1,421 @@
+{
+ "active_fork": "tti_fork_comb.first_hit(snapshot, history, tele=True) = min(fork2 fd2_m0, tele_r6) per action",
+ "base_base_rules": "M122 (lane A): Stage 6 death anatomy under fork2 -- diagnosis on SPENT VAL logs (no training, no new seed, no dev,\nno sealed seed; no counted episode).\n\nBrief claude/taisei-rsi-worker-brief-20261213-c.md (supervisor Cycle 84; carries brief -b section 2 with the T class\nruled exactly). This file and its declaration (`declare` mode -> declaration.json) are committed BEFORE any sample\nlife loss is classified; the plumbing smoke (`smoke` mode) runs on 2 episodes outside both samples.\n\nQuestion: are Stage 6 Easy life losses of the M119 ARM (LATE-107-COMBO + S30F shield on the kinematic fork fd2_m0 +\nM112 learned layer + M98 rule) now TRAPPED (no dodge exists 15 decisions before the death), UNSEEN by the arm's active\nfork, or ESCAPABLE but mis-escaped by the shield?\n\nSAMPLE (fixed by the brief; val only):\n  primary  = M119 CP1 ARM S6E: fanout/results/m119-cp1-20261212/cp1-<p>/cp1/s6e/m119_f2_of_<p>/bomb/139100..139107,\n             lineages 48500 / 48600 / 48700 (24 episodes; every life loss; 75 by the committed traces);\n  report   = M120 CP1 ARM S6E: fanout/results/m120-cp1-20261213/cp1-<p>/cp1/s6e/m120_tele_of_<p>/bomb/145100..145107\n             (24 episodes; 74 life losses); report only.\n  smoke    = M119 CP1 ARM S5E 48500 / 139005 and 48700 / 139005 (outside both samples; first life loss only).\nPIPELINE (one episode per process, single-threaded Taisei: oracle_nothreads.c shim, TAISEI_LOG_ASYNC=0, 1 torch\n  thread): open-loop re-simulation of the committed actions (trace col 0, Bomb at the committed bomb_steps; = the\n  committed replay child's input, as M118) through torch_ppo.TaiseiEnv with TSKILL3 v1 installed (m54._install) and a\n  history layer (pushes every observed native snapshot into a tti_fork2.ProjectileHistory, as M119's Fork2Env does).\n  Fidelity (fail closed per episode -> skipped and counted): before every step native player.alive == trace col 3;\n  primary + smoke: at EVERY decision the M119 ARM stack recomputed here (STUDENT below) reproduces the committed shield\n  row [move, a, over, t_chosen, t_new, fallback] exactly and a == trace col 0 (the policy identity of the student);\n  report: at every window decision and every 10th decision the tele_r6 fork (tti_fork_tele radius 6, the M120 ARM's\n  fork) reproduces the committed row (t of trace col 1 == row col 3; if overridden / fallback, t of row col 1 ==\n  row col 4; M118's check).\nLIFE LOSS at decision k: trace col 3 == 1 and col 4 == 0 (pre alive, post not alive).\nCLASSES per life loss (first match in this order; precedence declared here):\n  B      Bomb active at S_k (native player.bomb_active before the fatal step) OR the killer (M118 find_killer, from\n         native S_k / S_{k+1}) is an enemy body or unidentified (\"Bomb active / other\").\n  N      T not evaluable: j = k - 15 < 0 or j before the previous life loss's respawn end (M57 state_plan rule: first\n         decision after the previous hit whose pre-state is alive and not invulnerable).\n  T      trapped: at j = k - 15 (M57 VERDICT_K), from the native state, each of the 18 moves is held K_HOLD = 8 frames\n         and continued up to H = 120 frames with m25_best_of_continuation.continuation_policy (hit rule alive_drop,\n         H_PREFIX 60), continuation set {v3-m3 teacher (unmasked first argmax of risk_aware_scores_geom(obs, raw\n         bullets, margin 3), as M37 / M57), STUDENT}; safe iff a continuation survives (m57_death_anatomy.best_of_safe:\n         teacher first, student only for teacher-fatal actions); T iff the safe set is empty. Skill 0 everywhere\n         (continuation_policy steps (move, 0); no Bomb in the hold or either continuation).\n  U      unseen: at j0 = k - 5 the arm's ACTIVE fork (primary: fd2_m0 fork2 with the replay's history; report: tele_r6)\n         predicts no hit for the PLAYED action (trace col 0 at j0, held) within its 60-frame horizon (decoded None).\n  E-sel  escapable (not T), fork saw it (not U), and the shield overrode (row col 2 == 1) at some decision j0..k.\n  E-pass escapable, fork saw it, the shield did not override at any decision j0..k (safe / fallback / Bomb rule).\nSTUDENT = the M119 ARM full stack's movement with the Bomb channel forced 0: LATE-107-COMBO (model file + sha =\n  m119.model_path / committed_model_sha of m119_f2_of_<p>) masked deterministic argmax -> tti_shield_ext.\n  shield_action_ext(x2, masked logits, move, H = tsb.H 30, fallback = tsb.FALLBACK) with x2 = tti_fork2.substitute_tti\n  (x, fork2 fd2_m0 first hits of the current snapshot and history) -- M119's Fork2Guard computation; the M112 learned\n  layer and the M98 rule only add Bomb requests, which are forced 0 here. Same student for the report sample (ruling b).\nT COVERAGE: primary = every life loss. Report sample = a seeded random half (random.Random(122) sample of\n  ceil(74 / 2) = 37 of its life-loss keys, sorted; fallback of brief -b section 2 applied where it costs the primary\n  nothing: the full-T worst case 1.66M exceeds 1.5M, this plan's worst case does not). Report-sample life losses without\n  T get no primary class (reported separately: their B / U / E view ignoring T).\nREPORT ONLY: the arm's fork predicts the death at j0 (t <= d + 2, d = 6; M118's rule); M118's exact played-path fork at\n  j0; killer kind, NOCLEAR share (killer projectile flags & 16), nonlinear (M118 motion > 2 px over k-10..k), boss phase\n  index at death and the class table by boss phase; safe-set size histogram and witnesses; T x U cross table (and the\n  classes with U before T); Bomb stock and Bomb active at k - 15 and committed Bomb steps in k-15..k for every T life\n  loss; overrides / fallbacks j0..k; per lineage. Not computed (budget): T with LATE-107 argmax alone as the student.\nPREREGISTERED READING (brief -b section 2, on the PRIMARY classes; shares of all S6 life losses in the primary sample):\n  T >= 40 % -> \"S6 needs earlier positioning\"; E-sel >= 40 % -> \"shield escape selection\"; U >= 30 % -> \"perception\n  still blind\"; otherwise \"mixed\". Every rule that holds is reported; the reading is the first in this order. No\n  SUPPORTED / FALSIFIED claim.\nBUDGET: <= 1.5M decisions (replay steps + continuation frames + smoke + fidelity), hard stop 2.0M; the declared worst\n  case is checked before launching.\nModes: declare | smoke | run (orchestration) | diag / fresh (children) | compute | recompute\n",
+ "base_base_script_sha256": "bf6ebd0512e6ac5768ff9b9046db4688882a714cd13c633b297cc47ab0c5f96f",
+ "base_declarations": "M122 @ 4957a0d3; M124 @ 0d4c481c",
+ "base_rules": "M124 (lane B): Stage 6 death anatomy under the COMBINED fork -- diagnosis on SPENT VAL logs (no training, no new\nseed, no dev, no sealed seed; no counted episode). No SUPPORTED / FALSIFIED claim.\n\nBrief claude/taisei-rsi-worker-brief-20261213-d.md, lane B follow-up M124 (supervisor Cycle 85; dispatched Cycle 86).\nThis file, its test and its declaration (`declare` -> evidence/m124_comb_anatomy_20261213/declaration.json) are\ncommitted BEFORE any sample life loss is classified; the plumbing smoke (`smoke`) runs on 2 episodes outside the sample.\n\nTHIN WRAPPER over the pinned M122 analysis `m122_s6_anatomy.py` (sha256 bf6ebd05..., UNCHANGED; its rules, classes,\nT search, killer / exact-fork code, compute and orchestration are used as they are). `bind()` rebinds only:\n  SAMPLES  primary = M121 CP1 ARM (comb) S6E: fanout/results/m121-cp1-20261213/cp1-<p>/cp1/s6e/m121_comb_of_<p>/bomb/\n           146100..146107, lineages 48500 / 48600 / 48700 (24 episodes; every life loss, 70 by the committed traces);\n           report = EMPTY (the brief: no M121 CP2 dev episode is used; dev stays untouched).\n  SMOKE    M121 CP1 ARM S5E 48500 / 146005 and 48700 / 146005 (outside the sample; first life loss only).\n  Native   -> CombNative: M122's child process object with the recomputed STUDENT / active fork = the M121 ARM:\n           LATE-107-COMBO masked deterministic argmax (the same model file M122 loads; its sha256 must also equal\n           m121_combined_fork.committed_model_sha(<cand>), fail closed) -> tti_shield_ext.shield_action_ext(x2, masked\n           logits, move, tsb.H, tsb.FALLBACK) with x2 = tti_fork_comb.substitute_tti(x, tti_fork_comb.first_hit(snapshot,\n           history, tele=True)) -- exactly M121's CombGuard computation (pinned tti_fork_comb 6711c4e3...; fork2 fd2_m0\n           + tele_r6, per-action min). The fork history is M122's HistEnv ProjectileHistory (pushed on every observed\n           snapshot, as M121's CombEnv). Bomb channel forced 0 (as M122). The \"active fork\" for class U is this\n           combined fork; t_played_j0 is decoded from its first-hit frames (tti_fork_comb.decode = tti_fork2.decode).\n  READING  M122's three rules in M122's order, plus the brief's added rule appended last:\n           T >= 40 % -> \"S6 needs earlier positioning\"; E-sel >= 40 % -> \"shield escape selection\";\n           U >= 30 % -> \"perception still blind\"; B >= 30 % -> \"Bomb timing\". Every rule that holds is reported; the\n           reading is the first that holds in this order; otherwise \"mixed\".\n  TASK_ID / OUT / PINS, and m122.__file__ -> this file, so that M122's orchestration spawns THIS file's children\n           ('diag' / 'fresh') and its declaration / run sha check refer to this file (disclosed rebinding).\n  compute  M122's compute, plus an 'm124_extra' block (report only): Bomb stock and Bomb active at k - 15 for every\n           life loss and by class, committed Bomb steps in k-15..k, B split (Bomb active at k vs enemy / unidentified\n           killer), killer entity type and NOCLEAR by class, boss phase 9 (final spell) share.\nDisclosed: the M122 child writes its fixed label 'fork': 'fork2' in each per-episode output (the field is not used by\nany rule); the active fork in this task is the combined fork (declaration 'active_fork').\nClasses, precedence, T (M57 best_of_safe over m25 continuation_policy / fork_jobs at k - 15, K_HOLD 8, H 120,\nH_PREFIX 60, alive_drop; continuations {v3-m3, the M121 ARM stack with Bomb 0}), U (j0 = k - 5, TOL 2), fidelity\n(stack identity with the committed shield row + executed action at EVERY decision; pre-alive every step) and the\nfresh-vs-fork check (4 pairs) are M122's, unchanged (see m122_s6_anatomy.py docstring, declared @ 4957a0d3).\nBUDGET: <= 1.5M decisions (replay steps + continuation frames + smoke + fidelity), hard stop 2.0M; declared worst case\nchecked before launching.\nModes: declare | smoke | run | diag / fresh (children) | compute | recompute (M122's, rebound).\n",
+ "base_script": "research/rsi/m124_comb_anatomy.py",
+ "base_script_sha256": "0950addf3eeaf24f1057d0f7ba729cb600280b1038ad3b3c0692379792b1e33d",
+ "brief": "claude/taisei-rsi-worker-brief-20261214-b.md (lane B section 1; dispatch Cycle 91)",
+ "budget": 1500000,
+ "class_reading_report": [
+  [
+   "T",
+   0.4,
+   "S6 needs earlier positioning"
+  ],
+  [
+   "E-sel",
+   0.4,
+   "shield escape selection"
+  ],
+  [
+   "U",
+   0.3,
+   "perception still blind"
+  ],
+  [
+   "B",
+   0.3,
+   "Bomb timing"
+  ]
+ ],
+ "classes": [
+  "B",
+  "N",
+  "T",
+  "U",
+  "E-sel",
+  "E-pass"
+ ],
+ "constants": {
+  "H": 120,
+  "HALF_SEED": 122,
+  "H_PREFIX": 60,
+  "J0_OFFSET": 5,
+  "K_HOLD": 8,
+  "MOVE_PX": 2.0,
+  "NOCLEAR": 16,
+  "N_FIDELITY": 4,
+  "TELE_OFF": 5,
+  "TOL": 2,
+  "VERDICT_K": 15,
+  "WIN": 10,
+  "hit_rule": "alive_drop"
+ },
+ "functions_cited": {
+  "m118_fork_fidelity.extract / find_killer (wrapped, side record only)": "research/rsi/m118_fork_fidelity.py",
+  "m25_best_of_continuation.continuation_policy": "research/rsi/m25_best_of_continuation.py",
+  "m25_best_of_continuation.fork_jobs": "research/rsi/m25_best_of_continuation.py",
+  "m57_death_anatomy.best_of_safe": "research/rsi/m57_death_anatomy.py",
+  "tti_fork_comb.first_hit": "research/rsi/tti_fork_comb.py"
+ },
+ "hard_stop": 2000000,
+ "laser_match": "spawn_id",
+ "laser_subs": [
+  "laser_telegraph",
+  "laser_other",
+  "laser_moving",
+  "laser_static",
+  "laser_unresolved"
+ ],
+ "life_losses": {
+  "primary": 67,
+  "report": 0
+ },
+ "pins": {
+  "m118_fork_fidelity.py": "9be75736b814ae0a069104f95bd90162337d2c19b02960dc8d67311eacf24ef8",
+  "m119_kinematic_fork.py": "2fd81dbf551be68c837ee5093f9c21c50a44461224986a9701ccd5ebbb62def8",
+  "m121_combined_fork.py": "4c46d14c87d8407984aa821f900fffe9858f284f86affa6a48c60a9801f3b695",
+  "m122_s6_anatomy.py": "bf6ebd0512e6ac5768ff9b9046db4688882a714cd13c633b297cc47ab0c5f96f",
+  "m124_comb_anatomy.py": "0950addf3eeaf24f1057d0f7ba729cb600280b1038ad3b3c0692379792b1e33d",
+  "m25_best_of_continuation.py": "cd3d83d53bc6b483ceca8324c13abf66fe0349a5904b4e4cab1fa8028c393a95",
+  "m57_death_anatomy.py": "c3b9e962d718ce57c7a4253f6d051316bc2961193f5bd820338bb6801fc1a028",
+  "oracle_lookahead.py": "558d2791420e9a142030deb225fafcd25cbb16a812f91d1c08f97164b3abd73f",
+  "tti_fork2.py": "3e2597d1986a0f2e95c25d615ed34ac25948229321bcb77672843ede0ff420f9",
+  "tti_fork_comb.py": "6711c4e340bf6a3aa1b9b9cd05df2ff610b42ea9df8c155282c3cf8c6f737896",
+  "tti_fork_tele.py": "93599bb2b29c3b9fe9daff5bdf6c8818a82cfad19b72fe202a6ae5420c6faa6b",
+  "tti_shield_bomb.py": "c3c14a5b65377eda32ec18bdd0e3cb61cb44deb88661d5091b0548898b93ac1e",
+  "tti_shield_ext.py": "4690b0129d02af1f6cce4ee45f5e4e71bb39df3a1f2a46b9c301cc256938f2ab"
+ },
+ "plan": {
+  "primary": [
+   {
+    "decisions": 17289,
+    "episode": "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146000",
+    "life_losses": [
+     5582,
+     11620
+    ]
+   },
+   {
+    "decisions": 16744,
+    "episode": "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146001",
+    "life_losses": [
+     6174
+    ]
+   },
+   {
+    "decisions": 16966,
+    "episode": "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146002",
+    "life_losses": [
+     5880,
+     16719
+    ]
+   },
+   {
+    "decisions": 17042,
+    "episode": "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146003",
+    "life_losses": [
+     6185,
+     11913,
+     16052,
+     16984
+    ]
+   },
+   {
+    "decisions": 16776,
+    "episode": "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146004",
+    "life_losses": [
+     6178,
+     10932,
+     13158
+    ]
+   },
+   {
+    "decisions": 16692,
+    "episode": "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146005",
+    "life_losses": [
+     6181,
+     6620,
+     15759,
+     16634
+    ]
+   },
+   {
+    "decisions": 16931,
+    "episode": "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146006",
+    "life_losses": [
+     3216,
+     6185,
+     16153
+    ]
+   },
+   {
+    "decisions": 16589,
+    "episode": "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146007",
+    "life_losses": [
+     11071,
+     15305
+    ]
+   },
+   {
+    "decisions": 6227,
+    "episode": "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146000",
+    "life_losses": [
+     1412,
+     1912,
+     6169
+    ]
+   },
+   {
+    "decisions": 17574,
+    "episode": "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146001",
+    "life_losses": [
+     6164,
+     7293,
+     15670,
+     16132
+    ]
+   },
+   {
+    "decisions": 17124,
+    "episode": "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146002",
+    "life_losses": [
+     5879,
+     16101
+    ]
+   },
+   {
+    "decisions": 16553,
+    "episode": "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146003",
+    "life_losses": [
+     1436,
+     6174,
+     12973
+    ]
+   },
+   {
+    "decisions": 8694,
+    "episode": "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146004",
+    "life_losses": [
+     1784,
+     6176,
+     8636
+    ]
+   },
+   {
+    "decisions": 10445,
+    "episode": "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146005",
+    "life_losses": [
+     1622,
+     6166,
+     10387
+    ]
+   },
+   {
+    "decisions": 12046,
+    "episode": "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146006",
+    "life_losses": [
+     1427,
+     7198,
+     11988
+    ]
+   },
+   {
+    "decisions": 17032,
+    "episode": "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146007",
+    "life_losses": [
+     10509
+    ]
+   },
+   {
+    "decisions": 17724,
+    "episode": "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146000",
+    "life_losses": [
+     6161,
+     10995,
+     12029,
+     17073
+    ]
+   },
+   {
+    "decisions": 19116,
+    "episode": "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146001",
+    "life_losses": [
+     17749,
+     18310
+    ]
+   },
+   {
+    "decisions": 17835,
+    "episode": "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146002",
+    "life_losses": [
+     6175,
+     11439,
+     17777
+    ]
+   },
+   {
+    "decisions": 17531,
+    "episode": "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146003",
+    "life_losses": [
+     5880
+    ]
+   },
+   {
+    "decisions": 11713,
+    "episode": "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146004",
+    "life_losses": [
+     3360,
+     4607,
+     11655
+    ]
+   },
+   {
+    "decisions": 17870,
+    "episode": "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146005",
+    "life_losses": [
+     6175,
+     6513,
+     17475
+    ]
+   },
+   {
+    "decisions": 16341,
+    "episode": "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146006",
+    "life_losses": [
+     6161,
+     8500,
+     11334,
+     14982,
+     16283
+    ]
+   },
+   {
+    "decisions": 17425,
+    "episode": "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146007",
+    "life_losses": [
+     1507,
+     11916,
+     17367
+    ]
+   }
+  ],
+  "report": [],
+  "report_t_selected": [],
+  "smoke": [
+   {
+    "decisions": 29254,
+    "episode": "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146100",
+    "life_losses": [
+     18565
+    ]
+   },
+   {
+    "decisions": 21408,
+    "episode": "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146100",
+    "life_losses": [
+     922
+    ]
+   }
+  ]
+ },
+ "reading_actions": {
+  "R1": "M129 (laser-motion hazards in the comb fork)",
+  "R2": "no new lane-B task (lane A M127 covers it)",
+  "R3": "stop (Bomb-stock levers retired; report only)",
+  "R4": "stop"
+ },
+ "readings": [
+  [
+   "R1",
+   "moving lasers",
+   0.25
+  ],
+  [
+   "R2",
+   "linear grazes",
+   0.3
+  ],
+  [
+   "R3",
+   "trapped",
+   0.2
+  ],
+  [
+   "R4",
+   "mixed",
+   null
+  ]
+ ],
+ "rules": "M128 (lane B): Stage 5 death anatomy under the COMBINED fork -- diagnosis on SPENT VAL logs (no training, no new\nseed, no dev, no sealed seed; no counted episode). No SUPPORTED / FALSIFIED claim.\n\nBrief claude/taisei-rsi-worker-brief-20261214-b.md, lane B section 1 (supervisor Cycle 91). This file, its test and its\ndeclaration (`declare` -> evidence/m128_s5_anatomy_20261214/declaration.json) are committed BEFORE any sample life\nloss is classified; the plumbing smoke (`smoke`) runs on 2 episodes outside the sample.\n\nTHIN WRAPPER over the pinned M124 wrapper `m124_comb_anatomy.py` (sha256 0950addf..., UNCHANGED), which is itself a\nthin wrapper over the pinned M122 analysis `m122_s6_anatomy.py` (bf6ebd05..., UNCHANGED). M124's CombNative (the M121\nARM stack: LATE-107-COMBO masked argmax -> shield_action_ext on tti_fork_comb.first_hit(..., tele=True); Bomb channel\nforced 0; stack identity with the committed shield row + executed action at EVERY replayed decision, fail closed),\nM122's classes, precedence B -> N -> T -> U -> E-sel -> E-pass, T (m57 best_of_safe over m25 continuation_policy /\nfork_jobs at k - 15, K_HOLD 8, H 120, H_PREFIX 60, alive_drop; continuations {v3-m3, the M121 ARM stack with Bomb 0};\nno Bombs), U (j0 = k - 5, TOL 2), the fresh-vs-fork fidelity check and the orchestration are used as they are.\n`bind()` rebinds on the M122 module (after M124's own binding):\n  SAMPLES  primary = M121 CP1 ARM (comb) S5E: fanout/results/m121-cp1-20261213/cp1-<p>/cp1/s5e/m121_comb_of_<p>/bomb/\n           146000..146007, lineages 48500 / 48600 / 48700 (24 episodes; every life loss, 67 by the committed traces;\n           T on every one); report = EMPTY (no dev episode is used).\n  SMOKE    M121 CP1 ARM S6E 48500 / 146100 and 48700 / 146100 (spent M124 sample, OUTSIDE this sample; first life loss\n           only). Not M126 ARM1 S5E 162000 (the brief's \"e.g.\"): M124's CombNative fails closed on any candidate other\n           than m121_comb_of_<p>, and no other M121 ARM S5E val episode exists (disclosed).\n  TASK_ID / OUT / PINS / compute / cmd_declare, and m122.__file__ -> this file (so M122's orchestration spawns THIS\n           file's 'diag' / 'fresh' children and checks this file's sha against the declaration; disclosed rebinding).\n  m118     in every process importing this file, `m118_fork_fidelity.extract` and `.find_killer` (pinned module,\n           UNCHANGED on disk) are wrapped:\n           * extract(prev): returns M118's snapshot dict UNCHANGED; as a side record it stores, keyed by the native\n             logical frame, every laser's exported spawn_id with (collision-active) its exported point positions\n             (laser_points[first_point : first_point + point_count]) or (not collision-active) its spawn_id only.\n           * find_killer(sk, sk1, a): M118's killer dict UNCHANGED; if the killer is a laser, the key 'laser_sub' is\n             added (laser_sub() below, from the side record). Nothing else reads the side record.\nADDED REPORT FIELD (declared before classification; brief): killer sub-class for lasers, matched by the EXPORTED\n  LASER IDENTITY spawn_id (M118's killer id; no nearest-segment matching), frames F_k = the killer snapshot's logical\n  frame (decision k), F_k - 5, F_k - 10 (one logical frame per decision; a missing frame -> 'laser_unresolved'):\n    laser_telegraph   the laser exists and is NOT collision-active at F_k - 5 (checked first);\n    laser_other       not collision-active at F_k (M118 found it as collision-active only in S_{k+1});\n    laser_moving      collision-active at F_k and, over the frames of [F_k - 10, F_k] at which it is collision-active,\n                      some exported point moved >= 2.0 px: max over those frames f and point indices i (common prefix\n                      when point_count differs) of |p_i(f) - p_i(f0)|, f0 = the earliest such frame;\n    laser_static      collision-active at F_k, not moving.\n  Reported with it: max displacement, active-frame count, point-count change, and whether it existed at F_k - 5.\nPREREGISTERED READINGS (brief; on the PRIMARY sample; n = all classified life losses; the first that holds wins):\n  R1 \"moving lasers\":  life losses of class U or E-sel whose killer is laser_moving >= 25 % of n  -> M129;\n  R2 \"linear grazes\":  class U with a linear-projectile killer (entity_type 'projectile/linear') >= 30 % of n\n                       -> no new lane-B task (lane A M127 covers it);\n  R3 \"trapped\":        class T >= 20 % of n -> stop (Bomb-stock levers retired; report only);\n  R4 \"mixed\":          none of the above -> stop.\n  Report only: M124's class reading (M122 rules + 'Bomb timing'), M124's m124_extra block, laser sub-class by class,\n  every rule that holds.\nBUDGET: <= 1.5M decisions (replay steps + continuation frames + smoke + fidelity), hard stop 2.0M; declared worst case\n  checked before launching. Modes: declare | smoke | run | diag / fresh (children) | compute | recompute.\n",
+ "sample": {
+  "primary": [
+   "m121-cp1-20261213",
+   "s5e",
+   "m121_comb_of",
+   [
+    146000,
+    146001,
+    146002,
+    146003,
+    146004,
+    146005,
+    146006,
+    146007
+   ]
+  ],
+  "report": [
+   "m121-cp1-20261213",
+   "s5e",
+   "m121_comb_of",
+   []
+  ]
+ },
+ "script": "research/rsi/m128_s5_anatomy.py",
+ "script_sha256": "4ef75e66082585a656177afb67babb735053a79067109bba4a5ede6628f69ba7",
+ "smoke": [
+  [
+   "m121-cp1-20261213",
+   "s6e",
+   "m121_comb_of",
+   48500,
+   146100
+  ],
+  [
+   "m121-cp1-20261213",
+   "s6e",
+   "m121_comb_of",
+   48700,
+   146100
+  ]
+ ],
+ "task": "M128",
+ "worst_case": {
+  "fidelity": {
+   "pairs": 4,
+   "total": 74684
+  },
+  "full_t_everywhere_total": 739637,
+  "primary": {
+   "fork_worst": 308736,
+   "replay": 327510,
+   "t_states": 67,
+   "total": 636246
+  },
+  "report": {
+   "fork_worst": 0,
+   "replay": 0,
+   "t_states": 0,
+   "total": 0
+  },
+  "smoke": {
+   "fork_worst": 9216,
+   "replay": 19491,
+   "t_states": 2,
+   "total": 28707
+  },
+  "total": 739637
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "continuation_checkpoint_sha256": "cec33e9371c24ba301898c7c2157e6e74a727acc5f3010239a4a4eac9c9674cd",
+ "episodes": 4,
+ "file": "oracle_labels_bestof_h120.jsonl.gz",
+ "game_seeds": {
+  "dev_eval_used": [],
+  "sealed_used": [],
+  "train": [
+   47000,
+   47001,
+   47002,
+   47003
+  ]
+ },
+ "known_defects": [
+  "Stratified sample (100 pre-hit + 100 uniform): rates are not population rates.",
+  "\"Safe\" = some continuation in {teacher, one student} survives; safe sets are lower bounds of true survivability (an optimal continuation could save more actions). \"Fatal\" is not proven fatal.",
+  "Horizon 120 frames: deaths later than 120 frames are not seen.",
+  "\"Teacher oracle-fatal\" means the teacher's action held for K_HOLD = 8 frames, then the teacher policy, not the teacher's own per-frame policy; a fatal label may die after the hold (QA-4). See qa4_hold_split and k0_teacher_policy_reference in M19 result.json.",
+  "The student continuation was trained on states of the same game (E13, training seeds 53500+), not on these audit episodes (seeds 47000-47003).",
+  "A continuation that ends before H without a hit (stage end) counts as not alive."
+ ],
+ "name": "m25_oracle_audit_labels_bestof_h120",
+ "oracle_action_histogram": [
+  77,
+  2,
+  0,
+  3,
+  2,
+  0,
+  0,
+  0,
+  0,
+  0,
+  1,
+  12,
+  34,
+  24,
+  16,
+  7,
+  11,
+  11
+ ],
+ "oracle_fatal_label_rate_oracle": 0.0,
+ "oracle_fatal_label_rate_teacher": 0.12,
+ "oracle_fatal_sample_size": 200,
+ "oracle_stay_share": 0.385,
+ "share_within_120_frames_before_death_of_labelling_policy": 0.545,
+ "source_checkpoint_sha256": "bdd4270578e97a2a2317169517b10423e20d936ac0931dcad13aee1d88e53ee9",
+ "source_policy": "E8 child-48600 (state distribution; M16 pass-1 rollouts replayed); labels: simulator lookahead oracle, K=8 hold then best of {E2 teacher (M19 committed), E13 ORACLE-48500 student (masked argmax)} to H=120; also K=0 student-policy reference",
+ "state_source": "research/rsi/evidence/m16_oracle_hitfix_20261129",
+ "states": 200,
+ "strata": {
+  "pre_hit": 100,
+  "uniform": 100
+ },
+ "task": "M25",
+ "teacher_outcome_source": "research/rsi/evidence/m19_oracle_horizon_20261129"
+}

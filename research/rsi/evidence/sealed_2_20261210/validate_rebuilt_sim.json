@@ -1,0 +1,31 @@
+{
+ "built_by": "my_test/sim_rebuild/build_rebuilt_sim.sh + shared SDL3 taisei-3.4.12",
+ "checks": [
+  {
+   "check": "smoke",
+   "pass": true
+  },
+  {
+   "check": "determinism",
+   "pass": true
+  },
+  {
+   "check": "demo_replay",
+   "pass": true
+  },
+  {
+   "check": "teacher_e4",
+   "pass": true
+  },
+  {
+   "check": "teacher_e2",
+   "pass": true
+  },
+  {
+   "pass": true
+  }
+ ],
+ "command": "python research/rsi/validate_rebuilt_sim.py --library <libtaisei_sim.so> --resource-path <share/taisei>",
+ "library_sha256": "2947225ee3108e14d8bd915646c5f4e15c0c4e5ccdcab25a7f120a4480efb223",
+ "pass": true
+}

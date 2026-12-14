@@ -1,0 +1,5 @@
+{"job_id": "m86-cp1-20261210", "entry": "research/rsi/m86_shield_v13.py", "timeout_minutes": 180, "label_procs": 1,
+ "note": "M86 CP1 (preregistration T-20261128-260): fresh 118000-118015 Stage 3 Easy 20k both arms (SHIELD-v1, SHIELD-v13) + Stage 1 Normal 20k report 118100-118107 both arms; one child per job, both arms in the same job (same CPU, recorded); budget 2.5M / 3 per job; Normal cut first; collected locally (collect --cp cp1)",
+ "matrix": [{"name": "cp1-48500", "args": ["m86-cp1", "--cand", "e28r_s3ppo_of_48500"]},
+            {"name": "cp1-48600", "args": ["m86-cp1", "--cand", "e28r_s3ppo_of_48600"]},
+            {"name": "cp1-48700", "args": ["m86-cp1", "--cand", "e28r_s3ppo_of_48700"]}]}

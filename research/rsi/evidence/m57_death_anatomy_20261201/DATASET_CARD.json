@@ -1,0 +1,91 @@
+{
+  "dataset": "M57 oracle safe-set labels at k = 1/15/60 decisions before each M51 primary hit (+ report-only M37 teacher hits)",
+  "empty_safe_sets": 0,
+  "episodes": {
+    "student": 74,
+    "teacher": 4
+  },
+  "executed_action_histogram_student": {
+    "0": 197,
+    "10": 3,
+    "11": 27,
+    "12": 40,
+    "13": 47,
+    "14": 21,
+    "15": 10,
+    "16": 23,
+    "17": 21,
+    "3": 33,
+    "4": 32,
+    "5": 2
+  },
+  "executed_stay_share_student": 0.432,
+  "game_seeds": {
+    "dev_replayed_only": [
+      42152,
+      42153,
+      42154,
+      42155,
+      42156,
+      42157,
+      42158,
+      42159,
+      42160,
+      42161,
+      42162,
+      42163,
+      42164,
+      42165,
+      42166,
+      42167
+    ],
+    "sealed": "none",
+    "training": []
+  },
+  "known_defects": [
+    "Safe sets are witnessed by two continuation policies only (lower bound on true safe sets).",
+    "Actions are held constant for 8 frames before the continuation (M16/M25 action model).",
+    "Skill NONE (Bomb not an action).",
+    "Teacher states use continuation {v3-m3} only."
+  ],
+  "near_tie_share": "n/a (no teacher scores stored; labels are simulator outcomes)",
+  "oracle": "M25 best-of path, hold 8 + H 120, alive_drop; continuation set {v3-m3 teacher, student under test}; student continuation only on teacher-fatal actions (exact for the safe set)",
+  "oracle_fatal_executed_action_rate_student": 0.3114,
+  "pre_death_note": "by construction every state is 1, 15 or 60 decisions before a hit",
+  "pre_death_share": 1.0,
+  "purpose": "measurement only (death anatomy); not a training dataset",
+  "source_policies": {
+    "e22c_48500": {
+      "checkpoint": "research/rsi/evidence/e22c_tskill3_dagger_20261201/e22c_t3_of_48500/model.pt",
+      "sha256": "5705b1b61b13ff6523efa575e197559211a817f1e0fe32b810806b50c39e469b"
+    },
+    "e22c_48600": {
+      "checkpoint": "research/rsi/evidence/e22c_tskill3_dagger_20261201/e22c_t3_of_48600/model.pt",
+      "sha256": "d123ae1efd5400ff2093fac4c7bb57d28bef3be466557747a6e2ac1826ca1f47"
+    },
+    "e22c_48700": {
+      "checkpoint": "research/rsi/evidence/e22c_tskill3_dagger_20261201/e22c_t3_of_48700/model.pt",
+      "sha256": "f4ffda7ed3c914fea67000e0b9a56d51c0fc15c6c39be78bef002c88e3b19312"
+    },
+    "e23_48500": {
+      "checkpoint": "research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48500/model.pt",
+      "sha256": "1731414680b954ae19307774c8822613a737c0ad62ce89f24a0cf75d4becf871"
+    },
+    "e23_48600": {
+      "checkpoint": "research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48600/model.pt",
+      "sha256": "cb88182d5faed365f49ca226e7c3ca3e4bb865067fc460caf414d90b0a5b350b"
+    },
+    "e23_48700": {
+      "checkpoint": "research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48700/model.pt",
+      "sha256": "e70ffe176a1d0b73f5ecbdb601f9592b771fdb1a8cf1509f322511693fd68265"
+    },
+    "v3m3": {
+      "checkpoint": null,
+      "note": "handcrafted v3-m3 teacher (M37 traces)"
+    }
+  },
+  "states": {
+    "student": 456,
+    "teacher": 24
+  }
+}

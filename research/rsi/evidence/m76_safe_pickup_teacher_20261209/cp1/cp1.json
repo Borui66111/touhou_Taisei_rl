@@ -1,0 +1,962 @@
+{
+ "checkpoint": "CP1",
+ "cp1": {
+  "above_pass": true,
+  "alive_share_above_line": 0.169873356950092,
+  "bombs": {
+   "t76": 0,
+   "v3m3": 0
+  },
+  "clears": 12,
+  "clears_pass": true,
+  "deaths": [
+   4,
+   2
+  ],
+  "deaths_pass": true,
+  "deaths_threshold": 6,
+  "difficulty_ok": true,
+  "pass": false,
+  "pickup_ratio": 1.2218191470536188,
+  "pickups": [
+   13809,
+   11302
+  ],
+  "pickups_pass": false,
+  "pickups_threshold": 14692.6,
+  "unambiguous_by_condition": {
+   "above_share": true,
+   "clears": true,
+   "deaths": true,
+   "pickups": false
+  },
+  "unambiguous_pass": false
+ },
+ "decisions_cp1": 2587084,
+ "failed_jobs": [],
+ "preregistration": "T-20261128-232",
+ "seeds": [
+  110000,
+  110001,
+  110002,
+  110003,
+  110004,
+  110005,
+  110006,
+  110007,
+  110008,
+  110009,
+  110010,
+  110011
+ ],
+ "skipped_jobs": [],
+ "task": "M76",
+ "teachers": {
+  "t76": {
+   "above_poc_pickups": 3690,
+   "alive": 137473,
+   "alive_above_poc": 23353,
+   "below_poc_pickups": 10119,
+   "bombs": 0,
+   "clears": 12,
+   "deaths": 4,
+   "decisions": 137757,
+   "difficulty_ok": true,
+   "executed_tb": 137561,
+   "fork_share_of_decisions": 0.27957925913020754,
+   "forks": 38514,
+   "gate_true_share_alive": 0.36425334429306117,
+   "impossible": 0,
+   "lookahead_frames": 2299055,
+   "lost": 1315,
+   "mask_intervened": 0,
+   "mean_alive_frames": 11456.083333333334,
+   "other": 110,
+   "per_seed": [
+    {
+     "alive": 11688,
+     "alive_above_poc": 1715,
+     "alive_frames": 11688,
+     "bombs": 0,
+     "by_type": {
+      "1": 853,
+      "2": 232,
+      "3": 64,
+      "4": 85,
+      "7": 1
+     },
+     "cleared": true,
+     "deaths": 1,
+     "difficulty_ok": true,
+     "frames": 11759,
+     "gate_true_alive": 3839,
+     "impossible": 0,
+     "lost": 109,
+     "mask_intervened": 0,
+     "other": 1,
+     "pickups": 1235,
+     "point": 1085,
+     "power": 149,
+     "power_check": [
+      139,
+      139
+     ],
+     "seed": 110000,
+     "tpoc_v3m3_differ_alive": 2960,
+     "y_band": {
+      "above_poc": 238,
+      "below_poc": 997
+     }
+    },
+    {
+     "alive": 11446,
+     "alive_above_poc": 2257,
+     "alive_frames": 11446,
+     "bombs": 0,
+     "by_type": {
+      "1": 794,
+      "2": 264,
+      "3": 33,
+      "4": 113,
+      "7": 2
+     },
+     "cleared": true,
+     "deaths": 1,
+     "difficulty_ok": true,
+     "frames": 11517,
+     "gate_true_alive": 3835,
+     "impossible": 0,
+     "lost": 67,
+     "mask_intervened": 0,
+     "other": 2,
+     "pickups": 1206,
+     "point": 1058,
+     "power": 146,
+     "power_check": [
+      133,
+      133
+     ],
+     "seed": 110001,
+     "tpoc_v3m3_differ_alive": 2891,
+     "y_band": {
+      "above_poc": 342,
+      "below_poc": 864
+     }
+    },
+    {
+     "alive": 11328,
+     "alive_above_poc": 1485,
+     "alive_frames": 11328,
+     "bombs": 0,
+     "by_type": {
+      "1": 659,
+      "2": 215,
+      "3": 52,
+      "4": 108,
+      "5": 7,
+      "7": 1
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 11328,
+     "gate_true_alive": 4641,
+     "impossible": 0,
+     "lost": 123,
+     "mask_intervened": 0,
+     "other": 8,
+     "pickups": 1042,
+     "point": 874,
+     "power": 160,
+     "power_check": [
+      145,
+      145
+     ],
+     "seed": 110002,
+     "tpoc_v3m3_differ_alive": 3793,
+     "y_band": {
+      "above_poc": 272,
+      "below_poc": 770
+     }
+    },
+    {
+     "alive": 11631,
+     "alive_above_poc": 1743,
+     "alive_frames": 11631,
+     "bombs": 0,
+     "by_type": {
+      "1": 913,
+      "2": 213,
+      "3": 53,
+      "4": 110,
+      "5": 9,
+      "7": 1
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 11631,
+     "gate_true_alive": 3901,
+     "impossible": 0,
+     "lost": 101,
+     "mask_intervened": 0,
+     "other": 10,
+     "pickups": 1299,
+     "point": 1126,
+     "power": 163,
+     "power_check": [
+      151,
+      151
+     ],
+     "seed": 110003,
+     "tpoc_v3m3_differ_alive": 2937,
+     "y_band": {
+      "above_poc": 300,
+      "below_poc": 999
+     }
+    },
+    {
+     "alive": 11183,
+     "alive_above_poc": 1942,
+     "alive_frames": 11183,
+     "bombs": 0,
+     "by_type": {
+      "1": 623,
+      "2": 297,
+      "3": 40,
+      "4": 126,
+      "5": 33,
+      "6": 6,
+      "7": 1
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 11183,
+     "gate_true_alive": 4094,
+     "impossible": 0,
+     "lost": 71,
+     "mask_intervened": 0,
+     "other": 40,
+     "pickups": 1126,
+     "point": 920,
+     "power": 166,
+     "power_check": [
+      148,
+      148
+     ],
+     "seed": 110004,
+     "tpoc_v3m3_differ_alive": 3233,
+     "y_band": {
+      "above_poc": 305,
+      "below_poc": 821
+     }
+    },
+    {
+     "alive": 11470,
+     "alive_above_poc": 2138,
+     "alive_frames": 11470,
+     "bombs": 0,
+     "by_type": {
+      "1": 507,
+      "2": 228,
+      "3": 52,
+      "4": 105,
+      "7": 1
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 11470,
+     "gate_true_alive": 4162,
+     "impossible": 0,
+     "lost": 102,
+     "mask_intervened": 0,
+     "other": 1,
+     "pickups": 893,
+     "point": 735,
+     "power": 157,
+     "power_check": [
+      143,
+      143
+     ],
+     "seed": 110005,
+     "tpoc_v3m3_differ_alive": 3068,
+     "y_band": {
+      "above_poc": 306,
+      "below_poc": 587
+     }
+    },
+    {
+     "alive": 11342,
+     "alive_above_poc": 2089,
+     "alive_frames": 11342,
+     "bombs": 0,
+     "by_type": {
+      "1": 627,
+      "2": 284,
+      "3": 56,
+      "4": 116,
+      "7": 1
+     },
+     "cleared": true,
+     "deaths": 1,
+     "difficulty_ok": true,
+     "frames": 11413,
+     "gate_true_alive": 4407,
+     "impossible": 0,
+     "lost": 189,
+     "mask_intervened": 0,
+     "other": 1,
+     "pickups": 1084,
+     "point": 911,
+     "power": 172,
+     "power_check": [
+      154,
+      154
+     ],
+     "seed": 110006,
+     "tpoc_v3m3_differ_alive": 3326,
+     "y_band": {
+      "above_poc": 432,
+      "below_poc": 652
+     }
+    },
+    {
+     "alive": 11303,
+     "alive_above_poc": 2309,
+     "alive_frames": 11303,
+     "bombs": 0,
+     "by_type": {
+      "1": 562,
+      "2": 251,
+      "3": 56,
+      "4": 110,
+      "5": 13,
+      "6": 10,
+      "7": 2
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 11303,
+     "gate_true_alive": 4221,
+     "impossible": 0,
+     "lost": 66,
+     "mask_intervened": 0,
+     "other": 25,
+     "pickups": 1004,
+     "point": 813,
+     "power": 166,
+     "power_check": [
+      158,
+      158
+     ],
+     "seed": 110007,
+     "tpoc_v3m3_differ_alive": 3176,
+     "y_band": {
+      "above_poc": 369,
+      "below_poc": 635
+     }
+    },
+    {
+     "alive": 11657,
+     "alive_above_poc": 1984,
+     "alive_frames": 11657,
+     "bombs": 0,
+     "by_type": {
+      "1": 933,
+      "2": 256,
+      "3": 51,
+      "4": 103,
+      "7": 1
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 11657,
+     "gate_true_alive": 4022,
+     "impossible": 0,
+     "lost": 93,
+     "mask_intervened": 0,
+     "other": 1,
+     "pickups": 1344,
+     "point": 1189,
+     "power": 154,
+     "power_check": [
+      128,
+      128
+     ],
+     "seed": 110008,
+     "tpoc_v3m3_differ_alive": 3150,
+     "y_band": {
+      "above_poc": 252,
+      "below_poc": 1092
+     }
+    },
+    {
+     "alive": 11236,
+     "alive_above_poc": 1977,
+     "alive_frames": 11236,
+     "bombs": 0,
+     "by_type": {
+      "1": 829,
+      "2": 251,
+      "3": 38,
+      "4": 102,
+      "7": 2
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 11236,
+     "gate_true_alive": 4069,
+     "impossible": 0,
+     "lost": 94,
+     "mask_intervened": 0,
+     "other": 2,
+     "pickups": 1222,
+     "point": 1080,
+     "power": 140,
+     "power_check": [
+      125,
+      125
+     ],
+     "seed": 110009,
+     "tpoc_v3m3_differ_alive": 3109,
+     "y_band": {
+      "above_poc": 274,
+      "below_poc": 948
+     }
+    },
+    {
+     "alive": 11422,
+     "alive_above_poc": 1818,
+     "alive_frames": 11422,
+     "bombs": 0,
+     "by_type": {
+      "1": 683,
+      "2": 256,
+      "3": 39,
+      "4": 122,
+      "5": 17,
+      "7": 2
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 11422,
+     "gate_true_alive": 4317,
+     "impossible": 0,
+     "lost": 121,
+     "mask_intervened": 0,
+     "other": 19,
+     "pickups": 1119,
+     "point": 939,
+     "power": 161,
+     "power_check": [
+      146,
+      146
+     ],
+     "seed": 110010,
+     "tpoc_v3m3_differ_alive": 3337,
+     "y_band": {
+      "above_poc": 313,
+      "below_poc": 806
+     }
+    },
+    {
+     "alive": 11767,
+     "alive_above_poc": 1896,
+     "alive_frames": 11767,
+     "bombs": 0,
+     "by_type": {
+      "1": 841,
+      "2": 228,
+      "3": 86,
+      "4": 80
+     },
+     "cleared": true,
+     "deaths": 1,
+     "difficulty_ok": true,
+     "frames": 11838,
+     "gate_true_alive": 4567,
+     "impossible": 0,
+     "lost": 179,
+     "mask_intervened": 0,
+     "other": 0,
+     "pickups": 1235,
+     "point": 1069,
+     "power": 166,
+     "power_check": [
+      139,
+      139
+     ],
+     "seed": 110011,
+     "tpoc_v3m3_differ_alive": 3444,
+     "y_band": {
+      "above_poc": 287,
+      "below_poc": 948
+     }
+    }
+   ],
+   "pickups": 13809,
+   "point": 11799,
+   "power": 1900,
+   "share_alive_above_poc": 0.169873356950092,
+   "tb_label_differs_v3m3": 38514,
+   "teacher": "t76",
+   "tpoc_v3m3_label_disagreement_alive": 0.27950215678715096,
+   "veto_rate": 0.005089058524173028,
+   "vetoes": 196,
+   "y_band": {
+    "above_poc": 3690,
+    "below_poc": 10119
+   }
+  },
+  "v3m3": {
+   "above_poc_pickups": 0,
+   "alive": 150130,
+   "alive_above_poc": 0,
+   "below_poc_pickups": 11302,
+   "bombs": 0,
+   "clears": 12,
+   "deaths": 2,
+   "decisions": 150272,
+   "difficulty_ok": true,
+   "executed_tb": 0,
+   "fork_share_of_decisions": 0.0,
+   "forks": 0,
+   "gate_true_share_alive": 0.43486311863052024,
+   "impossible": 0,
+   "lookahead_frames": 0,
+   "lost": 4108,
+   "mask_intervened": 0,
+   "mean_alive_frames": 12510.833333333334,
+   "other": 0,
+   "per_seed": [
+    {
+     "alive": 12440,
+     "alive_above_poc": 0,
+     "alive_frames": 12440,
+     "bombs": 0,
+     "by_type": {
+      "1": 761,
+      "2": 102,
+      "3": 55,
+      "4": 42
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 12440,
+     "gate_true_alive": 5369,
+     "impossible": 0,
+     "lost": 328,
+     "mask_intervened": 0,
+     "other": 0,
+     "pickups": 960,
+     "point": 863,
+     "power": 97,
+     "power_check": [
+      93,
+      93
+     ],
+     "seed": 110000,
+     "tpoc_v3m3_differ_alive": 4433,
+     "y_band": {
+      "above_poc": 0,
+      "below_poc": 960
+     }
+    },
+    {
+     "alive": 13152,
+     "alive_above_poc": 0,
+     "alive_frames": 13152,
+     "bombs": 0,
+     "by_type": {
+      "1": 739,
+      "2": 82,
+      "3": 51,
+      "4": 35
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 13152,
+     "gate_true_alive": 5465,
+     "impossible": 0,
+     "lost": 348,
+     "mask_intervened": 0,
+     "other": 0,
+     "pickups": 907,
+     "point": 821,
+     "power": 86,
+     "power_check": [
+      82,
+      82
+     ],
+     "seed": 110001,
+     "tpoc_v3m3_differ_alive": 4601,
+     "y_band": {
+      "above_poc": 0,
+      "below_poc": 907
+     }
+    },
+    {
+     "alive": 12195,
+     "alive_above_poc": 0,
+     "alive_frames": 12195,
+     "bombs": 0,
+     "by_type": {
+      "1": 811,
+      "2": 92,
+      "3": 54,
+      "4": 55
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 12195,
+     "gate_true_alive": 5426,
+     "impossible": 0,
+     "lost": 316,
+     "mask_intervened": 0,
+     "other": 0,
+     "pickups": 1012,
+     "point": 903,
+     "power": 109,
+     "power_check": [
+      106,
+      106
+     ],
+     "seed": 110002,
+     "tpoc_v3m3_differ_alive": 4527,
+     "y_band": {
+      "above_poc": 0,
+      "below_poc": 1012
+     }
+    },
+    {
+     "alive": 12283,
+     "alive_above_poc": 0,
+     "alive_frames": 12283,
+     "bombs": 0,
+     "by_type": {
+      "1": 773,
+      "2": 94,
+      "3": 47,
+      "4": 46
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 12283,
+     "gate_true_alive": 5609,
+     "impossible": 0,
+     "lost": 334,
+     "mask_intervened": 0,
+     "other": 0,
+     "pickups": 960,
+     "point": 867,
+     "power": 93,
+     "power_check": [
+      86,
+      86
+     ],
+     "seed": 110003,
+     "tpoc_v3m3_differ_alive": 4780,
+     "y_band": {
+      "above_poc": 0,
+      "below_poc": 960
+     }
+    },
+    {
+     "alive": 12429,
+     "alive_above_poc": 0,
+     "alive_frames": 12429,
+     "bombs": 0,
+     "by_type": {
+      "1": 739,
+      "2": 73,
+      "3": 44,
+      "4": 50
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 12429,
+     "gate_true_alive": 5391,
+     "impossible": 0,
+     "lost": 352,
+     "mask_intervened": 0,
+     "other": 0,
+     "pickups": 906,
+     "point": 812,
+     "power": 94,
+     "power_check": [
+      93,
+      93
+     ],
+     "seed": 110004,
+     "tpoc_v3m3_differ_alive": 4418,
+     "y_band": {
+      "above_poc": 0,
+      "below_poc": 906
+     }
+    },
+    {
+     "alive": 12956,
+     "alive_above_poc": 0,
+     "alive_frames": 12956,
+     "bombs": 0,
+     "by_type": {
+      "1": 734,
+      "2": 73,
+      "3": 52,
+      "4": 43
+     },
+     "cleared": true,
+     "deaths": 2,
+     "difficulty_ok": true,
+     "frames": 13098,
+     "gate_true_alive": 5427,
+     "impossible": 0,
+     "lost": 481,
+     "mask_intervened": 0,
+     "other": 0,
+     "pickups": 902,
+     "point": 807,
+     "power": 95,
+     "power_check": [
+      89,
+      89
+     ],
+     "seed": 110005,
+     "tpoc_v3m3_differ_alive": 4621,
+     "y_band": {
+      "above_poc": 0,
+      "below_poc": 902
+     }
+    },
+    {
+     "alive": 12356,
+     "alive_above_poc": 0,
+     "alive_frames": 12356,
+     "bombs": 0,
+     "by_type": {
+      "1": 795,
+      "2": 111,
+      "3": 46,
+      "4": 54
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 12356,
+     "gate_true_alive": 5362,
+     "impossible": 0,
+     "lost": 312,
+     "mask_intervened": 0,
+     "other": 0,
+     "pickups": 1006,
+     "point": 906,
+     "power": 100,
+     "power_check": [
+      98,
+      98
+     ],
+     "seed": 110006,
+     "tpoc_v3m3_differ_alive": 4330,
+     "y_band": {
+      "above_poc": 0,
+      "below_poc": 1006
+     }
+    },
+    {
+     "alive": 12205,
+     "alive_above_poc": 0,
+     "alive_frames": 12205,
+     "bombs": 0,
+     "by_type": {
+      "1": 733,
+      "2": 95,
+      "3": 50,
+      "4": 50
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 12205,
+     "gate_true_alive": 5459,
+     "impossible": 0,
+     "lost": 325,
+     "mask_intervened": 0,
+     "other": 0,
+     "pickups": 928,
+     "point": 828,
+     "power": 100,
+     "power_check": [
+      99,
+      99
+     ],
+     "seed": 110007,
+     "tpoc_v3m3_differ_alive": 4671,
+     "y_band": {
+      "above_poc": 0,
+      "below_poc": 928
+     }
+    },
+    {
+     "alive": 12519,
+     "alive_above_poc": 0,
+     "alive_frames": 12519,
+     "bombs": 0,
+     "by_type": {
+      "1": 690,
+      "2": 97,
+      "3": 51,
+      "4": 40
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 12519,
+     "gate_true_alive": 5608,
+     "impossible": 0,
+     "lost": 320,
+     "mask_intervened": 0,
+     "other": 0,
+     "pickups": 878,
+     "point": 787,
+     "power": 91,
+     "power_check": [
+      89,
+      89
+     ],
+     "seed": 110008,
+     "tpoc_v3m3_differ_alive": 4639,
+     "y_band": {
+      "above_poc": 0,
+      "below_poc": 878
+     }
+    },
+    {
+     "alive": 12934,
+     "alive_above_poc": 0,
+     "alive_frames": 12934,
+     "bombs": 0,
+     "by_type": {
+      "1": 711,
+      "2": 88,
+      "3": 52,
+      "4": 45
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 12934,
+     "gate_true_alive": 5484,
+     "impossible": 0,
+     "lost": 364,
+     "mask_intervened": 0,
+     "other": 0,
+     "pickups": 896,
+     "point": 799,
+     "power": 97,
+     "power_check": [
+      95,
+      95
+     ],
+     "seed": 110009,
+     "tpoc_v3m3_differ_alive": 4475,
+     "y_band": {
+      "above_poc": 0,
+      "below_poc": 896
+     }
+    },
+    {
+     "alive": 12254,
+     "alive_above_poc": 0,
+     "alive_frames": 12254,
+     "bombs": 0,
+     "by_type": {
+      "1": 713,
+      "2": 93,
+      "3": 38,
+      "4": 60
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 12254,
+     "gate_true_alive": 5335,
+     "impossible": 0,
+     "lost": 325,
+     "mask_intervened": 0,
+     "other": 0,
+     "pickups": 904,
+     "point": 806,
+     "power": 98,
+     "power_check": [
+      98,
+      98
+     ],
+     "seed": 110010,
+     "tpoc_v3m3_differ_alive": 4576,
+     "y_band": {
+      "above_poc": 0,
+      "below_poc": 904
+     }
+    },
+    {
+     "alive": 12407,
+     "alive_above_poc": 0,
+     "alive_frames": 12407,
+     "bombs": 0,
+     "by_type": {
+      "1": 818,
+      "2": 116,
+      "3": 53,
+      "4": 56
+     },
+     "cleared": true,
+     "deaths": 0,
+     "difficulty_ok": true,
+     "frames": 12407,
+     "gate_true_alive": 5351,
+     "impossible": 0,
+     "lost": 303,
+     "mask_intervened": 0,
+     "other": 0,
+     "pickups": 1043,
+     "point": 934,
+     "power": 109,
+     "power_check": [
+      105,
+      105
+     ],
+     "seed": 110011,
+     "tpoc_v3m3_differ_alive": 4345,
+     "y_band": {
+      "above_poc": 0,
+      "below_poc": 1043
+     }
+    }
+   ],
+   "pickups": 11302,
+   "point": 10133,
+   "power": 1169,
+   "share_alive_above_poc": 0.0,
+   "tb_label_differs_v3m3": 54416,
+   "teacher": "v3m3",
+   "tpoc_v3m3_label_disagreement_alive": 0.3624592020249117,
+   "veto_rate": null,
+   "vetoes": 0,
+   "y_band": {
+    "above_poc": 0,
+    "below_poc": 11302
+   }
+  }
+ }
+}

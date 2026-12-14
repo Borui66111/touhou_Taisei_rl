@@ -1,0 +1,193 @@
+{
+ "all_pass": true,
+ "decisions": 422050,
+ "items": {
+  "eval_start_48500_42152": {
+   "alive_frames": 10638,
+   "obs": {
+    "rows_committed": 10838,
+    "rows_identical": 10838,
+    "rows_new": 10838
+   },
+   "pass": true,
+   "rc": 0,
+   "report_identical": true,
+   "trace": {
+    "rows_committed": 10838,
+    "rows_identical": 10838,
+    "rows_new": 10838
+   },
+   "won": false
+  },
+  "eval_start_48600_42152": {
+   "alive_frames": 13627,
+   "obs": {
+    "rows_committed": 13698,
+    "rows_identical": 13698,
+    "rows_new": 13698
+   },
+   "pass": true,
+   "rc": 0,
+   "report_identical": true,
+   "trace": {
+    "rows_committed": 13698,
+    "rows_identical": 13698,
+    "rows_new": 13698
+   },
+   "won": true
+  },
+  "eval_start_48700_42152": {
+   "alive_frames": 12828,
+   "obs": {
+    "rows_committed": 12970,
+    "rows_identical": 12970,
+    "rows_new": 12970
+   },
+   "pass": true,
+   "rc": 0,
+   "report_identical": true,
+   "trace": {
+    "rows_committed": 12970,
+    "rows_identical": 12970,
+    "rows_new": 12970
+   },
+   "won": true
+  },
+  "rebuild_48500": {
+   "pass": true,
+   "rc": 0,
+   "summary": {
+    "decisions_replayed": 140832,
+    "digest_mismatches": 0,
+    "episodes": 17,
+    "features_dim": 612,
+    "features_sha256": "2a09bea4196fe92f057ea3a7b9f4435d81e9ba3d888a7372539ef91d267fa995",
+    "labels_sha256": "42fb8d3fd8f382e789ec3274c0ff62c6b5dca78b4e74d3d08218ae13abf6919b",
+    "limit": null,
+    "masks_sha256": "fff7d5a90d25da787a3a926f54013b2d5d10f25dcbb7b379e2d6c0bfd96669b3",
+    "parent": 48500,
+    "source": "research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48500",
+    "source_labelled_upto": 115712,
+    "v3m3_label_mismatches": 0,
+    "wall_s": 437.7
+   }
+  },
+  "rebuild_48600": {
+   "pass": true,
+   "rc": 0,
+   "summary": {
+    "decisions_replayed": 120832,
+    "digest_mismatches": 0,
+    "episodes": 17,
+    "features_dim": 612,
+    "features_sha256": "54ab87d5832ec83b5d6722dcfdb7abf56f714deaeef142dac43f81896bb1c2f0",
+    "labels_sha256": "a7634a81e60ecb466e52c6e578341b079ec41aa610f451b88b6b5b875cac1e2c",
+    "limit": null,
+    "masks_sha256": "05622c940cfcf1e9701fe135f5bbce1acf293b094911293660cb9ee7ba92b39c",
+    "parent": 48600,
+    "source": "research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48600",
+    "source_labelled_upto": 95744,
+    "v3m3_label_mismatches": 0,
+    "wall_s": 368.9
+   }
+  },
+  "rebuild_48700": {
+   "pass": true,
+   "rc": 0,
+   "summary": {
+    "decisions_replayed": 120832,
+    "digest_mismatches": 0,
+    "episodes": 16,
+    "features_dim": 612,
+    "features_sha256": "f892f4754d5a2173fc1ffa97e86ab80b8ce7f47959ee098ac5c1ce0987f07760",
+    "labels_sha256": "eb2ac3052426062a8879149d2df3979dc2d1e84b13820dff1c0da05960dca21c",
+    "limit": null,
+    "masks_sha256": "603ba08c6ad3b8c5b9a78d2afa7c753b491e2c133e273c1296f5eec4220c2a0a",
+    "parent": 48700,
+    "source": "research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48700",
+    "source_labelled_upto": 95744,
+    "v3m3_label_mismatches": 0,
+    "wall_s": 345.5
+   }
+  },
+  "smoke_train": {
+   "adam_restored": true,
+   "boundaries": [
+    "ppo_phase_1"
+   ],
+   "decisions": 2048,
+   "game_seeds": [
+    47900
+   ],
+   "pass": true,
+   "rc": 0,
+   "tskill3_cache_misses": 0,
+   "updates": 4
+  }
+ },
+ "jobs": {
+  "eval_48500": {
+   "rc": 0,
+   "wall_s": 56.6
+  },
+  "eval_48600": {
+   "rc": 0,
+   "wall_s": 72.5
+  },
+  "eval_48700": {
+   "rc": 0,
+   "wall_s": 64.3
+  },
+  "rebuild_48500": {
+   "rc": 0,
+   "wall_s": 440.1
+  },
+  "rebuild_48600": {
+   "rc": 0,
+   "wall_s": 371.1
+  },
+  "rebuild_48700": {
+   "rc": 0,
+   "wall_s": 347.9
+  },
+  "smoke_train": {
+   "rc": 0,
+   "wall_s": 13.7
+  }
+ },
+ "seed_audit": {
+  "dev": [
+   42152,
+   42167
+  ],
+  "e25_48500": [
+   66500,
+   67499
+  ],
+  "e25_48600": [
+   67600,
+   68599
+  ],
+  "e25_48700": [
+   68700,
+   69699
+  ],
+  "e8_e13r": [
+   50500,
+   58799
+  ],
+  "m54": [
+   60500,
+   65799
+  ],
+  "ppo_47k": [
+   47000,
+   47999
+  ],
+  "sealed": [
+   43000,
+   43099
+  ]
+ },
+ "task": "M55"
+}

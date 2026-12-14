@@ -1,0 +1,39 @@
+{
+ "job_id": "m136-cp1-20261214",
+ "entry": "research/rsi/m136_new_rows.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M136 CP1 (preregistration, lane B): per lineage, K1 = B89-COMBO (M112 B89 child: M106 ARM-B index-89 + S30F v1 fork + M98 rule + learned Bomb layer) and K2 = M121 ARM (LATE-107-COMBO + M112 learned layer + tti_fork_comb in the S30F guard), on val S2 Hard 166000-166007, S4 Hard 166100-166107 (20k), S5 Normal 166200-166207 (30k), S1 Hard 166300-166307 (20k); seed-major queue; per-job hard stop 1,441,000 (>= worst 1,440,960, 64 eps); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp1-48500",
+   "args": [
+    "m136-cp1",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1441000"
+   ]
+  },
+  {
+   "name": "cp1-48600",
+   "args": [
+    "m136-cp1",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1441000"
+   ]
+  },
+  {
+   "name": "cp1-48700",
+   "args": [
+    "m136-cp1",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1441000"
+   ]
+  }
+ ]
+}

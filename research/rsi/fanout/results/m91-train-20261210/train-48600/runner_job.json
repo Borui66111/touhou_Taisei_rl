@@ -1,0 +1,31 @@
+{
+ "args": [
+  "m91-train",
+  "--parent",
+  "48600"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": false,
+  "model_name": "AMD EPYC 7763 64-Core Processor"
+ },
+ "job_id": "m91-train-20261210",
+ "name": "train-48600",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "48436955127",
+  "GITHUB_SHA": "0b2942cef9e8487827ebdfb6adb1f06aff33d906",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "b668c3f5a5981912c0196325158c9e27637e5b5da420a5c19813169cbb6ed2b5",
+ "wall_s": 8976.2
+}

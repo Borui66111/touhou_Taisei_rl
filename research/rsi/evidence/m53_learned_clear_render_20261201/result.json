@@ -1,0 +1,1096 @@
+{
+  "acceptance": {
+    "frame_keyed_captures_complete": true,
+    "mapping_offset0_B_D_logged": true,
+    "pass": true,
+    "pipeline_identity": true,
+    "swap_capture_covers_end": true,
+    "tamper_desyncs": true,
+    "verify_rc0": true
+  },
+  "clip": {
+    "file": "boss_defeat_clip.mp4",
+    "rc": 0,
+    "seconds": 9.85,
+    "sha256": "cd279b4a15f77580d02302fd402b9fddea715967b69958bd7ffe8424b49eede2",
+    "sim_frames": [
+      12707,
+      13297
+    ]
+  },
+  "decisions": {
+    "hard_stop": 50000,
+    "resim": 13311
+  },
+  "episode": {
+    "ledger": "T-20261128-167",
+    "obs": "research/rsi/evidence/m51_stage1_clears_20261201/maskon/e23_48500/eval_42154.obs.jsonl.gz",
+    "report": "research/rsi/evidence/m51_stage1_clears_20261201/maskon/e23_48500/eval_42154.report.jsonl.gz",
+    "trace": "research/rsi/evidence/m51_stage1_clears_20261201/maskon/e23_48500/eval_42154.trace.jsonl.gz",
+    "tsr": "research/rsi/evidence/m51_stage1_clears_20261201/maskon/e23_48500/eval_42154.tsr"
+  },
+  "events": {
+    "B": 7441,
+    "C": 13312,
+    "C_source": "stage_clear_or_won",
+    "D": 13187,
+    "boss_segments": [
+      [
+        2700,
+        4301
+      ],
+      [
+        7440,
+        13186
+      ]
+    ],
+    "last_observed_frame": 13312,
+    "stage_boss_attacks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "stage_boss_segment": [
+      7440,
+      13186
+    ]
+  },
+  "frame_keyed": {
+    "boss_start_stills": 6,
+    "clip_frames_captured": 591,
+    "clip_frames_expected": 720,
+    "clip_seconds": 9.85,
+    "defeat_stills": 6,
+    "groups": {
+      "boss_start": {
+        "captured": 6,
+        "logged_by_game": 6,
+        "missing": [],
+        "not_logged": [],
+        "requested": 6
+      },
+      "clear": {
+        "captured": 2,
+        "logged_by_game": 2,
+        "missing": [],
+        "not_logged": [
+          13312,
+          13342,
+          13372,
+          13402,
+          13432,
+          13462,
+          13492,
+          13522,
+          13552,
+          13582,
+          13612,
+          13642,
+          13672,
+          13702,
+          13732,
+          13762,
+          13792,
+          13822,
+          13852,
+          13882,
+          13912
+        ],
+        "requested": 23
+      },
+      "clip": {
+        "captured": 591,
+        "logged_by_game": 591,
+        "missing": [],
+        "not_logged": [
+          13298,
+          13299,
+          13300,
+          13301,
+          13302,
+          13303,
+          13304,
+          13305,
+          13306,
+          13307,
+          13308,
+          13309,
+          13310,
+          13311,
+          13312,
+          13313,
+          13314,
+          13315,
+          13316,
+          13317,
+          13318,
+          13319,
+          13320,
+          13321,
+          13322,
+          13323,
+          13324,
+          13325,
+          13326,
+          13327,
+          13328,
+          13329,
+          13330,
+          13331,
+          13332,
+          13333,
+          13334,
+          13335,
+          13336,
+          13337
+        ],
+        "requested": 720
+      },
+      "defeat": {
+        "captured": 6,
+        "logged_by_game": 6,
+        "missing": [],
+        "not_logged": [],
+        "requested": 6
+      }
+    },
+    "pass": true,
+    "requested_total": 743
+  },
+  "hits_report_only": [
+    {
+      "boss_active": 1,
+      "boss_phase_index": 0,
+      "deaths_before": 0,
+      "frame": 8148,
+      "game_lives_after": 2,
+      "game_lives_before": 2,
+      "game_logged": true,
+      "last_alive_frame": 8147,
+      "player": [
+        453.03077650307245,
+        508.2097086912081
+      ]
+    },
+    {
+      "boss_active": 1,
+      "boss_phase_index": 2,
+      "deaths_before": 1,
+      "frame": 10985,
+      "game_lives_after": 1,
+      "game_lives_before": 1,
+      "game_logged": true,
+      "last_alive_frame": 10984,
+      "player": [
+        170.02825118613086,
+        503.0379084140046
+      ]
+    }
+  ],
+  "mapping": {
+    "events_logged_in_game": {
+      "B": true,
+      "C": false,
+      "D": true
+    },
+    "frame_offset_game_minus_sim": 0,
+    "frames_compared": 13297,
+    "laser_count_mismatches": 0,
+    "pass": true,
+    "position_mismatches": 0,
+    "position_pairs_matched": 13297,
+    "projectile_mismatches": 0
+  },
+  "model": "e23_48500",
+  "outcome": "CLEAR_SCREEN_NOT_DRAWN",
+  "outcome_note": "Decoded frames: 'Spell Card captured!' with the boss spell bonus table at D-10 (13177) and D (13187, boss explosion); post-boss play and item collection to the last counter change (HUD score 686,413 -> 686,463 = committed report score 686,463; Lives row empty after the 2 deaths); swap 13298 is the first frozen swap (global.frames 13297); swaps 13298-13312 fade the last stage frame linearly to black (mean pixel 105.5 -> 98.4 -> ... -> 7.0 -> 0.0), swap 13312 fully black; then playback ends (game rc 0). No Stage Clear / results screen in any captured swap (as M47: the sim-recorded replay ends before the results screen exists).",
+  "outcome_swaps": [
+    13298,
+    13299,
+    13300,
+    13301,
+    13302,
+    13303,
+    13304,
+    13305,
+    13306,
+    13307,
+    13308,
+    13309,
+    13310,
+    13311,
+    13312
+  ],
+  "pipeline_identity": {
+    "alive_frames_committed": 13169,
+    "alive_frames_new": 13169,
+    "committed_sha256_match_manifest": true,
+    "decisions_committed": 13311,
+    "decisions_new": 13311,
+    "movement_action_mismatches": 0,
+    "new_report": {
+      "alive_frames": 13169,
+      "bomb_attempts": 0,
+      "bomb_uses_confirmed": 0,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "cleared": true,
+      "deaths": 2,
+      "digest": 17138072703328507555,
+      "frames": 13311,
+      "graze": 221,
+      "logical_frame": 13312,
+      "movement_guard_corrections": 0,
+      "movement_guard_enabled": false,
+      "movement_mask": "taisei_wall_mask_v1_margin12",
+      "movement_only_ablation": true,
+      "point_item_value": 10819,
+      "reward": 131.433,
+      "score": 686463,
+      "seed": 42154,
+      "skill_events": [],
+      "special_activations": 0,
+      "special_attempts": 0,
+      "surge_active_frames": 0,
+      "terminated": true,
+      "truncated": false,
+      "won": true
+    },
+    "new_tsr_sha256": "bdcab197933e0c0323208afa00a6dfabc5354c4d56e68e14af05ee89d99274d2",
+    "obs_rows_identical": true,
+    "pass": true,
+    "report_identical": true,
+    "row_mismatches": 0,
+    "tsr_byte_identical_report_only": false
+  },
+  "render_meta": {
+    "command": "xvfb-run -a -s '-screen 0 1280x960x24' /home/claude/rsi/my_test/upstream/taisei-sim-rebuild/build/src/taisei --replay /home/claude/rsi/research/rsi/evidence/m51_stage1_clears_20261201/maskon/e23_48500/eval_42154.tsr --width 800 --height 600",
+    "frame_keyed_requested": 743,
+    "global_symbol_offset": "0x00000000003e42e0",
+    "probe_so_sha256": "15b821924f767db92a71cfef0c3cc92df6405125448ff79ba8b1cb7f25724440",
+    "returncode": 0,
+    "sdl_x11_libdir": "/tmp/sdl3-x11-prefix/lib",
+    "swap_capture_from_frame": 13187,
+    "swap_max": 600,
+    "swap_tail": 180,
+    "taisei_exe_sha256": "e3adb5a94f01c91aa328c7f7e88e6e338ca7c8bbe719ebbd5c8abf5caf60c90b",
+    "tsr_sha256": "631c087f2d55b48702e8e016464151913e34ef1045fe531572f43ff891823a50",
+    "wall_s": 622.6
+  },
+  "seed": 42154,
+  "stills": [
+    {
+      "boss": {
+        "active": 0,
+        "attack_id": 0,
+        "hp": 0.0,
+        "max_hp": 0.0,
+        "phase_end_frame": 0,
+        "phase_index": -1,
+        "phase_start_frame": 0,
+        "phase_type": 0,
+        "spell_id": 0
+      },
+      "captured": true,
+      "game_frame": 7411,
+      "in_sim_trace": true,
+      "label": "boss_start-30",
+      "overlay": "overlay_007411_boss_start-30.png",
+      "player_xy": [
+        275.9857277914215,
+        485.6836895909938
+      ],
+      "png": "frame_007411_boss_start-30.png",
+      "ppm_sha256": "3ba3f62a9eeef90ea27124a5d45e3ba901511fb4082ac5ee145fc34b0fc62554",
+      "sim_frame": 7411
+    },
+    {
+      "boss": {
+        "active": 0,
+        "attack_id": 0,
+        "hp": 0.0,
+        "max_hp": 0.0,
+        "phase_end_frame": 0,
+        "phase_index": -1,
+        "phase_start_frame": 0,
+        "phase_type": 0,
+        "spell_id": 0
+      },
+      "captured": true,
+      "game_frame": 7426,
+      "in_sim_trace": true,
+      "label": "boss_start-15",
+      "overlay": "overlay_007426_boss_start-15.png",
+      "player_xy": [
+        268.4857277914215,
+        485.6836895909938
+      ],
+      "png": "frame_007426_boss_start-15.png",
+      "ppm_sha256": "35faa7ceaeb7e37e5f03b2309d8ecfc7bb9285985848d262401dbb23e0bc8f2c",
+      "sim_frame": 7426
+    },
+    {
+      "boss": {
+        "active": 1,
+        "attack_id": 0,
+        "hp": 26000.0,
+        "max_hp": 26000.0,
+        "phase_end_frame": 0,
+        "phase_index": 0,
+        "phase_start_frame": 7500,
+        "phase_type": 1,
+        "spell_id": 65535
+      },
+      "captured": true,
+      "game_frame": 7441,
+      "in_sim_trace": true,
+      "label": "boss_start+0",
+      "overlay": "overlay_007441_boss_start+0.png",
+      "player_xy": [
+        260.3607277914215,
+        485.6836895909938
+      ],
+      "png": "frame_007441_boss_start+0.png",
+      "ppm_sha256": "747da2bb2d0bcb209b118f68612e9bfc910b53e0529f8afb30c1ed922a527432",
+      "sim_frame": 7441
+    },
+    {
+      "boss": {
+        "active": 1,
+        "attack_id": 0,
+        "hp": 26000.0,
+        "max_hp": 26000.0,
+        "phase_end_frame": 0,
+        "phase_index": 0,
+        "phase_start_frame": 7500,
+        "phase_type": 1,
+        "spell_id": 65535
+      },
+      "captured": true,
+      "game_frame": 7456,
+      "in_sim_trace": true,
+      "label": "boss_start+15",
+      "overlay": "overlay_007456_boss_start+15.png",
+      "player_xy": [
+        175.98572779142148,
+        485.6836895909938
+      ],
+      "png": "frame_007456_boss_start+15.png",
+      "ppm_sha256": "ce631541d244e57c945cb2b83e527237d4699198338dbd00682fcd6dbccc4a89",
+      "sim_frame": 7456
+    },
+    {
+      "boss": {
+        "active": 1,
+        "attack_id": 0,
+        "hp": 26000.0,
+        "max_hp": 26000.0,
+        "phase_end_frame": 0,
+        "phase_index": 0,
+        "phase_start_frame": 7500,
+        "phase_type": 1,
+        "spell_id": 65535
+      },
+      "captured": true,
+      "game_frame": 7471,
+      "in_sim_trace": true,
+      "label": "boss_start+30",
+      "overlay": "overlay_007471_boss_start+30.png",
+      "player_xy": [
+        156.111359120657,
+        473.30932092022914
+      ],
+      "png": "frame_007471_boss_start+30.png",
+      "ppm_sha256": "2810166d5757a177528a9ae8a138d53a3e56761839a9158f500a3063ac298356",
+      "sim_frame": 7471
+    },
+    {
+      "boss": {
+        "active": 1,
+        "attack_id": 0,
+        "hp": 26000.0,
+        "max_hp": 26000.0,
+        "phase_end_frame": 0,
+        "phase_index": 0,
+        "phase_start_frame": 7500,
+        "phase_type": 1,
+        "spell_id": 65535
+      },
+      "captured": true,
+      "game_frame": 7501,
+      "in_sim_trace": true,
+      "label": "boss_start+60",
+      "overlay": "overlay_007501_boss_start+60.png",
+      "player_xy": [
+        193.611359120657,
+        473.30932092022914
+      ],
+      "png": "frame_007501_boss_start+60.png",
+      "ppm_sha256": "8cfd3add4b5413d5eaa2d45d130989f686346c6ea964228616095497d531316b",
+      "sim_frame": 7501
+    },
+    {
+      "boss": {
+        "active": 1,
+        "attack_id": 3,
+        "hp": 0.0,
+        "max_hp": 40000.0,
+        "phase_end_frame": 13186,
+        "phase_index": 3,
+        "phase_start_frame": 11661,
+        "phase_type": 3,
+        "spell_id": 8
+      },
+      "captured": true,
+      "game_frame": 13157,
+      "in_sim_trace": true,
+      "label": "defeat-30",
+      "overlay": "overlay_013157_defeat-30.png",
+      "player_xy": [
+        272.13611556240147,
+        486.46936591908127
+      ],
+      "png": "frame_013157_defeat-30.png",
+      "ppm_sha256": "ed456e4774e49f13800ba48be700cb32b0e968880547f9bd3d2d557b3eb6e60c",
+      "sim_frame": 13157
+    },
+    {
+      "boss": {
+        "active": 1,
+        "attack_id": 3,
+        "hp": 0.0,
+        "max_hp": 40000.0,
+        "phase_end_frame": 13186,
+        "phase_index": 3,
+        "phase_start_frame": 11661,
+        "phase_type": 3,
+        "spell_id": 8
+      },
+      "captured": true,
+      "game_frame": 13177,
+      "in_sim_trace": true,
+      "label": "defeat-10",
+      "overlay": "overlay_013177_defeat-10.png",
+      "player_xy": [
+        273.0828147035023,
+        481.1660650601821
+      ],
+      "png": "frame_013177_defeat-10.png",
+      "ppm_sha256": "47585c12afd35876d90aed230741c00b4f1025a0ddef87330ea05bbcf89bc6be",
+      "sim_frame": 13177
+    },
+    {
+      "boss": {
+        "active": 0,
+        "attack_id": 0,
+        "hp": 0.0,
+        "max_hp": 0.0,
+        "phase_end_frame": 0,
+        "phase_index": -1,
+        "phase_start_frame": 0,
+        "phase_type": 0,
+        "spell_id": 0
+      },
+      "captured": true,
+      "game_frame": 13187,
+      "in_sim_trace": true,
+      "label": "defeat+0",
+      "overlay": "overlay_013187_defeat+0.png",
+      "player_xy": [
+        264.7433486094351,
+        484.7015989661149
+      ],
+      "png": "frame_013187_defeat+0.png",
+      "ppm_sha256": "914ca7314e290d01058ebb6f816a461312a933d7b65c7de27e3beb67ecab2e7a",
+      "sim_frame": 13187
+    },
+    {
+      "boss": {
+        "active": 0,
+        "attack_id": 0,
+        "hp": 0.0,
+        "max_hp": 0.0,
+        "phase_end_frame": 0,
+        "phase_index": -1,
+        "phase_start_frame": 0,
+        "phase_type": 0,
+        "spell_id": 0
+      },
+      "captured": true,
+      "game_frame": 13197,
+      "in_sim_trace": true,
+      "label": "defeat+10",
+      "overlay": "overlay_013197_defeat+10.png",
+      "player_xy": [
+        275.9933486094351,
+        484.7015989661149
+      ],
+      "png": "frame_013197_defeat+10.png",
+      "ppm_sha256": "23be55998a5937aa5ddf22783289dd60289fd884939c98d40b9f6cf10a7d7ead",
+      "sim_frame": 13197
+    },
+    {
+      "boss": {
+        "active": 0,
+        "attack_id": 0,
+        "hp": 0.0,
+        "max_hp": 0.0,
+        "phase_end_frame": 0,
+        "phase_index": -1,
+        "phase_start_frame": 0,
+        "phase_type": 0,
+        "spell_id": 0
+      },
+      "captured": true,
+      "game_frame": 13217,
+      "in_sim_trace": true,
+      "label": "defeat+30",
+      "overlay": "overlay_013217_defeat+30.png",
+      "player_xy": [
+        279.8505816564687,
+        486.46936591908127
+      ],
+      "png": "frame_013217_defeat+30.png",
+      "ppm_sha256": "6326766f6d43ecc5275f1c270d7121c07f08f6e167251215010ffb8ff4880847",
+      "sim_frame": 13217
+    },
+    {
+      "boss": {
+        "active": 0,
+        "attack_id": 0,
+        "hp": 0.0,
+        "max_hp": 0.0,
+        "phase_end_frame": 0,
+        "phase_index": -1,
+        "phase_start_frame": 0,
+        "phase_type": 0,
+        "spell_id": 0
+      },
+      "captured": true,
+      "game_frame": 13247,
+      "in_sim_trace": true,
+      "label": "defeat+60",
+      "overlay": "overlay_013247_defeat+60.png",
+      "player_xy": [
+        238.70781470350232,
+        488.23713287204765
+      ],
+      "png": "frame_013247_defeat+60.png",
+      "ppm_sha256": "fd2a3970260ed032c8b55f1592be7a4f39cff3b6fcd2dcd0194c8120ba7b9041",
+      "sim_frame": 13247
+    },
+    {
+      "boss": {
+        "active": 0,
+        "attack_id": 0,
+        "hp": 0.0,
+        "max_hp": 0.0,
+        "phase_end_frame": 0,
+        "phase_index": -1,
+        "phase_start_frame": 0,
+        "phase_type": 0,
+        "spell_id": 0
+      },
+      "captured": true,
+      "game_frame": 13252,
+      "in_sim_trace": true,
+      "label": "clear-60",
+      "overlay": "overlay_013252_clear-60.png",
+      "player_xy": [
+        254.85058165646868,
+        490.00489982501404
+      ],
+      "png": "frame_013252_clear-60.png",
+      "ppm_sha256": "54dd5eefa69049d84f33ac4c6ff01761a1a44664b6ac5eabfa89b450b92c835b",
+      "sim_frame": 13252
+    },
+    {
+      "boss": {
+        "active": 0,
+        "attack_id": 0,
+        "hp": 0.0,
+        "max_hp": 0.0,
+        "phase_end_frame": 0,
+        "phase_index": -1,
+        "phase_start_frame": 0,
+        "phase_type": 0,
+        "spell_id": 0
+      },
+      "captured": true,
+      "game_frame": 13282,
+      "in_sim_trace": true,
+      "label": "clear-30",
+      "overlay": "overlay_013282_clear-30.png",
+      "player_xy": [
+        279.743348609435,
+        491.7726667779804
+      ],
+      "png": "frame_013282_clear-30.png",
+      "ppm_sha256": "35f363c4f77a3f76e582b695e22948be07c0c4df7911ab1c049d62f6660afdb2",
+      "sim_frame": 13282
+    }
+  ],
+  "stills_not_captured": [
+    "clear+0",
+    "clear+30",
+    "clear+60",
+    "clear+90",
+    "clear+120",
+    "clear+150",
+    "clear+180",
+    "clear+210",
+    "clear+240",
+    "clear+270",
+    "clear+300",
+    "clear+330",
+    "clear+360",
+    "clear+390",
+    "clear+420",
+    "clear+450",
+    "clear+480",
+    "clear+510",
+    "clear+540",
+    "clear+570",
+    "clear+600"
+  ],
+  "swap_capture": {
+    "all_after_last_change_captured": true,
+    "cap_hit": false,
+    "captures_with_frames_ge_D": 125,
+    "contiguous": true,
+    "end_covered": true,
+    "first_swap_captured": 13188,
+    "frozen_tail": [
+      {
+        "frames": 13297,
+        "stage": 1,
+        "swap": 13298,
+        "swaps_since_frames_change": 0
+      },
+      {
+        "frames": 13297,
+        "stage": 1,
+        "swap": 13299,
+        "swaps_since_frames_change": 1
+      },
+      {
+        "frames": 13297,
+        "stage": 1,
+        "swap": 13300,
+        "swaps_since_frames_change": 2
+      },
+      {
+        "frames": 13297,
+        "stage": 1,
+        "swap": 13301,
+        "swaps_since_frames_change": 3
+      },
+      {
+        "frames": 13297,
+        "stage": 1,
+        "swap": 13302,
+        "swaps_since_frames_change": 4
+      },
+      {
+        "frames": 13297,
+        "stage": 1,
+        "swap": 13303,
+        "swaps_since_frames_change": 5
+      },
+      {
+        "frames": 13297,
+        "stage": 1,
+        "swap": 13304,
+        "swaps_since_frames_change": 6
+      },
+      {
+        "frames": 13297,
+        "stage": 1,
+        "swap": 13305,
+        "swaps_since_frames_change": 7
+      },
+      {
+        "frames": 13297,
+        "stage": 1,
+        "swap": 13306,
+        "swaps_since_frames_change": 8
+      },
+      {
+        "frames": 13297,
+        "stage": 1,
+        "swap": 13307,
+        "swaps_since_frames_change": 9
+      },
+      {
+        "frames": 13297,
+        "stage": 1,
+        "swap": 13308,
+        "swaps_since_frames_change": 10
+      },
+      {
+        "frames": 13297,
+        "stage": 1,
+        "swap": 13309,
+        "swaps_since_frames_change": 11
+      },
+      {
+        "frames": 13297,
+        "stage": 1,
+        "swap": 13310,
+        "swaps_since_frames_change": 12
+      },
+      {
+        "frames": 13297,
+        "stage": 1,
+        "swap": 13311,
+        "swaps_since_frames_change": 13
+      },
+      {
+        "frames": 13297,
+        "stage": 1,
+        "swap": 13312,
+        "swaps_since_frames_change": 14
+      }
+    ],
+    "last_frames_value": 13297,
+    "last_swap_captured": 13312,
+    "last_swap_logged": 13312,
+    "pass": true,
+    "stage_inactive_swaps_logged": 1,
+    "swap_captures": 125,
+    "swap_of_last_frames_change": 13298,
+    "swaps_after_last_change_captured": 15,
+    "tail_exhausted": false
+  },
+  "swap_clip": {
+    "file": "swap_tail_clip.mp4",
+    "frames": 125,
+    "rc": 0,
+    "seconds": 2.08,
+    "sha256": "f3e826b39293fbdca20c881e01773f8dc4d4174f72e4fe4f078b0ca22e86e143",
+    "swaps": [
+      13188,
+      13312
+    ]
+  },
+  "swap_pngs": [
+    {
+      "frames": 13187,
+      "mean_pixel": 120.44,
+      "png": "swap_0013188_f013187.png",
+      "ppm_sha256": "914ca7314e290d01058ebb6f816a461312a933d7b65c7de27e3beb67ecab2e7a",
+      "stage": 1,
+      "swap": 13188,
+      "swaps_since_frames_change": 0
+    },
+    {
+      "frames": 13188,
+      "mean_pixel": 120.84,
+      "png": "swap_0013189_f013188.png",
+      "ppm_sha256": "62a691b671c46a2e39aaf9a0143827dcac2b1ca7ccd0c2606c415fb71f0a5ade",
+      "stage": 1,
+      "swap": 13189,
+      "swaps_since_frames_change": 0
+    },
+    {
+      "frames": 13189,
+      "mean_pixel": 115.12,
+      "png": "swap_0013190_f013189.png",
+      "ppm_sha256": "7dcab06251c680a4dda34d3afe02c89216e2e308f0e75fa48fb1ef036cb6bbd9",
+      "stage": 1,
+      "swap": 13190,
+      "swaps_since_frames_change": 0
+    },
+    {
+      "frames": 13190,
+      "mean_pixel": 110.69,
+      "png": "swap_0013191_f013190.png",
+      "ppm_sha256": "e36ca6752aa707dbe935c1b131a730745c16a5c283e4c41d18fab6f19365b0ee",
+      "stage": 1,
+      "swap": 13191,
+      "swaps_since_frames_change": 0
+    },
+    {
+      "frames": 13191,
+      "mean_pixel": 110.17,
+      "png": "swap_0013192_f013191.png",
+      "ppm_sha256": "d28d175c9a81b442640835a9d89e2bedb6decded41037eae49f5b14f2f2671e4",
+      "stage": 1,
+      "swap": 13192,
+      "swaps_since_frames_change": 0
+    },
+    {
+      "frames": 13192,
+      "mean_pixel": 111.9,
+      "png": "swap_0013193_f013192.png",
+      "ppm_sha256": "71e7ae676902de219111324f5333d3881d3c5d5a9164b25e2b117be3abef2071",
+      "stage": 1,
+      "swap": 13193,
+      "swaps_since_frames_change": 0
+    },
+    {
+      "frames": 13202,
+      "mean_pixel": 90.58,
+      "png": "swap_0013203_f013202.png",
+      "ppm_sha256": "fed58e7d6b3854bcaeacb94196e318a42f8f9e4340ad926b9085a98e479b2d44",
+      "stage": 1,
+      "swap": 13203,
+      "swaps_since_frames_change": 0
+    },
+    {
+      "frames": 13217,
+      "mean_pixel": 86.21,
+      "png": "swap_0013218_f013217.png",
+      "ppm_sha256": "6326766f6d43ecc5275f1c270d7121c07f08f6e167251215010ffb8ff4880847",
+      "stage": 1,
+      "swap": 13218,
+      "swaps_since_frames_change": 0
+    },
+    {
+      "frames": 13232,
+      "mean_pixel": 104.26,
+      "png": "swap_0013233_f013232.png",
+      "ppm_sha256": "ec5a2b9e6bb619195e5b3de7d4a9ad7d80d0ff5a90224ace331a9f62b803a1b4",
+      "stage": 1,
+      "swap": 13233,
+      "swaps_since_frames_change": 0
+    },
+    {
+      "frames": 13247,
+      "mean_pixel": 108.68,
+      "png": "swap_0013248_f013247.png",
+      "ppm_sha256": "fd2a3970260ed032c8b55f1592be7a4f39cff3b6fcd2dcd0194c8120ba7b9041",
+      "stage": 1,
+      "swap": 13248,
+      "swaps_since_frames_change": 0
+    },
+    {
+      "frames": 13262,
+      "mean_pixel": 106.82,
+      "png": "swap_0013263_f013262.png",
+      "ppm_sha256": "8a40042035f93d72abdc2d861920d8f4df2966bb504405fb2f328c2fb4610a94",
+      "stage": 1,
+      "swap": 13263,
+      "swaps_since_frames_change": 0
+    },
+    {
+      "frames": 13277,
+      "mean_pixel": 106.12,
+      "png": "swap_0013278_f013277.png",
+      "ppm_sha256": "fb4769042545482b1738c7533781dff5ca765eca7b304a217a184ec23b23043c",
+      "stage": 1,
+      "swap": 13278,
+      "swaps_since_frames_change": 0
+    },
+    {
+      "frames": 13292,
+      "mean_pixel": 105.67,
+      "png": "swap_0013293_f013292.png",
+      "ppm_sha256": "933855cce7a491983141448663e1ce25ff9d10fb56633163bc9bf0a9be5a1f4a",
+      "stage": 1,
+      "swap": 13293,
+      "swaps_since_frames_change": 0
+    },
+    {
+      "frames": 13295,
+      "mean_pixel": 105.48,
+      "png": "swap_0013296_f013295.png",
+      "ppm_sha256": "4ebd2ab93b612642f023cdfee6ccf6595487f1936dc48a44717676fa70c5fc30",
+      "stage": 1,
+      "swap": 13296,
+      "swaps_since_frames_change": 0
+    },
+    {
+      "frames": 13296,
+      "mean_pixel": 105.48,
+      "png": "swap_0013297_f013296.png",
+      "ppm_sha256": "07c9e9f3fca5fd55f3818a1ff14263c4bcea8d7da0f747ebcc6084faf78b10ff",
+      "stage": 1,
+      "swap": 13297,
+      "swaps_since_frames_change": 0
+    },
+    {
+      "frames": 13297,
+      "mean_pixel": 98.43,
+      "png": "swap_0013298_f013297.png",
+      "ppm_sha256": "ca3cc4371fb6863cd87158702aaf63a4a1d3c1b9aa4021734363698205811c5a",
+      "stage": 1,
+      "swap": 13298,
+      "swaps_since_frames_change": 0
+    },
+    {
+      "frames": 13297,
+      "mean_pixel": 91.4,
+      "png": "swap_0013299_f013297.png",
+      "ppm_sha256": "bd3cdf836ef8bbf2b6fb123b322abefe17fd12c12e6b84f3614d1254a9a197b7",
+      "stage": 1,
+      "swap": 13299,
+      "swaps_since_frames_change": 1
+    },
+    {
+      "frames": 13297,
+      "mean_pixel": 84.37,
+      "png": "swap_0013300_f013297.png",
+      "ppm_sha256": "f9b6561296732ae3bee02bf7ab7fb485b1bf327ee174abe7b2935a7b7a417094",
+      "stage": 1,
+      "swap": 13300,
+      "swaps_since_frames_change": 2
+    },
+    {
+      "frames": 13297,
+      "mean_pixel": 77.33,
+      "png": "swap_0013301_f013297.png",
+      "ppm_sha256": "82e22ab0e50182ba1b39f05cda3617e2aeb582f3b5040b7522f6b1ef8f66a317",
+      "stage": 1,
+      "swap": 13301,
+      "swaps_since_frames_change": 3
+    },
+    {
+      "frames": 13297,
+      "mean_pixel": 70.31,
+      "png": "swap_0013302_f013297.png",
+      "ppm_sha256": "2012638a27828560052a3aa87e1d5a4ce1869a7263339024db9e55ea8c6c2d86",
+      "stage": 1,
+      "swap": 13302,
+      "swaps_since_frames_change": 4
+    },
+    {
+      "frames": 13297,
+      "mean_pixel": 63.28,
+      "png": "swap_0013303_f013297.png",
+      "ppm_sha256": "ca2d53c209473e4130f7eb3d23249fa17f31413671564a3bda5d1ea83cffd092",
+      "stage": 1,
+      "swap": 13303,
+      "swaps_since_frames_change": 5
+    },
+    {
+      "frames": 13297,
+      "mean_pixel": 56.25,
+      "png": "swap_0013304_f013297.png",
+      "ppm_sha256": "f6991cdabf663a033f0856c125106d52e6ad085500869480f137bf60cf6a3e2f",
+      "stage": 1,
+      "swap": 13304,
+      "swaps_since_frames_change": 6
+    },
+    {
+      "frames": 13297,
+      "mean_pixel": 49.21,
+      "png": "swap_0013305_f013297.png",
+      "ppm_sha256": "8ab983839281ea20c79803d7a7ba350b8403cb0dfefbef66e8d7c9ff1de4837f",
+      "stage": 1,
+      "swap": 13305,
+      "swaps_since_frames_change": 7
+    },
+    {
+      "frames": 13297,
+      "mean_pixel": 42.18,
+      "png": "swap_0013306_f013297.png",
+      "ppm_sha256": "89a78e61b93c02766e4a0ff25885be0dd39c2a3883f76f410b80d0b7e31ec5c7",
+      "stage": 1,
+      "swap": 13306,
+      "swaps_since_frames_change": 8
+    },
+    {
+      "frames": 13297,
+      "mean_pixel": 35.15,
+      "png": "swap_0013307_f013297.png",
+      "ppm_sha256": "ee1de95d2d1383cd495a4bc2fb63a88e0961be6a559ba6077c855e5a5b05fc98",
+      "stage": 1,
+      "swap": 13307,
+      "swaps_since_frames_change": 9
+    },
+    {
+      "frames": 13297,
+      "mean_pixel": 28.12,
+      "png": "swap_0013308_f013297.png",
+      "ppm_sha256": "d60ed03d5b671fb5602388c067f783a86456603a34a8ac6bf8401e2f2831dd3a",
+      "stage": 1,
+      "swap": 13308,
+      "swaps_since_frames_change": 10
+    },
+    {
+      "frames": 13297,
+      "mean_pixel": 21.09,
+      "png": "swap_0013309_f013297.png",
+      "ppm_sha256": "82b5e0293cede49a0cda4ad5f517f194a51cd6a98029cf8d9d7c5863f6992e45",
+      "stage": 1,
+      "swap": 13309,
+      "swaps_since_frames_change": 11
+    },
+    {
+      "frames": 13297,
+      "mean_pixel": 14.06,
+      "png": "swap_0013310_f013297.png",
+      "ppm_sha256": "215218a317da7abd9bc2173b3707432dd4d1bf3b795b4dc59d30068a536b36d7",
+      "stage": 1,
+      "swap": 13310,
+      "swaps_since_frames_change": 12
+    },
+    {
+      "frames": 13297,
+      "mean_pixel": 7.03,
+      "png": "swap_0013311_f013297.png",
+      "ppm_sha256": "0ce492b4f7a126af530bee0cf9fc7afca220cfa7cbe05890db5dee72a9fed0a4",
+      "stage": 1,
+      "swap": 13311,
+      "swaps_since_frames_change": 13
+    },
+    {
+      "frames": 13297,
+      "mean_pixel": 0.0,
+      "png": "swap_0013312_f013297.png",
+      "ppm_sha256": "c3b3d73f6bbb08ab3fa3dfa65d01f89916ba25d37a4f5fbd8cd2202edaa58077",
+      "stage": 1,
+      "swap": 13312,
+      "swaps_since_frames_change": 14
+    }
+  ],
+  "tamper": {
+    "event_index": 932,
+    "events": 13782,
+    "frame": 1031,
+    "new_value": 0,
+    "old_value": 2,
+    "source_sha256": "631c087f2d55b48702e8e016464151913e34ef1045fe531572f43ff891823a50",
+    "tampered_sha256": "6dada1351fc2ddb0456c8ee929ec4cecdcc6581c92d478b107a53b37599eed03",
+    "trailer_bytes": 1
+  },
+  "task": "M53",
+  "verify_committed": {
+    "argv": [
+      "/home/claude/rsi/my_test/upstream/taisei-sim-rebuild/build/src/taisei",
+      "--verify-replay",
+      "research/rsi/evidence/m51_stage1_clears_20261201/maskon/e23_48500/eval_42154.tsr"
+    ],
+    "desync_lines": [],
+    "env": {
+      "SDL_AUDIODRIVER": "dummy",
+      "SDL_VIDEODRIVER": "dummy",
+      "TAISEI_SIM_SKIP_DIALOG_WAITS": "1"
+    },
+    "pass": true,
+    "returncode": 0,
+    "tsr_bytes": 32057,
+    "tsr_sha256": "631c087f2d55b48702e8e016464151913e34ef1045fe531572f43ff891823a50"
+  },
+  "verify_tampered": {
+    "argv": [
+      "/home/claude/rsi/my_test/upstream/taisei-sim-rebuild/build/src/taisei",
+      "--verify-replay",
+      "research/rsi/evidence/m53_learned_clear_render_20261201/verify/eval_42154_tampered.tsr"
+    ],
+    "desync_lines": [
+      "W: replay/state>replay_state_check_desync: Frame 1200: replay desync detected! 0xaa6e != 0xba78"
+    ],
+    "env": {
+      "SDL_AUDIODRIVER": "dummy",
+      "SDL_VIDEODRIVER": "dummy",
+      "TAISEI_SIM_SKIP_DIALOG_WAITS": "1"
+    },
+    "pass": false,
+    "returncode": 1,
+    "tsr_bytes": 38765,
+    "tsr_sha256": "6dada1351fc2ddb0456c8ee929ec4cecdcc6581c92d478b107a53b37599eed03"
+  }
+}

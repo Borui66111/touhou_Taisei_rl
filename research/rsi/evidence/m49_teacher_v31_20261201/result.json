@@ -1,0 +1,3141 @@
+{
+  "arms": {
+    "p1_s1_m3": {
+      "bombs_used": 0,
+      "clears": 4,
+      "complete": true,
+      "deaths_total": 1,
+      "decisions": 50591,
+      "decisions_with_nomove_slot": 1198,
+      "distinct_first_hit_decisions": 2,
+      "distinct_prefixes_to_first_hit": 4,
+      "fatal_outward_wall": 0,
+      "first_death_decisions": [
+        null,
+        8099,
+        null,
+        null
+      ],
+      "first_hit_cause_classes": {
+        "moving": 1,
+        "no_hit": 3
+      },
+      "first_hit_decisions": [
+        null,
+        8087,
+        null,
+        null
+      ],
+      "gate_v2": {
+        "jitter_rate": 0.01900129057877494,
+        "max_identical_action_streak_under_threat": 53,
+        "outward_command_rate": 0.0,
+        "stay_rate": 0.7200913242009133,
+        "teacher_shadow_jitter_rate": 0.007346371488136603,
+        "teacher_shadow_stay_rate": 0.5728608298590431,
+        "teacher_shadow_unjustified_stay_rate": 0.0,
+        "unjustified_stay_rate": 0.024042088544768712,
+        "vulnerable_decisions": 50370
+      },
+      "gate_v2_full": {
+        "counts": {
+          "jitter": 957,
+          "outward": 0,
+          "stay": 36271,
+          "teacher_shadow_jitter": 370,
+          "teacher_shadow_stay": 28855,
+          "teacher_shadow_unjustified_stay": 0,
+          "unjustified_stay": 1211
+        },
+        "freeze": {
+          "gate": "FAIL",
+          "gate_alt_floor_on_threshold": "FAIL",
+          "reasons": [
+            "unjustified_stay_rate 0.0240 > 0.0200"
+          ],
+          "stay_excess": 0.1472304943418702,
+          "unjustified_limit": 0.02,
+          "unjustified_limit_alt": 0.01
+        },
+        "freeze_v2": {
+          "gate": "FAIL",
+          "gate_v1": "FAIL",
+          "jitter_limit": 0.10734637148813661,
+          "mask_violation": false,
+          "movement_mask": false,
+          "outward_rule": "applied",
+          "reasons": [
+            "unjustified_stay_rate 0.0240 > 0.0200"
+          ]
+        },
+        "jitter_pairs": 50365,
+        "jitter_rate": 0.01900129057877494,
+        "max_identical_action_streak_under_threat": 53,
+        "outward_command_rate": 0.0,
+        "regret_threshold": 5.0,
+        "schema": "taisei_idle_audit_v2",
+        "stay_rate": 0.7200913242009133,
+        "teacher_shadow_jitter_pairs": 50365,
+        "teacher_shadow_jitter_rate": 0.007346371488136603,
+        "teacher_shadow_stay_rate": 0.5728608298590431,
+        "teacher_shadow_unjustified_stay_rate": 0.0,
+        "unjustified_stay_rate": 0.024042088544768712,
+        "vulnerable_decisions": 50370
+      },
+      "gate_v2_pass": false,
+      "gate_v2_reasons": [
+        "unjustified_stay_rate 0.0240 > 0.0200"
+      ],
+      "mean_alive_frames": 12630.0,
+      "nomove_slots_overridden": 0,
+      "per_seed": [
+        {
+          "alive_frames": 12249,
+          "bombs_used": 0,
+          "cleared": true,
+          "deaths": 0,
+          "decisions_aux": 12249,
+          "decisions_with_nomove_slot": 300,
+          "disagree": 0,
+          "disagree_vulnerable": 0,
+          "first_death_decision": null,
+          "first_hit_cause": {},
+          "first_hit_decision": null,
+          "frames": 12249,
+          "frames_with_active_laser": 0,
+          "nomove_slots_overridden": 0,
+          "prefix_to_first_hit": "5f0d4773f0e78de1",
+          "seed": 47920,
+          "truncated": false,
+          "vulnerable_aux": 12249
+        },
+        {
+          "alive_frames": 13058,
+          "bombs_used": 0,
+          "cleared": true,
+          "deaths": 1,
+          "decisions_aux": 13129,
+          "decisions_with_nomove_slot": 298,
+          "disagree": 0,
+          "disagree_vulnerable": 0,
+          "first_death_decision": 8099,
+          "first_hit_cause": {
+            "cause_class": "moving",
+            "dist_extrapolated": 4.145969744044856,
+            "flags": 0,
+            "history_frames": 15,
+            "hit_logical_frame": 8089,
+            "n_vanished_candidates": 26,
+            "player": [
+              52.30262466247551,
+              530.1421356237311
+            ],
+            "resid_max_k14_exported": 0.08354819952156292,
+            "resid_max_k14_v_eff": 0.08354819952156292,
+            "size": [
+              6.0,
+              12.0
+            ],
+            "spawn_id": 144961
+          },
+          "first_hit_decision": 8087,
+          "frames": 13129,
+          "frames_with_active_laser": 0,
+          "nomove_slots_overridden": 0,
+          "prefix_to_first_hit": "fff3aca5062f6f50",
+          "seed": 47921,
+          "truncated": false,
+          "vulnerable_aux": 12908
+        },
+        {
+          "alive_frames": 12731,
+          "bombs_used": 0,
+          "cleared": true,
+          "deaths": 0,
+          "decisions_aux": 12731,
+          "decisions_with_nomove_slot": 300,
+          "disagree": 0,
+          "disagree_vulnerable": 0,
+          "first_death_decision": null,
+          "first_hit_cause": {},
+          "first_hit_decision": null,
+          "frames": 12731,
+          "frames_with_active_laser": 0,
+          "nomove_slots_overridden": 0,
+          "prefix_to_first_hit": "9e113af20f970d1c",
+          "seed": 47922,
+          "truncated": false,
+          "vulnerable_aux": 12731
+        },
+        {
+          "alive_frames": 12482,
+          "bombs_used": 0,
+          "cleared": true,
+          "deaths": 0,
+          "decisions_aux": 12482,
+          "decisions_with_nomove_slot": 300,
+          "disagree": 0,
+          "disagree_vulnerable": 0,
+          "first_death_decision": null,
+          "first_hit_cause": {},
+          "first_hit_decision": null,
+          "frames": 12482,
+          "frames_with_active_laser": 0,
+          "nomove_slots_overridden": 0,
+          "prefix_to_first_hit": "b2598aa9607068f8",
+          "seed": 47923,
+          "truncated": false,
+          "vulnerable_aux": 12482
+        }
+      ],
+      "per_seed_alive_frames": [
+        12249,
+        13058,
+        12731,
+        12482
+      ],
+      "per_seed_deaths": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "seeds": [
+        47920,
+        47921,
+        47922,
+        47923
+      ],
+      "shadow_disagreement_share": 0.0,
+      "shadow_disagreement_share_vulnerable": 0.0,
+      "stay_rate": 0.7200913242009133,
+      "truncations_not_clears": 0
+    },
+    "p1_s1_v31": {
+      "bombs_used": 0,
+      "clears": 4,
+      "complete": true,
+      "deaths_total": 1,
+      "decisions": 50591,
+      "decisions_with_nomove_slot": 1198,
+      "distinct_first_hit_decisions": 2,
+      "distinct_prefixes_to_first_hit": 4,
+      "fatal_outward_wall": 0,
+      "first_death_decisions": [
+        null,
+        8099,
+        null,
+        null
+      ],
+      "first_hit_cause_classes": {
+        "moving": 1,
+        "no_hit": 3
+      },
+      "first_hit_decisions": [
+        null,
+        8087,
+        null,
+        null
+      ],
+      "gate_v2": {
+        "jitter_rate": 0.01900129057877494,
+        "max_identical_action_streak_under_threat": 53,
+        "outward_command_rate": 0.0,
+        "stay_rate": 0.7200913242009133,
+        "teacher_shadow_jitter_rate": 0.007346371488136603,
+        "teacher_shadow_stay_rate": 0.5728608298590431,
+        "teacher_shadow_unjustified_stay_rate": 0.0,
+        "unjustified_stay_rate": 0.024042088544768712,
+        "vulnerable_decisions": 50370
+      },
+      "gate_v2_full": {
+        "counts": {
+          "jitter": 957,
+          "outward": 0,
+          "stay": 36271,
+          "teacher_shadow_jitter": 370,
+          "teacher_shadow_stay": 28855,
+          "teacher_shadow_unjustified_stay": 0,
+          "unjustified_stay": 1211
+        },
+        "freeze": {
+          "gate": "FAIL",
+          "gate_alt_floor_on_threshold": "FAIL",
+          "reasons": [
+            "unjustified_stay_rate 0.0240 > 0.0200"
+          ],
+          "stay_excess": 0.1472304943418702,
+          "unjustified_limit": 0.02,
+          "unjustified_limit_alt": 0.01
+        },
+        "freeze_v2": {
+          "gate": "FAIL",
+          "gate_v1": "FAIL",
+          "jitter_limit": 0.10734637148813661,
+          "mask_violation": false,
+          "movement_mask": false,
+          "outward_rule": "applied",
+          "reasons": [
+            "unjustified_stay_rate 0.0240 > 0.0200"
+          ]
+        },
+        "jitter_pairs": 50365,
+        "jitter_rate": 0.01900129057877494,
+        "max_identical_action_streak_under_threat": 53,
+        "outward_command_rate": 0.0,
+        "regret_threshold": 5.0,
+        "schema": "taisei_idle_audit_v2",
+        "stay_rate": 0.7200913242009133,
+        "teacher_shadow_jitter_pairs": 50365,
+        "teacher_shadow_jitter_rate": 0.007346371488136603,
+        "teacher_shadow_stay_rate": 0.5728608298590431,
+        "teacher_shadow_unjustified_stay_rate": 0.0,
+        "unjustified_stay_rate": 0.024042088544768712,
+        "vulnerable_decisions": 50370
+      },
+      "gate_v2_pass": false,
+      "gate_v2_reasons": [
+        "unjustified_stay_rate 0.0240 > 0.0200"
+      ],
+      "mean_alive_frames": 12630.0,
+      "nomove_slots_overridden": 0,
+      "per_seed": [
+        {
+          "alive_frames": 12249,
+          "bombs_used": 0,
+          "cleared": true,
+          "deaths": 0,
+          "decisions_aux": 12249,
+          "decisions_with_nomove_slot": 300,
+          "disagree": 0,
+          "disagree_vulnerable": 0,
+          "first_death_decision": null,
+          "first_hit_cause": {},
+          "first_hit_decision": null,
+          "frames": 12249,
+          "frames_with_active_laser": 0,
+          "nomove_slots_overridden": 0,
+          "prefix_to_first_hit": "5f0d4773f0e78de1",
+          "seed": 47920,
+          "truncated": false,
+          "vulnerable_aux": 12249
+        },
+        {
+          "alive_frames": 13058,
+          "bombs_used": 0,
+          "cleared": true,
+          "deaths": 1,
+          "decisions_aux": 13129,
+          "decisions_with_nomove_slot": 298,
+          "disagree": 0,
+          "disagree_vulnerable": 0,
+          "first_death_decision": 8099,
+          "first_hit_cause": {
+            "cause_class": "moving",
+            "dist_extrapolated": 4.145969744044856,
+            "flags": 0,
+            "history_frames": 15,
+            "hit_logical_frame": 8089,
+            "n_vanished_candidates": 26,
+            "player": [
+              52.30262466247551,
+              530.1421356237311
+            ],
+            "resid_max_k14_exported": 0.08354819952156292,
+            "resid_max_k14_v_eff": 0.08354819952156292,
+            "size": [
+              6.0,
+              12.0
+            ],
+            "spawn_id": 144961
+          },
+          "first_hit_decision": 8087,
+          "frames": 13129,
+          "frames_with_active_laser": 0,
+          "nomove_slots_overridden": 0,
+          "prefix_to_first_hit": "fff3aca5062f6f50",
+          "seed": 47921,
+          "truncated": false,
+          "vulnerable_aux": 12908
+        },
+        {
+          "alive_frames": 12731,
+          "bombs_used": 0,
+          "cleared": true,
+          "deaths": 0,
+          "decisions_aux": 12731,
+          "decisions_with_nomove_slot": 300,
+          "disagree": 0,
+          "disagree_vulnerable": 0,
+          "first_death_decision": null,
+          "first_hit_cause": {},
+          "first_hit_decision": null,
+          "frames": 12731,
+          "frames_with_active_laser": 0,
+          "nomove_slots_overridden": 0,
+          "prefix_to_first_hit": "9e113af20f970d1c",
+          "seed": 47922,
+          "truncated": false,
+          "vulnerable_aux": 12731
+        },
+        {
+          "alive_frames": 12482,
+          "bombs_used": 0,
+          "cleared": true,
+          "deaths": 0,
+          "decisions_aux": 12482,
+          "decisions_with_nomove_slot": 300,
+          "disagree": 0,
+          "disagree_vulnerable": 0,
+          "first_death_decision": null,
+          "first_hit_cause": {},
+          "first_hit_decision": null,
+          "frames": 12482,
+          "frames_with_active_laser": 0,
+          "nomove_slots_overridden": 0,
+          "prefix_to_first_hit": "b2598aa9607068f8",
+          "seed": 47923,
+          "truncated": false,
+          "vulnerable_aux": 12482
+        }
+      ],
+      "per_seed_alive_frames": [
+        12249,
+        13058,
+        12731,
+        12482
+      ],
+      "per_seed_deaths": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "seeds": [
+        47920,
+        47921,
+        47922,
+        47923
+      ],
+      "shadow_disagreement_share": 0.0,
+      "shadow_disagreement_share_vulnerable": 0.0,
+      "stay_rate": 0.7200913242009133,
+      "truncations_not_clears": 0
+    },
+    "p1_s3_m3": {
+      "bombs_used": 0,
+      "clears": 0,
+      "complete": true,
+      "deaths_total": 24,
+      "decisions": 19983,
+      "decisions_with_nomove_slot": 6564,
+      "distinct_first_hit_decisions": 1,
+      "distinct_prefixes_to_first_hit": 1,
+      "fatal": {
+        "both": 0,
+        "bullet_only": 24,
+        "fatal_transitions": 24,
+        "laser_proximate": 0,
+        "laser_proximate_share": 0.0,
+        "lasers_present_unmeasured": 0,
+        "neither": 0
+      },
+      "fatal_events": [
+        {
+          "action_index": 635,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47900
+        },
+        {
+          "action_index": 1469,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": 99.51855478588277,
+          "laser_count": 36,
+          "seed": 47900
+        },
+        {
+          "action_index": 2131,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47900
+        },
+        {
+          "action_index": 635,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47901
+        },
+        {
+          "action_index": 2070,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47901
+        },
+        {
+          "action_index": 2641,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47901
+        },
+        {
+          "action_index": 635,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47902
+        },
+        {
+          "action_index": 2129,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47902
+        },
+        {
+          "action_index": 2682,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47902
+        },
+        {
+          "action_index": 635,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47903
+        },
+        {
+          "action_index": 1465,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": 62.96741469824765,
+          "laser_count": 30,
+          "seed": 47903
+        },
+        {
+          "action_index": 2050,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47903
+        },
+        {
+          "action_index": 635,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47904
+        },
+        {
+          "action_index": 1478,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": 93.31716133592312,
+          "laser_count": 36,
+          "seed": 47904
+        },
+        {
+          "action_index": 2048,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47904
+        },
+        {
+          "action_index": 635,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47905
+        },
+        {
+          "action_index": 2121,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47905
+        },
+        {
+          "action_index": 2684,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47905
+        },
+        {
+          "action_index": 635,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47906
+        },
+        {
+          "action_index": 2035,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47906
+        },
+        {
+          "action_index": 2642,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47906
+        },
+        {
+          "action_index": 635,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47907
+        },
+        {
+          "action_index": 2074,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47907
+        },
+        {
+          "action_index": 2641,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47907
+        }
+      ],
+      "fatal_outward_wall": 0,
+      "first_death_decisions": [
+        647,
+        647,
+        647,
+        647,
+        647,
+        647,
+        647,
+        647
+      ],
+      "first_hit_cause_classes": {
+        "nomove": 8
+      },
+      "first_hit_decisions": [
+        635,
+        635,
+        635,
+        635,
+        635,
+        635,
+        635,
+        635
+      ],
+      "gate_v2": {
+        "jitter_rate": 0.014216822195778793,
+        "max_identical_action_streak_under_threat": 102,
+        "outward_command_rate": 6.253517603652055e-05,
+        "stay_rate": 0.8151460196360453,
+        "teacher_shadow_jitter_rate": 0.00983278010897476,
+        "teacher_shadow_stay_rate": 0.570758551685323,
+        "teacher_shadow_unjustified_stay_rate": 0.0,
+        "unjustified_stay_rate": 0.09198924394972172,
+        "vulnerable_decisions": 15991
+      },
+      "gate_v2_full": {
+        "counts": {
+          "jitter": 227,
+          "outward": 1,
+          "stay": 13035,
+          "teacher_shadow_jitter": 157,
+          "teacher_shadow_stay": 9127,
+          "teacher_shadow_unjustified_stay": 0,
+          "unjustified_stay": 1471
+        },
+        "freeze": {
+          "gate": "FAIL",
+          "gate_alt_floor_on_threshold": "FAIL",
+          "reasons": [
+            "unjustified_stay_rate 0.0920 > 0.0200",
+            "stay_rate exceeds teacher shadow by 0.2444 > 0.2"
+          ],
+          "stay_excess": 0.2443874679507223,
+          "unjustified_limit": 0.02,
+          "unjustified_limit_alt": 0.01
+        },
+        "freeze_v2": {
+          "gate": "FAIL",
+          "gate_v1": "FAIL",
+          "jitter_limit": 0.10983278010897476,
+          "mask_violation": false,
+          "movement_mask": false,
+          "outward_rule": "applied",
+          "reasons": [
+            "unjustified_stay_rate 0.0920 > 0.0200",
+            "stay_rate exceeds teacher shadow by 0.2444 > 0.2"
+          ]
+        },
+        "jitter_pairs": 15967,
+        "jitter_rate": 0.014216822195778793,
+        "max_identical_action_streak_under_threat": 102,
+        "outward_command_rate": 6.253517603652055e-05,
+        "regret_threshold": 5.0,
+        "schema": "taisei_idle_audit_v2",
+        "stay_rate": 0.8151460196360453,
+        "teacher_shadow_jitter_pairs": 15967,
+        "teacher_shadow_jitter_rate": 0.00983278010897476,
+        "teacher_shadow_stay_rate": 0.570758551685323,
+        "teacher_shadow_unjustified_stay_rate": 0.0,
+        "unjustified_stay_rate": 0.09198924394972172,
+        "vulnerable_decisions": 15991
+      },
+      "gate_v2_pass": false,
+      "gate_v2_reasons": [
+        "unjustified_stay_rate 0.0920 > 0.0200",
+        "stay_rate exceeds teacher shadow by 0.2444 > 0.2"
+      ],
+      "laser_proximate_share": 0.0,
+      "mean_alive_frames": 2297.875,
+      "nomove_slots_overridden": 197499,
+      "per_seed": [
+        {
+          "alive_frames": 1989,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 2189,
+          "decisions_with_nomove_slot": 727,
+          "disagree": 277,
+          "disagree_vulnerable": 264,
+          "first_death_decision": 647,
+          "first_hit_cause": {
+            "cause_class": "nomove",
+            "dist_extrapolated": 3.2671514937522455,
+            "flags": 16640,
+            "history_frames": 15,
+            "hit_logical_frame": 637,
+            "n_vanished_candidates": 61,
+            "player": [
+              195.85786437626916,
+              488.92893218813447
+            ],
+            "resid_max_k14_exported": 42.30036532122593,
+            "resid_max_k14_v_eff": 0.341716253342468,
+            "size": [
+              7.0,
+              7.0
+            ],
+            "spawn_id": 11105
+          },
+          "first_hit_decision": 635,
+          "frames": 2189,
+          "frames_with_active_laser": 311,
+          "nomove_slots_overridden": 24638,
+          "prefix_to_first_hit": "f1a02a10b409db9c",
+          "seed": 47900,
+          "truncated": false,
+          "vulnerable_aux": 1690
+        },
+        {
+          "alive_frames": 2499,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 2699,
+          "decisions_with_nomove_slot": 883,
+          "disagree": 220,
+          "disagree_vulnerable": 207,
+          "first_death_decision": 647,
+          "first_hit_cause": {
+            "cause_class": "nomove",
+            "dist_extrapolated": 3.2671514937522455,
+            "flags": 16640,
+            "history_frames": 15,
+            "hit_logical_frame": 637,
+            "n_vanished_candidates": 61,
+            "player": [
+              195.85786437626916,
+              488.92893218813447
+            ],
+            "resid_max_k14_exported": 42.30036532122593,
+            "resid_max_k14_v_eff": 0.341716253342468,
+            "size": [
+              7.0,
+              7.0
+            ],
+            "spawn_id": 11105
+          },
+          "first_hit_decision": 635,
+          "frames": 2699,
+          "frames_with_active_laser": 711,
+          "nomove_slots_overridden": 24898,
+          "prefix_to_first_hit": "f1a02a10b409db9c",
+          "seed": 47901,
+          "truncated": false,
+          "vulnerable_aux": 2200
+        },
+        {
+          "alive_frames": 2540,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 2740,
+          "decisions_with_nomove_slot": 941,
+          "disagree": 333,
+          "disagree_vulnerable": 320,
+          "first_death_decision": 647,
+          "first_hit_cause": {
+            "cause_class": "nomove",
+            "dist_extrapolated": 3.2671514937522455,
+            "flags": 16640,
+            "history_frames": 15,
+            "hit_logical_frame": 637,
+            "n_vanished_candidates": 61,
+            "player": [
+              195.85786437626916,
+              488.92893218813447
+            ],
+            "resid_max_k14_exported": 42.30036532122593,
+            "resid_max_k14_v_eff": 0.341716253342468,
+            "size": [
+              7.0,
+              7.0
+            ],
+            "spawn_id": 11105
+          },
+          "first_hit_decision": 635,
+          "frames": 2740,
+          "frames_with_active_laser": 711,
+          "nomove_slots_overridden": 28855,
+          "prefix_to_first_hit": "f1a02a10b409db9c",
+          "seed": 47902,
+          "truncated": false,
+          "vulnerable_aux": 2241
+        },
+        {
+          "alive_frames": 1908,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 2108,
+          "decisions_with_nomove_slot": 685,
+          "disagree": 207,
+          "disagree_vulnerable": 194,
+          "first_death_decision": 647,
+          "first_hit_cause": {
+            "cause_class": "nomove",
+            "dist_extrapolated": 3.2671514937522455,
+            "flags": 16640,
+            "history_frames": 15,
+            "hit_logical_frame": 637,
+            "n_vanished_candidates": 61,
+            "player": [
+              195.85786437626916,
+              488.92893218813447
+            ],
+            "resid_max_k14_exported": 42.30036532122593,
+            "resid_max_k14_v_eff": 0.341716253342468,
+            "size": [
+              7.0,
+              7.0
+            ],
+            "spawn_id": 11105
+          },
+          "first_hit_decision": 635,
+          "frames": 2108,
+          "frames_with_active_laser": 289,
+          "nomove_slots_overridden": 21005,
+          "prefix_to_first_hit": "f1a02a10b409db9c",
+          "seed": 47903,
+          "truncated": false,
+          "vulnerable_aux": 1609
+        },
+        {
+          "alive_frames": 1906,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 2106,
+          "decisions_with_nomove_slot": 681,
+          "disagree": 201,
+          "disagree_vulnerable": 188,
+          "first_death_decision": 647,
+          "first_hit_cause": {
+            "cause_class": "nomove",
+            "dist_extrapolated": 3.2671514937522455,
+            "flags": 16640,
+            "history_frames": 15,
+            "hit_logical_frame": 637,
+            "n_vanished_candidates": 61,
+            "player": [
+              195.85786437626916,
+              488.92893218813447
+            ],
+            "resid_max_k14_exported": 42.30036532122593,
+            "resid_max_k14_v_eff": 0.341716253342468,
+            "size": [
+              7.0,
+              7.0
+            ],
+            "spawn_id": 11105
+          },
+          "first_hit_decision": 635,
+          "frames": 2106,
+          "frames_with_active_laser": 311,
+          "nomove_slots_overridden": 20909,
+          "prefix_to_first_hit": "f1a02a10b409db9c",
+          "seed": 47904,
+          "truncated": false,
+          "vulnerable_aux": 1607
+        },
+        {
+          "alive_frames": 2542,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 2742,
+          "decisions_with_nomove_slot": 968,
+          "disagree": 306,
+          "disagree_vulnerable": 293,
+          "first_death_decision": 647,
+          "first_hit_cause": {
+            "cause_class": "nomove",
+            "dist_extrapolated": 3.2671514937522455,
+            "flags": 16640,
+            "history_frames": 15,
+            "hit_logical_frame": 637,
+            "n_vanished_candidates": 61,
+            "player": [
+              195.85786437626916,
+              488.92893218813447
+            ],
+            "resid_max_k14_exported": 42.30036532122593,
+            "resid_max_k14_v_eff": 0.341716253342468,
+            "size": [
+              7.0,
+              7.0
+            ],
+            "spawn_id": 11105
+          },
+          "first_hit_decision": 635,
+          "frames": 2742,
+          "frames_with_active_laser": 711,
+          "nomove_slots_overridden": 27705,
+          "prefix_to_first_hit": "f1a02a10b409db9c",
+          "seed": 47905,
+          "truncated": false,
+          "vulnerable_aux": 2243
+        },
+        {
+          "alive_frames": 2500,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 2700,
+          "decisions_with_nomove_slot": 806,
+          "disagree": 229,
+          "disagree_vulnerable": 216,
+          "first_death_decision": 647,
+          "first_hit_cause": {
+            "cause_class": "nomove",
+            "dist_extrapolated": 3.2671514937522455,
+            "flags": 16640,
+            "history_frames": 15,
+            "hit_logical_frame": 637,
+            "n_vanished_candidates": 61,
+            "player": [
+              195.85786437626916,
+              488.92893218813447
+            ],
+            "resid_max_k14_exported": 42.30036532122593,
+            "resid_max_k14_v_eff": 0.341716253342468,
+            "size": [
+              7.0,
+              7.0
+            ],
+            "spawn_id": 11105
+          },
+          "first_hit_decision": 635,
+          "frames": 2700,
+          "frames_with_active_laser": 711,
+          "nomove_slots_overridden": 24495,
+          "prefix_to_first_hit": "f1a02a10b409db9c",
+          "seed": 47906,
+          "truncated": false,
+          "vulnerable_aux": 2201
+        },
+        {
+          "alive_frames": 2499,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 2699,
+          "decisions_with_nomove_slot": 873,
+          "disagree": 238,
+          "disagree_vulnerable": 225,
+          "first_death_decision": 647,
+          "first_hit_cause": {
+            "cause_class": "nomove",
+            "dist_extrapolated": 3.2671514937522455,
+            "flags": 16640,
+            "history_frames": 15,
+            "hit_logical_frame": 637,
+            "n_vanished_candidates": 61,
+            "player": [
+              195.85786437626916,
+              488.92893218813447
+            ],
+            "resid_max_k14_exported": 42.30036532122593,
+            "resid_max_k14_v_eff": 0.341716253342468,
+            "size": [
+              7.0,
+              7.0
+            ],
+            "spawn_id": 11105
+          },
+          "first_hit_decision": 635,
+          "frames": 2699,
+          "frames_with_active_laser": 711,
+          "nomove_slots_overridden": 24994,
+          "prefix_to_first_hit": "f1a02a10b409db9c",
+          "seed": 47907,
+          "truncated": false,
+          "vulnerable_aux": 2200
+        }
+      ],
+      "per_seed_alive_frames": [
+        1989,
+        2499,
+        2540,
+        1908,
+        1906,
+        2542,
+        2500,
+        2499
+      ],
+      "per_seed_deaths": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "seeds": [
+        47900,
+        47901,
+        47902,
+        47903,
+        47904,
+        47905,
+        47906,
+        47907
+      ],
+      "seeds_reaching_active_laser": 8,
+      "shadow_disagreement_share": 0.1006355402091778,
+      "shadow_disagreement_share_vulnerable": 0.11925458070164467,
+      "stay_rate": 0.8151460196360453,
+      "truncations_not_clears": 0
+    },
+    "p1_s3_v31": {
+      "bombs_used": 0,
+      "clears": 0,
+      "complete": true,
+      "deaths_total": 24,
+      "decisions": 55753,
+      "decisions_with_nomove_slot": 11308,
+      "distinct_first_hit_decisions": 7,
+      "distinct_prefixes_to_first_hit": 8,
+      "fatal": {
+        "both": 0,
+        "bullet_only": 24,
+        "fatal_transitions": 24,
+        "laser_proximate": 0,
+        "laser_proximate_share": 0.0,
+        "lasers_present_unmeasured": 0,
+        "neither": 0
+      },
+      "fatal_events": [
+        {
+          "action_index": 3471,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47900
+        },
+        {
+          "action_index": 4246,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47900
+        },
+        {
+          "action_index": 5457,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47900
+        },
+        {
+          "action_index": 3476,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47901
+        },
+        {
+          "action_index": 4304,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47901
+        },
+        {
+          "action_index": 5265,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47901
+        },
+        {
+          "action_index": 4245,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47902
+        },
+        {
+          "action_index": 5244,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47902
+        },
+        {
+          "action_index": 7628,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": 84.04907455645701,
+          "laser_count": 36,
+          "seed": 47902
+        },
+        {
+          "action_index": 4190,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47903
+        },
+        {
+          "action_index": 5453,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47903
+        },
+        {
+          "action_index": 7867,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47903
+        },
+        {
+          "action_index": 2286,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47904
+        },
+        {
+          "action_index": 3492,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47904
+        },
+        {
+          "action_index": 4127,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47904
+        },
+        {
+          "action_index": 3528,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47905
+        },
+        {
+          "action_index": 4183,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47905
+        },
+        {
+          "action_index": 7627,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": 82.23136566650086,
+          "laser_count": 18,
+          "seed": 47905
+        },
+        {
+          "action_index": 4131,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47906
+        },
+        {
+          "action_index": 5261,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47906
+        },
+        {
+          "action_index": 9692,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": 92.6355377188563,
+          "laser_count": 4,
+          "seed": 47906
+        },
+        {
+          "action_index": 3476,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47907
+        },
+        {
+          "action_index": 4068,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 47907
+        },
+        {
+          "action_index": 7626,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": 80.49289514281878,
+          "laser_count": 18,
+          "seed": 47907
+        }
+      ],
+      "fatal_outward_wall": 3,
+      "first_death_decisions": [
+        3483,
+        3488,
+        4257,
+        4202,
+        2298,
+        3540,
+        4143,
+        3488
+      ],
+      "first_hit_cause_classes": {
+        "moving": 7,
+        "nomove": 1
+      },
+      "first_hit_decisions": [
+        3471,
+        3476,
+        4245,
+        4190,
+        2286,
+        3528,
+        4131,
+        3476
+      ],
+      "gate_v2": {
+        "jitter_rate": 0.029282718364033476,
+        "max_identical_action_streak_under_threat": 139,
+        "outward_command_rate": 0.004598056451768706,
+        "stay_rate": 0.7484013060025888,
+        "teacher_shadow_jitter_rate": 0.015327521889556796,
+        "teacher_shadow_stay_rate": 0.6182067579838102,
+        "teacher_shadow_unjustified_stay_rate": 0.0,
+        "unjustified_stay_rate": 0.061474855586252194,
+        "vulnerable_decisions": 51761
+      },
+      "gate_v2_full": {
+        "counts": {
+          "jitter": 1515,
+          "outward": 238,
+          "stay": 38738,
+          "teacher_shadow_jitter": 793,
+          "teacher_shadow_stay": 31999,
+          "teacher_shadow_unjustified_stay": 0,
+          "unjustified_stay": 3182
+        },
+        "freeze": {
+          "gate": "FAIL",
+          "gate_alt_floor_on_threshold": "FAIL",
+          "reasons": [
+            "unjustified_stay_rate 0.0615 > 0.0200"
+          ],
+          "stay_excess": 0.1301945480187786,
+          "unjustified_limit": 0.02,
+          "unjustified_limit_alt": 0.01
+        },
+        "freeze_v2": {
+          "gate": "FAIL",
+          "gate_v1": "FAIL",
+          "jitter_limit": 0.1153275218895568,
+          "mask_violation": false,
+          "movement_mask": false,
+          "outward_rule": "applied",
+          "reasons": [
+            "unjustified_stay_rate 0.0615 > 0.0200"
+          ]
+        },
+        "jitter_pairs": 51737,
+        "jitter_rate": 0.029282718364033476,
+        "max_identical_action_streak_under_threat": 139,
+        "outward_command_rate": 0.004598056451768706,
+        "regret_threshold": 5.0,
+        "schema": "taisei_idle_audit_v2",
+        "stay_rate": 0.7484013060025888,
+        "teacher_shadow_jitter_pairs": 51737,
+        "teacher_shadow_jitter_rate": 0.015327521889556796,
+        "teacher_shadow_stay_rate": 0.6182067579838102,
+        "teacher_shadow_unjustified_stay_rate": 0.0,
+        "unjustified_stay_rate": 0.061474855586252194,
+        "vulnerable_decisions": 51761
+      },
+      "gate_v2_pass": false,
+      "gate_v2_reasons": [
+        "unjustified_stay_rate 0.0615 > 0.0200"
+      ],
+      "laser_proximate_share": 0.0,
+      "mean_alive_frames": 6769.125,
+      "nomove_slots_overridden": 431600,
+      "per_seed": [
+        {
+          "alive_frames": 5315,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 5515,
+          "decisions_with_nomove_slot": 1135,
+          "disagree": 119,
+          "disagree_vulnerable": 119,
+          "first_death_decision": 3483,
+          "first_hit_cause": {
+            "cause_class": "moving",
+            "dist_extrapolated": 3.4957662483652077,
+            "flags": 16384,
+            "history_frames": 15,
+            "hit_logical_frame": 3473,
+            "n_vanished_candidates": 24,
+            "player": [
+              450.08883476483214,
+              516.8058261758406
+            ],
+            "resid_max_k14_exported": 2.363334088549911e-09,
+            "resid_max_k14_v_eff": 2.363334088549911e-09,
+            "size": [
+              9.0,
+              12.0
+            ],
+            "spawn_id": 76251
+          },
+          "first_hit_decision": 3471,
+          "frames": 5515,
+          "frames_with_active_laser": 711,
+          "nomove_slots_overridden": 44920,
+          "prefix_to_first_hit": "0adaefe2226620a3",
+          "seed": 47900,
+          "truncated": false,
+          "vulnerable_aux": 5016
+        },
+        {
+          "alive_frames": 5123,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 5323,
+          "decisions_with_nomove_slot": 1147,
+          "disagree": 130,
+          "disagree_vulnerable": 130,
+          "first_death_decision": 3488,
+          "first_hit_cause": {
+            "cause_class": "moving",
+            "dist_extrapolated": 3.3301337906431794,
+            "flags": 16384,
+            "history_frames": 15,
+            "hit_logical_frame": 3478,
+            "n_vanished_candidates": 20,
+            "player": [
+              53.33276983631416,
+              513.9971365848471
+            ],
+            "resid_max_k14_exported": 7.744461106346686e-10,
+            "resid_max_k14_v_eff": 7.744461106346686e-10,
+            "size": [
+              9.0,
+              12.0
+            ],
+            "spawn_id": 78624
+          },
+          "first_hit_decision": 3476,
+          "frames": 5323,
+          "frames_with_active_laser": 711,
+          "nomove_slots_overridden": 44414,
+          "prefix_to_first_hit": "1e11bf83e6d3a560",
+          "seed": 47901,
+          "truncated": false,
+          "vulnerable_aux": 4824
+        },
+        {
+          "alive_frames": 7486,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 7686,
+          "decisions_with_nomove_slot": 1415,
+          "disagree": 174,
+          "disagree_vulnerable": 174,
+          "first_death_decision": 4257,
+          "first_hit_cause": {
+            "cause_class": "moving",
+            "dist_extrapolated": 5.82203320034185,
+            "flags": 1,
+            "history_frames": 4,
+            "hit_logical_frame": 4247,
+            "n_vanished_candidates": 36,
+            "player": [
+              375.62276791408254,
+              523.5022320859175
+            ],
+            "resid_max_k14_exported": 0.4592145373958282,
+            "resid_max_k14_v_eff": 0.4592145373958282,
+            "size": [
+              12.6,
+              12.6
+            ],
+            "spawn_id": 103196
+          },
+          "first_hit_decision": 4245,
+          "frames": 7686,
+          "frames_with_active_laser": 1958,
+          "nomove_slots_overridden": 56356,
+          "prefix_to_first_hit": "300dd315dadf49c0",
+          "seed": 47902,
+          "truncated": false,
+          "vulnerable_aux": 7187
+        },
+        {
+          "alive_frames": 7725,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 7925,
+          "decisions_with_nomove_slot": 1631,
+          "disagree": 277,
+          "disagree_vulnerable": 277,
+          "first_death_decision": 4202,
+          "first_hit_cause": {
+            "cause_class": "moving",
+            "dist_extrapolated": 4.696145486800371,
+            "flags": 0,
+            "history_frames": 9,
+            "hit_logical_frame": 4192,
+            "n_vanished_candidates": 51,
+            "player": [
+              435.23825310836406,
+              533.1621346626149
+            ],
+            "resid_max_k14_exported": 3.936776135099473,
+            "resid_max_k14_v_eff": 3.936776135099473,
+            "size": [
+              12.6,
+              12.6
+            ],
+            "spawn_id": 103049
+          },
+          "first_hit_decision": 4190,
+          "frames": 7925,
+          "frames_with_active_laser": 2062,
+          "nomove_slots_overridden": 61021,
+          "prefix_to_first_hit": "7c5a44cb49c91142",
+          "seed": 47903,
+          "truncated": false,
+          "vulnerable_aux": 7426
+        },
+        {
+          "alive_frames": 3985,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 4185,
+          "decisions_with_nomove_slot": 1120,
+          "disagree": 140,
+          "disagree_vulnerable": 140,
+          "first_death_decision": 2298,
+          "first_hit_cause": {
+            "cause_class": "nomove",
+            "dist_extrapolated": 2.3127024668326643,
+            "flags": 16640,
+            "history_frames": 15,
+            "hit_logical_frame": 2288,
+            "n_vanished_candidates": 60,
+            "player": [
+              16.0,
+              544.0
+            ],
+            "resid_max_k14_exported": 41.98170956652299,
+            "resid_max_k14_v_eff": 0.12338792346912732,
+            "size": [
+              7.0,
+              7.0
+            ],
+            "spawn_id": 50245
+          },
+          "first_hit_decision": 2286,
+          "frames": 4185,
+          "frames_with_active_laser": 711,
+          "nomove_slots_overridden": 43068,
+          "prefix_to_first_hit": "3fc09ab1ef4b6c21",
+          "seed": 47904,
+          "truncated": false,
+          "vulnerable_aux": 3686
+        },
+        {
+          "alive_frames": 7485,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 7685,
+          "decisions_with_nomove_slot": 1418,
+          "disagree": 235,
+          "disagree_vulnerable": 235,
+          "first_death_decision": 3540,
+          "first_hit_cause": {
+            "cause_class": "moving",
+            "dist_extrapolated": 4.34502626731904,
+            "flags": 16384,
+            "history_frames": 15,
+            "hit_logical_frame": 3530,
+            "n_vanished_candidates": 19,
+            "player": [
+              31.028837648179703,
+              525.0326704907798
+            ],
+            "resid_max_k14_exported": 1.1457157353758233e-13,
+            "resid_max_k14_v_eff": 1.1457157353758233e-13,
+            "size": [
+              9.0,
+              12.0
+            ],
+            "spawn_id": 83932
+          },
+          "first_hit_decision": 3528,
+          "frames": 7685,
+          "frames_with_active_laser": 1957,
+          "nomove_slots_overridden": 56259,
+          "prefix_to_first_hit": "53eca9afa8f90363",
+          "seed": 47905,
+          "truncated": false,
+          "vulnerable_aux": 7186
+        },
+        {
+          "alive_frames": 9550,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 9750,
+          "decisions_with_nomove_slot": 2065,
+          "disagree": 316,
+          "disagree_vulnerable": 316,
+          "first_death_decision": 4143,
+          "first_hit_cause": {
+            "cause_class": "moving",
+            "dist_extrapolated": 5.8371415185671145,
+            "flags": 0,
+            "history_frames": 10,
+            "hit_logical_frame": 4133,
+            "n_vanished_candidates": 40,
+            "player": [
+              367.52917574639116,
+              507.79694269935777
+            ],
+            "resid_max_k14_exported": 4.978508588534741,
+            "resid_max_k14_v_eff": 4.978508588534741,
+            "size": [
+              12.6,
+              12.6
+            ],
+            "spawn_id": 98459
+          },
+          "first_hit_decision": 4131,
+          "frames": 9750,
+          "frames_with_active_laser": 2890,
+          "nomove_slots_overridden": 69450,
+          "prefix_to_first_hit": "87dd0851b5d0f659",
+          "seed": 47906,
+          "truncated": false,
+          "vulnerable_aux": 9251
+        },
+        {
+          "alive_frames": 7484,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 7684,
+          "decisions_with_nomove_slot": 1377,
+          "disagree": 230,
+          "disagree_vulnerable": 230,
+          "first_death_decision": 3488,
+          "first_hit_cause": {
+            "cause_class": "moving",
+            "dist_extrapolated": 3.521686614229328,
+            "flags": 16384,
+            "history_frames": 15,
+            "hit_logical_frame": 3478,
+            "n_vanished_candidates": 22,
+            "player": [
+              424.1345148057189,
+              516.8654851942811
+            ],
+            "resid_max_k14_exported": 7.743205634909692e-10,
+            "resid_max_k14_v_eff": 7.743205634909692e-10,
+            "size": [
+              9.0,
+              12.0
+            ],
+            "spawn_id": 80941
+          },
+          "first_hit_decision": 3476,
+          "frames": 7684,
+          "frames_with_active_laser": 1956,
+          "nomove_slots_overridden": 56112,
+          "prefix_to_first_hit": "25f8304fde107983",
+          "seed": 47907,
+          "truncated": false,
+          "vulnerable_aux": 7185
+        }
+      ],
+      "per_seed_alive_frames": [
+        5315,
+        5123,
+        7486,
+        7725,
+        3985,
+        7485,
+        9550,
+        7484
+      ],
+      "per_seed_deaths": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "seeds": [
+        47900,
+        47901,
+        47902,
+        47903,
+        47904,
+        47905,
+        47906,
+        47907
+      ],
+      "seeds_reaching_active_laser": 8,
+      "shadow_disagreement_share": 0.029074668627697163,
+      "shadow_disagreement_share_vulnerable": 0.031317014740828035,
+      "stay_rate": 0.7484013060025888,
+      "truncations_not_clears": 0
+    },
+    "p2_s1_v31": {
+      "bombs_used": 0,
+      "clears": 8,
+      "complete": true,
+      "deaths_total": 3,
+      "decisions": 100728,
+      "decisions_with_nomove_slot": 2504,
+      "distinct_first_hit_decisions": 3,
+      "distinct_prefixes_to_first_hit": 8,
+      "fatal_outward_wall": 0,
+      "first_death_decisions": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        6345,
+        null,
+        6327
+      ],
+      "first_hit_cause_classes": {
+        "moving": 2,
+        "no_hit": 6
+      },
+      "first_hit_decisions": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        6333,
+        null,
+        6315
+      ],
+      "gate_v2": {
+        "jitter_rate": 0.018230155715913406,
+        "max_identical_action_streak_under_threat": 51,
+        "outward_command_rate": 0.0,
+        "stay_rate": 0.7238395043221906,
+        "teacher_shadow_jitter_rate": 0.008345493433545886,
+        "teacher_shadow_stay_rate": 0.5679608254634487,
+        "teacher_shadow_unjustified_stay_rate": 0.0,
+        "unjustified_stay_rate": 0.028811272672762706,
+        "vulnerable_decisions": 100065
+      },
+      "gate_v2_full": {
+        "counts": {
+          "jitter": 1824,
+          "outward": 0,
+          "stay": 72431,
+          "teacher_shadow_jitter": 835,
+          "teacher_shadow_stay": 56833,
+          "teacher_shadow_unjustified_stay": 0,
+          "unjustified_stay": 2883
+        },
+        "freeze": {
+          "gate": "FAIL",
+          "gate_alt_floor_on_threshold": "FAIL",
+          "reasons": [
+            "unjustified_stay_rate 0.0288 > 0.0200"
+          ],
+          "stay_excess": 0.15587867885874185,
+          "unjustified_limit": 0.02,
+          "unjustified_limit_alt": 0.01
+        },
+        "freeze_v2": {
+          "gate": "FAIL",
+          "gate_v1": "FAIL",
+          "jitter_limit": 0.1083454934335459,
+          "mask_violation": false,
+          "movement_mask": false,
+          "outward_rule": "applied",
+          "reasons": [
+            "unjustified_stay_rate 0.0288 > 0.0200"
+          ]
+        },
+        "jitter_pairs": 100054,
+        "jitter_rate": 0.018230155715913406,
+        "max_identical_action_streak_under_threat": 51,
+        "outward_command_rate": 0.0,
+        "regret_threshold": 5.0,
+        "schema": "taisei_idle_audit_v2",
+        "stay_rate": 0.7238395043221906,
+        "teacher_shadow_jitter_pairs": 100054,
+        "teacher_shadow_jitter_rate": 0.008345493433545886,
+        "teacher_shadow_stay_rate": 0.5679608254634487,
+        "teacher_shadow_unjustified_stay_rate": 0.0,
+        "unjustified_stay_rate": 0.028811272672762706,
+        "vulnerable_decisions": 100065
+      },
+      "gate_v2_pass": false,
+      "gate_v2_reasons": [
+        "unjustified_stay_rate 0.0288 > 0.0200"
+      ],
+      "mean_alive_frames": 12564.375,
+      "nomove_slots_overridden": 0,
+      "per_seed": [
+        {
+          "alive_frames": 12575,
+          "bombs_used": 0,
+          "cleared": true,
+          "deaths": 0,
+          "decisions_aux": 12575,
+          "decisions_with_nomove_slot": 300,
+          "disagree": 0,
+          "disagree_vulnerable": 0,
+          "first_death_decision": null,
+          "first_hit_cause": {},
+          "first_hit_decision": null,
+          "frames": 12575,
+          "frames_with_active_laser": 0,
+          "nomove_slots_overridden": 0,
+          "prefix_to_first_hit": "be90179da4c13f56",
+          "seed": 42160,
+          "truncated": false,
+          "vulnerable_aux": 12575
+        },
+        {
+          "alive_frames": 12800,
+          "bombs_used": 0,
+          "cleared": true,
+          "deaths": 0,
+          "decisions_aux": 12800,
+          "decisions_with_nomove_slot": 300,
+          "disagree": 0,
+          "disagree_vulnerable": 0,
+          "first_death_decision": null,
+          "first_hit_cause": {},
+          "first_hit_decision": null,
+          "frames": 12800,
+          "frames_with_active_laser": 0,
+          "nomove_slots_overridden": 0,
+          "prefix_to_first_hit": "c3a794770cbf6e46",
+          "seed": 42161,
+          "truncated": false,
+          "vulnerable_aux": 12800
+        },
+        {
+          "alive_frames": 12121,
+          "bombs_used": 0,
+          "cleared": true,
+          "deaths": 0,
+          "decisions_aux": 12121,
+          "decisions_with_nomove_slot": 285,
+          "disagree": 0,
+          "disagree_vulnerable": 0,
+          "first_death_decision": null,
+          "first_hit_cause": {},
+          "first_hit_decision": null,
+          "frames": 12121,
+          "frames_with_active_laser": 0,
+          "nomove_slots_overridden": 0,
+          "prefix_to_first_hit": "783b7434f8fe7041",
+          "seed": 42162,
+          "truncated": false,
+          "vulnerable_aux": 12121
+        },
+        {
+          "alive_frames": 12236,
+          "bombs_used": 0,
+          "cleared": true,
+          "deaths": 0,
+          "decisions_aux": 12236,
+          "decisions_with_nomove_slot": 300,
+          "disagree": 0,
+          "disagree_vulnerable": 0,
+          "first_death_decision": null,
+          "first_hit_cause": {},
+          "first_hit_decision": null,
+          "frames": 12236,
+          "frames_with_active_laser": 0,
+          "nomove_slots_overridden": 0,
+          "prefix_to_first_hit": "87c6ec26203fad7f",
+          "seed": 42163,
+          "truncated": false,
+          "vulnerable_aux": 12236
+        },
+        {
+          "alive_frames": 12058,
+          "bombs_used": 0,
+          "cleared": true,
+          "deaths": 0,
+          "decisions_aux": 12058,
+          "decisions_with_nomove_slot": 300,
+          "disagree": 0,
+          "disagree_vulnerable": 0,
+          "first_death_decision": null,
+          "first_hit_cause": {},
+          "first_hit_decision": null,
+          "frames": 12058,
+          "frames_with_active_laser": 0,
+          "nomove_slots_overridden": 0,
+          "prefix_to_first_hit": "c96a404aa8552f3f",
+          "seed": 42164,
+          "truncated": false,
+          "vulnerable_aux": 12058
+        },
+        {
+          "alive_frames": 13103,
+          "bombs_used": 0,
+          "cleared": true,
+          "deaths": 1,
+          "decisions_aux": 13174,
+          "decisions_with_nomove_slot": 352,
+          "disagree": 0,
+          "disagree_vulnerable": 0,
+          "first_death_decision": 6345,
+          "first_hit_cause": {
+            "cause_class": "moving",
+            "dist_extrapolated": 3.8207250953685,
+            "flags": 0,
+            "history_frames": 15,
+            "hit_logical_frame": 6335,
+            "n_vanished_candidates": 7,
+            "player": [
+              63.08820343559654,
+              511.04126073624013
+            ],
+            "resid_max_k14_exported": 1.7428954444744336e-08,
+            "resid_max_k14_v_eff": 1.7428954444744336e-08,
+            "size": [
+              12.6,
+              12.6
+            ],
+            "spawn_id": 98100
+          },
+          "first_hit_decision": 6333,
+          "frames": 13174,
+          "frames_with_active_laser": 0,
+          "nomove_slots_overridden": 0,
+          "prefix_to_first_hit": "63eb894d6bf59d26",
+          "seed": 42165,
+          "truncated": false,
+          "vulnerable_aux": 12953
+        },
+        {
+          "alive_frames": 12192,
+          "bombs_used": 0,
+          "cleared": true,
+          "deaths": 0,
+          "decisions_aux": 12192,
+          "decisions_with_nomove_slot": 283,
+          "disagree": 0,
+          "disagree_vulnerable": 0,
+          "first_death_decision": null,
+          "first_hit_cause": {},
+          "first_hit_decision": null,
+          "frames": 12192,
+          "frames_with_active_laser": 0,
+          "nomove_slots_overridden": 0,
+          "prefix_to_first_hit": "a9186726cf2018f1",
+          "seed": 42166,
+          "truncated": false,
+          "vulnerable_aux": 12192
+        },
+        {
+          "alive_frames": 13430,
+          "bombs_used": 0,
+          "cleared": true,
+          "deaths": 2,
+          "decisions_aux": 13572,
+          "decisions_with_nomove_slot": 384,
+          "disagree": 0,
+          "disagree_vulnerable": 0,
+          "first_death_decision": 6327,
+          "first_hit_cause": {
+            "cause_class": "moving",
+            "dist_extrapolated": 7.8588016387310295,
+            "flags": 0,
+            "history_frames": 15,
+            "hit_logical_frame": 6317,
+            "n_vanished_candidates": 7,
+            "player": [
+              57.61485386504502,
+              510.06092167691224
+            ],
+            "resid_max_k14_exported": 1.5013009803568894e-06,
+            "resid_max_k14_v_eff": 1.5013009803568894e-06,
+            "size": [
+              18.0,
+              18.0
+            ],
+            "spawn_id": 111349
+          },
+          "first_hit_decision": 6315,
+          "frames": 13572,
+          "frames_with_active_laser": 0,
+          "nomove_slots_overridden": 0,
+          "prefix_to_first_hit": "3ae0a6ef49d42126",
+          "seed": 42167,
+          "truncated": false,
+          "vulnerable_aux": 13130
+        }
+      ],
+      "per_seed_alive_frames": [
+        12575,
+        12800,
+        12121,
+        12236,
+        12058,
+        13103,
+        12192,
+        13430
+      ],
+      "per_seed_deaths": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2
+      ],
+      "seeds": [
+        42160,
+        42161,
+        42162,
+        42163,
+        42164,
+        42165,
+        42166,
+        42167
+      ],
+      "shadow_disagreement_share": 0.0,
+      "shadow_disagreement_share_vulnerable": 0.0,
+      "stay_rate": 0.7238395043221906,
+      "truncations_not_clears": 0
+    },
+    "p2_s3_v31": {
+      "bombs_used": 0,
+      "clears": 0,
+      "complete": true,
+      "deaths_total": 24,
+      "decisions": 60538,
+      "decisions_with_nomove_slot": 12066,
+      "distinct_first_hit_decisions": 8,
+      "distinct_prefixes_to_first_hit": 8,
+      "fatal": {
+        "both": 0,
+        "bullet_only": 21,
+        "fatal_transitions": 24,
+        "laser_proximate": 0,
+        "laser_proximate_share": 0.0,
+        "lasers_present_unmeasured": 0,
+        "neither": 3
+      },
+      "fatal_events": [
+        {
+          "action_index": 4027,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42152
+        },
+        {
+          "action_index": 5244,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42152
+        },
+        {
+          "action_index": 9694,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": 95.03809955365082,
+          "laser_count": 4,
+          "seed": 42152
+        },
+        {
+          "action_index": 4073,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42153
+        },
+        {
+          "action_index": 5305,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42153
+        },
+        {
+          "action_index": 7668,
+          "bullet_proxy": false,
+          "class": "neither",
+          "laser_clearance_px": 62.52592248942716,
+          "laser_count": 24,
+          "seed": 42153
+        },
+        {
+          "action_index": 2154,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42154
+        },
+        {
+          "action_index": 4164,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42154
+        },
+        {
+          "action_index": 5464,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42154
+        },
+        {
+          "action_index": 2081,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42155
+        },
+        {
+          "action_index": 4130,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42155
+        },
+        {
+          "action_index": 5460,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42155
+        },
+        {
+          "action_index": 4065,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42156
+        },
+        {
+          "action_index": 5428,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42156
+        },
+        {
+          "action_index": 9240,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": 109.4773983809305,
+          "laser_count": 4,
+          "seed": 42156
+        },
+        {
+          "action_index": 4180,
+          "bullet_proxy": false,
+          "class": "neither",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42157
+        },
+        {
+          "action_index": 7628,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": 83.78215706290962,
+          "laser_count": 18,
+          "seed": 42157
+        },
+        {
+          "action_index": 9651,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": 75.41467272123144,
+          "laser_count": 8,
+          "seed": 42157
+        },
+        {
+          "action_index": 3476,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42158
+        },
+        {
+          "action_index": 4088,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42158
+        },
+        {
+          "action_index": 5262,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42158
+        },
+        {
+          "action_index": 4128,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42159
+        },
+        {
+          "action_index": 5430,
+          "bullet_proxy": false,
+          "class": "neither",
+          "laser_clearance_px": null,
+          "laser_count": 0,
+          "seed": 42159
+        },
+        {
+          "action_index": 7635,
+          "bullet_proxy": true,
+          "class": "bullet_only",
+          "laser_clearance_px": 122.1417296726841,
+          "laser_count": 24,
+          "seed": 42159
+        }
+      ],
+      "fatal_outward_wall": 4,
+      "first_death_decisions": [
+        4039,
+        4085,
+        2166,
+        2093,
+        4077,
+        4192,
+        3488,
+        4140
+      ],
+      "first_hit_cause_classes": {
+        "moving": 6,
+        "nomove": 2
+      },
+      "first_hit_decisions": [
+        4027,
+        4073,
+        2154,
+        2081,
+        4065,
+        4180,
+        3476,
+        4128
+      ],
+      "gate_v2": {
+        "jitter_rate": 0.029262941863345247,
+        "max_identical_action_streak_under_threat": 147,
+        "outward_command_rate": 0.005464577512114031,
+        "stay_rate": 0.718317829731546,
+        "teacher_shadow_jitter_rate": 0.014366087541134425,
+        "teacher_shadow_stay_rate": 0.5931277190252184,
+        "teacher_shadow_unjustified_stay_rate": 0.0,
+        "unjustified_stay_rate": 0.06023414565132812,
+        "vulnerable_decisions": 56546
+      },
+      "gate_v2_full": {
+        "counts": {
+          "jitter": 1654,
+          "outward": 309,
+          "stay": 40618,
+          "teacher_shadow_jitter": 812,
+          "teacher_shadow_stay": 33539,
+          "teacher_shadow_unjustified_stay": 0,
+          "unjustified_stay": 3406
+        },
+        "freeze": {
+          "gate": "FAIL",
+          "gate_alt_floor_on_threshold": "FAIL",
+          "reasons": [
+            "unjustified_stay_rate 0.0602 > 0.0200"
+          ],
+          "stay_excess": 0.12519011070632757,
+          "unjustified_limit": 0.02,
+          "unjustified_limit_alt": 0.01
+        },
+        "freeze_v2": {
+          "gate": "FAIL",
+          "gate_v1": "FAIL",
+          "jitter_limit": 0.11436608754113443,
+          "mask_violation": false,
+          "movement_mask": false,
+          "outward_rule": "applied",
+          "reasons": [
+            "unjustified_stay_rate 0.0602 > 0.0200"
+          ]
+        },
+        "jitter_pairs": 56522,
+        "jitter_rate": 0.029262941863345247,
+        "max_identical_action_streak_under_threat": 147,
+        "outward_command_rate": 0.005464577512114031,
+        "regret_threshold": 5.0,
+        "schema": "taisei_idle_audit_v2",
+        "stay_rate": 0.718317829731546,
+        "teacher_shadow_jitter_pairs": 56522,
+        "teacher_shadow_jitter_rate": 0.014366087541134425,
+        "teacher_shadow_stay_rate": 0.5931277190252184,
+        "teacher_shadow_unjustified_stay_rate": 0.0,
+        "unjustified_stay_rate": 0.06023414565132812,
+        "vulnerable_decisions": 56546
+      },
+      "gate_v2_pass": false,
+      "gate_v2_reasons": [
+        "unjustified_stay_rate 0.0602 > 0.0200"
+      ],
+      "laser_proximate_share": 0.0,
+      "mean_alive_frames": 7367.25,
+      "nomove_slots_overridden": 423762,
+      "per_seed": [
+        {
+          "alive_frames": 9552,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 9752,
+          "decisions_with_nomove_slot": 2059,
+          "disagree": 331,
+          "disagree_vulnerable": 331,
+          "first_death_decision": 4039,
+          "first_hit_cause": {
+            "cause_class": "moving",
+            "dist_extrapolated": 6.146836912024594,
+            "flags": 0,
+            "history_frames": 15,
+            "hit_logical_frame": 4029,
+            "n_vanished_candidates": 21,
+            "player": [
+              412.62339924331746,
+              505.6316513905654
+            ],
+            "resid_max_k14_exported": 6.458680297371554,
+            "resid_max_k14_v_eff": 6.458680297371554,
+            "size": [
+              12.6,
+              12.6
+            ],
+            "spawn_id": 99793
+          },
+          "first_hit_decision": 4027,
+          "frames": 9752,
+          "frames_with_active_laser": 2895,
+          "nomove_slots_overridden": 69571,
+          "prefix_to_first_hit": "e5701b443f846f1b",
+          "seed": 42152,
+          "truncated": false,
+          "vulnerable_aux": 9253
+        },
+        {
+          "alive_frames": 7526,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 7726,
+          "decisions_with_nomove_slot": 1460,
+          "disagree": 196,
+          "disagree_vulnerable": 196,
+          "first_death_decision": 4085,
+          "first_hit_cause": {
+            "cause_class": "moving",
+            "dist_extrapolated": 5.950837335107478,
+            "flags": 0,
+            "history_frames": 12,
+            "hit_logical_frame": 4075,
+            "n_vanished_candidates": 39,
+            "player": [
+              416.71572875253804,
+              514.7867965644036
+            ],
+            "resid_max_k14_exported": 7.36172847056978,
+            "resid_max_k14_v_eff": 7.36172847056978,
+            "size": [
+              12.6,
+              12.6
+            ],
+            "spawn_id": 98726
+          },
+          "first_hit_decision": 4073,
+          "frames": 7726,
+          "frames_with_active_laser": 1998,
+          "nomove_slots_overridden": 59094,
+          "prefix_to_first_hit": "95042379a49252a1",
+          "seed": 42153,
+          "truncated": false,
+          "vulnerable_aux": 7227
+        },
+        {
+          "alive_frames": 5322,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 5522,
+          "decisions_with_nomove_slot": 1043,
+          "disagree": 191,
+          "disagree_vulnerable": 191,
+          "first_death_decision": 2166,
+          "first_hit_cause": {
+            "cause_class": "nomove",
+            "dist_extrapolated": 4.7328299587432605,
+            "flags": 16640,
+            "history_frames": 15,
+            "hit_logical_frame": 2156,
+            "n_vanished_candidates": 107,
+            "player": [
+              16.0,
+              533.5336399182263
+            ],
+            "resid_max_k14_exported": 41.978751356031125,
+            "resid_max_k14_v_eff": 0.15404170376857604,
+            "size": [
+              6.0,
+              12.0
+            ],
+            "spawn_id": 41716
+          },
+          "first_hit_decision": 2154,
+          "frames": 5522,
+          "frames_with_active_laser": 711,
+          "nomove_slots_overridden": 36127,
+          "prefix_to_first_hit": "fb5cc62e5361e3a1",
+          "seed": 42154,
+          "truncated": false,
+          "vulnerable_aux": 5023
+        },
+        {
+          "alive_frames": 5318,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 5518,
+          "decisions_with_nomove_slot": 934,
+          "disagree": 129,
+          "disagree_vulnerable": 129,
+          "first_death_decision": 2093,
+          "first_hit_cause": {
+            "cause_class": "nomove",
+            "dist_extrapolated": 3.0534392456630237,
+            "flags": 16640,
+            "history_frames": 15,
+            "hit_logical_frame": 2083,
+            "n_vanished_candidates": 73,
+            "player": [
+              16.0,
+              522.4981060122939
+            ],
+            "resid_max_k14_exported": 42.18754861058762,
+            "resid_max_k14_v_eff": 0.08650099335783888,
+            "size": [
+              7.0,
+              7.0
+            ],
+            "spawn_id": 43552
+          },
+          "first_hit_decision": 2081,
+          "frames": 5518,
+          "frames_with_active_laser": 711,
+          "nomove_slots_overridden": 33927,
+          "prefix_to_first_hit": "6703bebaafa7fdd1",
+          "seed": 42155,
+          "truncated": false,
+          "vulnerable_aux": 5019
+        },
+        {
+          "alive_frames": 9098,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 9298,
+          "decisions_with_nomove_slot": 1945,
+          "disagree": 373,
+          "disagree_vulnerable": 373,
+          "first_death_decision": 4077,
+          "first_hit_cause": {
+            "cause_class": "moving",
+            "dist_extrapolated": 5.8184108831087284,
+            "flags": 0,
+            "history_frames": 4,
+            "hit_logical_frame": 4067,
+            "n_vanished_candidates": 38,
+            "player": [
+              422.7934479549691,
+              515.8353400204435
+            ],
+            "resid_max_k14_exported": 0.4592145373958944,
+            "resid_max_k14_v_eff": 0.4592145373958944,
+            "size": [
+              12.6,
+              12.6
+            ],
+            "spawn_id": 101515
+          },
+          "first_hit_decision": 4065,
+          "frames": 9298,
+          "frames_with_active_laser": 2459,
+          "nomove_slots_overridden": 74127,
+          "prefix_to_first_hit": "9a9dd44fe7474e1a",
+          "seed": 42156,
+          "truncated": false,
+          "vulnerable_aux": 8799
+        },
+        {
+          "alive_frames": 9509,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 9709,
+          "decisions_with_nomove_slot": 2038,
+          "disagree": 285,
+          "disagree_vulnerable": 285,
+          "first_death_decision": 4192,
+          "first_hit_cause": {
+            "cause_class": "moving",
+            "dist_extrapolated": 6.218031196295182,
+            "flags": 0,
+            "history_frames": 15,
+            "hit_logical_frame": 4182,
+            "n_vanished_candidates": 37,
+            "player": [
+              413.378494744389,
+              530.7097086912075
+            ],
+            "resid_max_k14_exported": 1.111707976465418,
+            "resid_max_k14_v_eff": 1.111707976465418,
+            "size": [
+              12.6,
+              12.6
+            ],
+            "spawn_id": 95814
+          },
+          "first_hit_decision": 4180,
+          "frames": 9709,
+          "frames_with_active_laser": 2711,
+          "nomove_slots_overridden": 58404,
+          "prefix_to_first_hit": "17cd5825ace550a1",
+          "seed": 42157,
+          "truncated": false,
+          "vulnerable_aux": 9210
+        },
+        {
+          "alive_frames": 5120,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 5320,
+          "decisions_with_nomove_slot": 1177,
+          "disagree": 193,
+          "disagree_vulnerable": 193,
+          "first_death_decision": 3488,
+          "first_hit_cause": {
+            "cause_class": "moving",
+            "dist_extrapolated": 4.098645589105256,
+            "flags": 16384,
+            "history_frames": 15,
+            "hit_logical_frame": 3478,
+            "n_vanished_candidates": 21,
+            "player": [
+              446.33121394681973,
+              508.1002435582569
+            ],
+            "resid_max_k14_exported": 7.744342879510883e-10,
+            "resid_max_k14_v_eff": 7.744342879510883e-10,
+            "size": [
+              9.0,
+              12.0
+            ],
+            "spawn_id": 85817
+          },
+          "first_hit_decision": 3476,
+          "frames": 5320,
+          "frames_with_active_laser": 711,
+          "nomove_slots_overridden": 45897,
+          "prefix_to_first_hit": "50d7fc4cbcb07396",
+          "seed": 42158,
+          "truncated": false,
+          "vulnerable_aux": 4821
+        },
+        {
+          "alive_frames": 7493,
+          "bombs_used": 0,
+          "cleared": false,
+          "deaths": 3,
+          "decisions_aux": 7693,
+          "decisions_with_nomove_slot": 1410,
+          "disagree": 196,
+          "disagree_vulnerable": 196,
+          "first_death_decision": 4140,
+          "first_hit_cause": {
+            "cause_class": "moving",
+            "dist_extrapolated": 4.879781907734115,
+            "flags": 0,
+            "history_frames": 7,
+            "hit_logical_frame": 4130,
+            "n_vanished_candidates": 37,
+            "player": [
+              416.5618462371707,
+              525.5948548261618
+            ],
+            "resid_max_k14_exported": 2.1809245960624555,
+            "resid_max_k14_v_eff": 2.1809245960624555,
+            "size": [
+              12.6,
+              12.6
+            ],
+            "spawn_id": 102859
+          },
+          "first_hit_decision": 4128,
+          "frames": 7693,
+          "frames_with_active_laser": 1965,
+          "nomove_slots_overridden": 46615,
+          "prefix_to_first_hit": "077eb8f6f261dcac",
+          "seed": 42159,
+          "truncated": false,
+          "vulnerable_aux": 7194
+        }
+      ],
+      "per_seed_alive_frames": [
+        9552,
+        7526,
+        5322,
+        5318,
+        9098,
+        9509,
+        5120,
+        7493
+      ],
+      "per_seed_deaths": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "seeds": [
+        42152,
+        42153,
+        42154,
+        42155,
+        42156,
+        42157,
+        42158,
+        42159
+      ],
+      "seeds_reaching_active_laser": 8,
+      "shadow_disagreement_share": 0.0312861343288513,
+      "shadow_disagreement_share_vulnerable": 0.0334948537473915,
+      "stay_rate": 0.718317829731546,
+      "truncations_not_clears": 0
+    }
+  },
+  "brief_task": "M49",
+  "caps": {
+    "s1": 20000,
+    "s3": 10000
+  },
+  "decisions": {
+    "eval": 338184,
+    "hard_stop": 700000,
+    "pipecheck": 650,
+    "total": 338834
+  },
+  "deterministic": true,
+  "failed_jobs": [],
+  "h49_reason": "Stage 3 dev mean 7367.25; first hit > 635 on 8/8 (at 635 on 0/8); Stage 1 held-out mean 12564.38, clears 8/8; Bombs 0",
+  "h49_verdict": "SUPPORTED",
+  "jobs": [
+    {
+      "decisions": 12249,
+      "max_frames": 20000,
+      "part": "s1",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47920,
+      "variant": "m3",
+      "wall_s": 48.3
+    },
+    {
+      "decisions": 13129,
+      "max_frames": 20000,
+      "part": "s1",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47921,
+      "variant": "m3",
+      "wall_s": 48.9
+    },
+    {
+      "decisions": 12731,
+      "max_frames": 20000,
+      "part": "s1",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47922,
+      "variant": "m3",
+      "wall_s": 48.5
+    },
+    {
+      "decisions": 12482,
+      "max_frames": 20000,
+      "part": "s1",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47923,
+      "variant": "m3",
+      "wall_s": 46.8
+    },
+    {
+      "decisions": 12249,
+      "max_frames": 20000,
+      "part": "s1",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47920,
+      "variant": "v31",
+      "wall_s": 46.1
+    },
+    {
+      "decisions": 13129,
+      "max_frames": 20000,
+      "part": "s1",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47921,
+      "variant": "v31",
+      "wall_s": 48.7
+    },
+    {
+      "decisions": 12731,
+      "max_frames": 20000,
+      "part": "s1",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47922,
+      "variant": "v31",
+      "wall_s": 47.0
+    },
+    {
+      "decisions": 12482,
+      "max_frames": 20000,
+      "part": "s1",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47923,
+      "variant": "v31",
+      "wall_s": 48.0
+    },
+    {
+      "decisions": 2189,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47900,
+      "variant": "m3",
+      "wall_s": 16.5
+    },
+    {
+      "decisions": 2699,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47901,
+      "variant": "m3",
+      "wall_s": 17.1
+    },
+    {
+      "decisions": 2740,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47902,
+      "variant": "m3",
+      "wall_s": 17.5
+    },
+    {
+      "decisions": 2108,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47903,
+      "variant": "m3",
+      "wall_s": 13.9
+    },
+    {
+      "decisions": 2106,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47904,
+      "variant": "m3",
+      "wall_s": 13.9
+    },
+    {
+      "decisions": 2742,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47905,
+      "variant": "m3",
+      "wall_s": 17.1
+    },
+    {
+      "decisions": 2700,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47906,
+      "variant": "m3",
+      "wall_s": 16.7
+    },
+    {
+      "decisions": 2699,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47907,
+      "variant": "m3",
+      "wall_s": 18.1
+    },
+    {
+      "decisions": 5515,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47900,
+      "variant": "v31",
+      "wall_s": 32.9
+    },
+    {
+      "decisions": 5323,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47901,
+      "variant": "v31",
+      "wall_s": 30.2
+    },
+    {
+      "decisions": 7686,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47902,
+      "variant": "v31",
+      "wall_s": 42.3
+    },
+    {
+      "decisions": 7925,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47903,
+      "variant": "v31",
+      "wall_s": 43.3
+    },
+    {
+      "decisions": 4185,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47904,
+      "variant": "v31",
+      "wall_s": 23.4
+    },
+    {
+      "decisions": 7685,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47905,
+      "variant": "v31",
+      "wall_s": 45.2
+    },
+    {
+      "decisions": 9750,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47906,
+      "variant": "v31",
+      "wall_s": 53.9
+    },
+    {
+      "decisions": 7684,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p1",
+      "rc": 0,
+      "seed": 47907,
+      "variant": "v31",
+      "wall_s": 43.5
+    },
+    {
+      "decisions": 12575,
+      "max_frames": 20000,
+      "part": "s1",
+      "phase": "p2",
+      "rc": 0,
+      "seed": 42160,
+      "variant": "v31",
+      "wall_s": 48.3
+    },
+    {
+      "decisions": 12800,
+      "max_frames": 20000,
+      "part": "s1",
+      "phase": "p2",
+      "rc": 0,
+      "seed": 42161,
+      "variant": "v31",
+      "wall_s": 50.5
+    },
+    {
+      "decisions": 12121,
+      "max_frames": 20000,
+      "part": "s1",
+      "phase": "p2",
+      "rc": 0,
+      "seed": 42162,
+      "variant": "v31",
+      "wall_s": 47.6
+    },
+    {
+      "decisions": 12236,
+      "max_frames": 20000,
+      "part": "s1",
+      "phase": "p2",
+      "rc": 0,
+      "seed": 42163,
+      "variant": "v31",
+      "wall_s": 46.0
+    },
+    {
+      "decisions": 12058,
+      "max_frames": 20000,
+      "part": "s1",
+      "phase": "p2",
+      "rc": 0,
+      "seed": 42164,
+      "variant": "v31",
+      "wall_s": 42.9
+    },
+    {
+      "decisions": 13174,
+      "max_frames": 20000,
+      "part": "s1",
+      "phase": "p2",
+      "rc": 0,
+      "seed": 42165,
+      "variant": "v31",
+      "wall_s": 50.9
+    },
+    {
+      "decisions": 12192,
+      "max_frames": 20000,
+      "part": "s1",
+      "phase": "p2",
+      "rc": 0,
+      "seed": 42166,
+      "variant": "v31",
+      "wall_s": 44.0
+    },
+    {
+      "decisions": 13572,
+      "max_frames": 20000,
+      "part": "s1",
+      "phase": "p2",
+      "rc": 0,
+      "seed": 42167,
+      "variant": "v31",
+      "wall_s": 50.6
+    },
+    {
+      "decisions": 9752,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p2",
+      "rc": 0,
+      "seed": 42152,
+      "variant": "v31",
+      "wall_s": 54.0
+    },
+    {
+      "decisions": 7726,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p2",
+      "rc": 0,
+      "seed": 42153,
+      "variant": "v31",
+      "wall_s": 44.2
+    },
+    {
+      "decisions": 5522,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p2",
+      "rc": 0,
+      "seed": 42154,
+      "variant": "v31",
+      "wall_s": 31.1
+    },
+    {
+      "decisions": 5518,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p2",
+      "rc": 0,
+      "seed": 42155,
+      "variant": "v31",
+      "wall_s": 30.9
+    },
+    {
+      "decisions": 9298,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p2",
+      "rc": 0,
+      "seed": 42156,
+      "variant": "v31",
+      "wall_s": 54.8
+    },
+    {
+      "decisions": 9709,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p2",
+      "rc": 0,
+      "seed": 42157,
+      "variant": "v31",
+      "wall_s": 55.2
+    },
+    {
+      "decisions": 5320,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p2",
+      "rc": 0,
+      "seed": 42158,
+      "variant": "v31",
+      "wall_s": 31.1
+    },
+    {
+      "decisions": 7693,
+      "max_frames": 10000,
+      "part": "s3",
+      "phase": "p2",
+      "rc": 0,
+      "seed": 42159,
+      "variant": "v31",
+      "wall_s": 44.8
+    }
+  ],
+  "library_sha256": "3115901c322d5e5438255d76d90a11c3f7ce6570d20bba00066905d16ef1ccf7",
+  "movement_mask": false,
+  "pipecheck": {
+    "check": {
+      "decisions": 650,
+      "first_death_decision": 647,
+      "first_hit_decision": 635,
+      "identical_to_m37": true,
+      "last_decision": 647,
+      "max_frames": 650,
+      "n_rows": 648,
+      "n_rows_ref": 648,
+      "part": "s3",
+      "plumbing": {
+        "decisions_with_nomove_slot": 95,
+        "nomove_slots": 2180,
+        "nomove_slots_overridden": 2180
+      },
+      "rc": 0,
+      "reproduced": true,
+      "seed": 42152,
+      "stage": 3,
+      "trace": "research/rsi/evidence/m37_teacher_policy_20261130/eval/s3_m3/42152.trace.jsonl.gz",
+      "variant": "m3",
+      "wall_s": 6.9
+    },
+    "decisions": 650,
+    "library_sha256": "3115901c322d5e5438255d76d90a11c3f7ce6570d20bba00066905d16ef1ccf7",
+    "reproduced": true
+  },
+  "preregistration": "T-20261128-156",
+  "references_m37": {
+    "e2_s3": 3802.25,
+    "m3_first_hit_s3": 635,
+    "m3_s1": 12564.4,
+    "m3_s1_exact": 12564.375,
+    "m3_s3": 2540.5
+  },
+  "schema": "m49_teacher_v31_v1",
+  "skills": "NONE",
+  "skipped_jobs": []
+}

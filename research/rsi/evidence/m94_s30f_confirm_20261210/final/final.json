@@ -1,0 +1,344 @@
+{
+ "decisions": 2644648,
+ "paired": {
+  "s1h": {
+   "clear_both": 14,
+   "clear_only_s30": 2,
+   "clear_only_s30f": 7,
+   "pairs": 48,
+   "s30f_higher": 15,
+   "s30f_lower": 10,
+   "ties": 23
+  },
+  "s1n": {
+   "clear_both": 12,
+   "clear_only_s30": 0,
+   "clear_only_s30f": 0,
+   "pairs": 12,
+   "s30f_higher": 0,
+   "s30f_lower": 0,
+   "ties": 12
+  },
+  "s3e": {
+   "clear_both": 5,
+   "clear_only_s30": 4,
+   "clear_only_s30f": 7,
+   "pairs": 48,
+   "s30f_higher": 24,
+   "s30f_lower": 14,
+   "ties": 10
+  }
+ },
+ "per_lineage": {
+  "s30": {
+   "s1h": {
+    "m75_arm_of_48500": {
+     "clears": 10,
+     "mean_value20": "131603/8"
+    },
+    "m75_arm_of_48600": {
+     "clears": 1,
+     "mean_value20": "185171/16"
+    },
+    "m75_arm_of_48700": {
+     "clears": 5,
+     "mean_value20": "213251/16"
+    }
+   },
+   "s1n": {
+    "m75_arm_of_48500": {
+     "clears": 4,
+     "mean_value20": "20000"
+    },
+    "m75_arm_of_48600": {
+     "clears": 4,
+     "mean_value20": "20000"
+    },
+    "m75_arm_of_48700": {
+     "clears": 4,
+     "mean_value20": "20000"
+    }
+   },
+   "s3e": {
+    "m75_arm_of_48500": {
+     "clears": 4,
+     "mean_value20": "208903/16"
+    },
+    "m75_arm_of_48600": {
+     "clears": 3,
+     "mean_value20": "195223/16"
+    },
+    "m75_arm_of_48700": {
+     "clears": 2,
+     "mean_value20": "100819/8"
+    }
+   }
+  },
+  "s30f": {
+   "s1h": {
+    "m75_arm_of_48500": {
+     "clears": 11,
+     "mean_value20": "274971/16"
+    },
+    "m75_arm_of_48600": {
+     "clears": 1,
+     "mean_value20": "11546"
+    },
+    "m75_arm_of_48700": {
+     "clears": 9,
+     "mean_value20": "122329/8"
+    }
+   },
+   "s1n": {
+    "m75_arm_of_48500": {
+     "clears": 4,
+     "mean_value20": "20000"
+    },
+    "m75_arm_of_48600": {
+     "clears": 4,
+     "mean_value20": "20000"
+    },
+    "m75_arm_of_48700": {
+     "clears": 4,
+     "mean_value20": "20000"
+    }
+   },
+   "s3e": {
+    "m75_arm_of_48500": {
+     "clears": 6,
+     "mean_value20": "240337/16"
+    },
+    "m75_arm_of_48600": {
+     "clears": 3,
+     "mean_value20": "208657/16"
+    },
+    "m75_arm_of_48700": {
+     "clears": 3,
+     "mean_value20": "212835/16"
+    }
+   }
+  }
+ },
+ "report": {
+  "s30": {
+   "action_change_rate": "236179/1277397",
+   "alive_decisions": 1277691,
+   "fallbacks": 0,
+   "fatal": {
+    "both": 26,
+    "bullet_only": 141,
+    "fatal_transitions": 257,
+    "laser_proximate": 61,
+    "neither": 29
+   },
+   "laser_proximate_share": "61/257",
+   "override_rate_alive": "10670/425897",
+   "per_group": {
+    "s1h": {
+     "clears": 16,
+     "deaths_fatal": {
+      "bullet_only": 52,
+      "fatal_transitions": 118,
+      "laser_proximate": 58
+     },
+     "episodes": 48,
+     "mean_value10": "464839/48",
+     "per_lineage_mean_value20": {
+      "m75_arm_of_48500": "131603/8",
+      "m75_arm_of_48600": "185171/16",
+      "m75_arm_of_48700": "213251/16"
+     }
+    },
+    "s1n": {
+     "clears": 12,
+     "deaths_fatal": {
+      "bullet_only": 4,
+      "fatal_transitions": 4,
+      "laser_proximate": 0
+     },
+     "episodes": 12,
+     "mean_value10": "10000",
+     "per_lineage_mean_value20": {
+      "m75_arm_of_48500": "20000",
+      "m75_arm_of_48600": "20000",
+      "m75_arm_of_48700": "20000"
+     }
+    },
+    "s3e": {
+     "clears": 9,
+     "deaths_fatal": {
+      "bullet_only": 85,
+      "fatal_transitions": 135,
+      "laser_proximate": 3
+     },
+     "episodes": 48,
+     "mean_value10": "153987/16",
+     "per_lineage_mean_value20": {
+      "m75_arm_of_48500": "208903/16",
+      "m75_arm_of_48600": "195223/16",
+      "m75_arm_of_48700": "100819/8"
+     }
+    }
+   },
+   "stay_share": "297044/425897"
+  },
+  "s30f": {
+   "action_change_rate": "247154/1333477",
+   "alive_decisions": 1333759,
+   "fallbacks": 1932,
+   "fatal": {
+    "both": 23,
+    "bullet_only": 145,
+    "fatal_transitions": 237,
+    "laser_proximate": 50,
+    "neither": 19
+   },
+   "laser_proximate_share": "50/237",
+   "override_rate_alive": "35741/1333759",
+   "per_group": {
+    "s1h": {
+     "clears": 21,
+     "deaths_fatal": {
+      "bullet_only": 56,
+      "fatal_transitions": 106,
+      "laser_proximate": 44
+     },
+     "episodes": 48,
+     "mean_value10": "465565/48",
+     "per_lineage_mean_value20": {
+      "m75_arm_of_48500": "274971/16",
+      "m75_arm_of_48600": "11546",
+      "m75_arm_of_48700": "122329/8"
+     }
+    },
+    "s1n": {
+     "clears": 12,
+     "deaths_fatal": {
+      "bullet_only": 3,
+      "fatal_transitions": 3,
+      "laser_proximate": 0
+     },
+     "episodes": 12,
+     "mean_value10": "10000",
+     "per_lineage_mean_value20": {
+      "m75_arm_of_48500": "20000",
+      "m75_arm_of_48600": "20000",
+      "m75_arm_of_48700": "20000"
+     }
+    },
+    "s3e": {
+     "clears": 12,
+     "deaths_fatal": {
+      "bullet_only": 86,
+      "fatal_transitions": 128,
+      "laser_proximate": 6
+     },
+     "episodes": 48,
+     "mean_value10": "78301/8",
+     "per_lineage_mean_value20": {
+      "m75_arm_of_48500": "240337/16",
+      "m75_arm_of_48600": "208657/16",
+      "m75_arm_of_48700": "212835/16"
+     }
+    }
+   },
+   "stay_share": "930759/1333759"
+  }
+ },
+ "rule": {
+  "bombs_all": 0,
+  "conditions": {
+   "bombs": true,
+   "hard_clears": false,
+   "hard_mean": false,
+   "normal": true,
+   "override": true
+  },
+  "default_shield": "s30",
+  "falsifiers": {
+   "hard_clears_not_above_s30": false,
+   "hard_mean_below_s30": false
+  },
+  "hard_clears": {
+   "s30": 16,
+   "s30f": 21
+  },
+  "hard_ratio": "704365/661628",
+  "s3_ratio": "661829/605764",
+  "s3_secondary_ok": true,
+  "verdict": "INDETERMINATE"
+ },
+ "runners": {
+  "run-48500": {
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "rc": 0,
+   "run": "48494284119",
+   "wall_s": 2248.8
+  },
+  "run-48600": {
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "rc": 0,
+   "run": "48494284119",
+   "wall_s": 2152.5
+  },
+  "run-48700": {
+   "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "rc": 0,
+   "run": "48494284119",
+   "wall_s": 3681.0
+  }
+ },
+ "stats": {
+  "s30": {
+   "bombs": 0,
+   "override_rate": "10670/425897",
+   "s1h": {
+    "bombs": 0,
+    "clears": 16,
+    "deaths": 118,
+    "episodes": 48,
+    "mean_value20": "165407/12"
+   },
+   "s1n": {
+    "bombs": 0,
+    "clears": 12,
+    "deaths": 4,
+    "episodes": 12,
+    "mean_value20": "20000"
+   },
+   "s3e": {
+    "bombs": 0,
+    "clears": 9,
+    "deaths": 135,
+    "episodes": 48,
+    "mean_value20": "151441/12"
+   }
+  },
+  "s30f": {
+   "bombs": 0,
+   "override_rate": "35741/1333759",
+   "s1h": {
+    "bombs": 0,
+    "clears": 21,
+    "deaths": 106,
+    "episodes": 48,
+    "mean_value20": "704365/48"
+   },
+   "s1n": {
+    "bombs": 0,
+    "clears": 12,
+    "deaths": 3,
+    "episodes": 12,
+    "mean_value20": "20000"
+   },
+   "s3e": {
+    "bombs": 0,
+    "clears": 12,
+    "deaths": 128,
+    "episodes": 48,
+    "mean_value20": "661829/48"
+   }
+  }
+ },
+ "verdict": "INDETERMINATE"
+}

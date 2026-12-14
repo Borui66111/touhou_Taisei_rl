@@ -1,0 +1,39 @@
+{
+ "job_id": "m137-cp1-20261214",
+ "entry": "research/rsi/m137_frontier_b89_rows.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M137 CP1 (prereg T-20261128-438, lane A): per lineage, REF = B89-COMBO (M112 B89 child as in M113 / M117) vs ARM = M121 ARM (LATE-107-COMBO + M112 learned layer + tti_fork_comb), on val S1 Lunatic 158000-158007, S4 Normal 158100-158107, S3 Hard 158200-158207 (20k, Bombs); seed-major queue; per-job hard stop 961,000 (>= worst 960,720, 48 eps); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp1-48500",
+   "args": [
+    "m137-cp1",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "961000"
+   ]
+  },
+  {
+   "name": "cp1-48600",
+   "args": [
+    "m137-cp1",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "961000"
+   ]
+  },
+  {
+   "name": "cp1-48700",
+   "args": [
+    "m137-cp1",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "961000"
+   ]
+  }
+ ]
+}

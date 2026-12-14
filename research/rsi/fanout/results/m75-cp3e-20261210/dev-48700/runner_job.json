@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m75-eval",
+  "--parent",
+  "48700",
+  "--what",
+  "dev"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6975P-C"
+ },
+ "job_id": "m75-cp3e-20261210",
+ "name": "dev-48700",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "48376795100",
+  "GITHUB_SHA": "5a9c22bdee538ab9095a4d455a856284b6ecde45",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "eea6c0a01796655215052d8a49d7e1ee519f5001c72eedfb10e47c7a2c3972c7",
+ "wall_s": 1257.0
+}

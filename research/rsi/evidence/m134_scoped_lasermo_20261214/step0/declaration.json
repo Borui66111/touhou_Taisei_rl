@@ -1,0 +1,378 @@
+{
+ "brief_step0_line": 600000,
+ "budget_line": 960000,
+ "cost": {
+  "guard_by_stage": {
+   "s5e": 376279,
+   "s6e": 567887
+  },
+  "total": 944166
+ },
+ "coverage_min": 0.5,
+ "death_sample": {
+  "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146000": [
+   5582,
+   11620
+  ],
+  "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146001": [
+   6174
+  ],
+  "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146002": [
+   5880,
+   16719
+  ],
+  "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146003": [
+   6185,
+   11913,
+   16052,
+   16984
+  ],
+  "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146004": [
+   6178,
+   10932,
+   13158
+  ],
+  "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146005": [
+   6181,
+   6620,
+   15759,
+   16634
+  ],
+  "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146006": [
+   3216,
+   6185,
+   16153
+  ],
+  "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146007": [
+   11071,
+   15305
+  ],
+  "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146000": [
+   1412,
+   1912,
+   6169
+  ],
+  "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146001": [
+   6164,
+   7293,
+   15670,
+   16132
+  ],
+  "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146002": [
+   5879,
+   16101
+  ],
+  "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146003": [
+   1436,
+   6174,
+   12973
+  ],
+  "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146004": [
+   1784,
+   6176,
+   8636
+  ],
+  "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146005": [
+   1622,
+   6166,
+   10387
+  ],
+  "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146006": [
+   1427,
+   7198,
+   11988
+  ],
+  "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146007": [
+   10509
+  ],
+  "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146000": [
+   6161,
+   10995,
+   12029,
+   17073
+  ],
+  "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146001": [
+   17749,
+   18310
+  ],
+  "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146002": [
+   6175,
+   11439,
+   17777
+  ],
+  "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146003": [
+   5880
+  ],
+  "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146004": [
+   3360,
+   4607,
+   11655
+  ],
+  "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146005": [
+   6175,
+   6513,
+   17475
+  ],
+  "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146006": [
+   6161,
+   8500,
+   11334,
+   14982,
+   16283
+  ],
+  "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146007": [
+   1507,
+   11916,
+   17367
+  ]
+ },
+ "doc": "M134 step 0 (lane B): offline member selection + gate for the STAGE-SCOPED moving-laser hazard (tti_fork_lasermo\non top of the combined fork, Stages 5 / 6 only) on SPENT VAL logs (no training, no counted episode, no dev seed, no\nsealed seed). Brief claude/taisei-rsi-worker-brief-20261214-e.md, lane B, M134 (supervisor dispatch Cycle 94).\n\nThis file and the declaration (`declare` -> evidence/m134_scoped_lasermo_20261214/step0/declaration.json) are committed\nBEFORE any step-0 metric on the declared sample is computed (as M118 / M119 / M120 / M121 / M127 / M129).\n\nREUSE: the pinned m129_step0.py (d8b03026...; unchanged) supplies the per-decision fork evaluation\n  (`frames_for`: v1 / comb / laser-motion member frames of the PLAYED action; member = tti_fork_comb.combine(comb,\n  tti_fork_lasermo.lasermo_first_hit(...))), the comb shield-row fidelity check (`row_ok`), `within`, the M128 R1 death\n  set (`m128_losses`, `is_gated`), `coverage_block` and the selection rule `select`. Rebound module constants only:\n  NAMES / MEMBER_OF (the two FD1 members), RATE_MAX (-> the increment line 2.5 points), COVERAGE_MIN (-> 0.50).\n  The child below is m129_step0's 'deaths' child (comb-row fidelity) extended to the full trace with the M134 guard\n  accounting (re-stated, disclosed).\nMEMBERS (brief): lm_fd1_m0, lm_fd1_m1 only (FD2 dropped: path-advancing lasers over-alarm, M129); reported beside\n  them: v1 (the S30F shield's own fork) and comb (tti_fork_comb, the M121 ARM's fork).\nSAMPLES (declared here, before any metric):\n  GUARD_S56: the spent M121 CP1 ARM (comb) val logs S5E 146000-146007 and S6E 146100-146107 x lineages 48500 / 48600 /\n    48700 (48 episodes; fanout/results/m121-cp1-20261213/cp1-<p>/cp1/<g>/m121_comb_of_<p>/bomb/<seed>). Guard decisions\n    = every decision i with trace col 3 (pre-alive) == 1 that is NOT within the 60 decisions before a life loss:\n    excluded iff k - 60 <= i <= k for some life loss k of that episode (k = a decision with pre-alive 1 and post-alive 0,\n    trace cols 3 / 4 = m118.load_episode()['fatal']; the fatal decision itself belongs to the death).\n  DEATHS (GATED): M128's R1 life losses (M128's committed per_life_loss.jsonl.gz, T-20261128-425; sample 'primary',\n    class U or E-sel, killer laser_sub 'laser_moving') -> 35 life losses inside the S5E episodes above.\n  DEATHS (REPORT ONLY): every other M128 primary life loss (32).\nMETRICS (horizon 30 = the S30F shield horizon; 'predicts a hit within 30' = first-hit frame in 1..30 for the PLAYED\n  movement action = trace col 0; fork histories pushed at every decision as the M119 / M121 / M129 drivers do):\n  increment(member) = share of GUARD_S56 decisions where member+comb predicts a hit within 30 and comb does not\n    (brief). Also reported: new-alarm rates vs v1 (member and comb), hit rates, per-stage (S5E / S6E) splits.\n  coverage(member) = share of the 35 gated deaths where member+comb at decision j0 = k - 5 predicts a hit within 30\n    (gated; as M129, horizon 59 at the windows -- the same first frame within 30); also every offset 1..10, within 59,\n    per lineage / boss phase, the comb baseline, and the report deaths by class / killer.\nSELECTION + GATE (brief, verbatim): select the member with the highest coverage at k - 5 of M128's 35 R1 deaths whose\n  increment <= 2.5 points (= M121's comb allowance over v1); ties -> lower increment (then member order). Gate:\n  selected coverage >= 0.50. No eligible member (or coverage < 0.50) -> M134 FALSIFIED at step 0 (final).\nFIDELITY (fail closed per episode -> skipped and counted; no metric from it; any skip -> INCOMPLETE, no selection):\n  open-loop re-simulation of the committed actions (trace col 0 + Bomb steps = m118.load_episode); before every step\n  trace col 3 == native player.alive; at every window decision and every 10th decision fork 'v1' encodes EXACTLY to\n  obs_tskill3.tskill3_block's TTI entries and the logged comb shield row is reproduced by tti_fork_comb.first_hit (all\n  18 actions; m129_step0.row_ok); every M128 k of the episode is a fatal decision of the trace.\nBUDGET: the brief's step-0 line is <= 0.6M, but the briefed GUARD_S56 sample costs exactly the committed trace lengths\n  of its 48 episodes (944,166 decisions: S5E 376,279 + S6E 567,887; the 35 gated deaths sit inside the S5E episodes,\n  so they add nothing). Written reason (disclosed, carried into the preregistration): the guard set is fixed by the\n  brief and cannot be cut without changing the criterion; the whole M134 projection stays inside the 4.5M task budget\n  (step 0 0.94M + checks <= 0.25M + CP1 ~1.9M + CP2 ~1.0M + replays <= 0.06M ~= 4.2M). Declared line: 960,000\n  (refused above).\nModes: declare | child (one episode per process) | run | compute\n",
+ "exclude_before_loss": 60,
+ "gate_rule": "select the member with the highest coverage at k - 5 of M128's 35 R1 deaths (member+comb predicts a hit within 30 for the played action) whose increment (share of GUARD_S56 decisions where member+comb predicts a hit within 30 and comb does not; GUARD_S56 = alive decisions of the spent M121 CP1 ARM val logs S5E 146000-146007 and S6E 146100-146107 x 3 lineages, excluding the 60 decisions before each life loss) <= 2.5 points; ties -> lower increment; gate: selected coverage >= 0.50. No eligible member -> M134 FALSIFIED at step 0 (final).",
+ "gated_deaths": [
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146000",
+   11620
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146002",
+   16719
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146003",
+   6185
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146003",
+   11913
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146003",
+   16052
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146003",
+   16984
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146004",
+   6178
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146004",
+   10932
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146005",
+   6181
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146005",
+   16634
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146006",
+   6185
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146006",
+   16153
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146007",
+   11071
+  ],
+  [
+   "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146007",
+   15305
+  ],
+  [
+   "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146000",
+   6169
+  ],
+  [
+   "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146001",
+   15670
+  ],
+  [
+   "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146001",
+   16132
+  ],
+  [
+   "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146002",
+   5879
+  ],
+  [
+   "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146002",
+   16101
+  ],
+  [
+   "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146003",
+   6174
+  ],
+  [
+   "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146004",
+   6176
+  ],
+  [
+   "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146005",
+   6166
+  ],
+  [
+   "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146006",
+   11988
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146000",
+   10995
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146000",
+   17073
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146001",
+   17749
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146001",
+   18310
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146002",
+   6175
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146002",
+   11439
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146003",
+   5880
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146004",
+   11655
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146005",
+   6175
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146006",
+   11334
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146006",
+   16283
+  ],
+  [
+   "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146007",
+   17367
+  ]
+ ],
+ "guard_sample": [
+  "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146000",
+  "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146001",
+  "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146002",
+  "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146003",
+  "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146004",
+  "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146005",
+  "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146006",
+  "m121-cp1-20261213/cp1-48500/cp1/s5e/m121_comb_of_48500/bomb/146007",
+  "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146000",
+  "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146001",
+  "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146002",
+  "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146003",
+  "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146004",
+  "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146005",
+  "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146006",
+  "m121-cp1-20261213/cp1-48600/cp1/s5e/m121_comb_of_48600/bomb/146007",
+  "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146000",
+  "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146001",
+  "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146002",
+  "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146003",
+  "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146004",
+  "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146005",
+  "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146006",
+  "m121-cp1-20261213/cp1-48700/cp1/s5e/m121_comb_of_48700/bomb/146007",
+  "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146100",
+  "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146101",
+  "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146102",
+  "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146103",
+  "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146104",
+  "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146105",
+  "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146106",
+  "m121-cp1-20261213/cp1-48500/cp1/s6e/m121_comb_of_48500/bomb/146107",
+  "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146100",
+  "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146101",
+  "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146102",
+  "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146103",
+  "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146104",
+  "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146105",
+  "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146106",
+  "m121-cp1-20261213/cp1-48600/cp1/s6e/m121_comb_of_48600/bomb/146107",
+  "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146100",
+  "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146101",
+  "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146102",
+  "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146103",
+  "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146104",
+  "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146105",
+  "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146106",
+  "m121-cp1-20261213/cp1-48700/cp1/s6e/m121_comb_of_48700/bomb/146107"
+ ],
+ "h_shield": 30,
+ "h_u": 59,
+ "increment_max": 0.025,
+ "m128_per_life_loss_sha256": "1dbd4fa37b6300eb7dc0d41b38fc90a47cca5d0fc41248971e53d27858cff7ac",
+ "m129_step0_sha256": "d8b0302697cb5576fbb71d3f35273a013731f24259ed4752fb5474fdf398298a",
+ "member_params": {
+  "lm_fd1_m0": [
+   "fd1",
+   0.0
+  ],
+  "lm_fd1_m1": [
+   "fd1",
+   1.0
+  ]
+ },
+ "members": [
+  "v1",
+  "comb",
+  "lm_fd1_m0",
+  "lm_fd1_m1"
+ ],
+ "n_deaths": 67,
+ "n_gated": 35,
+ "obs_tskill3_sha256": "a054c1a08efd06dc21a785c1c247954db6880c6f2abb4d63adca396a0ecc2d5c",
+ "offset": 5,
+ "offsets": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "pins": {
+  "m118_fork_fidelity.py": "9be75736b814ae0a069104f95bd90162337d2c19b02960dc8d67311eacf24ef8",
+  "m129_laser_motion.py": "8dc3f4ada9fdf532791709eca20839d21f856bf7a71d8de9a13fdf0b0e294435",
+  "oracle_lookahead.py": "558d2791420e9a142030deb225fafcd25cbb16a812f91d1c08f97164b3abd73f",
+  "tti_fork2.py": "3e2597d1986a0f2e95c25d615ed34ac25948229321bcb77672843ede0ff420f9",
+  "tti_fork_comb.py": "6711c4e340bf6a3aa1b9b9cd05df2ff610b42ea9df8c155282c3cf8c6f737896",
+  "tti_fork_tele.py": "93599bb2b29c3b9fe9daff5bdf6c8818a82cfad19b72fe202a6ae5420c6faa6b",
+  "tti_shield.py": "1ceaa6d46690fd9d2448f484c836268509b892a1388c30b9eafadb419f055ccd",
+  "tti_shield_ext.py": "4690b0129d02af1f6cce4ee45f5e4e71bb39df3a1f2a46b9c301cc256938f2ab"
+ },
+ "script": "research/rsi/m134_step0.py",
+ "script_sha256": "1166a1d2e04d630b79f511ec8692e21401a8ea7b4bb26206f7b2e2b936b57388",
+ "smoke": [
+  "m126-cp1-20261214/cp1-48500/cp1/s5e/m126_a1_of_48500/bomb/162005"
+ ],
+ "task": "M134",
+ "tti_fork_lasermo_sha256": "03ba83159b01699a6a67bd9e191b9f97a0d97d19f569828b4cf5cf957e490cc3"
+}

@@ -1,0 +1,33 @@
+13:18:30 resume_48500_phase40 rc 0 wall 183.9 used 25088 total 25088
+13:20:05 resume_48500_phase41 rc 0 wall 94.7 used 25088 total 50176
+13:23:24 resume_48500_phase42 rc 0 wall 199.4 used 25088 total 75264
+13:24:41 resume_48500_phase43 rc 0 wall 77.2 used 25088 total 100352
+13:27:54 resume_48500_phase44 rc 0 wall 192.8 used 25088 total 125440
+13:29:12 resume_48500_phase45 rc 0 wall 78.1 used 25088 total 150528
+13:32:25 resume_48500_phase46 rc 0 wall 193.3 used 25088 total 175616
+13:33:42 resume_48500_phase47 rc 0 wall 76.4 used 25088 total 200704
+Traceback (most recent call last):
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m75_scale_ppo.py", line 1494, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m75_scale_ppo.py", line 1485, in main
+    return {'checks': cmd_checks, 'cp0': cmd_cp0, 'segment': cmd_segment, 'restore': cmd_restore,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    ...<3 lines>...
+            'cp1-finalize': lambda x: segment_finalize(x.evidence_dir, 1),
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            'cp2-finalize': lambda x: segment_finalize(x.evidence_dir, 2), 'recompute': cmd_recompute}[a.mode](a)
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m75_scale_ppo.py", line 944, in cmd_resume_prep
+    b = json.loads((out / tag / 'resume_budget.json').read_text())
+                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/pathlib/_abc.py", line 632, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors, newline=newline) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/pathlib/_local.py", line 537, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/evidence/m75_scale_ppo_20261209/cp3/resume_budget.json'

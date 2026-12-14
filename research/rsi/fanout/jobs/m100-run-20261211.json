@@ -1,0 +1,5 @@
+{"job_id": "m100-run-20261211", "entry": "research/rsi/m100_s3_bomb.py", "timeout_minutes": 300, "label_procs": 1,
+ "note": "M100 (preregistration T-20261128-314): per lineage BOMB (S30F + fixed M98 Bomb rule, tti_shield_bomb.py pinned) and CONTROL (S30F) per seed, M75 index-107, Stage 3 Easy 125000-125031, 20k cap, deterministic; per-job hard stop 1,125,000; CPU recorded",
+ "matrix": [{"name": "run-48500", "args": ["m100-run", "--parent", "48500"]},
+            {"name": "run-48600", "args": ["m100-run", "--parent", "48600"]},
+            {"name": "run-48700", "args": ["m100-run", "--parent", "48700"]}]}

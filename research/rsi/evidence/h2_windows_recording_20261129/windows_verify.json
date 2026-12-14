@@ -1,0 +1,56 @@
+{
+ "all_ok": true,
+ "cases": [
+  {
+   "case": "teacher",
+   "desync_lines": [],
+   "expect_pass": true,
+   "log_tail": "global/7' had non-zero refcount of 4\nE: thread>thread_shutdown: Thread 'taskmgr:global/2' had non-zero refcount of 11\nE: thread>thread_shutdown: Thread 'taskmgr:global/1' had non-zero refcount of 8\nE: thread>thread_shutdown: Thread 'taskmgr:global/0' had non-zero refcount of 36\nE: thread>thread_shutdown: Thread 'taskmgr:global/6' had non-zero refcount of 6\nE: thread>thread_shutdown: Thread 'taskmgr:global/3' had non-zero refcount of 5\nE: thread>thread_shutdown: Thread 'taskmgr:global/5' had non-zero refcount of 62\nE: thread>thread_shutdown: Thread 'taskmgr:global/4' had non-zero refcount of 5\n",
+   "ok": true,
+   "returncode": 0,
+   "tsr": "e2_risk_teacher.tsr",
+   "tsr_sha256": "27d6bbbda0931cda6a540004bc03733ae25f1a8c8f46138ea0fd49bc60a77e6b"
+  },
+  {
+   "case": "e7",
+   "desync_lines": [],
+   "expect_pass": true,
+   "log_tail": "bal/4' had non-zero refcount of 18\nE: thread>thread_shutdown: Thread 'taskmgr:global/7' had non-zero refcount of 9\nE: thread>thread_shutdown: Thread 'taskmgr:global/5' had non-zero refcount of 2\nE: thread>thread_shutdown: Thread 'taskmgr:global/0' had non-zero refcount of 19\nE: thread>thread_shutdown: Thread 'taskmgr:global/6' had non-zero refcount of 30\nE: thread>thread_shutdown: Thread 'taskmgr:global/2' had non-zero refcount of 60\nE: thread>thread_shutdown: Thread 'taskmgr:global/3' had non-zero refcount of 27\nE: thread>thread_shutdown: Thread 'taskmgr:global/1' had non-zero refcount of 31\n",
+   "ok": true,
+   "returncode": 0,
+   "tsr": "e7_dagger_seed48700.tsr",
+   "tsr_sha256": "d5f347c87e6d0ef44922ff5fa8ba90f7286dd7deeaa32b82b632044d5893fe38"
+  },
+  {
+   "case": "e7_tampered",
+   "desync_lines": [
+    "W: replay/state>replay_state_check_desync: Frame 1200: replay desync detected! 0x5cb1 != 0x5823"
+   ],
+   "expect_pass": false,
+   "log_tail": "obal/6' had non-zero refcount of 6\nE: thread>thread_shutdown: Thread 'taskmgr:global/7' had non-zero refcount of 15\nE: thread>thread_shutdown: Thread 'taskmgr:global/5' had non-zero refcount of 42\nE: thread>thread_shutdown: Thread 'taskmgr:global/3' had non-zero refcount of 7\nE: thread>thread_shutdown: Thread 'taskmgr:global/2' had non-zero refcount of 4\nE: thread>thread_shutdown: Thread 'taskmgr:global/1' had non-zero refcount of 43\nE: thread>thread_shutdown: Thread 'taskmgr:global/0' had non-zero refcount of 44\nE: thread>thread_shutdown: Thread 'taskmgr:global/4' had non-zero refcount of 33\n",
+   "ok": true,
+   "returncode": 1,
+   "tsr": "e7_tampered_event.tsr",
+   "tsr_sha256": "030326d9ad4d65e6d4264e0c25d81f4eb80ca0bba86b280b035c64a686b99a6d"
+  },
+  {
+   "case": "teacher_tamper",
+   "desync_lines": [
+    "W: replay/state>replay_state_check_desync: Frame 1200: replay desync detected! 0xa6f2 != 0x3b3f"
+   ],
+   "expect_pass": false,
+   "log_tail": "bal/3' had non-zero refcount of 15\nE: thread>thread_shutdown: Thread 'taskmgr:global/2' had non-zero refcount of 43\nE: thread>thread_shutdown: Thread 'taskmgr:global/4' had non-zero refcount of 2\nE: thread>thread_shutdown: Thread 'taskmgr:global/6' had non-zero refcount of 22\nE: thread>thread_shutdown: Thread 'taskmgr:global/5' had non-zero refcount of 15\nE: thread>thread_shutdown: Thread 'taskmgr:global/0' had non-zero refcount of 33\nE: thread>thread_shutdown: Thread 'taskmgr:global/7' had non-zero refcount of 6\nE: thread>thread_shutdown: Thread 'taskmgr:global/1' had non-zero refcount of 58\n",
+   "ok": true,
+   "returncode": 1,
+   "tsr": "teacher_tampered.tsr",
+   "tsr_sha256": "660201293902afa2bb5a1e72d5384f2176bce396d1bb8c16cc81d67af5853617"
+  }
+ ],
+ "exe": "D:\\a\\_temp\\pkg\\taisei-rsi-recording\\taisei.exe",
+ "exe_sha256": "2937aab2132fe257d008fd4f469a2255b8b7d51fab072b28a0e9b8ce698b7875",
+ "tamper_step": {
+  "rc": 0,
+  "stderr": "",
+  "stdout": "{\"event_index\": 1113, \"events\": 4053, \"frame\": 1002, \"new_value\": 0, \"old_value\": 3, \"source_sha256\": \"27d6bbbda0931cda6a540004bc03733ae25f1a8c8f46138ea0fd49bc60a77e6b\", \"tampered_sha256\": \"660201293902afa2bb5a1e72d5384f2176bce396d1bb8c16cc81d67af5853617\", \"trailer_bytes\": 1}\n"
+ }
+}

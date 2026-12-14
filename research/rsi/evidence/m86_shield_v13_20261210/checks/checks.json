@@ -1,0 +1,79 @@
+{
+ "decisions": 19574,
+ "fixture": {
+  "no_laser_equal": 300,
+  "no_laser_rows": 300,
+  "recorded_actions_reproduced": 600,
+  "rows": 600
+ },
+ "identity": {
+  "decisions": [
+   9670,
+   9670
+  ],
+  "digest_equal": true,
+  "episode": [
+   "e28r_s3ppo_of_48500",
+   115000
+  ],
+  "pass": true,
+  "shield_equal": true,
+  "trace_equal": true
+ },
+ "no_laser_identity": {
+  "decisions": 9904,
+  "laser": 2820,
+  "laser_action_differs": 28,
+  "laser_tti_differs": 1777,
+  "no_laser": 7084,
+  "no_laser_action_mismatch": 0,
+  "no_laser_tti_mismatch": 0,
+  "pass": true
+ },
+ "pass": true,
+ "pin_ok": true,
+ "pipeline_episode": {
+  "alive": 9704,
+  "cand": "e28r_s3ppo_of_48500",
+  "cleared": false,
+  "deaths": 3,
+  "decisions": 9904,
+  "fatal": {
+   "both": 1,
+   "bullet_only": 2,
+   "fatal_transitions": 3,
+   "laser_proximate": 0,
+   "laser_proximate_share": 0.0,
+   "lasers_present_unmeasured": 0,
+   "neither": 0
+  },
+  "mechanism": {
+   "action_changes": 1922,
+   "alive_decisions": 9705,
+   "alive_overrides": 245,
+   "alive_pairs": 9702,
+   "hits": 3,
+   "overrides": 246,
+   "overrides_then_hit_60": 10,
+   "stay": 7211
+  },
+  "overrides": 246,
+  "seed": 118500,
+  "value20": 9704
+ },
+ "seed_scan": {
+  "block": [
+   118000,
+   118999
+  ],
+  "evidence_overlaps": 0,
+  "files_scanned": 8669,
+  "first": [],
+  "free": true,
+  "in_lane_b": true,
+  "ledger_seed_key_hits": [],
+  "seed_integers_scanned": 32328,
+  "used_or_forbidden_overlaps": []
+ },
+ "tti_shield_sha256": "1ceaa6d46690fd9d2448f484c836268509b892a1388c30b9eafadb419f055ccd"
+}

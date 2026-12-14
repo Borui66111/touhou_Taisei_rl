@@ -1,0 +1,52 @@
+{
+ "chain_complete": true,
+ "chain_hard_stop": 7985000,
+ "decisions_charged": 4602891,
+ "finished_utc": "2026-12-09T10:54:03Z",
+ "label_procs": 4,
+ "parent": 48600,
+ "provenance": {
+  "cpu_capability": "DEFAULT",
+  "library_sha256": "c9d3f0251b7e0bbba50e21e9c28726c346c8fa58e4be11b69fa8a1e029eb9f0a",
+  "m76_sha256": "e724bbc421892110dab307fff9be203af830a63548be2f31daf7bba1532514a9",
+  "m78_sha256": "60c07b24bc11c61dd50420962af9afc09675bb8e1390ff1c6338df75d6a3a671",
+  "m80_sha256": "2b54080cc00de6981dc3cd02504e8604be846f737566457c62a9fd63e424e6e6",
+  "math_env": {
+   "ATEN_CPU_CAPABILITY": "default",
+   "MKL_CBWR": "COMPAT",
+   "ONEDNN_MAX_CPU_ISA": "SSE41"
+  },
+  "nproc_os": 4,
+  "oracle_lookahead_sha256": "558d2791420e9a142030deb225fafcd25cbb16a812f91d1c08f97164b3abd73f",
+  "python": "3.13.18",
+  "runner": {
+   "GITHUB_JOB": "run",
+   "GITHUB_RUN_ATTEMPT": "1",
+   "GITHUB_RUN_ID": "48264375301",
+   "GITHUB_SHA": "64fd795137de9cf3e9437bb1148bd97516865c57",
+   "ImageOS": "ubuntu24",
+   "ImageVersion": "20261129.29.1",
+   "RUNNER_ARCH": "X64",
+   "RUNNER_OS": "Linux"
+  },
+  "shim_sha256": "a8e7beeee1aff883f99cb1bd3da2444374b7a8172f47a4fcef1f74be976fc546",
+  "torch": "2.9.1+cu128"
+ },
+ "rebuild_ok": true,
+ "rebuild_wall_s": 954.4,
+ "start_utc": "2026-12-09T09:08:20Z",
+ "training_wall_s": 6809.4,
+ "vendor_gate": {
+  "cpu_model_name": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "decisions_charged": 191503,
+  "gate_hard_stop": 215000,
+  "model_state_sha256": "f2b8dee6750b2a2487d6925f49bfca5af5a1bc561edf97a0e6f695691b80ceda",
+  "pass": true,
+  "reason": null,
+  "reference": "f2b8dee6750b2a2487d6925f49bfca5af5a1bc561edf97a0e6f695691b80ceda",
+  "smoke_rc": 0,
+  "vendor": "GenuineIntel",
+  "wall_s": 483.6
+ },
+ "wall_s": 6826.5
+}

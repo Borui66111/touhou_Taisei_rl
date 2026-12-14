@@ -1,0 +1,785 @@
+{
+ "config": {
+  "H": 120,
+  "H_prefix": 60,
+  "K_hold": 8,
+  "budget": 1000000,
+  "danger_max_score": -1.0,
+  "fidelity_seed": 2526,
+  "flip_threshold": 0.1,
+  "hit_rule": "alive_drop",
+  "identity_seed": 2525,
+  "student_checkpoint": "research/rsi/evidence/e13_oracle_relabel_20261129/e13_oracle_of_48500/model.pt",
+  "student_policy": "deterministic masked argmax (movement_action_mask margin 12), skill NONE",
+  "student_sha256": "cec33e9371c24ba301898c7c2157e6e74a727acc5f3010239a4a4eac9c9674cd",
+  "train_seeds": [
+   47000,
+   47001,
+   47002,
+   47003
+  ]
+ },
+ "decisions": {
+  "fidelity_processes": 49540,
+  "lookahead_frames_label_processes": 477908,
+  "replay": 18662,
+  "total": 546110
+ },
+ "dev_eval_seeds_used": 0,
+ "flips": {
+  "all": {
+   "after_hold_flips": 275,
+   "flip_share": 0.41793313069908816,
+   "flip_share_after_hold": 0.5178907721280602,
+   "states": 200,
+   "teacher_fatal_after_hold": 531,
+   "teacher_fatal_death_within_hold": 127,
+   "teacher_fatal_outcomes": 658,
+   "within_hold_flips": 0,
+   "witnessed_safe_by_student": 275
+  },
+  "danger_states": {
+   "after_hold_flips": 275,
+   "flip_share": 0.41793313069908816,
+   "flip_share_after_hold": 0.5178907721280602,
+   "states": 175,
+   "teacher_fatal_after_hold": 531,
+   "teacher_fatal_death_within_hold": 127,
+   "teacher_fatal_outcomes": 658,
+   "within_hold_flips": 0,
+   "witnessed_safe_by_student": 275
+  },
+  "pre_hit_stratum": {
+   "after_hold_flips": 238,
+   "flip_share": 0.4124783362218371,
+   "flip_share_after_hold": 0.5173913043478261,
+   "states": 100,
+   "teacher_fatal_after_hold": 460,
+   "teacher_fatal_death_within_hold": 117,
+   "teacher_fatal_outcomes": 577,
+   "within_hold_flips": 0,
+   "witnessed_safe_by_student": 238
+  },
+  "uniform_stratum": {
+   "after_hold_flips": 37,
+   "flip_share": 0.4567901234567901,
+   "flip_share_after_hold": 0.5211267605633803,
+   "states": 100,
+   "teacher_fatal_after_hold": 71,
+   "teacher_fatal_death_within_hold": 10,
+   "teacher_fatal_outcomes": 81,
+   "within_hold_flips": 0,
+   "witnessed_safe_by_student": 37
+  }
+ },
+ "h25": {
+  "flip_share_danger": 0.41793313069908816,
+  "future_oracle_continuation": "best-of-{teacher, E13 ORACLE-48500 student} at H = 120 (M25_BESTOF_H120, opt-in)",
+  "threshold": 0.1,
+  "verdict": "SUPPORTED"
+ },
+ "headline": {
+  "empty_safe_set_bestof": 0,
+  "empty_safe_set_teacher_cont": 0,
+  "flip_share_danger": 0.41793313069908816,
+  "flip_share_danger_after_hold": 0.5178907721280602,
+  "k0_student_policy_hit_prehit_h120": 0.38,
+  "k0_teacher_policy_hit_prehit_h120": 0.37,
+  "student_label_prehit_oracle_fatal_bestof": 0.21,
+  "student_label_prehit_oracle_fatal_teacher_cont": 0.38,
+  "teacher_label_prehit_oracle_fatal_bestof": 0.22,
+  "teacher_label_prehit_oracle_fatal_teacher_cont": 0.34
+ },
+ "k0_reference": {
+  "student": {
+   "h120": {
+    "all": {
+     "policy_hit": 44,
+     "rate": 0.22,
+     "states": 200
+    },
+    "danger_states": {
+     "policy_hit": 44,
+     "rate": 0.25142857142857145,
+     "states": 175
+    },
+    "pre_hit_stratum": {
+     "policy_hit": 38,
+     "rate": 0.38,
+     "states": 100
+    },
+    "uniform_stratum": {
+     "policy_hit": 6,
+     "rate": 0.06,
+     "states": 100
+    }
+   },
+   "h60": {
+    "all": {
+     "policy_hit": 36,
+     "rate": 0.18,
+     "states": 200
+    },
+    "danger_states": {
+     "policy_hit": 36,
+     "rate": 0.2057142857142857,
+     "states": 175
+    },
+    "pre_hit_stratum": {
+     "policy_hit": 34,
+     "rate": 0.34,
+     "states": 100
+    },
+    "uniform_stratum": {
+     "policy_hit": 2,
+     "rate": 0.02,
+     "states": 100
+    }
+   }
+  },
+  "teacher": {
+   "h120": {
+    "all": {
+     "policy_hit": 39,
+     "rate": 0.195,
+     "states": 200
+    },
+    "danger_states": {
+     "policy_hit": 39,
+     "rate": 0.22285714285714286,
+     "states": 175
+    },
+    "pre_hit_stratum": {
+     "policy_hit": 37,
+     "rate": 0.37,
+     "states": 100
+    },
+    "uniform_stratum": {
+     "policy_hit": 2,
+     "rate": 0.02,
+     "states": 100
+    }
+   },
+   "h60": {
+    "all": {
+     "policy_hit": 22,
+     "rate": 0.11,
+     "states": 200
+    },
+    "danger_states": {
+     "policy_hit": 22,
+     "rate": 0.12571428571428572,
+     "states": 175
+    },
+    "pre_hit_stratum": {
+     "policy_hit": 22,
+     "rate": 0.22,
+     "states": 100
+    },
+    "uniform_stratum": {
+     "policy_hit": 0,
+     "rate": 0.0,
+     "states": 100
+    }
+   }
+  }
+ },
+ "label_changes": {
+  "oracle_bestof_vs_teacher_cont": 22,
+  "oracle_bestof_vs_teacher_cont_danger": 22,
+  "pruned_bestof_vs_teacher_cont": 21,
+  "pruned_vs_full_disagreement_bestof": 0,
+  "student_cont_ended_without_hit_outcomes": 0
+ },
+ "label_quality": {
+  "student": {
+   "bestof": {
+    "all": {
+     "nonempty_safe_set": 200,
+     "oracle_fatal": 24,
+     "oracle_fatal_rate": 0.12,
+     "oracle_fatal_stay_share": 0.4583333333333333,
+     "oracle_fatal_that_are_stays": 11,
+     "states": 200
+    },
+    "danger_states": {
+     "nonempty_safe_set": 175,
+     "oracle_fatal": 24,
+     "oracle_fatal_rate": 0.13714285714285715,
+     "oracle_fatal_stay_share": 0.4583333333333333,
+     "oracle_fatal_that_are_stays": 11,
+     "states": 175
+    },
+    "pre_hit_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 21,
+     "oracle_fatal_rate": 0.21,
+     "oracle_fatal_stay_share": 0.47619047619047616,
+     "oracle_fatal_that_are_stays": 10,
+     "states": 100
+    },
+    "uniform_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 3,
+     "oracle_fatal_rate": 0.03,
+     "oracle_fatal_stay_share": 0.3333333333333333,
+     "oracle_fatal_that_are_stays": 1,
+     "states": 100
+    }
+   },
+   "student": {
+    "all": {
+     "nonempty_safe_set": 200,
+     "oracle_fatal": 40,
+     "oracle_fatal_rate": 0.2,
+     "oracle_fatal_stay_share": 0.5,
+     "oracle_fatal_that_are_stays": 20,
+     "states": 200
+    },
+    "danger_states": {
+     "nonempty_safe_set": 175,
+     "oracle_fatal": 40,
+     "oracle_fatal_rate": 0.22857142857142856,
+     "oracle_fatal_stay_share": 0.5,
+     "oracle_fatal_that_are_stays": 20,
+     "states": 175
+    },
+    "pre_hit_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 33,
+     "oracle_fatal_rate": 0.33,
+     "oracle_fatal_stay_share": 0.48484848484848486,
+     "oracle_fatal_that_are_stays": 16,
+     "states": 100
+    },
+    "uniform_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 7,
+     "oracle_fatal_rate": 0.07,
+     "oracle_fatal_stay_share": 0.5714285714285714,
+     "oracle_fatal_that_are_stays": 4,
+     "states": 100
+    }
+   },
+   "teacher": {
+    "all": {
+     "nonempty_safe_set": 200,
+     "oracle_fatal": 42,
+     "oracle_fatal_rate": 0.21,
+     "oracle_fatal_stay_share": 0.40476190476190477,
+     "oracle_fatal_that_are_stays": 17,
+     "states": 200
+    },
+    "danger_states": {
+     "nonempty_safe_set": 175,
+     "oracle_fatal": 42,
+     "oracle_fatal_rate": 0.24,
+     "oracle_fatal_stay_share": 0.40476190476190477,
+     "oracle_fatal_that_are_stays": 17,
+     "states": 175
+    },
+    "pre_hit_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 38,
+     "oracle_fatal_rate": 0.38,
+     "oracle_fatal_stay_share": 0.39473684210526316,
+     "oracle_fatal_that_are_stays": 15,
+     "states": 100
+    },
+    "uniform_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 4,
+     "oracle_fatal_rate": 0.04,
+     "oracle_fatal_stay_share": 0.5,
+     "oracle_fatal_that_are_stays": 2,
+     "states": 100
+    }
+   }
+  },
+  "teacher": {
+   "bestof": {
+    "all": {
+     "nonempty_safe_set": 200,
+     "oracle_fatal": 24,
+     "oracle_fatal_rate": 0.12,
+     "oracle_fatal_stay_share": 0.16666666666666666,
+     "oracle_fatal_that_are_stays": 4,
+     "states": 200
+    },
+    "danger_states": {
+     "nonempty_safe_set": 175,
+     "oracle_fatal": 24,
+     "oracle_fatal_rate": 0.13714285714285715,
+     "oracle_fatal_stay_share": 0.16666666666666666,
+     "oracle_fatal_that_are_stays": 4,
+     "states": 175
+    },
+    "pre_hit_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 22,
+     "oracle_fatal_rate": 0.22,
+     "oracle_fatal_stay_share": 0.18181818181818182,
+     "oracle_fatal_that_are_stays": 4,
+     "states": 100
+    },
+    "uniform_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 2,
+     "oracle_fatal_rate": 0.02,
+     "oracle_fatal_stay_share": 0.0,
+     "oracle_fatal_that_are_stays": 0,
+     "states": 100
+    }
+   },
+   "student": {
+    "all": {
+     "nonempty_safe_set": 200,
+     "oracle_fatal": 42,
+     "oracle_fatal_rate": 0.21,
+     "oracle_fatal_stay_share": 0.21428571428571427,
+     "oracle_fatal_that_are_stays": 9,
+     "states": 200
+    },
+    "danger_states": {
+     "nonempty_safe_set": 175,
+     "oracle_fatal": 42,
+     "oracle_fatal_rate": 0.24,
+     "oracle_fatal_stay_share": 0.21428571428571427,
+     "oracle_fatal_that_are_stays": 9,
+     "states": 175
+    },
+    "pre_hit_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 36,
+     "oracle_fatal_rate": 0.36,
+     "oracle_fatal_stay_share": 0.25,
+     "oracle_fatal_that_are_stays": 9,
+     "states": 100
+    },
+    "uniform_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 6,
+     "oracle_fatal_rate": 0.06,
+     "oracle_fatal_stay_share": 0.0,
+     "oracle_fatal_that_are_stays": 0,
+     "states": 100
+    }
+   },
+   "teacher": {
+    "all": {
+     "nonempty_safe_set": 200,
+     "oracle_fatal": 36,
+     "oracle_fatal_rate": 0.18,
+     "oracle_fatal_stay_share": 0.1111111111111111,
+     "oracle_fatal_that_are_stays": 4,
+     "states": 200
+    },
+    "danger_states": {
+     "nonempty_safe_set": 175,
+     "oracle_fatal": 36,
+     "oracle_fatal_rate": 0.2057142857142857,
+     "oracle_fatal_stay_share": 0.1111111111111111,
+     "oracle_fatal_that_are_stays": 4,
+     "states": 175
+    },
+    "pre_hit_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 34,
+     "oracle_fatal_rate": 0.34,
+     "oracle_fatal_stay_share": 0.11764705882352941,
+     "oracle_fatal_that_are_stays": 4,
+     "states": 100
+    },
+    "uniform_stratum": {
+     "nonempty_safe_set": 100,
+     "oracle_fatal": 2,
+     "oracle_fatal_rate": 0.02,
+     "oracle_fatal_stay_share": 0.0,
+     "oracle_fatal_that_are_stays": 0,
+     "states": 100
+    }
+   }
+  }
+ },
+ "preregistration": "T-20261128-110",
+ "qa4_hold_split_bestof": {
+  "student": {
+   "all": {
+    "after_hold_rate": 0.085,
+    "death_after_hold": 17,
+    "death_within_hold": 7,
+    "nonempty_safe_set": 200,
+    "oracle_fatal": 24,
+    "oracle_fatal_rate": 0.12,
+    "within_hold_rate": 0.035
+   },
+   "pre_hit_stratum": {
+    "after_hold_rate": 0.14,
+    "death_after_hold": 14,
+    "death_within_hold": 7,
+    "nonempty_safe_set": 100,
+    "oracle_fatal": 21,
+    "oracle_fatal_rate": 0.21,
+    "within_hold_rate": 0.07
+   },
+   "uniform_stratum": {
+    "after_hold_rate": 0.03,
+    "death_after_hold": 3,
+    "death_within_hold": 0,
+    "nonempty_safe_set": 100,
+    "oracle_fatal": 3,
+    "oracle_fatal_rate": 0.03,
+    "within_hold_rate": 0.0
+   }
+  },
+  "teacher": {
+   "all": {
+    "after_hold_rate": 0.08,
+    "death_after_hold": 16,
+    "death_within_hold": 8,
+    "nonempty_safe_set": 200,
+    "oracle_fatal": 24,
+    "oracle_fatal_rate": 0.12,
+    "within_hold_rate": 0.04
+   },
+   "pre_hit_stratum": {
+    "after_hold_rate": 0.14,
+    "death_after_hold": 14,
+    "death_within_hold": 8,
+    "nonempty_safe_set": 100,
+    "oracle_fatal": 22,
+    "oracle_fatal_rate": 0.22,
+    "within_hold_rate": 0.08
+   },
+   "uniform_stratum": {
+    "after_hold_rate": 0.02,
+    "death_after_hold": 2,
+    "death_within_hold": 0,
+    "nonempty_safe_set": 100,
+    "oracle_fatal": 2,
+    "oracle_fatal_rate": 0.02,
+    "within_hold_rate": 0.0
+   }
+  }
+ },
+ "safe_sets": {
+  "all": {
+   "empty_bestof": 0,
+   "empty_student": 0,
+   "empty_teacher": 0,
+   "mean_size_bestof": 16.085,
+   "mean_size_student": 14.4,
+   "mean_size_teacher": 14.71,
+   "states_bestof_differs_from_teacher": 90
+  },
+  "danger_states": {
+   "empty_bestof": 0,
+   "empty_student": 0,
+   "empty_teacher": 0,
+   "mean_size_bestof": 15.811428571428571,
+   "mean_size_student": 13.885714285714286,
+   "mean_size_teacher": 14.24,
+   "states_bestof_differs_from_teacher": 90
+  },
+  "pre_hit_stratum": {
+   "empty_bestof": 0,
+   "empty_student": 0,
+   "empty_teacher": 0,
+   "mean_size_bestof": 14.61,
+   "mean_size_student": 12.05,
+   "mean_size_teacher": 12.23,
+   "states_bestof_differs_from_teacher": 69
+  },
+  "uniform_stratum": {
+   "empty_bestof": 0,
+   "empty_student": 0,
+   "empty_teacher": 0,
+   "mean_size_bestof": 17.56,
+   "mean_size_student": 16.75,
+   "mean_size_teacher": 17.19,
+   "states_bestof_differs_from_teacher": 21
+  }
+ },
+ "sealed_final_seeds_used": 0,
+ "state_reference": "research/rsi/evidence/m16_oracle_hitfix_20261129",
+ "task": "M25",
+ "teacher_reference": "research/rsi/evidence/m19_oracle_horizon_20261129",
+ "teacher_safe_but_student_fatal_outcomes": 337,
+ "validity": {
+  "complete": true,
+  "fidelity": {
+   "checked": 12,
+   "mismatches": 0,
+   "pass": true,
+   "rows": [
+    {
+     "action": 11,
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 5891486899041613892,
+      "digest_seq_sha256": "3c124e650d4907f6ae6b69fa30b4e81e6d4df60291e2e7b67a187642a98c9cf1",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 5891486899041613892,
+      "digest_seq_sha256": "3c124e650d4907f6ae6b69fa30b4e81e6d4df60291e2e7b67a187642a98c9cf1",
+      "frames": 120
+     },
+     "i": 3246,
+     "match": true,
+     "seed": 47001
+    },
+    {
+     "action": 13,
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 4383995935028002853,
+      "digest_seq_sha256": "e807a311a2d0d3faf83ebf6951491bf7cec14a9d81dbdd9b6b23aefc3446eaf6",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 4383995935028002853,
+      "digest_seq_sha256": "e807a311a2d0d3faf83ebf6951491bf7cec14a9d81dbdd9b6b23aefc3446eaf6",
+      "frames": 120
+     },
+     "i": 6749,
+     "match": true,
+     "seed": 47001
+    },
+    {
+     "action": 16,
+     "fork": {
+      "alive": false,
+      "death_frame": 12,
+      "digest_end": 15717713436391984357,
+      "digest_seq_sha256": "a4bb32ea3e00da799776b8591828e23d072273f4a0e4f8507965359d23cac33c",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": false,
+      "death_frame": 12,
+      "digest_end": 15717713436391984357,
+      "digest_seq_sha256": "a4bb32ea3e00da799776b8591828e23d072273f4a0e4f8507965359d23cac33c",
+      "frames": 120
+     },
+     "i": 1929,
+     "match": true,
+     "seed": 47002
+    },
+    {
+     "action": 9,
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 3691889721894492663,
+      "digest_seq_sha256": "f9d16e2d9986dd4d028df37c2357a65dedd98b7969f414fc7f3377a4caf53b96",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 3691889721894492663,
+      "digest_seq_sha256": "f9d16e2d9986dd4d028df37c2357a65dedd98b7969f414fc7f3377a4caf53b96",
+      "frames": 120
+     },
+     "i": 1845,
+     "match": true,
+     "seed": 47000
+    },
+    {
+     "action": 6,
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 12185476328042835243,
+      "digest_seq_sha256": "99bec7b857c6128cd46c8e8c713859572526afb2c33ac33cf7f5629bb203a653",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 12185476328042835243,
+      "digest_seq_sha256": "99bec7b857c6128cd46c8e8c713859572526afb2c33ac33cf7f5629bb203a653",
+      "frames": 120
+     },
+     "i": 3215,
+     "match": true,
+     "seed": 47001
+    },
+    {
+     "action": 6,
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 6657311660682555447,
+      "digest_seq_sha256": "63218f30f22337e57d7c8cf72e748e390823dc1dc871bfa502a260f134e056d9",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 6657311660682555447,
+      "digest_seq_sha256": "63218f30f22337e57d7c8cf72e748e390823dc1dc871bfa502a260f134e056d9",
+      "frames": 120
+     },
+     "i": 2542,
+     "match": true,
+     "seed": 47000
+    },
+    {
+     "action": 13,
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 16196940016389440073,
+      "digest_seq_sha256": "381f55fc1f9422295f255da97a247c7ab28b7f3b41363b169329df6eeedb0cda",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 16196940016389440073,
+      "digest_seq_sha256": "381f55fc1f9422295f255da97a247c7ab28b7f3b41363b169329df6eeedb0cda",
+      "frames": 120
+     },
+     "i": 1957,
+     "match": true,
+     "seed": 47002
+    },
+    {
+     "action": 0,
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 15407985259053890325,
+      "digest_seq_sha256": "ce5b21d878d149dad288a0ce338494ed2acabe68d34a07f5e77d86a522bf775b",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 15407985259053890325,
+      "digest_seq_sha256": "ce5b21d878d149dad288a0ce338494ed2acabe68d34a07f5e77d86a522bf775b",
+      "frames": 120
+     },
+     "i": 6686,
+     "match": true,
+     "seed": 47001
+    },
+    {
+     "action": 2,
+     "fork": {
+      "alive": false,
+      "death_frame": 36,
+      "digest_end": 11251972611692292039,
+      "digest_seq_sha256": "d33b8e9f2127ea00779e4f36b76c74900a9dfa6468a2a2914427bb1258abe894",
+      "frames": 93
+     },
+     "fresh": {
+      "alive": false,
+      "death_frame": 36,
+      "digest_end": 11251972611692292039,
+      "digest_seq_sha256": "d33b8e9f2127ea00779e4f36b76c74900a9dfa6468a2a2914427bb1258abe894",
+      "frames": 93
+     },
+     "i": 6750,
+     "match": true,
+     "seed": 47001
+    },
+    {
+     "action": 0,
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 5344721127469638325,
+      "digest_seq_sha256": "a8054e4bc9ac9e927ff9ddcaadfbe9d61262c83c6f02fd63cf64c5745c01b920",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 5344721127469638325,
+      "digest_seq_sha256": "a8054e4bc9ac9e927ff9ddcaadfbe9d61262c83c6f02fd63cf64c5745c01b920",
+      "frames": 120
+     },
+     "i": 2524,
+     "match": true,
+     "seed": 47002
+    },
+    {
+     "action": "k0",
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 8505619641515190126,
+      "digest_seq_sha256": "348abf7fa105ff12bdfd0f92a6051f38ed8cbe40f40e412de6060b3bb179271f",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 8505619641515190126,
+      "digest_seq_sha256": "348abf7fa105ff12bdfd0f92a6051f38ed8cbe40f40e412de6060b3bb179271f",
+      "frames": 120
+     },
+     "i": 6673,
+     "match": true,
+     "seed": 47001
+    },
+    {
+     "action": "k0",
+     "fork": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 7464988589330704301,
+      "digest_seq_sha256": "3bdc27a0072b18af26822fbcf40d2624bf1ec373a6a2f9cc05984baff3110a33",
+      "frames": 120
+     },
+     "fresh": {
+      "alive": true,
+      "death_frame": null,
+      "digest_end": 7464988589330704301,
+      "digest_seq_sha256": "3bdc27a0072b18af26822fbcf40d2624bf1ec373a6a2f9cc05984baff3110a33",
+      "frames": 120
+     },
+     "i": 4011,
+     "match": true,
+     "seed": 47001
+    }
+   ]
+  },
+  "single_thread_forks": true,
+  "states": 200,
+  "teacher_identity": {
+   "mismatched_states": [],
+   "outcomes_checked": 228,
+   "pass": true,
+   "states": 12
+  },
+  "threads": {
+   "47000": [
+    1,
+    1
+   ],
+   "47001": [
+    1,
+    1
+   ],
+   "47002": [
+    1,
+    1
+   ],
+   "47003": [
+    1,
+    1
+   ]
+  },
+  "valid": true
+ }
+}

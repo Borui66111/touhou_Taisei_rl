@@ -1,0 +1,19 @@
+{
+ "job_id": "m136-cp2-20261214",
+ "entry": "research/rsi/m136_new_rows.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M136 CP2 relaunch of matrix entry cp2-48700 only (lane B): in fan-out run 49215214174 that job failed in 'Install native build requirements' (apt: packages.microsoft.com InRelease 403 Forbidden) before any episode ran (0 decisions, no outputs). Same job_id, name, args and per-job hard stop 960,720 as spec m136-cp2-20261214.json (prereg T-20261128-435 / CP1 T-20261128-439); cp2-48500 / cp2-48600 run unchanged in run 49215214174.",
+ "matrix": [
+  {
+   "name": "cp2-48700",
+   "args": [
+    "m136-cp2",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "960720"
+   ]
+  }
+ ]
+}

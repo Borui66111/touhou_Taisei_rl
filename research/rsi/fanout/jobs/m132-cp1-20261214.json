@@ -1,0 +1,39 @@
+{
+ "job_id": "m132-cp1-20261214",
+ "entry": "research/rsi/m132_old_rows.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M132 CP1 (preregistration, lane A): per lineage, REF = M75-107 BOMB stack (M112 REF child: M75 index-107 + S30F v1 fork + M98 rule) vs ARM = M121 ARM (LATE-107-COMBO + M112 learned layer + tti_fork_comb in the S30F guard), on val S3 Easy 156000-156007, S2 Normal 156100-156107, S4 Easy 156200-156207 (20k); seed-major queue; per-job hard stop 961,000 (>= worst 960,720, 48 eps); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp1-48500",
+   "args": [
+    "m132-cp1",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "961000"
+   ]
+  },
+  {
+   "name": "cp1-48600",
+   "args": [
+    "m132-cp1",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "961000"
+   ]
+  },
+  {
+   "name": "cp1-48700",
+   "args": [
+    "m132-cp1",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "961000"
+   ]
+  }
+ ]
+}

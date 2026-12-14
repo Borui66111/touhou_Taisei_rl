@@ -1,0 +1,1450 @@
+{
+ "beta_unscaled": 30.0,
+ "checkpoint": "CP1",
+ "complete": true,
+ "cp1": {
+  "arm_pickups": 12248,
+  "bombs": {
+   "ctrl": 0,
+   "pick": 0
+  },
+  "clears": [
+   11,
+   12
+  ],
+  "clears_pass": true,
+  "ctrl_pickups": 12644,
+  "deaths": [
+   9,
+   3
+  ],
+  "deaths_pass": true,
+  "difficulty_ok": true,
+  "fatal_outward": {
+   "ctrl": 0,
+   "pick": 0
+  },
+  "pass": false,
+  "pickup_ratio": 0.9686807972160708,
+  "pickups_pass": false
+ },
+ "decisions_by_kind": {
+  "checks (rebuild + smoke)": 462288,
+  "train_": 1053696,
+  "val_": 293166
+ },
+ "decisions_cp1": 1809150,
+ "failed_jobs": [],
+ "hard_stop": 2200000,
+ "preregistration": "T-20261128-219",
+ "skipped_jobs": [],
+ "task": "M72",
+ "training": {
+  "m72_ctrl_of_48500": {
+   "decisions_per_s": [
+    231.76,
+    211.89,
+    242.4,
+    233.81,
+    232.51,
+    225.81
+   ],
+   "difficulty_reported": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "episodes_started": [
+    4,
+    2,
+    3,
+    3,
+    3,
+    3
+   ],
+   "mechanism_per_phase": [
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 49821,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 0,
+      "point": 3382,
+      "power": 605
+     },
+     "decisions": 50176,
+     "episodes": 3,
+     "lost": 1747,
+     "phase": 0,
+     "pickups": 3987,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 3987
+     },
+     "reward_sum_scaled": 551.7105735679398,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 24946,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 0,
+      "point": 1789,
+      "power": 293
+     },
+     "decisions": 25088,
+     "episodes": 1,
+     "lost": 807,
+     "phase": 1,
+     "pickups": 2082,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2082
+     },
+     "reward_sum_scaled": 281.61072443390384,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25017,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 2,
+      "point": 1895,
+      "power": 272
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 769,
+     "phase": 2,
+     "pickups": 2169,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2169
+     },
+     "reward_sum_scaled": 282.3867484144969,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25017,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 1,
+      "point": 1841,
+      "power": 277
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 730,
+     "phase": 3,
+     "pickups": 2119,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2119
+     },
+     "reward_sum_scaled": 285.8394341891291,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25088,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 0,
+      "point": 1775,
+      "power": 288
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 689,
+     "phase": 4,
+     "pickups": 2063,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2063
+     },
+     "reward_sum_scaled": 290.7376445002333,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 24946,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 1,
+      "point": 1853,
+      "power": 295
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 753,
+     "phase": 5,
+     "pickups": 2149,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2149
+     },
+     "reward_sum_scaled": 285.48773215036783,
+     "share_alive_above_poc": 0.0
+    }
+   ],
+   "model_phase5_sha256": "1dfdce66e373cc234f32d65e44212c445f8749d3e509782727555c449ecf6853",
+   "phases_done": 6,
+   "stage_ids": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "stages": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "m72_ctrl_of_48600": {
+   "decisions_per_s": [
+    232.94,
+    222.81,
+    237.35,
+    232.73,
+    232.94,
+    231.23
+   ],
+   "difficulty_reported": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "episodes_started": [
+    5,
+    3,
+    3,
+    2,
+    3,
+    3
+   ],
+   "mechanism_per_phase": [
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 50105,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 0,
+      "point": 3525,
+      "power": 533
+     },
+     "decisions": 50176,
+     "episodes": 4,
+     "lost": 1382,
+     "phase": 0,
+     "pickups": 4058,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 4058
+     },
+     "reward_sum_scaled": 571.2819755746747,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25088,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 0,
+      "point": 1681,
+      "power": 285
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 691,
+     "phase": 1,
+     "pickups": 1966,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 1966
+     },
+     "reward_sum_scaled": 296.19131334592606,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25088,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 2,
+      "point": 1785,
+      "power": 281
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 621,
+     "phase": 2,
+     "pickups": 2068,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2068
+     },
+     "reward_sum_scaled": 285.3349210982095,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25017,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 2,
+      "point": 1711,
+      "power": 254
+     },
+     "decisions": 25088,
+     "episodes": 1,
+     "lost": 723,
+     "phase": 3,
+     "pickups": 1967,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 1967
+     },
+     "reward_sum_scaled": 289.61452038024225,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25017,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 2,
+      "point": 1916,
+      "power": 274
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 646,
+     "phase": 4,
+     "pickups": 2192,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2192
+     },
+     "reward_sum_scaled": 283.5249416689193,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25088,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 1,
+      "point": 1960,
+      "power": 275
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 652,
+     "phase": 5,
+     "pickups": 2236,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2236
+     },
+     "reward_sum_scaled": 293.04413273879294,
+     "share_alive_above_poc": 0.0
+    }
+   ],
+   "model_phase5_sha256": "ab82043f1d5ec8b81da03d2290b569db99a991dc5f954fd2ae444144b9f1eef8",
+   "phases_done": 6,
+   "stage_ids": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "stages": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "m72_ctrl_of_48700": {
+   "decisions_per_s": [
+    232.08,
+    231.87,
+    232.08,
+    229.74,
+    232.73,
+    229.32
+   ],
+   "difficulty_reported": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "episodes_started": [
+    5,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "mechanism_per_phase": [
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 50105,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 3,
+      "point": 3637,
+      "power": 519
+     },
+     "decisions": 50176,
+     "episodes": 4,
+     "lost": 1462,
+     "phase": 0,
+     "pickups": 4159,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 4159
+     },
+     "reward_sum_scaled": 579.6046033628472,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 24946,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 2,
+      "point": 1620,
+      "power": 287
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 743,
+     "phase": 1,
+     "pickups": 1909,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 1909
+     },
+     "reward_sum_scaled": 283.07019059487374,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25017,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 0,
+      "point": 1819,
+      "power": 296
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 660,
+     "phase": 2,
+     "pickups": 2115,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2115
+     },
+     "reward_sum_scaled": 284.9757694586173,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25088,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 1,
+      "point": 2050,
+      "power": 245
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 641,
+     "phase": 3,
+     "pickups": 2296,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2296
+     },
+     "reward_sum_scaled": 296.28709447121616,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25017,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 0,
+      "point": 1562,
+      "power": 265
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 684,
+     "phase": 4,
+     "pickups": 1827,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 1827
+     },
+     "reward_sum_scaled": 286.20415222025616,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 24946,
+     "bonus_scaled_sum": 0.0,
+     "bonus_share_of_return": 0.0,
+     "collected_by_class": {
+      "other": 0,
+      "point": 1948,
+      "power": 277
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 738,
+     "phase": 5,
+     "pickups": 2225,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2225
+     },
+     "reward_sum_scaled": 282.2371767682222,
+     "share_alive_above_poc": 0.0
+    }
+   ],
+   "model_phase5_sha256": "6498ca67d7e911918ab3884e11e5b7b8a219b5be1346b49c9e0316d35676256b",
+   "phases_done": 6,
+   "stage_ids": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "stages": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "m72_pick_of_48500": {
+   "decisions_per_s": [
+    224.8,
+    231.44,
+    237.13,
+    234.03,
+    226.43,
+    224.4
+   ],
+   "difficulty_reported": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "episodes_started": [
+    4,
+    3,
+    3,
+    3,
+    3,
+    2
+   ],
+   "mechanism_per_phase": [
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 50034,
+     "bonus_scaled_sum": 1264.499999999968,
+     "bonus_share_of_return": 0.6885021983474191,
+     "collected_by_class": {
+      "other": 0,
+      "point": 3594,
+      "power": 621
+     },
+     "decisions": 50176,
+     "episodes": 3,
+     "lost": 1520,
+     "phase": 0,
+     "pickups": 4215,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 4215
+     },
+     "reward_sum_scaled": 1836.5954430284905,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25088,
+     "bonus_scaled_sum": 728.6999999999956,
+     "bonus_share_of_return": 0.7197979258622255,
+     "collected_by_class": {
+      "other": 1,
+      "point": 2169,
+      "power": 259
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 685,
+     "phase": 1,
+     "pickups": 2429,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2429
+     },
+     "reward_sum_scaled": 1012.3674628919035,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25088,
+     "bonus_scaled_sum": 651.5999999999983,
+     "bonus_share_of_return": 0.6904176525341283,
+     "collected_by_class": {
+      "other": 0,
+      "point": 1882,
+      "power": 290
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 625,
+     "phase": 2,
+     "pickups": 2172,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2172
+     },
+     "reward_sum_scaled": 943.776564241003,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25088,
+     "bonus_scaled_sum": 621.3000000000004,
+     "bonus_share_of_return": 0.6822996877608539,
+     "collected_by_class": {
+      "other": 0,
+      "point": 1814,
+      "power": 257
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 652,
+     "phase": 3,
+     "pickups": 2071,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2071
+     },
+     "reward_sum_scaled": 910.596928512396,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 24946,
+     "bonus_scaled_sum": 578.1000000000021,
+     "bonus_share_of_return": 0.67324503167392,
+     "collected_by_class": {
+      "other": 0,
+      "point": 1606,
+      "power": 321
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 828,
+     "phase": 4,
+     "pickups": 1927,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 1927
+     },
+     "reward_sum_scaled": 858.6769642586823,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 24875,
+     "bonus_scaled_sum": 561.6000000000046,
+     "bonus_share_of_return": 0.6802567696248709,
+     "collected_by_class": {
+      "other": 1,
+      "point": 1485,
+      "power": 386
+     },
+     "decisions": 25088,
+     "episodes": 1,
+     "lost": 934,
+     "phase": 5,
+     "pickups": 1872,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 1872
+     },
+     "reward_sum_scaled": 825.5706155040547,
+     "share_alive_above_poc": 0.0
+    }
+   ],
+   "model_phase5_sha256": "8f4936ae0f83a9ef4f1d62d02b5d5f101ad94b6486947c83a505cb5944edd1fa",
+   "phases_done": 6,
+   "stage_ids": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "stages": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "m72_pick_of_48600": {
+   "decisions_per_s": [
+    233.05,
+    229.74,
+    236.23,
+    236.46,
+    227.04,
+    234.25
+   ],
+   "difficulty_reported": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "episodes_started": [
+    5,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "mechanism_per_phase": [
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 50176,
+     "bonus_scaled_sum": 1367.6999999999646,
+     "bonus_share_of_return": 0.704244066685815,
+     "collected_by_class": {
+      "other": 1,
+      "point": 4054,
+      "power": 504
+     },
+     "decisions": 50176,
+     "episodes": 4,
+     "lost": 1338,
+     "phase": 0,
+     "pickups": 4559,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 4559
+     },
+     "reward_sum_scaled": 1942.0823897549963,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 24946,
+     "bonus_scaled_sum": 545.7000000000054,
+     "bonus_share_of_return": 0.6566465789759792,
+     "collected_by_class": {
+      "other": 0,
+      "point": 1521,
+      "power": 298
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 784,
+     "phase": 1,
+     "pickups": 1819,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 1819
+     },
+     "reward_sum_scaled": 831.0406502855893,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 24875,
+     "bonus_scaled_sum": 692.9999999999977,
+     "bonus_share_of_return": 0.718402104271787,
+     "collected_by_class": {
+      "other": 1,
+      "point": 1973,
+      "power": 336
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 915,
+     "phase": 2,
+     "pickups": 2310,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2310
+     },
+     "reward_sum_scaled": 964.6408270232752,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 24946,
+     "bonus_scaled_sum": 658.1999999999997,
+     "bonus_share_of_return": 0.704834708521217,
+     "collected_by_class": {
+      "other": 0,
+      "point": 1858,
+      "power": 336
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 752,
+     "phase": 3,
+     "pickups": 2194,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2194
+     },
+     "reward_sum_scaled": 933.8359647199277,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25088,
+     "bonus_scaled_sum": 632.7000000000003,
+     "bonus_share_of_return": 0.6874138966740119,
+     "collected_by_class": {
+      "other": 1,
+      "point": 1820,
+      "power": 288
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 668,
+     "phase": 4,
+     "pickups": 2109,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2109
+     },
+     "reward_sum_scaled": 920.4061818669368,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 24946,
+     "bonus_scaled_sum": 624.0000000000014,
+     "bonus_share_of_return": 0.6863649644881675,
+     "collected_by_class": {
+      "other": 1,
+      "point": 1759,
+      "power": 320
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 806,
+     "phase": 5,
+     "pickups": 2080,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2080
+     },
+     "reward_sum_scaled": 909.1373136525513,
+     "share_alive_above_poc": 0.0
+    }
+   ],
+   "model_phase5_sha256": "88881a24b6531207169eaa7313d3009a8f4670c9da864646b0cae5a8363c52fc",
+   "phases_done": 6,
+   "stage_ids": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "stages": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "m72_pick_of_48700": {
+   "decisions_per_s": [
+    230.38,
+    240.77,
+    232.3,
+    229.53,
+    236.68,
+    228.91
+   ],
+   "difficulty_reported": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "episodes_started": [
+    5,
+    3,
+    3,
+    3,
+    3,
+    3
+   ],
+   "mechanism_per_phase": [
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 50176,
+     "bonus_scaled_sum": 1324.1999999999612,
+     "bonus_share_of_return": 0.6968144568179395,
+     "collected_by_class": {
+      "other": 3,
+      "point": 3850,
+      "power": 561
+     },
+     "decisions": 50176,
+     "episodes": 4,
+     "lost": 1302,
+     "phase": 0,
+     "pickups": 4414,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 4414
+     },
+     "reward_sum_scaled": 1900.3624093091141,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25088,
+     "bonus_scaled_sum": 528.0000000000053,
+     "bonus_share_of_return": 0.6451043507821259,
+     "collected_by_class": {
+      "other": 0,
+      "point": 1526,
+      "power": 234
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 656,
+     "phase": 1,
+     "pickups": 1760,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 1760
+     },
+     "reward_sum_scaled": 818.4722353210872,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25017,
+     "bonus_scaled_sum": 721.7999999999942,
+     "bonus_share_of_return": 0.7173494333541214,
+     "collected_by_class": {
+      "other": 1,
+      "point": 2097,
+      "power": 308
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 683,
+     "phase": 2,
+     "pickups": 2406,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2406
+     },
+     "reward_sum_scaled": 1006.2041822840274,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25088,
+     "bonus_scaled_sum": 553.5000000000024,
+     "bonus_share_of_return": 0.656496392998978,
+     "collected_by_class": {
+      "other": 0,
+      "point": 1571,
+      "power": 274
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 642,
+     "phase": 3,
+     "pickups": 1845,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 1845
+     },
+     "reward_sum_scaled": 843.1120199633208,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 25017,
+     "bonus_scaled_sum": 606.5999999999996,
+     "bonus_share_of_return": 0.6815624246638277,
+     "collected_by_class": {
+      "other": 0,
+      "point": 1725,
+      "power": 297
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 755,
+     "phase": 4,
+     "pickups": 2022,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2022
+     },
+     "reward_sum_scaled": 890.0138535354229,
+     "share_alive_above_poc": 0.0
+    },
+    {
+     "alive_above_poc": 0,
+     "alive_decisions": 24875,
+     "bonus_scaled_sum": 712.7999999999943,
+     "bonus_share_of_return": 0.7263100330271506,
+     "collected_by_class": {
+      "other": 1,
+      "point": 2036,
+      "power": 339
+     },
+     "decisions": 25088,
+     "episodes": 2,
+     "lost": 862,
+     "phase": 5,
+     "pickups": 2376,
+     "pickups_by_y_band": {
+      "above_poc": 0,
+      "below_poc": 2376
+     },
+     "reward_sum_scaled": 981.3990824677878,
+     "share_alive_above_poc": 0.0
+    }
+   ],
+   "model_phase5_sha256": "58a80fa61bbbab265c4d8a456486490434edccc5c6445195fcb87c5819603d9d",
+   "phases_done": 6,
+   "stage_ids": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ],
+    [
+     1
+    ]
+   ],
+   "stages": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ },
+ "val": {
+  "m72_ctrl_of_48500": {
+   "s1": {
+    "bombs": 0,
+    "clears": 4,
+    "deaths": 0,
+    "difficulty_ok": true,
+    "fatal_outward": 0,
+    "lost": 1424,
+    "mean_S": 12072.0,
+    "other": 1,
+    "per_seed_S": [
+     12472,
+     11512,
+     12230,
+     12074
+    ],
+    "per_seed_pickups": [
+     920,
+     1175,
+     1071,
+     863
+    ],
+    "pickups": 4029,
+    "point": 3512,
+    "power": 516,
+    "y_band": {
+     "above_poc": 0,
+     "below_poc": 4029
+    }
+   }
+  },
+  "m72_ctrl_of_48600": {
+   "s1": {
+    "bombs": 0,
+    "clears": 4,
+    "deaths": 2,
+    "difficulty_ok": true,
+    "fatal_outward": 0,
+    "lost": 1490,
+    "mean_S": 12203.75,
+    "other": 2,
+    "per_seed_S": [
+     12122,
+     12354,
+     12119,
+     12220
+    ],
+    "per_seed_pickups": [
+     1085,
+     1149,
+     1127,
+     1026
+    ],
+    "pickups": 4387,
+    "point": 3837,
+    "power": 548,
+    "y_band": {
+     "above_poc": 0,
+     "below_poc": 4387
+    }
+   }
+  },
+  "m72_ctrl_of_48700": {
+   "s1": {
+    "bombs": 0,
+    "clears": 4,
+    "deaths": 1,
+    "difficulty_ok": true,
+    "fatal_outward": 0,
+    "lost": 1513,
+    "mean_S": 12232.0,
+    "other": 2,
+    "per_seed_S": [
+     12420,
+     12144,
+     12297,
+     12067
+    ],
+    "per_seed_pickups": [
+     1137,
+     975,
+     1009,
+     1107
+    ],
+    "pickups": 4228,
+    "point": 3709,
+    "power": 517,
+    "y_band": {
+     "above_poc": 0,
+     "below_poc": 4228
+    }
+   }
+  },
+  "m72_pick_of_48500": {
+   "s1": {
+    "bombs": 0,
+    "clears": 3,
+    "deaths": 5,
+    "difficulty_ok": true,
+    "fatal_outward": 0,
+    "lost": 1681,
+    "mean_S": 12249.75,
+    "other": 1,
+    "per_seed_S": [
+     13020,
+     11930,
+     12270,
+     11779
+    ],
+    "per_seed_pickups": [
+     956,
+     1113,
+     1100,
+     953
+    ],
+    "pickups": 4122,
+    "point": 3509,
+    "power": 612,
+    "y_band": {
+     "above_poc": 0,
+     "below_poc": 4122
+    }
+   }
+  },
+  "m72_pick_of_48600": {
+   "s1": {
+    "bombs": 0,
+    "clears": 4,
+    "deaths": 2,
+    "difficulty_ok": true,
+    "fatal_outward": 0,
+    "lost": 1702,
+    "mean_S": 12123.25,
+    "other": 2,
+    "per_seed_S": [
+     11995,
+     12369,
+     12302,
+     11827
+    ],
+    "per_seed_pickups": [
+     1048,
+     994,
+     915,
+     1028
+    ],
+    "pickups": 3985,
+    "point": 3432,
+    "power": 551,
+    "y_band": {
+     "above_poc": 0,
+     "below_poc": 3985
+    }
+   }
+  },
+  "m72_pick_of_48700": {
+   "s1": {
+    "bombs": 0,
+    "clears": 4,
+    "deaths": 2,
+    "difficulty_ok": true,
+    "fatal_outward": 0,
+    "lost": 1594,
+    "mean_S": 12201.0,
+    "other": 1,
+    "per_seed_S": [
+     12436,
+     11832,
+     12476,
+     12060
+    ],
+    "per_seed_pickups": [
+     982,
+     1083,
+     1018,
+     1058
+    ],
+    "pickups": 4141,
+    "point": 3553,
+    "power": 587,
+    "y_band": {
+     "above_poc": 0,
+     "below_poc": 4141
+    }
+   }
+  }
+ },
+ "val_seeds": [
+  96400,
+  96401,
+  96402,
+  96403
+ ]
+}

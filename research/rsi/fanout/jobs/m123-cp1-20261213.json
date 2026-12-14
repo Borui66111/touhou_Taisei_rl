@@ -1,0 +1,39 @@
+{
+ "job_id": "m123-cp1-20261213",
+ "entry": "research/rsi/m123_comb_frontier.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M123 CP1 (preregistration T-20261128-406, lane A): per lineage, B89-COMBO REF (S30F v1 fork + M98 rule + M112 learned layer) vs ARM = tti_fork_comb (fork2 fd2_m0 + tele_r6) in the S30F guard, on val S1 Lunatic 152000-152007, S4 Normal 152100-152107, S3 Hard 152200-152207 (20k); seed-major queue; per-job hard stop 961,000 (>= worst 960,720, 48 eps); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp1-48500",
+   "args": [
+    "m123-cp1",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "961000"
+   ]
+  },
+  {
+   "name": "cp1-48600",
+   "args": [
+    "m123-cp1",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "961000"
+   ]
+  },
+  {
+   "name": "cp1-48700",
+   "args": [
+    "m123-cp1",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "961000"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,188 @@
+{
+ "all_pass": true,
+ "decisions": {
+  "cap_brief_g_prep": 50000,
+  "total": 30908
+ },
+ "eval_identity": {
+  "48500": {
+   "alive": 5540,
+   "frames": 5740,
+   "report_identical": true,
+   "steps_identical_after_e22a_compaction": true,
+   "trace_identical": true
+  },
+  "48600": {
+   "alive": 7644,
+   "frames": 7844,
+   "report_identical": true,
+   "steps_identical_after_e22a_compaction": true,
+   "trace_identical": true
+  },
+  "48700": {
+   "alive": 6124,
+   "frames": 6324,
+   "report_identical": true,
+   "steps_identical_after_e22a_compaction": true,
+   "trace_identical": true
+  }
+ },
+ "it0_prefix": {
+  "48500": {
+   "compared": 3000,
+   "first_difference": null,
+   "identical": true,
+   "keys": [
+    "alive",
+    "digest_after",
+    "ep",
+    "invulnerable",
+    "k",
+    "move",
+    "post_alive",
+    "post_deaths",
+    "pre_deaths",
+    "teacher"
+   ]
+  },
+  "48600": {
+   "compared": 3000,
+   "first_difference": null,
+   "identical": true,
+   "keys": [
+    "alive",
+    "digest_after",
+    "ep",
+    "invulnerable",
+    "k",
+    "move",
+    "post_alive",
+    "post_deaths",
+    "pre_deaths",
+    "teacher"
+   ]
+  },
+  "48700": {
+   "compared": 3000,
+   "first_difference": null,
+   "identical": true,
+   "keys": [
+    "alive",
+    "digest_after",
+    "ep",
+    "invulnerable",
+    "k",
+    "move",
+    "post_alive",
+    "post_deaths",
+    "pre_deaths",
+    "teacher"
+   ]
+  }
+ },
+ "jobs": {
+  "eval_48500": {
+   "rc": 0,
+   "wall_s": 39.4
+  },
+  "eval_48600": {
+   "rc": 0,
+   "wall_s": 52.2
+  },
+  "eval_48700": {
+   "rc": 0,
+   "wall_s": 42.4
+  },
+  "it0prefix_48500": {
+   "rc": 0,
+   "wall_s": 12.4
+  },
+  "it0prefix_48600": {
+   "rc": 0,
+   "wall_s": 14.2
+  },
+  "it0prefix_48700": {
+   "rc": 0,
+   "wall_s": 12.3
+  },
+  "smoke": {
+   "rc": 0,
+   "wall_s": 8.7
+  }
+ },
+ "pure": {
+  "rc": 0,
+  "result": {
+   "48500": {
+    "checkpoint_input_dim": 612,
+    "checkpoint_round_trip_identical": true,
+    "fit_nonzero_new_features_w_new_moves": true,
+    "fit_zero_new_features_parent_params_bit_identical": true,
+    "fit_zero_new_features_w_new_stays_zero": true,
+    "mapped_new_index": 0,
+    "outputs_equal_546_vs_wrapped": true,
+    "pass": true,
+    "wrapped_param_order_first3": [
+     "base.0.w_new",
+     "base.0.old.weight",
+     "base.0.old.bias"
+    ]
+   },
+   "48600": {
+    "checkpoint_input_dim": 612,
+    "checkpoint_round_trip_identical": true,
+    "fit_nonzero_new_features_w_new_moves": true,
+    "fit_zero_new_features_parent_params_bit_identical": true,
+    "fit_zero_new_features_w_new_stays_zero": true,
+    "mapped_new_index": 0,
+    "outputs_equal_546_vs_wrapped": true,
+    "pass": true,
+    "wrapped_param_order_first3": [
+     "base.0.w_new",
+     "base.0.old.weight",
+     "base.0.old.bias"
+    ]
+   },
+   "48700": {
+    "checkpoint_input_dim": 612,
+    "checkpoint_round_trip_identical": true,
+    "fit_nonzero_new_features_w_new_moves": true,
+    "fit_zero_new_features_parent_params_bit_identical": true,
+    "fit_zero_new_features_w_new_stays_zero": true,
+    "mapped_new_index": 0,
+    "outputs_equal_546_vs_wrapped": true,
+    "pass": true,
+    "wrapped_param_order_first3": [
+     "base.0.w_new",
+     "base.0.old.weight",
+     "base.0.old.bias"
+    ]
+   }
+  },
+  "wall_s": 3.3
+ },
+ "smoke": {
+  "checkpoint_input_dim": 612,
+  "iterations": 2,
+  "note": "engineering smoke on E8 training seeds; not evidence",
+  "preact_variance_share_uniform": {
+   "n": 1000,
+   "var_new_over_old_plus_new": 0.000982553930953145,
+   "var_new_over_total": 0.0009812848875299096
+  },
+  "t3_config": {
+   "iterations": 2,
+   "observation": "tskill3_v1 (612 = TSKILL2 546 + 66, obs_tskill3, M34)",
+   "steps_per_iteration": 1000,
+   "tskill3_cache_misses": 0,
+   "tskill3_feature_calls": 2000,
+   "warm_start": "E7 parent wrapped by obs_tskill3.expand_input on load (zero-init new columns); parent Adam state mapped onto the old parameters, w_new without state (MappedAdam)"
+  },
+  "train_accuracy": [
+   0.8849999904632568,
+   0.9294999837875366
+  ],
+  "w_new_fro_norm": 0.5583906173706055
+ },
+ "task": "M44"
+}

@@ -1,0 +1,39 @@
+{
+ "job_id": "m126-cp1-20261214",
+ "entry": "research/rsi/m126_bomb_decouple.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M126 CP1 (preregistration T-20261128-415, lane B): per lineage, LATE-107-COMBO + combined fork (S30F on the comb TTI + M98 rule + M112 learned layer) ARM1 = M121 ARM exactly vs ARM2 = the M98 rule trigger fields from the fork2 guard evaluation (move from comb), on val S5 Easy 162000-162007 / S6 Easy 162100-162107 (30k) and S3 Normal 162200-162207 (20k); seed-major queue; per-job hard stop 1,281,000 (>= worst 1,280,720, 48 eps); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp1-48500",
+   "args": [
+    "m126-cp1",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1281000"
+   ]
+  },
+  {
+   "name": "cp1-48600",
+   "args": [
+    "m126-cp1",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1281000"
+   ]
+  },
+  {
+   "name": "cp1-48700",
+   "args": [
+    "m126-cp1",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1281000"
+   ]
+  }
+ ]
+}

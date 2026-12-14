@@ -1,0 +1,49 @@
+{
+ "budget": 30000,
+ "cap_configured": 20000,
+ "checks": {
+  "e22c_48500_unmasked": {
+   "committed_rows": 10000,
+   "committed_trace": "evidence/e22c_tskill3_dagger_20261201/e22c_t3_of_48500/42152.trace.jsonl.gz",
+   "compared_rows": 10000,
+   "first_mismatch": null,
+   "model": "e22c_tskill3_dagger_20261201/e22c_t3_of_48500/model.pt",
+   "model_sha256": "5705b1b61b13ff6523efa575e197559211a817f1e0fe32b810806b50c39e469b",
+   "new_rows": 10000,
+   "observer_moves_match": true,
+   "observer_rows": 10000,
+   "pass": true,
+   "path": "unmasked",
+   "report": {
+    "frames": 10000,
+    "max_frames": 20000,
+    "stopped_after_trace_rows": 10000
+   },
+   "row_mismatches": 0
+  },
+  "e23_48500_maskon": {
+   "committed_rows": 10000,
+   "committed_trace": "evidence/e23_tskill3_aux_20261201/e23_t3_48500/eval_42152.trace.jsonl.gz",
+   "compared_rows": 10000,
+   "first_mismatch": null,
+   "model": "e23_tskill3_aux_20261201/e23_t3_48500/model.pt",
+   "model_sha256": "1731414680b954ae19307774c8822613a737c0ad62ce89f24a0cf75d4becf871",
+   "new_rows": 10000,
+   "observer_moves_match": true,
+   "observer_rows": 10000,
+   "pass": true,
+   "path": "maskon",
+   "report": {
+    "frames": 10000,
+    "max_frames": 20000,
+    "stopped_after_trace_rows": 10000
+   },
+   "row_mismatches": 0
+  }
+ },
+ "decisions": 20000,
+ "pipeline_check_pass": true,
+ "seed": 42152,
+ "stop_after_trace_rows": 10000,
+ "within_budget": true
+}

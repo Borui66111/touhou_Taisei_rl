@@ -1,0 +1,58 @@
+{"iteration": 0, "beta": 0.0, "labeller": "v3-m3", "dataset": 3000, "rollout_completed_episodes": 0, "rollout_mean_alive_frames": null, "executed_teacher_agreement": 0.616, "executed_e2_agreement": 0.606, "next_seed": 50501, "iteration_label_stats": {"states": 3000, "label_change_rate_vs_e2": 0.11333333333333333, "v3m3_stay_share": 0.5826666666666667, "e2_stay_share": 0.5646666666666667}, "elapsed_s": 9.4}
+'
+E: resource>load_resource: Failed to locate sfx 'powerup'
+E: resource>load_resource_finish: Failed to load sfx 'powerup' from '<path unknown>'
+E: resource>load_resource: Failed to locate sfx 'powersurge_start'
+E: resource>load_resource_finish: Failed to load sfx 'powersurge_start' from '<path unknown>'
+E: resource>load_resource: Failed to locate sfx 'powersurge_end'
+E: resource>load_resource_finish: Failed to load sfx 'powersurge_end' from '<path unknown>'
+E: resource>load_resource: Failed to locate sfx 'item_generic'
+E: resource>load_resource_finish: Failed to load sfx 'item_generic' from '<path unknown>'
+E: resource>load_resource: Failed to locate sfx 'charge_generic'
+E: resource>load_resource_finish: Failed to load sfx 'charge_generic' from '<path unknown>'
+E: resource>load_resource: Failed to locate sfx 'charge_extra'
+E: resource>load_resource_finish: Failed to load sfx 'charge_extra' from '<path unknown>'
+E: resource>load_resource: Failed to locate sfx 'discharge'
+E: resource>load_resource_finish: Failed to load sfx 'discharge' from '<path unknown>'
+E: resource>load_resource: Failed to locate sfx 'spellend'
+E: resource>load_resource_finish: Failed to load sfx 'spellend' from '<path unknown>'
+E: resource>load_resource: Failed to locate sfx 'spellclear'
+E: resource>load_resource_finish: Failed to load sfx 'spellclear' from '<path unknown>'
+E: resource>load_resource: Failed to locate sfx 'timeout1'
+E: resource>load_resource_finish: Failed to load sfx 'timeout1' from '<path unknown>'
+E: resource>load_resource: Failed to locate sfx 'timeout2'
+E: resource>load_resource_finish: Failed to load sfx 'timeout2' from '<path unknown>'
+E: resource>load_resource: Failed to locate sfx 'bossdeath'
+E: resource>load_resource_finish: Failed to load sfx 'bossdeath' from '<path unknown>'
+E: resource>load_resource: Failed to locate sfx 'enemydeath'
+E: resource>load_resource_finish: Failed to load sfx 'enemydeath' from '<path unknown>'
+E: resource>load_resource: Failed to locate bgm 'gameover'
+E: resource>load_resource_finish: Failed to load bgm 'gameover' from '<path unknown>'
+E: resource>load_resource: Failed to locate bgm 'stage1'
+E: resource>load_resource_finish: Failed to load bgm 'stage1' from '<path unknown>'
+E: resource>load_resource: Failed to locate bgm 'stage1boss'
+E: resource>load_resource_finish: Failed to load bgm 'stage1boss' from '<path unknown>'
+E: resource>load_resource: Failed to locate sfx 'laser1'
+E: resource>load_resource_finish: Failed to load sfx 'laser1' from '<path unknown>'
+E: util/kvparser>parse_keyvalue_file_cb: VFS error: Node 'res/shader/viewport.pp' does not exist
+E: resource>load_resource_finish: Failed to load postprocessing pipeline 'viewport' from 'res/shader/viewport.pp'
+E: resource>load_resource: Failed to locate sfx 'boom'
+E: resource>load_resource_finish: Failed to load sfx 'boom' from '<path unknown>'
+E: resource>load_resource: Failed to locate sfx 'bomb_reimu_a'
+E: resource>load_resource_finish: Failed to load sfx 'bomb_reimu_a' from '<path unknown>'
+E: resource>load_resource: Failed to locate sfx 'bomb_marisa_b'
+E: resource>load_resource_finish: Failed to load sfx 'bomb_marisa_b' from '<path unknown>'
+stage_comain[1] W: resource>_res_get_prehashed: font 'big' was not preloaded
+stage_comain[1] W: video>video_update_mode_lists: No available fullscreen modes
+taskmgr:global/3   W: resource/texture_loader/basisu>texture_loader_basisu_sanitize_levels: hud: Mip level 3 dimensions are not multiples of 4 (200x150); number of levels reduced 11 -> 3
+taskmgr:global/3   W: resource/texture_loader/basisu>texture_loader_basisu_sanitize_levels: stage1/snowlayer: Mip level 7 dimensions are not multiples of 4 (6x8); number of levels reduced 11 -> 7
+taskmgr:global/0   W: resource/texture_loader/basisu>texture_loader_basisu_sanitize_levels: stage1/horizon: Mip level 2 dimensions are not multiples of 4 (910x364); number of levels reduced 12 -> 2
+taskmgr:global/1   E: rwops/rwops_zstd>rwzstd_reader_init_seektable: SDL_SeekIO() failed: Error seeking in datastream: Invalid argument
+taskmgr:global/1   E: rwops/rwops_zstd>rwzstd_open_reader: /root/.cache/taisei/textures/basisu-0d24b4ec7004bf27eb7f1fb94649fb4749ab2e4b97212f0219d4cfa6bab7842c-5242f/0_1_BC7_RGBA_0: Error getting frame content size from zstd stream
+taskmgr:global/1   E: pixmap/fileformats/internal>px_internal_load: Bad magic header
+taskmgr:global/1   E: resource/texture_loader/basisu_cache>texture_loader_basisu_load_cached: cache/textures/basisu-0d24b4ec7004bf27eb7f1fb94649fb4749ab2e4b97212f0219d4cfa6bab7842c-5242f/0_1_BC7_RGBA_0: Failed to deserialize cached pixmap
+W: resource>res_shutdown: model 'hud' still has 1 reference
+E: thread>thread_shutdown: Thread 'taskmgr:global/1' had non-zero refcount of 11
+E: thread>thread_shutdown: Thread 'taskmgr:global/3' had non-zero refcount of 39
+E: thread>thread_shutdown: Thread 'taskmgr:global/0' had non-zero refcount of 52
+E: thread>thread_shutdown: Thread 'taskmgr:global/2' had non-zero refcount of 116

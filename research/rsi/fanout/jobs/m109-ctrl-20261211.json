@@ -1,0 +1,5 @@
+{"job_id": "m109-ctrl-20261211", "entry": "research/rsi/m109_stage_exposure.py", "timeout_minutes": 180, "label_procs": 1,
+ "note": "M109 CP1 CONTROL side (preregistration in the ledger): per lineage, M106's committed CONTROL index-80 model (m106.committed_model gate: file == state == M106 runner manifest; read only) validated learned-only (forced NONE) on the M109 val seeds: S5 Easy 127800-127807 / S6 Easy 127850-127857 (30k), S3 Easy 127900-127907 / S1 Easy 127950-127953 (20k); per-job hard stop 450,000; CPU recorded",
+ "matrix": [{"name": "ctrl-48500", "args": ["m109-ctrl", "--parent", "48500"]},
+            {"name": "ctrl-48600", "args": ["m109-ctrl", "--parent", "48600"]},
+            {"name": "ctrl-48700", "args": ["m109-ctrl", "--parent", "48700"]}]}

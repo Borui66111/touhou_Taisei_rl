@@ -1,0 +1,5 @@
+{"job_id": "m111-cp1-20261212", "entry": "research/rsi/m111_late_exposure.py", "timeout_minutes": 330, "label_procs": 1,
+ "note": "M111 CP1 (preregistration in the ledger): per lineage, from M106 ARM-B's committed index-89 chain state (model + Adam; FIFO window 82-89 replayed digest-checked from ARM-B's committed steps logs with the committed Bomb-env steps), one chain 90-107 on M106's ARM-B stack (S30F rollouts + M98 rule Bombs, rule-Bomb skill labels, skill aux) with the stage schedule j mod 6: S3E, S5E, S1N, S3E, S6E, S3E (S5/S6 training cap 10k); ARM-B-89 (reference, frozen) and the index-98 model validated learned-only (skill head unforced): S5 Easy 128800-128807 / S6 Easy 128850-128857 (30k), S3 Easy 128900-128907 / S1 Easy 128950-128953 (20k); index-107 model saved for CP2 (dev only after an unambiguous CP1 pass); rollout blocks 128000-128199 / 128200-128399 / 128400-128599; per-job hard stop 1,500,000; CPU recorded",
+ "matrix": [{"name": "cp1-48500", "args": ["m111-cp1", "--parent", "48500"]},
+            {"name": "cp1-48600", "args": ["m111-cp1", "--parent", "48600"]},
+            {"name": "cp1-48700", "args": ["m111-cp1", "--parent", "48700"]}]}

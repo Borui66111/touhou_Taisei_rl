@@ -1,0 +1,38 @@
+{
+ "dev_or_sealed_seeds": "none (dev 42152 used only for the pipeline reproduction, not in this set)",
+ "difficulty": "easy",
+ "file": "run/labels/<seed>.jsonl.gz",
+ "game_seeds": [
+  47930,
+  47931,
+  47932,
+  47933
+ ],
+ "known_defects": [
+  "L pool has only 30 states on these seeds (E2 avoids lasers); n_L = 30 = whole pool",
+  "4 distinct trajectories with long shared prefixes (first divergence at decisions 1,049-1,112): effective sample small",
+  "holds are open-loop single actions (60 frames), not policy continuations"
+ ],
+ "max_frames": 4000,
+ "name": "m50_tskill3_v11_tti_truth",
+ "pairs": 3240,
+ "preregistration": [
+  "T-20261128-157",
+  "T-20261128-159"
+ ],
+ "purpose": "validation only (time-to-impact truth for TTI predictors); NOT training data, no action labels",
+ "selection": "pooled vulnerable decisions, random.Random(5050): L (collision-active laser segment <= 96 px) min(100,n), then O (>= 1 PFLAG_NOMOVE bullet <= 128 px) min(100,n), U min(50,n)",
+ "source_policy": "E2 teacher (risk_aware_teacher.risk_aware_action), deterministic, unmasked, skills NONE",
+ "stage": 3,
+ "states": 180,
+ "strata": {
+  "L": 30,
+  "O": 100,
+  "U": 50
+ },
+ "task": "M50",
+ "true_hit_pairs_within_60": 1206,
+ "true_hit_share": 0.3722,
+ "true_t_encoding": "first-hit frame 1..60; 0 = no hit within 60 frames",
+ "truth": "each of 18 actions held <= 60 frames by fork (nothreads shim, digests checked every replayed decision); hit = alive flag drop; hit-cause record per pair"
+}

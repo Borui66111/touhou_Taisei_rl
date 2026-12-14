@@ -1,0 +1,166 @@
+{
+ "all_pass": true,
+ "cp1_projection": {
+  "t76_12_episodes": 2008608,
+  "t76_per_episode": 167384,
+  "v3m3_12_episodes_worst": 240180
+ },
+ "decisions": 216166,
+ "fidelity": {
+  "indices": [
+   201,
+   303,
+   322,
+   454,
+   708,
+   709,
+   710,
+   711,
+   712,
+   713,
+   714,
+   715,
+   716,
+   966,
+   1887,
+   2294,
+   4433,
+   7101,
+   7261,
+   11456
+  ],
+  "matches": 20,
+  "n": 20,
+  "pass": true,
+  "vetoed_in_sample": 10
+ },
+ "known_hit_state": {
+  "a_tb": 0,
+  "a_v3m3": 16,
+  "expected_child_hit_step": 31,
+  "hit_decision": 4525,
+  "i": 4495,
+  "seed": 103000,
+  "source": "evidence/m74_gate_teacher_20261206/cp1/tb/s1_103000.trace.jsonl.gz"
+ },
+ "label_rule_unit": {
+  "equal_no_fork": true,
+  "hit_takes_3": true,
+  "no_hit_takes_b": true
+ },
+ "m74_fixture_check_tb": {
+  "gate1_false": 213,
+  "gate1_false_v3m3_recomputed_bit_identical": 213,
+  "gate1_false_variants_bit_identical_to_v3m3": 213,
+  "gate1_true": 667,
+  "gate1_true_label_differs_from_v3m3": {
+   "ta": 448,
+   "tb": 587
+  },
+  "gate1_true_label_equals_frozen_label": {
+   "ta": 667,
+   "tb": 667
+  },
+  "gate1_true_max_abs_error": {
+   "ta": 2.842170943040401e-14,
+   "tb": 5.684341886080802e-14
+  },
+  "gate1_true_within_1e-9_of_frozen": {
+   "ta": 667,
+   "tb": 667
+  },
+  "gate_obs_equals_gate_features": 880,
+  "pass": true,
+  "source": "evidence/m73_poc_teacher_20261206/checks",
+  "states": 880
+ },
+ "pins": {
+  "m61": true,
+  "m67": true,
+  "m70": true,
+  "m72": true,
+  "m73": true,
+  "m74": true,
+  "oracle_lookahead": true,
+  "pickup_meter": true
+ },
+ "pipeline_episode": {
+  "alive": 11392,
+  "alive_above_poc": 2037,
+  "cleared": true,
+  "deaths": 2,
+  "fork_log_rows": 2671,
+  "forks": 2671,
+  "frames": 11534,
+  "lookahead_frames": 155850,
+  "no_fork_when_equal": true,
+  "pickups": 1225,
+  "seed": 110500,
+  "teacher": "t76",
+  "vetoes": 113,
+  "wall_s": 186.2
+ },
+ "provenance": {
+  "library_sha256": "8fb874b9bebd1259a8f20d22192dc96c16736fcb905261332f0c33e1527e6161",
+  "m61_sha256": "2cadecdeec48659cdcd467a8d1674dc467f5f88e4ae43f1413ab17cbd1fc36f9",
+  "m67_sha256": "1929dd1bb1b339220831f76d77ac138180881a11af8ffb7e59803d911e0540f8",
+  "m70_sha256": "60a6a5c9d302561b0af896dc1d354a057fa72b030533ad9590c7b13964af6f79",
+  "m72_sha256": "cc93ed15a1773358b9dea6263ea69b1e742abbc7cd45fd7a296f6a83c16f1b78",
+  "m73_sha256": "11a93e02bfa6b9f493754949c0d2a801e178cf7127278e19f1b3b5dd343410c8",
+  "m74_sha256": "ab7034c314386fd633508b85e7a11a251b6c009535b9e854f9e24f43683b3bfb",
+  "m76_sha256": "b2e57690417a7db2cdf5e477709986a31c394f11b374a8d6596e8cb61312fff7",
+  "oracle_lookahead_sha256": "558d2791420e9a142030deb225fafcd25cbb16a812f91d1c08f97164b3abd73f",
+  "pickup_meter_sha256": "dfb37ae84a161aa71659dd1542ab6da8b10be9a9c8bbaf81b76cd8899d635b07",
+  "python": "3.13.18",
+  "risk_aware_teacher_sha256": "14caa1f70449b0d0ce0ef35346e64f0d9675459e28e654bee1b0274d7e678564",
+  "shim_sha256": "a8e7beeee1aff883f99cb1bd3da2444374b7a8172f47a4fcef1f74be976fc546",
+  "shim_source_sha256": "929e938abec36121131edec271b9d072a73e47a928660605d7df13e4851a1f80",
+  "torch": "2.9.1+cu128"
+ },
+ "seed_scan": {
+  "block": [
+   110000,
+   110999
+  ],
+  "evidence_overlaps": 0,
+  "files_scanned": 7065,
+  "first": [],
+  "free": true,
+  "in_lane_b": true,
+  "ledger_seed_key_hits": [],
+  "seed_integers_scanned": 30134,
+  "used_or_forbidden_overlaps": []
+ },
+ "static_ok": true,
+ "tb_bound": {
+  "gate_min_items": 1,
+  "w": 0.048
+ },
+ "veto_test": {
+  "a_3": 16,
+  "a_b": 0,
+  "child_hit_step_matches": true,
+  "frames": 4527,
+  "label": 16,
+  "outcome": {
+   "alive": false,
+   "death_frame": 31,
+   "digest_end": 5922940797120395373,
+   "digest_seq_sha256": "4bdb171a4c523195e6452f6854b2b92db9b603a4d8cbbc14c7f19eeed2a0c228",
+   "frames": 31,
+   "moves_sha256": "25596a6521a656026953217b3e33f23403c95a6f3c3806e5698a58159b66dd4a"
+  },
+  "parent_unchanged_after_fork": true,
+  "pass": true,
+  "state": {
+   "a_tb": 0,
+   "a_v3m3": 16,
+   "expected_child_hit_step": 31,
+   "hit_decision": 4525,
+   "i": 4495,
+   "seed": 103000,
+   "source": "evidence/m74_gate_teacher_20261206/cp1/tb/s1_103000.trace.jsonl.gz"
+  },
+  "veto_fired": true
+ }
+}

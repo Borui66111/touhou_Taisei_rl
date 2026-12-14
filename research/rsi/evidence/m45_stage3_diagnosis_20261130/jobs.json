@@ -1,0 +1,97 @@
+{
+  "jobs": [
+    {
+      "stage": "rollout",
+      "seed": 47900,
+      "rc": 0,
+      "wall_s": 8.9,
+      "decisions": 1500
+    },
+    {
+      "stage": "rollout",
+      "seed": 47901,
+      "rc": 0,
+      "wall_s": 9.1,
+      "decisions": 1500
+    },
+    {
+      "stage": "rollout",
+      "seed": 47902,
+      "rc": 0,
+      "wall_s": 9.0,
+      "decisions": 1500
+    },
+    {
+      "stage": "rollout",
+      "seed": 47903,
+      "rc": 0,
+      "wall_s": 8.7,
+      "decisions": 1500
+    },
+    {
+      "stage": "label",
+      "seed": 47900,
+      "rc": 0,
+      "wall_s": 60.4,
+      "cap": 107865,
+      "decisions": 30233,
+      "cap_hit": false,
+      "child_cpu_s": 54.41,
+      "digests_match_rollout": true,
+      "first_hit": 635,
+      "lookahead_frames": 29598,
+      "probed": 20,
+      "replayed_decisions": 635,
+      "threads_after_policy_load": 1,
+      "threads_at_start": 1
+    },
+    {
+      "stage": "label",
+      "seed": 47901,
+      "rc": 0,
+      "wall_s": 61.2,
+      "cap": 77632,
+      "decisions": 30143,
+      "cap_hit": false,
+      "child_cpu_s": 54.95,
+      "digests_match_rollout": true,
+      "first_hit": 635,
+      "lookahead_frames": 29508,
+      "probed": 20,
+      "replayed_decisions": 635,
+      "threads_after_policy_load": 1,
+      "threads_at_start": 1
+    }
+  ],
+  "fidelity": [
+    {
+      "i": 615,
+      "continuation": "teacher",
+      "action": 0,
+      "rc": 0,
+      "agree": true
+    },
+    {
+      "i": 634,
+      "continuation": "teacher",
+      "action": 0,
+      "rc": 0,
+      "agree": true
+    },
+    {
+      "i": 634,
+      "continuation": "k0",
+      "action": 0,
+      "rc": 0,
+      "agree": true
+    },
+    {
+      "i": 634,
+      "continuation": "student",
+      "action": 0,
+      "rc": 0,
+      "agree": true
+    }
+  ],
+  "spent": 70519
+}

@@ -1,0 +1,18 @@
+{
+  "release": "demo-hn107-20261212",
+  "model_family": "SkillActorCritic (policy_type 'skill')",
+  "observation": "TSKILL3, input_dim 612 (TSKILL2's 546 + 66 time-to-impact/wall/item features)",
+  "hidden": "width 128 (first layer stored as base.0.old [546 cols] + base.0.w_new [new cols])",
+  "heads": {"movement": 18, "skill": 3, "skill_names": ["None", "Bomb", "Special"]},
+  "skill_action_mask_version": "taisei_skill_mask_v2_respawn",
+  "frames_per_action": 1,
+  "inference": "deterministic argmax on both heads; wall mask on; skill head unforced but stock-masked; no shield, no Bomb rule (learned-only)",
+  "primary": "hn107_lineage48600.pt",
+  "source_commit": "44fe26d (research/rsi-automation-v1)",
+  "source_paths": {
+    "48500": "research/rsi/fanout/results/m110-cp1-20261212/cp1-48500/m110_hn_of_48500/cp2_model_phase107.pt",
+    "48600": "research/rsi/fanout/results/m110-cp1-20261212/cp1-48600/m110_hn_of_48600/cp2_model_phase107.pt",
+    "48700": "research/rsi/fanout/results/m110-cp1-20261212/cp1-48700/m110_hn_of_48700/cp2_model_phase107.pt"
+  },
+  "evidence": "research/rsi/evidence/m110_hn_bomb_20261212/README.md (ledger T-20261128-371/372; audit run 22 PASS)"
+}

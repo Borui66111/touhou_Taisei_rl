@@ -1,0 +1,317 @@
+{
+ "block": [
+  137200,
+  137399
+ ],
+ "chains": {
+  "cont": {
+   "checkpoint": "cp2_model_phase107.pt",
+   "complete": true,
+   "last_completed_index": 107
+  },
+  "hn": {
+   "checkpoint": "cp2_model_phase107.pt",
+   "complete": true,
+   "last_completed_index": 107
+  }
+ },
+ "cpu": {
+  "math_env": {
+   "ATEN_CPU_CAPABILITY": "default",
+   "MKL_CBWR": "COMPAT",
+   "ONEDNN_MAX_CPU_ISA": "SSE41"
+  },
+  "model_name": "Intel(R) Xeon(R) 6975P-C",
+  "vendor": "Intel"
+ },
+ "decisions": 1736196,
+ "finished_utc": "2026-12-11T22:52:27Z",
+ "parent": {
+  "m106_state": {
+   "model_sha256": "49891ff2a5fede53699e4c7460ffffd5b6ef0eb2b917c29a266a03ae5b9f148a",
+   "next_episode_index": 54,
+   "phase": 89
+  },
+  "model": "research/rsi/fanout/results/m106-cp1-20261211/cp1-48600/m106_bomb_of_48600/cp2_model_phase89.pt",
+  "sha256": "49891ff2a5fede53699e4c7460ffffd5b6ef0eb2b917c29a266a03ae5b9f148a"
+ },
+ "parent_lineage": 48600,
+ "pins": {
+  "m106": "2e6ad936b57a602e35009a0909b329dcf4099f0a8b20a2f007bde04bdf6d785c",
+  "m109": "c3e08e47cffcb288d099d44f98c8f1243ac4b7ad3fb4a40a30d88ea4d913f13d",
+  "m111": "f180d4f7628447a1c9b187f8cff41998c510de62832a77a344156932ad8cfa98"
+ },
+ "prereg": "T-20261128-360",
+ "schedule": {
+  "cont": {
+   "100": [
+    3,
+    1
+   ],
+   "101": [
+    1,
+    2
+   ],
+   "102": [
+    3,
+    1
+   ],
+   "103": [
+    1,
+    2
+   ],
+   "104": [
+    3,
+    1
+   ],
+   "105": [
+    1,
+    2
+   ],
+   "106": [
+    3,
+    1
+   ],
+   "107": [
+    1,
+    2
+   ],
+   "90": [
+    3,
+    1
+   ],
+   "91": [
+    1,
+    2
+   ],
+   "92": [
+    3,
+    1
+   ],
+   "93": [
+    1,
+    2
+   ],
+   "94": [
+    3,
+    1
+   ],
+   "95": [
+    1,
+    2
+   ],
+   "96": [
+    3,
+    1
+   ],
+   "97": [
+    1,
+    2
+   ],
+   "98": [
+    3,
+    1
+   ],
+   "99": [
+    1,
+    2
+   ]
+  },
+  "hn": {
+   "100": [
+    3,
+    1
+   ],
+   "101": [
+    1,
+    3
+   ],
+   "102": [
+    3,
+    1
+   ],
+   "103": [
+    3,
+    2
+   ],
+   "104": [
+    3,
+    1
+   ],
+   "105": [
+    1,
+    3
+   ],
+   "106": [
+    3,
+    1
+   ],
+   "107": [
+    3,
+    2
+   ],
+   "90": [
+    3,
+    1
+   ],
+   "91": [
+    3,
+    2
+   ],
+   "92": [
+    3,
+    1
+   ],
+   "93": [
+    1,
+    3
+   ],
+   "94": [
+    3,
+    1
+   ],
+   "95": [
+    3,
+    2
+   ],
+   "96": [
+    3,
+    1
+   ],
+   "97": [
+    1,
+    3
+   ],
+   "98": [
+    3,
+    1
+   ],
+   "99": [
+    3,
+    2
+   ]
+  }
+ },
+ "starts_utc": "2026-12-11T20:49:56Z",
+ "task": "M110",
+ "wall_s": 7351.3,
+ "window": {
+  "indices": [
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89
+  ],
+  "ok": true,
+  "summaries": {
+   "82": {
+    "bomb_steps": 2,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "c02c0633ef8e1cfbb7a7ed77255b64887628f75371b272617d4623543892cf0d",
+    "labels_npz_sha256": "709bf0c58f5ddda526ae2990f3bc26a8bc61b79f9e68dc3eb5300e8706118cf5",
+    "labels_sha256": "bd59d123849ccdbe7325e6cc0f719f5b7b9ac103497346033efa812a3ad9c072",
+    "masks_sha256": "a06783a59a15d3f6dca01d6baacf8d1fbfe71063fa13418cf57d092449f5f6f1",
+    "skill_label1": 2,
+    "skill_npz_sha256": "aaeed4df9167952482ae45ad72e0cb76d886240b9a9efebce30c9b5db33b4117",
+    "states": 25088,
+    "steps_log_sha256": "4a393b7e5027d899fe635dec4e59c3f7e2dc50a763fd949fee2aa3c403971dfc"
+   },
+   "83": {
+    "bomb_steps": 0,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "ef1c0553eb54f25c78a0ac8ce5ef3a68f30b83a6a2c70a0b184a3705ecf082c2",
+    "labels_npz_sha256": "75ace75efd43504bf7f8d963fd023f7b7c2f1b6b0603d2711b9f99ebaf69cbca",
+    "labels_sha256": "bd54460fec7ea13398b34f126f9a19be4fea0dd16485b47c904f007f96e451d0",
+    "masks_sha256": "913de35716dec434593bd03b47f6e67c7a212996ab4338f47b021e2efe57553d",
+    "skill_label1": 0,
+    "skill_npz_sha256": "edee4992302507cf737219d8b663330b9bd4478f2834fbba753a073b0c797d3d",
+    "states": 25088,
+    "steps_log_sha256": "5f547ae7c0b002c6a79c4de783c3b80ce1df944849cf4ce202ceacd4d880db52"
+   },
+   "84": {
+    "bomb_steps": 2,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "4c5d2efdb57e55783e97add2fc52697bace32b379039cf4084b7370187259df2",
+    "labels_npz_sha256": "e1350cd9452819537cc727e59bd72d46940383958c26e936a7e47742d32823c2",
+    "labels_sha256": "eb77806e649d70e7cbc30acb5294e5942d0b0b53ce5f33f6f56948d085e5c286",
+    "masks_sha256": "564d3624bde2e263271f0e6d3d14a152868ff27ca0cecfbfd92071d32870a054",
+    "skill_label1": 2,
+    "skill_npz_sha256": "8c2453af755f1f828fd21fe2237fea39d5c7857e8917f439efe05c3c91508521",
+    "states": 25088,
+    "steps_log_sha256": "a7924ee4d1e878efc49592dc7ecbfbc6be7d2ff1bc9fc6663fd1186abe381c6a"
+   },
+   "85": {
+    "bomb_steps": 0,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "f88268927a1f9ffdfaed8bce21b9662a48bb4c6186a18f2015f4de49f2b9777d",
+    "labels_npz_sha256": "b9c0923e8a8a59be4042890d3007a68891f00e14572d8cd6a3aaaf3e7e354c0e",
+    "labels_sha256": "7e9f86e60490d8f2f217cc01f286a339116355e2d277accde494da03ef34e432",
+    "masks_sha256": "8c8b1dc26706eb0796895a9105ae805faf8914dff6b8783b76c6e725283bd619",
+    "skill_label1": 0,
+    "skill_npz_sha256": "bde3b3736a721530f86bdf7fd0b8232f9a9f4002e680d699d7510672890fafcb",
+    "states": 25088,
+    "steps_log_sha256": "3cddddd0f78fc1e6c3be7c775980ad7ec9cd4dc00691b751fca79d47530e5b9b"
+   },
+   "86": {
+    "bomb_steps": 4,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "ed29481dead938eca658770afbd149b77b2aa1b1f91a7d31f442c331658e6442",
+    "labels_npz_sha256": "ae81c2e90d9ad6d56767041219c9681f0edfdd236b2f85f9778cbaa7f2e3077d",
+    "labels_sha256": "f9eb83eb8c42e1d1ea2f819ee02d93d17712536dd79f895fab870739caf256a0",
+    "masks_sha256": "3fc19c27dad6e8f7424100dbfa7c5d8e1fe3f94149cfd2149468ec3ec9992a66",
+    "skill_label1": 4,
+    "skill_npz_sha256": "c0fe1cb8600b2b9e8ae34078b833c337ed6779bbb100108072fae96fd6da1966",
+    "states": 25088,
+    "steps_log_sha256": "54022a05e74d5d3cf4623719aee72eadc5d7e56de6a27bf11e66148547268b49"
+   },
+   "87": {
+    "bomb_steps": 0,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "a8f86abdf647105d0618fece3eed98d8e89e5ad87d204013bb2e5920f17a4861",
+    "labels_npz_sha256": "c691e8b24e658bc8c7cd42be9d81d608177de93e0ab7120f0c0631eb86f6ca32",
+    "labels_sha256": "2c1f057c844e312e2ae5191648b6df9c5ffbd45c5322eec7c0c83290f7174254",
+    "masks_sha256": "c08bc601ee49da0e983a4e5e07f1527e240408543868a14d57f2c00ad94d9dde",
+    "skill_label1": 0,
+    "skill_npz_sha256": "42d9816d7f63adf6b80af2fa4c71c8501acc59dacb53a8f85d171f1a6b1eb65e",
+    "states": 25088,
+    "steps_log_sha256": "2ce4e29ccf356ebbed71c4e30fec857c0f355f540a8a57ca6ccc7bb72fd82603"
+   },
+   "88": {
+    "bomb_steps": 0,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "36db7ba1a302f8409c94d15be26330607132f651d18ffa0650a39703ebb15e59",
+    "labels_npz_sha256": "9b50571a82939771693356e7ee1e52396b82feeddd0c5c2c983ae467f07241e7",
+    "labels_sha256": "7297421356be6d13e38fdd7e4e3c499253e1f319125e2e1ba909dab3ffb56b45",
+    "masks_sha256": "27f07f3a88439c257b2aff447edc846377dc1cff28b998265d670b12772f0fc3",
+    "skill_label1": 0,
+    "skill_npz_sha256": "f6fda32f7ed949509cedc13419d2e87764a590c34093ff04fdd1597458e32468",
+    "states": 25088,
+    "steps_log_sha256": "aa57c6f688968b6a292abe30f8d832942b7435665bc554b03d63d12ea10f603d"
+   },
+   "89": {
+    "bomb_steps": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "7c49aa033931ffe76acbf529adf2fef9b11468a494d4f344adea2fde744750c0",
+    "labels_npz_sha256": "df21720ad283d65a15b7ed06ef4a61689675467de50714df61b9a2e7b768ad16",
+    "labels_sha256": "62e7298d39bb7f20f2b8191c32cccd5ba49b4bc80c47c58ecbb4b4d3a0b1539a",
+    "masks_sha256": "434a342a0aac8e35c78a1d27f1aefdc50af0ff485ddaa7afa3e5d7c9d7a880e6",
+    "skill_label1": 1,
+    "skill_npz_sha256": "cfb7024973bb41dc083cf19bdf1e2bf48d877582c137cc6d84c70bff4394a4c6",
+    "states": 25088,
+    "steps_log_sha256": "04bebc6a2ce2401a78ab9e31721d2eed389020de6fa43e567554e8df01765adf"
+   }
+  }
+ }
+}

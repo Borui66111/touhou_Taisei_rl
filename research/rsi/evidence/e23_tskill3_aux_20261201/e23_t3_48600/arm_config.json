@@ -1,0 +1,16 @@
+{
+ "arm": "T3-V3M3-AUX",
+ "base": "e17_ppo_aux_oracle.cmd_train arm TEACHER",
+ "labeller": "v3-m3: first argmax of risk_aware_scores_geom(obs, m36.raw_enemy_bullets(env, obs), margin=3)",
+ "observation": "tskill3_v1 (612 = TSKILL2 546 + 66, obs_tskill3, M34)",
+ "reward_score_fn": "risk_aware_teacher.risk_aware_scores (E2, unchanged)",
+ "train_call": {
+  "entropy_coef": 0.01,
+  "grad_telemetry": true,
+  "seed": 48600,
+  "total_steps": 120832
+ },
+ "tskill3_cache_misses": 0,
+ "tskill3_feature_calls": 241681,
+ "warm_start": "E8 child wrapped by obs_tskill3.expand_input (zero-init new columns)"
+}

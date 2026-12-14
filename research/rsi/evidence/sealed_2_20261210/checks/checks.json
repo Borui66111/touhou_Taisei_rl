@@ -1,0 +1,112 @@
+{
+ "agent_42152_hard": {
+  "alive": 3270,
+  "cleared": false,
+  "death_decisions_identical": true,
+  "deaths": 3,
+  "difficulty": 3,
+  "difficulty_values": [
+   3
+  ],
+  "frames": 3470,
+  "m56obs": {
+   "first_difference": null,
+   "identical": true,
+   "ref_rows": 3470,
+   "rows": 3470
+  },
+  "overrides_identical": true,
+  "pass": true,
+  "rc": 0,
+  "report_identical": true,
+  "seed": 42152,
+  "shield": {
+   "first_difference": null,
+   "identical": true,
+   "ref_rows": 3470,
+   "rows": 3470
+  },
+  "trace": {
+   "first_difference": null,
+   "identical": true,
+   "ref_rows": 3470,
+   "rows": 3470
+  },
+  "wall_s": 22.0,
+  "won": false
+ },
+ "agent_model_sha256": "57a8e07ca2e37e7c1334eaa1d69f10e281cd64ce0a79b3e94ce0a5f44e507030",
+ "all_pass": true,
+ "check_seed_scan": {
+  "evidence_hits": [],
+  "files_scanned": 16041,
+  "free": true,
+  "in_lane_a": true,
+  "ledger_hits": [],
+  "seed": 133900,
+  "seed_integers_scanned": 42173,
+  "used_overlaps": []
+ },
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "decisions": {
+  "agent_42152_hard": 3470,
+  "teacher_133900_hard": 5172,
+  "teacher_42152_easy": 12487,
+  "total": 21129
+ },
+ "library_sha256": "2947225ee3108e14d8bd915646c5f4e15c0c4e5ccdcab25a7f120a4480efb223",
+ "pins": {
+  "m56_normal_gate.py": "7cfff7599295c0401f3e1ee7f5d279164fccb5264a2791b13fd028a74698f00b",
+  "m81_tti_shield.py": "ac5913c9b63656b18f6237b7eb5bbc184b5e2224f9942ed30586583d14450ea0",
+  "tti_shield.py": "1ceaa6d46690fd9d2448f484c836268509b892a1388c30b9eafadb419f055ccd"
+ },
+ "task": "SEALED-2",
+ "teacher_133900_hard": {
+  "alive": 4972,
+  "cleared": false,
+  "deaths": 3,
+  "difficulty": 3,
+  "difficulty_values": [
+   3
+  ],
+  "frames": 5172,
+  "pass": true,
+  "rc": 0,
+  "seed": 133900,
+  "wall_s": 13.7,
+  "won": false
+ },
+ "teacher_42152_easy": {
+  "alive": 12487,
+  "cleared": true,
+  "deaths": 0,
+  "difficulty": 1,
+  "difficulty_values": [
+   1
+  ],
+  "frames": 12487,
+  "lasercount": {
+   "first_difference": null,
+   "identical": true,
+   "ref_rows": 12488,
+   "rows": 12488
+  },
+  "pass": true,
+  "rc": 0,
+  "report": {
+   "first_difference": null,
+   "identical": true,
+   "ref_rows": 1,
+   "rows": 1
+  },
+  "seed": 42152,
+  "trace": {
+   "first_difference": null,
+   "identical": true,
+   "ref_rows": 12487,
+   "rows": 12487
+  },
+  "wall_s": 29.8,
+  "won": true
+ }
+}

@@ -1,0 +1,4 @@
+{"job_id": "m75-cp3d-20261210", "entry": "research/rsi/m75_fanout.py", "timeout_minutes": 330,
+ "note": "M75 CP3 dev eval (primary, fixed by prereg T-20261128-234) of the committed index-107 models of 48500 and 48600 (lane A run 3); Stage 3 Easy 10k + Stage 1 Normal 20k + Stage 1 Easy 20k on dev 42152-42167; the dev child refuses any model that is not a committed cp3_state_phase107 model. 48700's dev eval follows in its own spec once its training is collected.",
+ "matrix": [{"name": "dev-48500", "args": ["m75-eval", "--parent", "48500", "--what", "dev"]},
+            {"name": "dev-48600", "args": ["m75-eval", "--parent", "48600", "--what", "dev"]}]}

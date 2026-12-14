@@ -1,0 +1,6737 @@
+{
+ "candidates": {
+  "e25_t3_48500": {
+   "arm_config": {
+    "arm": "T3-V3M3-AUX continued (PG terms on)",
+    "buffer_rebuild": {
+     "decisions_replayed": 140832,
+     "digest_mismatches": 0,
+     "episodes": 17,
+     "features_dim": 612,
+     "features_sha256": "2a09bea4196fe92f057ea3a7b9f4435d81e9ba3d888a7372539ef91d267fa995",
+     "labels_sha256": "42fb8d3fd8f382e789ec3274c0ff62c6b5dca78b4e74d3d08218ae13abf6919b",
+     "limit": null,
+     "masks_sha256": "fff7d5a90d25da787a3a926f54013b2d5d10f25dcbb7b379e2d6c0bfd96669b3",
+     "parent": 48500,
+     "source": "research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48500",
+     "source_labelled_upto": 115712,
+     "v3m3_label_mismatches": 0,
+     "wall_s": 437.7
+    },
+    "experiment": "E25",
+    "labeller": "v3-m3: first argmax of risk_aware_scores_geom(obs, m36.raw_enemy_bullets(env, obs), margin=3)",
+    "observation": "tskill3_v1 (612)",
+    "smoke": false,
+    "source": "research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48500/model.pt",
+    "source_ledger": "T-20261128-160",
+    "source_sha256": "1731414680b954ae19307774c8822613a737c0ad62ce89f24a0cf75d4becf871",
+    "task": "M55",
+    "train_call": {
+     "critic_warmup": 0,
+     "critic_warmup_extend": null,
+     "entropy_coef": 0.01,
+     "force_skill_none": true,
+     "game_seed_base": 66500,
+     "game_seed_block": [
+      66500,
+      67499
+     ],
+     "gamma": 0.999,
+     "grad_telemetry": true,
+     "init": "/home/claude/touhou_taisei_rl/research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48500/model.pt",
+     "init_optimizer": true,
+     "learning_rate": 0.0001,
+     "legacy_stale_mask_obs": false,
+     "log_path": "research/rsi/evidence/e25_t3_budget_scaling_20261201/e25_t3_48500/train.jsonl",
+     "mask_telemetry": true,
+     "movement_mask": true,
+     "outfile": "research/rsi/evidence/e25_t3_budget_scaling_20261201/e25_t3_48500/model.pt",
+     "policy_type": "skill",
+     "rollout_steps": 512,
+     "seed": 48500,
+     "skill_action_mask": true,
+     "total_steps": 301056
+    },
+    "tskill3_cache_misses": 0,
+    "tskill3_feature_calls": 602143
+   },
+   "clear_as_cap_report_only": 18605.9375,
+   "dataset_card": "e25_t3_48500/DATASET_CARD.json",
+   "decisions_charged": 1041561,
+   "label_boundaries": [
+    {
+     "boundary": 0,
+     "buffer": 165920,
+     "buffer_oldest_g": 0,
+     "name": "ppo_phase_1",
+     "new_v3m3_labels": 25088,
+     "steps": 25088
+    },
+    {
+     "boundary": 1,
+     "buffer": 191008,
+     "buffer_oldest_g": 0,
+     "name": "ppo_phase_2",
+     "new_v3m3_labels": 25088,
+     "steps": 50176
+    },
+    {
+     "boundary": 2,
+     "buffer": 200000,
+     "buffer_oldest_g": 16096,
+     "name": "ppo_phase_3",
+     "new_v3m3_labels": 25088,
+     "steps": 75264
+    },
+    {
+     "boundary": 3,
+     "buffer": 200000,
+     "buffer_oldest_g": 41184,
+     "name": "ppo_phase_4",
+     "new_v3m3_labels": 25088,
+     "steps": 100352
+    },
+    {
+     "boundary": 4,
+     "buffer": 200000,
+     "buffer_oldest_g": 66272,
+     "name": "ppo_phase_5",
+     "new_v3m3_labels": 25088,
+     "steps": 125440
+    },
+    {
+     "boundary": 5,
+     "buffer": 200000,
+     "buffer_oldest_g": 91360,
+     "name": "ppo_phase_6",
+     "new_v3m3_labels": 25088,
+     "steps": 150528
+    },
+    {
+     "boundary": 6,
+     "buffer": 200000,
+     "buffer_oldest_g": 116448,
+     "name": "ppo_phase_7",
+     "new_v3m3_labels": 25088,
+     "steps": 175616
+    },
+    {
+     "boundary": 7,
+     "buffer": 200000,
+     "buffer_oldest_g": 141536,
+     "name": "ppo_phase_8",
+     "new_v3m3_labels": 25088,
+     "steps": 200704
+    },
+    {
+     "boundary": 8,
+     "buffer": 200000,
+     "buffer_oldest_g": 166624,
+     "name": "ppo_phase_9",
+     "new_v3m3_labels": 25088,
+     "steps": 225792
+    },
+    {
+     "boundary": 9,
+     "buffer": 200000,
+     "buffer_oldest_g": 191712,
+     "name": "ppo_phase_10",
+     "new_v3m3_labels": 25088,
+     "steps": 250880
+    },
+    {
+     "boundary": 10,
+     "buffer": 200000,
+     "buffer_oldest_g": 216800,
+     "name": "ppo_phase_11",
+     "new_v3m3_labels": 25088,
+     "steps": 275968
+    }
+   ],
+   "learning_curve_report_only": {
+    "100352": {
+     "clears": 4,
+     "mean_alive": 12483.75,
+     "per_seed_alive": [
+      12026,
+      12254,
+      12502,
+      13153
+     ]
+    },
+    "200704": {
+     "clears": 4,
+     "mean_alive": 12340.5,
+     "per_seed_alive": [
+      12039,
+      12164,
+      12459,
+      12700
+     ]
+    },
+    "final": {
+     "clears": 4,
+     "per_seed_alive": [
+      11771,
+      12217,
+      12098,
+      11947
+     ]
+    },
+    "start_m51": {
+     "clears": 1,
+     "per_seed_alive": [
+      10638,
+      11939,
+      13169,
+      10180
+     ]
+    }
+   },
+   "maskoff_report_only": {
+    "bombs_used": 0,
+    "fatal_outward_command_decisions": 0,
+    "frames": 79826,
+    "gate_v2": "FAIL",
+    "gate_v2_reasons": [
+     "unjustified_stay_rate 0.0850 > 0.0200",
+     "stay_rate exceeds teacher shadow by 0.3024 > 0.2"
+    ],
+    "jitter_rate": 0.015670761857669926,
+    "mean_alive_frames": 9935.5,
+    "outward_command_rate": 0.0006084806997528047,
+    "per_seed_alive_frames": [
+     10000,
+     10000,
+     10000,
+     10000,
+     9929,
+     10000,
+     9929,
+     9626
+    ],
+    "unjustified_stay_rate": 0.08502250110920961
+   },
+   "mean_alive_non_cleared_report_only": 8847.5,
+   "model_sha256": "cfcb5ba7bed4baf4e67042cf19b9a669c588511b5bed3b2aeb54bc45447c3c21",
+   "parent": 48500,
+   "primary": {
+    "audit_v2": {
+     "fatal_boundary_decisions": 2,
+     "fatal_outward_command_decisions": 0,
+     "fraction_vulnerable_steps_command_outward": 0.0,
+     "fraction_vulnerable_steps_near_boundary": 0.001842784747742053,
+     "fraction_vulnerable_steps_pinned": 0.0,
+     "hit_transitions": 17,
+     "pre_vulnerable_death_transitions": 17
+    },
+    "beyond_v3m3_teacher_alive_seeds": 7,
+    "bombs_used": 0,
+    "boss_damage_mean": 140293.8065185547,
+    "cleared_where_teacher_did_not": 1,
+    "clears": 14,
+    "deaths": 17,
+    "decisions": 190120,
+    "distinct_first_hit_decisions": 13,
+    "fatal_outward_command_decisions": 0,
+    "first_hit_decisions": [
+     9059,
+     null,
+     null,
+     10322,
+     3959,
+     null,
+     7270,
+     3641,
+     8083,
+     8129,
+     8152,
+     12006,
+     10538,
+     null,
+     9338,
+     9651
+    ],
+    "gate_v2_e2_shadow_report_only": {
+     "counts": {
+      "jitter": 4317,
+      "outward": 0,
+      "stay": 140891,
+      "teacher_shadow_jitter": 1045,
+      "teacher_shadow_stay": 80867,
+      "teacher_shadow_unjustified_stay": 0,
+      "unjustified_stay": 17729
+     },
+     "freeze": {
+      "gate": "FAIL",
+      "gate_alt_floor_on_threshold": "FAIL",
+      "reasons": [
+       "unjustified_stay_rate 0.0950 > 0.0200",
+       "stay_rate exceeds teacher shadow by 0.3215 > 0.2"
+      ],
+      "stay_excess": 0.32151523105023816,
+      "unjustified_limit": 0.02,
+      "unjustified_limit_alt": 0.01
+     },
+     "freeze_v2": {
+      "gate": "FAIL",
+      "gate_v1": "FAIL",
+      "jitter_limit": 0.10559841422907962,
+      "mask_violation": false,
+      "movement_mask": true,
+      "outward_rule": "not_applicable_mask_on",
+      "reasons": [
+       "unjustified_stay_rate 0.0950 > 0.0200",
+       "stay_rate exceeds teacher shadow by 0.3215 > 0.2"
+      ]
+     },
+     "jitter_pairs": 186660,
+     "jitter_rate": 0.023127611700417872,
+     "max_identical_action_streak_under_threat": 70,
+     "outward_command_rate": 0.0,
+     "regret_threshold": 5.0,
+     "stay_rate": 0.7546748370301729,
+     "teacher_shadow_jitter_pairs": 186660,
+     "teacher_shadow_jitter_rate": 0.00559841422907961,
+     "teacher_shadow_stay_rate": 0.43315960597993475,
+     "teacher_shadow_unjustified_stay_rate": 0.0,
+     "unjustified_stay_rate": 0.09496440642559095,
+     "vulnerable_decisions": 186691
+    },
+    "gate_v2_v3m3_shadow_report_only": {
+     "counts": {
+      "jitter": 4317,
+      "outward": 0,
+      "stay": 140891,
+      "teacher_shadow_jitter": 821,
+      "teacher_shadow_stay": 91835,
+      "teacher_shadow_unjustified_stay": 0,
+      "unjustified_stay": 10445
+     },
+     "freeze": {
+      "gate": "FAIL",
+      "gate_alt_floor_on_threshold": "FAIL",
+      "reasons": [
+       "unjustified_stay_rate 0.0559 > 0.0200",
+       "stay_rate exceeds teacher shadow by 0.2628 > 0.2"
+      ],
+      "stay_excess": 0.2627657466080315,
+      "unjustified_limit": 0.02,
+      "unjustified_limit_alt": 0.01
+     },
+     "freeze_v2": {
+      "gate": "FAIL",
+      "gate_v1": "FAIL",
+      "jitter_limit": 0.10439837137040608,
+      "mask_violation": false,
+      "movement_mask": true,
+      "outward_rule": "not_applicable_mask_on",
+      "reasons": [
+       "unjustified_stay_rate 0.0559 > 0.0200",
+       "stay_rate exceeds teacher shadow by 0.2628 > 0.2"
+      ]
+     },
+     "jitter_pairs": 186660,
+     "jitter_rate": 0.023127611700417872,
+     "max_identical_action_streak_under_threat": 70,
+     "outward_command_rate": 0.0,
+     "regret_threshold": 5.0,
+     "stay_rate": 0.7546748370301729,
+     "teacher_shadow_jitter_pairs": 186660,
+     "teacher_shadow_jitter_rate": 0.004398371370406086,
+     "teacher_shadow_stay_rate": 0.4919090904221414,
+     "teacher_shadow_unjustified_stay_rate": 0.0,
+     "unjustified_stay_rate": 0.05594806391309704,
+     "vulnerable_decisions": 186691
+    },
+    "hits_by_segment": {
+     "boss_a0": 6,
+     "boss_a1": 4,
+     "boss_a2": 3,
+     "boss_a3": 1,
+     "midboss_a1": 2,
+     "post_midboss": 1
+    },
+    "hits_by_segment_rollup": {
+     "boss": 14,
+     "midboss": 2,
+     "post_midboss": 1
+    },
+    "mask_intervention": {
+     "decisions": 190120,
+     "intervened": 83,
+     "rate": 0.00043656637912897116
+    },
+    "mean_alive": 11808.6875,
+    "per_seed": [
+     {
+      "alive": 11771,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        11717
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 9059,
+      "frames": 11842,
+      "hit_decisions": [
+       9059
+      ],
+      "hit_segments": [
+       "boss_a1"
+      ],
+      "seed": 42152,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12487,
+      "won": true
+     },
+     {
+      "alive": 12217,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4420
+       ],
+       [
+        7440,
+        12092
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 12217,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42153,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12323,
+      "won": true
+     },
+     {
+      "alive": 12098,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4419
+       ],
+       [
+        7440,
+        11973
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 12098,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42154,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 11860,
+      "won": true
+     },
+     {
+      "alive": 11947,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4449
+       ],
+       [
+        7440,
+        11893
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 10322,
+      "frames": 12018,
+      "hit_decisions": [
+       10322
+      ],
+      "hit_segments": [
+       "boss_a2"
+      ],
+      "seed": 42155,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": false,
+      "v3m3_teacher_m37_20k": 10618,
+      "won": true
+     },
+     {
+      "alive": 12266,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12212
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 3959,
+      "frames": 12337,
+      "hit_decisions": [
+       3959
+      ],
+      "hit_segments": [
+       "midboss_a1"
+      ],
+      "seed": 42156,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12335,
+      "won": true
+     },
+     {
+      "alive": 12317,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4388
+       ],
+       [
+        7440,
+        12192
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 12317,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42157,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 13055,
+      "won": true
+     },
+     {
+      "alive": 8069,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 31662.603515625,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        8255
+       ]
+      ],
+      "cleared": false,
+      "deaths": 3,
+      "end_segment": "boss_a0",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 7270,
+      "frames": 8269,
+      "hit_decisions": [
+       7270,
+       7803,
+       8211
+      ],
+      "hit_segments": [
+       "post_midboss",
+       "boss_a0",
+       "boss_a0"
+      ],
+      "seed": 42158,
+      "truncated": false,
+      "tsr_saved": false,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12726,
+      "won": false
+     },
+     {
+      "alive": 9626,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 71038.30078125,
+      "boss_runs": [
+       [
+        2700,
+        4431
+       ],
+       [
+        7440,
+        9812
+       ]
+      ],
+      "cleared": false,
+      "deaths": 3,
+      "end_segment": "boss_a1",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 3641,
+      "frames": 9826,
+      "hit_decisions": [
+       3641,
+       8078,
+       9768
+      ],
+      "hit_segments": [
+       "midboss_a1",
+       "boss_a0",
+       "boss_a1"
+      ],
+      "seed": 42159,
+      "truncated": false,
+      "tsr_saved": false,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 13217,
+      "won": false
+     },
+     {
+      "alive": 12701,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4444
+       ],
+       [
+        7440,
+        12647
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 8083,
+      "frames": 12772,
+      "hit_decisions": [
+       8083
+      ],
+      "hit_segments": [
+       "boss_a0"
+      ],
+      "seed": 42160,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12575,
+      "won": true
+     },
+     {
+      "alive": 12072,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4220
+       ],
+       [
+        7440,
+        12089
+       ]
+      ],
+      "cleared": true,
+      "deaths": 2,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 8129,
+      "frames": 12214,
+      "hit_decisions": [
+       8129,
+       10251
+      ],
+      "hit_segments": [
+       "boss_a0",
+       "boss_a2"
+      ],
+      "seed": 42161,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12800,
+      "won": true
+     },
+     {
+      "alive": 12325,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12271
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 8152,
+      "frames": 12396,
+      "hit_decisions": [
+       8152
+      ],
+      "hit_segments": [
+       "boss_a0"
+      ],
+      "seed": 42162,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12121,
+      "won": true
+     },
+     {
+      "alive": 12488,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4370
+       ],
+       [
+        7440,
+        12434
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 12006,
+      "frames": 12559,
+      "hit_decisions": [
+       12006
+      ],
+      "hit_segments": [
+       "boss_a3"
+      ],
+      "seed": 42163,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12236,
+      "won": true
+     },
+     {
+      "alive": 12471,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12417
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 10538,
+      "frames": 12542,
+      "hit_decisions": [
+       10538
+      ],
+      "hit_segments": [
+       "boss_a2"
+      ],
+      "seed": 42164,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12058,
+      "won": true
+     },
+     {
+      "alive": 11924,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4343
+       ],
+       [
+        7440,
+        11799
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 11924,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42165,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 13103,
+      "won": true
+     },
+     {
+      "alive": 12391,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4367
+       ],
+       [
+        7440,
+        12337
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 9338,
+      "frames": 12462,
+      "hit_decisions": [
+       9338
+      ],
+      "hit_segments": [
+       "boss_a1"
+      ],
+      "seed": 42166,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12192,
+      "won": true
+     },
+     {
+      "alive": 12256,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4370
+       ],
+       [
+        7440,
+        12202
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 9651,
+      "frames": 12327,
+      "hit_decisions": [
+       9651
+      ],
+      "hit_segments": [
+       "boss_a1"
+      ],
+      "seed": 42167,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 13430,
+      "won": true
+     }
+    ],
+    "seeds_without_hit": 4,
+    "teacher_cleared_student_did_not": 2,
+    "truncations_not_clears": 0,
+    "won": 14
+   },
+   "qa14_report_only": {
+    "batch": 1024,
+    "episode": 47013,
+    "final": {
+     "adam_preconditioned_aux_step_qa14": 0.24870014704891372,
+     "adam_steps": [
+      25092.0
+     ],
+     "aux_ce": 1.090850591659546,
+     "beta2": 0.999,
+     "eps": 1e-08,
+     "lr": 0.0001,
+     "model_sha256": "cfcb5ba7bed4baf4e67042cf19b9a669c588511b5bed3b2aeb54bc45447c3c21",
+     "params_without_state": 0,
+     "raw_aux_grad_norm": 2.6537868537718365,
+     "valid_labels": 1024
+    },
+    "label": "Adam-preconditioned aux step (QA-14), report only; M52(b) method and batch",
+    "parent": 48500,
+    "replayed_decisions": 9991,
+    "start": {
+     "adam_preconditioned_aux_step_qa14": 0.0907963004185149,
+     "adam_steps": [
+      6276.0
+     ],
+     "aux_ce": 1.355245590209961,
+     "beta2": 0.999,
+     "eps": 1e-08,
+     "lr": 0.0001,
+     "model_sha256": "1731414680b954ae19307774c8822613a737c0ad62ce89f24a0cf75d4becf871",
+     "params_without_state": 0,
+     "raw_aux_grad_norm": 1.8934419814912904,
+     "valid_labels": 1024
+    },
+    "start_equals_m52_committed": true
+   },
+   "qa9_telemetry_report_only": {
+    "aux_grad_norm_median": 3.4281158648945285,
+    "aux_minibatches": 18816,
+    "clip_factor_median": 0.10804612352802426,
+    "clipped_share_mean": 1.0,
+    "effective_aux_step_median": 0.37078149230919155,
+    "note": "clipped-gradient magnitude, not Adam's step (QA-14)",
+    "updates_with_telemetry": 588
+   },
+   "reference_clear_as_cap": 17087.1875,
+   "training": {
+    "aux_curve_every_10_updates": [
+     {
+      "accuracy": 0.66845703125,
+      "excluded_masked_label": 0,
+      "loss": 1.1141353193670511,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.66650390625,
+      "excluded_masked_label": 0,
+      "loss": 1.0526816099882126,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.67529296875,
+      "excluded_masked_label": 0,
+      "loss": 0.9836148731410503,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68212890625,
+      "excluded_masked_label": 0,
+      "loss": 0.998222729191184,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6669921875,
+      "excluded_masked_label": 0,
+      "loss": 0.9707988612353802,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6806640625,
+      "excluded_masked_label": 0,
+      "loss": 0.9874576181173325,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68701171875,
+      "excluded_masked_label": 0,
+      "loss": 0.9806994423270226,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.681640625,
+      "excluded_masked_label": 0,
+      "loss": 1.01927294395864,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68701171875,
+      "excluded_masked_label": 0,
+      "loss": 0.9615783076733351,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69384765625,
+      "excluded_masked_label": 0,
+      "loss": 0.9748695231974125,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.66064453125,
+      "excluded_masked_label": 0,
+      "loss": 1.0540405958890915,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6748046875,
+      "excluded_masked_label": 0,
+      "loss": 1.0133702103048563,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6884765625,
+      "excluded_masked_label": 0,
+      "loss": 0.9333001021295786,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68408203125,
+      "excluded_masked_label": 0,
+      "loss": 0.9580563902854919,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.671875,
+      "excluded_masked_label": 0,
+      "loss": 0.9719447065144777,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6826171875,
+      "excluded_masked_label": 0,
+      "loss": 0.9870210867375135,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.67431640625,
+      "excluded_masked_label": 0,
+      "loss": 1.0048157162964344,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.671875,
+      "excluded_masked_label": 0,
+      "loss": 0.9796199798583984,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6884765625,
+      "excluded_masked_label": 0,
+      "loss": 0.93780049495399,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6953125,
+      "excluded_masked_label": 0,
+      "loss": 0.932788597419858,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6748046875,
+      "excluded_masked_label": 0,
+      "loss": 1.0257569588720798,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6669921875,
+      "excluded_masked_label": 0,
+      "loss": 0.9817328676581383,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.66552734375,
+      "excluded_masked_label": 0,
+      "loss": 0.9952267408370972,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.66748046875,
+      "excluded_masked_label": 0,
+      "loss": 1.0256048142910004,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68701171875,
+      "excluded_masked_label": 0,
+      "loss": 0.9401726387441158,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.701171875,
+      "excluded_masked_label": 0,
+      "loss": 0.9639175292104483,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.666015625,
+      "excluded_masked_label": 0,
+      "loss": 1.0142431147396564,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.67919921875,
+      "excluded_masked_label": 0,
+      "loss": 0.9961522966623306,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68115234375,
+      "excluded_masked_label": 0,
+      "loss": 0.9728335756808519,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.67041015625,
+      "excluded_masked_label": 0,
+      "loss": 0.9761543236672878,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68017578125,
+      "excluded_masked_label": 0,
+      "loss": 0.9654682371765375,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.67529296875,
+      "excluded_masked_label": 0,
+      "loss": 1.0070408396422863,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6748046875,
+      "excluded_masked_label": 0,
+      "loss": 1.0125777795910835,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68798828125,
+      "excluded_masked_label": 0,
+      "loss": 0.913919560611248,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69140625,
+      "excluded_masked_label": 0,
+      "loss": 0.9658932983875275,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.70068359375,
+      "excluded_masked_label": 0,
+      "loss": 0.9537022896111012,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.70458984375,
+      "excluded_masked_label": 0,
+      "loss": 0.9039547741413116,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6875,
+      "excluded_masked_label": 0,
+      "loss": 0.9458643738180399,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69482421875,
+      "excluded_masked_label": 0,
+      "loss": 0.9279338922351599,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7001953125,
+      "excluded_masked_label": 0,
+      "loss": 0.9278884418308735,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69140625,
+      "excluded_masked_label": 0,
+      "loss": 0.93793610855937,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69921875,
+      "excluded_masked_label": 0,
+      "loss": 0.93591776676476,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68701171875,
+      "excluded_masked_label": 0,
+      "loss": 0.9422361142933369,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69970703125,
+      "excluded_masked_label": 0,
+      "loss": 0.8963427636772394,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71484375,
+      "excluded_masked_label": 0,
+      "loss": 0.8540807198733091,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69677734375,
+      "excluded_masked_label": 0,
+      "loss": 0.9415498673915863,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.70751953125,
+      "excluded_masked_label": 0,
+      "loss": 0.8928263299167156,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71240234375,
+      "excluded_masked_label": 0,
+      "loss": 0.8831943701952696,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7001953125,
+      "excluded_masked_label": 0,
+      "loss": 0.8894277364015579,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69775390625,
+      "excluded_masked_label": 0,
+      "loss": 0.9434992410242558,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.70849609375,
+      "excluded_masked_label": 0,
+      "loss": 0.8790689017623663,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69580078125,
+      "excluded_masked_label": 0,
+      "loss": 0.9107658732682467,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7197265625,
+      "excluded_masked_label": 0,
+      "loss": 0.8401059526950121,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7080078125,
+      "excluded_masked_label": 0,
+      "loss": 0.868188101798296,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7099609375,
+      "excluded_masked_label": 0,
+      "loss": 0.8720585964620113,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71875,
+      "excluded_masked_label": 0,
+      "loss": 0.8819004595279694,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.70556640625,
+      "excluded_masked_label": 0,
+      "loss": 0.8779446128755808,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71875,
+      "excluded_masked_label": 0,
+      "loss": 0.8228539554402232,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.734375,
+      "excluded_masked_label": 0,
+      "loss": 0.8254656856879592,
+      "n": 2048
+     }
+    ],
+    "aux_excluded_masked_label_total": 0,
+    "aux_last10": {
+     "accuracy": 0.717431640625,
+     "loss": 0.8581572365015745
+    },
+    "aux_samples_total": 1204224,
+    "critic_only_updates": 0,
+    "critic_warmup_check": null,
+    "curve_mean_finished_episode_alive_frames": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9949.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9858.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9858.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9858.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9858.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9858.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9858.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9975.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9858.0,
+     null,
+     null
+    ],
+    "decisions": 301056,
+    "episodes": 30,
+    "explained_variance_mean_last10": 0.6619378106234777,
+    "kl_to_parent": {
+     "curve_every_10_updates": [
+      0.006155805662274361,
+      0.020826363936066628,
+      0.037404220551252365,
+      0.04260677844285965,
+      0.03871368244290352,
+      0.07100710272789001,
+      0.031426820904016495,
+      0.10312504321336746,
+      0.027274463325738907,
+      0.07343186438083649,
+      0.0658348798751831,
+      0.08229849487543106,
+      0.10365753620862961,
+      0.1273583620786667,
+      0.12859497964382172,
+      0.16039226949214935,
+      0.12466150522232056,
+      0.1201445609331131,
+      0.07524093985557556,
+      0.22649165987968445,
+      0.09961943328380585,
+      0.3115350008010864,
+      0.04364028200507164,
+      0.401841938495636,
+      0.08501414954662323,
+      0.4552146792411804,
+      0.17729848623275757,
+      0.40010738372802734,
+      0.42637476325035095,
+      0.7019848823547363,
+      0.6010932922363281,
+      0.35922497510910034,
+      0.5350245237350464,
+      0.2781332731246948,
+      0.3259340822696686,
+      0.5050666332244873,
+      0.3890586495399475,
+      0.670315682888031,
+      0.36717382073402405,
+      0.15920962393283844,
+      0.18364949524402618,
+      0.0741170272231102,
+      0.2003013640642166,
+      0.07213195413351059,
+      0.2366369217634201,
+      0.1551227867603302,
+      0.20375129580497742,
+      0.16526709496974945,
+      0.26537859439849854,
+      0.10433517396450043,
+      0.3670491576194763,
+      0.15576303005218506,
+      0.33339351415634155,
+      0.12948912382125854,
+      0.2626440227031708,
+      0.2353198230266571,
+      0.5059343576431274,
+      0.23321779072284698,
+      0.30074048042297363
+     ],
+     "first": 0.006155805662274361,
+     "last": 0.12601926922798157,
+     "max": 1.3071269989013672,
+     "mean": 0.2546567798902591
+    },
+    "reward_component_totals_unscaled": {
+     "bomb": 0.0,
+     "damage": 48446.667695312484,
+     "death": -7200.0,
+     "graze": 3.8519999999999794,
+     "shaping": 21011.469523691627,
+     "stay": -44580.0,
+     "survival": 299418.0,
+     "total": 3170.9998921900465,
+     "total_unscaled": 317099.98921900435,
+     "win": 0.0
+    },
+    "shaping_share": 0.04994881867111119,
+    "train_mask_activity_share": 0.007124920280612245,
+    "updates": 588
+   },
+   "training_seeds": [
+    66500,
+    66501,
+    66502,
+    66503,
+    66504,
+    66505,
+    66506,
+    66507,
+    66508,
+    66509,
+    66510,
+    66511,
+    66512,
+    66513,
+    66514,
+    66515,
+    66516,
+    66517,
+    66518,
+    66519,
+    66520,
+    66521,
+    66522,
+    66523,
+    66524,
+    66525,
+    66526,
+    66527,
+    66528,
+    66529,
+    66530
+   ],
+   "vs_reference_per_seed": [
+    {
+     "alive": 11771,
+     "cleared": true,
+     "ref_alive": 10638,
+     "ref_cleared": false,
+     "seed": 42152
+    },
+    {
+     "alive": 12217,
+     "cleared": true,
+     "ref_alive": 11939,
+     "ref_cleared": false,
+     "seed": 42153
+    },
+    {
+     "alive": 12098,
+     "cleared": true,
+     "ref_alive": 13169,
+     "ref_cleared": true,
+     "seed": 42154
+    },
+    {
+     "alive": 11947,
+     "cleared": true,
+     "ref_alive": 10180,
+     "ref_cleared": false,
+     "seed": 42155
+    },
+    {
+     "alive": 12266,
+     "cleared": true,
+     "ref_alive": 12415,
+     "ref_cleared": true,
+     "seed": 42156
+    },
+    {
+     "alive": 12317,
+     "cleared": true,
+     "ref_alive": 12256,
+     "ref_cleared": true,
+     "seed": 42157
+    },
+    {
+     "alive": 8069,
+     "cleared": false,
+     "ref_alive": 12852,
+     "ref_cleared": true,
+     "seed": 42158
+    },
+    {
+     "alive": 9626,
+     "cleared": false,
+     "ref_alive": 13191,
+     "ref_cleared": true,
+     "seed": 42159
+    },
+    {
+     "alive": 12701,
+     "cleared": true,
+     "ref_alive": 12150,
+     "ref_cleared": true,
+     "seed": 42160
+    },
+    {
+     "alive": 12072,
+     "cleared": true,
+     "ref_alive": 11593,
+     "ref_cleared": false,
+     "seed": 42161
+    },
+    {
+     "alive": 12325,
+     "cleared": true,
+     "ref_alive": 12912,
+     "ref_cleared": true,
+     "seed": 42162
+    },
+    {
+     "alive": 12488,
+     "cleared": true,
+     "ref_alive": 13442,
+     "ref_cleared": true,
+     "seed": 42163
+    },
+    {
+     "alive": 12471,
+     "cleared": true,
+     "ref_alive": 9045,
+     "ref_cleared": false,
+     "seed": 42164
+    },
+    {
+     "alive": 11924,
+     "cleared": true,
+     "ref_alive": 13143,
+     "ref_cleared": true,
+     "seed": 42165
+    },
+    {
+     "alive": 12391,
+     "cleared": true,
+     "ref_alive": 13589,
+     "ref_cleared": true,
+     "seed": 42166
+    },
+    {
+     "alive": 12256,
+     "cleared": true,
+     "ref_alive": 12317,
+     "ref_cleared": true,
+     "seed": 42167
+    }
+   ]
+  },
+  "e25_t3_48600": {
+   "arm_config": {
+    "arm": "T3-V3M3-AUX continued (PG terms on)",
+    "buffer_rebuild": {
+     "decisions_replayed": 120832,
+     "digest_mismatches": 0,
+     "episodes": 17,
+     "features_dim": 612,
+     "features_sha256": "54ab87d5832ec83b5d6722dcfdb7abf56f714deaeef142dac43f81896bb1c2f0",
+     "labels_sha256": "a7634a81e60ecb466e52c6e578341b079ec41aa610f451b88b6b5b875cac1e2c",
+     "limit": null,
+     "masks_sha256": "05622c940cfcf1e9701fe135f5bbce1acf293b094911293660cb9ee7ba92b39c",
+     "parent": 48600,
+     "source": "research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48600",
+     "source_labelled_upto": 95744,
+     "v3m3_label_mismatches": 0,
+     "wall_s": 368.9
+    },
+    "experiment": "E25",
+    "labeller": "v3-m3: first argmax of risk_aware_scores_geom(obs, m36.raw_enemy_bullets(env, obs), margin=3)",
+    "observation": "tskill3_v1 (612)",
+    "smoke": false,
+    "source": "research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48600/model.pt",
+    "source_ledger": "T-20261128-160",
+    "source_sha256": "cb88182d5faed365f49ca226e7c3ca3e4bb865067fc460caf414d90b0a5b350b",
+    "task": "M55",
+    "train_call": {
+     "critic_warmup": 0,
+     "critic_warmup_extend": null,
+     "entropy_coef": 0.01,
+     "force_skill_none": true,
+     "game_seed_base": 67600,
+     "game_seed_block": [
+      67600,
+      68599
+     ],
+     "gamma": 0.999,
+     "grad_telemetry": true,
+     "init": "/home/claude/touhou_taisei_rl/research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48600/model.pt",
+     "init_optimizer": true,
+     "learning_rate": 0.0001,
+     "legacy_stale_mask_obs": false,
+     "log_path": "research/rsi/evidence/e25_t3_budget_scaling_20261201/e25_t3_48600/train.jsonl",
+     "mask_telemetry": true,
+     "movement_mask": true,
+     "outfile": "research/rsi/evidence/e25_t3_budget_scaling_20261201/e25_t3_48600/model.pt",
+     "policy_type": "skill",
+     "rollout_steps": 512,
+     "seed": 48600,
+     "skill_action_mask": true,
+     "total_steps": 301056
+    },
+    "tskill3_cache_misses": 0,
+    "tskill3_feature_calls": 602143
+   },
+   "clear_as_cap_report_only": 19517.75,
+   "dataset_card": "e25_t3_48600/DATASET_CARD.json",
+   "decisions_charged": 1053820,
+   "label_boundaries": [
+    {
+     "boundary": 0,
+     "buffer": 145920,
+     "buffer_oldest_g": 0,
+     "name": "ppo_phase_1",
+     "new_v3m3_labels": 25088,
+     "steps": 25088
+    },
+    {
+     "boundary": 1,
+     "buffer": 171008,
+     "buffer_oldest_g": 0,
+     "name": "ppo_phase_2",
+     "new_v3m3_labels": 25088,
+     "steps": 50176
+    },
+    {
+     "boundary": 2,
+     "buffer": 196096,
+     "buffer_oldest_g": 0,
+     "name": "ppo_phase_3",
+     "new_v3m3_labels": 25088,
+     "steps": 75264
+    },
+    {
+     "boundary": 3,
+     "buffer": 200000,
+     "buffer_oldest_g": 21184,
+     "name": "ppo_phase_4",
+     "new_v3m3_labels": 25088,
+     "steps": 100352
+    },
+    {
+     "boundary": 4,
+     "buffer": 200000,
+     "buffer_oldest_g": 46272,
+     "name": "ppo_phase_5",
+     "new_v3m3_labels": 25088,
+     "steps": 125440
+    },
+    {
+     "boundary": 5,
+     "buffer": 200000,
+     "buffer_oldest_g": 71360,
+     "name": "ppo_phase_6",
+     "new_v3m3_labels": 25088,
+     "steps": 150528
+    },
+    {
+     "boundary": 6,
+     "buffer": 200000,
+     "buffer_oldest_g": 96448,
+     "name": "ppo_phase_7",
+     "new_v3m3_labels": 25088,
+     "steps": 175616
+    },
+    {
+     "boundary": 7,
+     "buffer": 200000,
+     "buffer_oldest_g": 121536,
+     "name": "ppo_phase_8",
+     "new_v3m3_labels": 25088,
+     "steps": 200704
+    },
+    {
+     "boundary": 8,
+     "buffer": 200000,
+     "buffer_oldest_g": 146624,
+     "name": "ppo_phase_9",
+     "new_v3m3_labels": 25088,
+     "steps": 225792
+    },
+    {
+     "boundary": 9,
+     "buffer": 200000,
+     "buffer_oldest_g": 171712,
+     "name": "ppo_phase_10",
+     "new_v3m3_labels": 25088,
+     "steps": 250880
+    },
+    {
+     "boundary": 10,
+     "buffer": 200000,
+     "buffer_oldest_g": 196800,
+     "name": "ppo_phase_11",
+     "new_v3m3_labels": 25088,
+     "steps": 275968
+    }
+   ],
+   "learning_curve_report_only": {
+    "100352": {
+     "clears": 4,
+     "mean_alive": 12713.25,
+     "per_seed_alive": [
+      12944,
+      12739,
+      12675,
+      12495
+     ]
+    },
+    "200704": {
+     "clears": 4,
+     "mean_alive": 12592.5,
+     "per_seed_alive": [
+      12091,
+      12924,
+      13340,
+      12015
+     ]
+    },
+    "final": {
+     "clears": 4,
+     "per_seed_alive": [
+      11808,
+      12464,
+      12399,
+      12074
+     ]
+    },
+    "start_m51": {
+     "clears": 2,
+     "per_seed_alive": [
+      13627,
+      11685,
+      11910,
+      13413
+     ]
+    }
+   },
+   "maskoff_report_only": {
+    "bombs_used": 0,
+    "fatal_outward_command_decisions": 0,
+    "frames": 80000,
+    "gate_v2": "FAIL",
+    "gate_v2_reasons": [
+     "unjustified_stay_rate 0.0782 > 0.0200",
+     "stay_rate exceeds teacher shadow by 0.2448 > 0.2"
+    ],
+    "jitter_rate": 0.017371353654539495,
+    "mean_alive_frames": 9973.375,
+    "outward_command_rate": 0.00031511148644390385,
+    "per_seed_alive_frames": [
+     10000,
+     10000,
+     10000,
+     10000,
+     9929,
+     10000,
+     10000,
+     9858
+    ],
+    "unjustified_stay_rate": 0.07821067093537694
+   },
+   "mean_alive_non_cleared_report_only": 12284.0,
+   "model_sha256": "ab8ea5871b109485c950be2ecbbc3023e565118cf762846f615318e945e0eb56",
+   "parent": 48600,
+   "primary": {
+    "audit_v2": {
+     "fatal_boundary_decisions": 2,
+     "fatal_outward_command_decisions": 0,
+     "fraction_vulnerable_steps_command_outward": 0.0,
+     "fraction_vulnerable_steps_near_boundary": 0.016682951915659553,
+     "fraction_vulnerable_steps_pinned": 0.0,
+     "hit_transitions": 12,
+     "pre_vulnerable_death_transitions": 12
+    },
+    "beyond_v3m3_teacher_alive_seeds": 6,
+    "bombs_used": 0,
+    "boss_damage_mean": 150934.41015625,
+    "cleared_where_teacher_did_not": 1,
+    "clears": 15,
+    "deaths": 12,
+    "decisions": 196950,
+    "distinct_first_hit_decisions": 11,
+    "fatal_outward_command_decisions": 0,
+    "first_hit_decisions": [
+     null,
+     null,
+     8138,
+     null,
+     null,
+     11676,
+     11767,
+     4512,
+     9187,
+     10269,
+     10504,
+     null,
+     10228,
+     8083,
+     10216,
+     null
+    ],
+    "gate_v2_e2_shadow_report_only": {
+     "counts": {
+      "jitter": 5128,
+      "outward": 0,
+      "stay": 139039,
+      "teacher_shadow_jitter": 1260,
+      "teacher_shadow_stay": 90213,
+      "teacher_shadow_unjustified_stay": 0,
+      "unjustified_stay": 17227
+     },
+     "freeze": {
+      "gate": "FAIL",
+      "gate_alt_floor_on_threshold": "FAIL",
+      "reasons": [
+       "unjustified_stay_rate 0.0886 > 0.0200",
+       "stay_rate exceeds teacher shadow by 0.2511 > 0.2"
+      ],
+      "stay_excess": 0.25108247369666054,
+      "unjustified_limit": 0.02,
+      "unjustified_limit_alt": 0.01
+     },
+     "freeze_v2": {
+      "gate": "FAIL",
+      "gate_v1": "FAIL",
+      "jitter_limit": 0.1064803147581454,
+      "mask_violation": false,
+      "movement_mask": true,
+      "outward_rule": "not_applicable_mask_on",
+      "reasons": [
+       "unjustified_stay_rate 0.0886 > 0.0200",
+       "stay_rate exceeds teacher shadow by 0.2511 > 0.2"
+      ]
+     },
+     "jitter_pairs": 194435,
+     "jitter_rate": 0.02637385244426158,
+     "max_identical_action_streak_under_threat": 68,
+     "outward_command_rate": 0.0,
+     "regret_threshold": 5.0,
+     "stay_rate": 0.7149931606174985,
+     "teacher_shadow_jitter_pairs": 194435,
+     "teacher_shadow_jitter_rate": 0.0064803147581453955,
+     "teacher_shadow_stay_rate": 0.463910686920838,
+     "teacher_shadow_unjustified_stay_rate": 0.0,
+     "unjustified_stay_rate": 0.08858800176898314,
+     "vulnerable_decisions": 194462
+    },
+    "gate_v2_v3m3_shadow_report_only": {
+     "counts": {
+      "jitter": 5128,
+      "outward": 0,
+      "stay": 139039,
+      "teacher_shadow_jitter": 1062,
+      "teacher_shadow_stay": 103119,
+      "teacher_shadow_unjustified_stay": 0,
+      "unjustified_stay": 10414
+     },
+     "freeze": {
+      "gate": "FAIL",
+      "gate_alt_floor_on_threshold": "FAIL",
+      "reasons": [
+       "unjustified_stay_rate 0.0536 > 0.0200"
+      ],
+      "stay_excess": 0.1847147514681532,
+      "unjustified_limit": 0.02,
+      "unjustified_limit_alt": 0.01
+     },
+     "freeze_v2": {
+      "gate": "FAIL",
+      "gate_v1": "FAIL",
+      "jitter_limit": 0.10546197958186541,
+      "mask_violation": false,
+      "movement_mask": true,
+      "outward_rule": "not_applicable_mask_on",
+      "reasons": [
+       "unjustified_stay_rate 0.0536 > 0.0200"
+      ]
+     },
+     "jitter_pairs": 194435,
+     "jitter_rate": 0.02637385244426158,
+     "max_identical_action_streak_under_threat": 68,
+     "outward_command_rate": 0.0,
+     "regret_threshold": 5.0,
+     "stay_rate": 0.7149931606174985,
+     "teacher_shadow_jitter_pairs": 194435,
+     "teacher_shadow_jitter_rate": 0.005461979581865405,
+     "teacher_shadow_stay_rate": 0.5302784091493453,
+     "teacher_shadow_unjustified_stay_rate": 0.0,
+     "unjustified_stay_rate": 0.05355287922576133,
+     "vulnerable_decisions": 194462
+    },
+    "hits_by_segment": {
+     "boss_a0": 2,
+     "boss_a1": 1,
+     "boss_a2": 4,
+     "boss_a3": 3,
+     "post_midboss": 2
+    },
+    "hits_by_segment_rollup": {
+     "boss": 10,
+     "post_midboss": 2
+    },
+    "mask_intervention": {
+     "decisions": 196950,
+     "intervened": 827,
+     "rate": 0.004199035288144199
+    },
+    "mean_alive": 12256.9375,
+    "per_seed": [
+     {
+      "alive": 11808,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4347
+       ],
+       [
+        7440,
+        11683
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 11808,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42152,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12487,
+      "won": true
+     },
+     {
+      "alive": 12464,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12339
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 12464,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42153,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12323,
+      "won": true
+     },
+     {
+      "alive": 12399,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4338
+       ],
+       [
+        7440,
+        12345
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 8138,
+      "frames": 12470,
+      "hit_decisions": [
+       8138
+      ],
+      "hit_segments": [
+       "boss_a0"
+      ],
+      "seed": 42154,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 11860,
+      "won": true
+     },
+     {
+      "alive": 12074,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4355
+       ],
+       [
+        7440,
+        11949
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 12074,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42155,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": false,
+      "v3m3_teacher_m37_20k": 10618,
+      "won": true
+     },
+     {
+      "alive": 11825,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        11700
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 11825,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42156,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12335,
+      "won": true
+     },
+     {
+      "alive": 12500,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12446
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 11676,
+      "frames": 12571,
+      "hit_decisions": [
+       11676
+      ],
+      "hit_segments": [
+       "boss_a3"
+      ],
+      "seed": 42157,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 13055,
+      "won": true
+     },
+     {
+      "alive": 11950,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        11896
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 11767,
+      "frames": 12021,
+      "hit_decisions": [
+       11767
+      ],
+      "hit_segments": [
+       "boss_a3"
+      ],
+      "seed": 42158,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12726,
+      "won": true
+     },
+     {
+      "alive": 12284,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 119950.5625,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12470
+       ]
+      ],
+      "cleared": false,
+      "deaths": 3,
+      "end_segment": "boss_a3",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 4512,
+      "frames": 12484,
+      "hit_decisions": [
+       4512,
+       5058,
+       12426
+      ],
+      "hit_segments": [
+       "post_midboss",
+       "post_midboss",
+       "boss_a3"
+      ],
+      "seed": 42159,
+      "truncated": false,
+      "tsr_saved": false,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 13217,
+      "won": false
+     },
+     {
+      "alive": 11908,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4342
+       ],
+       [
+        7440,
+        11854
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 9187,
+      "frames": 11979,
+      "hit_decisions": [
+       9187
+      ],
+      "hit_segments": [
+       "boss_a1"
+      ],
+      "seed": 42160,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12575,
+      "won": true
+     },
+     {
+      "alive": 12507,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12453
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 10269,
+      "frames": 12578,
+      "hit_decisions": [
+       10269
+      ],
+      "hit_segments": [
+       "boss_a2"
+      ],
+      "seed": 42161,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12800,
+      "won": true
+     },
+     {
+      "alive": 12354,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12300
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 10504,
+      "frames": 12425,
+      "hit_decisions": [
+       10504
+      ],
+      "hit_segments": [
+       "boss_a2"
+      ],
+      "seed": 42162,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12121,
+      "won": true
+     },
+     {
+      "alive": 12417,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4445
+       ],
+       [
+        7440,
+        12292
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 12417,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42163,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12236,
+      "won": true
+     },
+     {
+      "alive": 12414,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12360
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 10228,
+      "frames": 12485,
+      "hit_decisions": [
+       10228
+      ],
+      "hit_segments": [
+       "boss_a2"
+      ],
+      "seed": 42164,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12058,
+      "won": true
+     },
+     {
+      "alive": 12905,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12851
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 8083,
+      "frames": 12976,
+      "hit_decisions": [
+       8083
+      ],
+      "hit_segments": [
+       "boss_a0"
+      ],
+      "seed": 42165,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 13103,
+      "won": true
+     },
+     {
+      "alive": 11875,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4301
+       ],
+       [
+        7440,
+        11821
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 10216,
+      "frames": 11946,
+      "hit_decisions": [
+       10216
+      ],
+      "hit_segments": [
+       "boss_a2"
+      ],
+      "seed": 42166,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12192,
+      "won": true
+     },
+     {
+      "alive": 12427,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12302
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 12427,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42167,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 13430,
+      "won": true
+     }
+    ],
+    "seeds_without_hit": 6,
+    "teacher_cleared_student_did_not": 1,
+    "truncations_not_clears": 0,
+    "won": 15
+   },
+   "qa14_report_only": {
+    "batch": 1024,
+    "episode": 47012,
+    "final": {
+     "adam_preconditioned_aux_step_qa14": 0.0864582896652621,
+     "adam_steps": [
+      25088.0
+     ],
+     "aux_ce": 0.9910462498664856,
+     "beta2": 0.999,
+     "eps": 1e-08,
+     "lr": 0.0001,
+     "model_sha256": "ab8ea5871b109485c950be2ecbbc3023e565118cf762846f615318e945e0eb56",
+     "params_without_state": 0,
+     "raw_aux_grad_norm": 1.7141676631363076,
+     "valid_labels": 1024
+    },
+    "label": "Adam-preconditioned aux step (QA-14), report only; M52(b) method and batch",
+    "parent": 48600,
+    "replayed_decisions": 9991,
+    "start": {
+     "adam_preconditioned_aux_step_qa14": 0.07937345059090202,
+     "adam_steps": [
+      6272.0
+     ],
+     "aux_ce": 1.1533511877059937,
+     "beta2": 0.999,
+     "eps": 1e-08,
+     "lr": 0.0001,
+     "model_sha256": "cb88182d5faed365f49ca226e7c3ca3e4bb865067fc460caf414d90b0a5b350b",
+     "params_without_state": 0,
+     "raw_aux_grad_norm": 1.461683654696675,
+     "valid_labels": 1024
+    },
+    "start_equals_m52_committed": true
+   },
+   "qa9_telemetry_report_only": {
+    "aux_grad_norm_median": 3.629024814386284,
+    "aux_minibatches": 18816,
+    "clip_factor_median": 0.10130362496707446,
+    "clipped_share_mean": 1.0,
+    "effective_aux_step_median": 0.36787542913571863,
+    "note": "clipped-gradient magnitude, not Adam's step (QA-14)",
+    "updates_with_telemetry": 588
+   },
+   "reference_clear_as_cap": 15261.1875,
+   "training": {
+    "aux_curve_every_10_updates": [
+     {
+      "accuracy": 0.67919921875,
+      "excluded_masked_label": 0,
+      "loss": 1.031409453600645,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7236328125,
+      "excluded_masked_label": 0,
+      "loss": 0.9170747771859169,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.70458984375,
+      "excluded_masked_label": 0,
+      "loss": 0.9041438177227974,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7041015625,
+      "excluded_masked_label": 0,
+      "loss": 0.8864948712289333,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71044921875,
+      "excluded_masked_label": 0,
+      "loss": 0.8809606116265059,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69970703125,
+      "excluded_masked_label": 0,
+      "loss": 0.9418290015310049,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68408203125,
+      "excluded_masked_label": 0,
+      "loss": 0.9531693942844868,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.716796875,
+      "excluded_masked_label": 0,
+      "loss": 0.8884341362863779,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.73046875,
+      "excluded_masked_label": 0,
+      "loss": 0.8435891065746546,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.72119140625,
+      "excluded_masked_label": 0,
+      "loss": 0.8587969597429037,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71484375,
+      "excluded_masked_label": 0,
+      "loss": 0.8716915566474199,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7197265625,
+      "excluded_masked_label": 0,
+      "loss": 0.8844183273613453,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71337890625,
+      "excluded_masked_label": 0,
+      "loss": 0.8521828278899193,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7119140625,
+      "excluded_masked_label": 0,
+      "loss": 0.8803643714636564,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7080078125,
+      "excluded_masked_label": 0,
+      "loss": 0.8629268817603588,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71826171875,
+      "excluded_masked_label": 0,
+      "loss": 0.857582850381732,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.728515625,
+      "excluded_masked_label": 0,
+      "loss": 0.8363419156521559,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.70361328125,
+      "excluded_masked_label": 0,
+      "loss": 0.9214635100215673,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71337890625,
+      "excluded_masked_label": 0,
+      "loss": 0.8924302067607641,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.72021484375,
+      "excluded_masked_label": 0,
+      "loss": 0.8324284609407187,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69970703125,
+      "excluded_masked_label": 0,
+      "loss": 0.9212153442203999,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69189453125,
+      "excluded_masked_label": 0,
+      "loss": 0.9248779471963644,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6953125,
+      "excluded_masked_label": 0,
+      "loss": 0.9222940281033516,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71533203125,
+      "excluded_masked_label": 0,
+      "loss": 0.9042830988764763,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.70751953125,
+      "excluded_masked_label": 0,
+      "loss": 0.8993358630686998,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.70068359375,
+      "excluded_masked_label": 0,
+      "loss": 0.9234548266977072,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.70947265625,
+      "excluded_masked_label": 0,
+      "loss": 0.9095851238816977,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69287109375,
+      "excluded_masked_label": 0,
+      "loss": 0.9183506444096565,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71240234375,
+      "excluded_masked_label": 0,
+      "loss": 0.879552966915071,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69873046875,
+      "excluded_masked_label": 0,
+      "loss": 0.9190785530954599,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69677734375,
+      "excluded_masked_label": 0,
+      "loss": 0.9152382109314203,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69580078125,
+      "excluded_masked_label": 0,
+      "loss": 0.9272504933178425,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.70263671875,
+      "excluded_masked_label": 0,
+      "loss": 0.9021738357841969,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71923828125,
+      "excluded_masked_label": 0,
+      "loss": 0.8636530563235283,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.70703125,
+      "excluded_masked_label": 0,
+      "loss": 0.895462715998292,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69921875,
+      "excluded_masked_label": 0,
+      "loss": 0.9304200187325478,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71484375,
+      "excluded_masked_label": 0,
+      "loss": 0.8785483427345753,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.70556640625,
+      "excluded_masked_label": 0,
+      "loss": 0.8744158018380404,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71533203125,
+      "excluded_masked_label": 0,
+      "loss": 0.844524409621954,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7015144118286658,
+      "excluded_masked_label": 1,
+      "loss": 0.8964754148233094,
+      "n": 2047
+     },
+     {
+      "accuracy": 0.71923828125,
+      "excluded_masked_label": 0,
+      "loss": 0.8587092068046331,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71484375,
+      "excluded_masked_label": 0,
+      "loss": 0.8591702599078417,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.72119140625,
+      "excluded_masked_label": 0,
+      "loss": 0.8462107833474874,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7412109375,
+      "excluded_masked_label": 0,
+      "loss": 0.7802975345402956,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7392578125,
+      "excluded_masked_label": 0,
+      "loss": 0.7992140762507915,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.720703125,
+      "excluded_masked_label": 0,
+      "loss": 0.869875917211175,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.70556640625,
+      "excluded_masked_label": 0,
+      "loss": 0.875117726624012,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71728515625,
+      "excluded_masked_label": 0,
+      "loss": 0.86035898886621,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.72705078125,
+      "excluded_masked_label": 0,
+      "loss": 0.8268381543457508,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71826171875,
+      "excluded_masked_label": 0,
+      "loss": 0.8947761561721563,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71435546875,
+      "excluded_masked_label": 0,
+      "loss": 0.8431923408061266,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7265625,
+      "excluded_masked_label": 0,
+      "loss": 0.8257209658622742,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7197265625,
+      "excluded_masked_label": 0,
+      "loss": 0.8581780511885881,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71337890625,
+      "excluded_masked_label": 0,
+      "loss": 0.8587948009371758,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7138671875,
+      "excluded_masked_label": 0,
+      "loss": 0.8708560150116682,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71728515625,
+      "excluded_masked_label": 0,
+      "loss": 0.8338657394051552,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71630859375,
+      "excluded_masked_label": 0,
+      "loss": 0.8380851652473211,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.74267578125,
+      "excluded_masked_label": 0,
+      "loss": 0.8194388132542372,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.728515625,
+      "excluded_masked_label": 0,
+      "loss": 0.8377971202135086,
+      "n": 2048
+     }
+    ],
+    "aux_excluded_masked_label_total": 11,
+    "aux_last10": {
+     "accuracy": 0.725146484375,
+     "loss": 0.8281465271487832
+    },
+    "aux_samples_total": 1204213,
+    "critic_only_updates": 0,
+    "critic_warmup_check": null,
+    "curve_mean_finished_episode_alive_frames": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9858.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9702.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     7939.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     8000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9858.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9858.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9858.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9858.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9976.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "decisions": 301056,
+    "episodes": 30,
+    "explained_variance_mean_last10": 0.7348080620250791,
+    "kl_to_parent": {
+     "curve_every_10_updates": [
+      0.002388358348980546,
+      0.021315084770321846,
+      0.030998002737760544,
+      0.04084406793117523,
+      0.044902537018060684,
+      0.060813065618276596,
+      0.06073623523116112,
+      0.09397601336240768,
+      0.027895433828234673,
+      0.22037075459957123,
+      0.09164509922266006,
+      0.027577266097068787,
+      0.06472241878509521,
+      0.054137010127305984,
+      0.10383660346269608,
+      0.06689134240150452,
+      0.12716132402420044,
+      0.05350874364376068,
+      0.12868955731391907,
+      0.054602399468421936,
+      0.13473287224769592,
+      0.14535656571388245,
+      0.21565495431423187,
+      0.1337854415178299,
+      0.2364545464515686,
+      0.1482190638780594,
+      0.33705130219459534,
+      0.12149475514888763,
+      0.3083237409591675,
+      0.11483465135097504,
+      0.48781004548072815,
+      0.1500406265258789,
+      0.7007645964622498,
+      0.05697799101471901,
+      0.9135215282440186,
+      0.10447999835014343,
+      1.2275196313858032,
+      0.273311048746109,
+      1.0659315586090088,
+      0.5855630040168762,
+      1.1513820886611938,
+      0.6404114961624146,
+      1.0424808263778687,
+      0.30969834327697754,
+      0.8467926383018494,
+      0.25844326615333557,
+      2.5000650882720947,
+      0.28893041610717773,
+      1.0407342910766602,
+      0.3607085943222046,
+      0.5539580583572388,
+      0.4108092188835144,
+      0.05760244280099869,
+      0.3017677366733551,
+      0.13396616280078888,
+      0.2598315179347992,
+      0.10680966824293137,
+      0.4365669786930084,
+      0.10697031021118164
+     ],
+     "first": 0.002388358348980546,
+     "last": 0.368483304977417,
+     "max": 2.673774242401123,
+     "mean": 0.3355242171935376
+    },
+    "reward_component_totals_unscaled": {
+     "bomb": 0.0,
+     "damage": 48101.61558593746,
+     "death": -9300.0,
+     "graze": 4.039999999999982,
+     "shaping": 21548.08161319187,
+     "stay": -42666.0,
+     "survival": 298941.0,
+     "total": 3166.287371991293,
+     "total_unscaled": 316628.73719912913,
+     "win": 0.0
+    },
+    "shaping_share": 0.05123655088846102,
+    "train_mask_activity_share": 0.007975260416666666,
+    "updates": 588
+   },
+   "training_seeds": [
+    67600,
+    67601,
+    67602,
+    67603,
+    67604,
+    67605,
+    67606,
+    67607,
+    67608,
+    67609,
+    67610,
+    67611,
+    67612,
+    67613,
+    67614,
+    67615,
+    67616,
+    67617,
+    67618,
+    67619,
+    67620,
+    67621,
+    67622,
+    67623,
+    67624,
+    67625,
+    67626,
+    67627,
+    67628,
+    67629,
+    67630
+   ],
+   "vs_reference_per_seed": [
+    {
+     "alive": 11808,
+     "cleared": true,
+     "ref_alive": 13627,
+     "ref_cleared": true,
+     "seed": 42152
+    },
+    {
+     "alive": 12464,
+     "cleared": true,
+     "ref_alive": 11685,
+     "ref_cleared": false,
+     "seed": 42153
+    },
+    {
+     "alive": 12399,
+     "cleared": true,
+     "ref_alive": 11910,
+     "ref_cleared": false,
+     "seed": 42154
+    },
+    {
+     "alive": 12074,
+     "cleared": true,
+     "ref_alive": 13413,
+     "ref_cleared": true,
+     "seed": 42155
+    },
+    {
+     "alive": 11825,
+     "cleared": true,
+     "ref_alive": 13154,
+     "ref_cleared": true,
+     "seed": 42156
+    },
+    {
+     "alive": 12500,
+     "cleared": true,
+     "ref_alive": 14066,
+     "ref_cleared": true,
+     "seed": 42157
+    },
+    {
+     "alive": 11950,
+     "cleared": true,
+     "ref_alive": 11837,
+     "ref_cleared": false,
+     "seed": 42158
+    },
+    {
+     "alive": 12284,
+     "cleared": false,
+     "ref_alive": 13473,
+     "ref_cleared": true,
+     "seed": 42159
+    },
+    {
+     "alive": 11908,
+     "cleared": true,
+     "ref_alive": 10159,
+     "ref_cleared": false,
+     "seed": 42160
+    },
+    {
+     "alive": 12507,
+     "cleared": true,
+     "ref_alive": 13744,
+     "ref_cleared": true,
+     "seed": 42161
+    },
+    {
+     "alive": 12354,
+     "cleared": true,
+     "ref_alive": 8279,
+     "ref_cleared": false,
+     "seed": 42162
+    },
+    {
+     "alive": 12417,
+     "cleared": true,
+     "ref_alive": 10722,
+     "ref_cleared": false,
+     "seed": 42163
+    },
+    {
+     "alive": 12414,
+     "cleared": true,
+     "ref_alive": 9916,
+     "ref_cleared": false,
+     "seed": 42164
+    },
+    {
+     "alive": 12905,
+     "cleared": true,
+     "ref_alive": 9671,
+     "ref_cleared": false,
+     "seed": 42165
+    },
+    {
+     "alive": 11875,
+     "cleared": true,
+     "ref_alive": 13822,
+     "ref_cleared": true,
+     "seed": 42166
+    },
+    {
+     "alive": 12427,
+     "cleared": true,
+     "ref_alive": 14098,
+     "ref_cleared": true,
+     "seed": 42167
+    }
+   ]
+  },
+  "e25_t3_48700": {
+   "arm_config": {
+    "arm": "T3-V3M3-AUX continued (PG terms on)",
+    "buffer_rebuild": {
+     "decisions_replayed": 120832,
+     "digest_mismatches": 0,
+     "episodes": 16,
+     "features_dim": 612,
+     "features_sha256": "f892f4754d5a2173fc1ffa97e86ab80b8ce7f47959ee098ac5c1ce0987f07760",
+     "labels_sha256": "eb2ac3052426062a8879149d2df3979dc2d1e84b13820dff1c0da05960dca21c",
+     "limit": null,
+     "masks_sha256": "603ba08c6ad3b8c5b9a78d2afa7c753b491e2c133e273c1296f5eec4220c2a0a",
+     "parent": 48700,
+     "source": "research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48700",
+     "source_labelled_upto": 95744,
+     "v3m3_label_mismatches": 0,
+     "wall_s": 345.5
+    },
+    "experiment": "E25",
+    "labeller": "v3-m3: first argmax of risk_aware_scores_geom(obs, m36.raw_enemy_bullets(env, obs), margin=3)",
+    "observation": "tskill3_v1 (612)",
+    "smoke": false,
+    "source": "research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48700/model.pt",
+    "source_ledger": "T-20261128-160",
+    "source_sha256": "e70ffe176a1d0b73f5ecbdb601f9592b771fdb1a8cf1509f322511693fd68265",
+    "task": "M55",
+    "train_call": {
+     "critic_warmup": 0,
+     "critic_warmup_extend": null,
+     "entropy_coef": 0.01,
+     "force_skill_none": true,
+     "game_seed_base": 68700,
+     "game_seed_block": [
+      68700,
+      69699
+     ],
+     "gamma": 0.999,
+     "grad_telemetry": true,
+     "init": "/home/claude/touhou_taisei_rl/research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48700/model.pt",
+     "init_optimizer": true,
+     "learning_rate": 0.0001,
+     "legacy_stale_mask_obs": false,
+     "log_path": "research/rsi/evidence/e25_t3_budget_scaling_20261201/e25_t3_48700/train.jsonl",
+     "mask_telemetry": true,
+     "movement_mask": true,
+     "outfile": "research/rsi/evidence/e25_t3_budget_scaling_20261201/e25_t3_48700/model.pt",
+     "policy_type": "skill",
+     "rollout_steps": 512,
+     "seed": 48700,
+     "skill_action_mask": true,
+     "total_steps": 301056
+    },
+    "tskill3_cache_misses": 0,
+    "tskill3_feature_calls": 602143
+   },
+   "clear_as_cap_report_only": 20000.0,
+   "dataset_card": "e25_t3_48700/DATASET_CARD.json",
+   "decisions_charged": 1104478,
+   "label_boundaries": [
+    {
+     "boundary": 0,
+     "buffer": 145920,
+     "buffer_oldest_g": 0,
+     "name": "ppo_phase_1",
+     "new_v3m3_labels": 25088,
+     "steps": 25088
+    },
+    {
+     "boundary": 1,
+     "buffer": 171008,
+     "buffer_oldest_g": 0,
+     "name": "ppo_phase_2",
+     "new_v3m3_labels": 25088,
+     "steps": 50176
+    },
+    {
+     "boundary": 2,
+     "buffer": 196096,
+     "buffer_oldest_g": 0,
+     "name": "ppo_phase_3",
+     "new_v3m3_labels": 25088,
+     "steps": 75264
+    },
+    {
+     "boundary": 3,
+     "buffer": 200000,
+     "buffer_oldest_g": 21184,
+     "name": "ppo_phase_4",
+     "new_v3m3_labels": 25088,
+     "steps": 100352
+    },
+    {
+     "boundary": 4,
+     "buffer": 200000,
+     "buffer_oldest_g": 46272,
+     "name": "ppo_phase_5",
+     "new_v3m3_labels": 25088,
+     "steps": 125440
+    },
+    {
+     "boundary": 5,
+     "buffer": 200000,
+     "buffer_oldest_g": 71360,
+     "name": "ppo_phase_6",
+     "new_v3m3_labels": 25088,
+     "steps": 150528
+    },
+    {
+     "boundary": 6,
+     "buffer": 200000,
+     "buffer_oldest_g": 96448,
+     "name": "ppo_phase_7",
+     "new_v3m3_labels": 25088,
+     "steps": 175616
+    },
+    {
+     "boundary": 7,
+     "buffer": 200000,
+     "buffer_oldest_g": 121536,
+     "name": "ppo_phase_8",
+     "new_v3m3_labels": 25088,
+     "steps": 200704
+    },
+    {
+     "boundary": 8,
+     "buffer": 200000,
+     "buffer_oldest_g": 146624,
+     "name": "ppo_phase_9",
+     "new_v3m3_labels": 25088,
+     "steps": 225792
+    },
+    {
+     "boundary": 9,
+     "buffer": 200000,
+     "buffer_oldest_g": 171712,
+     "name": "ppo_phase_10",
+     "new_v3m3_labels": 25088,
+     "steps": 250880
+    },
+    {
+     "boundary": 10,
+     "buffer": 200000,
+     "buffer_oldest_g": 196800,
+     "name": "ppo_phase_11",
+     "new_v3m3_labels": 25088,
+     "steps": 275968
+    }
+   ],
+   "learning_curve_report_only": {
+    "100352": {
+     "clears": 4,
+     "mean_alive": 12314.0,
+     "per_seed_alive": [
+      12039,
+      11751,
+      12668,
+      12798
+     ]
+    },
+    "200704": {
+     "clears": 4,
+     "mean_alive": 12413.0,
+     "per_seed_alive": [
+      12814,
+      12442,
+      12427,
+      11969
+     ]
+    },
+    "final": {
+     "clears": 4,
+     "per_seed_alive": [
+      12121,
+      12333,
+      11998,
+      13308
+     ]
+    },
+    "start_m51": {
+     "clears": 3,
+     "per_seed_alive": [
+      12828,
+      11954,
+      10677,
+      12535
+     ]
+    }
+   },
+   "maskoff_report_only": {
+    "bombs_used": 0,
+    "fatal_outward_command_decisions": 0,
+    "frames": 80000,
+    "gate_v2": "FAIL",
+    "gate_v2_reasons": [
+     "unjustified_stay_rate 0.0739 > 0.0200",
+     "stay_rate exceeds teacher shadow by 0.2472 > 0.2"
+    ],
+    "jitter_rate": 0.015935194340914276,
+    "mean_alive_frames": 9955.625,
+    "outward_command_rate": 0.0021927878826288106,
+    "per_seed_alive_frames": [
+     10000,
+     10000,
+     10000,
+     9929,
+     10000,
+     9858,
+     9858,
+     10000
+    ],
+    "unjustified_stay_rate": 0.07387033398821218
+   },
+   "mean_alive_non_cleared_report_only": null,
+   "model_sha256": "3a46dc0083107bcc99665c070a794c558b7751a40752b7d0acf9e8ff6a59ceae",
+   "parent": 48700,
+   "primary": {
+    "audit_v2": {
+     "fatal_boundary_decisions": 1,
+     "fatal_outward_command_decisions": 0,
+     "fraction_vulnerable_steps_command_outward": 0.0,
+     "fraction_vulnerable_steps_near_boundary": 0.00865882593055591,
+     "fraction_vulnerable_steps_pinned": 0.0,
+     "hit_transitions": 9,
+     "pre_vulnerable_death_transitions": 9
+    },
+    "beyond_v3m3_teacher_alive_seeds": 7,
+    "bombs_used": 0,
+    "boss_damage_mean": 153000.0,
+    "cleared_where_teacher_did_not": 1,
+    "clears": 16,
+    "deaths": 9,
+    "decisions": 197983,
+    "distinct_first_hit_decisions": 8,
+    "fatal_outward_command_decisions": 0,
+    "first_hit_decisions": [
+     null,
+     11556,
+     null,
+     6985,
+     null,
+     null,
+     3724,
+     null,
+     10297,
+     6407,
+     null,
+     null,
+     11824,
+     null,
+     null,
+     9338
+    ],
+    "gate_v2_e2_shadow_report_only": {
+     "counts": {
+      "jitter": 4018,
+      "outward": 0,
+      "stay": 142549,
+      "teacher_shadow_jitter": 1144,
+      "teacher_shadow_stay": 92263,
+      "teacher_shadow_unjustified_stay": 0,
+      "unjustified_stay": 16333
+     },
+     "freeze": {
+      "gate": "FAIL",
+      "gate_alt_floor_on_threshold": "FAIL",
+      "reasons": [
+       "unjustified_stay_rate 0.0833 > 0.0200",
+       "stay_rate exceeds teacher shadow by 0.2566 > 0.2"
+      ],
+      "stay_excess": 0.2565690786452647,
+      "unjustified_limit": 0.02,
+      "unjustified_limit_alt": 0.01
+     },
+     "freeze_v2": {
+      "gate": "FAIL",
+      "gate_v1": "FAIL",
+      "jitter_limit": 0.1058376579969281,
+      "mask_violation": false,
+      "movement_mask": true,
+      "outward_rule": "not_applicable_mask_on",
+      "reasons": [
+       "unjustified_stay_rate 0.0833 > 0.0200",
+       "stay_rate exceeds teacher shadow by 0.2566 > 0.2"
+      ]
+     },
+     "jitter_pairs": 195969,
+     "jitter_rate": 0.020503242859840076,
+     "max_identical_action_streak_under_threat": 76,
+     "outward_command_rate": 0.0,
+     "regret_threshold": 5.0,
+     "stay_rate": 0.7273130810126841,
+     "teacher_shadow_jitter_pairs": 195969,
+     "teacher_shadow_jitter_rate": 0.005837657996928086,
+     "teacher_shadow_stay_rate": 0.4707440023674194,
+     "teacher_shadow_unjustified_stay_rate": 0.0,
+     "unjustified_stay_rate": 0.083334183699501,
+     "vulnerable_decisions": 195994
+    },
+    "gate_v2_v3m3_shadow_report_only": {
+     "counts": {
+      "jitter": 4018,
+      "outward": 0,
+      "stay": 142549,
+      "teacher_shadow_jitter": 851,
+      "teacher_shadow_stay": 103585,
+      "teacher_shadow_unjustified_stay": 0,
+      "unjustified_stay": 10337
+     },
+     "freeze": {
+      "gate": "FAIL",
+      "gate_alt_floor_on_threshold": "FAIL",
+      "reasons": [
+       "unjustified_stay_rate 0.0527 > 0.0200"
+      ],
+      "stay_excess": 0.198802004142984,
+      "unjustified_limit": 0.02,
+      "unjustified_limit_alt": 0.01
+     },
+     "freeze_v2": {
+      "gate": "FAIL",
+      "gate_v1": "FAIL",
+      "jitter_limit": 0.10434252356240017,
+      "mask_violation": false,
+      "movement_mask": true,
+      "outward_rule": "not_applicable_mask_on",
+      "reasons": [
+       "unjustified_stay_rate 0.0527 > 0.0200"
+      ]
+     },
+     "jitter_pairs": 195969,
+     "jitter_rate": 0.020503242859840076,
+     "max_identical_action_streak_under_threat": 76,
+     "outward_command_rate": 0.0,
+     "regret_threshold": 5.0,
+     "stay_rate": 0.7273130810126841,
+     "teacher_shadow_jitter_pairs": 195969,
+     "teacher_shadow_jitter_rate": 0.004342523562400176,
+     "teacher_shadow_stay_rate": 0.5285110768697001,
+     "teacher_shadow_unjustified_stay_rate": 0.0,
+     "unjustified_stay_rate": 0.05274141045134035,
+     "vulnerable_decisions": 195994
+    },
+    "hits_by_segment": {
+     "boss_a1": 1,
+     "boss_a2": 1,
+     "boss_a3": 2,
+     "midboss_a1": 1,
+     "post_midboss": 4
+    },
+    "hits_by_segment_rollup": {
+     "boss": 4,
+     "midboss": 1,
+     "post_midboss": 4
+    },
+    "mask_intervention": {
+     "decisions": 197983,
+     "intervened": 404,
+     "rate": 0.002040579241652061
+    },
+    "mean_alive": 12334.0,
+    "per_seed": [
+     {
+      "alive": 12121,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        11996
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 12121,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42152,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12487,
+      "won": true
+     },
+     {
+      "alive": 12333,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12279
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 11556,
+      "frames": 12404,
+      "hit_decisions": [
+       11556
+      ],
+      "hit_segments": [
+       "boss_a3"
+      ],
+      "seed": 42153,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12323,
+      "won": true
+     },
+     {
+      "alive": 11998,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4413
+       ],
+       [
+        7440,
+        11873
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 11998,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42154,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 11860,
+      "won": true
+     },
+     {
+      "alive": 13308,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        13325
+       ]
+      ],
+      "cleared": true,
+      "deaths": 2,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 6985,
+      "frames": 13450,
+      "hit_decisions": [
+       6985,
+       7267
+      ],
+      "hit_segments": [
+       "post_midboss",
+       "post_midboss"
+      ],
+      "seed": 42155,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": false,
+      "v3m3_teacher_m37_20k": 10618,
+      "won": true
+     },
+     {
+      "alive": 12591,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12466
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 12591,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42156,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12335,
+      "won": true
+     },
+     {
+      "alive": 12489,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12364
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 12489,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42157,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 13055,
+      "won": true
+     },
+     {
+      "alive": 12883,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12900
+       ]
+      ],
+      "cleared": true,
+      "deaths": 2,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 3724,
+      "frames": 13025,
+      "hit_decisions": [
+       3724,
+       5054
+      ],
+      "hit_segments": [
+       "midboss_a1",
+       "post_midboss"
+      ],
+      "seed": 42158,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12726,
+      "won": true
+     },
+     {
+      "alive": 12059,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        11934
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 12059,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42159,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 13217,
+      "won": true
+     },
+     {
+      "alive": 12304,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12250
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 10297,
+      "frames": 12375,
+      "hit_decisions": [
+       10297
+      ],
+      "hit_segments": [
+       "boss_a2"
+      ],
+      "seed": 42160,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12575,
+      "won": true
+     },
+     {
+      "alive": 12684,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12630
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 6407,
+      "frames": 12755,
+      "hit_decisions": [
+       6407
+      ],
+      "hit_segments": [
+       "post_midboss"
+      ],
+      "seed": 42161,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12800,
+      "won": true
+     },
+     {
+      "alive": 12266,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12141
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 12266,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42162,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12121,
+      "won": true
+     },
+     {
+      "alive": 11965,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4352
+       ],
+       [
+        7440,
+        11840
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 11965,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42163,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12236,
+      "won": true
+     },
+     {
+      "alive": 12182,
+      "beyond_v3m3_teacher_alive": true,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12128
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 11824,
+      "frames": 12253,
+      "hit_decisions": [
+       11824
+      ],
+      "hit_segments": [
+       "boss_a3"
+      ],
+      "seed": 42164,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12058,
+      "won": true
+     },
+     {
+      "alive": 11586,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4262
+       ],
+       [
+        7440,
+        11461
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 11586,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42165,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 13103,
+      "won": true
+     },
+     {
+      "alive": 11818,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4326
+       ],
+       [
+        7440,
+        11693
+       ]
+      ],
+      "cleared": true,
+      "deaths": 0,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": null,
+      "frames": 11818,
+      "hit_decisions": [],
+      "hit_segments": [],
+      "seed": 42166,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 12192,
+      "won": true
+     },
+     {
+      "alive": 12757,
+      "beyond_v3m3_teacher_alive": false,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "boss_runs": [
+       [
+        2700,
+        4463
+       ],
+       [
+        7440,
+        12703
+       ]
+      ],
+      "cleared": true,
+      "deaths": 1,
+      "end_segment": "post_boss",
+      "fatal_outward_command_decisions": 0,
+      "first_hit_decision": 9338,
+      "frames": 12828,
+      "hit_decisions": [
+       9338
+      ],
+      "hit_segments": [
+       "boss_a1"
+      ],
+      "seed": 42167,
+      "truncated": false,
+      "tsr_saved": true,
+      "v3m3_teacher_cleared": true,
+      "v3m3_teacher_m37_20k": 13430,
+      "won": true
+     }
+    ],
+    "seeds_without_hit": 9,
+    "teacher_cleared_student_did_not": 0,
+    "truncations_not_clears": 0,
+    "won": 16
+   },
+   "qa14_report_only": {
+    "batch": 1024,
+    "episode": 47006,
+    "final": {
+     "adam_preconditioned_aux_step_qa14": 0.09045772865570131,
+     "adam_steps": [
+      25088.0
+     ],
+     "aux_ce": 0.892778217792511,
+     "beta2": 0.999,
+     "eps": 1e-08,
+     "lr": 0.0001,
+     "model_sha256": "3a46dc0083107bcc99665c070a794c558b7751a40752b7d0acf9e8ff6a59ceae",
+     "params_without_state": 0,
+     "raw_aux_grad_norm": 1.6579531461466017,
+     "valid_labels": 1024
+    },
+    "label": "Adam-preconditioned aux step (QA-14), report only; M52(b) method and batch",
+    "parent": 48700,
+    "replayed_decisions": 6331,
+    "start": {
+     "adam_preconditioned_aux_step_qa14": 0.08434727123535572,
+     "adam_steps": [
+      6272.0
+     ],
+     "aux_ce": 0.841551661491394,
+     "beta2": 0.999,
+     "eps": 1e-08,
+     "lr": 0.0001,
+     "model_sha256": "e70ffe176a1d0b73f5ecbdb601f9592b771fdb1a8cf1509f322511693fd68265",
+     "params_without_state": 0,
+     "raw_aux_grad_norm": 1.8967585012648875,
+     "valid_labels": 1024
+    },
+    "start_equals_m52_committed": true
+   },
+   "qa9_telemetry_report_only": {
+    "aux_grad_norm_median": 3.64410552989117,
+    "aux_minibatches": 18816,
+    "clip_factor_median": 0.10028676620318153,
+    "clipped_share_mean": 1.0,
+    "effective_aux_step_median": 0.3673350192231916,
+    "note": "clipped-gradient magnitude, not Adam's step (QA-14)",
+    "updates_with_telemetry": 588
+   },
+   "reference_clear_as_cap": 16654.0,
+   "training": {
+    "aux_curve_every_10_updates": [
+     {
+      "accuracy": 0.66015625,
+      "excluded_masked_label": 0,
+      "loss": 1.0597817990928888,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69580078125,
+      "excluded_masked_label": 0,
+      "loss": 0.9554719449952245,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.67724609375,
+      "excluded_masked_label": 0,
+      "loss": 0.9865309987217188,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6787109375,
+      "excluded_masked_label": 0,
+      "loss": 1.0034425240010023,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69482421875,
+      "excluded_masked_label": 0,
+      "loss": 0.9428924303501844,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68701171875,
+      "excluded_masked_label": 0,
+      "loss": 1.0060530472546816,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.67431640625,
+      "excluded_masked_label": 0,
+      "loss": 1.017280500382185,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69677734375,
+      "excluded_masked_label": 0,
+      "loss": 0.9339707903563976,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.697265625,
+      "excluded_masked_label": 0,
+      "loss": 0.9173375088721514,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68994140625,
+      "excluded_masked_label": 0,
+      "loss": 0.9176978543400764,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6953125,
+      "excluded_masked_label": 0,
+      "loss": 0.9371435008943081,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6904296875,
+      "excluded_masked_label": 0,
+      "loss": 0.9897912796586752,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69091796875,
+      "excluded_masked_label": 0,
+      "loss": 0.9468978494405746,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68115234375,
+      "excluded_masked_label": 0,
+      "loss": 0.9481277950108051,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.67822265625,
+      "excluded_masked_label": 0,
+      "loss": 0.9722747765481472,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6884765625,
+      "excluded_masked_label": 0,
+      "loss": 0.9585273619741201,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6669921875,
+      "excluded_masked_label": 0,
+      "loss": 0.97926364839077,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68115234375,
+      "excluded_masked_label": 0,
+      "loss": 0.9614661578088999,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6796875,
+      "excluded_masked_label": 0,
+      "loss": 0.977219071239233,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.701171875,
+      "excluded_masked_label": 0,
+      "loss": 0.9242211114615202,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.67529296875,
+      "excluded_masked_label": 0,
+      "loss": 1.0202011950314045,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6904296875,
+      "excluded_masked_label": 0,
+      "loss": 0.9310017731040716,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6826171875,
+      "excluded_masked_label": 0,
+      "loss": 0.971018111333251,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6796875,
+      "excluded_masked_label": 0,
+      "loss": 0.9936335943639278,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68212890625,
+      "excluded_masked_label": 0,
+      "loss": 0.9529046472162008,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6591796875,
+      "excluded_masked_label": 0,
+      "loss": 1.0243773385882378,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6884765625,
+      "excluded_masked_label": 0,
+      "loss": 0.9813062082976103,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6669921875,
+      "excluded_masked_label": 0,
+      "loss": 0.9755788426846266,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6796875,
+      "excluded_masked_label": 0,
+      "loss": 0.9565082862973213,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6865234375,
+      "excluded_masked_label": 0,
+      "loss": 0.9572756942361593,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.67431640625,
+      "excluded_masked_label": 0,
+      "loss": 0.9736799206584692,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.67724609375,
+      "excluded_masked_label": 0,
+      "loss": 0.9670452047139406,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6826171875,
+      "excluded_masked_label": 0,
+      "loss": 0.9396144673228264,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68603515625,
+      "excluded_masked_label": 0,
+      "loss": 0.961995636112988,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69970703125,
+      "excluded_masked_label": 0,
+      "loss": 0.8831749018281698,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.70751953125,
+      "excluded_masked_label": 0,
+      "loss": 0.8973951619118452,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69482421875,
+      "excluded_masked_label": 0,
+      "loss": 0.9050886407494545,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68896484375,
+      "excluded_masked_label": 0,
+      "loss": 0.9374018795788288,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6845703125,
+      "excluded_masked_label": 0,
+      "loss": 0.947991494089365,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71142578125,
+      "excluded_masked_label": 0,
+      "loss": 0.8730465993285179,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7138671875,
+      "excluded_masked_label": 0,
+      "loss": 0.892257041297853,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7041015625,
+      "excluded_masked_label": 0,
+      "loss": 0.9146949760615826,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69091796875,
+      "excluded_masked_label": 0,
+      "loss": 0.8981095738708973,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.68798828125,
+      "excluded_masked_label": 0,
+      "loss": 0.910021947696805,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69921875,
+      "excluded_masked_label": 0,
+      "loss": 0.8709575887769461,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71142578125,
+      "excluded_masked_label": 0,
+      "loss": 0.8887674659490585,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71484375,
+      "excluded_masked_label": 0,
+      "loss": 0.8869288749992847,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6943359375,
+      "excluded_masked_label": 0,
+      "loss": 0.920730585232377,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6962890625,
+      "excluded_masked_label": 0,
+      "loss": 0.895709803327918,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.705078125,
+      "excluded_masked_label": 0,
+      "loss": 0.8901787828654051,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.6923828125,
+      "excluded_masked_label": 0,
+      "loss": 0.9004377201199532,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7158203125,
+      "excluded_masked_label": 0,
+      "loss": 0.8590436298400164,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.693359375,
+      "excluded_masked_label": 0,
+      "loss": 0.8888951167464256,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.71728515625,
+      "excluded_masked_label": 0,
+      "loss": 0.85930479131639,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69189453125,
+      "excluded_masked_label": 0,
+      "loss": 0.9043812770396471,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7216796875,
+      "excluded_masked_label": 0,
+      "loss": 0.8838757090270519,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.69189453125,
+      "excluded_masked_label": 0,
+      "loss": 0.8970447676256299,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.703125,
+      "excluded_masked_label": 0,
+      "loss": 0.8684071712195873,
+      "n": 2048
+     },
+     {
+      "accuracy": 0.7099609375,
+      "excluded_masked_label": 0,
+      "loss": 0.8564249388873577,
+      "n": 2048
+     }
+    ],
+    "aux_excluded_masked_label_total": 0,
+    "aux_last10": {
+     "accuracy": 0.7123046875,
+     "loss": 0.8533521370962263
+    },
+    "aux_samples_total": 1204224,
+    "critic_only_updates": 0,
+    "critic_warmup_check": null,
+    "curve_mean_finished_episode_alive_frames": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9858.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     7938.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9858.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     8285.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     8304.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     9929.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     10000.0,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "decisions": 301056,
+    "episodes": 30,
+    "explained_variance_mean_last10": 0.75605773382542,
+    "kl_to_parent": {
+     "curve_every_10_updates": [
+      0.0034284028224647045,
+      0.018636826425790787,
+      0.031172627583146095,
+      0.029296474531292915,
+      0.07634668052196503,
+      0.06380581855773926,
+      0.022942032665014267,
+      0.35644373297691345,
+      0.04772685840725899,
+      0.2662724554538727,
+      0.09554827958345413,
+      0.3552890121936798,
+      0.20872549712657928,
+      0.48455744981765747,
+      0.20533768832683563,
+      0.3354748487472534,
+      0.29090753197669983,
+      0.24326804280281067,
+      0.1308286041021347,
+      0.6270145773887634,
+      0.1998278945684433,
+      0.5181379914283752,
+      0.1592678278684616,
+      0.3888673782348633,
+      0.17467278242111206,
+      0.18788190186023712,
+      0.4195672273635864,
+      0.18574117124080658,
+      0.23325645923614502,
+      0.2575174868106842,
+      0.21465913951396942,
+      0.6284307241439819,
+      0.6290631890296936,
+      0.29106682538986206,
+      0.2636718153953552,
+      0.8857700228691101,
+      0.7508941888809204,
+      0.4613661766052246,
+      0.755883514881134,
+      0.20239464938640594,
+      0.485120564699173,
+      0.26473769545555115,
+      0.32883208990097046,
+      0.2180803120136261,
+      0.08808835595846176,
+      0.49470046162605286,
+      0.1961570531129837,
+      0.2443070411682129,
+      0.5670016407966614,
+      0.35489359498023987,
+      0.20473209023475647,
+      0.4218411445617676,
+      0.17835421860218048,
+      0.360573410987854,
+      0.29529869556427,
+      0.24765443801879883,
+      0.4286496043205261,
+      0.4260231554508209,
+      0.3916911482810974
+     ],
+     "first": 0.0034284028224647045,
+     "last": 0.31150463223457336,
+     "max": 1.5690728425979614,
+     "mean": 0.30464851500571
+    },
+    "reward_component_totals_unscaled": {
+     "bomb": 0.0,
+     "damage": 49561.99062499994,
+     "death": -6900.0,
+     "graze": 4.142999999999978,
+     "shaping": 21809.00885145616,
+     "stay": -45342.0,
+     "survival": 299462.0,
+     "total": 3185.9514247645616,
+     "total_unscaled": 318595.1424764562,
+     "win": 0.0
+    },
+    "shaping_share": 0.05154829596136332,
+    "train_mask_activity_share": 0.00656688456632653,
+    "updates": 588
+   },
+   "training_seeds": [
+    68700,
+    68701,
+    68702,
+    68703,
+    68704,
+    68705,
+    68706,
+    68707,
+    68708,
+    68709,
+    68710,
+    68711,
+    68712,
+    68713,
+    68714,
+    68715,
+    68716,
+    68717,
+    68718,
+    68719,
+    68720,
+    68721,
+    68722,
+    68723,
+    68724,
+    68725,
+    68726,
+    68727,
+    68728,
+    68729,
+    68730
+   ],
+   "vs_reference_per_seed": [
+    {
+     "alive": 12121,
+     "cleared": true,
+     "ref_alive": 12828,
+     "ref_cleared": true,
+     "seed": 42152
+    },
+    {
+     "alive": 12333,
+     "cleared": true,
+     "ref_alive": 11954,
+     "ref_cleared": true,
+     "seed": 42153
+    },
+    {
+     "alive": 11998,
+     "cleared": true,
+     "ref_alive": 10677,
+     "ref_cleared": false,
+     "seed": 42154
+    },
+    {
+     "alive": 13308,
+     "cleared": true,
+     "ref_alive": 12535,
+     "ref_cleared": true,
+     "seed": 42155
+    },
+    {
+     "alive": 12591,
+     "cleared": true,
+     "ref_alive": 11837,
+     "ref_cleared": true,
+     "seed": 42156
+    },
+    {
+     "alive": 12489,
+     "cleared": true,
+     "ref_alive": 12998,
+     "ref_cleared": true,
+     "seed": 42157
+    },
+    {
+     "alive": 12883,
+     "cleared": true,
+     "ref_alive": 11938,
+     "ref_cleared": false,
+     "seed": 42158
+    },
+    {
+     "alive": 12059,
+     "cleared": true,
+     "ref_alive": 11681,
+     "ref_cleared": true,
+     "seed": 42159
+    },
+    {
+     "alive": 12304,
+     "cleared": true,
+     "ref_alive": 12205,
+     "ref_cleared": true,
+     "seed": 42160
+    },
+    {
+     "alive": 12684,
+     "cleared": true,
+     "ref_alive": 11502,
+     "ref_cleared": false,
+     "seed": 42161
+    },
+    {
+     "alive": 12266,
+     "cleared": true,
+     "ref_alive": 10031,
+     "ref_cleared": false,
+     "seed": 42162
+    },
+    {
+     "alive": 11965,
+     "cleared": true,
+     "ref_alive": 11688,
+     "ref_cleared": true,
+     "seed": 42163
+    },
+    {
+     "alive": 12182,
+     "cleared": true,
+     "ref_alive": 12330,
+     "ref_cleared": true,
+     "seed": 42164
+    },
+    {
+     "alive": 11586,
+     "cleared": true,
+     "ref_alive": 11753,
+     "ref_cleared": false,
+     "seed": 42165
+    },
+    {
+     "alive": 11818,
+     "cleared": true,
+     "ref_alive": 10563,
+     "ref_cleared": false,
+     "seed": 42166
+    },
+    {
+     "alive": 12757,
+     "cleared": true,
+     "ref_alive": 11991,
+     "ref_cleared": true,
+     "seed": 42167
+    }
+   ]
+  }
+ },
+ "decisions": {
+  "per_candidate": {
+   "e25_t3_48500": 1041561,
+   "e25_t3_48600": 1053820,
+   "e25_t3_48700": 1104478
+  },
+  "total": 3199859
+ },
+ "experiment": "E25",
+ "failed_jobs": [],
+ "infrastructure_interruptions": [
+  {
+   "charged_worst_case": [
+    {
+     "block": "e25_t3_48600/lc/100352",
+     "candidate": "e25_t3_48600",
+     "decisions": 20000,
+     "seed": 42154
+    },
+    {
+     "block": "e25_t3_48700/lc/200704",
+     "candidate": "e25_t3_48700",
+     "decisions": 20000,
+     "seed": 42152
+    },
+    {
+     "block": "e25_t3_48700/lc/200704",
+     "candidate": "e25_t3_48700",
+     "decisions": 20000,
+     "seed": 42153
+    },
+    {
+     "block": "e25_t3_48700/lc/200704",
+     "candidate": "e25_t3_48700",
+     "decisions": 20000,
+     "seed": 42154
+    },
+    {
+     "block": "e25_t3_48700/lc/200704",
+     "candidate": "e25_t3_48700",
+     "decisions": 20000,
+     "seed": 42155
+    }
+   ],
+   "resumed_utc": "2026-12-01T01:34:06Z"
+  },
+  {
+   "card_skips_superseded_by_this_pass": [
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66518",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66519",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66520",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66521",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66522",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66523",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66524",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66525",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66526",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48500",
+     "job": "card_e25_t3_48500_66527",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68717",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68718",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68719",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68720",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68721",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68722",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68723",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68724",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68725",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68726",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48700",
+     "job": "card_e25_t3_48700_68727",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67619",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67620",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67621",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67622",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67623",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67624",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67625",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67626",
+     "skipped": "hard_stop"
+    },
+    {
+     "candidate": "e25_t3_48600",
+     "job": "card_e25_t3_48600_67627",
+     "skipped": "hard_stop"
+    }
+   ],
+   "charged_worst_case": [],
+   "resumed_utc": "2026-12-01T01:43:07Z"
+  }
+ ],
+ "limits_named_before_run": [
+  "QA-15: mean alive is non-monotone once clears occur; it enters the criteria only as the brief wrote it (>= 0.95 x reference for SUPPORTED, <= reference for FALSIFIED); clear-as-cap is reported beside it.",
+  "Gate v3 U3 not run (written reason in the preregistration).",
+  "The continuation re-creates the aux minibatch RNG and the torch/numpy/python RNG from the parent id (E21).",
+  "E25 vs E22c is not budget-matched."
+ ],
+ "preregistration": "T-20261128-175",
+ "references_m51_e23_maskon": {
+  "48500": {
+   "clears": 11,
+   "mean_alive": 12176.9375
+  },
+  "48600": {
+   "clears": 8,
+   "mean_alive": 12098.5
+  },
+  "48700": {
+   "clears": 10,
+   "mean_alive": 11781.9375
+  }
+ },
+ "schema": "e25_t3_budget_scaling_v1",
+ "sealed_final_seeds_used": 0,
+ "skipped_jobs": [],
+ "spec": {
+  "cap": 20000,
+  "eval_seeds": [
+   42152,
+   42153,
+   42154,
+   42155,
+   42156,
+   42157,
+   42158,
+   42159,
+   42160,
+   42161,
+   42162,
+   42163,
+   42164,
+   42165,
+   42166,
+   42167
+  ],
+  "hard_stop_per_candidate": 1300000,
+  "lc_seeds": [
+   42152,
+   42153,
+   42154,
+   42155
+  ],
+  "lc_steps": [
+   100352,
+   200704
+  ],
+  "maskoff_cap": 10000,
+  "maskoff_seeds": [
+   42152,
+   42153,
+   42154,
+   42155,
+   42156,
+   42157,
+   42158,
+   42159
+  ],
+  "phase": 25088,
+  "phases": 12,
+  "ppo_decisions": 301056,
+  "seed_blocks": {
+   "dev": [
+    42152,
+    42167
+   ],
+   "e25_48500": [
+    66500,
+    67499
+   ],
+   "e25_48600": [
+    67600,
+    68599
+   ],
+   "e25_48700": [
+    68700,
+    69699
+   ],
+   "e8_e13r": [
+    50500,
+    58799
+   ],
+   "m54": [
+    60500,
+    65799
+   ],
+   "ppo_47k": [
+    47000,
+    47999
+   ],
+   "sealed": [
+    43000,
+    43099
+   ]
+  }
+ },
+ "task": "M55",
+ "verdict": {
+  "H55": "SUPPORTED"
+ },
+ "verdict_evidence": {
+  "bombs": 0,
+  "candidates_clears_ge_reference": 3,
+  "candidates_mean_alive_le_reference": 1,
+  "clears": {
+   "48500": 14,
+   "48600": 15,
+   "48700": 16
+  },
+  "evaluation_complete": true,
+  "fatal_outward_wall": 0,
+  "mean_alive": {
+   "48500": 11808.6875,
+   "48600": 12256.9375,
+   "48700": 12334.0
+  },
+  "mean_alive_ratio_vs_reference": {
+   "48500": 0.9697584060031514,
+   "48600": 1.013095631689879,
+   "48700": 1.0468566821034315
+  },
+  "reference_clears": {
+   "48500": 11,
+   "48600": 8,
+   "48700": 10
+  },
+  "reference_mean_alive": {
+   "48500": 12176.9375,
+   "48600": 12098.5,
+   "48700": 11781.9375
+  },
+  "report_only": {
+   "e25_total_clears_vs_e22c_42_of_48": {
+    "e22c": 42,
+    "e25": 45,
+    "note": "DAgger vs PPO on equal inputs and labels, NOT matched in budget"
+   }
+  },
+  "total_clears": 45
+ }
+}

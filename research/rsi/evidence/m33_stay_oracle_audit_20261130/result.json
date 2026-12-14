@@ -1,0 +1,1026 @@
+{
+ "budget": {
+  "cap_per_student": 719777,
+  "fidelity_worst": 122880,
+  "hard_stop": 2500000,
+  "lookahead_budget": 2159331,
+  "precheck": 70987,
+  "replays": 73401,
+  "rollouts": 73401
+ },
+ "config": {
+  "H": 120,
+  "K_hold": 8,
+  "continuations": [
+   "E2 teacher (risk_aware_action)",
+   "E13 ORACLE-48500 student cec33e9371c2 (masked argmax)"
+  ],
+  "early_stop_at_hit": true,
+  "fidelity_seed": 3334,
+  "hard_stop": 2500000,
+  "hit_rule": "alive_drop",
+  "k0": "audited E17 student policy from t = 1",
+  "lazy": "teacher first; student iff teacher hit",
+  "regret_threshold": 5.0,
+  "seeds": [
+   47600,
+   47601,
+   47602,
+   47603
+  ],
+  "select_seed": 3333,
+  "strata": {
+   "J": 100,
+   "M": 50,
+   "U": 100
+  },
+  "students": {
+   "48500": "d72ca9de8266192d4275c1ffd7a5c2c915f1c1d6f0be2392a463b7219ad11248",
+   "48600": "e77cfddb1065d0ddfbefda1a1d7e26e852cb58b8daf1d13aa72add4fe8dcec8f",
+   "48700": "ba66eba0a85f5240db4181a2f1f0f13355cf6739419b5b32a13ee28ec9694e40"
+  }
+ },
+ "decisions": {
+  "fidelity": 43682,
+  "lookahead": 1649727,
+  "precheck": 70987,
+  "replays": 73401,
+  "rollouts": 73401,
+  "total": 1911198
+ },
+ "dev_eval_seeds_used_in_run": 0,
+ "f_U_by_student": {
+  "48500": {
+   "f_U": 0.04,
+   "flagged_pool": 1619
+  },
+  "48600": {
+   "f_U": 0.13,
+   "flagged_pool": 701
+  },
+  "48700": {
+   "f_U": 0.06,
+   "flagged_pool": 1080
+  }
+ },
+ "fallback_seeds_used": false,
+ "flag_precision": {
+  "48500": {
+   "P_chosen_fatal_given_J": 0.02,
+   "P_chosen_fatal_given_M": 0.0,
+   "P_chosen_fatal_given_U": 0.04
+  },
+  "48600": {
+   "P_chosen_fatal_given_J": 0.18,
+   "P_chosen_fatal_given_M": 0.0,
+   "P_chosen_fatal_given_U": 0.13
+  },
+  "48700": {
+   "P_chosen_fatal_given_J": 0.05,
+   "P_chosen_fatal_given_M": 0.0,
+   "P_chosen_fatal_given_U": 0.06
+  },
+  "pooled": {
+   "P_chosen_fatal_given_J": 0.08333333333333333,
+   "P_chosen_fatal_given_M": 0.0,
+   "P_chosen_fatal_given_U": 0.07666666666666666
+  }
+ },
+ "h33": {
+  "f_J_pooled": 0.08333333333333333,
+  "f_U_pooled": 0.07666666666666666,
+  "hypothesis_H33": "SUPPORTED",
+  "rule": "TEACHER-DISAGREEMENT if f_U <= 0.10; REAL-DANGER if f_U >= 0.25 and f_U >= 2 f_J; else MIXED",
+  "verdict": "TEACHER-DISAGREEMENT"
+ },
+ "oracle": "M25_BESTOF_H120",
+ "per_student": {
+  "48500": {
+   "J": {
+    "all": {
+     "chosen_fatal": 2,
+     "chosen_fatal_rate": 0.02,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 2,
+     "f_chosen_death_after_hold": 1,
+     "f_chosen_death_within_hold": 1,
+     "f_rate": 0.02,
+     "f_rate_nonempty": 0.02,
+     "k0_hit": 20,
+     "k0_hit_rate": 0.2,
+     "mean_safe_set_size": 16.89,
+     "oracle_label_is_stay": 67,
+     "states": 100,
+     "teacher_label_fatal": 3,
+     "teacher_label_fatal_rate_nonempty": 0.03,
+     "teacher_label_is_stay": 68
+    },
+    "elsewhere": {
+     "chosen_fatal": 0,
+     "chosen_fatal_rate": 0.0,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 0,
+     "f_chosen_death_after_hold": 0,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.0,
+     "f_rate_nonempty": 0.0,
+     "k0_hit": 0,
+     "k0_hit_rate": 0.0,
+     "mean_safe_set_size": 17.3625,
+     "oracle_label_is_stay": 54,
+     "states": 80,
+     "teacher_label_fatal": 1,
+     "teacher_label_fatal_rate_nonempty": 0.0125,
+     "teacher_label_is_stay": 53
+    },
+    "pre_hit": {
+     "chosen_fatal": 2,
+     "chosen_fatal_rate": 0.1,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 2,
+     "f_chosen_death_after_hold": 1,
+     "f_chosen_death_within_hold": 1,
+     "f_rate": 0.1,
+     "f_rate_nonempty": 0.1,
+     "k0_hit": 20,
+     "k0_hit_rate": 1.0,
+     "mean_safe_set_size": 15.0,
+     "oracle_label_is_stay": 13,
+     "states": 20,
+     "teacher_label_fatal": 2,
+     "teacher_label_fatal_rate_nonempty": 0.1,
+     "teacher_label_is_stay": 15
+    }
+   },
+   "M": {
+    "all": {
+     "chosen_fatal": 0,
+     "chosen_fatal_rate": 0.0,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 0,
+     "f_chosen_death_after_hold": 0,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.0,
+     "f_rate_nonempty": 0.0,
+     "k0_hit": 0,
+     "k0_hit_rate": 0.0,
+     "mean_safe_set_size": 17.76,
+     "oracle_label_is_stay": 10,
+     "states": 50,
+     "teacher_label_fatal": 0,
+     "teacher_label_fatal_rate_nonempty": 0.0,
+     "teacher_label_is_stay": 10
+    },
+    "elsewhere": {
+     "chosen_fatal": 0,
+     "chosen_fatal_rate": 0.0,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 0,
+     "f_chosen_death_after_hold": 0,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.0,
+     "f_rate_nonempty": 0.0,
+     "k0_hit": 0,
+     "k0_hit_rate": 0.0,
+     "mean_safe_set_size": 17.76,
+     "oracle_label_is_stay": 10,
+     "states": 50,
+     "teacher_label_fatal": 0,
+     "teacher_label_fatal_rate_nonempty": 0.0,
+     "teacher_label_is_stay": 10
+    },
+    "pre_hit": {
+     "chosen_fatal": 0,
+     "chosen_fatal_rate": null,
+     "empty_rate": null,
+     "empty_safe_set": 0,
+     "f": 0,
+     "f_chosen_death_after_hold": 0,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": null,
+     "f_rate_nonempty": null,
+     "k0_hit": 0,
+     "k0_hit_rate": null,
+     "mean_safe_set_size": null,
+     "oracle_label_is_stay": 0,
+     "states": 0,
+     "teacher_label_fatal": 0,
+     "teacher_label_fatal_rate_nonempty": null,
+     "teacher_label_is_stay": 0
+    }
+   },
+   "U": {
+    "all": {
+     "chosen_fatal": 4,
+     "chosen_fatal_rate": 0.04,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 4,
+     "f_chosen_death_after_hold": 4,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.04,
+     "f_rate_nonempty": 0.04,
+     "k0_hit": 24,
+     "k0_hit_rate": 0.24,
+     "mean_safe_set_size": 16.64,
+     "oracle_label_is_stay": 1,
+     "states": 100,
+     "teacher_label_fatal": 1,
+     "teacher_label_fatal_rate_nonempty": 0.01,
+     "teacher_label_is_stay": 0
+    },
+    "elsewhere": {
+     "chosen_fatal": 0,
+     "chosen_fatal_rate": 0.0,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 0,
+     "f_chosen_death_after_hold": 0,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.0,
+     "f_rate_nonempty": 0.0,
+     "k0_hit": 0,
+     "k0_hit_rate": 0.0,
+     "mean_safe_set_size": 17.092105263157894,
+     "oracle_label_is_stay": 0,
+     "states": 76,
+     "teacher_label_fatal": 0,
+     "teacher_label_fatal_rate_nonempty": 0.0,
+     "teacher_label_is_stay": 0
+    },
+    "pre_hit": {
+     "chosen_fatal": 4,
+     "chosen_fatal_rate": 0.16666666666666666,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 4,
+     "f_chosen_death_after_hold": 4,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.16666666666666666,
+     "f_rate_nonempty": 0.16666666666666666,
+     "k0_hit": 24,
+     "k0_hit_rate": 1.0,
+     "mean_safe_set_size": 15.208333333333334,
+     "oracle_label_is_stay": 1,
+     "states": 24,
+     "teacher_label_fatal": 1,
+     "teacher_label_fatal_rate_nonempty": 0.041666666666666664,
+     "teacher_label_is_stay": 0
+    }
+   }
+  },
+  "48600": {
+   "J": {
+    "all": {
+     "chosen_fatal": 18,
+     "chosen_fatal_rate": 0.18,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 18,
+     "f_chosen_death_after_hold": 11,
+     "f_chosen_death_within_hold": 7,
+     "f_rate": 0.18,
+     "f_rate_nonempty": 0.18,
+     "k0_hit": 25,
+     "k0_hit_rate": 0.25,
+     "mean_safe_set_size": 15.76,
+     "oracle_label_is_stay": 52,
+     "states": 100,
+     "teacher_label_fatal": 19,
+     "teacher_label_fatal_rate_nonempty": 0.19,
+     "teacher_label_is_stay": 66
+    },
+    "elsewhere": {
+     "chosen_fatal": 2,
+     "chosen_fatal_rate": 0.02666666666666667,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 2,
+     "f_chosen_death_after_hold": 2,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.02666666666666667,
+     "f_rate_nonempty": 0.02666666666666667,
+     "k0_hit": 0,
+     "k0_hit_rate": 0.0,
+     "mean_safe_set_size": 17.30666666666667,
+     "oracle_label_is_stay": 44,
+     "states": 75,
+     "teacher_label_fatal": 3,
+     "teacher_label_fatal_rate_nonempty": 0.04,
+     "teacher_label_is_stay": 45
+    },
+    "pre_hit": {
+     "chosen_fatal": 16,
+     "chosen_fatal_rate": 0.64,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 16,
+     "f_chosen_death_after_hold": 9,
+     "f_chosen_death_within_hold": 7,
+     "f_rate": 0.64,
+     "f_rate_nonempty": 0.64,
+     "k0_hit": 25,
+     "k0_hit_rate": 1.0,
+     "mean_safe_set_size": 11.12,
+     "oracle_label_is_stay": 8,
+     "states": 25,
+     "teacher_label_fatal": 16,
+     "teacher_label_fatal_rate_nonempty": 0.64,
+     "teacher_label_is_stay": 21
+    }
+   },
+   "M": {
+    "all": {
+     "chosen_fatal": 0,
+     "chosen_fatal_rate": 0.0,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 0,
+     "f_chosen_death_after_hold": 0,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.0,
+     "f_rate_nonempty": 0.0,
+     "k0_hit": 7,
+     "k0_hit_rate": 0.14,
+     "mean_safe_set_size": 17.64,
+     "oracle_label_is_stay": 10,
+     "states": 50,
+     "teacher_label_fatal": 0,
+     "teacher_label_fatal_rate_nonempty": 0.0,
+     "teacher_label_is_stay": 10
+    },
+    "elsewhere": {
+     "chosen_fatal": 0,
+     "chosen_fatal_rate": 0.0,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 0,
+     "f_chosen_death_after_hold": 0,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.0,
+     "f_rate_nonempty": 0.0,
+     "k0_hit": 0,
+     "k0_hit_rate": 0.0,
+     "mean_safe_set_size": 17.74418604651163,
+     "oracle_label_is_stay": 7,
+     "states": 43,
+     "teacher_label_fatal": 0,
+     "teacher_label_fatal_rate_nonempty": 0.0,
+     "teacher_label_is_stay": 7
+    },
+    "pre_hit": {
+     "chosen_fatal": 0,
+     "chosen_fatal_rate": 0.0,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 0,
+     "f_chosen_death_after_hold": 0,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.0,
+     "f_rate_nonempty": 0.0,
+     "k0_hit": 7,
+     "k0_hit_rate": 1.0,
+     "mean_safe_set_size": 17.0,
+     "oracle_label_is_stay": 3,
+     "states": 7,
+     "teacher_label_fatal": 0,
+     "teacher_label_fatal_rate_nonempty": 0.0,
+     "teacher_label_is_stay": 3
+    }
+   },
+   "U": {
+    "all": {
+     "chosen_fatal": 13,
+     "chosen_fatal_rate": 0.13,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 13,
+     "f_chosen_death_after_hold": 13,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.13,
+     "f_rate_nonempty": 0.13,
+     "k0_hit": 27,
+     "k0_hit_rate": 0.27,
+     "mean_safe_set_size": 16.04,
+     "oracle_label_is_stay": 0,
+     "states": 100,
+     "teacher_label_fatal": 0,
+     "teacher_label_fatal_rate_nonempty": 0.0,
+     "teacher_label_is_stay": 0
+    },
+    "elsewhere": {
+     "chosen_fatal": 1,
+     "chosen_fatal_rate": 0.0136986301369863,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 1,
+     "f_chosen_death_after_hold": 1,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.0136986301369863,
+     "f_rate_nonempty": 0.0136986301369863,
+     "k0_hit": 0,
+     "k0_hit_rate": 0.0,
+     "mean_safe_set_size": 17.041095890410958,
+     "oracle_label_is_stay": 0,
+     "states": 73,
+     "teacher_label_fatal": 0,
+     "teacher_label_fatal_rate_nonempty": 0.0,
+     "teacher_label_is_stay": 0
+    },
+    "pre_hit": {
+     "chosen_fatal": 12,
+     "chosen_fatal_rate": 0.4444444444444444,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 12,
+     "f_chosen_death_after_hold": 12,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.4444444444444444,
+     "f_rate_nonempty": 0.4444444444444444,
+     "k0_hit": 27,
+     "k0_hit_rate": 1.0,
+     "mean_safe_set_size": 13.333333333333334,
+     "oracle_label_is_stay": 0,
+     "states": 27,
+     "teacher_label_fatal": 0,
+     "teacher_label_fatal_rate_nonempty": 0.0,
+     "teacher_label_is_stay": 0
+    }
+   }
+  },
+  "48700": {
+   "J": {
+    "all": {
+     "chosen_fatal": 5,
+     "chosen_fatal_rate": 0.05,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 5,
+     "f_chosen_death_after_hold": 3,
+     "f_chosen_death_within_hold": 2,
+     "f_rate": 0.05,
+     "f_rate_nonempty": 0.05,
+     "k0_hit": 13,
+     "k0_hit_rate": 0.13,
+     "mean_safe_set_size": 16.5,
+     "oracle_label_is_stay": 61,
+     "states": 100,
+     "teacher_label_fatal": 5,
+     "teacher_label_fatal_rate_nonempty": 0.05,
+     "teacher_label_is_stay": 64
+    },
+    "elsewhere": {
+     "chosen_fatal": 1,
+     "chosen_fatal_rate": 0.011494252873563218,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 1,
+     "f_chosen_death_after_hold": 1,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.011494252873563218,
+     "f_rate_nonempty": 0.011494252873563218,
+     "k0_hit": 0,
+     "k0_hit_rate": 0.0,
+     "mean_safe_set_size": 16.93103448275862,
+     "oracle_label_is_stay": 54,
+     "states": 87,
+     "teacher_label_fatal": 1,
+     "teacher_label_fatal_rate_nonempty": 0.011494252873563218,
+     "teacher_label_is_stay": 54
+    },
+    "pre_hit": {
+     "chosen_fatal": 4,
+     "chosen_fatal_rate": 0.3076923076923077,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 4,
+     "f_chosen_death_after_hold": 2,
+     "f_chosen_death_within_hold": 2,
+     "f_rate": 0.3076923076923077,
+     "f_rate_nonempty": 0.3076923076923077,
+     "k0_hit": 13,
+     "k0_hit_rate": 1.0,
+     "mean_safe_set_size": 13.615384615384615,
+     "oracle_label_is_stay": 7,
+     "states": 13,
+     "teacher_label_fatal": 4,
+     "teacher_label_fatal_rate_nonempty": 0.3076923076923077,
+     "teacher_label_is_stay": 10
+    }
+   },
+   "M": {
+    "all": {
+     "chosen_fatal": 0,
+     "chosen_fatal_rate": 0.0,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 0,
+     "f_chosen_death_after_hold": 0,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.0,
+     "f_rate_nonempty": 0.0,
+     "k0_hit": 5,
+     "k0_hit_rate": 0.1,
+     "mean_safe_set_size": 17.74,
+     "oracle_label_is_stay": 14,
+     "states": 50,
+     "teacher_label_fatal": 1,
+     "teacher_label_fatal_rate_nonempty": 0.02,
+     "teacher_label_is_stay": 13
+    },
+    "elsewhere": {
+     "chosen_fatal": 0,
+     "chosen_fatal_rate": 0.0,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 0,
+     "f_chosen_death_after_hold": 0,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.0,
+     "f_rate_nonempty": 0.0,
+     "k0_hit": 0,
+     "k0_hit_rate": 0.0,
+     "mean_safe_set_size": 17.77777777777778,
+     "oracle_label_is_stay": 12,
+     "states": 45,
+     "teacher_label_fatal": 1,
+     "teacher_label_fatal_rate_nonempty": 0.022222222222222223,
+     "teacher_label_is_stay": 11
+    },
+    "pre_hit": {
+     "chosen_fatal": 0,
+     "chosen_fatal_rate": 0.0,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 0,
+     "f_chosen_death_after_hold": 0,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.0,
+     "f_rate_nonempty": 0.0,
+     "k0_hit": 5,
+     "k0_hit_rate": 1.0,
+     "mean_safe_set_size": 17.4,
+     "oracle_label_is_stay": 2,
+     "states": 5,
+     "teacher_label_fatal": 0,
+     "teacher_label_fatal_rate_nonempty": 0.0,
+     "teacher_label_is_stay": 2
+    }
+   },
+   "U": {
+    "all": {
+     "chosen_fatal": 6,
+     "chosen_fatal_rate": 0.06,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 6,
+     "f_chosen_death_after_hold": 5,
+     "f_chosen_death_within_hold": 1,
+     "f_rate": 0.06,
+     "f_rate_nonempty": 0.06,
+     "k0_hit": 29,
+     "k0_hit_rate": 0.29,
+     "mean_safe_set_size": 15.71,
+     "oracle_label_is_stay": 0,
+     "states": 100,
+     "teacher_label_fatal": 6,
+     "teacher_label_fatal_rate_nonempty": 0.06,
+     "teacher_label_is_stay": 0
+    },
+    "elsewhere": {
+     "chosen_fatal": 1,
+     "chosen_fatal_rate": 0.014084507042253521,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 1,
+     "f_chosen_death_after_hold": 1,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.014084507042253521,
+     "f_rate_nonempty": 0.014084507042253521,
+     "k0_hit": 0,
+     "k0_hit_rate": 0.0,
+     "mean_safe_set_size": 16.464788732394368,
+     "oracle_label_is_stay": 0,
+     "states": 71,
+     "teacher_label_fatal": 0,
+     "teacher_label_fatal_rate_nonempty": 0.0,
+     "teacher_label_is_stay": 0
+    },
+    "pre_hit": {
+     "chosen_fatal": 5,
+     "chosen_fatal_rate": 0.1724137931034483,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 5,
+     "f_chosen_death_after_hold": 4,
+     "f_chosen_death_within_hold": 1,
+     "f_rate": 0.1724137931034483,
+     "f_rate_nonempty": 0.1724137931034483,
+     "k0_hit": 29,
+     "k0_hit_rate": 1.0,
+     "mean_safe_set_size": 13.862068965517242,
+     "oracle_label_is_stay": 0,
+     "states": 29,
+     "teacher_label_fatal": 6,
+     "teacher_label_fatal_rate_nonempty": 0.20689655172413793,
+     "teacher_label_is_stay": 0
+    }
+   }
+  },
+  "pooled": {
+   "J": {
+    "all": {
+     "chosen_fatal": 25,
+     "chosen_fatal_rate": 0.08333333333333333,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 25,
+     "f_chosen_death_after_hold": 15,
+     "f_chosen_death_within_hold": 10,
+     "f_rate": 0.08333333333333333,
+     "f_rate_nonempty": 0.08333333333333333,
+     "k0_hit": 58,
+     "k0_hit_rate": 0.19333333333333333,
+     "mean_safe_set_size": 16.383333333333333,
+     "oracle_label_is_stay": 180,
+     "states": 300,
+     "teacher_label_fatal": 27,
+     "teacher_label_fatal_rate_nonempty": 0.09,
+     "teacher_label_is_stay": 198
+    },
+    "elsewhere": {
+     "chosen_fatal": 3,
+     "chosen_fatal_rate": 0.012396694214876033,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 3,
+     "f_chosen_death_after_hold": 3,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.012396694214876033,
+     "f_rate_nonempty": 0.012396694214876033,
+     "k0_hit": 0,
+     "k0_hit_rate": 0.0,
+     "mean_safe_set_size": 17.1900826446281,
+     "oracle_label_is_stay": 152,
+     "states": 242,
+     "teacher_label_fatal": 5,
+     "teacher_label_fatal_rate_nonempty": 0.02066115702479339,
+     "teacher_label_is_stay": 152
+    },
+    "pre_hit": {
+     "chosen_fatal": 22,
+     "chosen_fatal_rate": 0.3793103448275862,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 22,
+     "f_chosen_death_after_hold": 12,
+     "f_chosen_death_within_hold": 10,
+     "f_rate": 0.3793103448275862,
+     "f_rate_nonempty": 0.3793103448275862,
+     "k0_hit": 58,
+     "k0_hit_rate": 1.0,
+     "mean_safe_set_size": 13.017241379310345,
+     "oracle_label_is_stay": 28,
+     "states": 58,
+     "teacher_label_fatal": 22,
+     "teacher_label_fatal_rate_nonempty": 0.3793103448275862,
+     "teacher_label_is_stay": 46
+    }
+   },
+   "M": {
+    "all": {
+     "chosen_fatal": 0,
+     "chosen_fatal_rate": 0.0,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 0,
+     "f_chosen_death_after_hold": 0,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.0,
+     "f_rate_nonempty": 0.0,
+     "k0_hit": 12,
+     "k0_hit_rate": 0.08,
+     "mean_safe_set_size": 17.713333333333335,
+     "oracle_label_is_stay": 34,
+     "states": 150,
+     "teacher_label_fatal": 1,
+     "teacher_label_fatal_rate_nonempty": 0.006666666666666667,
+     "teacher_label_is_stay": 33
+    },
+    "elsewhere": {
+     "chosen_fatal": 0,
+     "chosen_fatal_rate": 0.0,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 0,
+     "f_chosen_death_after_hold": 0,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.0,
+     "f_rate_nonempty": 0.0,
+     "k0_hit": 0,
+     "k0_hit_rate": 0.0,
+     "mean_safe_set_size": 17.76086956521739,
+     "oracle_label_is_stay": 29,
+     "states": 138,
+     "teacher_label_fatal": 1,
+     "teacher_label_fatal_rate_nonempty": 0.007246376811594203,
+     "teacher_label_is_stay": 28
+    },
+    "pre_hit": {
+     "chosen_fatal": 0,
+     "chosen_fatal_rate": 0.0,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 0,
+     "f_chosen_death_after_hold": 0,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.0,
+     "f_rate_nonempty": 0.0,
+     "k0_hit": 12,
+     "k0_hit_rate": 1.0,
+     "mean_safe_set_size": 17.166666666666668,
+     "oracle_label_is_stay": 5,
+     "states": 12,
+     "teacher_label_fatal": 0,
+     "teacher_label_fatal_rate_nonempty": 0.0,
+     "teacher_label_is_stay": 5
+    }
+   },
+   "U": {
+    "all": {
+     "chosen_fatal": 23,
+     "chosen_fatal_rate": 0.07666666666666666,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 23,
+     "f_chosen_death_after_hold": 22,
+     "f_chosen_death_within_hold": 1,
+     "f_rate": 0.07666666666666666,
+     "f_rate_nonempty": 0.07666666666666666,
+     "k0_hit": 80,
+     "k0_hit_rate": 0.26666666666666666,
+     "mean_safe_set_size": 16.13,
+     "oracle_label_is_stay": 1,
+     "states": 300,
+     "teacher_label_fatal": 7,
+     "teacher_label_fatal_rate_nonempty": 0.023333333333333334,
+     "teacher_label_is_stay": 0
+    },
+    "elsewhere": {
+     "chosen_fatal": 2,
+     "chosen_fatal_rate": 0.00909090909090909,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 2,
+     "f_chosen_death_after_hold": 2,
+     "f_chosen_death_within_hold": 0,
+     "f_rate": 0.00909090909090909,
+     "f_rate_nonempty": 0.00909090909090909,
+     "k0_hit": 0,
+     "k0_hit_rate": 0.0,
+     "mean_safe_set_size": 16.87272727272727,
+     "oracle_label_is_stay": 0,
+     "states": 220,
+     "teacher_label_fatal": 0,
+     "teacher_label_fatal_rate_nonempty": 0.0,
+     "teacher_label_is_stay": 0
+    },
+    "pre_hit": {
+     "chosen_fatal": 21,
+     "chosen_fatal_rate": 0.2625,
+     "empty_rate": 0.0,
+     "empty_safe_set": 0,
+     "f": 21,
+     "f_chosen_death_after_hold": 20,
+     "f_chosen_death_within_hold": 1,
+     "f_rate": 0.2625,
+     "f_rate_nonempty": 0.2625,
+     "k0_hit": 80,
+     "k0_hit_rate": 1.0,
+     "mean_safe_set_size": 14.0875,
+     "oracle_label_is_stay": 1,
+     "states": 80,
+     "teacher_label_fatal": 7,
+     "teacher_label_fatal_rate_nonempty": 0.0875,
+     "teacher_label_is_stay": 0
+    }
+   }
+  }
+ },
+ "preregistration": "T-20261128-129",
+ "rollouts": {
+  "48500": {
+   "gate_rates_on_these_seeds": {
+    "stay_rate": 0.6653148271160367,
+    "teacher_shadow_stay_rate": 0.4680627906163689,
+    "unjustified_stay_rate": 0.05660245428801175,
+    "vulnerable": 28603
+   },
+   "per_seed": {
+    "47600": {
+     "alive_frames": 7657,
+     "deaths": 3,
+     "decisions": 7857
+    },
+    "47601": {
+     "alive_frames": 6857,
+     "deaths": 3,
+     "decisions": 7057
+    },
+    "47602": {
+     "alive_frames": 9380,
+     "deaths": 3,
+     "decisions": 9580
+    },
+    "47603": {
+     "alive_frames": 5905,
+     "deaths": 3,
+     "decisions": 6105
+    }
+   },
+   "pool": {
+    "J_matching": {
+     "edges": [
+      -180.988547,
+      -80.351312,
+      -64.02892,
+      -50.026543,
+      -30.871489,
+      -21.642321,
+      -15.651724,
+      -11.25042,
+      -5.376411
+     ],
+     "filled_from_other_bins": 0,
+     "unfilled": 0,
+     "want_per_bin": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+     ]
+    },
+    "U_all_taken": false,
+    "flagged_stays": 1619,
+    "moves": 9573,
+    "pre_hit_vulnerable": 1440,
+    "unflagged_stays": 17411,
+    "vulnerable": 28603
+   }
+  },
+  "48600": {
+   "gate_rates_on_these_seeds": {
+    "stay_rate": 0.721421273697355,
+    "teacher_shadow_stay_rate": 0.5438188216596662,
+    "unjustified_stay_rate": 0.03978885231013736,
+    "vulnerable": 17618
+   },
+   "per_seed": {
+    "47600": {
+     "alive_frames": 4356,
+     "deaths": 3,
+     "decisions": 4556
+    },
+    "47601": {
+     "alive_frames": 4766,
+     "deaths": 3,
+     "decisions": 4966
+    },
+    "47602": {
+     "alive_frames": 4924,
+     "deaths": 3,
+     "decisions": 5124
+    },
+    "47603": {
+     "alive_frames": 4768,
+     "deaths": 3,
+     "decisions": 4968
+    }
+   },
+   "pool": {
+    "J_matching": {
+     "edges": [
+      -122.543422,
+      -103.907508,
+      -78.285635,
+      -51.134283,
+      -36.764158,
+      -29.152656,
+      -17.887214,
+      -12.818504,
+      -9.870494
+     ],
+     "filled_from_other_bins": 0,
+     "unfilled": 0,
+     "want_per_bin": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+     ]
+    },
+    "U_all_taken": false,
+    "flagged_stays": 701,
+    "moves": 4908,
+    "pre_hit_vulnerable": 1440,
+    "unflagged_stays": 12009,
+    "vulnerable": 17618
+   }
+  },
+  "48700": {
+   "gate_rates_on_these_seeds": {
+    "stay_rate": 0.6988014345035862,
+    "teacher_shadow_stay_rate": 0.5016515666289165,
+    "unjustified_stay_rate": 0.05096262740656852,
+    "vulnerable": 21192
+   },
+   "per_seed": {
+    "47600": {
+     "alive_frames": 6109,
+     "deaths": 3,
+     "decisions": 6309
+    },
+    "47601": {
+     "alive_frames": 3816,
+     "deaths": 3,
+     "decisions": 4016
+    },
+    "47602": {
+     "alive_frames": 4976,
+     "deaths": 3,
+     "decisions": 5176
+    },
+    "47603": {
+     "alive_frames": 7487,
+     "deaths": 3,
+     "decisions": 7687
+    }
+   },
+   "pool": {
+    "J_matching": {
+     "edges": [
+      -194.678355,
+      -146.741379,
+      -83.836063,
+      -49.700543,
+      -42.186898,
+      -34.096347,
+      -23.82089,
+      -12.765565,
+      -9.265958
+     ],
+     "filled_from_other_bins": 0,
+     "unfilled": 0,
+     "want_per_bin": [
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10,
+      10
+     ]
+    },
+    "U_all_taken": false,
+    "flagged_stays": 1080,
+    "moves": 6383,
+    "pre_hit_vulnerable": 1440,
+    "unflagged_stays": 13729,
+    "vulnerable": 21192
+   }
+  }
+ },
+ "sealed_final_seeds_used": 0,
+ "task": "M33",
+ "validity": {
+  "complete": true,
+  "fidelity_pairs": 12,
+  "fidelity_pass": true,
+  "policy_reproduced_every_decision": true,
+  "run_status": "completed",
+  "selection_reproduces": true,
+  "single_thread_forks": true,
+  "strata_full": true,
+  "valid": true
+ }
+}

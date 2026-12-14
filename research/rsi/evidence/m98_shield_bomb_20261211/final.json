@@ -1,0 +1,229 @@
+{
+ "decisions": {
+  "replay": 13252,
+  "run": 2450932
+ },
+ "lowest_bomb_clear": [
+  135000,
+  48500
+ ],
+ "replay": {
+  "arm": "bomb",
+  "bomb_json_sha256": "c4e36695b645f3b3ce7e7d5b8fdf33618868d753f7ff5fb2ea3447338100e2d1",
+  "bomb_steps": [
+   11340
+  ],
+  "bombs_used": 1,
+  "cand": "m75_arm_of_48500",
+  "committed_bombs_used": 1,
+  "committed_deaths": 1,
+  "committed_digest": "14469703787441998024",
+  "committed_frames": 13252,
+  "committed_won": true,
+  "deaths": 1,
+  "digest_equal": true,
+  "episode": "/home/claude/touhou_taisei_rl/research/rsi/evidence/m98_shield_bomb_20261211/final/s1h/m75_arm_of_48500/bomb/135000",
+  "episode_json_sha256": "4bf801921dd76eac75754384c641831bb71d6f264be533fc9a3b046d335cc09f",
+  "final_digest": "14469703787441998024",
+  "frames": 13252,
+  "pass": true,
+  "seed": 135000,
+  "steps": 13252,
+  "terminated": true,
+  "trace_rows": 13252,
+  "trace_sha256": "a572ff2fbe107159e9f743949e34d3164adbaa4ddf7037be550626e18e8e4526",
+  "wall_s": 15.4,
+  "won": true
+ },
+ "report": {
+  "bomb": {
+   "action_change_rate": "44796/209929",
+   "alive_decisions": 1259773,
+   "bomb_active_alive_frames": 33189,
+   "bomb_requests": 111,
+   "bombs_confirmed": 111,
+   "bombs_per_clear": "109/81",
+   "bombs_per_episode": "37/32",
+   "deaths": 118,
+   "episodes": 96,
+   "fallback_decisions": 778,
+   "fallbacks": 778,
+   "fatal": {
+    "both": 0,
+    "bullet_only": 99,
+    "fatal_transitions": 118,
+    "laser_proximate": 11,
+    "neither": 8
+   },
+   "genuine_check_failures": {},
+   "genuine_clears": 81,
+   "laser_proximate_share": "11/118",
+   "life_losses": 118,
+   "life_losses_at_stock_0": 1,
+   "life_losses_with_fallback_in_prev_30": 13,
+   "mean_value20": "111103/6",
+   "native_bombs_used": 111,
+   "override_rate_alive": "37461/1259773",
+   "per_group": {
+    "s1h": {
+     "clears": 81,
+     "deaths_fatal": {
+      "bullet_only": 99,
+      "fatal_transitions": 118,
+      "laser_proximate": 11
+     },
+     "episodes": 96,
+     "mean_value10": "475787/48",
+     "per_lineage_mean_value20": {
+      "m75_arm_of_48500": "37579/2",
+      "m75_arm_of_48600": "152843/8",
+      "m75_arm_of_48700": "141253/8"
+     }
+    }
+   },
+   "per_lineage_deaths": {
+    "48500": 39,
+    "48600": 37,
+    "48700": 42
+   },
+   "per_lineage_genuine_clears": {
+    "48500": 28,
+    "48600": 29,
+    "48700": 24
+   },
+   "per_lineage_mean_value20": {
+    "48500": "37579/2",
+    "48600": "152843/8",
+    "48700": "141253/8"
+   },
+   "reported_clears": 81,
+   "share_life_losses_at_stock_0": "1/118",
+   "stay_share": "837445/1259773",
+   "wasted_bombs_death_within_60": 0
+  },
+  "paired": {
+   "bomb_higher": 38,
+   "bomb_lower": 0,
+   "clear_only_bomb": 36,
+   "clear_only_control": 0,
+   "tie": 58
+  },
+  "reference": {
+   "m94_s30_hard_clears_of_48": 16,
+   "m94_s30f_hard_clears_of_48": 21
+  },
+  "s30f": {
+   "action_change_rate": "233893/1168180",
+   "alive_decisions": 1168440,
+   "bomb_active_alive_frames": 0,
+   "bomb_requests": 0,
+   "bombs_confirmed": 0,
+   "bombs_per_clear": "0",
+   "bombs_per_episode": "0",
+   "deaths": 215,
+   "episodes": 96,
+   "fallback_decisions": 696,
+   "fallbacks": 696,
+   "fatal": {
+    "both": 1,
+    "bullet_only": 104,
+    "fatal_transitions": 215,
+    "laser_proximate": 96,
+    "neither": 14
+   },
+   "genuine_check_failures": {},
+   "genuine_clears": 45,
+   "laser_proximate_share": "96/215",
+   "life_losses": 215,
+   "life_losses_at_stock_0": 0,
+   "life_losses_with_fallback_in_prev_30": 117,
+   "mean_value20": "1471123/96",
+   "native_bombs_used": 0,
+   "override_rate_alive": "11351/389480",
+   "per_group": {
+    "s1h": {
+     "clears": 45,
+     "deaths_fatal": {
+      "bullet_only": 104,
+      "fatal_transitions": 215,
+      "laser_proximate": 96
+     },
+     "episodes": 96,
+     "mean_value10": "475787/48",
+     "per_lineage_mean_value20": {
+      "m75_arm_of_48500": "535117/32",
+      "m75_arm_of_48600": "50865/4",
+      "m75_arm_of_48700": "264543/16"
+     }
+    }
+   },
+   "per_lineage_deaths": {
+    "48500": 61,
+    "48600": 90,
+    "48700": 64
+   },
+   "per_lineage_genuine_clears": {
+    "48500": 20,
+    "48600": 5,
+    "48700": 20
+   },
+   "per_lineage_mean_value20": {
+    "48500": "535117/32",
+    "48600": "50865/4",
+    "48700": "264543/16"
+   },
+   "reported_clears": 45,
+   "share_life_losses_at_stock_0": "0",
+   "stay_share": "403183/584220",
+   "wasted_bombs_death_within_60": 0
+  }
+ },
+ "rule": {
+  "clear_gain": 36,
+  "conditions": {
+   "all_bomb_clears_genuine": true,
+   "clears": true,
+   "episodes": true,
+   "mean_ratio": true,
+   "replay_digest_equal": true
+  },
+  "genuine_clears": {
+   "bomb": 81,
+   "s30f": 45
+  },
+  "mean_ratio": "1777648/1471123",
+  "mean_value20": {
+   "bomb": "111103/6",
+   "s30f": "1471123/96"
+  },
+  "reported_bomb_clears": 81,
+  "thresholds": {
+   "clear_margin": 10,
+   "falsify_gain_max": 2,
+   "ratio_falsify": "103/100",
+   "ratio_support": "11/10"
+  },
+  "verdict": "SUPPORTED"
+ },
+ "runners": {
+  "run-48500": {
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "rc": 0,
+   "run": "48712620235",
+   "wall_s": 1710.3
+  },
+  "run-48600": {
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "rc": 0,
+   "run": "48712620235",
+   "wall_s": 1452.8
+  },
+  "run-48700": {
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "rc": 0,
+   "run": "48712620235",
+   "wall_s": 1559.0
+  }
+ },
+ "verdict": "SUPPORTED"
+}

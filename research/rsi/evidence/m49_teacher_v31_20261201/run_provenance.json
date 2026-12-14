@@ -1,0 +1,11 @@
+{
+ "run_library_sha256": "3ebdd5a235e4eb397afa3348b9e7e9a29ce7b74061be5c8e6c289b19c72b61b4",
+ "pipecheck_library_sha256": "3115901c322d5e5438255d76d90a11c3f7ce6570d20bba00066905d16ef1ccf7",
+ "note": "result.json library_sha256 is copied from pipecheck.json (prep session, 2026-11-30); the native run used a fresh build of the same public Taisei 5668c41b + patch (run_library_sha256). Equivalence evidence: validate_rebuilt_sim 6/6 PASS on the run build; phase-1 m3 Stage 3 first hit at decision 635 on 8/8 (= M37/M45); phase-2 v31 Stage 1 per-seed alive frames equal committed M37 s1_primary_m3 on 8/8 (v31 = m3 on Stage 1, shadow disagreement 0).",
+ "torch": "2.9.1+cu128",
+ "launch_sgt": "2026-12-01 01:29",
+ "finish_sgt": "2026-12-01 ~01:43",
+ "workers": 2,
+ "nproc": 2,
+ "build": "research/rsi/build_native_with_shared_sdl3.sh (TAISEI_CI_SDL_ONLY=1) + my_test/sim_rebuild/build_rebuilt_sim.sh; apt gettext; meson>=1.8; backports.zstd"
+}

@@ -1,0 +1,12 @@
+{
+ "arm": "V3M3-AUX",
+ "base": "e17_ppo_aux_oracle.cmd_train arm TEACHER",
+ "labeller": "v3-m3: first argmax of risk_aware_scores_geom(obs, m36.raw_enemy_bullets(env, obs), margin=3)",
+ "reward_score_fn": "risk_aware_teacher.risk_aware_scores (E2, unchanged)",
+ "train_call": {
+  "entropy_coef": 0.01,
+  "grad_telemetry": true,
+  "seed": 48500,
+  "total_steps": 120832
+ }
+}

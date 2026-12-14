@@ -1,0 +1,117 @@
+{
+ "action_histogram": [
+  397107,
+  2888,
+  1351,
+  9982,
+  9397,
+  1308,
+  946,
+  592,
+  1022,
+  0,
+  10426,
+  7716,
+  48217,
+  47898,
+  11061,
+  10600,
+  12975,
+  14816
+ ],
+ "dataset": "teacher-v4 demonstrations (m65_teacher_v4.py unchanged: base planner + oracle hit-backtracking) on fresh M67 training seeds; student-schema (TSKILL3 v1, 612) features recorded read-only in the from-scratch replay process; label = v4 executed action",
+ "decisions": 3765651,
+ "episodes_in_buffer": 40,
+ "game_seeds": {
+  "dev": [],
+  "sealed": [],
+  "stage1_normal": [
+   96100,
+   96101,
+   96102,
+   96103,
+   96104,
+   96105,
+   96106,
+   96107,
+   96108,
+   96109,
+   96110,
+   96111,
+   96112,
+   96113,
+   96114,
+   96115,
+   96116,
+   96117,
+   96118,
+   96119
+  ],
+  "stage3_easy": [
+   96000,
+   96001,
+   96002,
+   96003,
+   96004,
+   96005,
+   96006,
+   96007,
+   96008,
+   96009,
+   96010,
+   96011,
+   96012,
+   96013,
+   96014,
+   96015,
+   96016,
+   96017,
+   96018,
+   96019
+  ]
+ },
+ "known_defects": [
+  "Privileged teacher (simulator forks); demonstrations, not a deployable policy.",
+  "Backtracked windows replace the base planner for 8 frames; between hits the label is the base planner.",
+  "Non-alive (respawn) and invulnerable states are included (as the CONTROL buffers).",
+  "Stage 3 demos run to 20k; states beyond the 10k training / evaluation cap are in the buffer too."
+ ],
+ "labels_mask_invalid": 1116,
+ "name": "m67_v4_demo_buffer",
+ "oracle_fatal_label_rate_sample": {
+  "label_jobs_missing": 0,
+  "oracle": "M25_BESTOF_H120 (e13b lazy query of the v4 action; continuations {E2 teacher, E13 student})",
+  "sampling": "5 demos per stage x 10 pre-step-alive vulnerable states, random.Random(6767); report only",
+  "stage1_normal": {
+   "fatal": 3,
+   "nonempty_safe_set": 49,
+   "rate": 0.061224489795918366,
+   "sampled": 50
+  },
+  "stage3_easy": {
+   "fatal": 6,
+   "nonempty_safe_set": 50,
+   "rate": 0.12,
+   "sampled": 50
+  }
+ },
+ "preregistration": "T-20261128-203",
+ "purpose": "M67 ARM: (a) half of every aux-CE minibatch, (b) rollout start states",
+ "replay": "every demo counted only if m65.cmd_replay reproduced every post state and the report; the recorded actions equal the committed action sequence",
+ "sha256": {
+  "M": "bfb3a8da3fcdd8172f9e38dafee25595638a915745a98f96ee4c44102cb1a0a6",
+  "X": "823a50b880449c792a80435a2435bb85e1dfbbf9731de8e8deabf45d2485b420",
+  "Y": "103c2ea4c3271eb9b0b90f0ee04e7fb877cc81900b48c83a7e965e2ba796ddeb"
+ },
+ "source_policies": {
+  "s1n": "v3-m3 base + backtracking, Stage 1 Normal, 20k cap, search ceiling 100k (m65)",
+  "s3e20": "v3.1 base (fd_nomove) + backtracking, Stage 3 Easy, 20k cap, search ceiling 140k"
+ },
+ "states": 588302,
+ "states_by_phase": {
+  "s1n": 239681,
+  "s3e20": 348621
+ },
+ "stay_share": 0.6750053543928118,
+ "task": "M67"
+}

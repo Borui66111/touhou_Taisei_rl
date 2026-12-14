@@ -1,0 +1,37 @@
+{"candidate": "e9_off_of_48500", "spent": 161039}
+{"candidate": "e9_off_of_48600", "spent": 162396}
+{"candidate": "e9_off_of_48700", "spent": 163999}
+{"candidate": "e9_on_of_48500", "spent": 178411}
+{"candidate": "e9_on_of_48600", "spent": 160856}
+{"candidate": "e9_on_of_48700", "spent": 186523}
+{
+  "verdicts": {
+    "H9a": "FALSIFIED",
+    "H9b": "SUPPORTED"
+  },
+  "evidence": {
+    "H9a": {
+      "relative_change": {
+        "48500": 0.1501691229765644,
+        "48600": -0.12503239327121338,
+        "48700": 0.13099667350510566
+      },
+      "mean_relative_change": 0.052044467736818895,
+      "grandchild_mean_of_means": 5634.291666666667,
+      "grandchildren_beating_e8_child": 2,
+      "guardrails_ok": true,
+      "evaluation_complete": true
+    },
+    "H9b": {
+      "relative_advantage_e8_over_off": {
+        "48500": 3.30977857823922,
+        "48600": 3.3789366432011856,
+        "48700": 2.6236793289781435
+      },
+      "mean_relative_advantage": 3.104131516806183,
+      "pairs_e8_beats_off": 3,
+      "evaluation_complete": true,
+      "off_guardrails_ok": true
+    }
+  }
+}

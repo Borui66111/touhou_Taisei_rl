@@ -1,0 +1,5 @@
+{"job_id": "m75-cp3b-20261209", "entry": "research/rsi/m75_fanout.py", "timeout_minutes": 330,
+ "note": "M75 CP3 attempt 2 (indices 48-107), lane A run 2 (supervisor Cycle 49, F0' extended: one lineage per job, CPU vendor recorded). Each job: resume-prep from index 47 (FIFO window 40-47 replayed from the committed steps logs) + cp3-train 48..107 as far as the 4.75 h wall limit allows; the last completed index is committed as a resumable checkpoint. Preregistration T-20261128-234; CP2 PASS unambiguous T-20261128-252; CP3 code 6938b5c6 + fix 064f8036 (attempt 1 m75-cp3a-20261209 failed before any training phase).",
+ "matrix": [{"name": "train-48500", "args": ["m75-train", "--parent", "48500", "--from", "47", "--upto", "107"]},
+            {"name": "train-48600", "args": ["m75-train", "--parent", "48600", "--from", "47", "--upto", "107"]},
+            {"name": "train-48700", "args": ["m75-train", "--parent", "48700", "--from", "47", "--upto", "107"]}]}

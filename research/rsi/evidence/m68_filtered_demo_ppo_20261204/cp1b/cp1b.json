@@ -1,0 +1,141 @@
+{
+ "allowed_rows_sha256": "cf8dca7bf4807aab01a36c5158b0503e8ee67f35693f64c5b610cba2aeb7388d",
+ "card_label_jobs_missing": 0,
+ "checkpoint": "CP1b",
+ "cp1b": {
+  "fatal_ok": {
+   "s1n": true,
+   "s3e20": true
+  },
+  "features_equal_committed": true,
+  "keep_ok": true,
+  "oracle_fatal": {
+   "s1n": {
+    "fatal": 6,
+    "nonempty_safe_set": 99,
+    "sampled": 100
+   },
+   "s3e20": {
+    "fatal": 8,
+    "nonempty_safe_set": 100,
+    "sampled": 100
+   }
+  },
+  "pass": true,
+  "stage3_keep_fraction": 0.98917
+ },
+ "cp2_precondition_smoke_ok": true,
+ "decisions_by_kind": {
+  "card_": 250051,
+  "rerecord_": 588302,
+  "smoke_": 32328
+ },
+ "decisions_cp1b": 870681,
+ "decisions_cp2_rebuild": 450000,
+ "failed_jobs": [],
+ "filter_summary": {
+  "allowed_rows": 437515,
+  "s1n": {
+   "below_window_kept": 239681,
+   "below_window_states": 239681,
+   "deaths_used": 0,
+   "kept": 239681,
+   "removed_beyond_stage3_window": 0,
+   "removed_by_both_rules": 0,
+   "removed_death_window_only": 0,
+   "removed_death_window_total": 0,
+   "states": 239681
+  },
+  "s3e20": {
+   "below_window_kept": 197834,
+   "below_window_states": 200000,
+   "deaths_used": 39,
+   "kept": 197834,
+   "removed_beyond_stage3_window": 148621,
+   "removed_by_both_rules": 9492,
+   "removed_death_window_only": 2166,
+   "removed_death_window_total": 11658,
+   "states": 348621
+  },
+  "stage3_below_window_kept_fraction": 0.98917
+ },
+ "hard_stop": 1000000,
+ "preregistration": "T-20261128-207",
+ "rerecord_all_equal": true,
+ "skipped_jobs": [],
+ "smoke": {
+  "demo_drawn": [
+   2048,
+   4096
+  ],
+  "demo_starts": [
+   {
+    "demo_phase": "s3e20",
+    "demo_seed": 96019,
+    "demo_start": true,
+    "episode_index": 0,
+    "prefix_decisions": 6951,
+    "requested_seed": 47900,
+    "start": 6951,
+    "u": 0.5754261413874464
+   },
+   {
+    "demo_phase": "s1n",
+    "demo_seed": 96119,
+    "demo_start": true,
+    "episode_index": 0,
+    "prefix_decisions": 5117,
+    "requested_seed": 47901,
+    "start": 5117,
+    "u": 0.18783398839489274
+   }
+  ],
+  "demo_starts_in_allowed_set": true,
+  "difficulty_reported": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "identical_aux_mix": true,
+  "identical_demo_starts": true,
+  "identical_final_model": true,
+  "identical_step_logs": true,
+  "identical_train_logs": true,
+  "pass": true,
+  "runs": {
+   "A": {
+    "phase0": {
+     "decisions": 8999,
+     "rc": 0,
+     "wall_s": 81.3
+    },
+    "phase1": {
+     "decisions": 7165,
+     "rc": 0,
+     "wall_s": 35.3
+    }
+   },
+   "B": {
+    "phase0": {
+     "decisions": 8999,
+     "rc": 0,
+     "wall_s": 86.5
+    },
+    "phase1": {
+     "decisions": 7165,
+     "rc": 0,
+     "wall_s": 40.1
+    }
+   }
+  },
+  "view_len": [
+   437515,
+   437515
+  ],
+  "view_len_ok": true
+ },
+ "task": "M68"
+}

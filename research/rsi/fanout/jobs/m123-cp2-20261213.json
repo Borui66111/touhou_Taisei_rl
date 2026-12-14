@@ -1,0 +1,39 @@
+{
+ "job_id": "m123-cp2-20261213",
+ "entry": "research/rsi/m123_comb_frontier.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M123 CP2 (lane A, run 2; prereg T-20261128-406, CP1 MISS T-20261128-407, Amendment A T-20261128-410): ARM only = B89-COMBO with the combined fork (fork2 fd2_m0 + tele_r6, per-action min) in the S30F guard, on dev 42152-42167 x S1 Lunatic / S4 Normal / S3 Hard (20k), per lineage; REF = committed M113 / M117 CP2 B89 dev episodes (identity gated in step 0); per-job hard stop 960,720 (cp2-launch: min(960,720, (6.0M - 2,017,801 - 60,045) // 3)); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp2-48500",
+   "args": [
+    "m123-cp2",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "960720"
+   ]
+  },
+  {
+   "name": "cp2-48600",
+   "args": [
+    "m123-cp2",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "960720"
+   ]
+  },
+  {
+   "name": "cp2-48700",
+   "args": [
+    "m123-cp2",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "960720"
+   ]
+  }
+ ]
+}

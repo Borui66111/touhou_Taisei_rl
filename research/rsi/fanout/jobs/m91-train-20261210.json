@@ -1,0 +1,5 @@
+{"job_id": "m91-train-20261210", "entry": "research/rsi/m91_hard_curriculum.py", "timeout_minutes": 330, "label_procs": 1,
+ "note": "M91 job 1 (preregistration T-20261128-280 in the ledger): per lineage FIFO window 64-71 replayed digest-checked from M87 ARM's committed steps logs; CP0 val of the parent (M87 ARM index-71, policy only) in parallel with the chain 72-95 (M87 ARM phase process, Stage 1 phases on Hard); CP1 val of the index-83 model as soon as it is committed; per-job hard stop 1,610,000",
+ "matrix": [{"name": "train-48500", "args": ["m91-train", "--parent", "48500"]},
+            {"name": "train-48600", "args": ["m91-train", "--parent", "48600"]},
+            {"name": "train-48700", "args": ["m91-train", "--parent", "48700"]}]}

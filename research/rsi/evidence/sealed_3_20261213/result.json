@@ -1,0 +1,1106 @@
+{
+ "agent": {
+  "bombs": "none (skills forced NONE)",
+  "model": "research/rsi/evidence/m75_scale_ppo_20261209/m75_arm_of_48700/cp3_model_phase107.pt",
+  "name": "COMBO-48700",
+  "sha256": "29329b3d486e7cccf810a2585b3f32b38b71dbffe6eef5a05b419b5ee55bebfb",
+  "shield": {
+   "h": 30,
+   "pins": {
+    "m56_normal_gate.py": "7cfff7599295c0401f3e1ee7f5d279164fccb5264a2791b13fd028a74698f00b",
+    "m81_tti_shield.py": "ac5913c9b63656b18f6237b7eb5bbc184b5e2224f9942ed30586583d14450ea0",
+    "tti_shield.py": "1ceaa6d46690fd9d2448f484c836268509b892a1388c30b9eafadb419f055ccd"
+   }
+  }
+ },
+ "agent_sealed_overrides": 7629,
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "decisions": {
+  "checks": 30415,
+  "sealed_actual": 269404,
+  "sealed_budget": 500000
+ },
+ "dev_reference": "M85 CP2 committed COMBO-48700 dev episodes, Stage 3 Easy 20k (evidence/m85_combo_shield_20261210/cp2/s3/m75_arm_of_48700/combo/42152-42167)",
+ "dev_seed_range": [
+  42152,
+  42167
+ ],
+ "generalisation_gap_dev_minus_sealed": {
+  "agent": {
+   "clears": -2,
+   "deaths": 4,
+   "mean_alive_report_only": -1255.6875,
+   "mean_value20": -1623.5625
+  },
+  "teacher": null
+ },
+ "ledger": {
+  "human_review": "T-20261128-394",
+  "plan": "T-20261128-395"
+ },
+ "library_sha256": "b26f261c2d2ca08b72cac62206d6b2727f3f5de3c5bb038a732048c8a5b5ffb8",
+ "note": "report-only (G2): never used for training, tuning, early stopping, checkpoint selection or method choice",
+ "per_seed_dev": {
+  "agent": [
+   {
+    "alive": 10580,
+    "bombs": 0,
+    "cleared": false,
+    "deaths": 3,
+    "frames": 10780,
+    "overrides": 395,
+    "seed": 42152,
+    "value20": 10580,
+    "won": false
+   },
+   {
+    "alive": 9353,
+    "bombs": 0,
+    "cleared": false,
+    "deaths": 3,
+    "frames": 9553,
+    "overrides": 274,
+    "seed": 42153,
+    "value20": 9353,
+    "won": false
+   },
+   {
+    "alive": 10792,
+    "bombs": 0,
+    "cleared": false,
+    "deaths": 3,
+    "frames": 10992,
+    "overrides": 294,
+    "seed": 42154,
+    "value20": 10792,
+    "won": false
+   },
+   {
+    "alive": 9907,
+    "bombs": 0,
+    "cleared": false,
+    "deaths": 3,
+    "frames": 10107,
+    "overrides": 175,
+    "seed": 42155,
+    "value20": 9907,
+    "won": false
+   },
+   {
+    "alive": 10137,
+    "bombs": 0,
+    "cleared": false,
+    "deaths": 3,
+    "frames": 10337,
+    "overrides": 316,
+    "seed": 42156,
+    "value20": 10137,
+    "won": false
+   },
+   {
+    "alive": 9521,
+    "bombs": 0,
+    "cleared": false,
+    "deaths": 3,
+    "frames": 9721,
+    "overrides": 218,
+    "seed": 42157,
+    "value20": 9521,
+    "won": false
+   },
+   {
+    "alive": 17157,
+    "bombs": 0,
+    "cleared": true,
+    "deaths": 2,
+    "frames": 17299,
+    "overrides": 467,
+    "seed": 42158,
+    "value20": 20000,
+    "won": true
+   },
+   {
+    "alive": 14216,
+    "bombs": 0,
+    "cleared": false,
+    "deaths": 3,
+    "frames": 14416,
+    "overrides": 495,
+    "seed": 42159,
+    "value20": 14216,
+    "won": false
+   },
+   {
+    "alive": 10790,
+    "bombs": 0,
+    "cleared": false,
+    "deaths": 3,
+    "frames": 10990,
+    "overrides": 270,
+    "seed": 42160,
+    "value20": 10790,
+    "won": false
+   },
+   {
+    "alive": 10573,
+    "bombs": 0,
+    "cleared": false,
+    "deaths": 3,
+    "frames": 10773,
+    "overrides": 141,
+    "seed": 42161,
+    "value20": 10573,
+    "won": false
+   },
+   {
+    "alive": 14170,
+    "bombs": 0,
+    "cleared": false,
+    "deaths": 3,
+    "frames": 14370,
+    "overrides": 440,
+    "seed": 42162,
+    "value20": 14170,
+    "won": false
+   },
+   {
+    "alive": 13923,
+    "bombs": 0,
+    "cleared": false,
+    "deaths": 3,
+    "frames": 14123,
+    "overrides": 433,
+    "seed": 42163,
+    "value20": 13923,
+    "won": false
+   },
+   {
+    "alive": 9257,
+    "bombs": 0,
+    "cleared": false,
+    "deaths": 3,
+    "frames": 9457,
+    "overrides": 88,
+    "seed": 42164,
+    "value20": 9257,
+    "won": false
+   },
+   {
+    "alive": 16456,
+    "bombs": 0,
+    "cleared": true,
+    "deaths": 2,
+    "frames": 16598,
+    "overrides": 320,
+    "seed": 42165,
+    "value20": 20000,
+    "won": true
+   },
+   {
+    "alive": 18554,
+    "bombs": 0,
+    "cleared": true,
+    "deaths": 2,
+    "frames": 18696,
+    "overrides": 720,
+    "seed": 42166,
+    "value20": 20000,
+    "won": true
+   },
+   {
+    "alive": 17825,
+    "bombs": 0,
+    "cleared": true,
+    "deaths": 2,
+    "frames": 17967,
+    "overrides": 586,
+    "seed": 42167,
+    "value20": 20000,
+    "won": true
+   }
+  ]
+ },
+ "per_seed_sealed": {
+  "agent": [
+   {
+    "alive": 18695,
+    "bombs": 0,
+    "boss_max_phase_index": 5,
+    "clear_as_cap": 20000,
+    "cleared": true,
+    "deaths": 1,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_classes": {
+     "both": 0,
+     "bullet_only": 1,
+     "fatal_transitions": 1,
+     "laser_proximate": 0,
+     "neither": 0
+    },
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 9753,
+    "frames": 18766,
+    "genuine_clear": true,
+    "genuine_failed": [],
+    "overrides": 707,
+    "seed": 43032,
+    "truncated": false,
+    "value20": 20000,
+    "won": true
+   },
+   {
+    "alive": 7491,
+    "bombs": 0,
+    "boss_max_phase_index": 3,
+    "clear_as_cap": 7491,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_classes": {
+     "both": 0,
+     "bullet_only": 3,
+     "fatal_transitions": 3,
+     "laser_proximate": 0,
+     "neither": 0
+    },
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 2103,
+    "frames": 7691,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "overrides": 219,
+    "seed": 43033,
+    "truncated": false,
+    "value20": 7491,
+    "won": false
+   },
+   {
+    "alive": 13875,
+    "bombs": 0,
+    "boss_max_phase_index": 3,
+    "clear_as_cap": 13875,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_classes": {
+     "both": 0,
+     "bullet_only": 2,
+     "fatal_transitions": 3,
+     "laser_proximate": 0,
+     "neither": 1
+    },
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 2123,
+    "frames": 14075,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "overrides": 485,
+    "seed": 43034,
+    "truncated": false,
+    "value20": 13875,
+    "won": false
+   },
+   {
+    "alive": 9905,
+    "bombs": 0,
+    "boss_max_phase_index": 3,
+    "clear_as_cap": 9905,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_classes": {
+     "both": 1,
+     "bullet_only": 2,
+     "fatal_transitions": 3,
+     "laser_proximate": 0,
+     "neither": 0
+    },
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 5580,
+    "frames": 10105,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "overrides": 148,
+    "seed": 43035,
+    "truncated": false,
+    "value20": 9905,
+    "won": false
+   },
+   {
+    "alive": 13776,
+    "bombs": 0,
+    "boss_max_phase_index": 3,
+    "clear_as_cap": 13776,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_classes": {
+     "both": 1,
+     "bullet_only": 2,
+     "fatal_transitions": 3,
+     "laser_proximate": 0,
+     "neither": 0
+    },
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 7664,
+    "frames": 13976,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "overrides": 556,
+    "seed": 43036,
+    "truncated": false,
+    "value20": 13776,
+    "won": false
+   },
+   {
+    "alive": 16533,
+    "bombs": 0,
+    "boss_max_phase_index": 5,
+    "clear_as_cap": 20000,
+    "cleared": true,
+    "deaths": 2,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_classes": {
+     "both": 1,
+     "bullet_only": 0,
+     "fatal_transitions": 2,
+     "laser_proximate": 0,
+     "neither": 1
+    },
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 10501,
+    "frames": 16675,
+    "genuine_clear": true,
+    "genuine_failed": [],
+    "overrides": 450,
+    "seed": 43037,
+    "truncated": false,
+    "value20": 20000,
+    "won": true
+   },
+   {
+    "alive": 13938,
+    "bombs": 0,
+    "boss_max_phase_index": 3,
+    "clear_as_cap": 13938,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_classes": {
+     "both": 1,
+     "bullet_only": 1,
+     "fatal_transitions": 3,
+     "laser_proximate": 0,
+     "neither": 1
+    },
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 7664,
+    "frames": 14138,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "overrides": 232,
+    "seed": 43038,
+    "truncated": false,
+    "value20": 13938,
+    "won": false
+   },
+   {
+    "alive": 14010,
+    "bombs": 0,
+    "boss_max_phase_index": 3,
+    "clear_as_cap": 14010,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_classes": {
+     "both": 0,
+     "bullet_only": 3,
+     "fatal_transitions": 3,
+     "laser_proximate": 0,
+     "neither": 0
+    },
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 5276,
+    "frames": 14210,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "overrides": 465,
+    "seed": 43039,
+    "truncated": false,
+    "value20": 14010,
+    "won": false
+   },
+   {
+    "alive": 17253,
+    "bombs": 0,
+    "boss_max_phase_index": 5,
+    "clear_as_cap": 20000,
+    "cleared": true,
+    "deaths": 2,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_classes": {
+     "both": 0,
+     "bullet_only": 2,
+     "fatal_transitions": 2,
+     "laser_proximate": 0,
+     "neither": 0
+    },
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 5292,
+    "frames": 17395,
+    "genuine_clear": true,
+    "genuine_failed": [],
+    "overrides": 880,
+    "seed": 43040,
+    "truncated": false,
+    "value20": 20000,
+    "won": true
+   },
+   {
+    "alive": 10329,
+    "bombs": 0,
+    "boss_max_phase_index": 3,
+    "clear_as_cap": 10329,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_classes": {
+     "both": 0,
+     "bullet_only": 3,
+     "fatal_transitions": 3,
+     "laser_proximate": 0,
+     "neither": 0
+    },
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 7664,
+    "frames": 10529,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "overrides": 255,
+    "seed": 43041,
+    "truncated": false,
+    "value20": 10329,
+    "won": false
+   },
+   {
+    "alive": 17334,
+    "bombs": 0,
+    "boss_max_phase_index": 5,
+    "clear_as_cap": 20000,
+    "cleared": true,
+    "deaths": 2,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_classes": {
+     "both": 0,
+     "bullet_only": 2,
+     "fatal_transitions": 2,
+     "laser_proximate": 0,
+     "neither": 0
+    },
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 5308,
+    "frames": 17476,
+    "genuine_clear": true,
+    "genuine_failed": [],
+    "overrides": 806,
+    "seed": 43042,
+    "truncated": false,
+    "value20": 20000,
+    "won": true
+   },
+   {
+    "alive": 12481,
+    "bombs": 0,
+    "boss_max_phase_index": 3,
+    "clear_as_cap": 12481,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_classes": {
+     "both": 2,
+     "bullet_only": 0,
+     "fatal_transitions": 3,
+     "laser_proximate": 1,
+     "neither": 0
+    },
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 9398,
+    "frames": 12681,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "overrides": 150,
+    "seed": 43043,
+    "truncated": false,
+    "value20": 12481,
+    "won": false
+   },
+   {
+    "alive": 14411,
+    "bombs": 0,
+    "boss_max_phase_index": 3,
+    "clear_as_cap": 14411,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_classes": {
+     "both": 2,
+     "bullet_only": 0,
+     "fatal_transitions": 3,
+     "laser_proximate": 0,
+     "neither": 1
+    },
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 9840,
+    "frames": 14611,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "overrides": 375,
+    "seed": 43044,
+    "truncated": false,
+    "value20": 14411,
+    "won": false
+   },
+   {
+    "alive": 8980,
+    "bombs": 0,
+    "boss_max_phase_index": 3,
+    "clear_as_cap": 8980,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_classes": {
+     "both": 0,
+     "bullet_only": 3,
+     "fatal_transitions": 3,
+     "laser_proximate": 0,
+     "neither": 0
+    },
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 2152,
+    "frames": 9180,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "overrides": 231,
+    "seed": 43045,
+    "truncated": false,
+    "value20": 8980,
+    "won": false
+   },
+   {
+    "alive": 17243,
+    "bombs": 0,
+    "boss_max_phase_index": 5,
+    "clear_as_cap": 20000,
+    "cleared": true,
+    "deaths": 2,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_classes": {
+     "both": 0,
+     "bullet_only": 1,
+     "fatal_transitions": 2,
+     "laser_proximate": 0,
+     "neither": 1
+    },
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 5274,
+    "frames": 17385,
+    "genuine_clear": true,
+    "genuine_failed": [],
+    "overrides": 495,
+    "seed": 43046,
+    "truncated": false,
+    "value20": 20000,
+    "won": true
+   },
+   {
+    "alive": 17048,
+    "bombs": 0,
+    "boss_max_phase_index": 5,
+    "clear_as_cap": 20000,
+    "cleared": true,
+    "deaths": 1,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_classes": {
+     "both": 0,
+     "bullet_only": 1,
+     "fatal_transitions": 1,
+     "laser_proximate": 0,
+     "neither": 0
+    },
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 13960,
+    "frames": 17119,
+    "genuine_clear": true,
+    "genuine_failed": [],
+    "overrides": 1175,
+    "seed": 43047,
+    "truncated": false,
+    "value20": 20000,
+    "won": true
+   }
+  ],
+  "teacher": [
+   {
+    "alive": 1989,
+    "bombs": 0,
+    "boss_max_phase_index": -1,
+    "clear_as_cap": 1989,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 635,
+    "frames": 2189,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "seed": 43032,
+    "truncated": false,
+    "value20": 1989,
+    "won": false
+   },
+   {
+    "alive": 2542,
+    "bombs": 0,
+    "boss_max_phase_index": 0,
+    "clear_as_cap": 2542,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 635,
+    "frames": 2742,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "seed": 43033,
+    "truncated": false,
+    "value20": 2542,
+    "won": false
+   },
+   {
+    "alive": 1894,
+    "bombs": 0,
+    "boss_max_phase_index": -1,
+    "clear_as_cap": 1894,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 635,
+    "frames": 2094,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "seed": 43034,
+    "truncated": false,
+    "value20": 1894,
+    "won": false
+   },
+   {
+    "alive": 2499,
+    "bombs": 0,
+    "boss_max_phase_index": -1,
+    "clear_as_cap": 2499,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 635,
+    "frames": 2699,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "seed": 43035,
+    "truncated": false,
+    "value20": 2499,
+    "won": false
+   },
+   {
+    "alive": 4073,
+    "bombs": 0,
+    "boss_max_phase_index": 2,
+    "clear_as_cap": 4073,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 635,
+    "frames": 4273,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "seed": 43036,
+    "truncated": false,
+    "value20": 4073,
+    "won": false
+   },
+   {
+    "alive": 2499,
+    "bombs": 0,
+    "boss_max_phase_index": -1,
+    "clear_as_cap": 2499,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 635,
+    "frames": 2699,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "seed": 43037,
+    "truncated": false,
+    "value20": 2499,
+    "won": false
+   },
+   {
+    "alive": 3926,
+    "bombs": 0,
+    "boss_max_phase_index": 2,
+    "clear_as_cap": 3926,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 635,
+    "frames": 4126,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "seed": 43038,
+    "truncated": false,
+    "value20": 3926,
+    "won": false
+   },
+   {
+    "alive": 1937,
+    "bombs": 0,
+    "boss_max_phase_index": -1,
+    "clear_as_cap": 1937,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 635,
+    "frames": 2137,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "seed": 43039,
+    "truncated": false,
+    "value20": 1937,
+    "won": false
+   },
+   {
+    "alive": 2500,
+    "bombs": 0,
+    "boss_max_phase_index": -1,
+    "clear_as_cap": 2500,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 635,
+    "frames": 2700,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "seed": 43040,
+    "truncated": false,
+    "value20": 2500,
+    "won": false
+   },
+   {
+    "alive": 2002,
+    "bombs": 0,
+    "boss_max_phase_index": -1,
+    "clear_as_cap": 2002,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 635,
+    "frames": 2202,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "seed": 43041,
+    "truncated": false,
+    "value20": 2002,
+    "won": false
+   },
+   {
+    "alive": 2131,
+    "bombs": 0,
+    "boss_max_phase_index": -1,
+    "clear_as_cap": 2131,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 635,
+    "frames": 2331,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "seed": 43042,
+    "truncated": false,
+    "value20": 2131,
+    "won": false
+   },
+   {
+    "alive": 2496,
+    "bombs": 0,
+    "boss_max_phase_index": -1,
+    "clear_as_cap": 2496,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 635,
+    "frames": 2696,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "seed": 43043,
+    "truncated": false,
+    "value20": 2496,
+    "won": false
+   },
+   {
+    "alive": 2500,
+    "bombs": 0,
+    "boss_max_phase_index": -1,
+    "clear_as_cap": 2500,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 635,
+    "frames": 2700,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "seed": 43044,
+    "truncated": false,
+    "value20": 2500,
+    "won": false
+   },
+   {
+    "alive": 2133,
+    "bombs": 0,
+    "boss_max_phase_index": -1,
+    "clear_as_cap": 2133,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 635,
+    "frames": 2333,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "seed": 43045,
+    "truncated": false,
+    "value20": 2133,
+    "won": false
+   },
+   {
+    "alive": 2542,
+    "bombs": 0,
+    "boss_max_phase_index": 0,
+    "clear_as_cap": 2542,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 635,
+    "frames": 2742,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "seed": 43046,
+    "truncated": false,
+    "value20": 2542,
+    "won": false
+   },
+   {
+    "alive": 2529,
+    "bombs": 0,
+    "boss_max_phase_index": 0,
+    "clear_as_cap": 2529,
+    "cleared": false,
+    "deaths": 3,
+    "difficulty_values": [
+     1
+    ],
+    "fatal_outward": 0,
+    "fatal_outward_unavailable": null,
+    "first_hit": 635,
+    "frames": 2729,
+    "genuine_clear": null,
+    "genuine_failed": [],
+    "seed": 43047,
+    "truncated": false,
+    "value20": 2529,
+    "won": false
+   }
+  ]
+ },
+ "reference": "teacher v3-m3 (M37 path, margin 3, wall mask off as committed, 20k cap), Stage 3 Easy; no committed v3-m3 Stage 3 dev run at the 20k cap (M37 s3_m3 used 10k; sealed only)",
+ "report_only": true,
+ "sealed_block": [
+  43032,
+  43047
+ ],
+ "skipped_or_failed_jobs": [],
+ "summary": {
+  "dev": {
+   "agent": {
+    "bombs": 0,
+    "clear_rate_wilson95": [
+     0.1018,
+     0.495
+    ],
+    "clears": 4,
+    "deaths": 44,
+    "decisions": 206179,
+    "distinct_first_hit_decisions": null,
+    "episodes": 16,
+    "fatal_outward": null,
+    "genuine_clears": null,
+    "mean_alive_report_only": 12700.6875,
+    "mean_value20": 13326.1875,
+    "not_run": []
+   },
+   "teacher": null
+  },
+  "sealed": {
+   "agent": {
+    "bombs": 0,
+    "clear_rate_wilson95": [
+     0.1848,
+     0.6136
+    ],
+    "clears": 6,
+    "deaths": 40,
+    "decisions": 226012,
+    "distinct_first_hit_decisions": 14,
+    "episodes": 16,
+    "fatal_outward": 0,
+    "genuine_clears": 6,
+    "mean_alive_report_only": 13956.375,
+    "mean_value20": 14949.75,
+    "not_run": []
+   },
+   "teacher": {
+    "bombs": 0,
+    "clear_rate_wilson95": [
+     0.0,
+     0.1936
+    ],
+    "clears": 0,
+    "deaths": 48,
+    "decisions": 43392,
+    "distinct_first_hit_decisions": 1,
+    "episodes": 16,
+    "fatal_outward": 0,
+    "genuine_clears": 0,
+    "mean_alive_report_only": 2512.0,
+    "mean_value20": 2512.0,
+    "not_run": []
+   }
+  }
+ },
+ "task": "SEALED-3",
+ "task_spec": {
+  "agent_wall_mask": true,
+  "cap": 20000,
+  "character": "Reimu A",
+  "deterministic": true,
+  "difficulty": 1,
+  "skills": "NONE",
+  "stage": 3,
+  "teacher_wall_mask": false,
+  "value20": "20,000 if cleared else alive frames (QA-15)"
+ }
+}

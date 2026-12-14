@@ -1,0 +1,5 @@
+{"job_id": "m98-run-20261211", "entry": "research/rsi/m98_shield_bomb.py", "timeout_minutes": 180, "label_procs": 1,
+ "note": "M98 (preregistration T-20261128-311 in the ledger): per lineage COMBO = M75 index-107 + S30F, arms BOMB (tti_shield_bomb rule) and CONTROL (S30F) per seed in the same job; M93's episode child unchanged (pinned) with M97's observer + the Bomb env underneath; Stage 1 Hard 135000-135031, 20k cap, deterministic; per-job hard stop 1,125,000; CPU recorded",
+ "matrix": [{"name": "run-48500", "args": ["m98-run", "--parent", "48500"]},
+            {"name": "run-48600", "args": ["m98-run", "--parent", "48600"]},
+            {"name": "run-48700", "args": ["m98-run", "--parent", "48700"]}]}

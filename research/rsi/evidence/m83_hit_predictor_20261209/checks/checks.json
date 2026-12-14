@@ -1,0 +1,54 @@
+{
+ "check_seed": 116500,
+ "child": "e28r_s3ppo_of_48500",
+ "decisions": 19112,
+ "fidelity": [
+  {
+   "action": 4,
+   "k": 2211,
+   "match": true,
+   "rc": 0
+  },
+  {
+   "action": 0,
+   "k": 2766,
+   "match": true,
+   "rc": 0
+  }
+ ],
+ "label_meta": {
+  "lookahead": 3848,
+  "replayed": 4585,
+  "seed": 116500,
+  "states": 4,
+  "wall_s": 40.0
+ },
+ "label_states": [
+  2211,
+  2766,
+  3278,
+  4584
+ ],
+ "note": "pipeline check on lane-B check seed 116500 (not a CP1 seed); no criterion uses it",
+ "rollout": {
+  "alive_frames": 5433,
+  "bombs": 0,
+  "cand": "e28r_s3ppo_of_48500",
+  "deaths": 3,
+  "decisions": 5633,
+  "frames": 5633,
+  "hazard_decisions": 4382,
+  "seed": 116500,
+  "truncated": false,
+  "wall_s": 37.1
+ },
+ "seed_scan_free": true,
+ "true_hits_per_state": [
+  7,
+  0,
+  5,
+  0
+ ],
+ "x_dim": 612,
+ "x_tti_equals_rollout": true
+}

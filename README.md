@@ -1,17 +1,18 @@
 # Taisei RL
 
-Current project work and practical setup instructions are in the `my_test` workbench:
+**Current Windows HN-107 demo / local worker:** [From checkout to live gameplay](WINDOWS_LIVE_DEMO.md). For the older controller, see [legacy Windows setup](my_test/README_WINDOWS.md).
 
-- [Workbench overview](https://github.com/Borui66111/touhou_Taisei_rl/blob/feat/native-rl-workbench/my_test/README.md)
-- [Windows / WSL2 runbook](https://github.com/Borui66111/touhou_Taisei_rl/blob/feat/native-rl-workbench/my_test/README_WINDOWS.md)
+> **Branch roles:** Use `main` for the Windows demo. Research, experiments, and scheduled jobs remain on `research/rsi-automation-v1`.
+
+## Historical Windows workbench (Phase 2)
+
+**Historical status:** native game NOT built in this assistant environment, so real-game RL training has not occurred. See [EVIDENCE.md](EVIDENCE.md) and [STATE.md](STATE.md).
 
 This update adds a PowerShell/WSL2 installer, pure PyTorch PPO, proper time-limit bootstrapping, mask-aware bullet observations, seeded evaluation, baseline planner, native spell discovery, reproducibility and replay scripts. All real-game work calls the native Taisei C API; there is no physics substitute.
 
 ---
 
 # Native Touhou-style RL: Taisei integration (Phase 1)
-
-Remote headless PPO quickstart and handoff: [my_test/README_REMOTE.md](my_test/README_REMOTE.md).
 
 **Project objective:** RL evaluation and training on the actual, open-source Taisei game logic, not a handmade physics approximation. Target: full bullet-hell difficulty, boss offense, native grazing, collision safety, and reproducible evaluation.
 
@@ -89,3 +90,4 @@ python scripts/train_sb3.py \
 - Original full game: https://github.com/taisei-project/taisei
 - Upstream headless API: https://github.com/touhourl/taisei-sim/blob/master/src/sim/taisei_sim.h
 - Building: https://github.com/taisei-project/taisei/blob/master/doc/BUILD.rst
+

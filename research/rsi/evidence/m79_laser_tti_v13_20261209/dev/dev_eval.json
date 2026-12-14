@@ -1,0 +1,111 @@
+{
+ "EXT_PIECES": 4,
+ "NEAR_MAX": 12.0,
+ "QUAD_SPAN": 6.0,
+ "VMAX": 8.0,
+ "explored_first": [
+  "time",
+  "nearest",
+  "time_consistent",
+  "snake_quad"
+ ],
+ "final_candidates": [
+  "phys_fd",
+  "snake",
+  "snake_move"
+ ],
+ "oracle_bound_all_lasers": {
+  "false_alarms": 287,
+  "misses": 356,
+  "tn": 4118,
+  "tp": 2439
+ },
+ "oracle_bound_existing_lasers": {
+  "false_alarms": 287,
+  "misses": 370,
+  "tn": 4118,
+  "tp": 2425
+ },
+ "pairs": 7200,
+ "recomputed_equals_m77_committed": {
+  "v11": true,
+  "v12": true
+ },
+ "results": {
+  "nearest": {
+   "false_alarms": 1006,
+   "mean_abs_frame_error_on_true_hits": 5.652102899142507,
+   "misses": 346,
+   "misses_plus_false_alarms": 1352,
+   "tn": 3399,
+   "tp": 2449
+  },
+  "phys_fd": {
+   "false_alarms": 663,
+   "mean_abs_frame_error_on_true_hits": 6.1026011560693645,
+   "misses": 719,
+   "misses_plus_false_alarms": 1382,
+   "tn": 3742,
+   "tp": 2076
+  },
+  "snake": {
+   "false_alarms": 526,
+   "mean_abs_frame_error_on_true_hits": 4.379183860614397,
+   "misses": 614,
+   "misses_plus_false_alarms": 1140,
+   "tn": 3879,
+   "tp": 2181
+  },
+  "snake_move": {
+   "false_alarms": 562,
+   "mean_abs_frame_error_on_true_hits": 4.335006846188954,
+   "misses": 604,
+   "misses_plus_false_alarms": 1166,
+   "tn": 3843,
+   "tp": 2191
+  },
+  "snake_quad": {
+   "false_alarms": 714,
+   "mean_abs_frame_error_on_true_hits": 4.469703872437358,
+   "misses": 600,
+   "misses_plus_false_alarms": 1314,
+   "tn": 3691,
+   "tp": 2195
+  },
+  "time": {
+   "false_alarms": 1694,
+   "mean_abs_frame_error_on_true_hits": 5.908941079522044,
+   "misses": 368,
+   "misses_plus_false_alarms": 2062,
+   "tn": 2711,
+   "tp": 2427
+  },
+  "time_consistent": {
+   "false_alarms": 1694,
+   "mean_abs_frame_error_on_true_hits": 5.922410235245564,
+   "misses": 372,
+   "misses_plus_false_alarms": 2066,
+   "tn": 2711,
+   "tp": 2423
+  },
+  "v11": {
+   "false_alarms": 614,
+   "mean_abs_frame_error_on_true_hits": 6.213554363725012,
+   "misses": 744,
+   "misses_plus_false_alarms": 1358,
+   "tn": 3791,
+   "tp": 2051
+  },
+  "v12": {
+   "false_alarms": 2066,
+   "mean_abs_frame_error_on_true_hits": 7.992522628886265,
+   "misses": 254,
+   "misses_plus_false_alarms": 2320,
+   "tn": 2339,
+   "tp": 2541
+  }
+ },
+ "rule": "Prereg rule (fixed before any CP1 data): among the <= 3 final candidates with false alarms <= 1.0 x v1.1 on the\ndevelopment states, the one with the fewest misses + false alarms (ties: candidate order); None if none\nqualifies.",
+ "selected": "snake",
+ "states": 400
+}

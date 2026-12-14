@@ -1,0 +1,71 @@
+--- m61_stage3_ppo.py::_chain
++++ m63_e28r_replicate.py::chain
+@@ -1,47 +1,45 @@
+-def _chain(a, bud, out, p, t_start):
+-    """Train one candidate (12 processes), then primary evals (prio 1), then report-only jobs."""
++def chain(a, bud, out, p, t_start):
+     name = cand(p)
+     cdir = out / name
+     work = pathlib.Path(a.work_dir) / name
+     cdir.mkdir(parents=True, exist_ok=True)
+     work.mkdir(parents=True, exist_ok=True)
+-    deadline = t_start + REPORT_ONLY_DEADLINE_S
++    deadline = t_start + m61.REPORT_ONLY_DEADLINE_S
+     side = []
+-    for j in range(N_PHASES):
+-        worst = phase_total(j)
++    for j in range(m61.N_PHASES):
++        worst = m61.phase_total(j)
+         job = f'{name}_phase{j}'
+         if not bud.reserve(name, worst):
+             bud.note({'job': job, 'candidate': name, 'skipped': 'hard_stop'})
+             return
+-        rc, wall = _run(_phase_cmd(a, p, j, work, cdir), str(work / f'phase{j}.log'), prio=0)
++        rc, wall = m61._run(m61._phase_cmd(a, p, j, work, cdir), str(work / f'phase{j}.log'), prio=0)
+         ok = rc == 0 and (work / f'state_phase{j}.json').exists()
+-        bud.settle(name, worst, worst if ok else worst, {'job': job, 'candidate': name, 'rc': rc, 'wall_s': wall,
+-                                                        'decisions': worst})
++        bud.settle(name, worst, worst, {'job': job, 'candidate': name, 'rc': rc, 'wall_s': wall, 'decisions': worst})
+         if not ok:
+             return
+-        if j == LC_PHASE:
+-            lcm = cdir / f'lc_phase{LC_PHASE}.pt'
+-            sha = sha256(lcm)
+-            for s in LC_SEEDS:
+-                t = threading.Thread(target=_eval_job, args=(a, bud, name, lcm, sha, 3, s, cdir / f'lc_phase{LC_PHASE}',
+-                                                             3, deadline))
+-                t.start()
+-                side.append(t)
++        if j == m61.LC_PHASE:
++            lcm = cdir / f'lc_phase{m61.LC_PHASE}.pt'
++            sha = m61.sha256(lcm)
++            for stage, seeds in ((3, m61.LC_SEEDS), (1, LC_S1_SEEDS)):
++                for s in seeds:
++                    t = threading.Thread(target=m61._eval_job, args=(a, bud, name, lcm, sha, stage, s,
++                                                                     cdir / f'lc_phase{m61.LC_PHASE}', 3, deadline))
++                    t.start()
++                    side.append(t)
+     model = cdir / 'model.pt'
+-    sha = sha256(model)
++    sha = m61.sha256(model)
+     ts = []
+-    for stage, seeds in ((3, S3_EVAL), (1, S1_EVAL)):
++    for stage, seeds in ((3, m61.S3_EVAL), (1, m61.S1_EVAL)):
+         for s in seeds:
+-            t = threading.Thread(target=_eval_job, args=(a, bud, name, model, sha, stage, s, cdir / f'eval_s{stage}', 1))
++            t = threading.Thread(target=m61._eval_job, args=(a, bud, name, model, sha, stage, s, cdir / f'eval_s{stage}', 1))
+             t.start()
+             ts.append(t)
+     for t in ts:
+         t.join()
+-    rep = [threading.Thread(target=_mech_job, args=(a, bud, name, p, cdir, deadline))]
+-    rep += [threading.Thread(target=_maskoff_job, args=(a, bud, name, model, sha, s, cdir / 'maskoff', deadline))
+-            for s in MASKOFF_SEEDS]
++    rep = [threading.Thread(target=m61._maskoff_job, args=(a, bud, name, model, sha, s, cdir / 'maskoff', deadline))
++           for s in m61.MASKOFF_SEEDS]
+     for t in rep:
+         t.start()
+     for t in rep + side:
+         t.join()
+-    _card_jobs(a, bud, name, cdir, deadline)
++    m61._card_jobs(a, bud, name, cdir, deadline)

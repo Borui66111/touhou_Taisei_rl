@@ -1,0 +1,39 @@
+{
+ "job_id": "m133-cp1-20261214",
+ "entry": "research/rsi/m133_intercept_layer.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M133 CP1 (preregistration, lane A): per lineage, REF = M81 SHIELD stack (E28r + ShieldGuard h*30) vs ARM = REF + intercept_layer (horizontal-only toward a reachable falling item, lower band y >= 300, boss inactive), S1 Easy val 157000-157015 (20k); seed-major; per-job hard stop 641,000 (>= worst 640,480, 32 eps)",
+ "matrix": [
+  {
+   "name": "cp1-48500",
+   "args": [
+    "m133-cp1",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "641000"
+   ]
+  },
+  {
+   "name": "cp1-48600",
+   "args": [
+    "m133-cp1",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "641000"
+   ]
+  },
+  {
+   "name": "cp1-48700",
+   "args": [
+    "m133-cp1",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "641000"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "job_id": "m119-cp1-20261212",
+ "entry": "research/rsi/m119_kinematic_fork.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M119 CP1 (preregistration T-20261128-391, lane A): per lineage, LATE-107-COMBO (S30F + M98 rule + M112 learned layer) REF = v1 fork vs ARM = tti_fork2 fd2_m0 fork in the S30F guard, on val S5 Easy 139000-139007 / S6 Easy 139100-139107 (30k) and S3 Normal 139200-139207 (20k); seed-major queue; per-job hard stop 1,281,000 (>= worst 1,280,720, 48 eps); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp1-48500",
+   "args": [
+    "m119-cp1",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1281000"
+   ]
+  },
+  {
+   "name": "cp1-48600",
+   "args": [
+    "m119-cp1",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1281000"
+   ]
+  },
+  {
+   "name": "cp1-48700",
+   "args": [
+    "m119-cp1",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1281000"
+   ]
+  }
+ ]
+}

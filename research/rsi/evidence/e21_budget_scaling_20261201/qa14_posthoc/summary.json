@@ -1,0 +1,272 @@
+{
+ "all_start_equal_m52_committed": true,
+ "label": "Adam-preconditioned aux step (QA-14), post hoc, report only",
+ "note": "same batch (M52(b) selection on the start run buffer) for start and final; qa9 effective_aux_step_median is the clipped-gradient magnitude, not Adam's step",
+ "per_arm": {
+  "ONLY": {
+   "final_raw_norm_mean": 1.950216862270372,
+   "final_step_mean": 0.0815580591568512,
+   "n": 3,
+   "start_raw_norm_mean": 1.8856422242280855,
+   "start_step_mean": 0.08013224354916902
+  },
+  "TEACHER": {
+   "final_raw_norm_mean": 1.9070035555821623,
+   "final_step_mean": 0.08233228614957264,
+   "n": 3,
+   "start_raw_norm_mean": 1.7277559903388704,
+   "start_step_mean": 0.08059937228721725
+  }
+ },
+ "per_candidate": {
+  "ONLY_48500": {
+   "arm": "ONLY",
+   "batch": 1024,
+   "episode": 47014,
+   "final": {
+    "adam_preconditioned_aux_step_qa14": 0.07424620997335078,
+    "adam_steps": [
+     25092.0
+    ],
+    "aux_ce": 1.0965489149093628,
+    "beta2": 0.999,
+    "eps": 1e-08,
+    "lr": 0.0001,
+    "model_sha256": "af39720598287ea7e7c694303983bc8ab2fdbc7d53ecead1fe965c1dff937165",
+    "params_without_state": 0,
+    "raw_aux_grad_norm": 1.3110511112890733,
+    "valid_labels": 1024
+   },
+   "final_over_start": 0.9667162905498646,
+   "label": "Adam-preconditioned aux step (QA-14), post hoc, report only",
+   "parent": 48500,
+   "replayed_decisions": 9319,
+   "start": {
+    "adam_preconditioned_aux_step_qa14": 0.0768024814510158,
+    "adam_steps": [
+     6276.0
+    ],
+    "aux_ce": 1.1929261684417725,
+    "beta2": 0.999,
+    "eps": 1e-08,
+    "lr": 0.0001,
+    "model_sha256": "b360e4f9f68fbcd4a56f6d92695e04dc26ce933f51994227121e7febf80c2f01",
+    "params_without_state": 0,
+    "raw_aux_grad_norm": 1.9414932021726985,
+    "valid_labels": 1024
+   },
+   "start_dir": "research/rsi/evidence/e19_aux_only_20261130/aux_only_48500",
+   "start_equals_m52_committed": true
+  },
+  "ONLY_48600": {
+   "arm": "ONLY",
+   "batch": 1024,
+   "episode": 47015,
+   "final": {
+    "adam_preconditioned_aux_step_qa14": 0.07432344237164897,
+    "adam_steps": [
+     25088.0
+    ],
+    "aux_ce": 0.767914354801178,
+    "beta2": 0.999,
+    "eps": 1e-08,
+    "lr": 0.0001,
+    "model_sha256": "5f68ae67ac450ee53012c05ee77a38184dd5710f051397e57a7c5fe1a8d4d84a",
+    "params_without_state": 0,
+    "raw_aux_grad_norm": 2.3004926292728363,
+    "valid_labels": 1020
+   },
+   "final_over_start": 1.0172337984442235,
+   "label": "Adam-preconditioned aux step (QA-14), post hoc, report only",
+   "parent": 48600,
+   "replayed_decisions": 5131,
+   "start": {
+    "adam_preconditioned_aux_step_qa14": 0.07306426751187449,
+    "adam_steps": [
+     6272.0
+    ],
+    "aux_ce": 0.8100782632827759,
+    "beta2": 0.999,
+    "eps": 1e-08,
+    "lr": 0.0001,
+    "model_sha256": "1e3b839422a5a25723238a0b26ad8e7abf4d7b5e677b6518035685ff569ca00f",
+    "params_without_state": 0,
+    "raw_aux_grad_norm": 1.9877521846340656,
+    "valid_labels": 1020
+   },
+   "start_dir": "research/rsi/evidence/e19_aux_only_20261130/aux_only_48600",
+   "start_equals_m52_committed": true
+  },
+  "ONLY_48700": {
+   "arm": "ONLY",
+   "batch": 1024,
+   "episode": 47008,
+   "final": {
+    "adam_preconditioned_aux_step_qa14": 0.09610452512555384,
+    "adam_steps": [
+     25088.0
+    ],
+    "aux_ce": 0.89362633228302,
+    "beta2": 0.999,
+    "eps": 1e-08,
+    "lr": 0.0001,
+    "model_sha256": "7e7e8c25313ebc092701385889f0077f1795860bbb8140c71c763d4e75cb1e4e",
+    "params_without_state": 0,
+    "raw_aux_grad_norm": 2.2391068462492063,
+    "valid_labels": 1024
+   },
+   "final_over_start": 1.061576765367714,
+   "label": "Adam-preconditioned aux step (QA-14), post hoc, report only",
+   "parent": 48700,
+   "replayed_decisions": 2563,
+   "start": {
+    "adam_preconditioned_aux_step_qa14": 0.09052998168461675,
+    "adam_steps": [
+     6272.0
+    ],
+    "aux_ce": 0.8552467823028564,
+    "beta2": 0.999,
+    "eps": 1e-08,
+    "lr": 0.0001,
+    "model_sha256": "7e9b29413753c629b83e37a5434aa7f20d2950e6b5f7c43d1fcabb781a141525",
+    "params_without_state": 0,
+    "raw_aux_grad_norm": 1.727681285877492,
+    "valid_labels": 1024
+   },
+   "start_dir": "research/rsi/evidence/e19_aux_only_20261130/aux_only_48700",
+   "start_equals_m52_committed": true
+  },
+  "TEACHER_48500": {
+   "arm": "TEACHER",
+   "batch": 1024,
+   "episode": 47015,
+   "final": {
+    "adam_preconditioned_aux_step_qa14": 0.05686272429982911,
+    "adam_steps": [
+     25092.0
+    ],
+    "aux_ce": 0.8651015758514404,
+    "beta2": 0.999,
+    "eps": 1e-08,
+    "lr": 0.0001,
+    "model_sha256": "0a6bdcbd3ae32a442ec11e5aa1b7619434b02c87d8e42862c63ad96cb5cb7ea8",
+    "params_without_state": 0,
+    "raw_aux_grad_norm": 1.346239293549965,
+    "valid_labels": 1024
+   },
+   "final_over_start": 0.7340029805014826,
+   "label": "Adam-preconditioned aux step (QA-14), post hoc, report only",
+   "parent": 48500,
+   "replayed_decisions": 6806,
+   "start": {
+    "adam_preconditioned_aux_step_qa14": 0.07746933706042936,
+    "adam_steps": [
+     6276.0
+    ],
+    "aux_ce": 1.0044305324554443,
+    "beta2": 0.999,
+    "eps": 1e-08,
+    "lr": 0.0001,
+    "model_sha256": "d72ca9de8266192d4275c1ffd7a5c2c915f1c1d6f0be2392a463b7219ad11248",
+    "params_without_state": 0,
+    "raw_aux_grad_norm": 1.8818452523108442,
+    "valid_labels": 1024
+   },
+   "start_dir": "research/rsi/evidence/e17_ppo_aux_oracle_20261130/aux_teacher_48500",
+   "start_equals_m52_committed": true
+  },
+  "TEACHER_48600": {
+   "arm": "TEACHER",
+   "batch": 1024,
+   "episode": 47015,
+   "final": {
+    "adam_preconditioned_aux_step_qa14": 0.11763317859722397,
+    "adam_steps": [
+     25088.0
+    ],
+    "aux_ce": 1.3269076347351074,
+    "beta2": 0.999,
+    "eps": 1e-08,
+    "lr": 0.0001,
+    "model_sha256": "bc048d67bb6ed03634b30c4f6bf58d7a212a98243a4a815e605576a181f35ab8",
+    "params_without_state": 0,
+    "raw_aux_grad_norm": 2.7269470978344774,
+    "valid_labels": 1024
+   },
+   "final_over_start": 1.1377639408640317,
+   "label": "Adam-preconditioned aux step (QA-14), post hoc, report only",
+   "parent": 48600,
+   "replayed_decisions": 9991,
+   "start": {
+    "adam_preconditioned_aux_step_qa14": 0.10338979323592548,
+    "adam_steps": [
+     6272.0
+    ],
+    "aux_ce": 1.5541387796401978,
+    "beta2": 0.999,
+    "eps": 1e-08,
+    "lr": 0.0001,
+    "model_sha256": "e77cfddb1065d0ddfbefda1a1d7e26e852cb58b8daf1d13aa72add4fe8dcec8f",
+    "params_without_state": 0,
+    "raw_aux_grad_norm": 2.040987402351604,
+    "valid_labels": 1024
+   },
+   "start_dir": "research/rsi/evidence/e17_ppo_aux_oracle_20261130/aux_teacher_48600",
+   "start_equals_m52_committed": true
+  },
+  "TEACHER_48700": {
+   "arm": "TEACHER",
+   "batch": 1024,
+   "episode": 47007,
+   "final": {
+    "adam_preconditioned_aux_step_qa14": 0.07250095555166483,
+    "adam_steps": [
+     25088.0
+    ],
+    "aux_ce": 0.9463850855827332,
+    "beta2": 0.999,
+    "eps": 1e-08,
+    "lr": 0.0001,
+    "model_sha256": "daf635a9030fac2abbeb1ecf44fb8ce6fa85307cb762704229307d4c86124c61",
+    "params_without_state": 0,
+    "raw_aux_grad_norm": 1.6478242753620445,
+    "valid_labels": 1024
+   },
+   "final_over_start": 1.189730247219965,
+   "label": "Adam-preconditioned aux step (QA-14), post hoc, report only",
+   "parent": 48700,
+   "replayed_decisions": 7665,
+   "start": {
+    "adam_preconditioned_aux_step_qa14": 0.06093898656529692,
+    "adam_steps": [
+     6272.0
+    ],
+    "aux_ce": 0.8769333958625793,
+    "beta2": 0.999,
+    "eps": 1e-08,
+    "lr": 0.0001,
+    "model_sha256": "ba66eba0a85f5240db4181a2f1f0f13355cf6739419b5b32a13ee28ec9694e40",
+    "params_without_state": 0,
+    "raw_aux_grad_norm": 1.2604353163541628,
+    "valid_labels": 1024
+   },
+   "start_dir": "research/rsi/evidence/e17_ppo_aux_oracle_20261130/aux_teacher_48700",
+   "start_equals_m52_committed": true
+  }
+ },
+ "ratios_per_parent": {
+  "48500": {
+   "final_ONLY_over_TEACHER": 1.3057096874546672,
+   "start_ONLY_over_TEACHER": 0.9913920057313337
+  },
+  "48600": {
+   "final_ONLY_over_TEACHER": 0.6318238039467797,
+   "start_ONLY_over_TEACHER": 0.7066874323382089
+  },
+  "48700": {
+   "final_ONLY_over_TEACHER": 1.3255621859641409,
+   "start_ONLY_over_TEACHER": 1.485583971561665
+  }
+ },
+ "replayed_decisions": 41475
+}

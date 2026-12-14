@@ -1,0 +1,5 @@
+{"job_id": "m75-cp3v-20261210", "entry": "research/rsi/m75_fanout.py", "timeout_minutes": 120,
+ "note": "M75 CP3 report-only V evaluation of the committed index-107 models (prereg T-20261128-234: run only if the task total + 960,900 <= 16M; task total after CP3 = 14,688,131). Not part of any criterion; the final verdict (H75 SUPPORTED, T-20261128-265) is fixed.",
+ "matrix": [{"name": "v-48500", "args": ["m75-eval", "--parent", "48500", "--what", "v"]},
+            {"name": "v-48600", "args": ["m75-eval", "--parent", "48600", "--what", "v"]},
+            {"name": "v-48700", "args": ["m75-eval", "--parent", "48700", "--what", "v"]}]}

@@ -1,0 +1,381 @@
+{
+ "bombs_confirmed_both_sources": true,
+ "decisions": 122315,
+ "identity": {
+  "s3n": {
+   "bombs": 1,
+   "cleared": false,
+   "digest": 2362216113016051668,
+   "equal": {
+    "bomb_record": true,
+    "cap": true,
+    "decisions": true,
+    "learned_record": true,
+    "m97obs_record": true,
+    "report": true,
+    "shield": true,
+    "trace": true,
+    "value20": true
+   },
+   "frames": 9202,
+   "pass": true,
+   "ref": "fanout/results/m112-cp1-20261212/cp1-48600/cp1/s3n/m106_bomb_of_48600/bomb/129205"
+  },
+  "s5e": {
+   "bombs": 1,
+   "cleared": false,
+   "digest": 7324208785924181315,
+   "equal": {
+    "bomb_record": true,
+    "cap": true,
+    "decisions": true,
+    "learned_record": true,
+    "m97obs_record": true,
+    "report": true,
+    "shield": true,
+    "trace": true,
+    "value20": true
+   },
+   "frames": 5239,
+   "pass": true,
+   "ref": "fanout/results/m112-cp1-20261212/cp1-48600/cp1/s5e/m106_bomb_of_48600/bomb/129001"
+  },
+  "s6e": {
+   "bombs": 0,
+   "cleared": false,
+   "digest": 8945186614674514072,
+   "equal": {
+    "bomb_record": true,
+    "cap": true,
+    "decisions": true,
+    "learned_record": true,
+    "m97obs_record": true,
+    "report": true,
+    "shield": true,
+    "trace": true,
+    "value20": true
+   },
+   "frames": 2686,
+   "pass": true,
+   "ref": "fanout/results/m112-cp1-20261212/cp1-48600/cp1/s6e/m106_bomb_of_48600/bomb/129106"
+  }
+ },
+ "learned_bombs_confirmed": 7,
+ "m112_sha256": "4f580ac7a5ccdc1da50b246ae9357ec3b7bbaa364559a56e326c7ad76e0505a9",
+ "math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "models": {
+  "m106_bomb_of_48500": {
+   "committed": "a64701f3b7aafb3be3b2c80afb3f7da273f214cf77fbc013d0e5b02f1240e08d",
+   "path": "fanout/results/m106-cp1-20261211/cp1-48500/m106_bomb_of_48500/cp2_model_phase89.pt",
+   "sha256": "a64701f3b7aafb3be3b2c80afb3f7da273f214cf77fbc013d0e5b02f1240e08d"
+  },
+  "m106_bomb_of_48600": {
+   "committed": "49891ff2a5fede53699e4c7460ffffd5b6ef0eb2b917c29a266a03ae5b9f148a",
+   "path": "fanout/results/m106-cp1-20261211/cp1-48600/m106_bomb_of_48600/cp2_model_phase89.pt",
+   "sha256": "49891ff2a5fede53699e4c7460ffffd5b6ef0eb2b917c29a266a03ae5b9f148a"
+  },
+  "m106_bomb_of_48700": {
+   "committed": "e1cdcdd751df0e25222c671242b9d62e034dd65207f9fcb1448b1536946f6ad3",
+   "path": "fanout/results/m106-cp1-20261211/cp1-48700/m106_bomb_of_48700/cp2_model_phase89.pt",
+   "sha256": "e1cdcdd751df0e25222c671242b9d62e034dd65207f9fcb1448b1536946f6ad3"
+  },
+  "m111_late_of_48500": {
+   "committed": "4672d401da24900f560e380c3ed217a8ae9b18dce06329b071ae3fc9d4e9c65f",
+   "path": "fanout/results/m111-cp1-20261212/cp1-48500/m111_late_of_48500/cp2_model_phase107.pt",
+   "sha256": "4672d401da24900f560e380c3ed217a8ae9b18dce06329b071ae3fc9d4e9c65f"
+  },
+  "m111_late_of_48600": {
+   "committed": "8995cd246ec3429c68a5a1c570a76c2e78f79ca4a00d4d45b9b9c879807d472a",
+   "path": "fanout/results/m111-cp1-20261212/cp1-48600/m111_late_of_48600/cp2_model_phase107.pt",
+   "sha256": "8995cd246ec3429c68a5a1c570a76c2e78f79ca4a00d4d45b9b9c879807d472a"
+  },
+  "m111_late_of_48700": {
+   "committed": "c3298e4a6ad21c7211be3ee3ab946e032c1c386ee414a71b2db5495b7896ca13",
+   "path": "fanout/results/m111-cp1-20261212/cp1-48700/m111_late_of_48700/cp2_model_phase107.pt",
+   "sha256": "c3298e4a6ad21c7211be3ee3ab946e032c1c386ee414a71b2db5495b7896ca13"
+  }
+ },
+ "models_ok": true,
+ "pass": true,
+ "pipeline": {
+  "s3n/141992": {
+   "bombs_by_source": {
+    "both": {
+     "confirmed": 0,
+     "dead_state": 0,
+     "steps": 0
+    },
+    "learned": {
+     "confirmed": 2,
+     "dead_state": 0,
+     "steps": 2
+    },
+    "rule": {
+     "confirmed": 1,
+     "dead_state": 0,
+     "steps": 1
+    }
+   },
+   "bombs_used": 3,
+   "cap": 20000,
+   "cleared": true,
+   "deaths": 1,
+   "difficulty_values": [
+    2
+   ],
+   "frames": 16171,
+   "genuine": [
+    true,
+    []
+   ],
+   "group": "s3n",
+   "learned": {
+    "both": [],
+    "decisions": 16171,
+    "learned_bomb_decisions": [
+     3432,
+     5011
+    ],
+    "learned_only_injected": [
+     3432,
+     5011
+    ],
+    "learned_special_decisions": [],
+    "mask_version": "taisei_skill_mask_v2_respawn",
+    "trace_checked": 16171
+   },
+   "learned_ok": true,
+   "rule_requests": 1,
+   "seed": 141992,
+   "stage": {
+    "at_reset": 3,
+    "configured_stage": 3,
+    "snapshots": 16172,
+    "values": [
+     3
+    ]
+   },
+   "stage_ok": true
+  },
+  "s5e/141990": {
+   "bombs_by_source": {
+    "both": {
+     "confirmed": 0,
+     "dead_state": 0,
+     "steps": 0
+    },
+    "learned": {
+     "confirmed": 3,
+     "dead_state": 0,
+     "steps": 3
+    },
+    "rule": {
+     "confirmed": 1,
+     "dead_state": 1,
+     "steps": 1
+    }
+   },
+   "bombs_used": 4,
+   "cap": 30000,
+   "cleared": false,
+   "deaths": 4,
+   "difficulty_values": [
+    1
+   ],
+   "frames": 15274,
+   "genuine": null,
+   "group": "s5e",
+   "learned": {
+    "both": [],
+    "decisions": 15274,
+    "learned_bomb_decisions": [
+     419,
+     3361,
+     5579
+    ],
+    "learned_only_injected": [
+     419,
+     3361,
+     5579
+    ],
+    "learned_special_decisions": [],
+    "mask_version": "taisei_skill_mask_v2_respawn",
+    "trace_checked": 15274
+   },
+   "learned_ok": true,
+   "rule_requests": 1,
+   "seed": 141990,
+   "stage": {
+    "at_reset": 5,
+    "configured_stage": 5,
+    "snapshots": 15275,
+    "values": [
+     5
+    ]
+   },
+   "stage_ok": true
+  },
+  "s6e/141991": {
+   "bombs_by_source": {
+    "both": {
+     "confirmed": 0,
+     "dead_state": 0,
+     "steps": 0
+    },
+    "learned": {
+     "confirmed": 2,
+     "dead_state": 0,
+     "steps": 2
+    },
+    "rule": {
+     "confirmed": 1,
+     "dead_state": 23,
+     "steps": 24
+    }
+   },
+   "bombs_used": 3,
+   "cap": 30000,
+   "cleared": false,
+   "deaths": 3,
+   "difficulty_values": [
+    1
+   ],
+   "frames": 21149,
+   "genuine": null,
+   "group": "s6e",
+   "learned": {
+    "both": [],
+    "decisions": 21149,
+    "learned_bomb_decisions": [
+     2268,
+     5421
+    ],
+    "learned_only_injected": [
+     2268,
+     5421
+    ],
+    "learned_special_decisions": [],
+    "mask_version": "taisei_skill_mask_v2_respawn",
+    "trace_checked": 21149
+   },
+   "learned_ok": true,
+   "rule_requests": 24,
+   "seed": 141991,
+   "stage": {
+    "at_reset": 6,
+    "configured_stage": 6,
+    "snapshots": 21150,
+    "values": [
+     6
+    ]
+   },
+   "stage_ok": true
+  }
+ },
+ "replay": {
+  "s3n/141992": {
+   "bomb_steps": [
+    3432,
+    5011,
+    8940
+   ],
+   "bombs_used": 3,
+   "deaths": 1,
+   "digest_equal": true,
+   "frames": 16171,
+   "pass": true,
+   "steps": 16171,
+   "won": true
+  },
+  "s5e/141990": {
+   "bomb_steps": [
+    419,
+    3361,
+    5579,
+    13208
+   ],
+   "bombs_used": 4,
+   "deaths": 4,
+   "digest_equal": true,
+   "frames": 15274,
+   "pass": true,
+   "steps": 15274,
+   "won": false
+  },
+  "s6e/141991": {
+   "bomb_steps": [
+    2268,
+    2607,
+    5421,
+    21104,
+    21105,
+    21113,
+    21114,
+    21115,
+    21123,
+    21124,
+    21133,
+    21134,
+    21135,
+    21136,
+    21137,
+    21138,
+    21139,
+    21140,
+    21141,
+    21142,
+    21143,
+    21144,
+    21145,
+    21146,
+    21147,
+    21148
+   ],
+   "bombs_used": 3,
+   "deaths": 3,
+   "digest_equal": true,
+   "frames": 21149,
+   "pass": true,
+   "steps": 21149,
+   "won": false
+  }
+ },
+ "rule_bombs_confirmed": 3,
+ "seed_scan": {
+  "block": [
+   141000,
+   141999
+  ],
+  "block_value_hits": [],
+  "files_scanned": 48965,
+  "free": true,
+  "in_lane_b": true,
+  "ledger_seed_key_hits": [],
+  "ledger_text_hits": [],
+  "ledger_text_hits_classified_non_seed": [
+   [
+    "T-20261128-288",
+    141781,
+    "numerator of the fraction 141781/16 = 8,861.31 (M87 ARM-71 dev mean threshold, metrics.cp2_ref_m87_arm71_dev)"
+   ],
+   [
+    "T-20261128-339",
+    141781,
+    "numerator of the fraction 141781/16 = 8,861.31 (M106 CP2 absolute threshold, intervention text and metrics.cp2_abs)"
+   ],
+   [
+    "T-20261128-339",
+    141781,
+    "numerator of the fraction 141781/16 = 8,861.31 (M106 CP2 absolute threshold, intervention text and metrics.cp2_abs)"
+   ]
+  ],
+  "n_block_value_hits": 0,
+  "reservation_mentions_next_action": [],
+  "seed_integers_scanned": 61353,
+  "used_overlaps": []
+ }
+}

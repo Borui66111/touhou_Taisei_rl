@@ -1,0 +1,61 @@
+{
+ "dev_core_equal": {
+  "equal": 400,
+  "pass": true,
+  "states": 400
+ },
+ "fixture_v12": {
+  "generated_with_obs_tskill3_sha256": "202d22d1011d12ae6fda0c95b70c0c7703f9c046ae643b5cf35d27a7289c1e13",
+  "n": 300,
+  "pass": true,
+  "v12_identical": 300
+ },
+ "fixture_v1_v11": {
+  "generated_with_obs_tskill3_sha256": "7fc2835082b711fdfcb1baacc6a4725c1d398a3bc3a6346690c79fcb732b9171",
+  "n": 300,
+  "pass": true,
+  "v11_identical": 300,
+  "v11_identical_with_prev_snapshot": 300,
+  "v1_identical": 300
+ },
+ "obs_tskill3_sha256": "a054c1a08efd06dc21a785c1c247954db6880c6f2abb4d63adca396a0ecc2d5c",
+ "seed_scan": {
+  "block": [
+   114000,
+   114999
+  ],
+  "evidence_overlaps": 0,
+  "files_scanned": 7583,
+  "first": [],
+  "free": true,
+  "in_lane_b": true,
+  "ledger_seed_key_hits": [],
+  "seed_integers_scanned": 30554,
+  "used_or_forbidden_overlaps": []
+ },
+ "static_ok": true,
+ "synthetic_v13": {
+  "advancing": {
+   "block_matches": true,
+   "expected_v11": 0,
+   "expected_v13": 28,
+   "v11_first": 0,
+   "v13_first": 28
+  },
+  "behind_trailing_end": {
+   "block_matches": true,
+   "expected_v11": 1,
+   "expected_v13": 1,
+   "v11_first": 1,
+   "v13_first": 1
+  },
+  "on_trailing_segment": {
+   "block_matches": true,
+   "expected_v11": 1,
+   "expected_v13": 1,
+   "v11_first": 1,
+   "v13_first": 1
+  },
+  "pass": true
+ }
+}

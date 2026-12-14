@@ -1,0 +1,39 @@
+{
+ "job_id": "m116-cp1-20261212",
+ "entry": "research/rsi/m116_hn_combo.py",
+ "timeout_minutes": 300,
+ "label_procs": 1,
+ "note": "M116 CP1 (preregistration T-20261128-380, lane B): per lineage, BOMB stack (S30F + M98 rule, skill head unforced) with base REF = B89 (M106 ARM-B-89) vs ARM = HN-107 (M110 HN index-107) on val S3 Normal 142000-142007 (difficulty 2) and S3 Hard 142100-142107 (difficulty 3), 20k cap; seed-major queue; per-job hard stop 640,480 (= worst, 32 eps); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp1-48500",
+   "args": [
+    "m116-cp1",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "640480"
+   ]
+  },
+  {
+   "name": "cp1-48600",
+   "args": [
+    "m116-cp1",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "640480"
+   ]
+  },
+  {
+   "name": "cp1-48700",
+   "args": [
+    "m116-cp1",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "640480"
+   ]
+  }
+ ]
+}

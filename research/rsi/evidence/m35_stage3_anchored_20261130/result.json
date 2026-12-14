@@ -1,0 +1,1247 @@
+{
+  "arm_mean_alive_frames": 1232.5,
+  "arm_mean_over_R": 0.6783625730994152,
+  "bombs_total": 0,
+  "brief_task": "M35",
+  "candidates": {
+    "aux_oracle_48500": {
+      "audit_v2": {
+        "bounds_px": {
+          "bottom": 544.0,
+          "left": 16.0,
+          "right": 464.0,
+          "top": 16.0
+        },
+        "classification": "read_only_native_trace_diagnostic_not_gameplay_improvement",
+        "edge_margin_px": 12.0,
+        "first_vulnerable_death_action_index_by_seed": {
+          "42152": 358,
+          "42153": 358,
+          "42154": 1811,
+          "42155": 358,
+          "42156": 358,
+          "42157": 358,
+          "42158": 358,
+          "42159": 358
+        },
+        "game_seeds": [
+          42152,
+          42153,
+          42154,
+          42155,
+          42156,
+          42157,
+          42158,
+          42159
+        ],
+        "limits": [
+          "Boundary collision box must be checked in pinned native C source.",
+          "Linear projectile closest approach is a proxy, not verified collision risk.",
+          "Fatal decisions count toward pre-vulnerable death attribution and fatal_* boundary/outward counts (pre position + command), but not post-displacement/pinned metrics because death/respawn may teleport the player.",
+          "Missing invulnerability is counted as unknown_vulnerability_* and excluded from vulnerable denominators; traces written before trace-writer v2 encoded unknown as False and cannot be distinguished.",
+          "Laser proxy uses only the nearest sampled laser point (point_samples), not segment geometry; deaths with lasers active but unmeasured are counted separately. Damage source (bullet vs laser) is still not observed.",
+          "Death attribution uses the alive->not-alive hit transition (the deaths counter increments after the 12-frame deathbomb window, when the player is already not alive); a hit cancelled by a deathbomb is still counted as a fatal decision.",
+          "Per-seed trace continuity and real native game/library provenance need independent validation.",
+          "Logit/command or motion diversity alone is not a genuine dodge.",
+          "No replay/video or learned-model promotion is established by this audit."
+        ],
+        "metrics": {
+          "boundary_steps": 181,
+          "death_increments": 24,
+          "distinct_movement_actions": 14,
+          "eligible_vulnerable_steps": 5424,
+          "fatal_boundary_decisions": 1,
+          "fatal_outward_command_decisions": 0,
+          "fatal_outward_command_under_threat_decisions": 0,
+          "fraction_fatal_decisions_command_outward": 0.0,
+          "fraction_pre_vulnerable_decisions_with_death_increment": 0.004405286343612335,
+          "fraction_threat_proxy_steps_command_outward": 0.0,
+          "fraction_vulnerable_steps_command_outward": 0.0,
+          "fraction_vulnerable_steps_near_boundary": 0.033370206489675515,
+          "fraction_vulnerable_steps_pinned": 0.0,
+          "hit_transitions": 24,
+          "linear_threat_steps": 1075,
+          "max_identical_movement_action_streak": 293,
+          "max_outward_wall_streak": 0,
+          "max_wall_pinned_streak": 0,
+          "outward_command_steps": 0,
+          "outward_command_under_threat_steps": 0,
+          "pinned_commands": 0,
+          "pre_vulnerable_death_transitions": 24,
+          "pre_vulnerable_death_transitions_lasers_unmeasured": 0,
+          "pre_vulnerable_death_transitions_no_threat_proxy": 0,
+          "pre_vulnerable_decisions": 5448,
+          "pre_vulnerable_laser_proxy_death_transitions": 0,
+          "pre_vulnerable_laser_proxy_steps": 38,
+          "pre_vulnerable_lasers_unmeasured_steps": 1,
+          "pre_vulnerable_projectile_proxy_death_transitions": 24,
+          "pre_vulnerable_projectile_proxy_steps": 1099,
+          "skill_requested": 0,
+          "total_steps": 9440,
+          "unknown_vulnerability_death_transitions": 0,
+          "unknown_vulnerability_decisions": 0
+        },
+        "min_projected_progress_px": 0.25,
+        "schema": "taisei_survival_dodge_wall_audit_v2",
+        "scope": "one-frame, no-skill, actual native evaluation traces"
+      },
+      "beats_e8_child_48600": false,
+      "bombs_used": 0,
+      "clears": 0,
+      "complete": true,
+      "deaths_total": 24,
+      "eval_decisions": 9440,
+      "fatal": {
+        "both": 0,
+        "bullet_only": 24,
+        "events": [
+          {
+            "action_index": 358,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42152
+          },
+          {
+            "action_index": 639,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42152
+          },
+          {
+            "action_index": 898,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42152
+          },
+          {
+            "action_index": 358,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42153
+          },
+          {
+            "action_index": 639,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42153
+          },
+          {
+            "action_index": 898,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42153
+          },
+          {
+            "action_index": 1811,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": 433.2784531194478,
+            "laser_count": 12,
+            "seed": 42154
+          },
+          {
+            "action_index": 2119,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42154
+          },
+          {
+            "action_index": 2690,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42154
+          },
+          {
+            "action_index": 358,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42155
+          },
+          {
+            "action_index": 639,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42155
+          },
+          {
+            "action_index": 898,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42155
+          },
+          {
+            "action_index": 358,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42156
+          },
+          {
+            "action_index": 639,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42156
+          },
+          {
+            "action_index": 898,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42156
+          },
+          {
+            "action_index": 358,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42157
+          },
+          {
+            "action_index": 639,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42157
+          },
+          {
+            "action_index": 898,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42157
+          },
+          {
+            "action_index": 358,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42158
+          },
+          {
+            "action_index": 639,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42158
+          },
+          {
+            "action_index": 898,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42158
+          },
+          {
+            "action_index": 358,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42159
+          },
+          {
+            "action_index": 639,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42159
+          },
+          {
+            "action_index": 898,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42159
+          }
+        ],
+        "fatal_transitions": 24,
+        "laser_proximate": 0,
+        "laser_proximate_share": 0.0,
+        "lasers_present_unmeasured": 0,
+        "neither": 0
+      },
+      "fatal_outward_wall": 0,
+      "frames_with_active_laser": 635,
+      "laser_blind_report": false,
+      "mask_intervention_rate": 0.009216101694915255,
+      "mean_alive_frames": 980.0,
+      "model_sha256": "8d214e3ff83584919e1b8c8e5a2bfc0860b19384af31ef6cdb42e4fcc6e77865",
+      "per_seed_alive_frames": [
+        756,
+        756,
+        2548,
+        756,
+        756,
+        756,
+        756,
+        756
+      ],
+      "per_seed_deaths": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "per_seed_frames": [
+        956,
+        956,
+        2748,
+        956,
+        956,
+        956,
+        956,
+        956
+      ],
+      "seeds": [
+        42152,
+        42153,
+        42154,
+        42155,
+        42156,
+        42157,
+        42158,
+        42159
+      ],
+      "seeds_reaching_first_laser": 1,
+      "timeouts_10k_not_clears": 0
+    },
+    "aux_oracle_48600": {
+      "audit_v2": {
+        "bounds_px": {
+          "bottom": 544.0,
+          "left": 16.0,
+          "right": 464.0,
+          "top": 16.0
+        },
+        "classification": "read_only_native_trace_diagnostic_not_gameplay_improvement",
+        "edge_margin_px": 12.0,
+        "first_vulnerable_death_action_index_by_seed": {
+          "42152": 648,
+          "42153": 648,
+          "42154": 648,
+          "42155": 648,
+          "42156": 648,
+          "42157": 651,
+          "42158": 648,
+          "42159": 651
+        },
+        "game_seeds": [
+          42152,
+          42153,
+          42154,
+          42155,
+          42156,
+          42157,
+          42158,
+          42159
+        ],
+        "limits": [
+          "Boundary collision box must be checked in pinned native C source.",
+          "Linear projectile closest approach is a proxy, not verified collision risk.",
+          "Fatal decisions count toward pre-vulnerable death attribution and fatal_* boundary/outward counts (pre position + command), but not post-displacement/pinned metrics because death/respawn may teleport the player.",
+          "Missing invulnerability is counted as unknown_vulnerability_* and excluded from vulnerable denominators; traces written before trace-writer v2 encoded unknown as False and cannot be distinguished.",
+          "Laser proxy uses only the nearest sampled laser point (point_samples), not segment geometry; deaths with lasers active but unmeasured are counted separately. Damage source (bullet vs laser) is still not observed.",
+          "Death attribution uses the alive->not-alive hit transition (the deaths counter increments after the 12-frame deathbomb window, when the player is already not alive); a hit cancelled by a deathbomb is still counted as a fatal decision.",
+          "Per-seed trace continuity and real native game/library provenance need independent validation.",
+          "Logit/command or motion diversity alone is not a genuine dodge.",
+          "No replay/video or learned-model promotion is established by this audit."
+        ],
+        "metrics": {
+          "boundary_steps": 1523,
+          "death_increments": 24,
+          "distinct_movement_actions": 14,
+          "eligible_vulnerable_steps": 12077,
+          "fatal_boundary_decisions": 1,
+          "fatal_outward_command_decisions": 0,
+          "fatal_outward_command_under_threat_decisions": 0,
+          "fraction_fatal_decisions_command_outward": 0.0,
+          "fraction_pre_vulnerable_decisions_with_death_increment": 0.0019833071646971324,
+          "fraction_threat_proxy_steps_command_outward": 0.0,
+          "fraction_vulnerable_steps_command_outward": 0.0,
+          "fraction_vulnerable_steps_near_boundary": 0.12610747702243935,
+          "fraction_vulnerable_steps_pinned": 0.0,
+          "hit_transitions": 24,
+          "linear_threat_steps": 3833,
+          "max_identical_movement_action_streak": 245,
+          "max_outward_wall_streak": 0,
+          "max_wall_pinned_streak": 0,
+          "outward_command_steps": 0,
+          "outward_command_under_threat_steps": 0,
+          "pinned_commands": 0,
+          "pre_vulnerable_death_transitions": 24,
+          "pre_vulnerable_death_transitions_lasers_unmeasured": 0,
+          "pre_vulnerable_death_transitions_no_threat_proxy": 5,
+          "pre_vulnerable_decisions": 12101,
+          "pre_vulnerable_laser_proxy_death_transitions": 0,
+          "pre_vulnerable_laser_proxy_steps": 13,
+          "pre_vulnerable_lasers_unmeasured_steps": 162,
+          "pre_vulnerable_projectile_proxy_death_transitions": 19,
+          "pre_vulnerable_projectile_proxy_steps": 3852,
+          "skill_requested": 0,
+          "total_steps": 16093,
+          "unknown_vulnerability_death_transitions": 0,
+          "unknown_vulnerability_decisions": 0
+        },
+        "min_projected_progress_px": 0.25,
+        "schema": "taisei_survival_dodge_wall_audit_v2",
+        "scope": "one-frame, no-skill, actual native evaluation traces"
+      },
+      "beats_e8_child_48600": false,
+      "bombs_used": 0,
+      "clears": 0,
+      "complete": true,
+      "deaths_total": 24,
+      "eval_decisions": 16093,
+      "fatal": {
+        "both": 0,
+        "bullet_only": 19,
+        "events": [
+          {
+            "action_index": 648,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42152
+          },
+          {
+            "action_index": 2081,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42152
+          },
+          {
+            "action_index": 2511,
+            "bullet_proxy": false,
+            "class": "neither",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42152
+          },
+          {
+            "action_index": 648,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42153
+          },
+          {
+            "action_index": 2623,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42153
+          },
+          {
+            "action_index": 3202,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42153
+          },
+          {
+            "action_index": 648,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42154
+          },
+          {
+            "action_index": 1104,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42154
+          },
+          {
+            "action_index": 1386,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42154
+          },
+          {
+            "action_index": 648,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42155
+          },
+          {
+            "action_index": 1094,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42155
+          },
+          {
+            "action_index": 1736,
+            "bullet_proxy": false,
+            "class": "neither",
+            "laser_clearance_px": 62.04273615920841,
+            "laser_count": 24,
+            "seed": 42155
+          },
+          {
+            "action_index": 648,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42156
+          },
+          {
+            "action_index": 1099,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42156
+          },
+          {
+            "action_index": 1386,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42156
+          },
+          {
+            "action_index": 651,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42157
+          },
+          {
+            "action_index": 903,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42157
+          },
+          {
+            "action_index": 1190,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": 281.2693250654125,
+            "laser_count": 6,
+            "seed": 42157
+          },
+          {
+            "action_index": 648,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42158
+          },
+          {
+            "action_index": 1087,
+            "bullet_proxy": false,
+            "class": "neither",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42158
+          },
+          {
+            "action_index": 2100,
+            "bullet_proxy": false,
+            "class": "neither",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42158
+          },
+          {
+            "action_index": 651,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42159
+          },
+          {
+            "action_index": 1777,
+            "bullet_proxy": false,
+            "class": "neither",
+            "laser_clearance_px": 96.58081704723301,
+            "laser_count": 18,
+            "seed": 42159
+          },
+          {
+            "action_index": 2118,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42159
+          }
+        ],
+        "fatal_transitions": 24,
+        "laser_proximate": 0,
+        "laser_proximate_share": 0.0,
+        "lasers_present_unmeasured": 0,
+        "neither": 5
+      },
+      "fatal_outward_wall": 0,
+      "frames_with_active_laser": 2835,
+      "laser_blind_report": false,
+      "mask_intervention_rate": 0.05648418567078854,
+      "mean_alive_frames": 1811.625,
+      "model_sha256": "61dddd21cdd18fb63f94aba04e5561e4bc3ac954aaa31026deb8fe903dd44558",
+      "per_seed_alive_frames": [
+        2369,
+        3060,
+        1244,
+        1594,
+        1244,
+        1048,
+        1958,
+        1976
+      ],
+      "per_seed_deaths": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "per_seed_frames": [
+        2569,
+        3260,
+        1444,
+        1794,
+        1444,
+        1248,
+        2158,
+        2176
+      ],
+      "seeds": [
+        42152,
+        42153,
+        42154,
+        42155,
+        42156,
+        42157,
+        42158,
+        42159
+      ],
+      "seeds_reaching_first_laser": 6,
+      "timeouts_10k_not_clears": 0
+    },
+    "aux_oracle_48700": {
+      "audit_v2": {
+        "bounds_px": {
+          "bottom": 544.0,
+          "left": 16.0,
+          "right": 464.0,
+          "top": 16.0
+        },
+        "classification": "read_only_native_trace_diagnostic_not_gameplay_improvement",
+        "edge_margin_px": 12.0,
+        "first_vulnerable_death_action_index_by_seed": {
+          "42152": 321,
+          "42153": 321,
+          "42154": 321,
+          "42155": 321,
+          "42156": 321,
+          "42157": 321,
+          "42158": 321,
+          "42159": 321
+        },
+        "game_seeds": [
+          42152,
+          42153,
+          42154,
+          42155,
+          42156,
+          42157,
+          42158,
+          42159
+        ],
+        "limits": [
+          "Boundary collision box must be checked in pinned native C source.",
+          "Linear projectile closest approach is a proxy, not verified collision risk.",
+          "Fatal decisions count toward pre-vulnerable death attribution and fatal_* boundary/outward counts (pre position + command), but not post-displacement/pinned metrics because death/respawn may teleport the player.",
+          "Missing invulnerability is counted as unknown_vulnerability_* and excluded from vulnerable denominators; traces written before trace-writer v2 encoded unknown as False and cannot be distinguished.",
+          "Laser proxy uses only the nearest sampled laser point (point_samples), not segment geometry; deaths with lasers active but unmeasured are counted separately. Damage source (bullet vs laser) is still not observed.",
+          "Death attribution uses the alive->not-alive hit transition (the deaths counter increments after the 12-frame deathbomb window, when the player is already not alive); a hit cancelled by a deathbomb is still counted as a fatal decision.",
+          "Per-seed trace continuity and real native game/library provenance need independent validation.",
+          "Logit/command or motion diversity alone is not a genuine dodge.",
+          "No replay/video or learned-model promotion is established by this audit."
+        ],
+        "metrics": {
+          "boundary_steps": 0,
+          "death_increments": 24,
+          "distinct_movement_actions": 12,
+          "eligible_vulnerable_steps": 4831,
+          "fatal_boundary_decisions": 0,
+          "fatal_outward_command_decisions": 0,
+          "fatal_outward_command_under_threat_decisions": 0,
+          "fraction_fatal_decisions_command_outward": 0.0,
+          "fraction_pre_vulnerable_decisions_with_death_increment": 0.004943357363542739,
+          "fraction_threat_proxy_steps_command_outward": 0.0,
+          "fraction_vulnerable_steps_command_outward": 0.0,
+          "fraction_vulnerable_steps_near_boundary": 0.0,
+          "fraction_vulnerable_steps_pinned": 0.0,
+          "hit_transitions": 24,
+          "linear_threat_steps": 1192,
+          "max_identical_movement_action_streak": 91,
+          "max_outward_wall_streak": 0,
+          "max_wall_pinned_streak": 0,
+          "outward_command_steps": 0,
+          "outward_command_under_threat_steps": 0,
+          "pinned_commands": 0,
+          "pre_vulnerable_death_transitions": 24,
+          "pre_vulnerable_death_transitions_lasers_unmeasured": 0,
+          "pre_vulnerable_death_transitions_no_threat_proxy": 2,
+          "pre_vulnerable_decisions": 4855,
+          "pre_vulnerable_laser_proxy_death_transitions": 0,
+          "pre_vulnerable_laser_proxy_steps": 0,
+          "pre_vulnerable_lasers_unmeasured_steps": 1,
+          "pre_vulnerable_projectile_proxy_death_transitions": 22,
+          "pre_vulnerable_projectile_proxy_steps": 1214,
+          "skill_requested": 0,
+          "total_steps": 8847,
+          "unknown_vulnerability_death_transitions": 0,
+          "unknown_vulnerability_decisions": 0
+        },
+        "min_projected_progress_px": 0.25,
+        "schema": "taisei_survival_dodge_wall_audit_v2",
+        "scope": "one-frame, no-skill, actual native evaluation traces"
+      },
+      "beats_e8_child_48600": false,
+      "bombs_used": 0,
+      "clears": 0,
+      "complete": true,
+      "deaths_total": 24,
+      "eval_decisions": 8847,
+      "fatal": {
+        "both": 0,
+        "bullet_only": 22,
+        "events": [
+          {
+            "action_index": 321,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42152
+          },
+          {
+            "action_index": 701,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42152
+          },
+          {
+            "action_index": 1012,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42152
+          },
+          {
+            "action_index": 321,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42153
+          },
+          {
+            "action_index": 717,
+            "bullet_proxy": false,
+            "class": "neither",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42153
+          },
+          {
+            "action_index": 1156,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42153
+          },
+          {
+            "action_index": 321,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42154
+          },
+          {
+            "action_index": 707,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42154
+          },
+          {
+            "action_index": 979,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42154
+          },
+          {
+            "action_index": 321,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42155
+          },
+          {
+            "action_index": 729,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42155
+          },
+          {
+            "action_index": 1017,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42155
+          },
+          {
+            "action_index": 321,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42156
+          },
+          {
+            "action_index": 700,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42156
+          },
+          {
+            "action_index": 1012,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42156
+          },
+          {
+            "action_index": 321,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42157
+          },
+          {
+            "action_index": 716,
+            "bullet_proxy": false,
+            "class": "neither",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42157
+          },
+          {
+            "action_index": 1207,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": 305.06814134956323,
+            "laser_count": 6,
+            "seed": 42157
+          },
+          {
+            "action_index": 321,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42158
+          },
+          {
+            "action_index": 706,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42158
+          },
+          {
+            "action_index": 975,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42158
+          },
+          {
+            "action_index": 321,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42159
+          },
+          {
+            "action_index": 706,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42159
+          },
+          {
+            "action_index": 1025,
+            "bullet_proxy": true,
+            "class": "bullet_only",
+            "laser_clearance_px": null,
+            "laser_count": 0,
+            "seed": 42159
+          }
+        ],
+        "fatal_transitions": 24,
+        "laser_proximate": 0,
+        "laser_proximate_share": 0.0,
+        "lasers_present_unmeasured": 0,
+        "neither": 2
+      },
+      "fatal_outward_wall": 0,
+      "frames_with_active_laser": 31,
+      "laser_blind_report": false,
+      "mask_intervention_rate": 0.0,
+      "mean_alive_frames": 905.875,
+      "model_sha256": "9e74437ac1a1eeac65ea91615149f81d1a0a88c7da86908697de01013d9d9272",
+      "per_seed_alive_frames": [
+        870,
+        1014,
+        837,
+        875,
+        870,
+        1065,
+        833,
+        883
+      ],
+      "per_seed_deaths": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "per_seed_frames": [
+        1070,
+        1214,
+        1037,
+        1075,
+        1070,
+        1265,
+        1033,
+        1083
+      ],
+      "seeds": [
+        42152,
+        42153,
+        42154,
+        42155,
+        42156,
+        42157,
+        42158,
+        42159
+      ],
+      "seeds_reaching_first_laser": 1,
+      "timeouts_10k_not_clears": 0
+    }
+  },
+  "candidates_beating_1897_875": 0,
+  "complete": true,
+  "decisions": {
+    "eval": 34380,
+    "pipecheck": 1986,
+    "total": 36366
+  },
+  "deterministic": true,
+  "difficulty": 1,
+  "eval_seeds": [
+    42152,
+    42153,
+    42154,
+    42155,
+    42156,
+    42157,
+    42158,
+    42159
+  ],
+  "force_skill_none": true,
+  "h35_reason": "arm mean 1232.50 <= 1816.875",
+  "h35_verdict": "FALSIFIED",
+  "jobs": [
+    {
+      "candidate": "aux_oracle_48500",
+      "decisions": 956,
+      "rc": 0,
+      "seed": 42152,
+      "wall_s": 11.2
+    },
+    {
+      "candidate": "aux_oracle_48600",
+      "decisions": 2569,
+      "rc": 0,
+      "seed": 42152,
+      "wall_s": 13.9
+    },
+    {
+      "candidate": "aux_oracle_48700",
+      "decisions": 1070,
+      "rc": 0,
+      "seed": 42152,
+      "wall_s": 9.9
+    },
+    {
+      "candidate": "aux_oracle_48500",
+      "decisions": 956,
+      "rc": 0,
+      "seed": 42153,
+      "wall_s": 7.6
+    },
+    {
+      "candidate": "aux_oracle_48600",
+      "decisions": 3260,
+      "rc": 0,
+      "seed": 42153,
+      "wall_s": 14.2
+    },
+    {
+      "candidate": "aux_oracle_48700",
+      "decisions": 1214,
+      "rc": 0,
+      "seed": 42153,
+      "wall_s": 12.4
+    },
+    {
+      "candidate": "aux_oracle_48500",
+      "decisions": 2748,
+      "rc": 0,
+      "seed": 42154,
+      "wall_s": 14.0
+    },
+    {
+      "candidate": "aux_oracle_48600",
+      "decisions": 1444,
+      "rc": 0,
+      "seed": 42154,
+      "wall_s": 11.3
+    },
+    {
+      "candidate": "aux_oracle_48700",
+      "decisions": 1037,
+      "rc": 0,
+      "seed": 42154,
+      "wall_s": 9.5
+    },
+    {
+      "candidate": "aux_oracle_48500",
+      "decisions": 956,
+      "rc": 0,
+      "seed": 42155,
+      "wall_s": 9.6
+    },
+    {
+      "candidate": "aux_oracle_48600",
+      "decisions": 1794,
+      "rc": 0,
+      "seed": 42155,
+      "wall_s": 11.8
+    },
+    {
+      "candidate": "aux_oracle_48700",
+      "decisions": 1075,
+      "rc": 0,
+      "seed": 42155,
+      "wall_s": 9.1
+    },
+    {
+      "candidate": "aux_oracle_48500",
+      "decisions": 956,
+      "rc": 0,
+      "seed": 42156,
+      "wall_s": 9.8
+    },
+    {
+      "candidate": "aux_oracle_48600",
+      "decisions": 1444,
+      "rc": 0,
+      "seed": 42156,
+      "wall_s": 9.8
+    },
+    {
+      "candidate": "aux_oracle_48700",
+      "decisions": 1070,
+      "rc": 0,
+      "seed": 42156,
+      "wall_s": 10.7
+    },
+    {
+      "candidate": "aux_oracle_48500",
+      "decisions": 956,
+      "rc": 0,
+      "seed": 42157,
+      "wall_s": 8.1
+    },
+    {
+      "candidate": "aux_oracle_48600",
+      "decisions": 1248,
+      "rc": 0,
+      "seed": 42157,
+      "wall_s": 10.9
+    },
+    {
+      "candidate": "aux_oracle_48700",
+      "decisions": 1265,
+      "rc": 0,
+      "seed": 42157,
+      "wall_s": 8.6
+    },
+    {
+      "candidate": "aux_oracle_48500",
+      "decisions": 956,
+      "rc": 0,
+      "seed": 42158,
+      "wall_s": 10.7
+    },
+    {
+      "candidate": "aux_oracle_48600",
+      "decisions": 2158,
+      "rc": 0,
+      "seed": 42158,
+      "wall_s": 10.9
+    },
+    {
+      "candidate": "aux_oracle_48700",
+      "decisions": 1033,
+      "rc": 0,
+      "seed": 42158,
+      "wall_s": 8.8
+    },
+    {
+      "candidate": "aux_oracle_48500",
+      "decisions": 956,
+      "rc": 0,
+      "seed": 42159,
+      "wall_s": 8.7
+    },
+    {
+      "candidate": "aux_oracle_48600",
+      "decisions": 2176,
+      "rc": 0,
+      "seed": 42159,
+      "wall_s": 11.9
+    },
+    {
+      "candidate": "aux_oracle_48700",
+      "decisions": 1083,
+      "rc": 0,
+      "seed": 42159,
+      "wall_s": 10.1
+    }
+  ],
+  "laser_blind_candidates": [],
+  "movement_mask": true,
+  "pipecheck": {
+    "alive": 1786,
+    "arm": "e8_child_48600",
+    "deaths": 3,
+    "decisions": 1986,
+    "expected_alive": 1786,
+    "expected_frames": 1986,
+    "library_sha256": "18c424234098c16b411a34d171e7e833a78b77100a0f55067a3d802437c98f69",
+    "rc": 0,
+    "reproduced": true,
+    "seed": 42152,
+    "trace_identical_to_m7": true,
+    "wall_s": 9.6
+  },
+  "preregistration": "T-20261128-135",
+  "reference": {
+    "R": 1816.875,
+    "beat_threshold": 1897.875,
+    "m7_child_means": {
+      "e8_child_48600": 1897.875,
+      "e8_child_48700": 1735.875
+    },
+    "support_threshold": 2180.25,
+    "teacher_fatal_transitions": 24,
+    "teacher_laser_proximate_share": 0.0
+  },
+  "schema": "m35_stage3_anchored_v1",
+  "stage_id": 3
+}

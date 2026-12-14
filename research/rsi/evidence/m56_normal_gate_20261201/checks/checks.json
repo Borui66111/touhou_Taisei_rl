@@ -1,0 +1,131 @@
+{
+ "decisions": 26671,
+ "detail": {
+  "c1": {
+   "difficulty": {
+    "configured_difficulty": 1,
+    "difficulty_name": "Easy",
+    "reported_difficulty_values": [
+     1
+    ],
+    "reported_field": "taisei_ffi.State.difficulty (pre-step snapshot env.prev[0], every decision)",
+    "stage_id_reported": 1
+   },
+   "observer_identical": true,
+   "pass": true,
+   "ref_rows": 12896,
+   "report_identical": true,
+   "rows": 12896,
+   "trace_identical": true
+  },
+  "c2": {
+   "difficulty": {
+    "configured_difficulty": 1,
+    "difficulty_name": "Easy",
+    "reported_difficulty_values": [
+     1
+    ],
+    "reported_field": "taisei_ffi.State.difficulty (pre-step snapshot env.prev[0], every decision)",
+    "stage_id_reported": 1
+   },
+   "pass": true,
+   "ref_rows": 12575,
+   "report_identical": true,
+   "rows": 12575,
+   "trace_identical": true
+  },
+  "c3": {
+   "counts_differ_first_600": true,
+   "decisions_logged": 600,
+   "difficulty": {
+    "configured_difficulty": 2,
+    "difficulty_name": "Normal",
+    "reported_difficulty_values": [
+     2
+    ],
+    "reported_field": "taisei_ffi.State.difficulty (pre-step snapshot env.prev[0], every decision)",
+    "stage_id_reported": 1
+   },
+   "enemy_bullets_max_first_600": {
+    "easy": 19,
+    "normal": 27
+   },
+   "enemy_bullets_sum_first_600": {
+    "easy": 1771,
+    "normal": 3427
+   },
+   "first_differing_decision": 204,
+   "pass": true
+  },
+  "c4": {
+   "counts_differ_first_600": true,
+   "decisions_logged": 600,
+   "difficulty": {
+    "configured_difficulty": 2,
+    "difficulty_name": "Normal",
+    "reported_difficulty_values": [
+     2
+    ],
+    "reported_field": "taisei_ffi.State.difficulty (pre-step snapshot env.prev[0], every decision)",
+    "stage_id_reported": 1
+   },
+   "enemy_bullets_max_first_600": {
+    "easy": 19,
+    "normal": 24
+   },
+   "enemy_bullets_sum_first_600": {
+    "easy": 1769,
+    "normal": 4515
+   },
+   "first_differing_decision": 204,
+   "pass": true
+  }
+ },
+ "jobs": [
+  {
+   "alive_frames": 12575,
+   "check": "c2",
+   "decisions": 12575,
+   "difficulty": 1,
+   "policy": "v3m3",
+   "rc": 0,
+   "seed": 42160,
+   "wall_s": 29.0,
+   "won": true
+  },
+  {
+   "alive_frames": 600,
+   "check": "c3",
+   "decisions": 600,
+   "difficulty": 2,
+   "policy": "v3m3",
+   "rc": 0,
+   "seed": 42160,
+   "wall_s": 3.0,
+   "won": false
+  },
+  {
+   "alive_frames": null,
+   "check": "c4",
+   "decisions": 600,
+   "difficulty": 2,
+   "policy": "e22c_48500",
+   "rc": 0,
+   "seed": 42152,
+   "wall_s": 4.5,
+   "won": null
+  },
+  {
+   "alive_frames": 12754,
+   "check": "c1",
+   "decisions": 12896,
+   "difficulty": 1,
+   "policy": "e22c_48500",
+   "rc": 0,
+   "seed": 42152,
+   "wall_s": 65.6,
+   "won": true
+  }
+ ],
+ "pipeline_check_pass": true
+}

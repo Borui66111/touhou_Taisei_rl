@@ -1,0 +1,555 @@
+{
+ "all_pass": true,
+ "decisions": {
+  "evalpath_48500_s1": 12590,
+  "evalpath_48500_s3": 5395,
+  "evalpath_48600_s1": 13602,
+  "evalpath_48600_s3": 9239,
+  "evalpath_48700_s1": 6349,
+  "evalpath_48700_s3": 5750,
+  "rebuild_48500": 150000,
+  "rebuild_48600": 150000,
+  "rebuild_48700": 150000,
+  "smoke_A_phase0": 2048,
+  "smoke_A_phase1": 2048,
+  "smoke_B_phase0": 2048,
+  "smoke_B_phase1": 2048
+ },
+ "decisions_total": 511117,
+ "eval_path_identity": {
+  "evalpath_48500_s1": {
+   "alive": 12519,
+   "frames": 12590,
+   "m54_rows": 12590,
+   "observer_identical": true,
+   "pass": true,
+   "rc": 0,
+   "report_identical": true,
+   "rows": 12590,
+   "trace_identical": true,
+   "wall_s": 56.0,
+   "won": true
+  },
+  "evalpath_48500_s3": {
+   "alive": 5195,
+   "frames": 5395,
+   "m54_rows": 5395,
+   "observer_identical": true,
+   "pass": true,
+   "rc": 0,
+   "report_identical": true,
+   "rows": 5395,
+   "trace_identical": true,
+   "wall_s": 77.2,
+   "won": false
+  },
+  "evalpath_48600_s1": {
+   "alive": 13460,
+   "frames": 13602,
+   "m54_rows": 13602,
+   "observer_identical": true,
+   "pass": true,
+   "rc": 0,
+   "report_identical": true,
+   "rows": 13602,
+   "trace_identical": true,
+   "wall_s": 58.2,
+   "won": true
+  },
+  "evalpath_48600_s3": {
+   "alive": 9039,
+   "frames": 9239,
+   "m54_rows": 9239,
+   "observer_identical": true,
+   "pass": true,
+   "rc": 0,
+   "report_identical": true,
+   "rows": 9239,
+   "trace_identical": true,
+   "wall_s": 146.8,
+   "won": false
+  },
+  "evalpath_48700_s1": {
+   "alive": 6149,
+   "frames": 6349,
+   "m54_rows": 6349,
+   "observer_identical": true,
+   "pass": true,
+   "rc": 0,
+   "report_identical": true,
+   "rows": 6349,
+   "trace_identical": true,
+   "wall_s": 29.8,
+   "won": false
+  },
+  "evalpath_48700_s3": {
+   "alive": 5550,
+   "frames": 5750,
+   "m54_rows": 5750,
+   "observer_identical": true,
+   "pass": true,
+   "rc": 0,
+   "report_identical": true,
+   "rows": 5750,
+   "trace_identical": true,
+   "wall_s": 81.2,
+   "won": false
+  }
+ },
+ "rebuild": {
+  "48500": {
+   "digest_mismatches": 0,
+   "first_mismatches": [],
+   "jobs": {
+    "rebuild_48500_it0": {
+     "rc": 0,
+     "wall_s": 258.4
+    },
+    "rebuild_48500_it1": {
+     "rc": 0,
+     "wall_s": 85.9
+    },
+    "rebuild_48500_it2": {
+     "rc": 0,
+     "wall_s": 277.7
+    },
+    "rebuild_48500_it3": {
+     "rc": 0,
+     "wall_s": 82.0
+    },
+    "rebuild_48500_it4": {
+     "rc": 0,
+     "wall_s": 264.3
+    },
+    "rebuild_48500_it5": {
+     "rc": 0,
+     "wall_s": 77.8
+    }
+   },
+   "pass": true,
+   "per_iteration": [
+    {
+     "episodes": 8,
+     "features_sha256": "6c989268f5c3e8d1643ca45fa17da3e26246054c4c9ef71fe469adb0c22a6668",
+     "it": 0,
+     "labels_sha256": "d2927a57e5725458e37fb05ea6316c7a616bb3af1097c3e7a03068bee6ac4638",
+     "stage": 3,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 256.1
+    },
+    {
+     "episodes": 5,
+     "features_sha256": "463558c96f9513ba7bffe45a28cf464ad3a3f0882c1d451071f435da98bcd82d",
+     "it": 1,
+     "labels_sha256": "04c14c65943cf6915f9ac10257c54eb1b9f623fb76f4f7e1a9026cb5cc1df656",
+     "stage": 1,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 83.5
+    },
+    {
+     "episodes": 7,
+     "features_sha256": "0bf34635d921490b0f14c94bce82543f3f048ed9cbb18f987f8f1bfbbf77eb55",
+     "it": 2,
+     "labels_sha256": "b8df32558c3ad6118f70c2e4a9728c3c03fabd6d1a7405aeade1eb58ad87fedd",
+     "stage": 3,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 275.5
+    },
+    {
+     "episodes": 3,
+     "features_sha256": "e466fb8472740f907f5988f58ab5eebfa70ff01fd7395f6c99f18581e6cbfafa",
+     "it": 3,
+     "labels_sha256": "3bbac3085e7d6db74b011cefa27f4892f96c8f6bc9bf6c464d584887e11e4048",
+     "stage": 1,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 80.0
+    },
+    {
+     "episodes": 5,
+     "features_sha256": "310a31b92d922c10695b01b8004fd30cb81567a3e7d1b2eff87d5e9606b65527",
+     "it": 4,
+     "labels_sha256": "1e8456cfd5551fee07692696bf256307bdc0baacce9edc61c0bb5938e63d9a61",
+     "stage": 3,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 262.1
+    },
+    {
+     "episodes": 3,
+     "features_sha256": "831b4a198b1971f38964d520e5177e34455c4335f2ad01df3e618fffd661d2e0",
+     "it": 5,
+     "labels_sha256": "0859c739a1b4c86a67369918b1347fc460caf65f61d948be87daa6a1bcab558e",
+     "stage": 1,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 75.7
+    }
+   ],
+   "states": 150000,
+   "v31_label_mismatches": 0
+  },
+  "48600": {
+   "digest_mismatches": 0,
+   "first_mismatches": [],
+   "jobs": {
+    "rebuild_48600_it0": {
+     "rc": 0,
+     "wall_s": 274.5
+    },
+    "rebuild_48600_it1": {
+     "rc": 0,
+     "wall_s": 81.6
+    },
+    "rebuild_48600_it2": {
+     "rc": 0,
+     "wall_s": 268.3
+    },
+    "rebuild_48600_it3": {
+     "rc": 0,
+     "wall_s": 80.0
+    },
+    "rebuild_48600_it4": {
+     "rc": 0,
+     "wall_s": 263.4
+    },
+    "rebuild_48600_it5": {
+     "rc": 0,
+     "wall_s": 79.2
+    }
+   },
+   "pass": true,
+   "per_iteration": [
+    {
+     "episodes": 9,
+     "features_sha256": "9b90639657aa22e2ac5b68418f59600e92b495971dc6060a27228740471d0348",
+     "it": 0,
+     "labels_sha256": "11bbc5d995d0b005baaecbc826d339cd0acf430d47b37f66e605767f1be35393",
+     "stage": 3,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 272.5
+    },
+    {
+     "episodes": 3,
+     "features_sha256": "faf79662c13cff436fc5c0319b1fc26a7c932e591be1e02a6592c67d26ac9cd8",
+     "it": 1,
+     "labels_sha256": "7f640394951621f10f0e596418e77c550b7a3b6b5a3c663444e0b139ad44742e",
+     "stage": 1,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 79.3
+    },
+    {
+     "episodes": 8,
+     "features_sha256": "420ea9d0774416b7388173db291ed70c72f84fe37bf14d496f7a6711d916289b",
+     "it": 2,
+     "labels_sha256": "db1170bb788a4fa5e304ee2bcdb6f81e43be7501ac29bae243b2e28c35318cdd",
+     "stage": 3,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 266.3
+    },
+    {
+     "episodes": 3,
+     "features_sha256": "8fd9c8a8496b71d73a10c51d40d64421f08b24cc78be6e4f49234b914b7a5e5b",
+     "it": 3,
+     "labels_sha256": "2bbf001bcfa99567c5157b48c55f9224e13d21cd9a50f4f96dc915c440910c54",
+     "stage": 1,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 77.8
+    },
+    {
+     "episodes": 4,
+     "features_sha256": "caaf5c8386e715189b4527f87f9e3d1ddc0f58f3334c48ed735eab97e8f004f2",
+     "it": 4,
+     "labels_sha256": "ee081cf38d06122db3e5eb17f7108083e780bca5e7c3d35f1f23bb4e354c3cad",
+     "stage": 3,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 261.2
+    },
+    {
+     "episodes": 3,
+     "features_sha256": "19b6e0c6950d91bee3071fd47086dc2344b14bb91d05c0aae11c6de6e4d6e558",
+     "it": 5,
+     "labels_sha256": "99fb3351dcd85cb8de044b306263bfa210f2381d18f5ac76658e0858e71b0911",
+     "stage": 1,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 77.4
+    }
+   ],
+   "states": 150000,
+   "v31_label_mismatches": 0
+  },
+  "48700": {
+   "digest_mismatches": 0,
+   "first_mismatches": [],
+   "jobs": {
+    "rebuild_48700_it0": {
+     "rc": 0,
+     "wall_s": 205.7
+    },
+    "rebuild_48700_it1": {
+     "rc": 0,
+     "wall_s": 77.2
+    },
+    "rebuild_48700_it2": {
+     "rc": 0,
+     "wall_s": 249.8
+    },
+    "rebuild_48700_it3": {
+     "rc": 0,
+     "wall_s": 75.8
+    },
+    "rebuild_48700_it4": {
+     "rc": 0,
+     "wall_s": 244.5
+    },
+    "rebuild_48700_it5": {
+     "rc": 0,
+     "wall_s": 76.8
+    }
+   },
+   "pass": true,
+   "per_iteration": [
+    {
+     "episodes": 6,
+     "features_sha256": "257d0392c62cc88bf39165716fe1c8b3abf08da9e7b85992a329779efe59a79f",
+     "it": 0,
+     "labels_sha256": "0cd3d18dd13f05c5d37f73e529923b102053e93cbd0cd9955433f5a04dc643ab",
+     "stage": 3,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 203.7
+    },
+    {
+     "episodes": 3,
+     "features_sha256": "a6838004f1f40c0c859b96ac580bc1838f8d4df56eac5902590eab6e8b3ab87a",
+     "it": 1,
+     "labels_sha256": "78f2fca0a9df6708a1731235b7c529145fddc061c4b7bf6b96c4027ab74f5df3",
+     "stage": 1,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 74.9
+    },
+    {
+     "episodes": 7,
+     "features_sha256": "837efb5b1055984fb45231fcc234d73a83363b645b2ddb97b3759312074338bb",
+     "it": 2,
+     "labels_sha256": "0b8f0d7778001dee256e80533f4c86a8729ac4c1a5be32472eb29e7e7ae5fc88",
+     "stage": 3,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 247.8
+    },
+    {
+     "episodes": 3,
+     "features_sha256": "e428b6044393ca54e9f351075793567fa2461ac069fe4eae484ee5a09fec64c5",
+     "it": 3,
+     "labels_sha256": "67e1e2334bd289db8fd99253cea98bdcf7ae27eb048e53436396a0d5009f4ea4",
+     "stage": 1,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 73.7
+    },
+    {
+     "episodes": 4,
+     "features_sha256": "96da38717659c7568376d5c78d1e65634d0651cabc93922401a6ea836f391abf",
+     "it": 4,
+     "labels_sha256": "9ebddcad8441fc1712c8f5dae36f8aaa11e53755345acc8a25f925c50e82b568",
+     "stage": 3,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 242.5
+    },
+    {
+     "episodes": 3,
+     "features_sha256": "072cf3127bce6c6bd46d96330a0b6683263cb02f39c545b277ea8414d3c5a015",
+     "it": 5,
+     "labels_sha256": "3e263e560ae7e7cbda4561ea8ce4181ba113a099b8603d6aa59d3fb0a2da56a2",
+     "stage": 1,
+     "states": 25000,
+     "v31_label_mismatches": 0,
+     "wall_s": 74.8
+    }
+   ],
+   "states": 150000,
+   "v31_label_mismatches": 0
+  }
+ },
+ "seed_audit": {
+  "forbidden": [
+   [
+    42152,
+    42167
+   ],
+   [
+    43000,
+    43099
+   ],
+   [
+    47000,
+    47999
+   ],
+   [
+    50500,
+    58799
+   ],
+   [
+    60500,
+    69699
+   ],
+   [
+    70500,
+    76599
+   ]
+  ],
+  "training_blocks": {
+   "m61_48500": [
+    76700,
+    77699
+   ],
+   "m61_48600": [
+    77800,
+    78799
+   ],
+   "m61_48700": [
+    78900,
+    79899
+   ]
+  }
+ },
+ "smoke": {
+  "A": {
+   "phase0": {
+    "rc": 0,
+    "wall_s": 34.0
+   },
+   "phase1": {
+    "rc": 0,
+    "wall_s": 9.5
+   }
+  },
+  "B": {
+   "phase0": {
+    "rc": 0,
+    "wall_s": 33.4
+   },
+   "phase1": {
+    "rc": 0,
+    "wall_s": 10.7
+   }
+  },
+  "aux_ppo_rows": [
+   {
+    "accuracy": 0.8577712614340517,
+    "excluded_masked_label": 2,
+    "loss": 0.44475940006802395,
+    "minibatches": 32,
+    "n": 2046
+   },
+   {
+    "accuracy": 0.8765915768854065,
+    "excluded_masked_label": 6,
+    "loss": 0.38013045058515466,
+    "minibatches": 32,
+    "n": 2042
+   }
+  ],
+  "decisions_per_s": {
+   "phase0": 63.21,
+   "phase1": 265.97
+  },
+  "game_seeds": [
+   [
+    47900
+   ],
+   [
+    47901
+   ]
+  ],
+  "identical_final_model": true,
+  "identical_step_logs": {
+   "phase0": true,
+   "phase1": true
+  },
+  "identical_train_logs": {
+   "phase0": true,
+   "phase1": true
+  },
+  "pass": true,
+  "phase0_critic_only_updates": 2,
+  "phase0_ppo_updates": 2,
+  "phase0_warmup_boundary": [
+   {
+    "added": 1024,
+    "buffer": 151024,
+    "name": "warmup_end_1024"
+   }
+  ],
+  "phase1_adam": "restored from the previous phase",
+  "phase1_buffer_parts": [
+   {
+    "part": "it0",
+    "source": "m54",
+    "start": 0,
+    "stop": 25000
+   },
+   {
+    "part": "it1",
+    "source": "m54",
+    "start": 0,
+    "stop": 25000
+   },
+   {
+    "part": "it2",
+    "source": "m54",
+    "start": 0,
+    "stop": 25000
+   },
+   {
+    "part": "it3",
+    "source": "m54",
+    "start": 0,
+    "stop": 25000
+   },
+   {
+    "part": "it4",
+    "source": "m54",
+    "start": 0,
+    "stop": 25000
+   },
+   {
+    "part": "it5",
+    "source": "m54",
+    "start": 0,
+    "stop": 25000
+   },
+   {
+    "part": "phase0",
+    "source": "m61",
+    "start": 0,
+    "stop": 2048
+   }
+  ],
+  "stages": [
+   [
+    3
+   ],
+   [
+    1
+   ]
+  ],
+  "tskill3_cache_misses": [
+   0,
+   0
+  ]
+ },
+ "task": "M61"
+}

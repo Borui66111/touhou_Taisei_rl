@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""F0 fan-out planner (M80, brief 2026-12-09-c): validate the ONE job spec added or changed by the pushed HEAD commit
+under research/rsi/fanout/jobs/*.json and print the GitHub Actions outputs (matrix, spec path, timeout).
+
+Spec schema (all keys required unless noted):
+  {"job_id": "<[a-z0-9-]{3,60}>", "entry": "<one of ALLOWED_ENTRIES>", "timeout_minutes": <1..330>,
+   "label_procs": <optional int 1..8>,
+   "matrix": [{"name": "<[a-z0-9-]{1,40}>", "args": ["<mode>", "--flag", "value", ...]}, ...]   # 1..3 entries
+  }
+Args are passed as an argv list (never through a shell); the runner adds --library / --resource-path /
+--nothreads-shim / --out-dir / --work-dir / --nproc itself, so a spec may not set them.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+import subprocess
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[3]
+JOBS = 'research/rsi/fanout/jobs/'
+ALLOWED_ENTRIES = {'research/rsi/m80_fanout.py', 'research/rsi/m75_fanout.py',   # m75: M75 CP3 (lane A, run 2)
+                   'research/rsi/m83_hit_predictor.py',                          # m83: M83 labels (lane B)
+                   'research/rsi/m81_tti_shield.py',                             # m81: M81 CP3 episodes (lane B)
+                   'research/rsi/m86_shield_v13.py',                             # m86: M86 CP1 / CP2 episodes (lane B)
+                   'research/rsi/m87_shield_distill.py',                         # m87: M87 CP1 chains / CP2 dev episodes (lane B)
+                   'research/rsi/m85_combo_shield.py',                           # m85: M85 CP1 / CP2 episodes (lane A)
+                   'research/rsi/m90_scale_distill.py',                          # m90: M90 training chains / CP2 dev (lane B)
+                   'research/rsi/m91_hard_curriculum.py',                        # m91: M91 train / dev jobs (lane A)
+                   'research/rsi/m92_long_s3.py',                                # m92: M92 CP1 / CP2 jobs (lane B)
+                   'research/rsi/m93_shield_sweep.py',                           # m93: M93 CP1 / CP2 episodes (lane A)
+                   'research/rsi/m96_combo_base.py',                             # m96: M96 CP1 / CP2 episodes (lane B)
+                   'research/rsi/m94_s30f_confirm.py',                           # m94: M94 S30F vs S30 episodes (lane A)
+                   'research/rsi/m97_s3_clear_confirm.py',                       # m97: M97 S3 clear confirmation (lane B)
+                   'research/rsi/m98_shield_bomb.py',                            # m98: M98 shield-triggered Bomb episodes (lane A)
+                   'research/rsi/m101_s3_normal_probe.py',                       # m101: M101 S3 Normal probe CP1 / CP2 (lane B)
+                   'research/rsi/m100_s3_bomb.py',                               # m100: M100 S3 Easy Bomb episodes (lane B)
+                   'research/rsi/m102_s3_normal_bomb.py',                        # m102: M102 S3 Normal Bomb CP1 / CP2 (lane B)
+                   'research/rsi/m104_s56_easy_bomb.py'}                         # m104: M104 S5 + S6 Easy Bomb CP1 / CP2 (lane B)
+ALLOWED_MODES = {'f0-replay', 'f0-smoke', 'chain', 'm75-train', 'm75-eval', 'm83-rollouts', 'm83-labels', 'm81-cp3',
+                 'm86-cp1', 'm86-cp2', 'm87-cp1', 'm87-cp2', 'm85-cp1', 'm85-cp2',
+                 'm90-train', 'm90-cp2', 'm91-train', 'm91-dev', 'm92-cp1', 'm92-cp2', 'm93-cp1', 'm93-cp2', 'm96-cp1', 'm96-cp2',
+                 'm94-run', 'm97-run', 'm98-run', 'm101-cp1', 'm101-cp2', 'm100-run',
+                 'm102-cp1', 'm102-cp2', 'm104-cp1', 'm104-cp2'}
+RESERVED = {'--library', '--resource-path', '--nothreads-shim', '--out-dir', '--work-dir', '--nproc'}
+MAX_JOBS, MAX_TIMEOUT = 3, 330
+ALLOWED_ENTRIES |= {'research/rsi/m103_new_stages_bomb.py'}                     # m103: M103 Stage 2 / 4 Easy probe (lane A)
+ALLOWED_MODES |= {'m103-cp1', 'm103-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m105_s56_cap30.py'}                          # m105: M105 S5 + S6 Easy 30k cap (lane B)
+ALLOWED_MODES |= {'m105-cp1', 'm105-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m107_s24_normal_bomb.py'}                    # m107: M107 S2 + S4 Normal probe (lane B)
+ALLOWED_MODES |= {'m107-cp1', 'm107-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m106_learned_bomb.py'}                       # m106: M106 learned Bomb CP1 / CP2 (lane A)
+ALLOWED_MODES |= {'m106-cp1', 'm106-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m109_stage_exposure.py'}                     # m109: M109 Stage 5/6 exposure CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m109-cp1', 'm109-ctrl', 'm109-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m111_late_exposure.py'}                     # m111: M111 late-stage exposure v2 CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m111-cp1', 'm111-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m112_b89_combo.py'}                         # m112: M112 ARM-B-89 as BOMB-stack base (lane B)
+ALLOWED_MODES |= {'m112-cp1', 'm112-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m110_hn_bomb.py'}                          # m110: M110 learned Bomb on Hard/Normal + scale CP1 / CP2 (lane A)
+ALLOWED_MODES |= {'m110-cp1', 'm110-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m113_b89_frontier.py'}                      # m113: M113 B89 BOMB base on S1 Lunatic + S4 Normal (lane B)
+ALLOWED_MODES |= {'m113-cp1', 'm113-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m115_late_combo.py'}                        # m115: M115 LATE-107 vs B89 BOMB base on S5/S6 Easy + S3 Normal (lane B)
+ALLOWED_MODES |= {'m115-cp1', 'm115-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m116_hn_combo.py'}                          # m116: M116 HN-107 vs B89 BOMB base on S3 Normal + S3 Hard (lane B)
+ALLOWED_MODES |= {'m116-cp1', 'm116-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m114_mix_curriculum.py'}                     # m114: M114 merged curriculum on HN-107 CP1 / CP2 (lane A)
+ALLOWED_MODES |= {'m114-cp1', 'm114-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m117_s3h_confirm.py'}                      # m117: M117 S3 Hard dev confirmation, B89-COMBO + LATE report (lane B)
+ALLOWED_MODES |= {'m117-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m119_kinematic_fork.py'}                   # m119: M119 kinematic fork v2 in the S30F shield, CP1 / CP2 (lane A)
+ALLOWED_MODES |= {'m119-cp1', 'm119-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m120_laser_telegraph.py'}                  # m120: M120 laser telegraphs as fork hazards in the S30F shield, CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m120-cp1', 'm120-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m121_combined_fork.py'}                   # m121: M121 combined fork (fork2 fd2_m0 + tele_r6) in the S30F shield, CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m121-cp1', 'm121-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m123_comb_frontier.py'}                   # m123: M123 combined fork in the B89-COMBO stack on S1L / S4N / S3H, CP1 / CP2 (lane A)
+ALLOWED_MODES |= {'m123-cp1', 'm123-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m126_bomb_decouple.py'}                   # m126: M126 Bomb-rule decoupling (rule on fork2 fields, move on comb) on LATE-107-COMBO, CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m126-cp1', 'm126-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m125_bomb_decouple.py'}                   # m125: M125 Bomb-rule decoupling (comb shield, v1 rule trigger) in the B89-COMBO stack, CP1 / CP2 (lane A)
+ALLOWED_MODES |= {'m125-cp1', 'm125-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m130_poc_layer.py'}                       # m130: M130 shield-gated POC pickup layer on the M81 S1 Easy stack, CP1 / CP2 (lane A)
+ALLOWED_MODES |= {'m130-cp1', 'm130-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m129_laser_motion.py'}                   # m129: M129 laser-motion hazards (FD on collision-active lasers) in the combined fork on LATE-107-COMBO, CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m129-cp1', 'm129-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m134_scoped_lasermo.py'}               # m134: M134 stage-scoped (S5/S6) moving-laser hazards in the combined fork on LATE-107-COMBO, CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m134-cp1', 'm134-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m132_old_rows.py'}                        # m132: M132 frontier S5/S6 stack (M121 ARM) vs the M75-107 BOMB stack on S3E / S2N / S4E, CP1 / CP2 (lane A)
+ALLOWED_MODES |= {'m132-cp1', 'm132-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m133_intercept_layer.py'}                 # m133: M133 lower-band horizontal intercept layer on the M81 S1 Easy stack, CP1 / CP2 (lane A)
+ALLOWED_MODES |= {'m133-cp1', 'm133-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m136_new_rows.py'}                        # m136: M136 first capabilities on never-evaluated rows S2H / S4H / S5N + S1H dev row, K1 B89-COMBO vs K2 M121 ARM, CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m136-cp1', 'm136-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m137_frontier_b89_rows.py'}                 # m137: M137 frontier stack (M121 ARM) vs B89-COMBO on S1L / S4N / S3H, CP1 / CP2 (lane A)
+ALLOWED_MODES |= {'m137-cp1', 'm137-cp2'}
+ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
+
+
+def validate(spec):
+    """Return a list of problems (empty = valid)."""
+    errs = []
+    if not isinstance(spec, dict):
+        return ['spec is not an object']
+    extra = set(spec) - {'job_id', 'entry', 'timeout_minutes', 'label_procs', 'matrix', 'note'}
+    if extra:
+        errs.append(f'unknown keys {sorted(extra)}')
+    if not isinstance(spec.get('job_id'), str) or not ID_RE.match(spec['job_id']):
+        errs.append('bad job_id')
+    if spec.get('entry') not in ALLOWED_ENTRIES:
+        errs.append('entry not allowed')
+    t = spec.get('timeout_minutes')
+    if not isinstance(t, int) or isinstance(t, bool) or not 1 <= t <= MAX_TIMEOUT:
+        errs.append(f'timeout_minutes must be an int in 1..{MAX_TIMEOUT}')
+    lp = spec.get('label_procs', 4)
+    if not isinstance(lp, int) or isinstance(lp, bool) or not 1 <= lp <= 8:
+        errs.append('label_procs must be an int in 1..8')
+    m = spec.get('matrix')
+    if not isinstance(m, list) or not 1 <= len(m) <= MAX_JOBS:
+        errs.append(f'matrix must have 1..{MAX_JOBS} entries')
+        return errs
+    names = set()
+    for e in m:
+        if not isinstance(e, dict) or set(e) != {'name', 'args'}:
+            errs.append('matrix entries need exactly name and args')
+            continue
+        if not isinstance(e['name'], str) or not NAME_RE.match(e['name']) or e['name'] in names:
+            errs.append(f'bad or duplicate name {e.get("name")!r}')
+        names.add(e['name'])
+        a = e['args']
+        if not isinstance(a, list) or not a or not all(isinstance(x, str) and ARG_RE.match(x) for x in a):
+            errs.append(f'bad args in {e.get("name")!r}')
+            continue
+        if a[0] not in ALLOWED_MODES:
+            errs.append(f'mode {a[0]!r} not allowed')
+        if RESERVED & set(a):
+            errs.append(f'args may not set {sorted(RESERVED & set(a))}')
+    return errs
+
+
+def changed_specs(rev='HEAD'):
+    out = subprocess.run(['git', 'diff-tree', '--no-commit-id', '--name-only', '-r', '--diff-filter=AM', rev],
+                         capture_output=True, text=True, check=True, cwd=ROOT).stdout.split()
+    return [p for p in out if p.startswith(JOBS) and p.endswith('.json')]
+
+
+def main():
+    specs = changed_specs()
+    if len(specs) != 1:
+        print(f'expected exactly one job spec in the HEAD commit, found {specs}', file=sys.stderr)
+        return 1
+    spec = json.loads((ROOT / specs[0]).read_text())
+    errs = validate(spec)
+    if errs:
+        print('invalid spec: ' + '; '.join(errs), file=sys.stderr)
+        return 1
+    matrix = {'include': [{'name': e['name']} for e in spec['matrix']]}
+    print(f'spec={specs[0]}')
+    print(f'matrix={json.dumps(matrix, separators=(",", ":"))}')
+    print(f'timeout={spec["timeout_minutes"]}')
+    print(f'job_id={spec["job_id"]}')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

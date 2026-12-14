@@ -1,0 +1,169 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "decisions": 64780,
+ "drivers": {
+  "m89": "8235d43cd9c731927272ebb2b859fe6d150d2c4c82da9eb2756e9ff558b913bd",
+  "m98": "f40ef9069de5dfd080107e66b19f8fa14f929f2c8efc747872f3d2d7f781b797"
+ },
+ "errors": [],
+ "pass": true,
+ "pins": {
+  "m93_shield_sweep.py": "3e2b8383c7fe181eac410b2d10fa4d1bda43e3bbf2dfe2a1b6415e9430e24d56",
+  "m97_s3_clear_confirm.py": "dfb0df9710e2ee75e1844d8a3ac502134ab64fbae69d9b72e76c54eb4728f4cf",
+  "tti_shield_bomb.py": "c3c14a5b65377eda32ec18bdd0e3cb61cb44deb88661d5091b0548898b93ac1e"
+ },
+ "seed_scan": {
+  "block": [
+   126200,
+   126399
+  ],
+  "block_value_hits": [],
+  "files_scanned": 28888,
+  "free": true,
+  "ledger_seed_key_hits": [],
+  "ledger_text_hits": [],
+  "n_block_value_hits": 0,
+  "seed_integers_scanned": 51093,
+  "used_overlaps": []
+ },
+ "stages": {
+  "2": {
+   "bomb_requests": [],
+   "bombs_confirmed": 0,
+   "boss_first_active_frame": 2701,
+   "clear_flags_ok": true,
+   "cleared": true,
+   "deaths": 0,
+   "decisions": 13803,
+   "difficulty_values": [
+    2
+   ],
+   "fallbacks": 0,
+   "frames": 13803,
+   "genuine_if_cleared": [
+    true,
+    []
+   ],
+   "observer_final": {
+    "bombs_used": 0,
+    "continues_used": 0,
+    "deaths": 0,
+    "difficulty": 2,
+    "digest": "8618296774165971845",
+    "episode_status": 2,
+    "game_over": 0,
+    "lives": 2,
+    "logical_frame": 13804,
+    "practice_mode": 0,
+    "stage_clear": 1,
+    "stage_id": 2
+   },
+   "pass": true,
+   "replay": {
+    "arm": "bomb",
+    "bomb_json_sha256": "165f3dbd5eb82159bd3ebe1f5f9da939df9fe4089de8ea91fb4762c4e2207786",
+    "bomb_steps": [],
+    "bombs_used": 0,
+    "cand": "m75_arm_of_48500",
+    "committed_bombs_used": 0,
+    "committed_deaths": 0,
+    "committed_digest": "8618296774165971845",
+    "committed_frames": 13803,
+    "committed_won": true,
+    "deaths": 0,
+    "digest_equal": true,
+    "episode": "/home/claude/rsi/research/rsi/evidence/m107_s24_normal_bomb_20261211/step0/s2/126290",
+    "episode_json_sha256": "87a8d3f1f5c5ba83ee7b80a245c8f6ace3007c844e8d2a94f42026190b38fd02",
+    "final_digest": "8618296774165971845",
+    "frames": 13803,
+    "pass": true,
+    "seed": 126290,
+    "steps": 13803,
+    "terminated": true,
+    "trace_rows": 13803,
+    "trace_sha256": "c6ad4730c20a304f527141b7452ee4d8e8bf0fd81a3e3a1d51e2085197729a07",
+    "wall_s": 13.9,
+    "won": true
+   },
+   "stage_snapshots": 13804,
+   "stage_values": [
+    2
+   ]
+  },
+  "4": {
+   "bomb_requests": [
+    [
+     2905,
+     3,
+     1
+    ]
+   ],
+   "bombs_confirmed": 1,
+   "boss_first_active_frame": 3200,
+   "clear_flags_ok": true,
+   "cleared": true,
+   "deaths": 2,
+   "decisions": 18587,
+   "difficulty_values": [
+    2
+   ],
+   "fallbacks": 11,
+   "frames": 18587,
+   "genuine_if_cleared": [
+    true,
+    []
+   ],
+   "observer_final": {
+    "bombs_used": 1,
+    "continues_used": 0,
+    "deaths": 2,
+    "difficulty": 2,
+    "digest": "8690937794573771674",
+    "episode_status": 2,
+    "game_over": 0,
+    "lives": 0,
+    "logical_frame": 18588,
+    "practice_mode": 0,
+    "stage_clear": 1,
+    "stage_id": 4
+   },
+   "pass": true,
+   "replay": {
+    "arm": "bomb",
+    "bomb_json_sha256": "eb83d85925f494192c396058416553c50b217cc2a611b226cd7fcb2afdedd474",
+    "bomb_steps": [
+     2905
+    ],
+    "bombs_used": 1,
+    "cand": "m75_arm_of_48500",
+    "committed_bombs_used": 1,
+    "committed_deaths": 2,
+    "committed_digest": "8690937794573771674",
+    "committed_frames": 18587,
+    "committed_won": true,
+    "deaths": 2,
+    "digest_equal": true,
+    "episode": "/home/claude/rsi/research/rsi/evidence/m107_s24_normal_bomb_20261211/step0/s4/126390",
+    "episode_json_sha256": "0c63d01677467b5906f472659c213bc2aa3cbf6056da88d16efe7a31cd1a95bb",
+    "final_digest": "8690937794573771674",
+    "frames": 18587,
+    "pass": true,
+    "seed": 126390,
+    "steps": 18587,
+    "terminated": true,
+    "trace_rows": 18587,
+    "trace_sha256": "2df6d037fc7d065d1499ac35da21a27688b992e269811b40aa86a9a3c7dfdb51",
+    "wall_s": 23.6,
+    "won": true
+   },
+   "stage_snapshots": 18588,
+   "stage_values": [
+    4
+   ]
+  }
+ },
+ "stages_passed": [
+  2,
+  4
+ ]
+}

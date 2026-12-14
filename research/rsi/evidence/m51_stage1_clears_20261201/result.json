@@ -1,0 +1,6399 @@
+{
+ "brief_task": "M51",
+ "checks": {
+  "budget": 30000,
+  "cap_configured": 20000,
+  "checks": {
+   "e22c_48500_unmasked": {
+    "committed_rows": 10000,
+    "committed_trace": "evidence/e22c_tskill3_dagger_20261201/e22c_t3_of_48500/42152.trace.jsonl.gz",
+    "compared_rows": 10000,
+    "first_mismatch": null,
+    "model": "e22c_tskill3_dagger_20261201/e22c_t3_of_48500/model.pt",
+    "model_sha256": "5705b1b61b13ff6523efa575e197559211a817f1e0fe32b810806b50c39e469b",
+    "new_rows": 10000,
+    "observer_moves_match": true,
+    "observer_rows": 10000,
+    "pass": true,
+    "path": "unmasked",
+    "report": {
+     "frames": 10000,
+     "max_frames": 20000,
+     "stopped_after_trace_rows": 10000
+    },
+    "row_mismatches": 0
+   },
+   "e23_48500_maskon": {
+    "committed_rows": 10000,
+    "committed_trace": "evidence/e23_tskill3_aux_20261201/e23_t3_48500/eval_42152.trace.jsonl.gz",
+    "compared_rows": 10000,
+    "first_mismatch": null,
+    "model": "e23_tskill3_aux_20261201/e23_t3_48500/model.pt",
+    "model_sha256": "1731414680b954ae19307774c8822613a737c0ad62ce89f24a0cf75d4becf871",
+    "new_rows": 10000,
+    "observer_moves_match": true,
+    "observer_rows": 10000,
+    "pass": true,
+    "path": "maskon",
+    "report": {
+     "frames": 10000,
+     "max_frames": 20000,
+     "stopped_after_trace_rows": 10000
+    },
+    "row_mismatches": 0
+   }
+  },
+  "decisions": 20000,
+  "pipeline_check_pass": true,
+  "seed": 42152,
+  "stop_after_trace_rows": 10000,
+  "within_budget": true
+ },
+ "decisions": {
+  "checks": 20000,
+  "hard_stop": 3000000,
+  "primary": 1186630,
+  "report_only_unmasked": 591223,
+  "run": 1777853,
+  "total": 1797853
+ },
+ "deterministic": true,
+ "eval_seeds": [
+  42152,
+  42153,
+  42154,
+  42155,
+  42156,
+  42157,
+  42158,
+  42159,
+  42160,
+  42161,
+  42162,
+  42163,
+  42164,
+  42165,
+  42166,
+  42167
+ ],
+ "families": {
+  "E22c": {
+   "report_only": {
+    "family_clears": 42,
+    "family_clears_per_16_mean": 14.0,
+    "family_episodes": 48,
+    "family_mean_alive": 12484.270833333334,
+    "teacher_clears_per_16": 15,
+    "teacher_gap_ratio": 1.003074950452622
+   },
+   "verdict": "SUPPORTED",
+   "verdict_evidence": {
+    "bombs_total": 0,
+    "candidates_clearing_ge_8": 3,
+    "candidates_clearing_le_2": 0,
+    "clears_per_candidate": [
+     13,
+     15,
+     14
+    ],
+    "evaluation_complete": true,
+    "fatal_outward_total": 0,
+    "reason": ">= 2/3 candidates clear >= 8/16, Bombs 0, fatal outward-wall 0"
+   }
+  },
+  "E23": {
+   "report_only": {
+    "family_clears": 29,
+    "family_clears_per_16_mean": 9.666666666666666,
+    "family_episodes": 48,
+    "family_mean_alive": 12019.125,
+    "teacher_clears_per_16": 15,
+    "teacher_gap_ratio": 0.9657018319138679
+   },
+   "verdict": "SUPPORTED",
+   "verdict_evidence": {
+    "bombs_total": 0,
+    "candidates_clearing_ge_8": 3,
+    "candidates_clearing_le_2": 0,
+    "clears_per_candidate": [
+     11,
+     8,
+     10
+    ],
+    "evaluation_complete": true,
+    "fatal_outward_total": 0,
+    "reason": ">= 2/3 candidates clear >= 8/16, Bombs 0, fatal outward-wall 0"
+   }
+  }
+ },
+ "max_episode_frames": 20000,
+ "preregistration": "T-20261128-165",
+ "primary_failed_jobs": [],
+ "primary_maskon": {
+  "e22c_48500": {
+   "audit_v2": {
+    "fatal_boundary_decisions": 5,
+    "fatal_outward_command_decisions": 0,
+    "fraction_vulnerable_steps_command_outward": 0.0,
+    "fraction_vulnerable_steps_near_boundary": 0.004276295953850174,
+    "fraction_vulnerable_steps_pinned": 0.0,
+    "hit_transitions": 20,
+    "pre_vulnerable_death_transitions": 20
+   },
+   "beyond_v3m3_teacher_alive_seeds": 12,
+   "bombs_used": 0,
+   "boss_damage_mean": 148045.48510742188,
+   "cleared_where_teacher_did_not": 1,
+   "clears": 13,
+   "committed_10k_mean": 9973.375,
+   "deaths": 20,
+   "decisions": 202952,
+   "distinct_first_hit_decisions": 12,
+   "family": "E22c",
+   "fatal_outward_command_decisions": 0,
+   "first_hit_decisions": [
+    5738,
+    9705,
+    null,
+    null,
+    10575,
+    8107,
+    6699,
+    8101,
+    null,
+    5567,
+    12729,
+    8395,
+    null,
+    null,
+    5055,
+    10806
+   ],
+   "gate_v2_e2_shadow_report_only": {
+    "counts": {
+     "jitter": 12384,
+     "outward": 0,
+     "stay": 122571,
+     "teacher_shadow_jitter": 1124,
+     "teacher_shadow_stay": 97576,
+     "teacher_shadow_unjustified_stay": 0,
+     "unjustified_stay": 11632
+    },
+    "freeze": {
+     "gate": "FAIL",
+     "gate_alt_floor_on_threshold": "FAIL",
+     "reasons": [
+      "unjustified_stay_rate 0.0584 > 0.0200"
+     ],
+     "stay_excess": 0.12558786879974282,
+     "unjustified_limit": 0.02,
+     "unjustified_limit_alt": 0.01
+    },
+    "freeze_v2": {
+     "gate": "FAIL",
+     "gate_v1": "FAIL",
+     "jitter_limit": 0.10564849666567835,
+     "mask_violation": false,
+     "movement_mask": true,
+     "outward_rule": "not_applicable_mask_on",
+     "reasons": [
+      "unjustified_stay_rate 0.0584 > 0.0200"
+     ]
+    },
+    "jitter_pairs": 198991,
+    "jitter_rate": 0.06223397038056998,
+    "max_identical_action_streak_under_threat": 69,
+    "outward_command_rate": 0.0,
+    "regret_threshold": 5.0,
+    "stay_rate": 0.6158603987458799,
+    "teacher_shadow_jitter_pairs": 198991,
+    "teacher_shadow_jitter_rate": 0.005648496665678347,
+    "teacher_shadow_stay_rate": 0.4902725299461371,
+    "teacher_shadow_unjustified_stay_rate": 0.0,
+    "unjustified_stay_rate": 0.058445212637671835,
+    "vulnerable_decisions": 199024
+   },
+   "gate_v2_v3m3_shadow_report_only": {
+    "counts": {
+     "jitter": 12384,
+     "outward": 0,
+     "stay": 122571,
+     "teacher_shadow_jitter": 888,
+     "teacher_shadow_stay": 107142,
+     "teacher_shadow_unjustified_stay": 0,
+     "unjustified_stay": 6323
+    },
+    "freeze": {
+     "gate": "FAIL",
+     "gate_alt_floor_on_threshold": "FAIL",
+     "reasons": [
+      "unjustified_stay_rate 0.0318 > 0.0200"
+     ],
+     "stay_excess": 0.07752331377120347,
+     "unjustified_limit": 0.02,
+     "unjustified_limit_alt": 0.01
+    },
+    "freeze_v2": {
+     "gate": "FAIL",
+     "gate_v1": "FAIL",
+     "jitter_limit": 0.10446251338000212,
+     "mask_violation": false,
+     "movement_mask": true,
+     "outward_rule": "not_applicable_mask_on",
+     "reasons": [
+      "unjustified_stay_rate 0.0318 > 0.0200"
+     ]
+    },
+    "jitter_pairs": 198991,
+    "jitter_rate": 0.06223397038056998,
+    "max_identical_action_streak_under_threat": 69,
+    "outward_command_rate": 0.0,
+    "regret_threshold": 5.0,
+    "stay_rate": 0.6158603987458799,
+    "teacher_shadow_jitter_pairs": 198991,
+    "teacher_shadow_jitter_rate": 0.004462513380002111,
+    "teacher_shadow_stay_rate": 0.5383370849746765,
+    "teacher_shadow_unjustified_stay_rate": 0.0,
+    "unjustified_stay_rate": 0.03177003778438781,
+    "vulnerable_decisions": 199024
+   },
+   "hits_by_segment": {
+    "boss_a0": 3,
+    "boss_a1": 1,
+    "boss_a2": 7,
+    "boss_a3": 5,
+    "post_midboss": 4
+   },
+   "hits_by_segment_rollup": {
+    "boss": 16,
+    "post_midboss": 4
+   },
+   "mask_intervention": {
+    "decisions": 202952,
+    "intervened": 362,
+    "rate": 0.0017836729867160709
+   },
+   "mean_alive": 12598.1875,
+   "model_sha256": "5705b1b61b13ff6523efa575e197559211a817f1e0fe32b810806b50c39e469b",
+   "parent": 48500,
+   "per_seed": [
+    {
+     "alive": 12754,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4390
+      ],
+      [
+       7440,
+       12771
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 5738,
+     "frames": 12896,
+     "hit_decisions": [
+      5738,
+      10965
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a2"
+     ],
+     "seed": 42152,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12487,
+     "won": true
+    },
+    {
+     "alive": 12675,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4450
+      ],
+      [
+       7440,
+       12621
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 9705,
+     "frames": 12746,
+     "hit_decisions": [
+      9705
+     ],
+     "hit_segments": [
+      "boss_a1"
+     ],
+     "seed": 42153,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12323,
+     "won": true
+    },
+    {
+     "alive": 12222,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12097
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12222,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42154,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 11860,
+     "won": true
+    },
+    {
+     "alive": 12352,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12227
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12352,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42155,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": false,
+     "v3m3_teacher_m37_20k": 10618,
+     "won": true
+    },
+    {
+     "alive": 12532,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12478
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 10575,
+     "frames": 12603,
+     "hit_decisions": [
+      10575
+     ],
+     "hit_segments": [
+      "boss_a2"
+     ],
+     "seed": 42156,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12335,
+     "won": true
+    },
+    {
+     "alive": 12771,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 119506.578125,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12957
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a3",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 8107,
+     "frames": 12971,
+     "hit_decisions": [
+      8107,
+      11974,
+      12913
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a2",
+      "boss_a3"
+     ],
+     "seed": 42157,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13055,
+     "won": false
+    },
+    {
+     "alive": 13087,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       13033
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 6699,
+     "frames": 13158,
+     "hit_decisions": [
+      6699
+     ],
+     "hit_segments": [
+      "post_midboss"
+     ],
+     "seed": 42158,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12726,
+     "won": true
+    },
+    {
+     "alive": 13403,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 151334.6953125,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       13589
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a3",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 8101,
+     "frames": 13603,
+     "hit_decisions": [
+      8101,
+      11501,
+      13545
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a2",
+      "boss_a3"
+     ],
+     "seed": 42159,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13217,
+     "won": false
+    },
+    {
+     "alive": 12642,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12517
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12642,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42160,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12575,
+     "won": true
+    },
+    {
+     "alive": 10672,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 108886.48828125,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       10858
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a2",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 5567,
+     "frames": 10872,
+     "hit_decisions": [
+      5567,
+      10082,
+      10814
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a2",
+      "boss_a2"
+     ],
+     "seed": 42161,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12800,
+     "won": false
+    },
+    {
+     "alive": 13374,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       13320
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 12729,
+     "frames": 13445,
+     "hit_decisions": [
+      12729
+     ],
+     "hit_segments": [
+      "boss_a3"
+     ],
+     "seed": 42162,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12121,
+     "won": true
+    },
+    {
+     "alive": 12400,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12417
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 8395,
+     "frames": 12542,
+     "hit_decisions": [
+      8395,
+      11388
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a3"
+     ],
+     "seed": 42163,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12236,
+     "won": true
+    },
+    {
+     "alive": 12286,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12161
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12286,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42164,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12058,
+     "won": true
+    },
+    {
+     "alive": 12674,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4212
+      ],
+      [
+       7440,
+       12549
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12674,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42165,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13103,
+     "won": true
+    },
+    {
+     "alive": 12829,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12775
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 5055,
+     "frames": 12900,
+     "hit_decisions": [
+      5055
+     ],
+     "hit_segments": [
+      "post_midboss"
+     ],
+     "seed": 42166,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12192,
+     "won": true
+    },
+    {
+     "alive": 12898,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12915
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 10806,
+     "frames": 13040,
+     "hit_decisions": [
+      10806,
+      11877
+     ],
+     "hit_segments": [
+      "boss_a2",
+      "boss_a3"
+     ],
+     "seed": 42167,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13430,
+     "won": true
+    }
+   ],
+   "seeds_without_hit": 5,
+   "source": "e22c_tskill3_dagger_20261201/e22c_t3_of_48500/model.pt",
+   "teacher_cleared_student_did_not": 3,
+   "truncations_not_clears": 0,
+   "won": 13
+  },
+  "e22c_48600": {
+   "audit_v2": {
+    "fatal_boundary_decisions": 4,
+    "fatal_outward_command_decisions": 0,
+    "fraction_vulnerable_steps_command_outward": 0.0,
+    "fraction_vulnerable_steps_near_boundary": 0.01988251929714306,
+    "fraction_vulnerable_steps_pinned": 0.0,
+    "hit_transitions": 15,
+    "pre_vulnerable_death_transitions": 15
+   },
+   "beyond_v3m3_teacher_alive_seeds": 10,
+   "bombs_used": 0,
+   "boss_damage_mean": 149443.85546875,
+   "cleared_where_teacher_did_not": 1,
+   "clears": 15,
+   "committed_10k_mean": 9968.9375,
+   "deaths": 15,
+   "decisions": 200475,
+   "distinct_first_hit_decisions": 10,
+   "family": "E22c",
+   "fatal_outward_command_decisions": 0,
+   "first_hit_decisions": [
+    null,
+    10601,
+    null,
+    9121,
+    10242,
+    null,
+    7820,
+    null,
+    null,
+    8129,
+    9271,
+    7269,
+    10712,
+    null,
+    10053,
+    null
+   ],
+   "gate_v2_e2_shadow_report_only": {
+    "counts": {
+     "jitter": 9531,
+     "outward": 0,
+     "stay": 128137,
+     "teacher_shadow_jitter": 1169,
+     "teacher_shadow_stay": 95073,
+     "teacher_shadow_unjustified_stay": 0,
+     "unjustified_stay": 17308
+    },
+    "freeze": {
+     "gate": "FAIL",
+     "gate_alt_floor_on_threshold": "FAIL",
+     "reasons": [
+      "unjustified_stay_rate 0.0877 > 0.0200"
+     ],
+     "stay_excess": 0.16756197928280392,
+     "unjustified_limit": 0.02,
+     "unjustified_limit_alt": 0.01
+    },
+    "freeze_v2": {
+     "gate": "FAIL",
+     "gate_v1": "FAIL",
+     "jitter_limit": 0.10592516751649822,
+     "mask_violation": false,
+     "movement_mask": true,
+     "outward_rule": "not_applicable_mask_on",
+     "reasons": [
+      "unjustified_stay_rate 0.0877 > 0.0200"
+     ]
+    },
+    "jitter_pairs": 197294,
+    "jitter_rate": 0.04830861556864375,
+    "max_identical_action_streak_under_threat": 55,
+    "outward_command_rate": 0.0,
+    "regret_threshold": 5.0,
+    "stay_rate": 0.6493736190225213,
+    "teacher_shadow_jitter_pairs": 197294,
+    "teacher_shadow_jitter_rate": 0.005925167516498221,
+    "teacher_shadow_stay_rate": 0.4818116397397174,
+    "teacher_shadow_unjustified_stay_rate": 0.0,
+    "unjustified_stay_rate": 0.08771360807605764,
+    "vulnerable_decisions": 197324
+   },
+   "gate_v2_v3m3_shadow_report_only": {
+    "counts": {
+     "jitter": 9531,
+     "outward": 0,
+     "stay": 128137,
+     "teacher_shadow_jitter": 1063,
+     "teacher_shadow_stay": 105585,
+     "teacher_shadow_unjustified_stay": 0,
+     "unjustified_stay": 10970
+    },
+    "freeze": {
+     "gate": "FAIL",
+     "gate_alt_floor_on_threshold": "FAIL",
+     "reasons": [
+      "unjustified_stay_rate 0.0556 > 0.0200"
+     ],
+     "stay_excess": 0.11428918935355048,
+     "unjustified_limit": 0.02,
+     "unjustified_limit_alt": 0.01
+    },
+    "freeze_v2": {
+     "gate": "FAIL",
+     "gate_v1": "FAIL",
+     "jitter_limit": 0.10538789826350523,
+     "mask_violation": false,
+     "movement_mask": true,
+     "outward_rule": "not_applicable_mask_on",
+     "reasons": [
+      "unjustified_stay_rate 0.0556 > 0.0200"
+     ]
+    },
+    "jitter_pairs": 197294,
+    "jitter_rate": 0.04830861556864375,
+    "max_identical_action_streak_under_threat": 55,
+    "outward_command_rate": 0.0,
+    "regret_threshold": 5.0,
+    "stay_rate": 0.6493736190225213,
+    "teacher_shadow_jitter_pairs": 197294,
+    "teacher_shadow_jitter_rate": 0.005387898263505226,
+    "teacher_shadow_stay_rate": 0.5350844296689709,
+    "teacher_shadow_unjustified_stay_rate": 0.0,
+    "unjustified_stay_rate": 0.055593845654862056,
+    "vulnerable_decisions": 197324
+   },
+   "hits_by_segment": {
+    "boss_a0": 2,
+    "boss_a1": 4,
+    "boss_a2": 6,
+    "boss_a3": 2,
+    "post_midboss": 1
+   },
+   "hits_by_segment_rollup": {
+    "boss": 14,
+    "post_midboss": 1
+   },
+   "mask_intervention": {
+    "decisions": 200475,
+    "intervened": 2556,
+    "rate": 0.012749719416386083
+   },
+   "mean_alive": 12463.9375,
+   "model_sha256": "d123ae1efd5400ff2093fac4c7bb57d28bef3be466557747a6e2ac1826ca1f47",
+   "parent": 48600,
+   "per_seed": [
+    {
+     "alive": 12310,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12185
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12310,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42152,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12487,
+     "won": true
+    },
+    {
+     "alive": 13210,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4289
+      ],
+      [
+       7440,
+       13156
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 10601,
+     "frames": 13281,
+     "hit_decisions": [
+      10601
+     ],
+     "hit_segments": [
+      "boss_a2"
+     ],
+     "seed": 42153,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12323,
+     "won": true
+    },
+    {
+     "alive": 12299,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4394
+      ],
+      [
+       7440,
+       12174
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12299,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42154,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 11860,
+     "won": true
+    },
+    {
+     "alive": 12834,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12780
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 9121,
+     "frames": 12905,
+     "hit_decisions": [
+      9121
+     ],
+     "hit_segments": [
+      "boss_a1"
+     ],
+     "seed": 42155,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": false,
+     "v3m3_teacher_m37_20k": 10618,
+     "won": true
+    },
+    {
+     "alive": 12611,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12628
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 10242,
+     "frames": 12753,
+     "hit_decisions": [
+      10242,
+      11171
+     ],
+     "hit_segments": [
+      "boss_a2",
+      "boss_a3"
+     ],
+     "seed": 42156,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12335,
+     "won": true
+    },
+    {
+     "alive": 12024,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4449
+      ],
+      [
+       7440,
+       11899
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12024,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42157,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13055,
+     "won": true
+    },
+    {
+     "alive": 10825,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 96101.6875,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       11011
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a2",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7820,
+     "frames": 11025,
+     "hit_decisions": [
+      7820,
+      10368,
+      10967
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a1",
+      "boss_a2"
+     ],
+     "seed": 42158,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12726,
+     "won": false
+    },
+    {
+     "alive": 12202,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12077
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12202,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42159,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13217,
+     "won": true
+    },
+    {
+     "alive": 12054,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4322
+      ],
+      [
+       7440,
+       11929
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12054,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42160,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12575,
+     "won": true
+    },
+    {
+     "alive": 12986,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       13003
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 8129,
+     "frames": 13128,
+     "hit_decisions": [
+      8129,
+      10652
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a2"
+     ],
+     "seed": 42161,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12800,
+     "won": true
+    },
+    {
+     "alive": 12501,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12447
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 9271,
+     "frames": 12572,
+     "hit_decisions": [
+      9271
+     ],
+     "hit_segments": [
+      "boss_a1"
+     ],
+     "seed": 42162,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12121,
+     "won": true
+    },
+    {
+     "alive": 12692,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12709
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7269,
+     "frames": 12834,
+     "hit_decisions": [
+      7269,
+      9188
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a1"
+     ],
+     "seed": 42163,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12236,
+     "won": true
+    },
+    {
+     "alive": 12529,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4430
+      ],
+      [
+       7440,
+       12475
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 10712,
+     "frames": 12600,
+     "hit_decisions": [
+      10712
+     ],
+     "hit_segments": [
+      "boss_a2"
+     ],
+     "seed": 42164,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12058,
+     "won": true
+    },
+    {
+     "alive": 13105,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12980
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 13105,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42165,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13103,
+     "won": true
+    },
+    {
+     "alive": 13004,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4454
+      ],
+      [
+       7440,
+       13021
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 10053,
+     "frames": 13146,
+     "hit_decisions": [
+      10053,
+      11595
+     ],
+     "hit_segments": [
+      "boss_a2",
+      "boss_a3"
+     ],
+     "seed": 42166,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12192,
+     "won": true
+    },
+    {
+     "alive": 12237,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12112
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12237,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42167,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13430,
+     "won": true
+    }
+   ],
+   "seeds_without_hit": 7,
+   "source": "e22c_tskill3_dagger_20261201/e22c_t3_of_48600/model.pt",
+   "teacher_cleared_student_did_not": 1,
+   "truncations_not_clears": 0,
+   "won": 15
+  },
+  "e22c_48700": {
+   "audit_v2": {
+    "fatal_boundary_decisions": 4,
+    "fatal_outward_command_decisions": 0,
+    "fraction_vulnerable_steps_command_outward": 0.0,
+    "fraction_vulnerable_steps_near_boundary": 0.0033012252919920977,
+    "fraction_vulnerable_steps_pinned": 0.0,
+    "hit_transitions": 21,
+    "pre_vulnerable_death_transitions": 21
+   },
+   "beyond_v3m3_teacher_alive_seeds": 5,
+   "bombs_used": 0,
+   "boss_damage_mean": 150073.84692382812,
+   "cleared_where_teacher_did_not": 1,
+   "clears": 14,
+   "committed_10k_mean": 9824.875,
+   "deaths": 21,
+   "decisions": 199716,
+   "distinct_first_hit_decisions": 12,
+   "family": "E22c",
+   "fatal_outward_command_decisions": 0,
+   "first_hit_decisions": [
+    3723,
+    1741,
+    6008,
+    1336,
+    7796,
+    4345,
+    7283,
+    null,
+    null,
+    5962,
+    null,
+    10281,
+    null,
+    7288,
+    1334,
+    null
+   ],
+   "gate_v2_e2_shadow_report_only": {
+    "counts": {
+     "jitter": 8914,
+     "outward": 0,
+     "stay": 132509,
+     "teacher_shadow_jitter": 990,
+     "teacher_shadow_stay": 92031,
+     "teacher_shadow_unjustified_stay": 0,
+     "unjustified_stay": 14966
+    },
+    "freeze": {
+     "gate": "FAIL",
+     "gate_alt_floor_on_threshold": "FAIL",
+     "reasons": [
+      "unjustified_stay_rate 0.0766 > 0.0200",
+      "stay_rate exceeds teacher shadow by 0.2072 > 0.2"
+     ],
+     "stay_excess": 0.20715137433918618,
+     "unjustified_limit": 0.02,
+     "unjustified_limit_alt": 0.01
+    },
+    "freeze_v2": {
+     "gate": "FAIL",
+     "gate_v1": "FAIL",
+     "jitter_limit": 0.10506736005896565,
+     "mask_violation": false,
+     "movement_mask": true,
+     "outward_rule": "not_applicable_mask_on",
+     "reasons": [
+      "unjustified_stay_rate 0.0766 > 0.0200",
+      "stay_rate exceeds teacher shadow by 0.2072 > 0.2"
+     ]
+    },
+    "jitter_pairs": 195368,
+    "jitter_rate": 0.04562671471274723,
+    "max_identical_action_streak_under_threat": 78,
+    "outward_command_rate": 0.0,
+    "regret_threshold": 5.0,
+    "stay_rate": 0.67813186082097,
+    "teacher_shadow_jitter_pairs": 195368,
+    "teacher_shadow_jitter_rate": 0.005067360058965644,
+    "teacher_shadow_stay_rate": 0.4709804864817838,
+    "teacher_shadow_unjustified_stay_rate": 0.0,
+    "unjustified_stay_rate": 0.07659043105786503,
+    "vulnerable_decisions": 195403
+   },
+   "gate_v2_v3m3_shadow_report_only": {
+    "counts": {
+     "jitter": 8914,
+     "outward": 0,
+     "stay": 132509,
+     "teacher_shadow_jitter": 846,
+     "teacher_shadow_stay": 100212,
+     "teacher_shadow_unjustified_stay": 0,
+     "unjustified_stay": 9117
+    },
+    "freeze": {
+     "gate": "FAIL",
+     "gate_alt_floor_on_threshold": "FAIL",
+     "reasons": [
+      "unjustified_stay_rate 0.0467 > 0.0200"
+     ],
+     "stay_excess": 0.16528405398074753,
+     "unjustified_limit": 0.02,
+     "unjustified_limit_alt": 0.01
+    },
+    "freeze_v2": {
+     "gate": "FAIL",
+     "gate_v1": "FAIL",
+     "jitter_limit": 0.10433028950493428,
+     "mask_violation": false,
+     "movement_mask": true,
+     "outward_rule": "not_applicable_mask_on",
+     "reasons": [
+      "unjustified_stay_rate 0.0467 > 0.0200"
+     ]
+    },
+    "jitter_pairs": 195368,
+    "jitter_rate": 0.04562671471274723,
+    "max_identical_action_streak_under_threat": 78,
+    "outward_command_rate": 0.0,
+    "regret_threshold": 5.0,
+    "stay_rate": 0.67813186082097,
+    "teacher_shadow_jitter_pairs": 195368,
+    "teacher_shadow_jitter_rate": 0.004330289504934278,
+    "teacher_shadow_stay_rate": 0.5128478068402225,
+    "teacher_shadow_unjustified_stay_rate": 0.0,
+    "unjustified_stay_rate": 0.04665742081749001,
+    "vulnerable_decisions": 195403
+   },
+   "hits_by_segment": {
+    "boss_a0": 6,
+    "boss_a2": 2,
+    "boss_a3": 3,
+    "midboss_a1": 1,
+    "opening": 3,
+    "post_midboss": 6
+   },
+   "hits_by_segment_rollup": {
+    "boss": 11,
+    "midboss": 1,
+    "opening": 3,
+    "post_midboss": 6
+   },
+   "mask_intervention": {
+    "decisions": 199716,
+    "intervened": 181,
+    "rate": 0.0009062869274369605
+   },
+   "mean_alive": 12390.6875,
+   "model_sha256": "f4ffda7ed3c914fea67000e0b9a56d51c0fc15c6c39be78bef002c88e3b19312",
+   "parent": 48700,
+   "per_seed": [
+    {
+     "alive": 12362,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4362
+      ],
+      [
+       7440,
+       12308
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 3723,
+     "frames": 12433,
+     "hit_decisions": [
+      3723
+     ],
+     "hit_segments": [
+      "midboss_a1"
+     ],
+     "seed": 42152,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12487,
+     "won": true
+    },
+    {
+     "alive": 12427,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4395
+      ],
+      [
+       7440,
+       12444
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 1741,
+     "frames": 12569,
+     "hit_decisions": [
+      1741,
+      7803
+     ],
+     "hit_segments": [
+      "opening",
+      "boss_a0"
+     ],
+     "seed": 42153,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12323,
+     "won": true
+    },
+    {
+     "alive": 13017,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4346
+      ],
+      [
+       7440,
+       13034
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 6008,
+     "frames": 13159,
+     "hit_decisions": [
+      6008,
+      6982
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "post_midboss"
+     ],
+     "seed": 42154,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 11860,
+     "won": true
+    },
+    {
+     "alive": 12542,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4365
+      ],
+      [
+       7440,
+       12559
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 1336,
+     "frames": 12684,
+     "hit_decisions": [
+      1336,
+      7776
+     ],
+     "hit_segments": [
+      "opening",
+      "boss_a0"
+     ],
+     "seed": 42155,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": false,
+     "v3m3_teacher_m37_20k": 10618,
+     "won": true
+    },
+    {
+     "alive": 12119,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4317
+      ],
+      [
+       7440,
+       12136
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7796,
+     "frames": 12261,
+     "hit_decisions": [
+      7796,
+      11475
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a3"
+     ],
+     "seed": 42156,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12335,
+     "won": true
+    },
+    {
+     "alive": 13079,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4313
+      ],
+      [
+       7440,
+       13096
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 4345,
+     "frames": 13221,
+     "hit_decisions": [
+      4345,
+      8399
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a0"
+     ],
+     "seed": 42157,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13055,
+     "won": true
+    },
+    {
+     "alive": 12416,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 121852.44140625,
+     "boss_runs": [
+      [
+       2700,
+       4347
+      ],
+      [
+       7440,
+       12602
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a3",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7283,
+     "frames": 12616,
+     "hit_decisions": [
+      7283,
+      8125,
+      12558
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a0",
+      "boss_a3"
+     ],
+     "seed": 42158,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12726,
+     "won": false
+    },
+    {
+     "alive": 12398,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4385
+      ],
+      [
+       7440,
+       12273
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12398,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42159,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13217,
+     "won": true
+    },
+    {
+     "alive": 12121,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4428
+      ],
+      [
+       7440,
+       11996
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12121,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42160,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12575,
+     "won": true
+    },
+    {
+     "alive": 12694,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12640
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 5962,
+     "frames": 12765,
+     "hit_decisions": [
+      5962
+     ],
+     "hit_segments": [
+      "post_midboss"
+     ],
+     "seed": 42161,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12800,
+     "won": true
+    },
+    {
+     "alive": 12007,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       11882
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12007,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42162,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12121,
+     "won": true
+    },
+    {
+     "alive": 11846,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 137329.109375,
+     "boss_runs": [
+      [
+       2700,
+       4379
+      ],
+      [
+       7440,
+       12032
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a3",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 10281,
+     "frames": 12046,
+     "hit_decisions": [
+      10281,
+      10970,
+      11988
+     ],
+     "hit_segments": [
+      "boss_a2",
+      "boss_a2",
+      "boss_a3"
+     ],
+     "seed": 42163,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12236,
+     "won": false
+    },
+    {
+     "alive": 11921,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4389
+      ],
+      [
+       7440,
+       11796
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 11921,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42164,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12058,
+     "won": true
+    },
+    {
+     "alive": 12880,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4379
+      ],
+      [
+       7440,
+       12897
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7288,
+     "frames": 13022,
+     "hit_decisions": [
+      7288,
+      7811
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a0"
+     ],
+     "seed": 42165,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13103,
+     "won": true
+    },
+    {
+     "alive": 12300,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12246
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 1334,
+     "frames": 12371,
+     "hit_decisions": [
+      1334
+     ],
+     "hit_segments": [
+      "opening"
+     ],
+     "seed": 42166,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12192,
+     "won": true
+    },
+    {
+     "alive": 12122,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       11997
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12122,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42167,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13430,
+     "won": true
+    }
+   ],
+   "seeds_without_hit": 5,
+   "source": "e22c_tskill3_dagger_20261201/e22c_t3_of_48700/model.pt",
+   "teacher_cleared_student_did_not": 2,
+   "truncations_not_clears": 0,
+   "won": 14
+  },
+  "e23_48500": {
+   "audit_v2": {
+    "fatal_boundary_decisions": 2,
+    "fatal_outward_command_decisions": 0,
+    "fraction_vulnerable_steps_command_outward": 0.0,
+    "fraction_vulnerable_steps_near_boundary": 0.015651763966370708,
+    "fraction_vulnerable_steps_pinned": 0.0,
+    "hit_transitions": 31,
+    "pre_vulnerable_death_transitions": 31
+   },
+   "beyond_v3m3_teacher_alive_seeds": 7,
+   "bombs_used": 0,
+   "boss_damage_mean": 134240.88513183594,
+   "cleared_where_teacher_did_not": 0,
+   "clears": 11,
+   "committed_10k_mean": 9882.625,
+   "deaths": 31,
+   "decisions": 196967,
+   "distinct_first_hit_decisions": 15,
+   "family": "E23",
+   "fatal_outward_command_decisions": 0,
+   "first_hit_decisions": [
+    7807,
+    7833,
+    8146,
+    8076,
+    null,
+    7792,
+    12609,
+    10360,
+    9791,
+    8112,
+    7847,
+    5121,
+    7341,
+    7780,
+    8061,
+    null
+   ],
+   "gate_v2_e2_shadow_report_only": {
+    "counts": {
+     "jitter": 10876,
+     "outward": 0,
+     "stay": 128926,
+     "teacher_shadow_jitter": 859,
+     "teacher_shadow_stay": 89305,
+     "teacher_shadow_unjustified_stay": 0,
+     "unjustified_stay": 14760
+    },
+    "freeze": {
+     "gate": "FAIL",
+     "gate_alt_floor_on_threshold": "FAIL",
+     "reasons": [
+      "unjustified_stay_rate 0.0773 > 0.0200",
+      "stay_rate exceeds teacher shadow by 0.2075 > 0.2"
+     ],
+     "stay_excess": 0.20750932249549592,
+     "unjustified_limit": 0.02,
+     "unjustified_limit_alt": 0.01
+    },
+    "freeze_v2": {
+     "gate": "FAIL",
+     "gate_v1": "FAIL",
+     "jitter_limit": 0.10449987951428542,
+     "mask_violation": false,
+     "movement_mask": true,
+     "outward_rule": "not_applicable_mask_on",
+     "reasons": [
+      "unjustified_stay_rate 0.0773 > 0.0200",
+      "stay_rate exceeds teacher shadow by 0.2075 > 0.2"
+     ]
+    },
+    "jitter_pairs": 190894,
+    "jitter_rate": 0.05697402747074293,
+    "max_identical_action_streak_under_threat": 72,
+    "outward_command_rate": 0.0,
+    "regret_threshold": 5.0,
+    "stay_rate": 0.6752314911802908,
+    "teacher_shadow_jitter_pairs": 190894,
+    "teacher_shadow_jitter_rate": 0.004499879514285415,
+    "teacher_shadow_stay_rate": 0.4677221686847949,
+    "teacher_shadow_unjustified_stay_rate": 0.0,
+    "unjustified_stay_rate": 0.07730338961746344,
+    "vulnerable_decisions": 190936
+   },
+   "gate_v2_v3m3_shadow_report_only": {
+    "counts": {
+     "jitter": 10876,
+     "outward": 0,
+     "stay": 128926,
+     "teacher_shadow_jitter": 762,
+     "teacher_shadow_stay": 96643,
+     "teacher_shadow_unjustified_stay": 0,
+     "unjustified_stay": 10596
+    },
+    "freeze": {
+     "gate": "FAIL",
+     "gate_alt_floor_on_threshold": "FAIL",
+     "reasons": [
+      "unjustified_stay_rate 0.0555 > 0.0200"
+     ],
+     "stay_excess": 0.1690775966816106,
+     "unjustified_limit": 0.02,
+     "unjustified_limit_alt": 0.01
+    },
+    "freeze_v2": {
+     "gate": "FAIL",
+     "gate_v1": "FAIL",
+     "jitter_limit": 0.10399174410929626,
+     "mask_violation": false,
+     "movement_mask": true,
+     "outward_rule": "not_applicable_mask_on",
+     "reasons": [
+      "unjustified_stay_rate 0.0555 > 0.0200"
+     ]
+    },
+    "jitter_pairs": 190894,
+    "jitter_rate": 0.05697402747074293,
+    "max_identical_action_streak_under_threat": 72,
+    "outward_command_rate": 0.0,
+    "regret_threshold": 5.0,
+    "stay_rate": 0.6752314911802908,
+    "teacher_shadow_jitter_pairs": 190894,
+    "teacher_shadow_jitter_rate": 0.003991744109296259,
+    "teacher_shadow_stay_rate": 0.5061538944986802,
+    "teacher_shadow_unjustified_stay_rate": 0.0,
+    "unjustified_stay_rate": 0.055495034985544894,
+    "vulnerable_decisions": 190936
+   },
+   "hits_by_segment": {
+    "boss_a0": 11,
+    "boss_a1": 2,
+    "boss_a2": 13,
+    "boss_a3": 3,
+    "post_midboss": 2
+   },
+   "hits_by_segment_rollup": {
+    "boss": 29,
+    "post_midboss": 2
+   },
+   "mask_intervention": {
+    "decisions": 196967,
+    "intervened": 558,
+    "rate": 0.0028329618667086364
+   },
+   "mean_alive": 12176.9375,
+   "model_sha256": "1731414680b954ae19307774c8822613a737c0ad62ce89f24a0cf75d4becf871",
+   "parent": 48500,
+   "per_seed": [
+    {
+     "alive": 10638,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 92039.71484375,
+     "boss_runs": [
+      [
+       2700,
+       4281
+      ],
+      [
+       7440,
+       10824
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a2",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7807,
+     "frames": 10838,
+     "hit_decisions": [
+      7807,
+      8131,
+      10780
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a0",
+      "boss_a2"
+     ],
+     "seed": 42152,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12487,
+     "won": false
+    },
+    {
+     "alive": 11939,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 127662.14453125,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12125
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a3",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7833,
+     "frames": 12139,
+     "hit_decisions": [
+      7833,
+      10383,
+      12081
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a2",
+      "boss_a3"
+     ],
+     "seed": 42153,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12323,
+     "won": false
+    },
+    {
+     "alive": 13169,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4301
+      ],
+      [
+       7440,
+       13186
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 8146,
+     "frames": 13311,
+     "hit_decisions": [
+      8146,
+      10983
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a2"
+     ],
+     "seed": 42154,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 11860,
+     "won": true
+    },
+    {
+     "alive": 10180,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 83665.611328125,
+     "boss_runs": [
+      [
+       2700,
+       4355
+      ],
+      [
+       7440,
+       10366
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a2",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 8076,
+     "frames": 10380,
+     "hit_decisions": [
+      8076,
+      9740,
+      10322
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a1",
+      "boss_a2"
+     ],
+     "seed": 42155,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": false,
+     "v3m3_teacher_m37_20k": 10618,
+     "won": false
+    },
+    {
+     "alive": 12415,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4403
+      ],
+      [
+       7440,
+       12290
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12415,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42156,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12335,
+     "won": true
+    },
+    {
+     "alive": 12256,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12273
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7792,
+     "frames": 12398,
+     "hit_decisions": [
+      7792,
+      11875
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a3"
+     ],
+     "seed": 42157,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13055,
+     "won": true
+    },
+    {
+     "alive": 12852,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4390
+      ],
+      [
+       7440,
+       12798
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 12609,
+     "frames": 12923,
+     "hit_decisions": [
+      12609
+     ],
+     "hit_segments": [
+      "boss_a3"
+     ],
+     "seed": 42158,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12726,
+     "won": true
+    },
+    {
+     "alive": 13191,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4401
+      ],
+      [
+       7440,
+       13208
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 10360,
+     "frames": 13333,
+     "hit_decisions": [
+      10360,
+      10733
+     ],
+     "hit_segments": [
+      "boss_a2",
+      "boss_a2"
+     ],
+     "seed": 42159,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13217,
+     "won": true
+    },
+    {
+     "alive": 12150,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4403
+      ],
+      [
+       7440,
+       12096
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 9791,
+     "frames": 12221,
+     "hit_decisions": [
+      9791
+     ],
+     "hit_segments": [
+      "boss_a2"
+     ],
+     "seed": 42160,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12575,
+     "won": true
+    },
+    {
+     "alive": 11593,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 108657.23046875,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       11779
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a2",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 8112,
+     "frames": 11793,
+     "hit_decisions": [
+      8112,
+      10779,
+      11735
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a2",
+      "boss_a2"
+     ],
+     "seed": 42161,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12800,
+     "won": false
+    },
+    {
+     "alive": 12912,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4461
+      ],
+      [
+       7440,
+       12929
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7847,
+     "frames": 13054,
+     "hit_decisions": [
+      7847,
+      10552
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a2"
+     ],
+     "seed": 42162,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12121,
+     "won": true
+    },
+    {
+     "alive": 13442,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       13459
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 5121,
+     "frames": 13584,
+     "hit_decisions": [
+      5121,
+      10815
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a2"
+     ],
+     "seed": 42163,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12236,
+     "won": true
+    },
+    {
+     "alive": 9045,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 52829.4609375,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       9231
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a1",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7341,
+     "frames": 9245,
+     "hit_decisions": [
+      7341,
+      8099,
+      9187
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a0",
+      "boss_a1"
+     ],
+     "seed": 42164,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12058,
+     "won": false
+    },
+    {
+     "alive": 13143,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4318
+      ],
+      [
+       7440,
+       13160
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7780,
+     "frames": 13285,
+     "hit_decisions": [
+      7780,
+      10834
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a2"
+     ],
+     "seed": 42165,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13103,
+     "won": true
+    },
+    {
+     "alive": 13589,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       13606
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 8061,
+     "frames": 13731,
+     "hit_decisions": [
+      8061,
+      11415
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a2"
+     ],
+     "seed": 42166,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12192,
+     "won": true
+    },
+    {
+     "alive": 12317,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12192
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12317,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42167,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13430,
+     "won": true
+    }
+   ],
+   "seeds_without_hit": 2,
+   "source": "e23_tskill3_aux_20261201/e23_t3_48500/model.pt",
+   "teacher_cleared_student_did_not": 4,
+   "truncations_not_clears": 0,
+   "won": 11
+  },
+  "e23_48600": {
+   "audit_v2": {
+    "fatal_boundary_decisions": 2,
+    "fatal_outward_command_decisions": 0,
+    "fraction_vulnerable_steps_command_outward": 0.0,
+    "fraction_vulnerable_steps_near_boundary": 0.0138048221890353,
+    "fraction_vulnerable_steps_pinned": 0.0,
+    "hit_transitions": 35,
+    "pre_vulnerable_death_transitions": 35
+   },
+   "beyond_v3m3_teacher_alive_seeds": 9,
+   "bombs_used": 0,
+   "boss_damage_mean": 118722.66711425781,
+   "cleared_where_teacher_did_not": 1,
+   "clears": 8,
+   "committed_10k_mean": 9805.3125,
+   "deaths": 35,
+   "decisions": 195957,
+   "distinct_first_hit_decisions": 15,
+   "family": "E23",
+   "fatal_outward_command_decisions": 0,
+   "first_hit_decisions": [
+    10156,
+    7286,
+    1875,
+    10985,
+    null,
+    3705,
+    3707,
+    9162,
+    3701,
+    3702,
+    3708,
+    6407,
+    3705,
+    6978,
+    3733,
+    11073
+   ],
+   "gate_v2_e2_shadow_report_only": {
+    "counts": {
+     "jitter": 17614,
+     "outward": 0,
+     "stay": 107192,
+     "teacher_shadow_jitter": 1150,
+     "teacher_shadow_stay": 79309,
+     "teacher_shadow_unjustified_stay": 0,
+     "unjustified_stay": 12270
+    },
+    "freeze": {
+     "gate": "FAIL",
+     "gate_alt_floor_on_threshold": "FAIL",
+     "reasons": [
+      "unjustified_stay_rate 0.0647 > 0.0200"
+     ],
+     "stay_excess": 0.14711344666392312,
+     "unjustified_limit": 0.02,
+     "unjustified_limit_alt": 0.01
+    },
+    "freeze_v2": {
+     "gate": "FAIL",
+     "gate_v1": "FAIL",
+     "jitter_limit": 0.10606888981534744,
+     "mask_violation": false,
+     "movement_mask": true,
+     "outward_rule": "not_applicable_mask_on",
+     "reasons": [
+      "unjustified_stay_rate 0.0647 > 0.0200"
+     ]
+    },
+    "jitter_pairs": 189491,
+    "jitter_rate": 0.09295428278915621,
+    "max_identical_action_streak_under_threat": 57,
+    "outward_command_rate": 0.0,
+    "regret_threshold": 5.0,
+    "stay_rate": 0.5655555203815674,
+    "teacher_shadow_jitter_pairs": 189491,
+    "teacher_shadow_jitter_rate": 0.006068889815347431,
+    "teacher_shadow_stay_rate": 0.4184420737176443,
+    "teacher_shadow_unjustified_stay_rate": 0.0,
+    "unjustified_stay_rate": 0.06473772515749153,
+    "vulnerable_decisions": 189534
+   },
+   "gate_v2_v3m3_shadow_report_only": {
+    "counts": {
+     "jitter": 17614,
+     "outward": 0,
+     "stay": 107192,
+     "teacher_shadow_jitter": 983,
+     "teacher_shadow_stay": 88176,
+     "teacher_shadow_unjustified_stay": 0,
+     "unjustified_stay": 7746
+    },
+    "freeze": {
+     "gate": "FAIL",
+     "gate_alt_floor_on_threshold": "FAIL",
+     "reasons": [
+      "unjustified_stay_rate 0.0409 > 0.0200"
+     ],
+     "stay_excess": 0.10033028374856229,
+     "unjustified_limit": 0.02,
+     "unjustified_limit_alt": 0.01
+    },
+    "freeze_v2": {
+     "gate": "FAIL",
+     "gate_v1": "FAIL",
+     "jitter_limit": 0.10518758146824916,
+     "mask_violation": false,
+     "movement_mask": true,
+     "outward_rule": "not_applicable_mask_on",
+     "reasons": [
+      "unjustified_stay_rate 0.0409 > 0.0200"
+     ]
+    },
+    "jitter_pairs": 189491,
+    "jitter_rate": 0.09295428278915621,
+    "max_identical_action_streak_under_threat": 57,
+    "outward_command_rate": 0.0,
+    "regret_threshold": 5.0,
+    "stay_rate": 0.5655555203815674,
+    "teacher_shadow_jitter_pairs": 189491,
+    "teacher_shadow_jitter_rate": 0.005187581468249151,
+    "teacher_shadow_stay_rate": 0.46522523663300513,
+    "teacher_shadow_unjustified_stay_rate": 0.0,
+    "unjustified_stay_rate": 0.04086865681091519,
+    "vulnerable_decisions": 189534
+   },
+   "hits_by_segment": {
+    "boss_a0": 6,
+    "boss_a1": 5,
+    "boss_a2": 6,
+    "boss_a3": 5,
+    "midboss_a1": 7,
+    "opening": 1,
+    "post_midboss": 5
+   },
+   "hits_by_segment_rollup": {
+    "boss": 22,
+    "midboss": 7,
+    "opening": 1,
+    "post_midboss": 5
+   },
+   "mask_intervention": {
+    "decisions": 195957,
+    "intervened": 1188,
+    "rate": 0.006062554540026638
+   },
+   "mean_alive": 12098.5,
+   "model_sha256": "cb88182d5faed365f49ca226e7c3ca3e4bb865067fc460caf414d90b0a5b350b",
+   "parent": 48600,
+   "per_seed": [
+    {
+     "alive": 13627,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       13573
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 10156,
+     "frames": 13698,
+     "hit_decisions": [
+      10156
+     ],
+     "hit_segments": [
+      "boss_a2"
+     ],
+     "seed": 42152,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12487,
+     "won": true
+    },
+    {
+     "alive": 11685,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 95883.357421875,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       11871
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a2",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7286,
+     "frames": 11885,
+     "hit_decisions": [
+      7286,
+      7906,
+      11827
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a0",
+      "boss_a2"
+     ],
+     "seed": 42153,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12323,
+     "won": false
+    },
+    {
+     "alive": 11910,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 117486.6484375,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12096
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a3",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 1875,
+     "frames": 12110,
+     "hit_decisions": [
+      1875,
+      10200,
+      12052
+     ],
+     "hit_segments": [
+      "opening",
+      "boss_a1",
+      "boss_a3"
+     ],
+     "seed": 42154,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 11860,
+     "won": false
+    },
+    {
+     "alive": 13413,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       13359
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 10985,
+     "frames": 13484,
+     "hit_decisions": [
+      10985
+     ],
+     "hit_segments": [
+      "boss_a2"
+     ],
+     "seed": 42155,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": false,
+     "v3m3_teacher_m37_20k": 10618,
+     "won": true
+    },
+    {
+     "alive": 13154,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       13029
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 13154,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42156,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12335,
+     "won": true
+    },
+    {
+     "alive": 14066,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       14083
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 3705,
+     "frames": 14208,
+     "hit_decisions": [
+      3705,
+      10950
+     ],
+     "hit_segments": [
+      "midboss_a1",
+      "boss_a2"
+     ],
+     "seed": 42157,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13055,
+     "won": true
+    },
+    {
+     "alive": 11837,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 115556.06640625,
+     "boss_runs": [
+      [
+       2700,
+       4372
+      ],
+      [
+       7440,
+       12023
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a3",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 3707,
+     "frames": 12037,
+     "hit_decisions": [
+      3707,
+      7047,
+      11979
+     ],
+     "hit_segments": [
+      "midboss_a1",
+      "post_midboss",
+      "boss_a3"
+     ],
+     "seed": 42158,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12726,
+     "won": false
+    },
+    {
+     "alive": 13473,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       13490
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 9162,
+     "frames": 13615,
+     "hit_decisions": [
+      9162,
+      12581
+     ],
+     "hit_segments": [
+      "boss_a1",
+      "boss_a3"
+     ],
+     "seed": 42159,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13217,
+     "won": true
+    },
+    {
+     "alive": 10159,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 83000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       10345
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a1",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 3701,
+     "frames": 10359,
+     "hit_decisions": [
+      3701,
+      8690,
+      10301
+     ],
+     "hit_segments": [
+      "midboss_a1",
+      "boss_a0",
+      "boss_a1"
+     ],
+     "seed": 42160,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12575,
+     "won": false
+    },
+    {
+     "alive": 13744,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       13761
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 3702,
+     "frames": 13886,
+     "hit_decisions": [
+      3702,
+      11599
+     ],
+     "hit_segments": [
+      "midboss_a1",
+      "boss_a3"
+     ],
+     "seed": 42161,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12800,
+     "won": true
+    },
+    {
+     "alive": 8279,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 38553.4375,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       8465
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a0",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 3708,
+     "frames": 8479,
+     "hit_decisions": [
+      3708,
+      6995,
+      8421
+     ],
+     "hit_segments": [
+      "midboss_a1",
+      "post_midboss",
+      "boss_a0"
+     ],
+     "seed": 42162,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12121,
+     "won": false
+    },
+    {
+     "alive": 10722,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 85969.435546875,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       10908
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a2",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 6407,
+     "frames": 10922,
+     "hit_decisions": [
+      6407,
+      8695,
+      10864
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a0",
+      "boss_a2"
+     ],
+     "seed": 42163,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12236,
+     "won": false
+    },
+    {
+     "alive": 9916,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 76564.46875,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       10102
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a1",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 3705,
+     "frames": 10116,
+     "hit_decisions": [
+      3705,
+      8415,
+      10058
+     ],
+     "hit_segments": [
+      "midboss_a1",
+      "boss_a0",
+      "boss_a1"
+     ],
+     "seed": 42164,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12058,
+     "won": false
+    },
+    {
+     "alive": 9671,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 62549.259765625,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       9857
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a1",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 6978,
+     "frames": 9871,
+     "hit_decisions": [
+      6978,
+      8074,
+      9813
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a0",
+      "boss_a1"
+     ],
+     "seed": 42165,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13103,
+     "won": false
+    },
+    {
+     "alive": 13822,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4396
+      ],
+      [
+       7440,
+       13839
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 3733,
+     "frames": 13964,
+     "hit_decisions": [
+      3733,
+      13559
+     ],
+     "hit_segments": [
+      "midboss_a1",
+      "boss_a3"
+     ],
+     "seed": 42166,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12192,
+     "won": true
+    },
+    {
+     "alive": 14098,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       14044
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 11073,
+     "frames": 14169,
+     "hit_decisions": [
+      11073
+     ],
+     "hit_segments": [
+      "boss_a2"
+     ],
+     "seed": 42167,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13430,
+     "won": true
+    }
+   ],
+   "seeds_without_hit": 1,
+   "source": "e23_tskill3_aux_20261201/e23_t3_48600/model.pt",
+   "teacher_cleared_student_did_not": 8,
+   "truncations_not_clears": 0,
+   "won": 8
+  },
+  "e23_48700": {
+   "audit_v2": {
+    "fatal_boundary_decisions": 4,
+    "fatal_outward_command_decisions": 0,
+    "fraction_vulnerable_steps_command_outward": 0.0,
+    "fraction_vulnerable_steps_near_boundary": 0.02694618875313029,
+    "fraction_vulnerable_steps_pinned": 0.0,
+    "hit_transitions": 30,
+    "pre_vulnerable_death_transitions": 30
+   },
+   "beyond_v3m3_teacher_alive_seeds": 3,
+   "bombs_used": 0,
+   "boss_damage_mean": 134543.34716796875,
+   "cleared_where_teacher_did_not": 1,
+   "clears": 10,
+   "committed_10k_mean": 9929.6875,
+   "deaths": 30,
+   "decisions": 190563,
+   "distinct_first_hit_decisions": 15,
+   "family": "E23",
+   "fatal_outward_command_decisions": 0,
+   "first_hit_decisions": [
+    5051,
+    null,
+    6698,
+    11804,
+    null,
+    3963,
+    6416,
+    10915,
+    11868,
+    4369,
+    6752,
+    9838,
+    7799,
+    7805,
+    8101,
+    10324
+   ],
+   "gate_v2_e2_shadow_report_only": {
+    "counts": {
+     "jitter": 8684,
+     "outward": 0,
+     "stay": 125318,
+     "teacher_shadow_jitter": 1017,
+     "teacher_shadow_stay": 85402,
+     "teacher_shadow_unjustified_stay": 0,
+     "unjustified_stay": 16233
+    },
+    "freeze": {
+     "gate": "FAIL",
+     "gate_alt_floor_on_threshold": "FAIL",
+     "reasons": [
+      "unjustified_stay_rate 0.0878 > 0.0200",
+      "stay_rate exceeds teacher shadow by 0.2159 > 0.2"
+     ],
+     "stay_excess": 0.21585900701395766,
+     "unjustified_limit": 0.02,
+     "unjustified_limit_alt": 0.01
+    },
+    "freeze_v2": {
+     "gate": "FAIL",
+     "gate_v1": "FAIL",
+     "jitter_limit": 0.1055009546887931,
+     "mask_violation": false,
+     "movement_mask": true,
+     "outward_rule": "not_applicable_mask_on",
+     "reasons": [
+      "unjustified_stay_rate 0.0878 > 0.0200",
+      "stay_rate exceeds teacher shadow by 0.2159 > 0.2"
+     ]
+    },
+    "jitter_pairs": 184877,
+    "jitter_rate": 0.04697177042033352,
+    "max_identical_action_streak_under_threat": 58,
+    "outward_command_rate": 0.0,
+    "regret_threshold": 5.0,
+    "stay_rate": 0.6776986431750461,
+    "teacher_shadow_jitter_pairs": 184877,
+    "teacher_shadow_jitter_rate": 0.005500954688793089,
+    "teacher_shadow_stay_rate": 0.4618396361610885,
+    "teacher_shadow_unjustified_stay_rate": 0.0,
+    "unjustified_stay_rate": 0.08778533071594283,
+    "vulnerable_decisions": 184917
+   },
+   "gate_v2_v3m3_shadow_report_only": {
+    "counts": {
+     "jitter": 8684,
+     "outward": 0,
+     "stay": 125318,
+     "teacher_shadow_jitter": 876,
+     "teacher_shadow_stay": 94012,
+     "teacher_shadow_unjustified_stay": 0,
+     "unjustified_stay": 11435
+    },
+    "freeze": {
+     "gate": "FAIL",
+     "gate_alt_floor_on_threshold": "FAIL",
+     "reasons": [
+      "unjustified_stay_rate 0.0618 > 0.0200"
+     ],
+     "stay_excess": 0.16929757675065027,
+     "unjustified_limit": 0.02,
+     "unjustified_limit_alt": 0.01
+    },
+    "freeze_v2": {
+     "gate": "FAIL",
+     "gate_v1": "FAIL",
+     "jitter_limit": 0.10473828545465363,
+     "mask_violation": false,
+     "movement_mask": true,
+     "outward_rule": "not_applicable_mask_on",
+     "reasons": [
+      "unjustified_stay_rate 0.0618 > 0.0200"
+     ]
+    },
+    "jitter_pairs": 184877,
+    "jitter_rate": 0.04697177042033352,
+    "max_identical_action_streak_under_threat": 58,
+    "outward_command_rate": 0.0,
+    "regret_threshold": 5.0,
+    "stay_rate": 0.6776986431750461,
+    "teacher_shadow_jitter_pairs": 184877,
+    "teacher_shadow_jitter_rate": 0.004738285454653634,
+    "teacher_shadow_stay_rate": 0.5084010664243959,
+    "teacher_shadow_unjustified_stay_rate": 0.0,
+    "unjustified_stay_rate": 0.06183855459476414,
+    "vulnerable_decisions": 184917
+   },
+   "hits_by_segment": {
+    "boss_a0": 5,
+    "boss_a1": 5,
+    "boss_a2": 7,
+    "boss_a3": 7,
+    "midboss_a1": 1,
+    "post_midboss": 5
+   },
+   "hits_by_segment_rollup": {
+    "boss": 24,
+    "midboss": 1,
+    "post_midboss": 5
+   },
+   "mask_intervention": {
+    "decisions": 190563,
+    "intervened": 2450,
+    "rate": 0.012856640586052907
+   },
+   "mean_alive": 11781.9375,
+   "model_sha256": "e70ffe176a1d0b73f5ecbdb601f9592b771fdb1a8cf1509f322511693fd68265",
+   "parent": 48700,
+   "per_seed": [
+    {
+     "alive": 12828,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4294
+      ],
+      [
+       7440,
+       12845
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 5051,
+     "frames": 12970,
+     "hit_decisions": [
+      5051,
+      9940
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a1"
+     ],
+     "seed": 42152,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12487,
+     "won": true
+    },
+    {
+     "alive": 11954,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4301
+      ],
+      [
+       7440,
+       11829
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 11954,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42153,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12323,
+     "won": true
+    },
+    {
+     "alive": 10677,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 88871.162109375,
+     "boss_runs": [
+      [
+       2700,
+       4367
+      ],
+      [
+       7440,
+       10863
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a2",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 6698,
+     "frames": 10877,
+     "hit_decisions": [
+      6698,
+      9697,
+      10819
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a1",
+      "boss_a2"
+     ],
+     "seed": 42154,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 11860,
+     "won": false
+    },
+    {
+     "alive": 12535,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4358
+      ],
+      [
+       7440,
+       12552
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 11804,
+     "frames": 12677,
+     "hit_decisions": [
+      11804,
+      12249
+     ],
+     "hit_segments": [
+      "boss_a3",
+      "boss_a3"
+     ],
+     "seed": 42155,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": false,
+     "v3m3_teacher_m37_20k": 10618,
+     "won": true
+    },
+    {
+     "alive": 11837,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4366
+      ],
+      [
+       7440,
+       11712
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 11837,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42156,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12335,
+     "won": true
+    },
+    {
+     "alive": 12998,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4413
+      ],
+      [
+       7440,
+       13015
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 3963,
+     "frames": 13140,
+     "hit_decisions": [
+      3963,
+      7826
+     ],
+     "hit_segments": [
+      "midboss_a1",
+      "boss_a0"
+     ],
+     "seed": 42157,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13055,
+     "won": true
+    },
+    {
+     "alive": 11938,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 119918.68359375,
+     "boss_runs": [
+      [
+       2700,
+       4384
+      ],
+      [
+       7440,
+       12124
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a3",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 6416,
+     "frames": 12138,
+     "hit_decisions": [
+      6416,
+      9189,
+      12080
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a1",
+      "boss_a3"
+     ],
+     "seed": 42158,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12726,
+     "won": false
+    },
+    {
+     "alive": 11681,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4353
+      ],
+      [
+       7440,
+       11627
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 10915,
+     "frames": 11752,
+     "hit_decisions": [
+      10915
+     ],
+     "hit_segments": [
+      "boss_a3"
+     ],
+     "seed": 42159,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13217,
+     "won": true
+    },
+    {
+     "alive": 12205,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4359
+      ],
+      [
+       7440,
+       12151
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 11868,
+     "frames": 12276,
+     "hit_decisions": [
+      11868
+     ],
+     "hit_segments": [
+      "boss_a3"
+     ],
+     "seed": 42160,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12575,
+     "won": true
+    },
+    {
+     "alive": 11502,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 119959.73828125,
+     "boss_runs": [
+      [
+       2700,
+       4336
+      ],
+      [
+       7440,
+       11688
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a3",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 4369,
+     "frames": 11702,
+     "hit_decisions": [
+      4369,
+      10841,
+      11644
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a2",
+      "boss_a3"
+     ],
+     "seed": 42161,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12800,
+     "won": false
+    },
+    {
+     "alive": 10031,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 78824.498046875,
+     "boss_runs": [
+      [
+       2700,
+       4341
+      ],
+      [
+       7440,
+       10217
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a1",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 6752,
+     "frames": 10231,
+     "hit_decisions": [
+      6752,
+      8137,
+      10173
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a0",
+      "boss_a1"
+     ],
+     "seed": 42162,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12121,
+     "won": false
+    },
+    {
+     "alive": 11688,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4107
+      ],
+      [
+       7440,
+       11634
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 9838,
+     "frames": 11759,
+     "hit_decisions": [
+      9838
+     ],
+     "hit_segments": [
+      "boss_a2"
+     ],
+     "seed": 42163,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12236,
+     "won": true
+    },
+    {
+     "alive": 12330,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4387
+      ],
+      [
+       7440,
+       12347
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7799,
+     "frames": 12472,
+     "hit_decisions": [
+      7799,
+      10723
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a2"
+     ],
+     "seed": 42164,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12058,
+     "won": true
+    },
+    {
+     "alive": 11753,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 126044.40625,
+     "boss_runs": [
+      [
+       2700,
+       4336
+      ],
+      [
+       7440,
+       11939
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a3",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7805,
+     "frames": 11953,
+     "hit_decisions": [
+      7805,
+      10552,
+      11895
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a2",
+      "boss_a3"
+     ],
+     "seed": 42165,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13103,
+     "won": false
+    },
+    {
+     "alive": 10563,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 89075.06640625,
+     "boss_runs": [
+      [
+       2700,
+       4286
+      ],
+      [
+       7440,
+       10749
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a2",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 8101,
+     "frames": 10763,
+     "hit_decisions": [
+      8101,
+      9477,
+      10705
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a1",
+      "boss_a2"
+     ],
+     "seed": 42166,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12192,
+     "won": false
+    },
+    {
+     "alive": 11991,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4119
+      ],
+      [
+       7440,
+       11937
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 10324,
+     "frames": 12062,
+     "hit_decisions": [
+      10324
+     ],
+     "hit_segments": [
+      "boss_a2"
+     ],
+     "seed": 42167,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13430,
+     "won": true
+    }
+   ],
+   "seeds_without_hit": 2,
+   "source": "e23_tskill3_aux_20261201/e23_t3_48700/model.pt",
+   "teacher_cleared_student_did_not": 6,
+   "truncations_not_clears": 0,
+   "won": 10
+  }
+ },
+ "primary_skipped_jobs": [],
+ "references": {
+  "committed_10k_means": {
+   "e22c_48500": 9973.375,
+   "e22c_48600": 9968.9375,
+   "e22c_48700": 9824.875,
+   "e23_48500": 9882.625,
+   "e23_48600": 9805.3125,
+   "e23_48700": 9929.6875
+  },
+  "v3m3_teacher_m37_20k": {
+   "clears": 15,
+   "mean_alive": 12446.0,
+   "per_seed_alive": {
+    "42152": 12487,
+    "42153": 12323,
+    "42154": 11860,
+    "42155": 10618,
+    "42156": 12335,
+    "42157": 13055,
+    "42158": 12726,
+    "42159": 13217,
+    "42160": 12575,
+    "42161": 12800,
+    "42162": 12121,
+    "42163": 12236,
+    "42164": 12058,
+    "42165": 13103,
+    "42166": 12192,
+    "42167": 13430
+   }
+  }
+ },
+ "report_only_failed_or_skipped": [],
+ "report_only_unmasked": {
+  "e22c_48500": {
+   "audit_v2": {
+    "fatal_boundary_decisions": 2,
+    "fatal_outward_command_decisions": 1,
+    "fraction_vulnerable_steps_command_outward": 0.0015562106271229557,
+    "fraction_vulnerable_steps_near_boundary": 0.0057559841785252905,
+    "fraction_vulnerable_steps_pinned": 0.0004788340391147556,
+    "hit_transitions": 11,
+    "pre_vulnerable_death_transitions": 11
+   },
+   "beyond_v3m3_teacher_alive_seeds": 9,
+   "bombs_used": 0,
+   "boss_damage_mean": 153000.0,
+   "cleared_where_teacher_did_not": 1,
+   "clears": 16,
+   "committed_10k_unmasked_mean": 9973.375,
+   "deaths": 11,
+   "decisions": 202929,
+   "distinct_first_hit_decisions": 9,
+   "fatal_outward_command_decisions": 1,
+   "first_hit_decisions": [
+    5738,
+    8139,
+    8087,
+    7270,
+    null,
+    null,
+    11916,
+    12276,
+    null,
+    8119,
+    null,
+    null,
+    null,
+    null,
+    null,
+    8443
+   ],
+   "gate_v2_e2_shadow_report_only": {
+    "counts": {
+     "jitter": 12634,
+     "outward": 313,
+     "stay": 123334,
+     "teacher_shadow_jitter": 1078,
+     "teacher_shadow_stay": 97694,
+     "teacher_shadow_unjustified_stay": 0,
+     "unjustified_stay": 11497
+    },
+    "freeze": {
+     "gate": "FAIL",
+     "gate_alt_floor_on_threshold": "FAIL",
+     "reasons": [
+      "unjustified_stay_rate 0.0573 > 0.0200"
+     ],
+     "stay_excess": 0.12788157487855234,
+     "unjustified_limit": 0.02,
+     "unjustified_limit_alt": 0.01
+    },
+    "freeze_v2": {
+     "gate": "FAIL",
+     "gate_v1": "FAIL",
+     "jitter_limit": 0.10537733637284197,
+     "mask_violation": false,
+     "movement_mask": false,
+     "outward_rule": "applied",
+     "reasons": [
+      "unjustified_stay_rate 0.0573 > 0.0200"
+     ]
+    },
+    "jitter_pairs": 200471,
+    "jitter_rate": 0.06302158416928134,
+    "max_identical_action_streak_under_threat": 64,
+    "outward_command_rate": 0.0015611128290556515,
+    "regret_threshold": 5.0,
+    "stay_rate": 0.6151383056190086,
+    "teacher_shadow_jitter_pairs": 200471,
+    "teacher_shadow_jitter_rate": 0.005377336372841957,
+    "teacher_shadow_stay_rate": 0.4872567307404563,
+    "teacher_shadow_unjustified_stay_rate": 0.0,
+    "unjustified_stay_rate": 0.057342217877485065,
+    "vulnerable_decisions": 200498
+   },
+   "hits_by_segment": {
+    "boss_a0": 4,
+    "boss_a2": 1,
+    "boss_a3": 4,
+    "post_midboss": 2
+   },
+   "hits_by_segment_rollup": {
+    "boss": 9,
+    "post_midboss": 2
+   },
+   "mask_intervention": {
+    "decisions": 0,
+    "intervened": 0,
+    "rate": null
+   },
+   "mean_alive": 12634.25,
+   "per_seed": [
+    {
+     "alive": 12666,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4390
+      ],
+      [
+       7440,
+       12612
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 5738,
+     "frames": 12737,
+     "hit_decisions": [
+      5738
+     ],
+     "hit_segments": [
+      "post_midboss"
+     ],
+     "seed": 42152,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12487,
+     "won": true
+    },
+    {
+     "alive": 12583,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4450
+      ],
+      [
+       7440,
+       12600
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 8139,
+     "frames": 12725,
+     "hit_decisions": [
+      8139,
+      12038
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a3"
+     ],
+     "seed": 42153,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12323,
+     "won": true
+    },
+    {
+     "alive": 12885,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4460
+      ],
+      [
+       7440,
+       12902
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 8087,
+     "frames": 13027,
+     "hit_decisions": [
+      8087,
+      10535
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a2"
+     ],
+     "seed": 42154,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 11860,
+     "won": true
+    },
+    {
+     "alive": 12667,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12613
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7270,
+     "frames": 12738,
+     "hit_decisions": [
+      7270
+     ],
+     "hit_segments": [
+      "post_midboss"
+     ],
+     "seed": 42155,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": false,
+     "v3m3_teacher_m37_20k": 10618,
+     "won": true
+    },
+    {
+     "alive": 12167,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12042
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12167,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42156,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12335,
+     "won": true
+    },
+    {
+     "alive": 12938,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12813
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12938,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42157,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13055,
+     "won": true
+    },
+    {
+     "alive": 12883,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12900
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 11916,
+     "frames": 13025,
+     "hit_decisions": [
+      11916,
+      12390
+     ],
+     "hit_segments": [
+      "boss_a3",
+      "boss_a3"
+     ],
+     "seed": 42158,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12726,
+     "won": true
+    },
+    {
+     "alive": 12808,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12754
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 12276,
+     "frames": 12879,
+     "hit_decisions": [
+      12276
+     ],
+     "hit_segments": [
+      "boss_a3"
+     ],
+     "seed": 42159,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13217,
+     "won": true
+    },
+    {
+     "alive": 12638,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12513
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12638,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42160,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12575,
+     "won": true
+    },
+    {
+     "alive": 12490,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12436
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 1,
+     "first_hit_decision": 8119,
+     "frames": 12561,
+     "hit_decisions": [
+      8119
+     ],
+     "hit_segments": [
+      "boss_a0"
+     ],
+     "seed": 42161,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12800,
+     "won": true
+    },
+    {
+     "alive": 12361,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12236
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12361,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42162,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12121,
+     "won": true
+    },
+    {
+     "alive": 12177,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12052
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12177,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42163,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12236,
+     "won": true
+    },
+    {
+     "alive": 12607,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12482
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12607,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42164,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12058,
+     "won": true
+    },
+    {
+     "alive": 12674,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4212
+      ],
+      [
+       7440,
+       12549
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12674,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42165,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13103,
+     "won": true
+    },
+    {
+     "alive": 12421,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12296
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12421,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42166,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12192,
+     "won": true
+    },
+    {
+     "alive": 13183,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       13129
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 8443,
+     "frames": 13254,
+     "hit_decisions": [
+      8443
+     ],
+     "hit_segments": [
+      "boss_a0"
+     ],
+     "seed": 42167,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13430,
+     "won": true
+    }
+   ],
+   "seeds_without_hit": 8,
+   "teacher_cleared_student_did_not": 0,
+   "truncations_not_clears": 0,
+   "won": 16
+  },
+  "e22c_48600": {
+   "audit_v2": {
+    "fatal_boundary_decisions": 4,
+    "fatal_outward_command_decisions": 1,
+    "fraction_vulnerable_steps_command_outward": 0.00829001705257535,
+    "fraction_vulnerable_steps_near_boundary": 0.017925749388778174,
+    "fraction_vulnerable_steps_pinned": 0.003261561851539868,
+    "hit_transitions": 14,
+    "pre_vulnerable_death_transitions": 14
+   },
+   "beyond_v3m3_teacher_alive_seeds": 8,
+   "bombs_used": 0,
+   "boss_damage_mean": 148114.1298828125,
+   "cleared_where_teacher_did_not": 1,
+   "clears": 14,
+   "committed_10k_unmasked_mean": 9968.9375,
+   "deaths": 14,
+   "decisions": 197472,
+   "distinct_first_hit_decisions": 10,
+   "fatal_outward_command_decisions": 1,
+   "first_hit_decisions": [
+    11678,
+    null,
+    null,
+    9121,
+    10730,
+    null,
+    7820,
+    null,
+    10236,
+    null,
+    9271,
+    7269,
+    null,
+    8404,
+    null,
+    7834
+   ],
+   "gate_v2_e2_shadow_report_only": {
+    "counts": {
+     "jitter": 9249,
+     "outward": 1615,
+     "stay": 126084,
+     "teacher_shadow_jitter": 1197,
+     "teacher_shadow_stay": 94614,
+     "teacher_shadow_unjustified_stay": 0,
+     "unjustified_stay": 15845
+    },
+    "freeze": {
+     "gate": "FAIL",
+     "gate_alt_floor_on_threshold": "FAIL",
+     "reasons": [
+      "unjustified_stay_rate 0.0814 > 0.0200"
+     ],
+     "stay_excess": 0.16162830113093585,
+     "unjustified_limit": 0.02,
+     "unjustified_limit_alt": 0.01
+    },
+    "freeze_v2": {
+     "gate": "FAIL",
+     "gate_v1": "FAIL",
+     "jitter_limit": 0.1061486146354493,
+     "mask_violation": false,
+     "movement_mask": false,
+     "outward_rule": "applied",
+     "reasons": [
+      "unjustified_stay_rate 0.0814 > 0.0200"
+     ]
+    },
+    "jitter_pairs": 194678,
+    "jitter_rate": 0.04750922035360955,
+    "max_identical_action_streak_under_threat": 50,
+    "outward_command_rate": 0.008294556921717872,
+    "regret_threshold": 5.0,
+    "stay_rate": 0.6475609380296447,
+    "teacher_shadow_jitter_pairs": 194678,
+    "teacher_shadow_jitter_rate": 0.006148614635449306,
+    "teacher_shadow_stay_rate": 0.4859326368987088,
+    "teacher_shadow_unjustified_stay_rate": 0.0,
+    "unjustified_stay_rate": 0.08137910490688526,
+    "vulnerable_decisions": 194706
+   },
+   "hits_by_segment": {
+    "boss_a0": 3,
+    "boss_a1": 4,
+    "boss_a2": 4,
+    "boss_a3": 2,
+    "post_midboss": 1
+   },
+   "hits_by_segment_rollup": {
+    "boss": 13,
+    "post_midboss": 1
+   },
+   "mask_intervention": {
+    "decisions": 0,
+    "intervened": 0,
+    "rate": null
+   },
+   "mean_alive": 12281.5,
+   "per_seed": [
+    {
+     "alive": 12169,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12115
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 11678,
+     "frames": 12240,
+     "hit_decisions": [
+      11678
+     ],
+     "hit_segments": [
+      "boss_a3"
+     ],
+     "seed": 42152,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12487,
+     "won": true
+    },
+    {
+     "alive": 13172,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4289
+      ],
+      [
+       7440,
+       13047
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 13172,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42153,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12323,
+     "won": true
+    },
+    {
+     "alive": 12277,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4394
+      ],
+      [
+       7440,
+       12152
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12277,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42154,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 11860,
+     "won": true
+    },
+    {
+     "alive": 12834,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12780
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 9121,
+     "frames": 12905,
+     "hit_decisions": [
+      9121
+     ],
+     "hit_segments": [
+      "boss_a1"
+     ],
+     "seed": 42155,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": false,
+     "v3m3_teacher_m37_20k": 10618,
+     "won": true
+    },
+    {
+     "alive": 12399,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12345
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 10730,
+     "frames": 12470,
+     "hit_decisions": [
+      10730
+     ],
+     "hit_segments": [
+      "boss_a2"
+     ],
+     "seed": 42156,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12335,
+     "won": true
+    },
+    {
+     "alive": 12024,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4449
+      ],
+      [
+       7440,
+       11899
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12024,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42157,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13055,
+     "won": true
+    },
+    {
+     "alive": 10825,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 96101.6875,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       11011
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a2",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7820,
+     "frames": 11025,
+     "hit_decisions": [
+      7820,
+      10368,
+      10967
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a1",
+      "boss_a2"
+     ],
+     "seed": 42158,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12726,
+     "won": false
+    },
+    {
+     "alive": 12384,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12259
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12384,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42159,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13217,
+     "won": true
+    },
+    {
+     "alive": 12264,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4322
+      ],
+      [
+       7440,
+       12210
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 10236,
+     "frames": 12335,
+     "hit_decisions": [
+      10236
+     ],
+     "hit_segments": [
+      "boss_a2"
+     ],
+     "seed": 42160,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12575,
+     "won": true
+    },
+    {
+     "alive": 12920,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12795
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12920,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42161,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12800,
+     "won": true
+    },
+    {
+     "alive": 12501,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12447
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 9271,
+     "frames": 12572,
+     "hit_decisions": [
+      9271
+     ],
+     "hit_segments": [
+      "boss_a1"
+     ],
+     "seed": 42162,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12121,
+     "won": true
+    },
+    {
+     "alive": 12677,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12694
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7269,
+     "frames": 12819,
+     "hit_decisions": [
+      7269,
+      9188
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a1"
+     ],
+     "seed": 42163,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12236,
+     "won": true
+    },
+    {
+     "alive": 11526,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4430
+      ],
+      [
+       7440,
+       11401
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 11526,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42164,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12058,
+     "won": true
+    },
+    {
+     "alive": 12258,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 131724.390625,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12444
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a3",
+     "fatal_outward_command_decisions": 1,
+     "first_hit_decision": 8404,
+     "frames": 12458,
+     "hit_decisions": [
+      8404,
+      10663,
+      12400
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a2",
+      "boss_a3"
+     ],
+     "seed": 42165,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13103,
+     "won": false
+    },
+    {
+     "alive": 12385,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4454
+      ],
+      [
+       7440,
+       12260
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12385,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42166,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12192,
+     "won": true
+    },
+    {
+     "alive": 11889,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       11835
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7834,
+     "frames": 11960,
+     "hit_decisions": [
+      7834
+     ],
+     "hit_segments": [
+      "boss_a0"
+     ],
+     "seed": 42167,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13430,
+     "won": true
+    }
+   ],
+   "seeds_without_hit": 7,
+   "teacher_cleared_student_did_not": 2,
+   "truncations_not_clears": 0,
+   "won": 14
+  },
+  "e22c_48700": {
+   "audit_v2": {
+    "fatal_boundary_decisions": 4,
+    "fatal_outward_command_decisions": 3,
+    "fraction_vulnerable_steps_command_outward": 0.001021900950905727,
+    "fraction_vulnerable_steps_near_boundary": 0.005555914117292716,
+    "fraction_vulnerable_steps_pinned": 0.0003495976937309066,
+    "hit_transitions": 25,
+    "pre_vulnerable_death_transitions": 25
+   },
+   "beyond_v3m3_teacher_alive_seeds": 3,
+   "bombs_used": 0,
+   "boss_damage_mean": 135946.35571289062,
+   "cleared_where_teacher_did_not": 0,
+   "clears": 12,
+   "committed_10k_unmasked_mean": 9824.875,
+   "deaths": 25,
+   "decisions": 190822,
+   "distinct_first_hit_decisions": 14,
+   "fatal_outward_command_decisions": 3,
+   "first_hit_decisions": [
+    3728,
+    1741,
+    6008,
+    1336,
+    9982,
+    4345,
+    7283,
+    null,
+    null,
+    5962,
+    null,
+    10281,
+    8423,
+    7288,
+    1334,
+    8113
+   ],
+   "gate_v2_e2_shadow_report_only": {
+    "counts": {
+     "jitter": 8172,
+     "outward": 193,
+     "stay": 126955,
+     "teacher_shadow_jitter": 952,
+     "teacher_shadow_stay": 88541,
+     "teacher_shadow_unjustified_stay": 0,
+     "unjustified_stay": 13727
+    },
+    "freeze": {
+     "gate": "FAIL",
+     "gate_alt_floor_on_threshold": "FAIL",
+     "reasons": [
+      "unjustified_stay_rate 0.0738 > 0.0200",
+      "stay_rate exceeds teacher shadow by 0.2066 > 0.2"
+     ],
+     "stay_excess": 0.2065790818109952,
+     "unjustified_limit": 0.02,
+     "unjustified_limit_alt": 0.01
+    },
+    "freeze_v2": {
+     "gate": "FAIL",
+     "gate_v1": "FAIL",
+     "jitter_limit": 0.1051205920953549,
+     "mask_violation": false,
+     "movement_mask": false,
+     "outward_rule": "applied",
+     "reasons": [
+      "unjustified_stay_rate 0.0738 > 0.0200",
+      "stay_rate exceeds teacher shadow by 0.2066 > 0.2"
+     ]
+    },
+    "jitter_pairs": 185916,
+    "jitter_rate": 0.043955334667269086,
+    "max_identical_action_streak_under_threat": 55,
+    "outward_command_rate": 0.0010378966728151738,
+    "regret_threshold": 5.0,
+    "stay_rate": 0.6827262802966341,
+    "teacher_shadow_jitter_pairs": 185916,
+    "teacher_shadow_jitter_rate": 0.005120592095354892,
+    "teacher_shadow_stay_rate": 0.47614719848563886,
+    "teacher_shadow_unjustified_stay_rate": 0.0,
+    "unjustified_stay_rate": 0.07381972864110824,
+    "vulnerable_decisions": 185953
+   },
+   "hits_by_segment": {
+    "boss_a0": 7,
+    "boss_a1": 1,
+    "boss_a2": 6,
+    "boss_a3": 1,
+    "midboss_a1": 1,
+    "opening": 3,
+    "post_midboss": 6
+   },
+   "hits_by_segment_rollup": {
+    "boss": 15,
+    "midboss": 1,
+    "opening": 3,
+    "post_midboss": 6
+   },
+   "mask_intervention": {
+    "decisions": 0,
+    "intervened": 0,
+    "rate": null
+   },
+   "mean_alive": 11818.6875,
+   "per_seed": [
+    {
+     "alive": 12409,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4391
+      ],
+      [
+       7440,
+       12426
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 3728,
+     "frames": 12551,
+     "hit_decisions": [
+      3728,
+      10339
+     ],
+     "hit_segments": [
+      "midboss_a1",
+      "boss_a2"
+     ],
+     "seed": 42152,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12487,
+     "won": true
+    },
+    {
+     "alive": 9770,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 76964.27734375,
+     "boss_runs": [
+      [
+       2700,
+       4395
+      ],
+      [
+       7440,
+       9956
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a1",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 1741,
+     "frames": 9970,
+     "hit_decisions": [
+      1741,
+      7806,
+      9912
+     ],
+     "hit_segments": [
+      "opening",
+      "boss_a0",
+      "boss_a1"
+     ],
+     "seed": 42153,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12323,
+     "won": false
+    },
+    {
+     "alive": 10665,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 87596.8984375,
+     "boss_runs": [
+      [
+       2700,
+       4346
+      ],
+      [
+       7440,
+       10851
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a2",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 6008,
+     "frames": 10865,
+     "hit_decisions": [
+      6008,
+      6982,
+      10807
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "post_midboss",
+      "boss_a2"
+     ],
+     "seed": 42154,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 11860,
+     "won": false
+    },
+    {
+     "alive": 8298,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 37251.40625,
+     "boss_runs": [
+      [
+       2700,
+       4365
+      ],
+      [
+       7440,
+       8484
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a0",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 1336,
+     "frames": 8498,
+     "hit_decisions": [
+      1336,
+      7776,
+      8440
+     ],
+     "hit_segments": [
+      "opening",
+      "boss_a0",
+      "boss_a0"
+     ],
+     "seed": 42155,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": false,
+     "v3m3_teacher_m37_20k": 10618,
+     "won": false
+    },
+    {
+     "alive": 12110,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4317
+      ],
+      [
+       7440,
+       12056
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 9982,
+     "frames": 12181,
+     "hit_decisions": [
+      9982
+     ],
+     "hit_segments": [
+      "boss_a2"
+     ],
+     "seed": 42156,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12335,
+     "won": true
+    },
+    {
+     "alive": 12511,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4313
+      ],
+      [
+       7440,
+       12457
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 4345,
+     "frames": 12582,
+     "hit_decisions": [
+      4345
+     ],
+     "hit_segments": [
+      "post_midboss"
+     ],
+     "seed": 42157,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13055,
+     "won": true
+    },
+    {
+     "alive": 12261,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4347
+      ],
+      [
+       7440,
+       12207
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7283,
+     "frames": 12332,
+     "hit_decisions": [
+      7283
+     ],
+     "hit_segments": [
+      "post_midboss"
+     ],
+     "seed": 42158,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12726,
+     "won": true
+    },
+    {
+     "alive": 12388,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4385
+      ],
+      [
+       7440,
+       12263
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12388,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42159,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13217,
+     "won": true
+    },
+    {
+     "alive": 12041,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4428
+      ],
+      [
+       7440,
+       11916
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12041,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42160,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12575,
+     "won": true
+    },
+    {
+     "alive": 12283,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12229
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 5962,
+     "frames": 12354,
+     "hit_decisions": [
+      5962
+     ],
+     "hit_segments": [
+      "post_midboss"
+     ],
+     "seed": 42161,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12800,
+     "won": true
+    },
+    {
+     "alive": 12236,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12111
+      ]
+     ],
+     "cleared": true,
+     "deaths": 0,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": null,
+     "frames": 12236,
+     "hit_decisions": [],
+     "hit_segments": [],
+     "seed": 42162,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12121,
+     "won": true
+    },
+    {
+     "alive": 11846,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 137329.109375,
+     "boss_runs": [
+      [
+       2700,
+       4379
+      ],
+      [
+       7440,
+       12032
+      ]
+     ],
+     "cleared": false,
+     "deaths": 3,
+     "end_segment": "boss_a3",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 10281,
+     "frames": 12046,
+     "hit_decisions": [
+      10281,
+      10970,
+      11988
+     ],
+     "hit_segments": [
+      "boss_a2",
+      "boss_a2",
+      "boss_a3"
+     ],
+     "seed": 42163,
+     "truncated": false,
+     "tsr_saved": false,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12236,
+     "won": false
+    },
+    {
+     "alive": 12484,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4389
+      ],
+      [
+       7440,
+       12501
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 1,
+     "first_hit_decision": 8423,
+     "frames": 12626,
+     "hit_decisions": [
+      8423,
+      10759
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a2"
+     ],
+     "seed": 42164,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12058,
+     "won": true
+    },
+    {
+     "alive": 12880,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4379
+      ],
+      [
+       7440,
+       12897
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 7288,
+     "frames": 13022,
+     "hit_decisions": [
+      7288,
+      7811
+     ],
+     "hit_segments": [
+      "post_midboss",
+      "boss_a0"
+     ],
+     "seed": 42165,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13103,
+     "won": true
+    },
+    {
+     "alive": 12305,
+     "beyond_v3m3_teacher_alive": true,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12251
+      ]
+     ],
+     "cleared": true,
+     "deaths": 1,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 0,
+     "first_hit_decision": 1334,
+     "frames": 12376,
+     "hit_decisions": [
+      1334
+     ],
+     "hit_segments": [
+      "opening"
+     ],
+     "seed": 42166,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 12192,
+     "won": true
+    },
+    {
+     "alive": 12612,
+     "beyond_v3m3_teacher_alive": false,
+     "bombs_used": 0,
+     "boss_damage": 153000.0,
+     "boss_runs": [
+      [
+       2700,
+       4463
+      ],
+      [
+       7440,
+       12629
+      ]
+     ],
+     "cleared": true,
+     "deaths": 2,
+     "end_segment": "post_boss",
+     "fatal_outward_command_decisions": 2,
+     "first_hit_decision": 8113,
+     "frames": 12754,
+     "hit_decisions": [
+      8113,
+      8454
+     ],
+     "hit_segments": [
+      "boss_a0",
+      "boss_a0"
+     ],
+     "seed": 42167,
+     "truncated": false,
+     "tsr_saved": true,
+     "v3m3_teacher_cleared": true,
+     "v3m3_teacher_m37_20k": 13430,
+     "won": true
+    }
+   ],
+   "seeds_without_hit": 3,
+   "teacher_cleared_student_did_not": 3,
+   "truncations_not_clears": 0,
+   "won": 12
+  }
+ },
+ "schema": "m51_stage1_clears_v1",
+ "sealed_final_seeds_used": 0,
+ "skills": "NONE",
+ "verdict": {
+  "E22c": "SUPPORTED",
+  "E23": "SUPPORTED"
+ },
+ "verdict_evidence": {
+  "E22c": {
+   "bombs_total": 0,
+   "candidates_clearing_ge_8": 3,
+   "candidates_clearing_le_2": 0,
+   "clears_per_candidate": [
+    13,
+    15,
+    14
+   ],
+   "evaluation_complete": true,
+   "fatal_outward_total": 0,
+   "reason": ">= 2/3 candidates clear >= 8/16, Bombs 0, fatal outward-wall 0"
+  },
+  "E23": {
+   "bombs_total": 0,
+   "candidates_clearing_ge_8": 3,
+   "candidates_clearing_le_2": 0,
+   "clears_per_candidate": [
+    11,
+    8,
+    10
+   ],
+   "evaluation_complete": true,
+   "fatal_outward_total": 0,
+   "reason": ">= 2/3 candidates clear >= 8/16, Bombs 0, fatal outward-wall 0"
+  }
+ }
+}

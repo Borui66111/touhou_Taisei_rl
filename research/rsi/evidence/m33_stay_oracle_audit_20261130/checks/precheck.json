@@ -1,0 +1,137 @@
+{
+ "decisions": {
+  "pipecheck": 18769,
+  "precheck_fidelity": 31739,
+  "precheck_lookahead": 13213,
+  "precheck_replay": 7266,
+  "total": 70987
+ },
+ "fidelity": {
+  "decisions": 31739,
+  "pairs": 12,
+  "pass": true
+ },
+ "identity": {
+  "pass": true,
+  "rows": [
+   {
+    "i": 846,
+    "mismatches": [],
+    "seed": 47000,
+    "student_outcomes_compared": 0
+   },
+   {
+    "i": 1399,
+    "mismatches": [],
+    "seed": 47002,
+    "student_outcomes_compared": 0
+   },
+   {
+    "i": 1908,
+    "mismatches": [],
+    "seed": 47002,
+    "student_outcomes_compared": 3
+   },
+   {
+    "i": 2625,
+    "mismatches": [],
+    "seed": 47002,
+    "student_outcomes_compared": 0
+   },
+   {
+    "i": 3281,
+    "mismatches": [],
+    "seed": 47002,
+    "student_outcomes_compared": 11
+   },
+   {
+    "i": 4394,
+    "mismatches": [],
+    "seed": 47002,
+    "student_outcomes_compared": 0
+   }
+  ],
+  "states": 6
+ },
+ "jobs": [
+  {
+   "job": "precheck_label_47000",
+   "rc": 0,
+   "seconds": 4.4,
+   "tail": "seektable: SDL_SeekIO() failed: Error seeking in datastream: Invalid argument\nE: rwops/rwops_zstd>rwzstd_reader_init_seektable: SDL_SeekIO() failed: Error seeking in datastream: Invalid argument\nE: rwops/rwops_zstd>rwzstd_open_reader: /root/.cache/taisei/textures/basisu-099976a309cfcc0d67600bc6f2797d8f0394704853110257019e96a5a19790ad-550b6/0_5_BC4_R_0: Error getting frame content size from zstd stream\nE: pixmap/fileformats/internal>px_internal_load: Bad magic header\nE: resource/texture_loader/basisu_cache>texture_loader_basisu_load_cached: cache/textures/basisu-099976a309cfcc0d67600bc6f2797d8f0394704853110257019e96a5a19790ad-550b6/0_5_BC4_R_0: Failed to deserialize cached pixmap\nE: rwops/rwops_zstd>rwzstd_reader_init_seektable: SDL_SeekIO() failed: Error seeking in datastream: Invalid argument\nE: resource>load_resource: Failed to locate sfx 'boom'\nE: resource>load_resource_finish: Failed to load sfx 'boom' from '<path unknown>'\nE: resource>load_resource: Failed to locate sfx 'bomb_reimu_a'\nE: resource>load_resource_finish: Failed to load sfx 'bomb_reimu_a' from '<path unknown>'\nE: resource>load_resource: Failed to locate sfx 'bomb_marisa_b'\nE: resource>load_resource_finish: Failed to load sfx 'bomb_marisa_b' from '<path unknown>'\nstage_comain[1] W: resource>_res_get_prehashed: font 'big' was not preloaded\nstage_comain[1] W: video>video_update_mode_lists: No available fullscreen modes\n{\"student\": 48700, \"seed\": 47000, \"labelled\": 1, \"lookahead_frames\": 2280, \"cap_hit\": false}\n"
+  },
+  {
+   "job": "precheck_label_47002",
+   "rc": 0,
+   "seconds": 11.8,
+   "tail": "'<path unknown>'\nE: resource>load_resource: Failed to locate bgm 'stage1'\nE: resource>load_resource_finish: Failed to load bgm 'stage1' from '<path unknown>'\nE: resource>load_resource: Failed to locate bgm 'stage1boss'\nE: resource>load_resource_finish: Failed to load bgm 'stage1boss' from '<path unknown>'\nW: resource/texture_loader/basisu>texture_loader_basisu_sanitize_levels: stage1/snowlayer: Mip level 7 dimensions are not multiples of 4 (6x8); number of levels reduced 11 -> 7\nW: resource/texture_loader/basisu>texture_loader_basisu_sanitize_levels: stage1/horizon: Mip level 2 dimensions are not multiples of 4 (910x364); number of levels reduced 12 -> 2\nE: resource>load_resource: Failed to locate sfx 'laser1'\nE: resource>load_resource_finish: Failed to load sfx 'laser1' from '<path unknown>'\nE: resource>load_resource: Failed to locate sfx 'boom'\nE: resource>load_resource_finish: Failed to load sfx 'boom' from '<path unknown>'\nE: resource>load_resource: Failed to locate sfx 'bomb_reimu_a'\nE: resource>load_resource_finish: Failed to load sfx 'bomb_reimu_a' from '<path unknown>'\nE: resource>load_resource: Failed to locate sfx 'bomb_marisa_b'\nE: resource>load_resource_finish: Failed to load sfx 'bomb_marisa_b' from '<path unknown>'\nstage_comain[1] W: resource>_res_get_prehashed: font 'big' was not preloaded\nstage_comain[1] W: video>video_update_mode_lists: No available fullscreen modes\n{\"student\": 48700, \"seed\": 47002, \"labelled\": 5, \"lookahead_frames\": 10933, \"cap_hit\": false}\n"
+  },
+  {
+   "job": "pipecheck_48500",
+   "rc": 0,
+   "seconds": 7.6,
+   "tail": "source: Failed to locate sfx 'bomb_reimu_a'\nE: resource>load_resource_finish: Failed to load sfx 'bomb_reimu_a' from '<path unknown>'\nE: resource>load_resource: Failed to locate sfx 'bomb_marisa_b'\nE: resource>load_resource_finish: Failed to load sfx 'bomb_marisa_b' from '<path unknown>'\nstage_comain[1] W: resource>_res_get_prehashed: font 'big' was not preloaded\nstage_comain[1] W: video>video_update_mode_lists: No available fullscreen modes\ntaskmgr:global/3   W: resource/texture_loader/basisu>texture_loader_basisu_sanitize_levels: hud: Mip level 3 dimensions are not multiples of 4 (200x150); number of levels reduced 11 -> 3\ntaskmgr:global/0   W: resource/texture_loader/basisu>texture_loader_basisu_sanitize_levels: stage1/snowlayer: Mip level 7 dimensions are not multiples of 4 (6x8); number of levels reduced 11 -> 7\ntaskmgr:global/1   W: resource/texture_loader/basisu>texture_loader_basisu_sanitize_levels: stage1/horizon: Mip level 2 dimensions are not multiples of 4 (910x364); number of levels reduced 12 -> 2\nW: resource>res_shutdown: model 'hud' still has 1 reference\nE: thread>thread_shutdown: Thread 'taskmgr:global/0' had non-zero refcount of 49\nE: thread>thread_shutdown: Thread 'taskmgr:global/2' had non-zero refcount of 106\nE: thread>thread_shutdown: Thread 'taskmgr:global/3' had non-zero refcount of 33\nE: thread>thread_shutdown: Thread 'taskmgr:global/1' had non-zero refcount of 56\n{\"student\": 48500, \"seed\": 42152, \"decisions\": 5185, \"alive_frames\": 4985, \"deaths\": 3}\n"
+  },
+  {
+   "job": "pipecheck_48600",
+   "rc": 0,
+   "seconds": 10.0,
+   "tail": "source: Failed to locate sfx 'bomb_reimu_a'\nE: resource>load_resource_finish: Failed to load sfx 'bomb_reimu_a' from '<path unknown>'\nE: resource>load_resource: Failed to locate sfx 'bomb_marisa_b'\nE: resource>load_resource_finish: Failed to load sfx 'bomb_marisa_b' from '<path unknown>'\nstage_comain[1] W: resource>_res_get_prehashed: font 'big' was not preloaded\nstage_comain[1] W: video>video_update_mode_lists: No available fullscreen modes\ntaskmgr:global/1   W: resource/texture_loader/basisu>texture_loader_basisu_sanitize_levels: hud: Mip level 3 dimensions are not multiples of 4 (200x150); number of levels reduced 11 -> 3\ntaskmgr:global/3   W: resource/texture_loader/basisu>texture_loader_basisu_sanitize_levels: stage1/snowlayer: Mip level 7 dimensions are not multiples of 4 (6x8); number of levels reduced 11 -> 7\ntaskmgr:global/1   W: resource/texture_loader/basisu>texture_loader_basisu_sanitize_levels: stage1/horizon: Mip level 2 dimensions are not multiples of 4 (910x364); number of levels reduced 12 -> 2\nW: resource>res_shutdown: model 'hud' still has 1 reference\nE: thread>thread_shutdown: Thread 'taskmgr:global/1' had non-zero refcount of 23\nE: thread>thread_shutdown: Thread 'taskmgr:global/3' had non-zero refcount of 62\nE: thread>thread_shutdown: Thread 'taskmgr:global/2' had non-zero refcount of 42\nE: thread>thread_shutdown: Thread 'taskmgr:global/0' had non-zero refcount of 117\n{\"student\": 48600, \"seed\": 42152, \"decisions\": 7108, \"alive_frames\": 6908, \"deaths\": 3}\n"
+  },
+  {
+   "job": "pipecheck_48700",
+   "rc": 0,
+   "seconds": 9.0,
+   "tail": "source: Failed to locate sfx 'bomb_reimu_a'\nE: resource>load_resource_finish: Failed to load sfx 'bomb_reimu_a' from '<path unknown>'\nE: resource>load_resource: Failed to locate sfx 'bomb_marisa_b'\nE: resource>load_resource_finish: Failed to load sfx 'bomb_marisa_b' from '<path unknown>'\nstage_comain[1] W: resource>_res_get_prehashed: font 'big' was not preloaded\nstage_comain[1] W: video>video_update_mode_lists: No available fullscreen modes\ntaskmgr:global/3   W: resource/texture_loader/basisu>texture_loader_basisu_sanitize_levels: hud: Mip level 3 dimensions are not multiples of 4 (200x150); number of levels reduced 11 -> 3\ntaskmgr:global/3   W: resource/texture_loader/basisu>texture_loader_basisu_sanitize_levels: stage1/snowlayer: Mip level 7 dimensions are not multiples of 4 (6x8); number of levels reduced 11 -> 7\ntaskmgr:global/1   W: resource/texture_loader/basisu>texture_loader_basisu_sanitize_levels: stage1/horizon: Mip level 2 dimensions are not multiples of 4 (910x364); number of levels reduced 12 -> 2\nW: resource>res_shutdown: model 'hud' still has 1 reference\nE: thread>thread_shutdown: Thread 'taskmgr:global/2' had non-zero refcount of 70\nE: thread>thread_shutdown: Thread 'taskmgr:global/1' had non-zero refcount of 53\nE: thread>thread_shutdown: Thread 'taskmgr:global/3' had non-zero refcount of 27\nE: thread>thread_shutdown: Thread 'taskmgr:global/0' had non-zero refcount of 116\n{\"student\": 48700, \"seed\": 42152, \"decisions\": 6476, \"alive_frames\": 6276, \"deaths\": 3}\n"
+  }
+ ],
+ "pass": true,
+ "pipecheck": {
+  "pass": true,
+  "rows": [
+   {
+    "alive_frames": 4985,
+    "committed_alive_frames": 4985,
+    "committed_decisions": 5185,
+    "decisions": 5185,
+    "flagged_vulnerable_stays": 171,
+    "gate_unjustified_count": 171,
+    "moves_identical": true,
+    "pass": true,
+    "student": 48500
+   },
+   {
+    "alive_frames": 6908,
+    "committed_alive_frames": 6908,
+    "committed_decisions": 7108,
+    "decisions": 7108,
+    "flagged_vulnerable_stays": 306,
+    "gate_unjustified_count": 306,
+    "moves_identical": true,
+    "pass": true,
+    "student": 48600
+   },
+   {
+    "alive_frames": 6276,
+    "committed_alive_frames": 6276,
+    "committed_decisions": 6476,
+    "decisions": 6476,
+    "flagged_vulnerable_stays": 266,
+    "gate_unjustified_count": 266,
+    "moves_identical": true,
+    "pass": true,
+    "student": 48700
+   }
+  ]
+ },
+ "threads": [
+  [
+   1,
+   1
+  ],
+  [
+   1,
+   1
+  ]
+ ]
+}

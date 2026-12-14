@@ -1,0 +1,217 @@
+{
+ "budget": {
+  "failed": [],
+  "lookahead": 343819,
+  "replay": 112075,
+  "rollouts": 147569,
+  "total": 603463,
+  "wall_s": 0.7
+ },
+ "checkpoint": "CP1",
+ "cp1": {
+  "false_alarm_ratio": 0.8504065040650407,
+  "false_alarms_pass": true,
+  "miss_ratio": 0.833981841763943,
+  "misses_pass": false,
+  "pass": false,
+  "report": {
+   "first_hit_frame_error_on_true_hits": {
+    "v11": {
+     "mean_abs_frame_error": 6.97666159309995,
+     "n": 1971
+    },
+    "v12": {
+     "mean_abs_frame_error": 8.58582995951417,
+     "n": 2470
+    },
+    "v13": {
+     "mean_abs_frame_error": 4.9237732253454025,
+     "n": 2099
+    }
+   },
+   "pairs": 7200,
+   "true_hits": 2742,
+   "v12_report_only": {
+    "false_alarms": 2127,
+    "misses": 272,
+    "tn": 2331,
+    "tp": 2470
+   }
+  },
+  "unambiguous_pass": false,
+  "v11": {
+   "false_alarms": 615,
+   "misses": 771,
+   "tn": 3843,
+   "tp": 1971
+  },
+  "v13": {
+   "false_alarms": 523,
+   "misses": 643,
+   "tn": 3935,
+   "tp": 2099
+  }
+ },
+ "decisions_cp1": 603463,
+ "episodes": {
+  "114000": {
+   "alive_frames": 9040,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 9240
+  },
+  "114001": {
+   "alive_frames": 9506,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 9706
+  },
+  "114002": {
+   "alive_frames": 5303,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 5503
+  },
+  "114003": {
+   "alive_frames": 9039,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 9239
+  },
+  "114004": {
+   "alive_frames": 9177,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 9377
+  },
+  "114005": {
+   "alive_frames": 9045,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 9245
+  },
+  "114006": {
+   "alive_frames": 5441,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 5641
+  },
+  "114007": {
+   "alive_frames": 9471,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 9671
+  },
+  "114008": {
+   "alive_frames": 3873,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 4073
+  },
+  "114009": {
+   "alive_frames": 3893,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 4093
+  },
+  "114010": {
+   "alive_frames": 9039,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 9239
+  },
+  "114011": {
+   "alive_frames": 5118,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 5318
+  },
+  "114012": {
+   "alive_frames": 3363,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 3563
+  },
+  "114013": {
+   "alive_frames": 8799,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 8999
+  },
+  "114014": {
+   "alive_frames": 9037,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 9237
+  },
+  "114015": {
+   "alive_frames": 2523,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 2723
+  },
+  "114016": {
+   "alive_frames": 9040,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 9240
+  },
+  "114017": {
+   "alive_frames": 9053,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 9253
+  },
+  "114018": {
+   "alive_frames": 4861,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 5061
+  },
+  "114019": {
+   "alive_frames": 8948,
+   "bombs": 0,
+   "deaths": 3,
+   "frames": 9148
+  }
+ },
+ "m77_driver_cp1_v12_vs_v11_report_only": {
+  "false_alarm_ratio": 3.4585365853658536,
+  "false_alarms_pass": false,
+  "miss_ratio": 0.3527885862516213,
+  "misses_pass": true,
+  "pass": false,
+  "report": {
+   "disagreeing_pairs_v11_v12": 2297,
+   "first_hit_frame_error_on_true_hits": {
+    "v11": {
+     "mean_abs_frame_error": 6.97666159309995,
+     "n": 1971
+    },
+    "v12": {
+     "mean_abs_frame_error": 8.58582995951417,
+     "n": 2470
+    }
+   },
+   "pairs": 7200,
+   "states_with_moving_segments": 400,
+   "true_hits": 2742
+  },
+  "unambiguous_pass": false,
+  "v11": {
+   "false_alarms": 615,
+   "misses": 771,
+   "tn": 3843,
+   "tp": 1971
+  },
+  "v12": {
+   "false_alarms": 2127,
+   "misses": 272,
+   "tn": 2331,
+   "tp": 2470
+  }
+ },
+ "post_prereg_fix": "reporting only: the first cp1 call crashed after all rollouts / labels were written (selection.json rule text: the rebinding lambda has no docstring); fixed and re-run -- the M77 driver skipped every existing rollout / label file (idempotent), so no decision was re-simulated",
+ "preregistration": "T-20261128-241",
+ "task": "M79"
+}

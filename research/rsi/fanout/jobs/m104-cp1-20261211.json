@@ -1,0 +1,5 @@
+{"job_id": "m104-cp1-20261211", "entry": "research/rsi/m104_s56_easy_bomb.py", "timeout_minutes": 240, "label_procs": 1,
+ "note": "M104 CP1 (preregistration T-20261128-333): per lineage BOMB (S30F + fixed M98 Bomb rule, tti_shield_bomb.py pinned) on Stage 5 val 125700-125707 and Stage 6 val 125800-125807, then NONE (policy alone, report) on the same seeds; M75 index-107, Easy, 20k cap, deterministic; per-job hard stop 650,000; CPU recorded",
+ "matrix": [{"name": "cp1-48500", "args": ["m104-cp1", "--parent", "48500"]},
+            {"name": "cp1-48600", "args": ["m104-cp1", "--parent", "48600"]},
+            {"name": "cp1-48700", "args": ["m104-cp1", "--parent", "48700"]}]}

@@ -1,0 +1,763 @@
+{
+ "arms_index_ranges": {
+  "ABL_ALL": [
+   546,
+   612
+  ],
+  "ABL_ITEM": [
+   570,
+   610
+  ],
+  "ABL_TTI": [
+   552,
+   570
+  ],
+  "ABL_WALL": [
+   546,
+   550
+  ]
+ },
+ "config": {
+  "b_n": 1024,
+  "b_seed": 5252,
+  "deterministic": true,
+  "eval_seeds": [
+   42152,
+   42153,
+   42154,
+   42155,
+   42156,
+   42157,
+   42158,
+   42159
+  ],
+  "mask": true,
+  "max_episode": 10000,
+  "mean_seeds": [
+   47960,
+   47961,
+   47962,
+   47963
+  ],
+  "skills": "NONE"
+ },
+ "criteria": {
+  "FALSIFIED": "f_ALL >= 0.8 on >= 2/3",
+  "SUPPORTED": "f_ALL <= 0.5 on >= 2/3"
+ },
+ "decisions": {
+  "eval": 781415,
+  "means": 120000,
+  "qa14_replay": 100225,
+  "total": 1001640
+ },
+ "f_ALL": {
+  "48500": -0.1249552737248042,
+  "48600": 0.08088985421397309,
+  "48700": -0.026050839009802294
+ },
+ "f_report_only": {
+  "48500": {
+   "ABL_ITEM": 0.9807975191826025,
+   "ABL_TTI": -0.34389536039438634,
+   "ABL_WALL": 1.0112908996938734
+  },
+  "48600": {
+   "ABL_ITEM": 0.9929904235363807,
+   "ABL_TTI": 0.3431401586204627,
+   "ABL_WALL": 0.9819330634810939
+  },
+  "48700": {
+   "ABL_ITEM": 0.8339591294234923,
+   "ABL_TTI": -0.27715567369995014,
+   "ABL_WALL": 0.9856786841668052
+  }
+ },
+ "part_a": {
+  "48500": {
+   "arms": {
+    "ABL_ALL": {
+     "alive_per_seed": [
+      9858,
+      6122,
+      6033,
+      2158,
+      7966,
+      6117,
+      6109,
+      6844
+     ],
+     "bombs": 0,
+     "deaths": 23,
+     "f": -0.1249552737248042,
+     "mask_intervention_rate": 0.000682477392936359,
+     "mean_alive": 6400.875,
+     "substitutions_equal_calls": true,
+     "won": 0
+    },
+    "ABL_ITEM": {
+     "alive_per_seed": [
+      9858,
+      9929,
+      9446,
+      10000,
+      9858,
+      10000,
+      9929,
+      10000
+     ],
+     "bombs": 0,
+     "deaths": 9,
+     "f": 0.9807975191826025,
+     "mask_intervention_rate": 0.0017201114933581097,
+     "mean_alive": 9877.5,
+     "substitutions_equal_calls": true,
+     "won": 0
+    },
+    "ABL_TTI": {
+     "alive_per_seed": [
+      3468,
+      4508,
+      6701,
+      6657,
+      6782,
+      4944,
+      6852,
+      5788
+     ],
+     "bombs": 0,
+     "deaths": 24,
+     "f": -0.34389536039438634,
+     "mask_intervention_rate": 2.114164904862579e-05,
+     "mean_alive": 5712.5,
+     "substitutions_equal_calls": true,
+     "won": 0
+    },
+    "ABL_WALL": {
+     "alive_per_seed": [
+      9929,
+      10000,
+      10000,
+      10000,
+      10000,
+      10000,
+      9929,
+      9929
+     ],
+     "bombs": 0,
+     "deaths": 3,
+     "f": 1.0112908996938734,
+     "mask_intervention_rate": 0.0033125,
+     "mean_alive": 9973.375,
+     "substitutions_equal_calls": true,
+     "won": 0
+    }
+   },
+   "means_alive_frames": [
+    10000,
+    9929,
+    10000,
+    9858
+   ],
+   "means_vulnerable_decisions": 39337,
+   "reference": {
+    "e22b_8": 6793.75,
+    "e22b_per_seed": [
+     5782,
+     7754,
+     3826,
+     7764,
+     6433,
+     6242,
+     9858,
+     6691
+    ],
+    "full_e23_8": 9937.875,
+    "full_per_seed": [
+     9858,
+     9929,
+     9929,
+     9858,
+     10000,
+     9929,
+     10000,
+     10000
+    ],
+    "g": 3144.125
+   }
+  },
+  "48600": {
+   "arms": {
+    "ABL_ALL": {
+     "alive_per_seed": [
+      5917,
+      3441,
+      8251,
+      5526,
+      7629,
+      7625,
+      6724,
+      6461
+     ],
+     "bombs": 0,
+     "deaths": 24,
+     "f": 0.08088985421397309,
+     "mask_intervention_rate": 9.403091736562982e-05,
+     "mean_alive": 6446.75,
+     "substitutions_equal_calls": true,
+     "won": 0
+    },
+    "ABL_ITEM": {
+     "alive_per_seed": [
+      9929,
+      9929,
+      9858,
+      9929,
+      9929,
+      9858,
+      9929,
+      9929
+     ],
+     "bombs": 0,
+     "deaths": 10,
+     "f": 0.9929904235363807,
+     "mask_intervention_rate": 0.0018625,
+     "mean_alive": 9911.25,
+     "substitutions_equal_calls": true,
+     "won": 0
+    },
+    "ABL_TTI": {
+     "alive_per_seed": [
+      6185,
+      7986,
+      9454,
+      7929,
+      7662,
+      6586,
+      6034,
+      7707
+     ],
+     "bombs": 0,
+     "deaths": 24,
+     "f": 0.3431401586204627,
+     "mask_intervention_rate": 0.0010957918322620742,
+     "mean_alive": 7442.875,
+     "substitutions_equal_calls": true,
+     "won": 0
+    },
+    "ABL_WALL": {
+     "alive_per_seed": [
+      9929,
+      9929,
+      10000,
+      9929,
+      10000,
+      9858,
+      9858,
+      9451
+     ],
+     "bombs": 0,
+     "deaths": 10,
+     "f": 0.9819330634810939,
+     "mask_intervention_rate": 0.0029629257636438963,
+     "mean_alive": 9869.25,
+     "substitutions_equal_calls": true,
+     "won": 0
+    }
+   },
+   "means_alive_frames": [
+    10000,
+    9894,
+    9929,
+    9858
+   ],
+   "means_vulnerable_decisions": 39082,
+   "reference": {
+    "e22b_8": 6139.5,
+    "e22b_per_seed": [
+     5781,
+     6204,
+     3481,
+     4756,
+     7966,
+     8365,
+     7657,
+     4906
+    ],
+    "full_e23_8": 9937.875,
+    "full_per_seed": [
+     10000,
+     9858,
+     9929,
+     10000,
+     10000,
+     9929,
+     9858,
+     9929
+    ],
+    "g": 3798.375
+   }
+  },
+  "48700": {
+   "arms": {
+    "ABL_ALL": {
+     "alive_per_seed": [
+      7640,
+      6263,
+      4953,
+      4919,
+      6637,
+      6569,
+      6628,
+      4955
+     ],
+     "bombs": 0,
+     "deaths": 24,
+     "f": -0.026050839009802294,
+     "mask_intervention_rate": 0.002810780639502432,
+     "mean_alive": 6070.5,
+     "substitutions_equal_calls": true,
+     "won": 0
+    },
+    "ABL_ITEM": {
+     "alive_per_seed": [
+      9929,
+      9858,
+      9858,
+      8302,
+      6641,
+      9858,
+      10000,
+      10000
+     ],
+     "bombs": 0,
+     "deaths": 13,
+     "f": 0.8339591294234923,
+     "mask_intervention_rate": 0.0009954474868269117,
+     "mean_alive": 9305.75,
+     "substitutions_equal_calls": true,
+     "won": 0
+    },
+    "ABL_TTI": {
+     "alive_per_seed": [
+      1599,
+      4918,
+      2280,
+      6231,
+      7677,
+      6273,
+      4910,
+      7119
+     ],
+     "bombs": 0,
+     "deaths": 24,
+     "f": -0.27715567369995014,
+     "mask_intervention_rate": 0.0021592696035862653,
+     "mean_alive": 5125.875,
+     "substitutions_equal_calls": true,
+     "won": 0
+    },
+    "ABL_WALL": {
+     "alive_per_seed": [
+      9858,
+      10000,
+      9929,
+      10000,
+      10000,
+      9858,
+      9929,
+      9438
+     ],
+     "bombs": 0,
+     "deaths": 9,
+     "f": 0.9856786841668052,
+     "mask_intervention_rate": 0.0037419322434013914,
+     "mean_alive": 9876.5,
+     "substitutions_equal_calls": true,
+     "won": 0
+    }
+   },
+   "means_alive_frames": [
+    10000,
+    9929,
+    9929,
+    9929
+   ],
+   "means_vulnerable_decisions": 39337,
+   "reference": {
+    "e22b_8": 6168.5,
+    "e22b_per_seed": [
+     4306,
+     6561,
+     6092,
+     4905,
+     5225,
+     7477,
+     5559,
+     9223
+    ],
+    "full_e23_8": 9930.375,
+    "full_per_seed": [
+     9869,
+     10000,
+     9858,
+     10000,
+     10000,
+     9858,
+     9858,
+     10000
+    ],
+    "g": 3761.875
+   }
+  }
+ },
+ "part_b_qa14": {
+  "label": "Adam-preconditioned aux step (QA-14)",
+  "per_candidate": {
+   "E17_AUX_TEACHER": {
+    "48500": {
+     "adam_preconditioned_aux_step_qa14": 0.07746933706042936,
+     "adam_steps": [
+      6276.0
+     ],
+     "aux_ce": 1.0044305324554443,
+     "batch": 1024,
+     "beta2": 0.999,
+     "candidate_dir": "research/rsi/evidence/e17_ppo_aux_oracle_20261130/aux_teacher_48500",
+     "episode": 47015,
+     "eps": 1e-08,
+     "family": "E17_AUX_TEACHER",
+     "input_dim": 546,
+     "lr": 0.0001,
+     "model_sha256": "d72ca9de8266192d4275c1ffd7a5c2c915f1c1d6f0be2392a463b7219ad11248",
+     "params_without_state": 0,
+     "parent": 48500,
+     "raw_aux_grad_norm": 1.8818452523108442,
+     "replayed_decisions": 6806,
+     "valid_labels": 1024
+    },
+    "48600": {
+     "adam_preconditioned_aux_step_qa14": 0.10338979323592548,
+     "adam_steps": [
+      6272.0
+     ],
+     "aux_ce": 1.5541387796401978,
+     "batch": 1024,
+     "beta2": 0.999,
+     "candidate_dir": "research/rsi/evidence/e17_ppo_aux_oracle_20261130/aux_teacher_48600",
+     "episode": 47015,
+     "eps": 1e-08,
+     "family": "E17_AUX_TEACHER",
+     "input_dim": 546,
+     "lr": 0.0001,
+     "model_sha256": "e77cfddb1065d0ddfbefda1a1d7e26e852cb58b8daf1d13aa72add4fe8dcec8f",
+     "params_without_state": 0,
+     "parent": 48600,
+     "raw_aux_grad_norm": 2.040987402351604,
+     "replayed_decisions": 9991,
+     "valid_labels": 1024
+    },
+    "48700": {
+     "adam_preconditioned_aux_step_qa14": 0.06093898656529692,
+     "adam_steps": [
+      6272.0
+     ],
+     "aux_ce": 0.8769333958625793,
+     "batch": 1024,
+     "beta2": 0.999,
+     "candidate_dir": "research/rsi/evidence/e17_ppo_aux_oracle_20261130/aux_teacher_48700",
+     "episode": 47007,
+     "eps": 1e-08,
+     "family": "E17_AUX_TEACHER",
+     "input_dim": 546,
+     "lr": 0.0001,
+     "model_sha256": "ba66eba0a85f5240db4181a2f1f0f13355cf6739419b5b32a13ee28ec9694e40",
+     "params_without_state": 0,
+     "parent": 48700,
+     "raw_aux_grad_norm": 1.2604353163541628,
+     "replayed_decisions": 7665,
+     "valid_labels": 1024
+    }
+   },
+   "E19_AUX_ONLY": {
+    "48500": {
+     "adam_preconditioned_aux_step_qa14": 0.0768024814510158,
+     "adam_steps": [
+      6276.0
+     ],
+     "aux_ce": 1.1929261684417725,
+     "batch": 1024,
+     "beta2": 0.999,
+     "candidate_dir": "research/rsi/evidence/e19_aux_only_20261130/aux_only_48500",
+     "episode": 47014,
+     "eps": 1e-08,
+     "family": "E19_AUX_ONLY",
+     "input_dim": 546,
+     "lr": 0.0001,
+     "model_sha256": "b360e4f9f68fbcd4a56f6d92695e04dc26ce933f51994227121e7febf80c2f01",
+     "params_without_state": 0,
+     "parent": 48500,
+     "raw_aux_grad_norm": 1.9414932021726985,
+     "replayed_decisions": 9319,
+     "valid_labels": 1024
+    },
+    "48600": {
+     "adam_preconditioned_aux_step_qa14": 0.07306426751187449,
+     "adam_steps": [
+      6272.0
+     ],
+     "aux_ce": 0.8100782632827759,
+     "batch": 1024,
+     "beta2": 0.999,
+     "candidate_dir": "research/rsi/evidence/e19_aux_only_20261130/aux_only_48600",
+     "episode": 47015,
+     "eps": 1e-08,
+     "family": "E19_AUX_ONLY",
+     "input_dim": 546,
+     "lr": 0.0001,
+     "model_sha256": "1e3b839422a5a25723238a0b26ad8e7abf4d7b5e677b6518035685ff569ca00f",
+     "params_without_state": 0,
+     "parent": 48600,
+     "raw_aux_grad_norm": 1.9877521846340656,
+     "replayed_decisions": 5131,
+     "valid_labels": 1020
+    },
+    "48700": {
+     "adam_preconditioned_aux_step_qa14": 0.09052998168461675,
+     "adam_steps": [
+      6272.0
+     ],
+     "aux_ce": 0.8552467823028564,
+     "batch": 1024,
+     "beta2": 0.999,
+     "candidate_dir": "research/rsi/evidence/e19_aux_only_20261130/aux_only_48700",
+     "episode": 47008,
+     "eps": 1e-08,
+     "family": "E19_AUX_ONLY",
+     "input_dim": 546,
+     "lr": 0.0001,
+     "model_sha256": "7e9b29413753c629b83e37a5434aa7f20d2950e6b5f7c43d1fcabb781a141525",
+     "params_without_state": 0,
+     "parent": 48700,
+     "raw_aux_grad_norm": 1.727681285877492,
+     "replayed_decisions": 2563,
+     "valid_labels": 1024
+    }
+   },
+   "E20_REGRET": {
+    "48500": {
+     "adam_preconditioned_aux_step_qa14": 0.06577423963927742,
+     "adam_steps": [
+      6276.0
+     ],
+     "aux_ce": 0.8201993703842163,
+     "batch": 1024,
+     "beta2": 0.999,
+     "candidate_dir": "research/rsi/evidence/e20_regret_aux_20261130/regret_aux_48500",
+     "episode": 47015,
+     "eps": 1e-08,
+     "family": "E20_REGRET",
+     "input_dim": 546,
+     "lr": 0.0001,
+     "model_sha256": "9c3d9e75a6146a02b5c0dcf5b6062ff2d070af2a26b7317ecc9787386df95adf",
+     "params_without_state": 0,
+     "parent": 48500,
+     "raw_aux_grad_norm": 1.7368891719210395,
+     "replayed_decisions": 4970,
+     "valid_labels": 1024
+    },
+    "48600": {
+     "adam_preconditioned_aux_step_qa14": 0.07146540012922482,
+     "adam_steps": [
+      6272.0
+     ],
+     "aux_ce": 1.016830325126648,
+     "batch": 1024,
+     "beta2": 0.999,
+     "candidate_dir": "research/rsi/evidence/e20_regret_aux_20261130/regret_aux_48600",
+     "episode": 47013,
+     "eps": 1e-08,
+     "family": "E20_REGRET",
+     "input_dim": 546,
+     "lr": 0.0001,
+     "model_sha256": "784c803f1fe5895579273793e5664e5608f1ccd06f458f55872ddbfa189e766b",
+     "params_without_state": 0,
+     "parent": 48600,
+     "raw_aux_grad_norm": 2.047770775553354,
+     "replayed_decisions": 6692,
+     "valid_labels": 1024
+    },
+    "48700": {
+     "adam_preconditioned_aux_step_qa14": 0.06972792841711378,
+     "adam_steps": [
+      6272.0
+     ],
+     "aux_ce": 0.9892767071723938,
+     "batch": 1024,
+     "beta2": 0.999,
+     "candidate_dir": "research/rsi/evidence/e20_regret_aux_20261130/regret_aux_48700",
+     "episode": 47008,
+     "eps": 1e-08,
+     "family": "E20_REGRET",
+     "input_dim": 546,
+     "lr": 0.0001,
+     "model_sha256": "75017bf21cf519ed347bbd8f3fe1fe1b50f5970db79a499d3aeaf9370540ba1e",
+     "params_without_state": 0,
+     "parent": 48700,
+     "raw_aux_grad_norm": 1.486557867975135,
+     "replayed_decisions": 7108,
+     "valid_labels": 1024
+    }
+   },
+   "E22B": {
+    "48500": {
+     "adam_preconditioned_aux_step_qa14": 0.07328566160154648,
+     "adam_steps": [
+      6276.0
+     ],
+     "aux_ce": 0.9771818518638611,
+     "batch": 1024,
+     "beta2": 0.999,
+     "candidate_dir": "research/rsi/evidence/e22b_v3m3_aux_20261130/v3m3_aux_48500",
+     "episode": 47015,
+     "eps": 1e-08,
+     "family": "E22B",
+     "input_dim": 546,
+     "lr": 0.0001,
+     "model_sha256": "074cf82014b194bcaa2d1c5ee60e86774a6c8a8fec7baeb7c4ee54b2e97802c7",
+     "params_without_state": 0,
+     "parent": 48500,
+     "raw_aux_grad_norm": 1.1524577454681746,
+     "replayed_decisions": 8173,
+     "valid_labels": 1024
+    },
+    "48600": {
+     "adam_preconditioned_aux_step_qa14": 0.15330693582292507,
+     "adam_steps": [
+      6272.0
+     ],
+     "aux_ce": 0.8247684836387634,
+     "batch": 1024,
+     "beta2": 0.999,
+     "candidate_dir": "research/rsi/evidence/e22b_v3m3_aux_20261130/v3m3_aux_48600",
+     "episode": 47016,
+     "eps": 1e-08,
+     "family": "E22B",
+     "input_dim": 546,
+     "lr": 0.0001,
+     "model_sha256": "f6a98213cf7d858d64e851776433c77297b99b98720af0196fb1de8b1e15b6c1",
+     "params_without_state": 0,
+     "parent": 48600,
+     "raw_aux_grad_norm": 3.7273018660524904,
+     "replayed_decisions": 3690,
+     "valid_labels": 1024
+    },
+    "48700": {
+     "adam_preconditioned_aux_step_qa14": 0.08936798536155334,
+     "adam_steps": [
+      6272.0
+     ],
+     "aux_ce": 0.7329001426696777,
+     "batch": 1024,
+     "beta2": 0.999,
+     "candidate_dir": "research/rsi/evidence/e22b_v3m3_aux_20261130/v3m3_aux_48700",
+     "episode": 47008,
+     "eps": 1e-08,
+     "family": "E22B",
+     "input_dim": 546,
+     "lr": 0.0001,
+     "model_sha256": "9fea490486fd6c689962490c02f82b65299a3e9c451405be3d2dda8b693d6be4",
+     "params_without_state": 0,
+     "parent": 48700,
+     "raw_aux_grad_norm": 2.302983975083107,
+     "replayed_decisions": 1804,
+     "valid_labels": 1024
+    }
+   },
+   "E23": {
+    "48500": {
+     "adam_preconditioned_aux_step_qa14": 0.0907963004185149,
+     "adam_steps": [
+      6276.0
+     ],
+     "aux_ce": 1.355245590209961,
+     "batch": 1024,
+     "beta2": 0.999,
+     "candidate_dir": "research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48500",
+     "episode": 47013,
+     "eps": 1e-08,
+     "family": "E23",
+     "input_dim": 612,
+     "lr": 0.0001,
+     "model_sha256": "1731414680b954ae19307774c8822613a737c0ad62ce89f24a0cf75d4becf871",
+     "params_without_state": 0,
+     "parent": 48500,
+     "raw_aux_grad_norm": 1.8934419814912904,
+     "replayed_decisions": 9991,
+     "valid_labels": 1024
+    },
+    "48600": {
+     "adam_preconditioned_aux_step_qa14": 0.07937345059090202,
+     "adam_steps": [
+      6272.0
+     ],
+     "aux_ce": 1.1533511877059937,
+     "batch": 1024,
+     "beta2": 0.999,
+     "candidate_dir": "research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48600",
+     "episode": 47012,
+     "eps": 1e-08,
+     "family": "E23",
+     "input_dim": 612,
+     "lr": 0.0001,
+     "model_sha256": "cb88182d5faed365f49ca226e7c3ca3e4bb865067fc460caf414d90b0a5b350b",
+     "params_without_state": 0,
+     "parent": 48600,
+     "raw_aux_grad_norm": 1.461683654696675,
+     "replayed_decisions": 9991,
+     "valid_labels": 1024
+    },
+    "48700": {
+     "adam_preconditioned_aux_step_qa14": 0.08434727123535572,
+     "adam_steps": [
+      6272.0
+     ],
+     "aux_ce": 0.841551661491394,
+     "batch": 1024,
+     "beta2": 0.999,
+     "candidate_dir": "research/rsi/evidence/e23_tskill3_aux_20261201/e23_t3_48700",
+     "episode": 47006,
+     "eps": 1e-08,
+     "family": "E23",
+     "input_dim": 612,
+     "lr": 0.0001,
+     "model_sha256": "e70ffe176a1d0b73f5ecbdb601f9592b771fdb1a8cf1509f322511693fd68265",
+     "params_without_state": 0,
+     "parent": 48700,
+     "raw_aux_grad_norm": 1.8967585012648875,
+     "replayed_decisions": 6331,
+     "valid_labels": 1024
+    }
+   }
+  },
+  "ratios": {
+   "48500": {
+    "AUX_ONLY_over_AUX_TEACHER": 0.9913920057313337,
+    "E20_over_AUX_TEACHER": 0.849035788030182
+   },
+   "48600": {
+    "AUX_ONLY_over_AUX_TEACHER": 0.7066874323382089,
+    "E20_over_AUX_TEACHER": 0.6912229717506806
+   },
+   "48700": {
+    "AUX_ONLY_over_AUX_TEACHER": 1.485583971561665,
+    "E20_over_AUX_TEACHER": 1.1442252709995333
+   }
+  }
+ },
+ "run_status": "completed",
+ "sealed_final_seeds_used": 0,
+ "task": "M52",
+ "verdict": "SUPPORTED",
+ "within_hard_stop": true
+}

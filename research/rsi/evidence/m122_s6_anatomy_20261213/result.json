@@ -1,0 +1,726 @@
+{
+ "budget": {
+  "budget": 1500000,
+  "hard_stop": 2000000,
+  "within": true
+ },
+ "cost": {
+  "primary": {
+   "fork_frames": 228905,
+   "replay": 466024
+  },
+  "report": {
+   "fork_frames": 101145,
+   "replay": 496219
+  },
+  "smoke": {
+   "fidelity": 4988,
+   "jobs": 7923
+  },
+  "total_decisions": 1305204
+ },
+ "declaration_sha256": "34de827258a754493efaac1cf8538d42d91b555df2db53765e1bea913d0e35e8",
+ "reading": {
+  "n": 75,
+  "reading": "perception still blind",
+  "shares": {
+   "B": 0.16,
+   "E-pass": 0.0267,
+   "E-sel": 0.24,
+   "N": 0.0133,
+   "T": 0.0,
+   "U": 0.56
+  },
+  "triggered": [
+   "perception still blind"
+  ]
+ },
+ "samples": {
+  "primary": {
+   "boss_phase": {
+    "0": {
+     "classes": {
+      "U": 3
+     },
+     "n": 3,
+     "noclear": 0
+    },
+    "1": {
+     "classes": {
+      "E-pass": 1
+     },
+     "n": 1,
+     "noclear": 0
+    },
+    "11": {
+     "classes": {
+      "U": 1
+     },
+     "n": 1,
+     "noclear": 0
+    },
+    "16": {
+     "classes": {
+      "E-sel": 1,
+      "U": 1
+     },
+     "n": 2,
+     "noclear": 0
+    },
+    "2": {
+     "classes": {
+      "U": 1
+     },
+     "n": 1,
+     "noclear": 0
+    },
+    "4": {
+     "classes": {
+      "U": 8
+     },
+     "n": 8,
+     "noclear": 0
+    },
+    "6": {
+     "classes": {
+      "E-sel": 2,
+      "U": 1
+     },
+     "n": 3,
+     "noclear": 0
+    },
+    "7": {
+     "classes": {
+      "E-sel": 1
+     },
+     "n": 1,
+     "noclear": 0
+    },
+    "8": {
+     "classes": {
+      "B": 3,
+      "E-sel": 3,
+      "U": 5
+     },
+     "n": 11,
+     "noclear": 0
+    },
+    "9": {
+     "classes": {
+      "B": 1,
+      "E-pass": 1,
+      "E-sel": 8,
+      "N": 1,
+      "U": 7
+     },
+     "n": 18,
+     "noclear": 11
+    },
+    "no_boss": {
+     "classes": {
+      "B": 8,
+      "E-sel": 3,
+      "U": 15
+     },
+     "n": 26,
+     "noclear": 0
+    }
+   },
+   "by_lineage": {
+    "48500": {
+     "classes": {
+      "B": 3,
+      "E-pass": 1,
+      "E-sel": 4,
+      "U": 18
+     },
+     "n": 26
+    },
+    "48600": {
+     "classes": {
+      "B": 1,
+      "E-pass": 1,
+      "E-sel": 9,
+      "U": 13
+     },
+     "n": 24
+    },
+    "48700": {
+     "classes": {
+      "B": 8,
+      "E-sel": 5,
+      "N": 1,
+      "U": 11
+     },
+     "n": 25
+    }
+   },
+   "class_shares_wilson": {
+    "B": {
+     "n": 75,
+     "p": 0.16,
+     "wilson95": [
+      0.094,
+      0.2592
+     ],
+     "x": 12
+    },
+    "E-pass": {
+     "n": 75,
+     "p": 0.0267,
+     "wilson95": [
+      0.0073,
+      0.0921
+     ],
+     "x": 2
+    },
+    "E-sel": {
+     "n": 75,
+     "p": 0.24,
+     "wilson95": [
+      0.1575,
+      0.3478
+     ],
+     "x": 18
+    },
+    "N": {
+     "n": 75,
+     "p": 0.0133,
+     "wilson95": [
+      0.0024,
+      0.0717
+     ],
+     "x": 1
+    },
+    "T": {
+     "n": 75,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.0487
+     ],
+     "x": 0
+    },
+    "U": {
+     "n": 75,
+     "p": 0.56,
+     "wilson95": [
+      0.4475,
+      0.6667
+     ],
+     "x": 42
+    }
+   },
+   "classes": {
+    "B": 12,
+    "E-pass": 2,
+    "E-sel": 18,
+    "N": 1,
+    "T": 0,
+    "U": 42
+   },
+   "classes_u_first": {
+    "B": 12,
+    "E-pass": 2,
+    "E-sel": 18,
+    "N": 0,
+    "T": 0,
+    "U": 43
+   },
+   "classified": 75,
+   "entity_type": {
+    "enemy": 8,
+    "laser": 30,
+    "projectile/linear": 21,
+    "projectile/nonlinear": 12,
+    "unidentified": 4
+   },
+   "episodes_skipped": [],
+   "exact_predicts_death_j0": {
+    "n": 75,
+    "p": 0.12,
+    "wilson95": [
+     0.0644,
+     0.2126
+    ],
+    "x": 9
+   },
+   "fallback_j0k": {
+    "n": 75,
+    "p": 0.1867,
+    "wilson95": [
+     0.1146,
+     0.2893
+    ],
+    "x": 14
+   },
+   "fork_predicts_death_j0": {
+    "n": 75,
+    "p": 0.0267,
+    "wilson95": [
+     0.0073,
+     0.0921
+    ],
+    "x": 2
+   },
+   "life_losses": 75,
+   "noclear": {
+    "n": 75,
+    "p": 0.1467,
+    "wilson95": [
+     0.0839,
+     0.2438
+    ],
+    "x": 11
+   },
+   "noclear_by_class": {
+    "B": {
+     "n": 12,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.2425
+     ],
+     "x": 0
+    },
+    "E-pass": {
+     "n": 2,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.6576
+     ],
+     "x": 0
+    },
+    "E-sel": {
+     "n": 18,
+     "p": 0.2222,
+     "wilson95": [
+      0.09,
+      0.4522
+     ],
+     "x": 4
+    },
+    "N": {
+     "n": 1,
+     "p": 1.0,
+     "wilson95": [
+      0.2065,
+      1.0
+     ],
+     "x": 1
+    },
+    "T": {
+     "n": 0,
+     "p": null,
+     "wilson95": null,
+     "x": 0
+    },
+    "U": {
+     "n": 42,
+     "p": 0.1429,
+     "wilson95": [
+      0.0672,
+      0.2784
+     ],
+     "x": 6
+    }
+   },
+   "override_j0k": {
+    "n": 75,
+    "p": 0.72,
+    "wilson95": [
+     0.6096,
+     0.809
+    ],
+    "x": 54
+   },
+   "reading": {
+    "n": 75,
+    "reading": "perception still blind",
+    "shares": {
+     "B": 0.16,
+     "E-pass": 0.0267,
+     "E-sel": 0.24,
+     "N": 0.0133,
+     "T": 0.0,
+     "U": 0.56
+    },
+    "triggered": [
+     "perception still blind"
+    ]
+   },
+   "safe_n_hist": {
+    "1": 5,
+    "10": 3,
+    "11": 3,
+    "12": 3,
+    "13": 13,
+    "14": 5,
+    "15": 2,
+    "16": 5,
+    "17": 3,
+    "18": 7,
+    "2": 3,
+    "3": 4,
+    "4": 1,
+    "5": 6,
+    "6": 2,
+    "7": 4,
+    "8": 3,
+    "9": 2
+   },
+   "t_bomb_report": {
+    "bomb_active_at_j": 0,
+    "n": 0,
+    "stock_at_j_hist": {},
+    "with_committed_bomb_step_j_k": 0
+   },
+   "t_cross_u": {
+    "T&U": 0,
+    "T&seen": 0,
+    "notT&U": 53,
+    "notT&seen": 21
+   },
+   "view_ignoring_t": {
+    "B": 12,
+    "U": 43,
+    "seen_no_override": 2,
+    "seen_override": 18
+   },
+   "witness": {
+    "student": 253,
+    "teacher": 511
+   }
+  },
+  "report": {
+   "boss_phase": {
+    "1": {
+     "classes": {
+      "U": 2
+     },
+     "n": 3,
+     "noclear": 0
+    },
+    "10": {
+     "classes": {},
+     "n": 2,
+     "noclear": 0
+    },
+    "11": {
+     "classes": {},
+     "n": 1,
+     "noclear": 0
+    },
+    "2": {
+     "classes": {
+      "U": 2
+     },
+     "n": 4,
+     "noclear": 0
+    },
+    "3": {
+     "classes": {
+      "U": 2
+     },
+     "n": 2,
+     "noclear": 0
+    },
+    "6": {
+     "classes": {
+      "E-sel": 1
+     },
+     "n": 4,
+     "noclear": 0
+    },
+    "7": {
+     "classes": {
+      "E-sel": 1
+     },
+     "n": 1,
+     "noclear": 0
+    },
+    "8": {
+     "classes": {
+      "B": 4,
+      "E-sel": 1,
+      "U": 4
+     },
+     "n": 16,
+     "noclear": 2
+    },
+    "9": {
+     "classes": {
+      "N": 6,
+      "U": 10
+     },
+     "n": 33,
+     "noclear": 30
+    },
+    "no_boss": {
+     "classes": {
+      "B": 4
+     },
+     "n": 8,
+     "noclear": 0
+    }
+   },
+   "by_lineage": {
+    "48500": {
+     "classes": {
+      "B": 1,
+      "N": 4,
+      "U": 6
+     },
+     "n": 24
+    },
+    "48600": {
+     "classes": {
+      "B": 3,
+      "N": 2,
+      "U": 8
+     },
+     "n": 24
+    },
+    "48700": {
+     "classes": {
+      "B": 4,
+      "E-sel": 3,
+      "U": 6
+     },
+     "n": 26
+    }
+   },
+   "class_shares_wilson": {
+    "B": {
+     "n": 37,
+     "p": 0.2162,
+     "wilson95": [
+      0.1139,
+      0.372
+     ],
+     "x": 8
+    },
+    "E-pass": {
+     "n": 37,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.0941
+     ],
+     "x": 0
+    },
+    "E-sel": {
+     "n": 37,
+     "p": 0.0811,
+     "wilson95": [
+      0.028,
+      0.213
+     ],
+     "x": 3
+    },
+    "N": {
+     "n": 37,
+     "p": 0.1622,
+     "wilson95": [
+      0.0765,
+      0.3114
+     ],
+     "x": 6
+    },
+    "T": {
+     "n": 37,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.0941
+     ],
+     "x": 0
+    },
+    "U": {
+     "n": 37,
+     "p": 0.5405,
+     "wilson95": [
+      0.3838,
+      0.6896
+     ],
+     "x": 20
+    }
+   },
+   "classes": {
+    "B": 8,
+    "E-pass": 0,
+    "E-sel": 3,
+    "N": 6,
+    "T": 0,
+    "U": 20
+   },
+   "classes_u_first": {
+    "B": 8,
+    "E-pass": 0,
+    "E-sel": 3,
+    "N": 0,
+    "T": 0,
+    "U": 26
+   },
+   "classified": 37,
+   "entity_type": {
+    "enemy": 7,
+    "laser": 6,
+    "projectile/linear": 24,
+    "projectile/nonlinear": 30,
+    "unidentified": 7
+   },
+   "episodes_skipped": [],
+   "exact_predicts_death_j0": {
+    "n": 74,
+    "p": 0.1486,
+    "wilson95": [
+     0.0851,
+     0.2469
+    ],
+    "x": 11
+   },
+   "fallback_j0k": {
+    "n": 74,
+    "p": 0.1757,
+    "wilson95": [
+     0.1056,
+     0.2777
+    ],
+    "x": 13
+   },
+   "fork_predicts_death_j0": {
+    "n": 74,
+    "p": 0.0135,
+    "wilson95": [
+     0.0024,
+     0.0727
+    ],
+    "x": 1
+   },
+   "life_losses": 74,
+   "noclear": {
+    "n": 74,
+    "p": 0.4324,
+    "wilson95": [
+     0.3257,
+     0.5459
+    ],
+    "x": 32
+   },
+   "noclear_by_class": {
+    "B": {
+     "n": 8,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.3244
+     ],
+     "x": 0
+    },
+    "E-pass": {
+     "n": 0,
+     "p": null,
+     "wilson95": null,
+     "x": 0
+    },
+    "E-sel": {
+     "n": 3,
+     "p": 0.0,
+     "wilson95": [
+      0.0,
+      0.5615
+     ],
+     "x": 0
+    },
+    "N": {
+     "n": 6,
+     "p": 1.0,
+     "wilson95": [
+      0.6097,
+      1.0
+     ],
+     "x": 6
+    },
+    "T": {
+     "n": 0,
+     "p": null,
+     "wilson95": null,
+     "x": 0
+    },
+    "U": {
+     "n": 20,
+     "p": 0.5,
+     "wilson95": [
+      0.2993,
+      0.7007
+     ],
+     "x": 10
+    }
+   },
+   "override_j0k": {
+    "n": 74,
+    "p": 0.6622,
+    "wilson95": [
+     0.5488,
+     0.7595
+    ],
+    "x": 49
+   },
+   "reading": {
+    "n": 37,
+    "reading": "perception still blind",
+    "shares": {
+     "B": 0.2162,
+     "E-pass": 0.0,
+     "E-sel": 0.0811,
+     "N": 0.1622,
+     "T": 0.0,
+     "U": 0.5405
+    },
+    "triggered": [
+     "perception still blind"
+    ]
+   },
+   "safe_n_hist": {
+    "1": 1,
+    "10": 3,
+    "11": 3,
+    "13": 2,
+    "14": 4,
+    "15": 3,
+    "16": 3,
+    "17": 1,
+    "3": 1,
+    "4": 2,
+    "6": 3,
+    "8": 2,
+    "9": 3
+   },
+   "t_bomb_report": {
+    "bomb_active_at_j": 0,
+    "n": 0,
+    "stock_at_j_hist": {},
+    "with_committed_bomb_step_j_k": 0
+   },
+   "t_cross_u": {
+    "T&U": 0,
+    "T&seen": 0,
+    "notT&U": 28,
+    "notT&seen": 3
+   },
+   "view_ignoring_t": {
+    "B": 14,
+    "U": 51,
+    "seen_no_override": 1,
+    "seen_override": 8
+   },
+   "witness": {
+    "student": 112,
+    "teacher": 216
+   }
+  }
+ },
+ "task": "M122"
+}

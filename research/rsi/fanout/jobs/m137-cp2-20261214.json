@@ -1,0 +1,39 @@
+{
+ "job_id": "m137-cp2-20261214",
+ "entry": "research/rsi/m137_frontier_b89_rows.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M137 CP2 (prereg T-20261128-438; CP1 T-20261128-440 opened S4N / S3H): per lineage, dev 42152-42167, ARM (M121 stack) only on S4 Normal and S3 Hard (REF = committed M113 / M117 CP2 B89 dev); 32 eps per job; per-job hard stop 640,480 (cp2-launch)",
+ "matrix": [
+  {
+   "name": "cp2-48500",
+   "args": [
+    "m137-cp2",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "640480"
+   ]
+  },
+  {
+   "name": "cp2-48600",
+   "args": [
+    "m137-cp2",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "640480"
+   ]
+  },
+  {
+   "name": "cp2-48700",
+   "args": [
+    "m137-cp2",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "640480"
+   ]
+  }
+ ]
+}

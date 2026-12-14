@@ -1,0 +1,397 @@
+{
+  "aggregate": {
+    "avoidable_by_k": {
+      "1": 0.9565,
+      "15": 0.6522,
+      "60": 1.0
+    },
+    "bomb_rescue_report_only": {
+      "1": {
+        "attempted": 0,
+        "confirmed": 0,
+        "rescued": {
+          "n": 0,
+          "p": null,
+          "wilson95": null,
+          "x": 0
+        },
+        "rescued_given_confirmed": {
+          "n": 0,
+          "p": null,
+          "wilson95": null,
+          "x": 0
+        },
+        "trapped": 0
+      },
+      "15": {
+        "attempted": 0,
+        "confirmed": 0,
+        "rescued": {
+          "n": 0,
+          "p": null,
+          "wilson95": null,
+          "x": 0
+        },
+        "rescued_given_confirmed": {
+          "n": 0,
+          "p": null,
+          "wilson95": null,
+          "x": 0
+        },
+        "trapped": 0
+      }
+    },
+    "by_hit_number": {
+      "0": {
+        "n": 16,
+        "p": 0.0,
+        "wilson95": [
+          0.0,
+          0.1936
+        ],
+        "x": 0
+      },
+      "1": {
+        "n": 16,
+        "p": 0.0,
+        "wilson95": [
+          0.0,
+          0.1936
+        ],
+        "x": 0
+      },
+      "2": {
+        "n": 14,
+        "p": 0.0,
+        "wilson95": [
+          0.0,
+          0.2153
+        ],
+        "x": 0
+      }
+    },
+    "by_segment": {
+      "boss": {
+        "n": 10,
+        "p": 0.0,
+        "wilson95": [
+          -0.0,
+          0.2775
+        ],
+        "x": 0
+      },
+      "midboss": {
+        "n": 17,
+        "p": 0.0,
+        "wilson95": [
+          0.0,
+          0.1843
+        ],
+        "x": 0
+      },
+      "opening": {
+        "n": 1,
+        "p": 0.0,
+        "wilson95": [
+          0.0,
+          0.7935
+        ],
+        "x": 0
+      },
+      "post_midboss": {
+        "n": 18,
+        "p": 0.0,
+        "wilson95": [
+          0.0,
+          0.1759
+        ],
+        "x": 0
+      }
+    },
+    "by_segment_avoidable": {
+      "1": {
+        "boss": {
+          "n": 10,
+          "p": 0.9,
+          "wilson95": [
+            0.5958,
+            0.9821
+          ],
+          "x": 9
+        },
+        "midboss": {
+          "n": 17,
+          "p": 1.0,
+          "wilson95": [
+            0.8157,
+            1.0
+          ],
+          "x": 17
+        },
+        "opening": {
+          "n": 1,
+          "p": 1.0,
+          "wilson95": [
+            0.2065,
+            1.0
+          ],
+          "x": 1
+        },
+        "post_midboss": {
+          "n": 18,
+          "p": 0.9444,
+          "wilson95": [
+            0.7424,
+            0.9901
+          ],
+          "x": 17
+        }
+      },
+      "15": {
+        "boss": {
+          "n": 10,
+          "p": 1.0,
+          "wilson95": [
+            0.7225,
+            1.0
+          ],
+          "x": 10
+        },
+        "midboss": {
+          "n": 17,
+          "p": 0.4118,
+          "wilson95": [
+            0.2161,
+            0.6399
+          ],
+          "x": 7
+        },
+        "opening": {
+          "n": 1,
+          "p": 0.0,
+          "wilson95": [
+            0.0,
+            0.7935
+          ],
+          "x": 0
+        },
+        "post_midboss": {
+          "n": 18,
+          "p": 0.7222,
+          "wilson95": [
+            0.4913,
+            0.875
+          ],
+          "x": 13
+        }
+      },
+      "60": {
+        "boss": {
+          "n": 10,
+          "p": 1.0,
+          "wilson95": [
+            0.7225,
+            1.0
+          ],
+          "x": 10
+        },
+        "midboss": {
+          "n": 17,
+          "p": 1.0,
+          "wilson95": [
+            0.8157,
+            1.0
+          ],
+          "x": 17
+        },
+        "opening": {
+          "n": 1,
+          "p": 1.0,
+          "wilson95": [
+            0.2065,
+            1.0
+          ],
+          "x": 1
+        },
+        "post_midboss": {
+          "n": 18,
+          "p": 1.0,
+          "wilson95": [
+            0.8241,
+            1.0
+          ],
+          "x": 18
+        }
+      }
+    },
+    "by_segment_hits": {
+      "boss": 10,
+      "midboss": 17,
+      "opening": 1,
+      "post_midboss": 18
+    },
+    "by_segment_phase_hits": {
+      "boss_a1": 9,
+      "boss_a3": 1,
+      "midboss_a1": 17,
+      "opening": 1,
+      "post_midboss": 18
+    },
+    "complete": true,
+    "distinct_hit_decisions": 23,
+    "hits": 46,
+    "late_recoverability": {
+      "n": 0,
+      "p": null,
+      "wilson95": null,
+      "x": 0
+    },
+    "late_recoverability_of_all": {
+      "n": 46,
+      "p": 0.0,
+      "wilson95": [
+        -0.0,
+        0.0771
+      ],
+      "x": 0
+    },
+    "offsets": {
+      "1": {
+        "avoidable_error": {
+          "n": 46,
+          "p": 0.9565,
+          "wilson95": [
+            0.8547,
+            0.988
+          ],
+          "x": 44
+        },
+        "evaluable": 46,
+        "safe_n_hist": {
+          "10": 2,
+          "11": 1,
+          "12": 2,
+          "13": 1,
+          "2": 5,
+          "3": 3,
+          "4": 4,
+          "5": 4,
+          "6": 7,
+          "7": 10,
+          "8": 7
+        },
+        "skipped": 0,
+        "trap": {
+          "n": 46,
+          "p": 0.0,
+          "wilson95": [
+            -0.0,
+            0.0771
+          ],
+          "x": 0
+        }
+      },
+      "15": {
+        "avoidable_error": {
+          "n": 46,
+          "p": 0.6522,
+          "wilson95": [
+            0.5077,
+            0.7732
+          ],
+          "x": 30
+        },
+        "evaluable": 46,
+        "safe_n_hist": {
+          "10": 5,
+          "11": 8,
+          "12": 2,
+          "13": 1,
+          "14": 4,
+          "4": 2,
+          "5": 1,
+          "6": 4,
+          "7": 3,
+          "8": 6,
+          "9": 10
+        },
+        "skipped": 0,
+        "trap": {
+          "n": 46,
+          "p": 0.0,
+          "wilson95": [
+            -0.0,
+            0.0771
+          ],
+          "x": 0
+        }
+      },
+      "60": {
+        "avoidable_error": {
+          "n": 46,
+          "p": 1.0,
+          "wilson95": [
+            0.9229,
+            1.0
+          ],
+          "x": 46
+        },
+        "evaluable": 46,
+        "safe_n_hist": {
+          "1": 1,
+          "10": 2,
+          "11": 1,
+          "12": 2,
+          "13": 1,
+          "2": 1,
+          "3": 1,
+          "4": 5,
+          "5": 9,
+          "6": 15,
+          "7": 5,
+          "8": 2,
+          "9": 1
+        },
+        "skipped": 0,
+        "trap": {
+          "n": 46,
+          "p": 0.0,
+          "wilson95": [
+            -0.0,
+            0.0771
+          ],
+          "x": 0
+        }
+      }
+    },
+    "p_trap": 0.0,
+    "p_trap_wilson95": [
+      -0.0,
+      0.0771
+    ],
+    "verdict": "DODGE-LIMITED (H62 FALSIFIED)"
+  },
+  "bomb_ks": [
+    1,
+    15
+  ],
+  "continuation_set": [
+    "v3-m3 teacher (unmasked first argmax, margin 3)"
+  ],
+  "decisions_run": {
+    "bomb_frames": 0,
+    "oracle_frames": 284261,
+    "replay": 128758,
+    "total": 413019
+  },
+  "difficulty": 2,
+  "horizon": 120,
+  "k_hold": 8,
+  "missing_or_failed_jobs": [],
+  "offsets": [
+    1,
+    15,
+    60
+  ],
+  "task": "M62"
+}

@@ -1,0 +1,155 @@
+{
+ "decisions": {
+  "replay": 17103,
+  "run": 1247320
+ },
+ "lowest_clear": [
+  124002,
+  48500
+ ],
+ "replay": {
+  "cand": "m75_arm_of_48500",
+  "committed_deaths": 1,
+  "committed_digest": "17185909355712677880",
+  "committed_frames": 17103,
+  "committed_won": true,
+  "deaths": 1,
+  "digest_equal": true,
+  "episode": "/home/claude/rsi/research/rsi/evidence/m97_s3_clear_confirm_20261210/run/s3e/m75_arm_of_48500/s30/124002",
+  "episode_json_sha256": "3738b4806055db752a8758e6e6b6cb24c14367da32dc07ee187cec8e9db152a1",
+  "final_digest": "17185909355712677880",
+  "frames": 17103,
+  "pass": true,
+  "seed": 124002,
+  "steps": 17103,
+  "terminated": true,
+  "trace_rows": 17103,
+  "trace_sha256": "d389d6bfa11ef8fb29a07356423f4c302aa7e329e6fd2e5d3c8167ba3c5cd078",
+  "wall_s": 24.1,
+  "won": true
+ },
+ "report": {
+  "action_change_rate": "222422/1229743",
+  "alive_decisions": 1230024,
+  "clears_frames": [
+   16789,
+   17023,
+   17051,
+   17103,
+   17149,
+   17247,
+   17270,
+   17357,
+   17530,
+   17564,
+   17589,
+   17591,
+   17630,
+   17642,
+   17669,
+   17752,
+   17867,
+   17928,
+   17959,
+   18030,
+   18037,
+   18112,
+   18169
+  ],
+  "clears_with_ge1_death": 23,
+  "deaths_per_clear": "39/23",
+  "deaths_per_game_over": "3",
+  "fallbacks": 0,
+  "fatal": {
+   "both": 54,
+   "bullet_only": 174,
+   "fatal_transitions": 258,
+   "laser_proximate": 5,
+   "neither": 25
+  },
+  "genuine_check_failures": {},
+  "invulnerable_unexplained_alive_frames_total": 0,
+  "laser_proximate_share": "5/258",
+  "mean_value20": "214777/16",
+  "non_clears_boss_reached": 73,
+  "non_clears_max_phase_hist": {
+   "3": 72,
+   "5": 1
+  },
+  "override_rate_alive": "17597/615012",
+  "override_rate_cleared": "4351/133763",
+  "override_rate_failed": "22141/828735",
+  "per_group": {
+   "s3e": {
+    "clears": 23,
+    "deaths_fatal": {
+     "bullet_only": 174,
+     "fatal_transitions": 258,
+     "laser_proximate": 5
+    },
+    "episodes": 96,
+    "mean_value10": "310765/32",
+    "per_lineage_mean_value20": {
+     "m75_arm_of_48500": "426231/32",
+     "m75_arm_of_48600": "12427",
+     "m75_arm_of_48700": "464767/32"
+    }
+   }
+  },
+  "per_lineage_mean_value20": {
+   "48500": "426231/32",
+   "48600": "12427",
+   "48700": "464767/32"
+  },
+  "per_lineage_reported_clears": {
+   "48500": 7,
+   "48600": 5,
+   "48700": 11
+  },
+  "stay_share": "283843/410008"
+ },
+ "rule": {
+  "conditions": {
+   "all_clears_genuine": true,
+   "bombs": true,
+   "clears": true,
+   "episodes": true,
+   "lineages": true,
+   "replay_digest_equal": true
+  },
+  "genuine_clears": 23,
+  "per_lineage_genuine": {
+   "48500": 7,
+   "48600": 5,
+   "48700": 11
+  },
+  "reported_clears": 23,
+  "thresholds": {
+   "falsified_clears_max": 3,
+   "lineages_min": 2,
+   "supported_clears_min": 12
+  },
+  "verdict": "SUPPORTED"
+ },
+ "runners": {
+  "run-48500": {
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "rc": 0,
+   "run": "48513633619",
+   "wall_s": 2139.3
+  },
+  "run-48600": {
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "rc": 0,
+   "run": "48513633619",
+   "wall_s": 2076.7
+  },
+  "run-48700": {
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "rc": 0,
+   "run": "48513633619",
+   "wall_s": 1887.2
+  }
+ },
+ "verdict": "SUPPORTED"
+}

@@ -1,0 +1,39 @@
+{
+ "job_id": "m121-cp2-20261213",
+ "entry": "research/rsi/m121_combined_fork.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M121 CP2 (lane B; prereg T-20261128-403, unambiguous CP1 T-20261128-405): ARM only = LATE-107-COMBO with the combined fork (fork2 fd2_m0 + tele_r6, per-action min) in the S30F guard, on dev 42152-42167 x S5 Easy / S6 Easy (30k) / S3 Normal (20k), per lineage; REF = committed M119 CP2 fork2 dev episodes after the 3-episode identity gate; per-job hard stop 1,098,749 (cp2-launch: min(1,280,720, (7.2M - 3,743,661 - 160,090) // 3)); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp2-48500",
+   "args": [
+    "m121-cp2",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1098749"
+   ]
+  },
+  {
+   "name": "cp2-48600",
+   "args": [
+    "m121-cp2",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1098749"
+   ]
+  },
+  {
+   "name": "cp2-48700",
+   "args": [
+    "m121-cp2",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1098749"
+   ]
+  }
+ ]
+}

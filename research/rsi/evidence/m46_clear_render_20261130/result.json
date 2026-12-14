@@ -1,0 +1,683 @@
+{
+  "acceptance": {
+    "clear_screen_visible": false,
+    "pass": false,
+    "pipeline_identity": true,
+    "render_check_prereg_composite": false,
+    "tamper_desyncs": true,
+    "verify_rc0": true
+  },
+  "clear_screen_frames": [],
+  "clear_screen_visible": "no",
+  "decisions": {
+    "hard_stop": 50000,
+    "resim": 12575
+  },
+  "episode": {
+    "lasercount": "research/rsi/evidence/m37_teacher_policy_20261130/eval/s1_m3/42160.lasercount.jsonl.gz",
+    "ledger": "T-20261128-138",
+    "report": "research/rsi/evidence/m37_teacher_policy_20261130/eval/s1_m3/42160.report.jsonl.gz",
+    "trace": "research/rsi/evidence/m37_teacher_policy_20261130/eval/s1_m3/42160.trace.jsonl.gz",
+    "tsr": "research/rsi/evidence/m37_teacher_policy_20261130/eval/s1_m3/42160.tsr"
+  },
+  "events": {
+    "B": 7441,
+    "C": 12576,
+    "C_source": "stage_clear_or_won",
+    "D": 12451,
+    "boss_segments": [
+      [
+        2700,
+        4463
+      ],
+      [
+        7440,
+        12450
+      ]
+    ],
+    "last_observed_frame": 12576,
+    "stage_boss_attacks": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "stage_boss_segment": [
+      7440,
+      12450
+    ]
+  },
+  "pipeline_identity": {
+    "alive_frames_committed": 12575,
+    "alive_frames_new": 12575,
+    "committed_sha256": {
+      "lasercount": "e5b4dac3350888296237aa9ee458b26b831df6cb0c242ffdc0e92a6bef23a610",
+      "report": "ac42174a910b9d8d38bcf3667cbe096565da8b35aef9296f015e5b4fc765a9b9",
+      "trace": "a0a7f539804d0880a5a963e51c7f8a9eb99b9e233a36a514ec6307c2aa7d37f2",
+      "tsr": "3f8da9573913e2c9f61aaa4f643f1b9bc5cd8c2ec563ee0abc179519187547bc"
+    },
+    "committed_sha256_match_manifest": true,
+    "decisions_committed": 12575,
+    "decisions_new": 12575,
+    "lasercount_identical": true,
+    "movement_action_mismatches": 0,
+    "new_report": {
+      "alive_frames": 12575,
+      "bomb_attempts": 0,
+      "bomb_uses_confirmed": 0,
+      "bombs_used": 0,
+      "boss_damage": 153000.0,
+      "cleared": true,
+      "deaths": 0,
+      "digest": 1154760001821251751,
+      "frames": 12575,
+      "graze": 119,
+      "logical_frame": 12576,
+      "movement_guard_corrections": 0,
+      "movement_guard_enabled": false,
+      "movement_mask": null,
+      "movement_only_ablation": false,
+      "point_item_value": 10727,
+      "reward": 15655.119,
+      "score": 706808,
+      "seed": 42160,
+      "skill_events": [],
+      "special_activations": 0,
+      "special_attempts": 0,
+      "surge_active_frames": 0,
+      "terminated": true,
+      "truncated": false,
+      "won": true
+    },
+    "new_tsr_sha256": "c7be7f1a993184b6a68fa27b41d510b912f7ce15d350945c805742e010d007e9",
+    "pass": true,
+    "report_identical": true,
+    "row_mismatches": 0,
+    "tsr_byte_identical_report_only": false
+  },
+  "render_check": {
+    "boss_start_stills": 6,
+    "captures": {
+      "boss_start": {
+        "captured": 6,
+        "logged_by_game": 6,
+        "missing": [],
+        "not_logged": [],
+        "requested": 6
+      },
+      "clear": {
+        "captured": 2,
+        "logged_by_game": 2,
+        "missing": [],
+        "not_logged": [
+          12576,
+          12606,
+          12636,
+          12666,
+          12696,
+          12726,
+          12756,
+          12786,
+          12816,
+          12846,
+          12876,
+          12906,
+          12936,
+          12966,
+          12996,
+          13026,
+          13056,
+          13086,
+          13116,
+          13146,
+          13176
+        ],
+        "requested": 23
+      },
+      "clip": {
+        "captured": 591,
+        "logged_by_game": 591,
+        "missing": [],
+        "not_logged": [
+          12562,
+          12563,
+          12564,
+          12565,
+          12566,
+          12567,
+          12568,
+          12569,
+          12570,
+          12571,
+          12572,
+          12573,
+          12574,
+          12575,
+          12576,
+          12577,
+          12578,
+          12579,
+          12580,
+          12581,
+          12582,
+          12583,
+          12584,
+          12585,
+          12586,
+          12587,
+          12588,
+          12589,
+          12590,
+          12591,
+          12592,
+          12593,
+          12594,
+          12595,
+          12596,
+          12597,
+          12598,
+          12599,
+          12600,
+          12601
+        ],
+        "requested": 720
+      },
+      "defeat": {
+        "captured": 6,
+        "logged_by_game": 6,
+        "missing": [],
+        "not_logged": [],
+        "requested": 6
+      }
+    },
+    "clip": {
+      "file": "boss_defeat_clip.mp4",
+      "rc": 0,
+      "seconds": 9.85,
+      "sha256": "d4e1535aa09df847091931ebfaf024b5e5e25abee0c3cfa464e081e6a5ac7e21",
+      "sim_frames": [
+        11971,
+        12561
+      ]
+    },
+    "clip_frames_captured": 591,
+    "defeat_stills": 6,
+    "events_logged_in_game": {
+      "B": true,
+      "C": false,
+      "D": true
+    },
+    "frame_offset_game_minus_sim": 0,
+    "frames_compared": 12561,
+    "game_frames_after_last_sim_frame": [],
+    "game_frames_logged": 12561,
+    "laser_count_mismatches": 0,
+    "mapping_pass": false,
+    "position_mismatches": 0,
+    "position_pairs_matched": 12561,
+    "projectile_mismatches": 0,
+    "sim_frames_not_in_game": 15,
+    "stills": [
+      {
+        "boss": {
+          "active": 0,
+          "attack_id": 0,
+          "hp": 0.0,
+          "max_hp": 0.0,
+          "phase_end_frame": 0,
+          "phase_index": -1,
+          "phase_start_frame": 0,
+          "phase_type": 0,
+          "spell_id": 0
+        },
+        "captured": true,
+        "game_frame": 7411,
+        "in_sim_trace": true,
+        "label": "boss_start-30",
+        "overlay": "overlay_007411_boss_start-30.png",
+        "player_xy": [
+          216.8619904498926,
+          485.225581656469
+        ],
+        "png": "frame_007411_boss_start-30.png",
+        "ppm_sha256": "c3d237c83ca9d1ffeb3a21f5d6eba5dcda080fb12ab4e7711b591eadb13bb991",
+        "sim_frame": 7411
+      },
+      {
+        "boss": {
+          "active": 0,
+          "attack_id": 0,
+          "hp": 0.0,
+          "max_hp": 0.0,
+          "phase_end_frame": 0,
+          "phase_index": -1,
+          "phase_start_frame": 0,
+          "phase_type": 0,
+          "spell_id": 0
+        },
+        "captured": true,
+        "game_frame": 7426,
+        "in_sim_trace": true,
+        "label": "boss_start-15",
+        "overlay": "overlay_007426_boss_start-15.png",
+        "player_xy": [
+          216.8619904498926,
+          485.225581656469
+        ],
+        "png": "frame_007426_boss_start-15.png",
+        "ppm_sha256": "a509868375ec7a5cb40464815dd15dedbccb81bcfdb35ca65a7514378490988d",
+        "sim_frame": 7426
+      },
+      {
+        "boss": {
+          "active": 1,
+          "attack_id": 0,
+          "hp": 26000.0,
+          "max_hp": 26000.0,
+          "phase_end_frame": 0,
+          "phase_index": 0,
+          "phase_start_frame": 7500,
+          "phase_type": 1,
+          "spell_id": 65535
+        },
+        "captured": true,
+        "game_frame": 7441,
+        "in_sim_trace": true,
+        "label": "boss_start+0",
+        "overlay": "overlay_007441_boss_start+0.png",
+        "player_xy": [
+          211.2369904498926,
+          485.225581656469
+        ],
+        "png": "frame_007441_boss_start+0.png",
+        "ppm_sha256": "add46d56e0bd998a27f53c6810b64f529ef95a260cf45791cd22a57396479022",
+        "sim_frame": 7441
+      },
+      {
+        "boss": {
+          "active": 1,
+          "attack_id": 0,
+          "hp": 26000.0,
+          "max_hp": 26000.0,
+          "phase_end_frame": 0,
+          "phase_index": 0,
+          "phase_start_frame": 7500,
+          "phase_type": 1,
+          "spell_id": 65535
+        },
+        "captured": true,
+        "game_frame": 7456,
+        "in_sim_trace": true,
+        "label": "boss_start+15",
+        "overlay": "overlay_007456_boss_start+15.png",
+        "player_xy": [
+          136.2369904498926,
+          485.225581656469
+        ],
+        "png": "frame_007456_boss_start+15.png",
+        "ppm_sha256": "ab0ab3108dd6d9fe9eb5574dcbcd462857bd870a8d943f7715202b23c006139e",
+        "sim_frame": 7456
+      },
+      {
+        "boss": {
+          "active": 1,
+          "attack_id": 0,
+          "hp": 26000.0,
+          "max_hp": 26000.0,
+          "phase_end_frame": 0,
+          "phase_index": 0,
+          "phase_start_frame": 7500,
+          "phase_type": 1,
+          "spell_id": 65535
+        },
+        "captured": true,
+        "game_frame": 7471,
+        "in_sim_trace": true,
+        "label": "boss_start+30",
+        "overlay": "overlay_007471_boss_start+30.png",
+        "player_xy": [
+          116.2369904498926,
+          485.225581656469
+        ],
+        "png": "frame_007471_boss_start+30.png",
+        "ppm_sha256": "ee84a43e0220a0c3f20bb14a394ab5c3914025ade10a6213c8d5ab72b79607e3",
+        "sim_frame": 7471
+      },
+      {
+        "boss": {
+          "active": 1,
+          "attack_id": 0,
+          "hp": 26000.0,
+          "max_hp": 26000.0,
+          "phase_end_frame": 0,
+          "phase_index": 0,
+          "phase_start_frame": 7500,
+          "phase_type": 1,
+          "spell_id": 65535
+        },
+        "captured": true,
+        "game_frame": 7501,
+        "in_sim_trace": true,
+        "label": "boss_start+60",
+        "overlay": "overlay_007501_boss_start+60.png",
+        "player_xy": [
+          188.7369904498926,
+          485.225581656469
+        ],
+        "png": "frame_007501_boss_start+60.png",
+        "ppm_sha256": "fc892b83c61643561cfc40769373fdca6a859063187293539c030e824c258f81",
+        "sim_frame": 7501
+      },
+      {
+        "boss": {
+          "active": 1,
+          "attack_id": 3,
+          "hp": 0.0,
+          "max_hp": 40000.0,
+          "phase_end_frame": 12450,
+          "phase_index": 3,
+          "phase_start_frame": 11112,
+          "phase_type": 3,
+          "spell_id": 8
+        },
+        "captured": true,
+        "game_frame": 12421,
+        "in_sim_trace": true,
+        "label": "defeat-30",
+        "overlay": "overlay_012421_defeat-30.png",
+        "player_xy": [
+          261.21004678941904,
+          487.35407640085765
+        ],
+        "png": "frame_012421_defeat-30.png",
+        "ppm_sha256": "9c22687a138925621e28c867ed6f4a664489e7ba2110923b905da3c42d293e97",
+        "sim_frame": 12421
+      },
+      {
+        "boss": {
+          "active": 1,
+          "attack_id": 3,
+          "hp": 0.0,
+          "max_hp": 40000.0,
+          "phase_end_frame": 12450,
+          "phase_index": 3,
+          "phase_start_frame": 11112,
+          "phase_type": 3,
+          "spell_id": 8
+        },
+        "captured": true,
+        "game_frame": 12441,
+        "in_sim_trace": true,
+        "label": "defeat-10",
+        "overlay": "overlay_012441_defeat-10.png",
+        "player_xy": [
+          261.21004678941904,
+          487.35407640085765
+        ],
+        "png": "frame_012441_defeat-10.png",
+        "ppm_sha256": "e165c39f66f4122ab8906e4374343b031227ee9620be7a2dca3b2168cc3cece1",
+        "sim_frame": 12441
+      },
+      {
+        "boss": {
+          "active": 0,
+          "attack_id": 0,
+          "hp": 0.0,
+          "max_hp": 0.0,
+          "phase_end_frame": 0,
+          "phase_index": -1,
+          "phase_start_frame": 0,
+          "phase_type": 0,
+          "spell_id": 0
+        },
+        "captured": true,
+        "game_frame": 12451,
+        "in_sim_trace": true,
+        "label": "defeat+0",
+        "overlay": "overlay_012451_defeat+0.png",
+        "player_xy": [
+          261.21004678941904,
+          487.35407640085765
+        ],
+        "png": "frame_012451_defeat+0.png",
+        "ppm_sha256": "3c1f2480fefe791e2ec2e09c94c7ff83e7caabfaaa68178dbfc09aaa6213b405",
+        "sim_frame": 12451
+      },
+      {
+        "boss": {
+          "active": 0,
+          "attack_id": 0,
+          "hp": 0.0,
+          "max_hp": 0.0,
+          "phase_end_frame": 0,
+          "phase_index": -1,
+          "phase_start_frame": 0,
+          "phase_type": 0,
+          "spell_id": 0
+        },
+        "captured": true,
+        "game_frame": 12461,
+        "in_sim_trace": true,
+        "label": "defeat+10",
+        "overlay": "overlay_012461_defeat+10.png",
+        "player_xy": [
+          261.21004678941904,
+          487.35407640085765
+        ],
+        "png": "frame_012461_defeat+10.png",
+        "ppm_sha256": "5a1ee37af4ae613a78b9bff3d86a5fcac36c051f6c86f4306a826beb3b6f9c71",
+        "sim_frame": 12461
+      },
+      {
+        "boss": {
+          "active": 0,
+          "attack_id": 0,
+          "hp": 0.0,
+          "max_hp": 0.0,
+          "phase_end_frame": 0,
+          "phase_index": -1,
+          "phase_start_frame": 0,
+          "phase_type": 0,
+          "spell_id": 0
+        },
+        "captured": true,
+        "game_frame": 12481,
+        "in_sim_trace": true,
+        "label": "defeat+30",
+        "overlay": "overlay_012481_defeat+30.png",
+        "player_xy": [
+          261.21004678941904,
+          487.35407640085765
+        ],
+        "png": "frame_012481_defeat+30.png",
+        "ppm_sha256": "9106b5c739f597e8c1de93eb7496a282ba3bf3c1ea25d6a9ef99442002f3ca76",
+        "sim_frame": 12481
+      },
+      {
+        "boss": {
+          "active": 0,
+          "attack_id": 0,
+          "hp": 0.0,
+          "max_hp": 0.0,
+          "phase_end_frame": 0,
+          "phase_index": -1,
+          "phase_start_frame": 0,
+          "phase_type": 0,
+          "spell_id": 0
+        },
+        "captured": true,
+        "game_frame": 12511,
+        "in_sim_trace": true,
+        "label": "defeat+60",
+        "overlay": "overlay_012511_defeat+60.png",
+        "player_xy": [
+          261.21004678941904,
+          487.35407640085765
+        ],
+        "png": "frame_012511_defeat+60.png",
+        "ppm_sha256": "992a43f316b4f12b500ef9f278f5bc6e6053e4c0d7f699969643f0fbe16a92aa",
+        "sim_frame": 12511
+      },
+      {
+        "boss": {
+          "active": 0,
+          "attack_id": 0,
+          "hp": 0.0,
+          "max_hp": 0.0,
+          "phase_end_frame": 0,
+          "phase_index": -1,
+          "phase_start_frame": 0,
+          "phase_type": 0,
+          "spell_id": 0
+        },
+        "captured": true,
+        "game_frame": 12516,
+        "in_sim_trace": true,
+        "label": "clear-60",
+        "overlay": "overlay_012516_clear-60.png",
+        "player_xy": [
+          261.21004678941904,
+          487.35407640085765
+        ],
+        "png": "frame_012516_clear-60.png",
+        "ppm_sha256": "cac522139e814250e96c2f25453e10b42282ba27cd3685b739f17b32d8b4b4a7",
+        "sim_frame": 12516
+      },
+      {
+        "boss": {
+          "active": 0,
+          "attack_id": 0,
+          "hp": 0.0,
+          "max_hp": 0.0,
+          "phase_end_frame": 0,
+          "phase_index": -1,
+          "phase_start_frame": 0,
+          "phase_type": 0,
+          "spell_id": 0
+        },
+        "captured": true,
+        "game_frame": 12546,
+        "in_sim_trace": true,
+        "label": "clear-30",
+        "overlay": "overlay_012546_clear-30.png",
+        "player_xy": [
+          261.21004678941904,
+          487.35407640085765
+        ],
+        "png": "frame_012546_clear-30.png",
+        "ppm_sha256": "b0f0894dd3817ef76e8f6fabc88855f76b132177ea18fbc8334c05614b5f1575",
+        "sim_frame": 12546
+      }
+    ],
+    "stills_not_captured": [
+      "clear+0",
+      "clear+30",
+      "clear+60",
+      "clear+90",
+      "clear+120",
+      "clear+150",
+      "clear+180",
+      "clear+210",
+      "clear+240",
+      "clear+270",
+      "clear+300",
+      "clear+330",
+      "clear+360",
+      "clear+390",
+      "clear+420",
+      "clear+450",
+      "clear+480",
+      "clear+510",
+      "clear+540",
+      "clear+570",
+      "clear+600"
+    ]
+  },
+  "render_check_components": {
+    "all_logged_capture_frames_written": true,
+    "boss_start_stills_ge5": true,
+    "defeat_stills_ge5": true,
+    "events_logged_in_game": {
+      "B": true,
+      "C": false,
+      "D": true
+    },
+    "offset0_all_logged_frames_match": true
+  },
+  "render_meta": {
+    "captured_game_frames_requested": 743,
+    "command": "xvfb-run -a -s '-screen 0 1280x960x24' /home/claude/w/my_test/upstream/taisei-sim-rebuild/build/src/taisei --replay /home/claude/w/research/rsi/evidence/m37_teacher_policy_20261130/eval/s1_m3/42160.tsr --width 800 --height 600",
+    "global_symbol_offset": "0x0000000000303260",
+    "probe_so_sha256": "1feef2a802bbaeeab9d81472469a6043dc2f4325db385fdfe653e8bc7bf8a9de",
+    "returncode": 0,
+    "sdl_x11_libdir": "/home/claude/sdlx11-prefix/lib",
+    "taisei_exe_sha256": "90584411e5d5024a1af398be2f41697a3e1ccf5e7ac2740f51e71b126bb176ee",
+    "tsr_sha256": "3f8da9573913e2c9f61aaa4f643f1b9bc5cd8c2ec563ee0abc179519187547bc",
+    "wall_s": 617.0
+  },
+  "seed": 42160,
+  "tamper": {
+    "event_index": 889,
+    "events": 11668,
+    "frame": 1006,
+    "new_value": 0,
+    "old_value": 2,
+    "source_sha256": "3f8da9573913e2c9f61aaa4f643f1b9bc5cd8c2ec563ee0abc179519187547bc",
+    "tampered_sha256": "633884397f2dc3e5d4817abaffe84d5b54dfd51ed1b1ae947425666be351bdbc",
+    "trailer_bytes": 1
+  },
+  "task": "M46",
+  "verify_committed": {
+    "argv": [
+      "my_test/upstream/taisei-sim-rebuild/build/src/taisei",
+      "--verify-replay",
+      "research/rsi/evidence/m37_teacher_policy_20261130/eval/s1_m3/42160.tsr"
+    ],
+    "desync_lines": [],
+    "env": {
+      "SDL_AUDIODRIVER": "dummy",
+      "SDL_VIDEODRIVER": "dummy",
+      "TAISEI_SIM_SKIP_DIALOG_WAITS": "1"
+    },
+    "pass": true,
+    "returncode": 0,
+    "tsr_bytes": 30139,
+    "tsr_sha256": "3f8da9573913e2c9f61aaa4f643f1b9bc5cd8c2ec563ee0abc179519187547bc"
+  },
+  "verify_resim_tsr_report_only": {
+    "argv": [
+      "my_test/upstream/taisei-sim-rebuild/build/src/taisei",
+      "--verify-replay",
+      "research/rsi/evidence/m46_clear_render_20261130/resim/42160.tsr"
+    ],
+    "desync_lines": [],
+    "env": {
+      "SDL_AUDIODRIVER": "dummy",
+      "SDL_VIDEODRIVER": "dummy",
+      "TAISEI_SIM_SKIP_DIALOG_WAITS": "1"
+    },
+    "pass": true,
+    "returncode": 0,
+    "tsr_bytes": 30003,
+    "tsr_sha256": "c7be7f1a993184b6a68fa27b41d510b912f7ce15d350945c805742e010d007e9"
+  },
+  "verify_tampered": {
+    "argv": [
+      "my_test/upstream/taisei-sim-rebuild/build/src/taisei",
+      "--verify-replay",
+      "research/rsi/evidence/m46_clear_render_20261130/verify/42160_tampered.tsr"
+    ],
+    "desync_lines": [
+      "W: replay/state>replay_state_check_desync: Frame 1200: replay desync detected! 0x7f01 != 0xf6d3"
+    ],
+    "env": {
+      "SDL_AUDIODRIVER": "dummy",
+      "SDL_VIDEODRIVER": "dummy",
+      "TAISEI_SIM_SKIP_DIALOG_WAITS": "1"
+    },
+    "pass": false,
+    "returncode": 1,
+    "tsr_bytes": 37204,
+    "tsr_sha256": "633884397f2dc3e5d4817abaffe84d5b54dfd51ed1b1ae947425666be351bdbc"
+  }
+}

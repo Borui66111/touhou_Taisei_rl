@@ -1,0 +1,367 @@
+{
+  "acceptance": {
+    "accept": true,
+    "pipeline_check_pass": true,
+    "render_check_pass": true,
+    "stills_with_overlays": 7,
+    "tamper_desyncs": true,
+    "tsr_gt_44_bytes_verifies_rc0": true
+  },
+  "agent": "e17_aux_oracle_48700",
+  "brief_task": "M32",
+  "checkpoint": "research/rsi/evidence/e17_ppo_aux_oracle_20261130/aux_oracle_48700/model.pt",
+  "checkpoint_sha256": "9e74437ac1a1eeac65ea91615149f81d1a0a88c7da86908697de01013d9d9272",
+  "committed_report": {
+    "alive_frames": 7490,
+    "bomb_attempts": 0,
+    "bomb_uses_confirmed": 0,
+    "bombs_used": 0,
+    "boss_damage": 24550.6640625,
+    "cleared": false,
+    "deaths": 3,
+    "digest": 17195459033137263555,
+    "frames": 7690,
+    "graze": 83,
+    "logical_frame": 7676,
+    "movement_guard_corrections": 0,
+    "movement_guard_enabled": false,
+    "movement_mask": "taisei_wall_mask_v1_margin12",
+    "movement_only_ablation": true,
+    "point_item_value": 10493,
+    "reward": 59.539,
+    "score": 227328,
+    "seed": 42152,
+    "skill_events": [],
+    "special_activations": 0,
+    "special_attempts": 0,
+    "surge_active_frames": 0,
+    "terminated": true,
+    "truncated": false,
+    "won": false
+  },
+  "decisions": {
+    "cap": 50000,
+    "note": "verify-replay (x2) and the two render playbacks are game-executable playbacks of the .tsr, not simulator decisions; listed for completeness: 4 playbacks of <= 7676 frames each.",
+    "record_episode": 7690,
+    "total_simulator_decisions": 7690
+  },
+  "first_hit": {
+    "action_index": 6011,
+    "logical_frame": 6013
+  },
+  "lane": "B",
+  "library_sha256": "7df346eefb2362cfaba267b0d7550a150778471de38e28abbbee4116bb3e1119",
+  "new_report": {
+    "alive_frames": 7490,
+    "bomb_attempts": 0,
+    "bomb_uses_confirmed": 0,
+    "bombs_used": 0,
+    "boss_damage": 24550.6640625,
+    "cleared": false,
+    "deaths": 3,
+    "digest": 17195459033137263555,
+    "frames": 7690,
+    "graze": 83,
+    "logical_frame": 7676,
+    "movement_guard_corrections": 0,
+    "movement_guard_enabled": false,
+    "movement_mask": "taisei_wall_mask_v1_margin12",
+    "movement_only_ablation": true,
+    "point_item_value": 10493,
+    "reward": 59.539,
+    "score": 227328,
+    "seed": 42152,
+    "skill_events": [],
+    "special_activations": 0,
+    "special_attempts": 0,
+    "surge_active_frames": 0,
+    "terminated": true,
+    "truncated": false,
+    "won": false
+  },
+  "pipeline_check": {
+    "alive_frames_committed": 7490,
+    "alive_frames_new": 7490,
+    "decisions_committed": 7690,
+    "decisions_new": 7690,
+    "first_action_mismatch": [],
+    "first_row_mismatch": [],
+    "movement_action_mismatches": 0,
+    "pass": true,
+    "row_mismatches": 0
+  },
+  "preregistration": "T-20261128-126",
+  "probe_so_sha256": "dbd9502e1402a4b5d173ffcd9224ff421be2cba325721c21f747eb6398be84fa",
+  "render_attempt1": {
+    "failure": "m5_frame_probe.c capture list capped at 64 entries; 64/241 window frames captured, all 7 stills missing (pass false). Fixed by M5_MAX_CAPTURE 1024 (capture capacity only; logging unchanged); render re-run.",
+    "frames_compared": 7661,
+    "mapping_offset": 0,
+    "position_mismatches": 0,
+    "projectile_mismatches": 0
+  },
+  "render_check": {
+    "bullet_pixel_test_report_only": {
+      "mean_bullet_hit_rate": 1.0,
+      "mean_control_hit_rate": 0.33571428571428574
+    },
+    "clip": {
+      "file": "first_hit_clip.mp4",
+      "rc": 0,
+      "sha256": "9c81e280885c516314504ef5b264d7ec361149cedc87101be6057d67c1cd5f3a",
+      "sim_frames": [
+        5833,
+        6073
+      ]
+    },
+    "clip_frames_captured": 241,
+    "clip_frames_expected": 241,
+    "frame_offset_game_minus_sim": 0,
+    "frames_compared": 7661,
+    "game_frames_logged": 7661,
+    "hit_frame_logged_in_game": true,
+    "hit_logical_frame": 6013,
+    "laser_count_mismatches": 0,
+    "max_laser_count_sim": 0,
+    "pass": true,
+    "position_mismatches": 0,
+    "position_pairs_matched": 7661,
+    "projectile_mismatches": 0,
+    "sim_frames_not_in_game": 15,
+    "sim_frames_observed": 7676,
+    "stills": [
+      {
+        "alive": true,
+        "bullet_hit_rate": 1.0,
+        "bullets_in_view": 2,
+        "bullets_traced": 2,
+        "control_hit_rate": 0.335,
+        "game_frame": 5953,
+        "offset_from_hit": -60,
+        "overlay": "overlay_005953_hit-60.png",
+        "player_xy": [
+          356.6367468916357,
+          468.4685921676909
+        ],
+        "playfield_median_rgb": [
+          113,
+          124,
+          133
+        ],
+        "png": "frame_005953_hit-60.png",
+        "ppm_sha256": "62104ad7e67bffa4800a7489c6f5276cd34e2d25ffd25ec2dfa6e7ef306ad297",
+        "sim_frame": 5953
+      },
+      {
+        "alive": true,
+        "bullet_hit_rate": 1.0,
+        "bullets_in_view": 3,
+        "bullets_traced": 3,
+        "control_hit_rate": 0.36,
+        "game_frame": 5973,
+        "offset_from_hit": -40,
+        "overlay": "overlay_005973_hit-40.png",
+        "player_xy": [
+          322.1545138446021,
+          470.23635912065726
+        ],
+        "playfield_median_rgb": [
+          111,
+          123,
+          132
+        ],
+        "png": "frame_005973_hit-40.png",
+        "ppm_sha256": "263968e14482793cc5b0346be47d1256ba2a22d96f2bfbc94d56a1c39290e020",
+        "sim_frame": 5973
+      },
+      {
+        "alive": true,
+        "bullet_hit_rate": 1.0,
+        "bullets_in_view": 3,
+        "bullets_traced": 3,
+        "control_hit_rate": 0.39,
+        "game_frame": 5988,
+        "offset_from_hit": -25,
+        "overlay": "overlay_005988_hit-25.png",
+        "player_xy": [
+          309.6545138446021,
+          470.23635912065726
+        ],
+        "playfield_median_rgb": [
+          111,
+          123,
+          132
+        ],
+        "png": "frame_005988_hit-25.png",
+        "ppm_sha256": "4e4e483802735d58438265252cc85388ddff7ca1d4a1afe5538b81afa58be559",
+        "sim_frame": 5988
+      },
+      {
+        "alive": true,
+        "bullet_hit_rate": 1.0,
+        "bullets_in_view": 3,
+        "bullets_traced": 3,
+        "control_hit_rate": 0.265,
+        "game_frame": 6003,
+        "offset_from_hit": -10,
+        "overlay": "overlay_006003_hit-10.png",
+        "player_xy": [
+          292.1545138446021,
+          470.23635912065726
+        ],
+        "playfield_median_rgb": [
+          114,
+          125,
+          134
+        ],
+        "png": "frame_006003_hit-10.png",
+        "ppm_sha256": "2d5cf539c94c8330ce0bedee4c6e812343b66d69bba93b950fdcb03e687cfbff",
+        "sim_frame": 6003
+      },
+      {
+        "alive": true,
+        "bullet_hit_rate": 1.0,
+        "bullets_in_view": 3,
+        "bullets_traced": 3,
+        "control_hit_rate": 0.285,
+        "game_frame": 6010,
+        "offset_from_hit": -3,
+        "overlay": "overlay_006010_hit-3.png",
+        "player_xy": [
+          276.94004775053486,
+          473.77189302659
+        ],
+        "playfield_median_rgb": [
+          113,
+          125,
+          133
+        ],
+        "png": "frame_006010_hit-3.png",
+        "ppm_sha256": "09104b655cfeab6b1d2eeb8ab3225baecae07123719f535d373bef970ff506f0",
+        "sim_frame": 6010
+      },
+      {
+        "alive": false,
+        "bullet_hit_rate": null,
+        "bullets_in_view": 0,
+        "bullets_traced": 0,
+        "control_hit_rate": 0.355,
+        "game_frame": 6013,
+        "offset_from_hit": 0,
+        "overlay": "overlay_006013_hit+0.png",
+        "player_xy": [
+          267.45781470350124,
+          475.5396599795564
+        ],
+        "playfield_median_rgb": [
+          117,
+          126,
+          134
+        ],
+        "png": "frame_006013_hit+0.png",
+        "ppm_sha256": "d6a8d710e7b1ea0bcc8e798cf8d3335bf32744c108aa9aee8ed5db0d235f8b77",
+        "sim_frame": 6013
+      },
+      {
+        "alive": false,
+        "bullet_hit_rate": null,
+        "bullets_in_view": 0,
+        "bullets_traced": 0,
+        "control_hit_rate": 0.36,
+        "game_frame": 6028,
+        "offset_from_hit": 15,
+        "overlay": "overlay_006028_hit+15.png",
+        "player_xy": [
+          240.0,
+          623.072
+        ],
+        "playfield_median_rgb": [
+          113,
+          125,
+          133
+        ],
+        "png": "frame_006028_hit+15.png",
+        "ppm_sha256": "14d5cceef089a4a9c79941d90f2a73cff4931fe47b1dcbcc9a550ffb7c2fdde0",
+        "sim_frame": 6028
+      }
+    ]
+  },
+  "render_meta": {
+    "captured_game_frames": [
+      5833,
+      6073,
+      241
+    ],
+    "command": "xvfb-run -a -s '-screen 0 1280x960x24' my_test/upstream/taisei-sim-rebuild/build/src/taisei --replay research/rsi/evidence/m32_replay_render_20261130/e17_aux_oracle_48700.tsr --width 800 --height 600",
+    "global_symbol_offset": "0x00000000003e42e0",
+    "hit_action_index": 6011,
+    "hit_logical_frame": 6013,
+    "probe_so_sha256": "dbd9502e1402a4b5d173ffcd9224ff421be2cba325721c21f747eb6398be84fa",
+    "returncode": 0,
+    "sdl_x11_libdir": "/home/claude/sdlx11/lib",
+    "still_frames_sim": [
+      5953,
+      5973,
+      5988,
+      6003,
+      6010,
+      6013,
+      6028
+    ],
+    "taisei_exe_sha256": "883b3fbebd53a6ae44457eab52cf11c9b4621943509c06169e6719668ccdc830",
+    "wall_s": 291.2
+  },
+  "schema": "m32_replay_render_v1",
+  "seed": 42152,
+  "taisei_exe_sha256": "883b3fbebd53a6ae44457eab52cf11c9b4621943509c06169e6719668ccdc830",
+  "tamper": {
+    "event_index": 957,
+    "events": 9284,
+    "frame": 1003,
+    "new_value": 0,
+    "old_value": 2,
+    "source_sha256": "4e08621a9ec9919a20086fa296965df1597bbec4dd46d860e69c7a76de52c6f5",
+    "tampered_sha256": "f7ed1eb83ed6754e62a052051e9243959af7cd2c00f750e521512aa507f28ce4",
+    "trailer_bytes": 1
+  },
+  "torch": "2.9.1+cu128",
+  "tsr": {
+    "bytes": 23254,
+    "sha256": "4e08621a9ec9919a20086fa296965df1597bbec4dd46d860e69c7a76de52c6f5"
+  },
+  "verify": {
+    "argv": [
+      "my_test/upstream/taisei-sim-rebuild/build/src/taisei",
+      "--verify-replay",
+      "research/rsi/evidence/m32_replay_render_20261130/e17_aux_oracle_48700.tsr"
+    ],
+    "desync_lines": [],
+    "env": {
+      "SDL_AUDIODRIVER": "dummy",
+      "SDL_VIDEODRIVER": "dummy",
+      "TAISEI_SIM_SKIP_DIALOG_WAITS": "1"
+    },
+    "pass": true,
+    "returncode": 0,
+    "tsr_bytes": 23254,
+    "tsr_sha256": "4e08621a9ec9919a20086fa296965df1597bbec4dd46d860e69c7a76de52c6f5"
+  },
+  "verify_tampered": {
+    "argv": [
+      "my_test/upstream/taisei-sim-rebuild/build/src/taisei",
+      "--verify-replay",
+      "research/rsi/evidence/m32_replay_render_20261130/e17_aux_oracle_48700_tampered.tsr"
+    ],
+    "desync_lines": [
+      "W: replay/state>replay_state_check_desync: Frame 1200: replay desync detected! 0x0957 != 0x34b9"
+    ],
+    "env": {
+      "SDL_AUDIODRIVER": "dummy",
+      "SDL_VIDEODRIVER": "dummy",
+      "TAISEI_SIM_SKIP_DIALOG_WAITS": "1"
+    },
+    "pass": false,
+    "returncode": 1,
+    "tsr_bytes": 28549,
+    "tsr_sha256": "f7ed1eb83ed6754e62a052051e9243959af7cd2c00f750e521512aa507f28ce4"
+  }
+}

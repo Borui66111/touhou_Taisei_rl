@@ -1,0 +1,39 @@
+{
+ "job_id": "m125-cp1-20261214",
+ "entry": "research/rsi/m125_bomb_decouple.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M125 CP1 (preregistration T-20261128-414, lane A): per lineage, ARM1 = B89-COMBO + combined fork for shield and M98 rule (= M123 ARM) vs ARM2 = combined fork for the shield's move, v1 TTI for the rule trigger only, on val S4 Normal 153000-153015 and S3 Hard 153100-153107 (20k); seed-major queue; per-job hard stop 961,000 (>= worst 960,720, 48 eps); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp1-48500",
+   "args": [
+    "m125-cp1",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "961000"
+   ]
+  },
+  {
+   "name": "cp1-48600",
+   "args": [
+    "m125-cp1",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "961000"
+   ]
+  },
+  {
+   "name": "cp1-48700",
+   "args": [
+    "m125-cp1",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "961000"
+   ]
+  }
+ ]
+}

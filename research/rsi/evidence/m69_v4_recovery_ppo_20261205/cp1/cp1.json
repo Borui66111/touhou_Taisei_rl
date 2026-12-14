@@ -1,0 +1,99 @@
+{
+ "checkpoint": "CP1",
+ "cp1": {
+  "accept_fraction": 0.9444444444444444,
+  "accept_ok": true,
+  "accepted": 34,
+  "attempted": 36,
+  "identity": {
+   "48500": true,
+   "48600": true,
+   "48700": true
+  },
+  "identity_ok": true,
+  "pass": false,
+  "stage3_card": [
+   13,
+   93,
+   100
+  ],
+  "stage3_card_ok": false
+ },
+ "decisions_by_kind": {
+  "card_": 120089,
+  "relabel_": 164213,
+  "train_": 301056
+ },
+ "decisions_cp1": 585358,
+ "failed_jobs": [],
+ "hard_stop": 800000,
+ "identity_detail": {
+  "48500": {
+   "arm_phase0_model_sha256": "1591d4013ae3f3befc185f4940848074cba9768e5e21ba4ba784e29fae662d62",
+   "m68_phase1_init_sha256": "1591d4013ae3f3befc185f4940848074cba9768e5e21ba4ba784e29fae662d62",
+   "model": true,
+   "pass": true,
+   "step_log": true,
+   "train_log": true
+  },
+  "48600": {
+   "arm_phase0_model_sha256": "a68b68a9988ba550e050fb648ec1afe908803257fcaa627451e189a5ac533edd",
+   "m68_phase1_init_sha256": "a68b68a9988ba550e050fb648ec1afe908803257fcaa627451e189a5ac533edd",
+   "model": true,
+   "pass": true,
+   "step_log": true,
+   "train_log": true
+  },
+  "48700": {
+   "arm_phase0_model_sha256": "94c982264859815bf6eabd1c6300ad2597540a71b097a0e5a3a906fa09d2f3f9",
+   "m68_phase1_init_sha256": "94c982264859815bf6eabd1c6300ad2597540a71b097a0e5a3a906fa09d2f3f9",
+   "model": true,
+   "pass": true,
+   "step_log": true,
+   "train_log": true
+  }
+ },
+ "preregistration": "T-20261128-211",
+ "relabel": {
+  "accepted": 34,
+  "attempted": 36,
+  "by_chain_phase": {
+   "48500_phase0": {
+    "accepted": 11,
+    "attempted": 12,
+    "compared_first60": 720,
+    "disagree_first60": 452,
+    "discarded": {
+     "trapped_hit": 1
+    },
+    "labels_added": 1980,
+    "labels_mask_invalid": 4,
+    "trapped": 1
+   },
+   "48600_phase0": {
+    "accepted": 12,
+    "attempted": 12,
+    "compared_first60": 720,
+    "disagree_first60": 405,
+    "discarded": {},
+    "labels_added": 2160,
+    "labels_mask_invalid": 34,
+    "trapped": 0
+   },
+   "48700_phase0": {
+    "accepted": 11,
+    "attempted": 12,
+    "compared_first60": 720,
+    "disagree_first60": 403,
+    "discarded": {
+     "trapped_hit": 1
+    },
+    "labels_added": 1980,
+    "labels_mask_invalid": 31,
+    "trapped": 1
+   }
+  }
+ },
+ "skipped_jobs": [],
+ "task": "M69"
+}

@@ -1,0 +1,100 @@
+{
+ "source": {
+  "cp1": "evidence/m105_s56_cap30_20261211/cp1.json",
+  "results": "fanout/results/m105-cp1-20261211"
+ },
+ "stage5": {
+  "bomb": {
+   "alive_frames_max": 18107,
+   "alive_frames_median": 13103,
+   "episodes": 24,
+   "fatal": {
+    "both": 23,
+    "bullet_only": 39,
+    "fatal_transitions": 79,
+    "laser_proximate": 16,
+    "lasers_present_unmeasured": 1,
+    "neither": 1
+   }
+  },
+  "bomb_life_losses": {
+   "by_boss_state": {
+    "boss_phase_0": 4,
+    "boss_phase_1": 1,
+    "boss_phase_2": 5,
+    "boss_phase_3": 16,
+    "boss_phase_4": 2,
+    "boss_phase_5": 9,
+    "boss_phase_6": 1,
+    "no_boss": 41
+   },
+   "death_step_quartiles": [
+    4441,
+    6638,
+    12911
+   ],
+   "n": 79
+  },
+  "none": {
+   "alive_frames_max": 5740,
+   "alive_frames_median": 1692,
+   "episodes": 24,
+   "fatal": {
+    "both": 8,
+    "bullet_only": 49,
+    "fatal_transitions": 72,
+    "laser_proximate": 3,
+    "lasers_present_unmeasured": 2,
+    "neither": 12
+   }
+  }
+ },
+ "stage6": {
+  "bomb": {
+   "alive_frames_max": 22022,
+   "alive_frames_median": 18990,
+   "episodes": 24,
+   "fatal": {
+    "both": 0,
+    "bullet_only": 64,
+    "fatal_transitions": 73,
+    "laser_proximate": 4,
+    "lasers_present_unmeasured": 4,
+    "neither": 5
+   }
+  },
+  "bomb_life_losses": {
+   "by_boss_state": {
+    "boss_phase_0": 3,
+    "boss_phase_1": 7,
+    "boss_phase_2": 8,
+    "boss_phase_3": 2,
+    "boss_phase_4": 4,
+    "boss_phase_6": 4,
+    "boss_phase_7": 5,
+    "boss_phase_8": 14,
+    "boss_phase_9": 10,
+    "no_boss": 16
+   },
+   "death_step_quartiles": [
+    5391,
+    12411,
+    18648
+   ],
+   "n": 73
+  },
+  "none": {
+   "alive_frames_max": 8571,
+   "alive_frames_median": 3083,
+   "episodes": 24,
+   "fatal": {
+    "both": 8,
+    "bullet_only": 56,
+    "fatal_transitions": 72,
+    "laser_proximate": 1,
+    "lasers_present_unmeasured": 7,
+    "neither": 7
+   }
+  }
+ }
+}

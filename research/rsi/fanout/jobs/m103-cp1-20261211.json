@@ -1,0 +1,5 @@
+{"job_id": "m103-cp1-20261211", "entry": "research/rsi/m103_new_stages_bomb.py", "timeout_minutes": 200, "label_procs": 1,
+ "note": "M103 CP1 (preregistration T-20261128-325 in the ledger): per lineage BOMB (M75 index-107 + S30F + pinned M98 Bomb rule) Stage 2 Easy 135600-135607 and Stage 4 Easy 135700-135707, then NONE (policy alone, report); 20k cap, deterministic; per-job hard stop 520,000; CPU recorded",
+ "matrix": [{"name": "cp1-48500", "args": ["m103-cp1", "--parent", "48500"]},
+            {"name": "cp1-48600", "args": ["m103-cp1", "--parent", "48600"]},
+            {"name": "cp1-48700", "args": ["m103-cp1", "--parent", "48700"]}]}

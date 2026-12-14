@@ -1,0 +1,40 @@
+{
+ "error": "RuntimeError('job label_a_47000 failed rc=1: h unknown>\\'\\nE: resource>load_resource: Failed to locate sfx \\'bomb_reimu_a\\'\\nE: resource>load_resource_finish: Failed to load sfx \\'bomb_reimu_a\\' from \\'<path unknown>\\'\\nE: resource>load_resource: Failed to locate sfx \\'bomb_marisa_b\\'\\nE: resource>load_resource_finish: Failed to load sfx \\'bomb_marisa_b\\' from \\'<path unknown>\\'\\nstage_comain[1] W: resource>_res_get_prehashed: font \\'big\\' was not preloaded\\nstage_comain[1] W: video>video_update_mode_lists: No available fullscreen modes\\nTraceback (most recent call last):\\n  File \"/home/claude/touhou_taisei_rl/research/rsi/m36_teacher_geom.py\", line 782, in <module>\\n    sys.exit(main())\\n             ~~~~^^\\n  File \"/home/claude/touhou_taisei_rl/research/rsi/m36_teacher_geom.py\", line 776, in main\\n    return {\\'run\\': cmd_run, \\'precheck\\': cmd_precheck, \\'label_a\\': cmd_label_a, \\'rollout_b\\': cmd_rollout_b,\\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\\n            \\'label_b\\': cmd_label_b, \\'forkcheck\\': cmd_forkcheck, \\'fresh\\': cmd_fresh, \\'devref\\': cmd_devref,\\n            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\\n            \\'recompute\\': cmd_recompute}[a.cmd](a) or 0\\n            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\\n  File \"/home/claude/touhou_taisei_rl/research/rsi/m36_teacher_geom.py\", line 240, in cmd_label_a\\n    raise RuntimeError(f\\'E2 scores/label differ from M16 pass 1 at {i}\\')\\nRuntimeError: E2 scores/label differ from M16 pass 1 at 1181\\n')",
+ "finished_utc": "2026-11-30T00:58:13Z",
+ "hard_stop": 1500000,
+ "jobs": [
+  {
+   "job": "label_a_47000",
+   "rc": 1,
+   "seconds": 5.2,
+   "tail": "h unknown>'\nE: resource>load_resource: Failed to locate sfx 'bomb_reimu_a'\nE: resource>load_resource_finish: Failed to load sfx 'bomb_reimu_a' from '<path unknown>'\nE: resource>load_resource: Failed to locate sfx 'bomb_marisa_b'\nE: resource>load_resource_finish: Failed to load sfx 'bomb_marisa_b' from '<path unknown>'\nstage_comain[1] W: resource>_res_get_prehashed: font 'big' was not preloaded\nstage_comain[1] W: video>video_update_mode_lists: No available fullscreen modes\nTraceback (most recent call last):\n  File \"/home/claude/touhou_taisei_rl/research/rsi/m36_teacher_geom.py\", line 782, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/home/claude/touhou_taisei_rl/research/rsi/m36_teacher_geom.py\", line 776, in main\n    return {'run': cmd_run, 'precheck': cmd_precheck, 'label_a': cmd_label_a, 'rollout_b': cmd_rollout_b,\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n            'label_b': cmd_label_b, 'forkcheck': cmd_forkcheck, 'fresh': cmd_fresh, 'devref': cmd_devref,\n            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n            'recompute': cmd_recompute}[a.cmd](a) or 0\n            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/home/claude/touhou_taisei_rl/research/rsi/m36_teacher_geom.py\", line 240, in cmd_label_a\n    raise RuntimeError(f'E2 scores/label differ from M16 pass 1 at {i}')\nRuntimeError: E2 scores/label differ from M16 pass 1 at 1181\n"
+  }
+ ],
+ "nproc": 2,
+ "provenance": {
+  "code_commit": "4d929a0e730722093879e6c5d4c1a7426f30379c",
+  "library": "/home/claude/touhou_taisei_rl/my_test/upstream/taisei-sim-rebuild/install/usr/local/lib/x86_64-linux-gnu/libtaisei_sim.so",
+  "library_sha256": "739e9b546dbe3653b546b2ac3649fa7b0551980c2e3c6c7af521e257ecbc4ae4",
+  "nothreads_shim": "/home/claude/liboracle_nothreads.so",
+  "nothreads_shim_sha256": "a8e7beeee1aff883f99cb1bd3da2444374b7a8172f47a4fcef1f74be976fc546",
+  "numpy": "2.5.3",
+  "python": "3.13.18",
+  "student_continuation": "research/rsi/evidence/e13_oracle_relabel_20261129/e13_oracle_of_48500/model.pt",
+  "student_sha256": "cec33e9371c24ba301898c7c2157e6e74a727acc5f3010239a4a4eac9c9674cd",
+  "torch": "2.9.1+cu128"
+ },
+ "started_utc": "2026-11-30T00:58:08Z",
+ "status": "failed",
+ "worst_case": {
+  "dev_reference_m3": 80000,
+  "fidelity_b_fresh": 60720,
+  "precheck_before_prereg": 63094,
+  "set_a_k0": 72000,
+  "set_a_replay": 18662,
+  "set_b_k0": 96000,
+  "set_b_lookahead": 864000,
+  "set_b_pass1": 40000,
+  "set_b_replay": 40000
+ },
+ "worst_case_total": 1334476
+}

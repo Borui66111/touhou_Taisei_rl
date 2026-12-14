@@ -1,0 +1,39 @@
+{
+ "job_id": "m120-cp1-20261213",
+ "entry": "research/rsi/m120_laser_telegraph.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M120 CP1 (preregistration, lane B): per lineage, LATE-107-COMBO (S30F + M98 rule + M112 learned layer) REF = v1 fork vs ARM = tti_fork_tele tele_r6 (v1 + laser telegraphs) in the S30F guard, on val S5 Easy 145000-145007 / S6 Easy 145100-145107 (30k) and S3 Normal 145200-145207 (20k); seed-major queue; per-job hard stop 1,281,000 (>= worst 1,280,720, 48 eps); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp1-48500",
+   "args": [
+    "m120-cp1",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1281000"
+   ]
+  },
+  {
+   "name": "cp1-48600",
+   "args": [
+    "m120-cp1",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1281000"
+   ]
+  },
+  {
+   "name": "cp1-48700",
+   "args": [
+    "m120-cp1",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1281000"
+   ]
+  }
+ ]
+}

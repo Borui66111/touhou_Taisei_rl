@@ -1,0 +1,5 @@
+{"job_id": "m92-cp1-20261210", "entry": "research/rsi/m92_long_s3.py", "timeout_minutes": 330, "label_procs": 1,
+ "note": "M92 CP1 (preregistration in the ledger): per lineage the M90 recipe (M87 ARM: shielded rollouts + shield labels on overrides) with the Stage 3 training cap at 20,000, from M87 ARM's committed index-71 chain state (window 64-71 replayed digest-checked), indices 72-89 in one chain; CONTROL (M90 index 89) and PARENT (M87 ARM index 71) validated on spare cores; ARM-89 committed + validated; val (policy only, 20k caps) S3 Easy 122900-122907, S1 Normal 122920-122923, S1 Easy 122940-122943; rollout blocks 122000-122299 / 122300-122599 / 122600-122899; per-job hard stop 1,615,000; CPU recorded",
+ "matrix": [{"name": "cp1-48500", "args": ["m92-cp1", "--parent", "48500"]},
+            {"name": "cp1-48600", "args": ["m92-cp1", "--parent", "48600"]},
+            {"name": "cp1-48700", "args": ["m92-cp1", "--parent", "48700"]}]}

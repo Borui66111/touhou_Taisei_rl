@@ -1,0 +1,5 @@
+{"job_id": "m83-labels-20261209", "entry": "research/rsi/m83_hit_predictor.py", "timeout_minutes": 200, "label_procs": 4,
+ "note": "M83 data step 2 (preregistration T-20261128-253): per child, M77's 18-action hold-60 fork labels at the committed selection (evidence/m83_hit_predictor_20261209/cp1/selection.json, default_rng(8300)) on the committed rollouts (results/m83-rollouts-20261209, manifests checked), then the fresh-process fidelity re-check of this child's share of the 20 fidelity states",
+ "matrix": [{"name": "label-48500", "args": ["m83-labels", "--cand", "e28r_s3ppo_of_48500"]},
+            {"name": "label-48600", "args": ["m83-labels", "--cand", "e28r_s3ppo_of_48600"]},
+            {"name": "label-48700", "args": ["m83-labels", "--cand", "e28r_s3ppo_of_48700"]}]}

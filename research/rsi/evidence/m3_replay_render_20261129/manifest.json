@@ -1,0 +1,224 @@
+{
+  "brief_task": "M3",
+  "commands": {
+    "clip": "ffmpeg -ss (anchor-180)/30 -i render_X.mp4 -t 8 -vf crop=800:600:240:180 -c:v libx264 -crf 23 X_first_hit_clip.mp4",
+    "developer_checks": "TAISEI_SIM_SKIP_DIALOG_WAITS=1 TAISEI_RES_PATH=$RES TAISEI_STORAGE_PATH=$(mktemp -d) SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy TAISEI_LOG_ASYNC=0 $DEV --verify-replay X.tsr | grep replay_state_check_desync; $DEV tsrtool load X.tsr info",
+    "frames": "ffmpeg -i render_X.mp4 -vf \"select=eq(n\\,N)\" -vframes 1 ...; crop 800x600+240+180 (game window)",
+    "hud_lives": "per-frame count of pink pixels in the Lives heart row (crop 144x24+890+304 of the capture); drops mark the HUD death count",
+    "record": "python research/rsi/m3_replay_gate.py record --library $LIB --resource-path $RES --policy {e7_dagger_seed48700|e2_risk_teacher} --seed 42152 --tsr X.tsr --trace-out X.trace.jsonl.gz",
+    "render": "xvfb-run -a -s \"-screen 0 1280x960x24\" research/rsi/m3_render.sh $EXE $SDL_X11_LIB $RES X.tsr render_X 560",
+    "tamper": "python research/rsi/m3_replay_gate.py tamper --tsr e7_dagger_seed48700.tsr --out e7_tampered_event.tsr  (then verify)",
+    "verify": "python research/rsi/m3_replay_gate.py verify --exe $EXE --resource-path $RES --tsr X.tsr --log-out X.verify.log  (env TAISEI_SIM_SKIP_DIALOG_WAITS=1 SDL_VIDEODRIVER=dummy SDL_AUDIODRIVER=dummy, clean TAISEI_STORAGE_PATH)"
+  },
+  "developer_exe": "same patched checkout, meson buildtype=debug developer=true; used ONLY for tsrtool info and debug-level desync-check logs (supplementary)",
+  "developer_exe_sha256": "1f4599ec42bd5866e25d6e6c97233c8c48fa408d59a667ff072b4ccf8b0df88d",
+  "event": "T-20261128-71",
+  "library_sha256": "4517456f1abb170433c5cc70878feca951851ba0f03e9ff3dd41697979c827d8",
+  "negative_controls": {
+    "recompressed_unmodified": {
+      "desync": null,
+      "note": "re-encoding the events segment alone does not cause desync",
+      "returncode": 0,
+      "tsr_sha256_not_committed": "bbf186b7d5c1a342e8e0546df180ed9409732de95a0c8baa7889600204bc0041"
+    },
+    "tampered_input_event": {
+      "change": "EV_PRESS event #1125 at frame 1150: key value 2 -> 0 (one input)",
+      "desync": "Frame 1200: replay desync detected! 0x5cb1 != 0x5823",
+      "pass_expected_false": true,
+      "returncode": 1,
+      "tsr": "e7_tampered_event.tsr",
+      "tsr_sha256": "030326d9ad4d65e6d4264e0c25d81f4eb80ca0bba86b280b035c64a686b99a6d"
+    }
+  },
+  "not_committed": "full-length renders (41 MB, 70 MB): sha256 recorded above",
+  "policies": {
+    "e2_risk_teacher": {
+      "alive_frames_match_t66": true,
+      "clip": "e2_risk_teacher_first_hit_clip.mp4",
+      "correspondence": {
+        "death_count": {
+          "env_trace": 3,
+          "match": true,
+          "replay_render": "3 = HUD lives 2->1 (video frame 2716) ->0 (video frame 3581), then the replay ends at game over"
+        },
+        "episode_length_frames": {
+          "consistent": true,
+          "env_trace": 3370,
+          "replay": "unknown (exact); desync checks pass at frames 0..3300 every 300 => last frame in [3300, 3600)"
+        },
+        "final_replay_metadata_note": "tsrtool reports \"Final lives used (this stage): 0\" although 3 deaths occurred; save_replay final-stat fields are not used as evidence (discrepancy recorded, not inferred).",
+        "first_hit_frame": {
+          "env_trace_logical_frame": 1997,
+          "replay": "unknown: the render has no game-frame clock (frame-locked at ~15-21 fps). Located by the first HUD lives drop (env: death counted 12 frames after the hit); the red hit flash appears in the frames just before it."
+        },
+        "first_hit_player_position": {
+          "env_trace_norm_xy": [
+            0.9050563295842254,
+            0.9408448321648099
+          ],
+          "render": "visually consistent: trace position overlaid (green) on the rendered pre-hit frame lands on the player sprite",
+          "status": "visual check, not pixel-measured"
+        },
+        "replay_header": {
+          "matches_config": true,
+          "value": "seed 0xa4a8 (42152), Stage 1, ReimuA, Easy, starting lives 2 (tsrtool info, developer build)"
+        }
+      },
+      "developer_desync_checks_ok": 12,
+      "env_trace": {
+        "alive_frames": 3184,
+        "deaths": 3,
+        "decisions": 3384,
+        "final_logical_frame": 3370,
+        "first_hit_player_xy_norm": [
+          0.9050563295842254,
+          0.9408448321648099
+        ],
+        "hit_logical_frames": [
+          1997,
+          2607,
+          3328
+        ]
+      },
+      "expected_alive_t66": 3184,
+      "frames_committed": [
+        "e2_risk_teacher_vf02656_off-60.png",
+        "e2_risk_teacher_vf02676_off-40.png",
+        "e2_risk_teacher_vf02691_off-25.png",
+        "e2_risk_teacher_vf02699_off-17.png",
+        "e2_risk_teacher_vf02706_off-10.png",
+        "e2_risk_teacher_vf02716_off+0.png",
+        "e2_risk_teacher_vf02731_off+15.png"
+      ],
+      "overlay_frames": [
+        "e2_risk_teacher_trace_overlay_vf02691.png",
+        "e2_risk_teacher_trace_overlay_vf02699.png"
+      ],
+      "render": {
+        "capture_fps": 30,
+        "duration_s": 164.6,
+        "first_hit_anchor_video_frame": 2716,
+        "full_mp4_bytes": 41386993,
+        "full_mp4_sha256_not_committed": "80bf22ee0a1c3fbff765856a40dfa8a99048e9a8021f67b0d599c1178bd3e0b6",
+        "game_rc": 0,
+        "game_wall_seconds": 162,
+        "hit_flash_visible_video_frames": "~2699-2706 (red flash; see frames off-17, off-10)",
+        "hud_lives_drops_video_frame": [
+          2716,
+          3581
+        ],
+        "nb_frames": 4938
+      },
+      "tsr_bytes": 11490,
+      "tsr_sha256": "27d6bbbda0931cda6a540004bc03733ae25f1a8c8f46138ea0fd49bc60a77e6b",
+      "verify_official": {
+        "desync_lines": 0,
+        "pass": true,
+        "returncode": 0
+      }
+    },
+    "e7_dagger_seed48700": {
+      "alive_frames_match_t66": true,
+      "clip": "e7_dagger_seed48700_first_hit_clip.mp4",
+      "correspondence": {
+        "death_count": {
+          "env_trace": 3,
+          "match": true,
+          "replay_render": "3 = HUD lives 2->1 (video frame 5449) ->0 (video frame 7186), then the replay ends at game over"
+        },
+        "episode_length_frames": {
+          "consistent": true,
+          "env_trace": 4983,
+          "replay": "unknown (exact); desync checks pass at frames 0..4800 every 300 => last frame in [4800, 5100)"
+        },
+        "final_replay_metadata_note": "tsrtool reports \"Final lives used (this stage): 0\" although 3 deaths occurred; save_replay final-stat fields are not used as evidence (discrepancy recorded, not inferred).",
+        "first_hit_frame": {
+          "env_trace_logical_frame": 3664,
+          "replay": "unknown: the render has no game-frame clock (frame-locked at ~15-21 fps). Located by the first HUD lives drop (env: death counted 12 frames after the hit); the red hit flash appears in the frames just before it."
+        },
+        "first_hit_player_position": {
+          "env_trace_norm_xy": [
+            0.9666666666666667,
+            0.9525579052366477
+          ],
+          "render": "visually consistent: trace position overlaid (green) on the rendered pre-hit frame lands on the player sprite",
+          "status": "visual check, not pixel-measured"
+        },
+        "replay_header": {
+          "matches_config": true,
+          "value": "seed 0xa4a8 (42152), Stage 1, ReimuA, Easy, starting lives 2 (tsrtool info, developer build)"
+        }
+      },
+      "developer_desync_checks_ok": 17,
+      "env_trace": {
+        "alive_frames": 4797,
+        "deaths": 3,
+        "decisions": 4997,
+        "final_logical_frame": 4983,
+        "first_hit_player_xy_norm": [
+          0.9666666666666667,
+          0.9525579052366477
+        ],
+        "hit_logical_frames": [
+          3664,
+          4682,
+          4941
+        ]
+      },
+      "expected_alive_t66": 4797,
+      "frames_committed": [
+        "e7_dagger_seed48700_vf05389_off-60.png",
+        "e7_dagger_seed48700_vf05409_off-40.png",
+        "e7_dagger_seed48700_vf05424_off-25.png",
+        "e7_dagger_seed48700_vf05431_off-18.png",
+        "e7_dagger_seed48700_vf05439_off-10.png",
+        "e7_dagger_seed48700_vf05449_off+0.png",
+        "e7_dagger_seed48700_vf05464_off+15.png"
+      ],
+      "overlay_frames": [
+        "e7_dagger_seed48700_trace_overlay_vf05424.png",
+        "e7_dagger_seed48700_trace_overlay_vf05431.png"
+      ],
+      "render": {
+        "capture_fps": 30,
+        "duration_s": 257.57,
+        "first_hit_anchor_video_frame": 5449,
+        "full_mp4_bytes": 70139600,
+        "full_mp4_sha256_not_committed": "8e95a7ccb2726785c8df4d7f2ad62e482318d16a55adf3e0598fc77fdf311bba",
+        "game_rc": 0,
+        "game_wall_seconds": 255,
+        "hit_flash_visible_video_frames": "~5424-5439 (red flash; see frames off-25..off-10)",
+        "hud_lives_drops_video_frame": [
+          5449,
+          7186
+        ],
+        "nb_frames": 7727
+      },
+      "tsr_bytes": 15623,
+      "tsr_sha256": "d5f347c87e6d0ef44922ff5fa8ba90f7286dd7deeaa32b82b632044d5893fe38",
+      "verify_official": {
+        "desync_lines": 0,
+        "pass": true,
+        "returncode": 0
+      }
+    }
+  },
+  "renderer": "Taisei gl33 backend on Mesa llvmpipe (LLVM 20.1.2), Mesa 25.2.8, Xvfb 1280x960x24; game window 800x600; ~15-21 game fps (frame-locked, slower than real time)",
+  "schema": "m3_replay_render_gate_v1",
+  "sdl3": {
+    "render_only": "same tag/commit, SDL_X11=ON, loaded via LD_LIBRARY_PATH for playback",
+    "sim_and_verify": "taisei-3.4.12 @28c0ecf4 SDL_X11=OFF (build_native_with_shared_sdl3.sh)"
+  },
+  "sealed_final_seeds_used": 0,
+  "seed": 42152,
+  "taisei_exe": "build_rebuilt_sim.sh build/src/taisei (debugoptimized, developer=false)",
+  "taisei_exe_sha256": "31bd3d30f52f367bc84d2efb37fb964f0f3e88009114259b4ff58071dd29ce30",
+  "task": {
+    "character": "Reimu A",
+    "difficulty_id": 1,
+    "max_frames": 10000,
+    "policy": "deterministic argmax",
+    "skills": "NONE",
+    "stage_id": 1
+  }
+}

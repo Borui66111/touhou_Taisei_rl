@@ -1,0 +1,5 @@
+{"job_id": "m94-run-20261210", "entry": "research/rsi/m94_s30f_confirm.py", "timeout_minutes": 240, "label_procs": 1,
+ "note": "M94 final checkpoint (preregistration T-20261128-296): COMBO = M75 index-107 per lineage with shield arms S30 (m81 ShieldGuard h=30) and S30F (tti_shield_ext h=30 + least-bad fallback), both arms in the same job (same CPU, recorded); Stage 1 Hard 134000-134015 and Stage 3 Easy 134100-134115 interleaved per seed (Hard first), Normal guard 134200-134203 last; 20k caps, M56 observer fail closed; per-job hard stop 1,133,333; collected locally (m94_s30f_confirm.py collect)",
+ "matrix": [{"name": "run-48500", "args": ["m94-run", "--cand", "m75_arm_of_48500"]},
+            {"name": "run-48600", "args": ["m94-run", "--cand", "m75_arm_of_48600"]},
+            {"name": "run-48700", "args": ["m94-run", "--cand", "m75_arm_of_48700"]}]}

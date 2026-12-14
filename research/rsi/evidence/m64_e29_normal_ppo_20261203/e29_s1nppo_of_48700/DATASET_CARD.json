@@ -1,0 +1,215 @@
+{
+ "action_histogram_v3m3_labels": [
+  188058,
+  1443,
+  0,
+  9783,
+  8944,
+  422,
+  483,
+  0,
+  0,
+  0,
+  3079,
+  2524,
+  37435,
+  39582,
+  6995,
+  8065,
+  9209,
+  10122
+ ],
+ "aux_buffer": {
+  "cap": 200000,
+  "final_composition_before_last_phase_states": {
+   "parts": [
+    {
+     "part": "phase3",
+     "source": "m61",
+     "start": 704,
+     "stop": 25088
+    },
+    {
+     "part": "phase4",
+     "source": "m61",
+     "start": 0,
+     "stop": 25088
+    },
+    {
+     "part": "phase5",
+     "source": "m61",
+     "start": 0,
+     "stop": 25088
+    },
+    {
+     "part": "phase6",
+     "source": "m61",
+     "start": 0,
+     "stop": 25088
+    },
+    {
+     "part": "phase7",
+     "source": "m61",
+     "start": 0,
+     "stop": 25088
+    },
+    {
+     "part": "phase8",
+     "source": "m61",
+     "start": 0,
+     "stop": 25088
+    },
+    {
+     "part": "phase9",
+     "source": "m61",
+     "start": 0,
+     "stop": 25088
+    },
+    {
+     "part": "phase10",
+     "source": "m61",
+     "start": 0,
+     "stop": 25088
+    }
+   ],
+   "size_at_start": 200000
+  },
+  "initial": "the lineage M54 aggregate (150,000 Easy states incl. Stage 3; rebuilt by replay, committed aggregate labels)",
+  "note": "FIFO: after the run the buffer holds the most recent 200,000 states"
+ },
+ "episodes": 35,
+ "executed_equals_label_share": 0.5292140894819466,
+ "features_note": "TSKILL3 v1 features are reproducible by replaying steps/ (digests logged; difficulty = Normal on even phase indices, Easy on odd ones); not saved",
+ "features_saved": false,
+ "files": [
+  "steps/",
+  "labels/",
+  "train.jsonl",
+  "phases.jsonl",
+  "telemetry/",
+  "difficulty/",
+  "torch_seeds.jsonl"
+ ],
+ "game_seeds": {
+  "dev_eval_used": [],
+  "sealed_used": [],
+  "train": [
+   93100,
+   93101,
+   93102,
+   93103,
+   93104,
+   93105,
+   93106,
+   93107,
+   93108,
+   93109,
+   93110,
+   93111,
+   93112,
+   93113,
+   93114,
+   93115,
+   93116,
+   93117,
+   93118,
+   93119,
+   93120,
+   93121,
+   93122,
+   93123,
+   93124,
+   93125,
+   93126,
+   93127,
+   93128,
+   93129,
+   93130,
+   93131,
+   93132,
+   93133,
+   93134
+  ],
+  "train_easy": [
+   93105,
+   93106,
+   93107,
+   93111,
+   93112,
+   93113,
+   93117,
+   93118,
+   93119,
+   93123,
+   93124,
+   93125,
+   93128,
+   93129,
+   93130,
+   93133,
+   93134
+  ],
+  "train_normal": [
+   93100,
+   93101,
+   93102,
+   93103,
+   93104,
+   93108,
+   93109,
+   93110,
+   93114,
+   93115,
+   93116,
+   93120,
+   93121,
+   93122,
+   93126,
+   93127,
+   93131,
+   93132
+  ]
+ },
+ "known_defects": [
+  "v3-m3 extrapolates bullets linearly; lasers scored as points (no lasers on Stage 1).",
+  "Rollout actions are sampled (PPO), so the states are on-policy for the stochastic policy, not the deterministic evaluation policy.",
+  "A phase boundary ends the running episode (the remainder is never played).",
+  "Non-alive (respawn) and invulnerable states are labelled and trained on (as E8-E28).",
+  "The aux buffer mixes Easy (M54 aggregate, odd phases) and Normal (even phases) states."
+ ],
+ "labels": "aux label = teacher v3-m3 (risk_aware_scores_geom margin 3; m58.v3m3) on the pre-step snapshot of every rollout state, both difficulties (stored in the M61 field name \"v31\"; on Stage 1 v3.1 = v3-m3, M49)",
+ "labels_mask_invalid": 33,
+ "name": "e29_s1nppo_of_48700_rollouts_and_aux_buffer",
+ "near_tie_note": "QA-12: collapsed fields drop the duplicate stay (action 9); v3-m3 scores",
+ "near_tie_share_top2_margin_lt_1": 0.8393593014128728,
+ "oracle_fatal_label_rate_sample": {
+  "easy": {
+   "fatal": 2,
+   "nonempty_safe_set": 49,
+   "rate": 0.04081632653061224,
+   "sampled": 50
+  },
+  "label_jobs_missing": 0,
+  "normal": {
+   "fatal": 1,
+   "nonempty_safe_set": 50,
+   "rate": 0.02,
+   "sampled": 50
+  },
+  "oracle": "M25_BESTOF_H120",
+  "sampling": "50 Normal + 50 Easy uniform pre-step-alive vulnerable rollout states, seed 6161; e13b_bestof_relabel.py lazy query of the v3-m3 label + non-empty safe-set scan (H = 120, K_HOLD = 8, continuations {E2 teacher, E13 ORACLE-48500 student}), the state's difficulty, Stage 1, 20k cap"
+ },
+ "preregistration": "T-20261128-197",
+ "share_within_120_before_a_death_of_the_rollout_policy": 0.010302197802197802,
+ "source_checkpoint_sha256": "e379753e19ccea52948a42358c44aead0623505f4b5adae76aef833b615a8e2b",
+ "source_policy": "E28r child 48700 (M63; TSKILL3 v1, 612 inputs) -> E29 anchored-PPO student; on-policy PPO rollouts (sampled actions, wall mask on, skills NONE), critic warm-up 25,088 (Stage 1 Normal) then 12 x 25,088 decisions, Stage 1 difficulties Normal, Easy, Normal, ...",
+ "states": 326144,
+ "states_by_difficulty": {
+  "easy": 150528,
+  "normal": 175616
+ },
+ "stay_share_v3m3_labels": 0.5766103316326531,
+ "task": "M64",
+ "teacher_near_tie_gap_lt_0.01_collapsed_17": 0.007300456240188383,
+ "teacher_near_tie_gap_lt_1_collapsed_17": 0.6858688186813187
+}

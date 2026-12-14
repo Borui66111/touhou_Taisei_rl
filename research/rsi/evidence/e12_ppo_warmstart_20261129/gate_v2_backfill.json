@@ -1,0 +1,175 @@
+{
+ "arms": {
+  "e11/v1_48800": {
+   "files": 8,
+   "gate_v1": "PASS",
+   "gate_v2": "FAIL",
+   "gate_v2_reasons": [
+    "outward_command_rate 0.9871 > 0.05 (mask off)"
+   ],
+   "jitter_rate": 0.0,
+   "movement_mask": false,
+   "outward_command_rate": 0.9871113259223457,
+   "stay_rate": 0.0,
+   "teacher_shadow_jitter_rate": 0.0,
+   "teacher_shadow_stay_rate": 0.01304978250362494,
+   "unjustified_stay_rate": 0.0
+  },
+  "e11/v1_48900": {
+   "files": 8,
+   "gate_v1": "PASS",
+   "gate_v2": "FAIL",
+   "gate_v2_reasons": [
+    "outward_command_rate 0.9911 > 0.05 (mask off)"
+   ],
+   "jitter_rate": 0.0,
+   "movement_mask": false,
+   "outward_command_rate": 0.9911216336194141,
+   "stay_rate": 0.0,
+   "teacher_shadow_jitter_rate": 0.0,
+   "teacher_shadow_stay_rate": 0.0038472920982539215,
+   "unjustified_stay_rate": 0.0
+  },
+  "e11/v1_49000": {
+   "files": 8,
+   "gate_v1": "PASS",
+   "gate_v2": "FAIL",
+   "gate_v2_reasons": [
+    "outward_command_rate 0.9871 > 0.05 (mask off)"
+   ],
+   "jitter_rate": 0.0,
+   "movement_mask": false,
+   "outward_command_rate": 0.9871113259223457,
+   "stay_rate": 0.0,
+   "teacher_shadow_jitter_rate": 0.0,
+   "teacher_shadow_stay_rate": 0.01304978250362494,
+   "unjustified_stay_rate": 0.0
+  },
+  "e11/v2_48800": {
+   "files": 8,
+   "gate_v1": "FAIL",
+   "gate_v2": "FAIL",
+   "gate_v2_reasons": [
+    "unjustified_stay_rate 0.0571 > 0.0200",
+    "jitter_rate 0.5919 > teacher shadow 0.0036 + 0.1"
+   ],
+   "jitter_rate": 0.5918623755677974,
+   "movement_mask": true,
+   "outward_command_rate": 0.0,
+   "stay_rate": 0.07655963745058336,
+   "teacher_shadow_jitter_rate": 0.00357591572436455,
+   "teacher_shadow_stay_rate": 0.045800790666280976,
+   "unjustified_stay_rate": 0.05708224857776492
+  },
+  "e11/v2_48900": {
+   "files": 8,
+   "gate_v1": "FAIL",
+   "gate_v2": "FAIL",
+   "gate_v2_reasons": [
+    "unjustified_stay_rate 0.1166 > 0.0200",
+    "jitter_rate 0.3974 > teacher shadow 0.0179 + 0.1"
+   ],
+   "jitter_rate": 0.3973951083714456,
+   "movement_mask": true,
+   "outward_command_rate": 0.0,
+   "stay_rate": 0.11664352311049395,
+   "teacher_shadow_jitter_rate": 0.01789620202823623,
+   "teacher_shadow_stay_rate": 0.04334457448918865,
+   "unjustified_stay_rate": 0.11664352311049395
+  },
+  "e11/v2_49000": {
+   "files": 8,
+   "gate_v1": "FAIL",
+   "gate_v2": "FAIL",
+   "gate_v2_reasons": [
+    "unjustified_stay_rate 0.5296 > 0.0200",
+    "stay_rate exceeds teacher shadow by 0.5324 > 0.2",
+    "jitter_rate 0.2777 > teacher shadow 0.0036 + 0.1"
+   ],
+   "jitter_rate": 0.2777187046882552,
+   "movement_mask": true,
+   "outward_command_rate": 0.0,
+   "stay_rate": 0.5442183431382004,
+   "teacher_shadow_jitter_rate": 0.0035766070565490574,
+   "teacher_shadow_stay_rate": 0.011862281801523773,
+   "unjustified_stay_rate": 0.5295592631883499
+  },
+  "m10/e1repro_control": {
+   "files": 4,
+   "gate_v1": "PASS",
+   "gate_v2": "FAIL",
+   "gate_v2_reasons": [
+    "outward_command_rate 0.8866 > 0.05 (mask off)"
+   ],
+   "jitter_rate": 0.0,
+   "movement_mask": false,
+   "outward_command_rate": 0.8865910607071381,
+   "stay_rate": 0.0,
+   "teacher_shadow_jitter_rate": 0.0003348961821835231,
+   "teacher_shadow_stay_rate": 0.01467645096731154,
+   "unjustified_stay_rate": 0.0
+  },
+  "m10/e7_48700": {
+   "files": 4,
+   "gate_v1": "FAIL",
+   "gate_v2": "FAIL",
+   "gate_v2_reasons": [
+    "unjustified_stay_rate 0.0400 > 0.0200",
+    "stay_rate exceeds teacher shadow by 0.2372 > 0.2"
+   ],
+   "jitter_rate": 0.009088817303267372,
+   "movement_mask": false,
+   "outward_command_rate": 0.003564037709818349,
+   "stay_rate": 0.7658082317774201,
+   "teacher_shadow_jitter_rate": 0.0031063046479521397,
+   "teacher_shadow_stay_rate": 0.528627270636928,
+   "unjustified_stay_rate": 0.0400091975166705
+  },
+  "m10/e8_child_48600": {
+   "files": 4,
+   "gate_v1": "FAIL",
+   "gate_v2": "FAIL",
+   "gate_v2_reasons": [
+    "unjustified_stay_rate 0.0445 > 0.0200"
+   ],
+   "jitter_rate": 0.024171668173970238,
+   "movement_mask": false,
+   "outward_command_rate": 0.011586818966225656,
+   "stay_rate": 0.6832936149231654,
+   "teacher_shadow_jitter_rate": 0.00517964318013648,
+   "teacher_shadow_stay_rate": 0.5813131728161722,
+   "unjustified_stay_rate": 0.04453940340208727
+  },
+  "m10/heuristic": {
+   "files": 4,
+   "gate_v1": "FAIL",
+   "gate_v2": "FAIL",
+   "gate_v2_reasons": [
+    "unjustified_stay_rate 0.0213 > 0.0200",
+    "outward_command_rate 0.4265 > 0.05 (mask off)"
+   ],
+   "jitter_rate": 0.006374111301789654,
+   "movement_mask": false,
+   "outward_command_rate": 0.42651014918072877,
+   "stay_rate": 0.4783565663976522,
+   "teacher_shadow_jitter_rate": 0.01078695758764403,
+   "teacher_shadow_stay_rate": 0.43042308632917586,
+   "unjustified_stay_rate": 0.02127659574468085
+  },
+  "m10/teacher": {
+   "files": 4,
+   "gate_v1": "PASS",
+   "gate_v2": "PASS",
+   "gate_v2_reasons": [],
+   "jitter_rate": 0.019353015962706596,
+   "movement_mask": false,
+   "outward_command_rate": 0.0,
+   "stay_rate": 0.8023994354269584,
+   "teacher_shadow_jitter_rate": 0.019353015962706596,
+   "teacher_shadow_stay_rate": 0.8023994354269584,
+   "unjustified_stay_rate": 0.0
+  }
+ },
+ "note": "information only; recomputed from committed traces",
+ "schema": "freeze_gate_v2_backfill_v1"
+}

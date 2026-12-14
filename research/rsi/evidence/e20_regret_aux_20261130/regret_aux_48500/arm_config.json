@@ -1,0 +1,11 @@
+{
+ "arm": "REGRET-AUX",
+ "base": "e17_ppo_aux_oracle.cmd_train arm TEACHER",
+ "train_call": {
+  "entropy_coef": 0.01,
+  "grad_telemetry": true,
+  "seed": 48500,
+  "total_steps": 120832
+ },
+ "weight": "w = 1 + min(r, 20)/5, r = S(label) - S(argmax wall-masked logits), normalised to minibatch mean 1"
+}

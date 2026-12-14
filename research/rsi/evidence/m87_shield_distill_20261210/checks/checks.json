@@ -1,0 +1,132 @@
+{
+ "blocks": {
+  "48500": [
+   119500,
+   119599
+  ],
+  "48600": [
+   119600,
+   119699
+  ],
+  "48700": [
+   119700,
+   119799
+  ]
+ },
+ "decisions": 202752,
+ "m75_sha256": "934813a30c94c715c949ab7ea65b317cc44a805ef41ce26081f55eb9be54fa72",
+ "pass": true,
+ "seed_audit": {
+  "forbidden": [
+   [
+    42152,
+    42167
+   ],
+   [
+    43000,
+    43099
+   ],
+   [
+    47000,
+    47999
+   ],
+   [
+    50500,
+    58799
+   ],
+   [
+    60500,
+    69699
+   ],
+   [
+    70500,
+    76599
+   ],
+   [
+    60500,
+    69699
+   ],
+   [
+    70500,
+    83199
+   ],
+   [
+    86100,
+    88199
+   ],
+   [
+    93100,
+    94099
+   ],
+   [
+    44000,
+    44015
+   ],
+   [
+    95000,
+    95001
+   ],
+   [
+    96000,
+    96399
+   ],
+   [
+    119200,
+    119499
+   ]
+  ],
+  "training_blocks": {
+   "m61_48500": [
+    119500,
+    119599
+   ],
+   "m61_48600": [
+    119600,
+    119699
+   ],
+   "m61_48700": [
+    119700,
+    119799
+   ]
+  }
+ },
+ "smoke": {
+  "ctrl_shield_files": [],
+  "decisions": {
+   "ctrl": 1024,
+   "shield": 1024
+  },
+  "first_override": 704,
+  "prefix_identical": true,
+  "shield_consistency": {
+   "alive_decisions": 1024,
+   "alive_overrides": 4,
+   "decisions": 1024,
+   "h": 30,
+   "label_mismatch": 0,
+   "move_mismatch": 0,
+   "ok": true,
+   "override_rate_alive": 0.00390625,
+   "overrides": 4,
+   "phase": 48
+  }
+ },
+ "smoke_ctrl_rc": 0,
+ "smoke_shield_rc": 0,
+ "torch_seed_offset": 8700000,
+ "tti_shield_sha256": "1ceaa6d46690fd9d2448f484c836268509b892a1388c30b9eafadb419f055ccd",
+ "window": {
+  "digest_mismatches": 0,
+  "indices": [
+   40,
+   41,
+   42,
+   43,
+   44,
+   45,
+   46,
+   47
+  ],
+  "ok": true
+ }
+}

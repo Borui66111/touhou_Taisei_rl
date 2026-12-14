@@ -1,0 +1,131 @@
+{
+ "action_histogram": [
+  58097,
+  2734,
+  23,
+  5486,
+  6048,
+  697,
+  845,
+  869,
+  17,
+  0,
+  4243,
+  5172,
+  18584,
+  18750,
+  7248,
+  7594,
+  6773,
+  6820
+ ],
+ "episodes": 30,
+ "features_note": "TSKILL3 v1 features are reproducible by replaying steps/ (digests checked); not saved",
+ "features_saved": false,
+ "files": [
+  "aggregate_labels.npz",
+  "steps/"
+ ],
+ "game_seeds": {
+  "dev_eval_used": [],
+  "sealed_used": [],
+  "train_stage1": [
+   64600,
+   64601,
+   64602,
+   64603,
+   64604,
+   64605,
+   64606,
+   64607,
+   64608
+  ],
+  "train_stage3": [
+   61600,
+   61601,
+   61602,
+   61603,
+   61604,
+   61605,
+   61606,
+   61607,
+   61608,
+   61609,
+   61610,
+   61611,
+   61612,
+   61613,
+   61614,
+   61615,
+   61616,
+   61617,
+   61618,
+   61619,
+   61620
+  ]
+ },
+ "known_defects": [
+  "v3.1 extrapolates bullets linearly (finite-difference velocity for PFLAG_NOMOVE bullets); curving trails still mis-extrapolate at longer horizons (auditor run 5: k = 14 residual > 3 px on 44%).",
+  "Lasers are scored by the teacher as points with half-width + 6 (QA-10/QA-13 family); TSKILL3 v1 laser TTI uses the visual half-width (QA-13, M50 H50l FALSIFIED, v1 kept).",
+  "Best-of \"safe\" is a lower bound (M25); both continuations were developed on Stage 1 (E2 teacher, E13 ORACLE-48500 student), so on Stage 3 states the oracle is weaker.",
+  "Non-alive (respawn) and invulnerable states are labelled and trained on (as E8-E22c)."
+ ],
+ "labels": "training label = teacher v3.1 (first argmax of risk_aware_scores_geom, margin 3, velocity_mode fd_nomove, M49); v3-m3 and E2 labels stored per state (report only)",
+ "labels_mask_invalid": 154,
+ "name": "e24_s3cur_of_48600_final_aggregate",
+ "near_tie_note": "QA-12: collapsed fields drop the duplicate stay (action 9)",
+ "near_tie_share_top2_margin_lt_1": 0.7212333333333333,
+ "nomove_override_states": 17776,
+ "nomove_override_states_by_stage": {
+  "1": 0,
+  "3": 17776
+ },
+ "oracle_fatal_label_rate_sample": {
+  "by_stage": {
+   "1": {
+    "e2_label_fatal": 0,
+    "nonempty_safe_set": 48,
+    "sampled": 48,
+    "v31_label_fatal": 0
+   },
+   "3": {
+    "e2_label_fatal": 2,
+    "nonempty_safe_set": 52,
+    "sampled": 52,
+    "v31_label_fatal": 2
+   }
+  },
+  "e2_label_fatal": 2,
+  "e2_label_fatal_rate": 0.02,
+  "label_jobs_missing": 0,
+  "nonempty_safe_set": 100,
+  "oracle": "M25_BESTOF_H120",
+  "sample_size": 100,
+  "sampling": "uniform over pre-step-alive vulnerable states of the final aggregate (both stages), seed 1717; e13b_bestof_relabel.py label run with the state's stage (lazy query of the v3.1 and E2 labels + non-empty best-of safe-set scan, H = 120, K_HOLD = 8, continuations {E2 teacher, E13 ORACLE-48500 student})",
+  "v31_label_fatal": 2,
+  "v31_label_fatal_rate": 0.02
+ },
+ "preregistration": "T-20261128-169",
+ "source_checkpoint_sha256": "d123ae1efd5400ff2093fac4c7bb57d28bef3be466557747a6e2ac1826ca1f47",
+ "source_policy": "E22c child 48600 (init, TSKILL3 v1, 612 inputs) -> E24 student; on-policy DAgger rollouts, beta = 0, wall mask on; iterations 0/2/4 Stage 3 Easy, 1/3/5 Stage 1 Easy",
+ "states": 150000,
+ "states_by_stage": {
+  "1": 75000,
+  "3": 75000
+ },
+ "states_with_nomove_slot": 18076,
+ "stay_share": 0.38731333333333334,
+ "stay_share_by_stage": {
+  "1": 0.44333333333333336,
+  "3": 0.33129333333333333
+ },
+ "task": "M54",
+ "v31_near_tie_gap_lt_0.01_collapsed_17": 0.0077866666666666666,
+ "v31_near_tie_gap_lt_1_collapsed_17": 0.58902,
+ "v31_vs_e2_label_change_rate": 0.17454,
+ "v31_vs_m3_label_change_rate": 0.027606666666666668,
+ "v31_vs_m3_label_change_rate_by_stage": {
+  "1": 0.0,
+  "3": 0.055213333333333336
+ }
+}

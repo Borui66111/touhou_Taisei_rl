@@ -1,0 +1,472 @@
+{
+ "all_pass": true,
+ "anatomy_replay": {
+  "first_hit": 9196,
+  "rc": 0,
+  "state": 9195,
+  "summary": {
+   "oracle_frames": 3240,
+   "replay": 9196,
+   "seed": 42152,
+   "states": 1
+  }
+ },
+ "decisions": {
+  "anatomy_check": 12436,
+  "evalpath_48500": 12590,
+  "evalpath_48600": 13602,
+  "evalpath_48700": 6349,
+  "fidelity": 202248,
+  "relabel": 97961,
+  "relabel_full": 33401,
+  "rollout_chain_it0": 1000,
+  "rollout_chain_it1": 1000,
+  "rollout_det_a_it0": 1000,
+  "rollout_det_b_it0": 1000,
+  "rollout_relabel_48600_it0": 25000,
+  "total": 407587
+ },
+ "eval_path_identity": {
+  "48500": {
+   "deaths": 1,
+   "first_difference": null,
+   "m54_rows": 12590,
+   "observer_identical": true,
+   "rc": 0,
+   "report_identical": true,
+   "rows": 12590,
+   "trace_identical": true,
+   "wall_s": 46.2,
+   "won": true
+  },
+  "48600": {
+   "deaths": 2,
+   "first_difference": null,
+   "m54_rows": 13602,
+   "observer_identical": true,
+   "rc": 0,
+   "report_identical": true,
+   "rows": 13602,
+   "trace_identical": true,
+   "wall_s": 50.2,
+   "won": true
+  },
+  "48700": {
+   "deaths": 3,
+   "first_difference": null,
+   "m54_rows": 6349,
+   "observer_identical": true,
+   "rc": 0,
+   "report_identical": true,
+   "rows": 6349,
+   "trace_identical": true,
+   "wall_s": 24.0,
+   "won": false
+  }
+ },
+ "iterate": {
+  "chain_it0_equals_det": true,
+  "chain_it0_first_seed": 70500,
+  "chain_it1_first_seed": 70501,
+  "determinism_it0_identical": true,
+  "runs": {
+   "fit_chain_it0": {
+    "rc": 0,
+    "wall_s": 2.5
+   },
+   "fit_chain_it1": {
+    "rc": 0,
+    "wall_s": 2.5
+   },
+   "rollout_chain_it0": {
+    "rc": 0,
+    "wall_s": 3.3
+   },
+   "rollout_chain_it1": {
+    "rc": 0,
+    "wall_s": 3.5
+   },
+   "rollout_det_a_it0": {
+    "rc": 0,
+    "wall_s": 3.5
+   },
+   "rollout_det_b_it0": {
+    "rc": 0,
+    "wall_s": 3.6
+   }
+  },
+  "train_log": [
+   {
+    "arm": "control",
+    "beta": 0.0,
+    "dataset": 1000,
+    "episodes": [],
+    "executed_m3_agreement": 0.741,
+    "iteration": 0,
+    "labeller": "v3-m3",
+    "labels_mask_invalid": 0,
+    "mask_intervened": 0,
+    "next_seed": 70501,
+    "rollout_completed_episodes": 0,
+    "rollout_elapsed_s": 2.1,
+    "rollout_hits": 0,
+    "rollout_mean_alive_frames": null,
+    "rollout_model_sha256": "c41c68ca39893a82dab228d80347724903c6e5f99944330f1b529cdef2832fe8",
+    "stage": 1,
+    "steps": 1000,
+    "train_accuracy": 0.8579999804496765,
+    "train_accuracy_vs_m3": 0.858,
+    "train_loss": 0.5866781994700432
+   },
+   {
+    "arm": "control",
+    "beta": 0.0,
+    "dataset": 2000,
+    "episodes": [],
+    "executed_m3_agreement": 0.767,
+    "iteration": 1,
+    "labeller": "v3-m3",
+    "labels_mask_invalid": 0,
+    "mask_intervened": 0,
+    "next_seed": 70502,
+    "rollout_completed_episodes": 0,
+    "rollout_elapsed_s": 2.3,
+    "rollout_hits": 0,
+    "rollout_mean_alive_frames": null,
+    "rollout_model_sha256": "e6c84255ef3bc98d0474e9615443099a0a0ea5fbb1c53b50f21fa9b2d55ba6eb",
+    "stage": 1,
+    "steps": 1000,
+    "train_accuracy": 0.9139999747276306,
+    "train_accuracy_vs_m3": 0.914,
+    "train_loss": 0.391619252661864
+   }
+  ]
+ },
+ "relabel_check": {
+  "episode": 71601,
+  "fidelity": {
+   "equal": 20,
+   "pairs": 20,
+   "rows": [
+    {
+     "action": 16,
+     "equal": true,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 7785
+    },
+    {
+     "action": 11,
+     "equal": true,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 7790
+    },
+    {
+     "action": 0,
+     "equal": true,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 7791
+    },
+    {
+     "action": 2,
+     "equal": true,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 7792
+    },
+    {
+     "action": 12,
+     "equal": true,
+     "policy": "student",
+     "rc": 0,
+     "s": 7792
+    },
+    {
+     "action": 1,
+     "equal": true,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 7794
+    },
+    {
+     "action": 2,
+     "equal": true,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 7794
+    },
+    {
+     "action": 10,
+     "equal": true,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 7795
+    },
+    {
+     "action": 3,
+     "equal": true,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 7797
+    },
+    {
+     "action": 4,
+     "equal": true,
+     "policy": "student",
+     "rc": 0,
+     "s": 11786
+    },
+    {
+     "action": 17,
+     "equal": true,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 11786
+    },
+    {
+     "action": 8,
+     "equal": true,
+     "policy": "student",
+     "rc": 0,
+     "s": 11788
+    },
+    {
+     "action": 9,
+     "equal": true,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 11788
+    },
+    {
+     "action": 15,
+     "equal": true,
+     "policy": "student",
+     "rc": 0,
+     "s": 11789
+    },
+    {
+     "action": 13,
+     "equal": true,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 11793
+    },
+    {
+     "action": 10,
+     "equal": true,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 11795
+    },
+    {
+     "action": 0,
+     "equal": true,
+     "policy": "student",
+     "rc": 0,
+     "s": 11797
+    },
+    {
+     "action": 13,
+     "equal": true,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 11797
+    },
+    {
+     "action": 12,
+     "equal": true,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 11799
+    },
+    {
+     "action": 3,
+     "equal": true,
+     "policy": "student",
+     "rc": 0,
+     "s": 11800
+    }
+   ],
+   "student_pairs": 6
+  },
+  "full": [
+   {
+    "equal": true,
+    "k": 11796,
+    "safe_full_independent": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     10,
+     11,
+     12,
+     13,
+     14,
+     16,
+     17
+    ],
+    "safe_production": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     10,
+     11,
+     12,
+     13,
+     14,
+     16,
+     17
+    ]
+   },
+   {
+    "equal": true,
+    "k": 11797,
+    "safe_full_independent": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     10,
+     11,
+     12,
+     13,
+     14,
+     17
+    ],
+    "safe_production": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     10,
+     11,
+     12,
+     13,
+     14,
+     17
+    ]
+   },
+   {
+    "equal": true,
+    "k": 11798,
+    "safe_full_independent": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     10,
+     11,
+     12,
+     13,
+     14,
+     17
+    ],
+    "safe_production": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     10,
+     11,
+     12,
+     13,
+     14,
+     17
+    ]
+   },
+   {
+    "equal": true,
+    "k": 11799,
+    "safe_full_independent": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     11,
+     12,
+     13,
+     14,
+     17
+    ],
+    "safe_production": [
+     1,
+     2,
+     3,
+     4,
+     7,
+     8,
+     11,
+     12,
+     13,
+     14,
+     17
+    ]
+   },
+   {
+    "equal": true,
+    "k": 11800,
+    "safe_full_independent": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     11,
+     12,
+     13,
+     14,
+     17
+    ],
+    "safe_production": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7,
+     8,
+     11,
+     12,
+     13,
+     14,
+     17
+    ]
+   }
+  ],
+  "full_equal": 5,
+  "full_states": 5,
+  "hits": 2,
+  "kinds": {
+   "changed": 15,
+   "empty": 0,
+   "kept": 15
+  },
+  "parent": 48600,
+  "relabel_full_rc": 0,
+  "relabel_rc": 0,
+  "relabel_wall_s": 227.1,
+  "rollout_rc": 0,
+  "window_episodes": 1,
+  "window_states": 30
+ }
+}

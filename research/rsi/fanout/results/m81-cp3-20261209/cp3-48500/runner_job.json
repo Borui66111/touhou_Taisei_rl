@@ -1,0 +1,31 @@
+{
+ "args": [
+  "m81-cp3",
+  "--cand",
+  "e28r_s3ppo_of_48500"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6975P-C"
+ },
+ "job_id": "m81-cp3-20261209",
+ "name": "cp3-48500",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "48321468060",
+  "GITHUB_SHA": "23f8e7d520590a45d3cfdfc855fc06b0d6184ea5",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "ad50d8acdf61432a1709db578968a6f01dbc95094558836cc810a9349d013f24",
+ "wall_s": 990.7
+}

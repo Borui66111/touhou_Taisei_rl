@@ -1,0 +1,515 @@
+{
+ "decisions": 1011564,
+ "finding": "fork fidelity gap on S5/S6 (modal C entity type: projectile/nonlinear)",
+ "groups": {
+  "s1e": {
+   "boss_active_share": 0.8157894736842105,
+   "c_entity_types": {
+    "projectile/linear": 4
+   },
+   "classes": {
+    "A": 0,
+    "B": 20,
+    "C": 4,
+    "D": 0,
+    "S": 14
+   },
+   "classes_any_fork": {
+    "A": 0,
+    "B": 2,
+    "C": 3,
+    "D": 0,
+    "S": 33
+   },
+   "killer_flags_C": [
+    [
+     0,
+     1
+    ],
+    [
+     16384,
+     1
+    ]
+   ],
+   "killer_kinds": {
+    "projectile": 38
+   },
+   "life_losses": 38,
+   "motion_error_px_C": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "per_lineage": {
+    "48500": {
+     "A": 0,
+     "B": 8,
+     "C": 2,
+     "D": 0,
+     "S": 9
+    },
+    "48600": {
+     "A": 0,
+     "B": 5,
+     "C": 0,
+     "D": 0,
+     "S": 2
+    },
+    "48700": {
+     "A": 0,
+     "B": 7,
+     "C": 2,
+     "D": 0,
+     "S": 3
+    }
+   },
+   "per_offset": {
+    "1": {
+     "const_predicts": 30,
+     "exact_predicts": 33,
+     "killer_present": 38,
+     "n": 38
+    },
+    "2": {
+     "const_predicts": 26,
+     "exact_predicts": 33,
+     "killer_present": 38,
+     "n": 38
+    },
+    "3": {
+     "const_predicts": 19,
+     "exact_predicts": 33,
+     "killer_present": 38,
+     "n": 38
+    },
+    "4": {
+     "const_predicts": 20,
+     "exact_predicts": 33,
+     "killer_present": 38,
+     "n": 38
+    },
+    "5": {
+     "const_predicts": 16,
+     "exact_predicts": 33,
+     "killer_present": 38,
+     "n": 38
+    },
+    "6": {
+     "const_predicts": 14,
+     "exact_predicts": 33,
+     "killer_present": 38,
+     "n": 38
+    },
+    "7": {
+     "const_predicts": 11,
+     "exact_predicts": 33,
+     "killer_present": 38,
+     "n": 38
+    },
+    "8": {
+     "const_predicts": 10,
+     "exact_predicts": 33,
+     "killer_present": 38,
+     "n": 38
+    },
+    "9": {
+     "const_predicts": 10,
+     "exact_predicts": 33,
+     "killer_present": 38,
+     "n": 38
+    },
+    "10": {
+     "const_predicts": 14,
+     "exact_predicts": 33,
+     "killer_present": 38,
+     "n": 38
+    }
+   },
+   "rule": {
+    "n": 38,
+    "shares": {
+     "A": 0.0,
+     "B": 0.5263157894736842,
+     "C": 0.10526315789473684,
+     "D": 0.0,
+     "S": 0.3684210526315789
+    },
+    "triggered": [
+     "action-hold blind spot"
+    ],
+    "verdict": "action-hold blind spot"
+   },
+   "skipped_episodes": []
+  },
+  "s5e": {
+   "boss_active_share": 0.6707317073170732,
+   "c_entity_types": {
+    "laser": 21,
+    "projectile/linear": 11,
+    "projectile/nonlinear": 16
+   },
+   "classes": {
+    "A": 19,
+    "B": 11,
+    "C": 48,
+    "D": 4,
+    "S": 0
+   },
+   "classes_any_fork": {
+    "A": 17,
+    "B": 16,
+    "C": 41,
+    "D": 4,
+    "S": 4
+   },
+   "killer_flags_C": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     49152,
+     1
+    ]
+   ],
+   "killer_kinds": {
+    "enemy": 4,
+    "laser": 39,
+    "projectile": 39
+   },
+   "life_losses": 82,
+   "motion_error_px_C": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.01,
+    1.596,
+    2.314,
+    3.155,
+    16.611,
+    32.272,
+    33.443,
+    35.595,
+    35.96,
+    36.694,
+    37.249,
+    37.621,
+    37.808,
+    37.808,
+    38.746,
+    40.803,
+    41.148,
+    41.309
+   ],
+   "per_lineage": {
+    "48500": {
+     "A": 7,
+     "B": 2,
+     "C": 18,
+     "D": 1,
+     "S": 0
+    },
+    "48600": {
+     "A": 4,
+     "B": 3,
+     "C": 16,
+     "D": 3,
+     "S": 0
+    },
+    "48700": {
+     "A": 8,
+     "B": 6,
+     "C": 14,
+     "D": 0,
+     "S": 0
+    }
+   },
+   "per_offset": {
+    "1": {
+     "const_predicts": 3,
+     "exact_predicts": 19,
+     "killer_present": 60,
+     "n": 82
+    },
+    "2": {
+     "const_predicts": 1,
+     "exact_predicts": 14,
+     "killer_present": 60,
+     "n": 82
+    },
+    "3": {
+     "const_predicts": 3,
+     "exact_predicts": 10,
+     "killer_present": 60,
+     "n": 82
+    },
+    "4": {
+     "const_predicts": 2,
+     "exact_predicts": 10,
+     "killer_present": 60,
+     "n": 82
+    },
+    "5": {
+     "const_predicts": 1,
+     "exact_predicts": 12,
+     "killer_present": 60,
+     "n": 82
+    },
+    "6": {
+     "const_predicts": 0,
+     "exact_predicts": 12,
+     "killer_present": 60,
+     "n": 82
+    },
+    "7": {
+     "const_predicts": 0,
+     "exact_predicts": 10,
+     "killer_present": 59,
+     "n": 82
+    },
+    "8": {
+     "const_predicts": 0,
+     "exact_predicts": 11,
+     "killer_present": 59,
+     "n": 82
+    },
+    "9": {
+     "const_predicts": 1,
+     "exact_predicts": 11,
+     "killer_present": 59,
+     "n": 82
+    },
+    "10": {
+     "const_predicts": 0,
+     "exact_predicts": 11,
+     "killer_present": 59,
+     "n": 82
+    }
+   },
+   "rule": {
+    "n": 82,
+    "shares": {
+     "A": 0.23170731707317074,
+     "B": 0.13414634146341464,
+     "C": 0.5853658536585366,
+     "D": 0.04878048780487805,
+     "S": 0.0
+    },
+    "triggered": [
+     "fork fidelity gap on S5/S6"
+    ],
+    "verdict": "fork fidelity gap on S5/S6"
+   },
+   "skipped_episodes": []
+  },
+  "s6e": {
+   "boss_active_share": 0.7272727272727273,
+   "c_entity_types": {
+    "laser": 3,
+    "projectile/linear": 15,
+    "projectile/nonlinear": 22
+   },
+   "classes": {
+    "A": 24,
+    "B": 5,
+    "C": 40,
+    "D": 8,
+    "S": 0
+   },
+   "classes_any_fork": {
+    "A": 18,
+    "B": 8,
+    "C": 42,
+    "D": 8,
+    "S": 1
+   },
+   "killer_flags_C": [
+    [
+     0,
+     1
+    ],
+    [
+     19,
+     1
+    ]
+   ],
+   "killer_kinds": {
+    "enemy": 3,
+    "laser": 26,
+    "projectile": 43,
+    "unidentified": 5
+   },
+   "life_losses": 77,
+   "motion_error_px_C": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.135,
+    0.45,
+    0.45,
+    0.63,
+    0.63,
+    0.63,
+    5.535,
+    13.01,
+    24.221,
+    26.955,
+    27.057,
+    27.321,
+    27.924,
+    28.708,
+    29.584,
+    30.774,
+    30.973,
+    32.181,
+    32.494,
+    34.16,
+    34.372,
+    34.758,
+    43.675,
+    43.949,
+    45.204,
+    48.493,
+    50.066,
+    53.751
+   ],
+   "per_lineage": {
+    "48500": {
+     "A": 8,
+     "B": 1,
+     "C": 13,
+     "D": 3,
+     "S": 0
+    },
+    "48600": {
+     "A": 9,
+     "B": 2,
+     "C": 13,
+     "D": 1,
+     "S": 0
+    },
+    "48700": {
+     "A": 7,
+     "B": 2,
+     "C": 14,
+     "D": 4,
+     "S": 0
+    }
+   },
+   "per_offset": {
+    "1": {
+     "const_predicts": 1,
+     "exact_predicts": 1,
+     "killer_present": 51,
+     "n": 77
+    },
+    "2": {
+     "const_predicts": 0,
+     "exact_predicts": 1,
+     "killer_present": 51,
+     "n": 77
+    },
+    "3": {
+     "const_predicts": 1,
+     "exact_predicts": 1,
+     "killer_present": 50,
+     "n": 77
+    },
+    "4": {
+     "const_predicts": 1,
+     "exact_predicts": 1,
+     "killer_present": 49,
+     "n": 77
+    },
+    "5": {
+     "const_predicts": 1,
+     "exact_predicts": 1,
+     "killer_present": 47,
+     "n": 77
+    },
+    "6": {
+     "const_predicts": 1,
+     "exact_predicts": 1,
+     "killer_present": 46,
+     "n": 77
+    },
+    "7": {
+     "const_predicts": 1,
+     "exact_predicts": 6,
+     "killer_present": 46,
+     "n": 77
+    },
+    "8": {
+     "const_predicts": 0,
+     "exact_predicts": 7,
+     "killer_present": 45,
+     "n": 77
+    },
+    "9": {
+     "const_predicts": 0,
+     "exact_predicts": 10,
+     "killer_present": 45,
+     "n": 77
+    },
+    "10": {
+     "const_predicts": 0,
+     "exact_predicts": 7,
+     "killer_present": 45,
+     "n": 77
+    }
+   },
+   "rule": {
+    "n": 77,
+    "shares": {
+     "A": 0.3116883116883117,
+     "B": 0.06493506493506493,
+     "C": 0.5194805194805194,
+     "D": 0.1038961038961039,
+     "S": 0.0
+    },
+    "triggered": [
+     "fork fidelity gap on S5/S6"
+    ],
+    "verdict": "fork fidelity gap on S5/S6"
+   },
+   "skipped_episodes": []
+  }
+ },
+ "quotas_met": {
+  "s1e": false,
+  "s5e": true,
+  "s6e": true
+ },
+ "task": "M118",
+ "verdict_rule": {
+  "n": 77,
+  "shares": {
+   "A": 0.3116883116883117,
+   "B": 0.06493506493506493,
+   "C": 0.5194805194805194,
+   "D": 0.1038961038961039,
+   "S": 0.0
+  },
+  "triggered": [
+   "fork fidelity gap on S5/S6"
+  ],
+  "verdict": "fork fidelity gap on S5/S6"
+ }
+}

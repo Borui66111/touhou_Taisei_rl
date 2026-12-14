@@ -1,0 +1,666 @@
+{
+ "all_pass": true,
+ "all_pass_before_laser_check": true,
+ "anatomy_replay": {
+  "first_hit": 4438,
+  "rc": 0,
+  "state": 4437,
+  "summary": {
+   "oracle_frames": 3720,
+   "replay": 4439,
+   "seed": 42152,
+   "states": 1
+  }
+ },
+ "decisions": {
+  "anatomy_check": 8159,
+  "evalpath_48500_s1": 12590,
+  "evalpath_48500_s3": 5395,
+  "evalpath_48600_s1": 13602,
+  "evalpath_48600_s3": 9239,
+  "evalpath_48700_s1": 6349,
+  "evalpath_48700_s3": 5750,
+  "fidelity": 19676,
+  "laser_fidelity": 267841,
+  "relabel": 54512,
+  "relabel_full": 22472,
+  "rollout_chain_it0": 1000,
+  "rollout_chain_it1": 1000,
+  "rollout_det_a_it0": 1000,
+  "rollout_det_b_it0": 1000,
+  "rollout_relabel_48500_it0": 25000,
+  "total": 454585
+ },
+ "eval_path_identity": {
+  "48500_s1": {
+   "alive": 12519,
+   "deaths": 1,
+   "first_difference": null,
+   "frames": 12590,
+   "m54_rows": 12590,
+   "observer_identical": true,
+   "rc": 0,
+   "report_identical": true,
+   "rows": 12590,
+   "trace_identical": true,
+   "wall_s": 43.1,
+   "won": true
+  },
+  "48500_s3": {
+   "alive": 5195,
+   "deaths": 3,
+   "first_difference": null,
+   "frames": 5395,
+   "m54_rows": 5395,
+   "observer_identical": true,
+   "rc": 0,
+   "report_identical": true,
+   "rows": 5395,
+   "trace_identical": true,
+   "wall_s": 53.9,
+   "won": false
+  },
+  "48600_s1": {
+   "alive": 13460,
+   "deaths": 2,
+   "first_difference": null,
+   "frames": 13602,
+   "m54_rows": 13602,
+   "observer_identical": true,
+   "rc": 0,
+   "report_identical": true,
+   "rows": 13602,
+   "trace_identical": true,
+   "wall_s": 46.9,
+   "won": true
+  },
+  "48600_s3": {
+   "alive": 9039,
+   "deaths": 3,
+   "first_difference": null,
+   "frames": 9239,
+   "m54_rows": 9239,
+   "observer_identical": true,
+   "rc": 0,
+   "report_identical": true,
+   "rows": 9239,
+   "trace_identical": true,
+   "wall_s": 106.3,
+   "won": false
+  },
+  "48700_s1": {
+   "alive": 6149,
+   "deaths": 3,
+   "first_difference": null,
+   "frames": 6349,
+   "m54_rows": 6349,
+   "observer_identical": true,
+   "rc": 0,
+   "report_identical": true,
+   "rows": 6349,
+   "trace_identical": true,
+   "wall_s": 22.2,
+   "won": false
+  },
+  "48700_s3": {
+   "alive": 5550,
+   "deaths": 3,
+   "first_difference": null,
+   "frames": 5750,
+   "m54_rows": 5750,
+   "observer_identical": true,
+   "rc": 0,
+   "report_identical": true,
+   "rows": 5750,
+   "trace_identical": true,
+   "wall_s": 58.0,
+   "won": false
+  }
+ },
+ "iterate": {
+  "chain_it0_equals_det": true,
+  "chain_it0_first_seed": 73600,
+  "chain_it1_first_seed": 73601,
+  "determinism_it0_identical": true,
+  "it0_stage": [
+   3
+  ],
+  "it1_stage": [
+   1
+  ],
+  "runs": {
+   "fit_chain_it0": {
+    "rc": 0,
+    "wall_s": 2.2
+   },
+   "fit_chain_it1": {
+    "rc": 0,
+    "wall_s": 2.3
+   },
+   "rollout_chain_it0": {
+    "rc": 0,
+    "wall_s": 13.3
+   },
+   "rollout_chain_it1": {
+    "rc": 0,
+    "wall_s": 3.1
+   },
+   "rollout_det_a_it0": {
+    "rc": 0,
+    "wall_s": 13.8
+   },
+   "rollout_det_b_it0": {
+    "rc": 0,
+    "wall_s": 13.5
+   }
+  },
+  "train_log": [
+   {
+    "arm": "control",
+    "beta": 0.0,
+    "dataset": 1000,
+    "episodes": [],
+    "executed_label_agreement": 0.736,
+    "iteration": 0,
+    "labeller": "v3.1",
+    "labels_mask_invalid": 0,
+    "mask_intervened": 8,
+    "next_seed": 73601,
+    "rollout_completed_episodes": 0,
+    "rollout_elapsed_s": 12.1,
+    "rollout_hits": 1,
+    "rollout_mean_alive_frames": null,
+    "rollout_model_sha256": "c41c68ca39893a82dab228d80347724903c6e5f99944330f1b529cdef2832fe8",
+    "stage": 3,
+    "steps": 1000,
+    "train_accuracy": 0.7910000085830688,
+    "train_accuracy_by_stage": {
+     "3": 0.791
+    },
+    "train_accuracy_vs_teacher": 0.791,
+    "train_loss": 0.9226216226816177,
+    "v31_vs_m3_label_changes": 116
+   },
+   {
+    "arm": "control",
+    "beta": 0.0,
+    "dataset": 2000,
+    "episodes": [],
+    "executed_label_agreement": 0.738,
+    "iteration": 1,
+    "labeller": "v3-m3",
+    "labels_mask_invalid": 0,
+    "mask_intervened": 0,
+    "next_seed": 73602,
+    "rollout_completed_episodes": 0,
+    "rollout_elapsed_s": 2.0,
+    "rollout_hits": 0,
+    "rollout_mean_alive_frames": null,
+    "rollout_model_sha256": "a417b91757925c20a190cf152ab03e04b65dcd7b5cde9386a73ad8ed6752fbc0",
+    "stage": 1,
+    "steps": 1000,
+    "train_accuracy": 0.878000020980835,
+    "train_accuracy_by_stage": {
+     "1": 0.886,
+     "3": 0.87
+    },
+    "train_accuracy_vs_teacher": 0.878,
+    "train_loss": 0.517925463616848,
+    "v31_vs_m3_label_changes": null
+   }
+  ]
+ },
+ "laser_fidelity": {
+  "continued": {
+   "equal": 5,
+   "pairs": 5,
+   "rows": [
+    {
+     "action": 13,
+     "active_lasers": 16,
+     "equal": true,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 8931
+    },
+    {
+     "action": 0,
+     "active_lasers": 16,
+     "equal": true,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 8933
+    },
+    {
+     "action": 4,
+     "active_lasers": 16,
+     "equal": true,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 8935
+    },
+    {
+     "action": 0,
+     "active_lasers": 16,
+     "equal": true,
+     "policy": "student",
+     "rc": 0,
+     "s": 8937
+    },
+    {
+     "action": 11,
+     "active_lasers": 16,
+     "equal": true,
+     "policy": "student",
+     "rc": 0,
+     "s": 8940
+    }
+   ],
+   "scan": [
+    {
+     "episode": 73600,
+     "hit": 872,
+     "max_active_lasers": 0,
+     "states_with_active_laser": 0
+    },
+    {
+     "episode": 73600,
+     "hit": 2134,
+     "max_active_lasers": 0,
+     "states_with_active_laser": 0
+    },
+    {
+     "episode": 73600,
+     "hit": 2691,
+     "max_active_lasers": 0,
+     "states_with_active_laser": 0
+    },
+    {
+     "episode": 73601,
+     "hit": 4126,
+     "max_active_lasers": 0,
+     "states_with_active_laser": 0
+    },
+    {
+     "episode": 73601,
+     "hit": 7013,
+     "max_active_lasers": 0,
+     "states_with_active_laser": 0
+    },
+    {
+     "episode": 73601,
+     "hit": 8944,
+     "max_active_lasers": 16,
+     "states_with_active_laser": 15
+    },
+    {
+     "episode": 73602,
+     "hit": 5161,
+     "max_active_lasers": 0,
+     "states_with_active_laser": 0
+    },
+    {
+     "episode": 73602,
+     "hit": 5563,
+     "max_active_lasers": 0,
+     "states_with_active_laser": 0
+    },
+    {
+     "episode": 73602,
+     "hit": 8941,
+     "max_active_lasers": 16,
+     "states_with_active_laser": 15
+    },
+    {
+     "episode": 73603,
+     "hit": 4003,
+     "max_active_lasers": 0,
+     "states_with_active_laser": 0
+    }
+   ],
+   "scan_rc": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "student_pairs": 2,
+   "window": {
+    "episode": 73601,
+    "hit": 8944,
+    "max_active_lasers": 16,
+    "rc": 0,
+    "states": 15,
+    "states_with_active_laser": 15,
+    "wall_s": 267.9
+   }
+  },
+  "windows_tried": [
+   {
+    "episode": 73600,
+    "hit": 2134,
+    "max_active_lasers": 0,
+    "rc": 0,
+    "states": 15,
+    "states_with_active_laser": 0,
+    "wall_s": 264.5
+   },
+   {
+    "episode": 73600,
+    "hit": 2691,
+    "max_active_lasers": 0,
+    "rc": 0,
+    "states": 15,
+    "states_with_active_laser": 0,
+    "wall_s": 120.3
+   },
+   {
+    "episode": 73601,
+    "hit": 4126,
+    "max_active_lasers": 0,
+    "rc": 0,
+    "states": 15,
+    "states_with_active_laser": 0,
+    "wall_s": 183.0
+   }
+  ]
+ },
+ "relabel_check": {
+  "check_hit": [
+   73600,
+   872
+  ],
+  "episode": 73600,
+  "fidelity": {
+   "equal": 20,
+   "laser_pairs": 0,
+   "pairs": 20,
+   "rows": [
+    {
+     "action": 0,
+     "equal": true,
+     "laser_state": false,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 858
+    },
+    {
+     "action": 8,
+     "equal": true,
+     "laser_state": false,
+     "policy": "student",
+     "rc": 0,
+     "s": 858
+    },
+    {
+     "action": 8,
+     "equal": true,
+     "laser_state": false,
+     "policy": "student",
+     "rc": 0,
+     "s": 859
+    },
+    {
+     "action": 16,
+     "equal": true,
+     "laser_state": false,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 859
+    },
+    {
+     "action": 10,
+     "equal": true,
+     "laser_state": false,
+     "policy": "student",
+     "rc": 0,
+     "s": 860
+    },
+    {
+     "action": 11,
+     "equal": true,
+     "laser_state": false,
+     "policy": "student",
+     "rc": 0,
+     "s": 860
+    },
+    {
+     "action": 15,
+     "equal": true,
+     "laser_state": false,
+     "policy": "student",
+     "rc": 0,
+     "s": 860
+    },
+    {
+     "action": 0,
+     "equal": true,
+     "laser_state": false,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 861
+    },
+    {
+     "action": 2,
+     "equal": true,
+     "laser_state": false,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 862
+    },
+    {
+     "action": 11,
+     "equal": true,
+     "laser_state": false,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 862
+    },
+    {
+     "action": 3,
+     "equal": true,
+     "laser_state": false,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 864
+    },
+    {
+     "action": 1,
+     "equal": true,
+     "laser_state": false,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 865
+    },
+    {
+     "action": 4,
+     "equal": true,
+     "laser_state": false,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 865
+    },
+    {
+     "action": 10,
+     "equal": true,
+     "laser_state": false,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 865
+    },
+    {
+     "action": 1,
+     "equal": true,
+     "laser_state": false,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 866
+    },
+    {
+     "action": 0,
+     "equal": true,
+     "laser_state": false,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 869
+    },
+    {
+     "action": 14,
+     "equal": true,
+     "laser_state": false,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 870
+    },
+    {
+     "action": 10,
+     "equal": true,
+     "laser_state": false,
+     "policy": "student",
+     "rc": 0,
+     "s": 871
+    },
+    {
+     "action": 13,
+     "equal": true,
+     "laser_state": false,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 871
+    },
+    {
+     "action": 16,
+     "equal": true,
+     "laser_state": false,
+     "policy": "teacher",
+     "rc": 0,
+     "s": 871
+    }
+   ],
+   "student_pairs": 6
+  },
+  "full": [
+   {
+    "equal": true,
+    "k": 867,
+    "safe_full_independent": [
+     3,
+     5,
+     7,
+     12,
+     13,
+     14,
+     16
+    ],
+    "safe_production": [
+     3,
+     5,
+     7,
+     12,
+     13,
+     14,
+     16
+    ]
+   },
+   {
+    "equal": true,
+    "k": 868,
+    "safe_full_independent": [
+     3,
+     5,
+     7,
+     12,
+     14,
+     16
+    ],
+    "safe_production": [
+     3,
+     5,
+     7,
+     12,
+     14,
+     16
+    ]
+   },
+   {
+    "equal": true,
+    "k": 869,
+    "safe_full_independent": [
+     3,
+     5,
+     7,
+     12,
+     14,
+     16
+    ],
+    "safe_production": [
+     3,
+     5,
+     7,
+     12,
+     14,
+     16
+    ]
+   },
+   {
+    "equal": true,
+    "k": 870,
+    "safe_full_independent": [
+     3,
+     5,
+     7,
+     12,
+     14,
+     16
+    ],
+    "safe_production": [
+     3,
+     5,
+     7,
+     12,
+     14,
+     16
+    ]
+   },
+   {
+    "equal": true,
+    "k": 871,
+    "safe_full_independent": [
+     3,
+     5,
+     7,
+     12,
+     14,
+     16
+    ],
+    "safe_production": [
+     3,
+     5,
+     7,
+     12,
+     14,
+     16
+    ]
+   }
+  ],
+  "full_equal": 5,
+  "full_states": 5,
+  "hits": 10,
+  "hits_capped": 0,
+  "hits_selected": 10,
+  "kinds": {
+   "changed": 15,
+   "empty": 0,
+   "kept": 0
+  },
+  "parent": 48500,
+  "relabel_full_rc": 0,
+  "relabel_rc": 0,
+  "relabel_wall_s": 252.0,
+  "rollout_rc": 0,
+  "states_with_active_laser": 0,
+  "window_episodes": 4,
+  "window_states": 15,
+  "window_states_all_selected": 150
+ }
+}

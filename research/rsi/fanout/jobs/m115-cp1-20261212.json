@@ -1,0 +1,39 @@
+{
+ "job_id": "m115-cp1-20261212",
+ "entry": "research/rsi/m115_late_combo.py",
+ "timeout_minutes": 300,
+ "label_procs": 1,
+ "note": "M115 CP1 (preregistration T-20261128-374, lane B): per lineage, BOMB stack (S30F + M98 rule, skill head unforced) with base REF = B89 (M106 ARM-B-89) vs ARM = LATE-107 (M111 ARM-L-107) on val S5 Easy 141000-141007 / S6 Easy 141100-141107 (30k) and S3 Normal 141200-141207 (20k); seed-major queue; per-job hard stop 1,281,000 (>= worst 1,280,720, 48 eps); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp1-48500",
+   "args": [
+    "m115-cp1",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1281000"
+   ]
+  },
+  {
+   "name": "cp1-48600",
+   "args": [
+    "m115-cp1",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1281000"
+   ]
+  },
+  {
+   "name": "cp1-48700",
+   "args": [
+    "m115-cp1",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1281000"
+   ]
+  }
+ ]
+}

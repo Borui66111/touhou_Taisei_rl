@@ -1,0 +1,317 @@
+{
+ "block": [
+  137000,
+  137199
+ ],
+ "chains": {
+  "cont": {
+   "checkpoint": "cp2_model_phase107.pt",
+   "complete": true,
+   "last_completed_index": 107
+  },
+  "hn": {
+   "checkpoint": "cp2_model_phase107.pt",
+   "complete": true,
+   "last_completed_index": 107
+  }
+ },
+ "cpu": {
+  "math_env": {
+   "ATEN_CPU_CAPABILITY": "default",
+   "MKL_CBWR": "COMPAT",
+   "ONEDNN_MAX_CPU_ISA": "SSE41"
+  },
+  "model_name": "Intel(R) Xeon(R) 6975P-C",
+  "vendor": "Intel"
+ },
+ "decisions": 1749921,
+ "finished_utc": "2026-12-11T22:52:41Z",
+ "parent": {
+  "m106_state": {
+   "model_sha256": "a64701f3b7aafb3be3b2c80afb3f7da273f214cf77fbc013d0e5b02f1240e08d",
+   "next_episode_index": 54,
+   "phase": 89
+  },
+  "model": "research/rsi/fanout/results/m106-cp1-20261211/cp1-48500/m106_bomb_of_48500/cp2_model_phase89.pt",
+  "sha256": "a64701f3b7aafb3be3b2c80afb3f7da273f214cf77fbc013d0e5b02f1240e08d"
+ },
+ "parent_lineage": 48500,
+ "pins": {
+  "m106": "2e6ad936b57a602e35009a0909b329dcf4099f0a8b20a2f007bde04bdf6d785c",
+  "m109": "c3e08e47cffcb288d099d44f98c8f1243ac4b7ad3fb4a40a30d88ea4d913f13d",
+  "m111": "f180d4f7628447a1c9b187f8cff41998c510de62832a77a344156932ad8cfa98"
+ },
+ "prereg": "T-20261128-360",
+ "schedule": {
+  "cont": {
+   "100": [
+    3,
+    1
+   ],
+   "101": [
+    1,
+    2
+   ],
+   "102": [
+    3,
+    1
+   ],
+   "103": [
+    1,
+    2
+   ],
+   "104": [
+    3,
+    1
+   ],
+   "105": [
+    1,
+    2
+   ],
+   "106": [
+    3,
+    1
+   ],
+   "107": [
+    1,
+    2
+   ],
+   "90": [
+    3,
+    1
+   ],
+   "91": [
+    1,
+    2
+   ],
+   "92": [
+    3,
+    1
+   ],
+   "93": [
+    1,
+    2
+   ],
+   "94": [
+    3,
+    1
+   ],
+   "95": [
+    1,
+    2
+   ],
+   "96": [
+    3,
+    1
+   ],
+   "97": [
+    1,
+    2
+   ],
+   "98": [
+    3,
+    1
+   ],
+   "99": [
+    1,
+    2
+   ]
+  },
+  "hn": {
+   "100": [
+    3,
+    1
+   ],
+   "101": [
+    1,
+    3
+   ],
+   "102": [
+    3,
+    1
+   ],
+   "103": [
+    3,
+    2
+   ],
+   "104": [
+    3,
+    1
+   ],
+   "105": [
+    1,
+    3
+   ],
+   "106": [
+    3,
+    1
+   ],
+   "107": [
+    3,
+    2
+   ],
+   "90": [
+    3,
+    1
+   ],
+   "91": [
+    3,
+    2
+   ],
+   "92": [
+    3,
+    1
+   ],
+   "93": [
+    1,
+    3
+   ],
+   "94": [
+    3,
+    1
+   ],
+   "95": [
+    3,
+    2
+   ],
+   "96": [
+    3,
+    1
+   ],
+   "97": [
+    1,
+    3
+   ],
+   "98": [
+    3,
+    1
+   ],
+   "99": [
+    3,
+    2
+   ]
+  }
+ },
+ "starts_utc": "2026-12-11T20:49:29Z",
+ "task": "M110",
+ "wall_s": 7392.1,
+ "window": {
+  "indices": [
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89
+  ],
+  "ok": true,
+  "summaries": {
+   "82": {
+    "bomb_steps": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "8a35d207aabc4c1d317786c77b47328733795e0a888a42fa634f02fa40864e3f",
+    "labels_npz_sha256": "0830c5fbffde17977f1b8fbfc50b377a19f71bac00bf7d33f93737e00e3272dd",
+    "labels_sha256": "03f43004e3b51260a70ad83f283d9473f467c4496a0c607417c6002335bd94ef",
+    "masks_sha256": "279b3ca4ddbe5be4a87317f1bfa32e9a94cb952b7c1949719094813c51f1252d",
+    "skill_label1": 1,
+    "skill_npz_sha256": "a21c3dc87280659ec194304436980dd93fabb5b8a39824f86d45d33f843d8cb5",
+    "states": 25088,
+    "steps_log_sha256": "589152227acf90c82a7373284e34de38eb892e375a68011cf3eebaeb1d127de8"
+   },
+   "83": {
+    "bomb_steps": 0,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "5b6184d5de42be728ae5c26a002a3ee9f2b72e6dc7749710a487e6970a39e88e",
+    "labels_npz_sha256": "bfe9ebe364f7847acbc227615daf51d180bf62ce2d92c8a67b388864eab3243f",
+    "labels_sha256": "60a7ee6fdd9154eb6da713dd44c5f5b0620921b3a5e4785fd84b78c4b77fbb65",
+    "masks_sha256": "056cc7b20df4260f68842de26e0e9887272471ecfa8ef4c86a3ef7ee9e732dfe",
+    "skill_label1": 0,
+    "skill_npz_sha256": "125d10b0a6543a4072e532a20bda4b441546573d92b550420a522fc7eeb27878",
+    "states": 25088,
+    "steps_log_sha256": "6a21c108d2edf2613a9a4882d36b3428f2a0c7433d4676f24e6a9aa6d172b000"
+   },
+   "84": {
+    "bomb_steps": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "4494a1a2588d5e0ff9364fc8819b32f344bcca4e4a94cc5b2affc7d6a76e8c35",
+    "labels_npz_sha256": "c4b236668712e2077a6d7572d639e1a41708edd119ea8fca18a14429f77141e3",
+    "labels_sha256": "8e473b8a3bbe4ba207cfc3bce34917886d8a315d4dd5a1e13aa1ba2746fd2e83",
+    "masks_sha256": "d4fc156e97a35e361e613fe9740ec258c2b2c8750febb06ef0d8573999f61ae7",
+    "skill_label1": 1,
+    "skill_npz_sha256": "fe538ecc488ec05aea2b830efac567c498a7774b19c1b3bc405f3a2bfb7bae9c",
+    "states": 25088,
+    "steps_log_sha256": "43392e8ffbfa719feb97a69ec2f850a989de6ed78ba391cbafdec23eec81de2a"
+   },
+   "85": {
+    "bomb_steps": 0,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "4c33bf6f19514c6ec58acb1e6ef19f97467ca802236e6febdc4bec228f32f4cb",
+    "labels_npz_sha256": "6bab109fa1010a9b490c02e1ebb28104b3d42522e5fc565d1b0bfac78996154d",
+    "labels_sha256": "e959a884b2cc9927f6fdb32c8d71499dffcbd712ebfbdc1728bbdb6c0bd484a4",
+    "masks_sha256": "a3ac1b9f66ad3208b046b9f1d51aeb6862b3589834851a0a61edd0e3f3101250",
+    "skill_label1": 0,
+    "skill_npz_sha256": "0cf70a061b379bfb6a01a91bd696d55f5981beb0ea1cf0f8427ac9596864fe47",
+    "states": 25088,
+    "steps_log_sha256": "7934ae0db4109ff5b20ce2c0d1471f0879671e4110620b5adf9ec67ab5313b5d"
+   },
+   "86": {
+    "bomb_steps": 3,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "6266e5e0550f1f8c40a999b5779bf505c464aabecaca5129c2c5f8f8a2001283",
+    "labels_npz_sha256": "e3de1e57d9824ef672a238623ac285fb3b125ed6bf8ce6d7b2caa026bda8d966",
+    "labels_sha256": "334772da60ce04a434b3e0ddeb99252b3063f0dc0c455d7ccd8a7e8a05c30579",
+    "masks_sha256": "05ce6daaee5468484c9eb814382c83c429d151829bfb16382066589bad3ffb8b",
+    "skill_label1": 3,
+    "skill_npz_sha256": "01b0d0e716cffee589785df2852f592bad5b40d44c3f2cae299db7a856dfa313",
+    "states": 25088,
+    "steps_log_sha256": "923564559be6a0d699ff3ba2deb04f278f0e3d8b698469b9d23071c560413ff6"
+   },
+   "87": {
+    "bomb_steps": 0,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "73ae842e17cf04ce9d44aad87d23318185204a639784f8c12fc4c2faa25da99a",
+    "labels_npz_sha256": "e2e0016e9f492682d312989a5256902f18889f5e842840e296f01dc1b1468fd7",
+    "labels_sha256": "cc7fb94a92ddce00a1e80273ab18e13e6b82644ed5d7b34b7af1e0c97cf436fe",
+    "masks_sha256": "5548d7f775569cdf989a3553daefce7069cd18cfd0218d529f71bd821dbf42f4",
+    "skill_label1": 0,
+    "skill_npz_sha256": "aa7eb272858cadf5694e2c2689ce1f56ccb129b991f41cc8b30a96cd449385c1",
+    "states": 25088,
+    "steps_log_sha256": "5c064b1ded1cd36b1ad82b879417cd6d193a8b6136a04e9cce8046e8c6a4408a"
+   },
+   "88": {
+    "bomb_steps": 3,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "d9289634aa33491ecf83d02aaa80582a79c1993a6f7e844c15d794b2831359a6",
+    "labels_npz_sha256": "dcd43f54c8d13cef2f6801339cbf39ab6f52ccbbf44849ef16f47153d8a3e6b4",
+    "labels_sha256": "ff48d8b5a58c2792f65eae4a69f783305086beab6311e719e263eba4556bae22",
+    "masks_sha256": "f97fc1bbfcf463934cd594191532d55673b22b6089f74792ebeaaf73e345f370",
+    "skill_label1": 3,
+    "skill_npz_sha256": "4e28299f205919f9f015382d4c59bdacc8b7cad5c458005783b33424cce2d975",
+    "states": 25088,
+    "steps_log_sha256": "2c011ffde263c5b8e8b11806380c71529e33ee1fa365fe4b4ab80036327a83c8"
+   },
+   "89": {
+    "bomb_steps": 0,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "584f2e36674d91af8efaec1415acaf2de39d565d7f97e43f50f83dfe9b0b557d",
+    "labels_npz_sha256": "6a85ff836a6d62cc080fbb7f09d8d09d16fc31a2892fb4686ee5d22e89a88ddd",
+    "labels_sha256": "6bc4bb1d6448ca4d6418d610ff7a1db2aeb1ece1c8bf82ab744b4ccbf4febb19",
+    "masks_sha256": "7de618158409066cc4a5ef543b7062ac399e8b87539f3842a0aa4159334902bd",
+    "skill_label1": 0,
+    "skill_npz_sha256": "bbdf0f383407f1a5959f0174a91a70939dd669e73f342dfdad11acdd99745970",
+    "states": 25088,
+    "steps_log_sha256": "3e3e9334011d0bb27adadb9f411ea7af3ec5045643bb8f787ba115d5999e122e"
+   }
+  }
+ }
+}

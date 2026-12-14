@@ -1,0 +1,160 @@
+{
+ "action_histogram": [
+  52591,
+  344,
+  0,
+  2505,
+  3232,
+  257,
+  1801,
+  0,
+  2,
+  0,
+  1003,
+  775,
+  11129,
+  12359,
+  3752,
+  4424,
+  3033,
+  2793
+ ],
+ "arm": "oracle",
+ "episodes": 8,
+ "features_note": "TSKILL3 v1 features are reproducible by replaying steps/ (digests checked); not saved",
+ "features_saved": false,
+ "files": [
+  "aggregate_labels.npz",
+  "steps/",
+  "relabel/"
+ ],
+ "game_seeds": {
+  "dev_eval_used": [],
+  "sealed_used": [],
+  "train_stage1": [
+   71600,
+   71601,
+   71602,
+   71603,
+   71604,
+   71605,
+   71606,
+   71607
+  ]
+ },
+ "known_defects": [
+  "v3-m3 extrapolates bullets linearly (exact on Stage 1: M48 NEGLIGIBLE); lasers scored as points.",
+  "Relabel safe sets are lower bounds (two continuations); the relabel oracle {v3-m3, student} differs from the card oracle M25_BESTOF_H120 {E2, E13 student}, so a relabelled label can be card-fatal.",
+  "Non-alive (respawn) and invulnerable states are labelled and trained on (as E8-E24)."
+ ],
+ "label_change_rate_vs_m3": 0.00037,
+ "label_change_rate_vs_m3_in_windows": 0.3523809523809524,
+ "labels": "training label = teacher v3-m3, except inside the k = 1..15 pre-hit windows with a non-empty best-of safe set ({v3-m3, rollout student}, K 8 + H 120): the v3-m3 label if safe, else the best-scoring safe v3-m3 action; those states weight 5",
+ "labels_mask_invalid": 0,
+ "name": "oracle_48600_final_aggregate",
+ "near_tie_note": "QA-12: collapsed fields drop the duplicate stay (action 9); scores are v3-m3",
+ "near_tie_share_top2_margin_lt_1": 0.85097,
+ "oracle_fatal_label_rate_sample": {
+  "label_jobs_missing": 0,
+  "oracle": "M25_BESTOF_H120",
+  "other": {
+   "final_label": {
+    "fatal": 0,
+    "nonempty_safe_set": 50,
+    "rate": 0.0
+   },
+   "sampled": 50,
+   "v3m3_label": {
+    "fatal": 0,
+    "nonempty_safe_set": 50,
+    "rate": 0.0
+   }
+  },
+  "sampling": "50 uniform window states (k = 1..15 before a rollout hit, not skipped) + 50 uniform other states among pre-step-alive vulnerable aggregate states, seed 1717; e13b_bestof_relabel.py lazy query of the training and v3-m3 labels + non-empty safe-set scan (H = 120, K_HOLD = 8, continuations {E2 teacher, E13 ORACLE-48500 student})",
+  "window": {
+   "final_label": {
+    "fatal": 3,
+    "nonempty_safe_set": 50,
+    "rate": 0.06
+   },
+   "sampled": 50,
+   "v3m3_label": {
+    "fatal": 20,
+    "nonempty_safe_set": 50,
+    "rate": 0.4
+   }
+  }
+ },
+ "preregistration": "T-20261128-179",
+ "relabel_per_iteration": [
+  {
+   "changed": 15,
+   "empty": 0,
+   "hits": 2,
+   "kept": 15,
+   "label_change_rate_in_windows": 0.5,
+   "relabel_decisions": 97961,
+   "relabelled_share": 0.0012,
+   "relabelled_states": 30,
+   "skipped": 0,
+   "skipped_by_reason": {},
+   "states": 25000,
+   "window_offsets": 30,
+   "window_states": 30
+  },
+  {
+   "changed": 6,
+   "empty": 0,
+   "hits": 1,
+   "kept": 9,
+   "label_change_rate_in_windows": 0.4,
+   "relabel_decisions": 49675,
+   "relabelled_share": 0.0006,
+   "relabelled_states": 15,
+   "skipped": 0,
+   "skipped_by_reason": {},
+   "states": 25000,
+   "window_offsets": 15,
+   "window_states": 15
+  },
+  {
+   "changed": 4,
+   "empty": 0,
+   "hits": 2,
+   "kept": 26,
+   "label_change_rate_in_windows": 0.13333333333333333,
+   "relabel_decisions": 97303,
+   "relabelled_share": 0.0012,
+   "relabelled_states": 30,
+   "skipped": 0,
+   "skipped_by_reason": {},
+   "states": 25000,
+   "window_offsets": 30,
+   "window_states": 30
+  },
+  {
+   "changed": 12,
+   "empty": 0,
+   "hits": 2,
+   "kept": 18,
+   "label_change_rate_in_windows": 0.4,
+   "relabel_decisions": 93454,
+   "relabelled_share": 0.0012,
+   "relabelled_states": 30,
+   "skipped": 0,
+   "skipped_by_reason": {},
+   "states": 25000,
+   "window_offsets": 30,
+   "window_states": 30
+  }
+ ],
+ "source_checkpoint_sha256": "55a0d9ff1a9bd3e0f319666a20079a7b57a59e0d162c4f71bc7ab3fc92b8c3cd",
+ "source_policy": "E24 child 48600 (M54; TSKILL3 v1, 612 inputs) -> E26 oracle student; on-policy DAgger rollouts, beta = 0, wall mask on, Stage 1 Easy only",
+ "states": 100000,
+ "stay_share": 0.52591,
+ "task": "M58",
+ "v3m3_near_tie_gap_lt_0.01_collapsed_17": 0.00899,
+ "v3m3_near_tie_gap_lt_1_collapsed_17": 0.72309,
+ "weighted_states": 105,
+ "window_states_k1_15": 105
+}

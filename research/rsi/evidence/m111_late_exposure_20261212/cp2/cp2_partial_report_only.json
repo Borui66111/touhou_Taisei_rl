@@ -1,0 +1,422 @@
+{
+ "note": "REPORT ONLY - CP2 INCOMPLETE: lineage 48500 runner job lost (GitHub: hosted runner lost communication with the server); no verdict",
+ "per_lineage": {
+  "48600": {
+   "integrity": {
+    "difficulty_ok": true,
+    "stage_ok": true
+   },
+   "n": {
+    "late": {
+     "s1e": 16,
+     "s1n": 16,
+     "s3e": 16,
+     "s5e": 16,
+     "s6e": 16
+    },
+    "ref": {
+     "s3e": 16,
+     "s5e": 16,
+     "s6e": 16
+    }
+   },
+   "runner": {
+    "cpu": {
+     "math_env": {
+      "ATEN_CPU_CAPABILITY": "default",
+      "MKL_CBWR": "COMPAT",
+      "ONEDNN_MAX_CPU_ISA": "SSE41"
+     },
+     "model_name": "Intel(R) Xeon(R) 6975P-C",
+     "vendor": "Intel"
+    },
+    "cut": [],
+    "decisions": 1119193,
+    "failed": [],
+    "models": {
+     "late": "8995cd246ec3429c68a5a1c570a76c2e78f79ca4a00d4d45b9b9c879807d472a",
+     "ref": "49891ff2a5fede53699e4c7460ffffd5b6ef0eb2b917c29a266a03ae5b9f148a"
+    },
+    "wall_s": 3516.6
+   },
+   "summary": {
+    "late": {
+     "s1e": {
+      "action_change_share_mean": "22188024799716274035262475044671383795768008805663573/164648348417524722672606115309117289062849986231242160",
+      "bombs": 2,
+      "clears": 16,
+      "death_classes": {
+       "bullet_only": 10
+      },
+      "deaths": 10,
+      "mean_alive": "98427/8",
+      "mean_value": "20000",
+      "n": 16,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 2,
+      "stay_share_mean": "11529538667182683268014864720401300970444437615279/14528627096040450287250768398906579387802324257280"
+     },
+     "s1n": {
+      "action_change_share_mean": "223465202064107188297810651998898516517506864048609849/1271718949170432592353383409389056415260518875811416640",
+      "bombs": 6,
+      "clears": 16,
+      "death_classes": {
+       "bullet_only": 6,
+       "neither": 5
+      },
+      "deaths": 11,
+      "mean_alive": "193687/16",
+      "mean_value": "20000",
+      "n": 16,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 6,
+      "stay_share_mean": "1359675352019113699599703112813573645291454471/1870925311660045386063114565095334598958176992"
+     },
+     "s3e": {
+      "action_change_share_mean": "2791036845683436463266722595523022513731893380808503640401/16288328910977862130754844186540835395375878509344698764800",
+      "bombs": 33,
+      "clears": 3,
+      "death_classes": {
+       "both": 1,
+       "bullet_only": 35,
+       "laser_proximate": 3,
+       "neither": 5
+      },
+      "deaths": 44,
+      "mean_alive": "12988",
+      "mean_value": "27533/2",
+      "n": 16,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 33,
+      "stay_share_mean": "953637076675236142640066902203145447632004542900857279/1310844574676113460722841680141970244797747525877364224"
+     },
+     "s5e": {
+      "action_change_share_mean": "22458333361205536943212716466764284831999514881/82273611036116448648952006262265849609832454400",
+      "bombs": 43,
+      "clears": 0,
+      "death_classes": {
+       "both": 9,
+       "bullet_only": 23,
+       "laser_proximate": 8,
+       "neither": 11
+      },
+      "deaths": 50,
+      "mean_alive": "57511/8",
+      "mean_value": "57511/8",
+      "n": 16,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 43,
+      "stay_share_mean": "7806460037119441550197164451100856403476123281/12769128036624102266129982725978481324760998400"
+     },
+     "s6e": {
+      "action_change_share_mean": "43705414807231995245765579959901/418795631078223769600703017036800",
+      "bombs": 24,
+      "clears": 0,
+      "death_classes": {
+       "both": 2,
+       "bullet_only": 23,
+       "laser_proximate": 1,
+       "neither": 22
+      },
+      "deaths": 48,
+      "mean_alive": "84985/16",
+      "mean_value": "84985/16",
+      "n": 16,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 24,
+      "stay_share_mean": "2194451338772774084281281292042273641426836240443/2664818317565728853072759588377861503442322881536"
+     }
+    },
+    "ref": {
+     "s3e": {
+      "action_change_share_mean": "2809523189196827182764684751419138852499112558145521/16056283213645016940215948180240221457834816670462400",
+      "bombs": 25,
+      "clears": 3,
+      "death_classes": {
+       "both": 4,
+       "bullet_only": 33,
+       "laser_proximate": 5,
+       "neither": 2
+      },
+      "deaths": 44,
+      "mean_alive": "100033/8",
+      "mean_value": "26429/2",
+      "n": 16,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 25,
+      "stay_share_mean": "300012058857118020346036343537136677165829205933512310549/426528737019859614349767566341185152626211782258010428080"
+     },
+     "s5e": {
+      "action_change_share_mean": "1322154458145429836066983054300859312029/5686069359768526506399067051381164249600",
+      "bombs": 5,
+      "clears": 0,
+      "death_classes": {
+       "both": 7,
+       "bullet_only": 23,
+       "laser_proximate": 6,
+       "neither": 12
+      },
+      "deaths": 48,
+      "mean_alive": "32317/16",
+      "mean_value": "32317/16",
+      "n": 16,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 5,
+      "stay_share_mean": "17740897339616901400293745080914564739077/26347313114642267756754346302330552924000"
+     },
+     "s6e": {
+      "action_change_share_mean": "22504918281147836626170868022398007/197199092972800839461143812450696000",
+      "bombs": 15,
+      "clears": 0,
+      "death_classes": {
+       "both": 4,
+       "bullet_only": 32,
+       "laser_proximate": 2,
+       "neither": 10
+      },
+      "deaths": 48,
+      "mean_alive": "34055/8",
+      "mean_value": "34055/8",
+      "n": 16,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 15,
+      "stay_share_mean": "1032424089008298429170677762487602961/1250403934704792123825638870653944000"
+     }
+    }
+   }
+  },
+  "48700": {
+   "integrity": {
+    "difficulty_ok": true,
+    "stage_ok": true
+   },
+   "n": {
+    "late": {
+     "s1e": 16,
+     "s1n": 16,
+     "s3e": 16,
+     "s5e": 16,
+     "s6e": 16
+    },
+    "ref": {
+     "s3e": 16,
+     "s5e": 16,
+     "s6e": 16
+    }
+   },
+   "runner": {
+    "cpu": {
+     "math_env": {
+      "ATEN_CPU_CAPABILITY": "default",
+      "MKL_CBWR": "COMPAT",
+      "ONEDNN_MAX_CPU_ISA": "SSE41"
+     },
+     "model_name": "AMD EPYC 9V74 80-Core Processor",
+     "vendor": "AMD"
+    },
+    "cut": [],
+    "decisions": 1187232,
+    "failed": [],
+    "models": {
+     "late": "c3298e4a6ad21c7211be3ee3ab946e032c1c386ee414a71b2db5495b7896ca13",
+     "ref": "e1cdcdd751df0e25222c671242b9d62e034dd65207f9fcb1448b1536946f6ad3"
+    },
+    "wall_s": 4368.7
+   },
+   "summary": {
+    "late": {
+     "s1e": {
+      "action_change_share_mean": "62262850541700995887678490551045279111296204623/447357006668060505677682916514153814327091699200",
+      "bombs": 0,
+      "clears": 16,
+      "death_classes": {
+       "bullet_only": 4,
+       "neither": 1
+      },
+      "deaths": 5,
+      "mean_alive": "97069/8",
+      "mean_value": "20000",
+      "n": 16,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 0,
+      "stay_share_mean": "13633479857535565493429038447419891617585119276574891/17490631777147953192626584012001359863750496278297600"
+     },
+     "s1n": {
+      "action_change_share_mean": "23101301313357230200090157078342216988679/124590466833501885918981379186993983853920",
+      "bombs": 0,
+      "clears": 16,
+      "death_classes": {
+       "bullet_only": 5
+      },
+      "deaths": 5,
+      "mean_alive": "191867/16",
+      "mean_value": "20000",
+      "n": 16,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 0,
+      "stay_share_mean": "53025353061294611955929399844313672952164024940129/75377980180497778958555690903596309526041080823488"
+     },
+     "s3e": {
+      "action_change_share_mean": "7637512761921277989268115814465926385275447/45304940584712091966864867233311313706577344",
+      "bombs": 40,
+      "clears": 2,
+      "death_classes": {
+       "both": 7,
+       "bullet_only": 31,
+       "laser_proximate": 7,
+       "neither": 3
+      },
+      "deaths": 46,
+      "mean_alive": "100637/8",
+      "mean_value": "209275/16",
+      "n": 16,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 40,
+      "stay_share_mean": "34704398607326529703611280636392879712608708706328461121/48577430746943423038019365534067495549380470101468113920"
+     },
+     "s5e": {
+      "action_change_share_mean": "1127465395243925964006140141623588073430868184645279/3414941218468527455760884699707228850464158683367840",
+      "bombs": 18,
+      "clears": 0,
+      "death_classes": {
+       "both": 23,
+       "bullet_only": 22,
+       "laser_proximate": 2,
+       "neither": 9
+      },
+      "deaths": 51,
+      "mean_alive": "32727/8",
+      "mean_value": "32727/8",
+      "n": 16,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 18,
+      "stay_share_mean": "509668004850985934555609234491810872983621/952872517944702424523172885875927905674240"
+     },
+     "s6e": {
+      "action_change_share_mean": "127945947690612958580098351828502963705886609895580669/944119591162464991180178095817963655891606303263137920",
+      "bombs": 49,
+      "clears": 0,
+      "death_classes": {
+       "both": 2,
+       "bullet_only": 26,
+       "laser_proximate": 13,
+       "neither": 13
+      },
+      "deaths": 48,
+      "mean_alive": "157961/16",
+      "mean_value": "157961/16",
+      "n": 16,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 49,
+      "stay_share_mean": "3252837899700580538692522729939401652226311963419811/4204957643009152665384444007862209762994182635576960"
+     }
+    },
+    "ref": {
+     "s3e": {
+      "action_change_share_mean": "123692719587408562933552357027470152891155915284151/715259460247069762243354730219856621384165101715840",
+      "bombs": 32,
+      "clears": 3,
+      "death_classes": {
+       "both": 3,
+       "bullet_only": 35,
+       "laser_proximate": 3,
+       "neither": 3
+      },
+      "deaths": 42,
+      "mean_alive": "199153/16",
+      "mean_value": "26139/2",
+      "n": 16,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 32,
+      "stay_share_mean": "358121199093547364654689355229369286777222457561/505780967061346660695816737866784036864216098560"
+     },
+     "s5e": {
+      "action_change_share_mean": "4012362332853813451353651686939877075048089101/15776535457893958607776276108633075887160852800",
+      "bombs": 20,
+      "clears": 0,
+      "death_classes": {
+       "both": 9,
+       "bullet_only": 32,
+       "laser_proximate": 7,
+       "neither": 6
+      },
+      "deaths": 48,
+      "mean_alive": "14911/4",
+      "mean_value": "14911/4",
+      "n": 16,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 20,
+      "stay_share_mean": "10359971667403152143132731180468340660685019/16669981761101662238757518315873357766772800"
+     },
+     "s6e": {
+      "action_change_share_mean": "6028835322024461919452092301997486718538385777337/48949482823378987387607908742016505518720347128320",
+      "bombs": 28,
+      "clears": 0,
+      "death_classes": {
+       "both": 3,
+       "bullet_only": 36,
+       "neither": 10
+      },
+      "deaths": 48,
+      "mean_alive": "12253/2",
+      "mean_value": "12253/2",
+      "n": 16,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 28,
+      "stay_share_mean": "2656986447116167119609801960339172055031703/3352550690407076640727078612349489516357760"
+     }
+    }
+   }
+  }
+ },
+ "pooled_two_lineages_report_only": {
+  "late": {
+   "s1e": {
+    "clears": 32,
+    "mean_value": "20000",
+    "n": 32
+   },
+   "s1n": {
+    "clears": 32,
+    "mean_value": "20000",
+    "n": 32
+   },
+   "s3e": {
+    "clears": 5,
+    "mean_value": "429539/32",
+    "n": 32
+   },
+   "s5e": {
+    "clears": 0,
+    "mean_value": "45119/8",
+    "n": 32
+   },
+   "s6e": {
+    "clears": 0,
+    "mean_value": "121473/16",
+    "n": 32
+   }
+  },
+  "ref": {
+   "s3e": {
+    "clears": 6,
+    "mean_value": "13142",
+    "n": 32
+   },
+   "s5e": {
+    "clears": 0,
+    "mean_value": "91961/32",
+    "n": 32
+   },
+   "s6e": {
+    "clears": 0,
+    "mean_value": "83067/16",
+    "n": 32
+   }
+  }
+ },
+ "two_lineage_ratios_report_only": {
+  "s3e": "429539/420544",
+  "s56": "423422/258095"
+ }
+}
