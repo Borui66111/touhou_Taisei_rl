@@ -95,6 +95,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m133_intercept_layer.py'}                 # m1
 ALLOWED_MODES |= {'m133-cp1', 'm133-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m136_new_rows.py'}                        # m136: M136 first capabilities on never-evaluated rows S2H / S4H / S5N + S1H dev row, K1 B89-COMBO vs K2 M121 ARM, CP1 / CP2 (lane B)
 ALLOWED_MODES |= {'m136-cp1', 'm136-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m137_frontier_b89_rows.py'}                 # m137: M137 frontier stack (M121 ARM) vs B89-COMBO on S1L / S4N / S3H, CP1 / CP2 (lane A)
+ALLOWED_MODES |= {'m137-cp1', 'm137-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
