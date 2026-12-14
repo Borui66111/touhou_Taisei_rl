@@ -90,3 +90,31 @@ rule + learned + both 16 + 48 + 3 / 3 + 17 / 5 + 34; override rate REF 3.8 / 2.7
 `cp2-launch`: used 2,348,187 (checks 143,478 + CP1 2,204,709); pairs per job = S3E REF + S3E / S2N / S4E ARM (64 dev
 episodes); per-job stop **1,197,256** (worst 1,280,960; 6.0M − used − reserve 60,045, ÷ 3); projections 1,052,476 /
 1,054,234 / 1,011,946 ≤ stop → ok.
+
+## CP2 — all three stages SUPPORTED (final)
+
+CP1 measurement **T-20261128-432 @ 899dcccd** (succeeded, cp2_stages S3E / S2N / S4E) opened CP2. Spec @ d047e78a →
+fan-out run **49192861145** (all three jobs Intel Xeon 6975P-C: 89.1 / 82.5 / 84.1 min); 192/192 rc 0, nothing cut,
+**3,010,636 decisions** (per-job stop 1,197,256 held). REF on S2N / S4E = the committed M107 / M103 CP2 dev episodes
+(runner manifests checked; recount S2N 33/48, S4E 38/48 = brief); REF on S3E run on dev here. `collect --cp cp2`
+replayed the lowest-seed ARM dev clear of every stage open-loop (48,832 decisions); `recompute --cp cp2` reproduced.
+
+| stage | REF dev mean | ARM dev mean | ratio | genuine dev clears REF / ARM | lowest ARM clear replay | verdict |
+|---|---|---|---|---|---|---|
+| S3E | 17,581.04 | 19,847.69 | **1.129** | 31 / **47** (+16) | 42152 / 48500, digest-equal | **SUPPORTED** |
+| S2N | 17,265.38 (M107) | 18,840.25 | **1.091** | 33 / **41** (+8) | 42152 / 48500, digest-equal | **SUPPORTED** |
+| S4E | 18,870.56 (M103) | 19,471.38 | **1.032** | 38 / **43** (+5) | 42152 / 48500, digest-equal | **SUPPORTED** |
+
+All ARM reported clears genuine (M97 checks + M104 stage check). Per lineage ARM dev clears: S3E 16 / 16 / 15,
+S2N 12 / 14 / 15 (REF 12 / 8 / 13), S4E 15 / 14 / 14 (REF 12 / 15 / 11).
+
+Report only (dev): deaths REF / ARM S3E 95 / 32, S2N 75 / 63, S4E 67 / 59; confirmed Bombs REF rule 66 / 6 / 12 vs ARM
+(rule / learned / both) 24 / 94 / 4, 4 / 38 / 0, 13 / 49 / 0; Bomb stock empty at death REF 1 / 0 / 0 vs ARM 8 / 1 / 2;
+override rate REF 4.4 / 2.7 / 2.9 % vs ARM 3.7 / 2.8 / 2.8 %.
+
+**M132 decisions: 5,407,655** = checks 143,478 + CP1 2,204,709 + CP2 3,010,636 + replays 48,832. That is 8.2 % over the
+5.0M budget (all three stages opened, so CP2 ran 192 episodes) and under the 6.0M hard stop, as the preregistered
+launch rule required.
+
+Caveats: a stack comparison (model, learned Bomb head and fork all differ), not a single-variable ablation. The m132
+wrapper, and tti_fork_comb / m121, need the auditor (LIGHT for m132) before any stage counts.
