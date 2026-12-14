@@ -45,7 +45,10 @@ class Pure(unittest.TestCase):
         self.assertEqual((il.WIDTH, il.HEIGHT), (ppo_v2.WIDTH, ppo_v2.HEIGHT))
 
     def test_item_layout_matches_obs_tskill3(self):
-        from native_rl import obs_tskill3 as ot
+        try:
+            from native_rl import obs_tskill3 as ot      # imports numpy (absent in the light CI job)
+        except ImportError as e:
+            self.skipTest(f'obs_tskill3 not importable here: {e}')
         k0 = ot.FIELDS.index('item0_dx')
         self.assertEqual(ot.N_BASE + k0, il.ITEM_OFFSET)
         self.assertEqual(ot.FIELDS[k0 + 1], 'item0_dy')
