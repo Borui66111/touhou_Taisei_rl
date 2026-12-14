@@ -452,6 +452,9 @@ on:
       - "research/rsi/m129_laser_motion.py"
       - "research/rsi/test_m129_laser_motion.py"
       - "research/rsi/evidence/m129_laser_motion_20261214/**"
+      - "research/rsi/m134_step0.py"
+      - "research/rsi/test_m134_step0.py"
+      - "research/rsi/evidence/m134_scoped_lasermo_20261214/**"
       - "research/rsi/m123_comb_frontier.py"
       - "research/rsi/test_m123_comb_frontier.py"
       - "research/rsi/evidence/m123_comb_frontier_20261213/**"
@@ -662,6 +665,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_tti_fork_lasermo.py' -v
           python -m unittest discover -s research/rsi -p 'test_m129_step0.py' -v
           python -m unittest discover -s research/rsi -p 'test_m129_laser_motion.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m134_step0.py' -v
           python -m unittest discover -s research/rsi -p 'test_m123_comb_frontier.py' -v
           python -m unittest discover -s research/rsi -p 'test_m126_bomb_decouple.py' -v
           python -m unittest discover -s research/rsi -p 'test_m125_bomb_decouple.py' -v
@@ -778,6 +782,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_tti_fork_lasermo.py' -v
           python -m unittest discover -s research/rsi -p 'test_m129_step0.py' -v
           python -m unittest discover -s research/rsi -p 'test_m129_laser_motion.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m134_step0.py' -v
           python -m unittest discover -s research/rsi -p 'test_m123_comb_frontier.py' -v
           python -m unittest discover -s research/rsi -p 'test_m126_bomb_decouple.py' -v
           python -m unittest discover -s research/rsi -p 'test_m125_bomb_decouple.py' -v
