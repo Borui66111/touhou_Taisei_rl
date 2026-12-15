@@ -95,6 +95,37 @@ class Training(unittest.TestCase):
         self.assertIsNone(tr.prereg_id([dict(e, kind='measurement')]))
         self.assertIsNone(tr.prereg_id([dict(e, intervention='M139 preregistration')]))
 
+    @staticmethod
+    def _phase(alive=False, before=3, after=1, delta=1, alive_after=True, post_deaths=0):
+        """Four decisions, one label at decision 2 (default: an accepted death-bomb)."""
+        steps = [{'alive': True, 'post_alive': True, 'pre_deaths': 0, 'post_deaths': 0} for _ in range(4)]
+        steps[2] = {'alive': alive, 'post_alive': alive_after, 'pre_deaths': 0, 'post_deaths': post_deaths}
+        return [0, 0, 1, 0], {'bombs': [{'step': 2, 'alive': [alive, alive_after], 'bombs_before': before, 'bombs_after': after,
+                                         'bombs_used_delta': delta}]}, steps
+
+    def test_amendment_a_label_check(self):
+        f = tr.amended_label_check
+        r = f(*self._phase(), True)                                                     # the death-bomb passes
+        self.assertEqual((r['ok'], r['not_alive_labels'], r['not_alive_not_accepted']), (True, [2], []))
+        self.assertFalse(tr.m139.m111mod().smoke_label_check(*self._phase()[:2])['ok'])  # M111's stricter check flags it
+        self.assertTrue(f(*self._phase(alive=True, after=2), True)['ok'])
+        for k in (dict(delta=0, after=3), dict(after=3), dict(alive_after=False), dict(post_deaths=1)):
+            self.assertFalse(f(*self._phase(**k), True)['ok'], k)                       # unconfirmed / refused / died
+        lab, b, st = self._phase()
+        self.assertFalse(f(lab, b, st, False)['ok'])                                    # check_phase_rows failed
+        self.assertFalse(f(lab, {'bombs': []}, st, True)['ok'])                         # label without any Bomb
+        self.assertFalse(f([0, 0, 0, 0], b, st, True)['ok'])                            # Bomb without a label
+        self.assertFalse(f([0, 1, 0, 0], b, st, True)['ok'])                            # same number, another decision
+        self.assertFalse(f(lab, {'bombs': [dict(b['bombs'][0], alive=[True, True], bombs_after=3)]}, st, True)['ok'])
+
+    def test_amendment_a_on_the_committed_phase(self):
+        import numpy as np
+        d = tr.model_file(48700, 'long').parent
+        st = tr.wire114('long').read_gz(d / 'steps' / 'phase139.steps.jsonl.gz')
+        lab = np.load(d / 'skill' / 'phase139.labels.npz')['skill']
+        r = tr.amended_label_check(lab, json.loads((d / 'bomb' / 'phase139.json').read_text()), st, True)
+        self.assertEqual((r['ok'], r['labels'], r['confirmed'], r['not_alive_labels']), (True, 3, 3, [13_470]))
+
     def test_no_sealed_seed_named(self):
         for n in ('m143_long_caps.py', 'm143_long_eval.py'):
             self.assertLessEqual(set(re.findall(r'\b43[01]\d\d\b', (HERE / n).read_text())), {'43000', '43099'})

@@ -120,3 +120,16 @@ Two preregistered checks did not pass:
 **Decision (preregistered: any integrity failure → END, wake the supervisor).** No criterion was changed. The six trained-arm val jobs
 were **not** launched, so a ruling on point 1 can be made before any trained-arm result exists. The REF val jobs (run 49538080951,
 frozen model) were already running; their outputs have not been read.
+
+## Amendment A (run 2; before any trained-arm val job)
+
+Supervisor ruling on point 1 (Cycle 102, brief `claude/taisei-rsi-worker-brief-20261215-d.md`): the label condition of the training
+integrity check is now, for both arms and every phase, `check_phase_rows` ok AND labels = confirmed Bombs (on the same decisions)
+AND every label on a not-alive state is a Bomb the game accepted (stock falls, alive after the step, no death counted on that
+step). Any other case is still an integrity failure (`amended_label_check`, tested). No trained-arm val episode existed, and neither
+the supervisor nor the worker had read the REF val outputs. With this condition the training report passes: 426 labels on 108
+phases, all confirmed, one on a not-alive state (the death-bomb above). M111's stricter check is still reported
+(`m111_label_check_ok`).
+
+Point 2 is **not** relaxed: the cap claim (LONG vs SHORT) is **INDETERMINATE, final**, and R(LONG/SHORT) is a description only. The
+improvement claim and every other criterion are unchanged.

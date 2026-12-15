@@ -24,6 +24,8 @@ Step 0: window restore at 125 (118..125) and at 107 (100..107, M139's own prepar
   phase child on indices 108 / 109 of 48600 == its committed phases (109's committed rollouts are sampled from the index-108
   model, so they verify the 108 update); LONG smoke phases S6 Easy (cap 30,000) and S4 Hard (cap 20,000) at index 126 on the
   standing smoke seeds 47900+, where an episode must continue past decision 10,000 with labels and masks valid.
+M143 Amendment A (supervisor ruling, Cycle 102, brief 2026-12-15-d; before any trained-arm val episode): the label condition of
+  the training report (`labels_ok`) accepts a label on a not-alive state iff it is a Bomb the game accepted (amended_label_check).
 Modes: phase / restore (children), m143-checks (step 0, training part), m143-train (runner), train-report / dataset-card.
 """
 from __future__ import annotations
@@ -508,15 +510,42 @@ def cmd_train(a):
 
 
 # ------------------------------------------------------------------ worker side
+def amended_label_check(labels, bomb_rec, steps, rows_ok):
+    """M143 Amendment A, one phase (pure; tested): check_phase_rows ok AND labels = 1 exactly on the confirmed Bombs (same
+    decisions, hence the same number) AND every label on a not-alive state is a Bomb the game accepted (stock falls, alive
+    after the step, no death counted on that step). A state counts as not alive if the steps log or the Bomb record says so."""
+    lab1 = [g for g, x in enumerate(labels) if int(x) == 1]
+    bombs = {int(b['step']): b for b in bomb_rec.get('bombs', [])}
+    conf = sorted(g for g, b in bombs.items() if int(b.get('bombs_used_delta', 0)) > 0)
+    dead, refused = [], []
+    for g in lab1:
+        b, x = bombs.get(g), steps[g]
+        if x['alive'] and (b is None or b['alive'][0]):
+            continue
+        dead.append(g)
+        if not (b is not None and int(b['bombs_after']) < int(b['bombs_before']) and b['alive'][1] and x['post_alive']
+                and int(x['post_deaths']) == int(x['pre_deaths'])):
+            refused.append(g)
+    return {'labels': len(lab1), 'confirmed': len(conf), 'labels_equal_confirmed': lab1 == conf, 'rows_ok': bool(rows_ok),
+            'not_alive_labels': dead, 'not_alive_not_accepted': refused,
+            'ok': bool(rows_ok and len(labels) == len(steps) and lab1 == conf and not refused)}
+
+
 def lineage_report(p, arm, results=RESULTS):
     """One chain: runner manifest, completeness, window, rows / stage / difficulty / cap / labels / seeds of every phase,
     episode lengths, share of decisions past frame 10,000."""
+    import numpy as np
     import m115_late_combo as m115
     m114 = wire114(arm)
     d = pathlib.Path(results) / JOBS['train'] / f'train-{arm}-{p}'
     rj = json.loads((d / 'train' / f'runner_{arm}_{p}.json').read_text())
     mech = m114.phase_mechanism(d, p)
-    eps = {j: episode_rows(m114.read_gz(d / cand(p, arm) / 'steps' / f'phase{j}.steps.jsonl.gz')) for j in mech}
+    eps, amended, c = {}, {}, d / cand(p, arm)
+    for j in mech:
+        steps = m114.read_gz(c / 'steps' / f'phase{j}.steps.jsonl.gz')
+        eps[j] = episode_rows(steps)
+        amended[j] = amended_label_check(np.load(c / 'skill' / f'phase{j}.labels.npz')['skill'],
+                                         json.loads((c / 'bomb' / f'phase{j}.json').read_text()), steps, mech[j].get('ok'))
     lo = BLOCK143[p]
     late = {s: [n for j in eps if m143_sd(j)[0] == s for _, n in eps[j]] for s in (3,) + MECH_STAGES}
     r = {'manifest_ok': not m115.check_manifest(d), 'chain': rj['chain'], 'window_ok': rj['window']['ok'],
@@ -528,7 +557,9 @@ def lineage_report(p, arm, results=RESULTS):
          'caps_ok': all(v['max_frames'] == CAPS[arm][v['stage']] for v in mech.values())
          and all(n <= CAPS[arm][m143_sd(j)[0]] for j in eps for _, n in eps[j]),
          'lengths_ok': all(sum(n for _, n in v) == PHASE_DECISIONS for v in eps.values()),
-         'labels_ok': all(v.get('label_check', {}).get('ok') for v in mech.values()),
+         'labels_ok': len(amended) == len(mech) and all(v['ok'] for v in amended.values()),          # Amendment A
+         'm111_label_check_ok': all(v.get('label_check', {}).get('ok') for v in mech.values()),      # as first preregistered
+         'amended_label_check': {str(j): v for j, v in amended.items()},
          'seeds_ok': all(lo <= e <= lo + BLOCK_WIDTH143 - 1 for v in eps.values() for e, _ in v),
          'model_sha': committed_sha(p, arm, results), 'decisions': rj['decisions'], 'cpu': rj['cpu'], 'wall_s': rj['wall_s'],
          'episodes_per_phase': {str(j): [[int(e), int(n)] for e, n in v] for j, v in eps.items()},
