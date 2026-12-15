@@ -82,3 +82,29 @@ deaths.
 
 **T-20261128-467** (criteria above; committed and pushed before any counted episode). Specs: m144-cp1-20261216-a … -d (shards 0–11, one
 job_id). Read before the preregistration: the committed REF numbers in the table and the single pipeline episodes above.
+
+## CP1 — PASS → self-continue to CP2
+
+Fan-out runs **49585901337 / 49585927834 / 49585948037 / 49585971240** (12 shards, 61.4–101.9 min); 384/384 rc 0, nothing cut,
+**5,151,434 decisions**. `collect` → `cp1.json`; `recompute` reproduced; a separate raw recount (no driver import) gives the same
+clears, means and D / R. All 175 ARM clears genuine. Measurement **T-20261128-468**.
+
+**D = +33** (bar +16; 175 vs 142 of 384) and **R = 1.0683** (bar 1.04).
+
+| Row | REF clears of 96 (48500 / 48600 / 48700) | ARM clears | D | Mean value REF → ARM (ratio) | Seed-paired ARM-only / REF-only | Deaths REF → ARM |
+|---|---|---|---|---|---|---|
+| S3H | 33 (6 / 14 / 13) | **44** (14 / 14 / 16) | +11 | 13,128.6 → 14,490.5 (1.104) | 25 / 14 | 246 → 229 |
+| S4H | 27 (3 / 13 / 11) | **37** (16 / 10 / 11) | +10 | 14,297.7 → 15,261.6 (1.067) | 27 / 17 | 257 → 237 |
+| S4N | 71 (21 / 28 / 22) | **77** (26 / 23 / 28) | +6 | 18,425.9 → 18,810.7 (1.021) | 22 / 16 | 168 → 132 |
+| S3L | 11 (6 / 0 / 5) | **17** (8 / 3 / 6) | +6 | 10,071.1 → 10,888.8 (1.081) | 16 / 10 | 276 → 270 |
+
+Row claims are decided at CP2 only. Report only: seed-cluster bootstrap 95 % interval of D = +9 to +57. Much of the gain comes
+from lineage 48500 (64 vs 36 clears over the four rows; 48600 50 vs 55; 48700 61 vs 51): 48600 does not gain.
+
+Report only, REF → ARM. Life losses per 10k decisions before / after frame 10,000: S3H 2.37 / 1.71 → 2.19 / 1.18; S4H 1.43 / 3.51 →
+1.24 / 2.96; S4N 0.71 / 1.64 → 0.64 / 1.33; S3L 3.06 / 2.71 → 3.04 / 1.54. Stock empty at the life loss: S3H 106/252 → 97/235, S4H
+107/259 → 95/243, S4N 62/168 → 30/142, S3L 125/284 → 106/277. Confirmed Bombs rule + learned + both: S3H 96 + 359 + 3 → 78 + 376 +
+18; S4H 151 + 299 + 2 → 118 + 307 + 5; S4N 121 + 201 + 2 → 115 + 161 + 1; S3L 134 + 351 + 10 → 100 + 379 + 9. Shield override rate
+6.8 → 5.1 %, 5.6 → 4.7 %, 4.8 → 4.4 %, 7.7 → 5.6 %.
+
+CP2 launch check: used 5,347,926; stop 760,540 per shard (its own worst case), projection 570,810; worst total 14,644,526 ≤ 15M.
