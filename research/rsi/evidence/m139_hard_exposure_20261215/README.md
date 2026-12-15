@@ -75,3 +75,40 @@ stop = its worst case, launched only if everything fits 16M. Jobs ≤ 330 min.
 
 The training record keeps its own `pass: false` (from the two stopped smokes); the gate `checks_passed()` combines the three
 records. Library (local) 17678dc6…, validate_rebuilt_sim PASS here and on the runners; torch 2.9.1 CPU.
+
+## Training — complete (2,281,897 decisions; integrity PASS)
+
+Fan-out run 49470507927, 3 chains 108–125 (wall 98.5 / 153.3 / 112.6 min for 48500 / 48600 / 48700). Every phase of every
+lineage: rows, schedule, difficulty at every state, rule-Bomb labels and rollout seeds ok; windows digest-equal; model == state ==
+runner manifest (`train/train.json`, `DATASET_CARD.json`). Mean shield override rate in rollouts (9–18 phases per row): S3H 8.9 %,
+S4H 9.4 %, S5E 5.9 %, S6E 4.8 %, S3E 2.9 %.
+
+**Forgetting (report only): none seen on Stage 3 Easy.** Learned-only, no shield, 4 val seeds × 3 lineages: LATEH-125 clears 7/12
+vs LATE-107 2/12 (a small sample).
+
+## CP1 — PASS unambiguous (val, 240 episodes, 3,530,623 decisions)
+
+REF: run 49470522000. ARM: runs 49488380340 (48500, 48700) and 49494663848 (48600, launched separately with the same job_id, args
+and stop because its chain finished later). 240/240 rc 0, nothing cut.
+
+| Row | Mean value REF → ARM | Ratio | Genuine clears REF → ARM | Deaths REF → ARM |
+|---|---|---|---|---|
+| S3H | 11,735.81 → 14,850.64 | 1.265 | 8 → **15** /36 | 100 → 87 |
+| S4H | 13,052.69 → 14,226.36 | 1.090 | 7 → **13** /36 | 100 → 91 |
+| **Pooled (criterion)** | 12,394.25 → 14,538.50 | **1.173** (≥ 1.10) | 15 → **28** /72 (≥ 18) | 200 → 178 |
+| S5E (30k, secondary) | 15,676.21 → 20,336.00 | 1.297 | 4 → 9 /24 | 73 → 61 |
+| S6E (30k, secondary) | 20,972.29 → 20,786.42 | 0.991 | 0 → 0 /24 | 72 → 71 |
+
+Per lineage, clears REF → ARM (48500 / 48600 / 48700): S3H 3 / 3 / 2 → 6 / 5 / 4; S4H 0 / 5 / 2 → 4 / 6 / 3. The mean value rises in
+all three lineages on both primary rows. Seed-paired clears: S3H 10 ARM-only vs 3 REF-only, S4H 11 vs 5. All 49 reported clears are
+genuine. `recompute` and a separate raw recount reproduce these numbers.
+
+Mechanism (REF → ARM): shield overrides S3H 6.5 → 5.2 %, S4H 5.3 → 4.8 %; confirmed Bombs (rule / learned / both) S3H 38 / 127 / 4 →
+34 / 141 / 3, S4H 60 / 96 / 1 → 49 / 97 / 1; life losses before the boss S3H 58 → 37, S4H 37 → 25; stock empty at a life loss S3H
+39 → 41, S4H 37 → 33.
+
+**Dev-optimism check of REF** (fresh val vs dev clear rate): S3H 8/36 vs 12/48 (22 vs 25 %), S4H 7/36 vs 7/48 (19 vs 15 %), S5E 4/24 vs
+22/48 (17 vs 46 %), S6E 0/24 vs 2/48. The two primary rows agree; the S5E dev number looks optimistic.
+
+**Decision (preregistered rule):** continue to CP2 on S3H + S4H, plus S5E (val ratio ≥ 1.05). S6E stays closed (0.991 < 1.05).
+Used before CP2: 6,600,858; CP2 per-job stop 1,120,720 (its worst case); all within the 16M hard stop.
