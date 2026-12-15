@@ -44,3 +44,29 @@ Run order: M142 is independent of M141 and runs while M141's CP1 is on the runne
 
 **T-20261128-455** (criteria above, committed and pushed before any M142 episode on a fresh seed). Specs: m142-cp1-20261215-a / -b
 (shards 0–2 / 3–5 of 6, one job_id).
+
+## CP1 (= final) — all three rows CONFIRMED → H142 SUPPORTED
+
+Fan-out runs **49517487863 / 49517511896** (6 shards, 58.2–77.6 min: Xeon 8573C, 6975P-C ×4, EPYC 9V74); 288/288 rc 0, nothing
+cut, **3,085,322 decisions**; `collect` → `cp1.json`; `recompute` reproduced; a separate raw recount (no driver import) gives the
+same clears and means. All 37 reported clears are genuine. Measurement **T-20261128-458**, result **T-20261128-459**.
+
+| row | stack | fresh clears of 96 (95 % Wilson) | dev clears of 48 (M138) | per lineage 48500 / 48600 / 48700 | distinct seeds | verdict |
+|---|---|---|---|---|---|---|
+| S2L | B89-COMBO | **8** = 8.3 % (4.3–15.6) | 3 = 6.3 % (2.1–16.8) | 1 / 5 / 2 | 8 | **CONFIRMED** |
+| S4L | B89-COMBO | **18** = 18.8 % (12.2–27.7) | 4 = 8.3 % (3.3–19.6) | 0 / 7 / 11 | 15 | **CONFIRMED** |
+| S3L | M121 ARM | **11** = 11.5 % (6.5–19.4) | 7 = 14.6 % (7.2–27.2) | 6 / 0 / 5 | 11 | **CONFIRMED** |
+
+**Reading.**
+- The first Lunatic clears hold. The dev worry was about S2L and S4L; S4L is clearly above its dev rate, S2L stays the thinnest
+  row (two clears above the bar).
+- The rows are lineage-dependent: 48500 never clears S4L (0/32 here, 0/24 in M138) and 48600 never clears S3L here (0/32, vs
+  2/16 on dev). "The stack clears this row" is true for the three-lineage pool, not for every lineage.
+- 96 episodes share 32 seeds across 3 lineages, so the Wilson intervals are somewhat too narrow.
+
+Report only: deaths S2L 277, S4L 278, S3L 276; mean value 9,919.3 / 13,059.7 / 10,071.1. Life losses by boss phase: outside a
+boss fight 86 / 96 / 159, in boss phase index 1 121 / 53 / 74, later phases 58 / 131 / 46, phase 0 12 / 0 / 5. Confirmed Bombs rule + learned +
+both 33 + 235 + 2 / 70 + 467 + 4 / 134 + 351 + 10. Stock empty at the life loss 36/277, 121/280, 125/284. Override rate 5.3 / 7.5 / 7.7 %.
+
+**Decisions M142: 3,105,147** (checks 19,825 + CP1 3,085,322) ≤ 3.6M. Calibration task: not itself a verified improvement. No
+dev episode beyond the two identity re-runs; no sealed seed.
