@@ -106,10 +106,10 @@ Report only, REF → ARM:
 
 | Row | Life losses per 10k decisions before / after frame 10,000 | Stock empty at the life loss | Confirmed Bombs rule / learned / both | Shield override rate |
 |---|---|---|---|---|
-| S3H | 2.19 / 1.18 → 2.24 / 0.83 | 194/470 → 184/462 | 78 / 376 / 18 → 104 / 332 / 14 | 5.1 → 4.7 % |
-| S4H | 1.24 / 2.96 → 1.36 / 2.66 | 190/486 → 150/478 | 118 / 307 / 5 → 135 / 224 / 8 | 4.7 → 4.4 % |
-| S4N | 0.64 / 1.33 → 0.77 / 1.16 | 60/284 → 52/286 | 115 / 161 / 1 → 118 / 140 / 0 | 4.4 → 4.3 % |
-| S3L | 3.04 / 1.54 → 2.73 / 1.20 | 212/554 → 230/522 | 100 / 379 / 9 → 113 / 377 / 16 | 5.6 → 5.2 % |
+| S3H | 2.19 / 1.18 → 2.24 / 0.83 | 97/235 → 92/231 | 78 / 376 / 18 → 104 / 332 / 14 | 5.1 → 4.7 % |
+| S4H | 1.24 / 2.96 → 1.36 / 2.66 | 95/243 → 75/239 | 118 / 307 / 5 → 135 / 224 / 8 | 4.7 → 4.4 % |
+| S4N | 0.64 / 1.33 → 0.77 / 1.16 | 30/142 → 26/143 | 115 / 161 / 1 → 118 / 140 / 0 | 4.4 → 4.3 % |
+| S3L | 3.04 / 1.54 → 2.73 / 1.20 | 106/277 → 115/261 | 100 / 379 / 9 → 113 / 377 / 16 | 5.6 → 5.2 % |
 
 **Limits.** As preregistered: H145 was formed after seeing M143 CP1 val; the REF outcomes were known; 32 seeds per row shared by 3 lineages; runner CPUs
 differ between the arms. One of four row claims fired; S3L's p ≈ 0.024 is not corrected for four rows. The pooled SUPPORTED means it needs no separate recheck by
