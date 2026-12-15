@@ -1,0 +1,45 @@
+{
+ "job_id": "m146-train-20261216",
+ "entry": "research/rsi/m146_broad_exposure.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M146 training, BROAD (lane B; prereg in the ledger): LATEH-125 -> indices 126..143, 25,088 decisions per phase, cap 10,000, schedule j mod 6 = S3L, S5N, S2L, S4L, S2H, S3H; window 118..125 restored first; hard stop 653,000 per lineage.",
+ "matrix": [
+  {
+   "name": "train-broad-48500",
+   "args": [
+    "m146-train",
+    "--parent",
+    "48500",
+    "--arm",
+    "broad",
+    "--hard-stop",
+    "653000"
+   ]
+  },
+  {
+   "name": "train-broad-48600",
+   "args": [
+    "m146-train",
+    "--parent",
+    "48600",
+    "--arm",
+    "broad",
+    "--hard-stop",
+    "653000"
+   ]
+  },
+  {
+   "name": "train-broad-48700",
+   "args": [
+    "m146-train",
+    "--parent",
+    "48700",
+    "--arm",
+    "broad",
+    "--hard-stop",
+    "653000"
+   ]
+  }
+ ]
+}
