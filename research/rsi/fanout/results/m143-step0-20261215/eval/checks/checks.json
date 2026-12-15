@@ -1,0 +1,210 @@
+{
+ "cpu": "AMD EPYC 7763 64-Core Processor",
+ "decisions": 112207,
+ "identity": {
+  "s4h": {
+   "equal": {
+    "bomb_record": true,
+    "cap": true,
+    "comb_record": true,
+    "decisions": true,
+    "difficulty": true,
+    "difficulty_values": true,
+    "fallbacks": true,
+    "guard_rows": true,
+    "learned_record": true,
+    "m97obs_record": true,
+    "mechanism": true,
+    "model_sha256": true,
+    "overrides": true,
+    "report": true,
+    "seed": true,
+    "shield": true,
+    "stage": true,
+    "stage_record": true,
+    "trace": true,
+    "value20": true
+   },
+   "pass": true,
+   "ref": "fanout/results/m139-cp1arm-20261215/cp1-48600/cp1/s4h/m139_lateh125stack_of_48600/bomb/159650"
+  },
+  "s6e": {
+   "equal": {
+    "bomb_record": true,
+    "cap": true,
+    "comb_record": true,
+    "decisions": true,
+    "difficulty": true,
+    "difficulty_values": true,
+    "fallbacks": true,
+    "guard_rows": true,
+    "learned_record": true,
+    "m97obs_record": true,
+    "mechanism": true,
+    "model_sha256": true,
+    "overrides": true,
+    "report": true,
+    "seed": true,
+    "shield": true,
+    "stage": true,
+    "stage_record": true,
+    "trace": true,
+    "value20": true
+   },
+   "pass": true,
+   "ref": "fanout/results/m139-cp1arm-20261215/cp1-48600/cp1/s6e/m139_lateh125stack_of_48600/bomb/159750"
+  }
+ },
+ "identity_source_manifest_ok": true,
+ "math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "models": {
+  "m143_lateh125stack_of_48500": {
+   "committed": "0fadac91a48be434e7c835817fbb96c8eaa1b7399002eb200e121128965227cc",
+   "sha256": "0fadac91a48be434e7c835817fbb96c8eaa1b7399002eb200e121128965227cc"
+  },
+  "m143_lateh125stack_of_48600": {
+   "committed": "0ef4aed2e4fae08668dfda3b08546e8d438e1c8019a4ec7f66cfb4b7585174b0",
+   "sha256": "0ef4aed2e4fae08668dfda3b08546e8d438e1c8019a4ec7f66cfb4b7585174b0"
+  },
+  "m143_lateh125stack_of_48700": {
+   "committed": "42e9fd94829b7e8a2750bdce9d4431274b3bcb7b8c8c61017095d1abd31465fe",
+   "sha256": "42e9fd94829b7e8a2750bdce9d4431274b3bcb7b8c8c61017095d1abd31465fe"
+  }
+ },
+ "models_ok": true,
+ "pass": true,
+ "pins": {
+  "fresh_eval_common.py": "bd8d40e5fffc5a6bb581a540c0f9b7f94b041be19064ddce519b53635929ff92",
+  "m112_b89_combo.py": "4f580ac7a5ccdc1da50b246ae9357ec3b7bbaa364559a56e326c7ad76e0505a9",
+  "m115_late_combo.py": "6ac5d535944b2bdec41a9f130e66684beb6c16e58b4d39251d526ac2fd3cd20f",
+  "m121_combined_fork.py": "4c46d14c87d8407984aa821f900fffe9858f284f86affa6a48c60a9801f3b695",
+  "m136_new_rows.py": "7da7ab5961d4fcfe783ce8882a826aefb450896199d46c917afd21eacad9fef0",
+  "m137_frontier_b89_rows.py": "0312b2150b16759e114ced052c5accde6e886f024ce51cb1b530c65315b3bac7",
+  "m139_hard_eval.py": "3d64f190fb03ae6c928ca7c215f35c7551dc9681f8ec21717d0924f164cf8a34",
+  "m98_shield_bomb.py": "f40ef9069de5dfd080107e66b19f8fa14f929f2c8efc747872f3d2d7f781b797",
+  "oracle_lookahead.py": "558d2791420e9a142030deb225fafcd25cbb16a812f91d1c08f97164b3abd73f",
+  "tti_fork2.py": "3e2597d1986a0f2e95c25d615ed34ac25948229321bcb77672843ede0ff420f9",
+  "tti_fork_comb.py": "6711c4e340bf6a3aa1b9b9cd05df2ff610b42ea9df8c155282c3cf8c6f737896",
+  "tti_fork_tele.py": "93599bb2b29c3b9fe9daff5bdf6c8818a82cfad19b72fe202a6ae5420c6faa6b",
+  "tti_shield_bomb.py": "c3c14a5b65377eda32ec18bdd0e3cb61cb44deb88661d5091b0548898b93ac1e",
+  "tti_shield_ext.py": "4690b0129d02af1f6cce4ee45f5e4e71bb39df3a1f2a46b9c301cc256938f2ab"
+ },
+ "pipeline": {
+  "s4h": {
+   "bombs_by_source": {
+    "both": {
+     "confirmed": 0,
+     "dead_state": 0,
+     "steps": 0
+    },
+    "learned": {
+     "confirmed": 1,
+     "dead_state": 0,
+     "steps": 1
+    },
+    "rule": {
+     "confirmed": 1,
+     "dead_state": 30,
+     "steps": 31
+    }
+   },
+   "cap_ok": true,
+   "cleared": false,
+   "comb_record_ok": true,
+   "deaths": 3,
+   "decisions": 12033,
+   "difficulty_ok": true,
+   "learned_ok": true,
+   "seed": 174990,
+   "stage_ok": true
+  },
+  "s6e": {
+   "bombs_by_source": {
+    "both": {
+     "confirmed": 0,
+     "dead_state": 0,
+     "steps": 0
+    },
+    "learned": {
+     "confirmed": 0,
+     "dead_state": 0,
+     "steps": 0
+    },
+    "rule": {
+     "confirmed": 6,
+     "dead_state": 0,
+     "steps": 6
+    }
+   },
+   "cap_ok": true,
+   "cleared": false,
+   "comb_record_ok": true,
+   "deaths": 3,
+   "decisions": 23992,
+   "difficulty_ok": true,
+   "learned_ok": true,
+   "seed": 174991,
+   "stage_ok": true
+  }
+ },
+ "replay": {
+  "s4h": {
+   "bombs_used": 2,
+   "deaths": 3,
+   "digest_equal": true,
+   "pass": true,
+   "steps": 12033,
+   "won": false
+  },
+  "s6e": {
+   "bombs_used": 6,
+   "deaths": 3,
+   "digest_equal": true,
+   "pass": true,
+   "steps": 23992,
+   "won": false
+  }
+ },
+ "seed_scan": {
+  "171000-171599": {
+   "block": [
+    171000,
+    171599
+   ],
+   "block_value_hits": [],
+   "files_scanned": 106160,
+   "free": true,
+   "in_lane_block": true,
+   "ledger_digits_inside_sha_digests": [],
+   "ledger_seed_key_hits": [],
+   "ledger_text_hits": [],
+   "ledger_text_not_seed": [],
+   "n_block_value_hits": 0,
+   "reservation_mentions_next_action": [],
+   "seed_integers_scanned": 81336,
+   "used_overlaps": []
+  },
+  "174000-174999": {
+   "block": [
+    174000,
+    174999
+   ],
+   "block_value_hits": [],
+   "files_scanned": 106160,
+   "free": true,
+   "in_lane_block": true,
+   "ledger_digits_inside_sha_digests": [],
+   "ledger_seed_key_hits": [],
+   "ledger_text_hits": [],
+   "ledger_text_not_seed": [],
+   "n_block_value_hits": 0,
+   "reservation_mentions_next_action": [],
+   "seed_integers_scanned": 81336,
+   "used_overlaps": []
+  }
+ }
+}
