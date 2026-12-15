@@ -119,10 +119,10 @@ class Training(unittest.TestCase):
         self.assertFalse(f(lab, {'bombs': [dict(b['bombs'][0], alive=[True, True], bombs_after=3)]}, st, True)['ok'])
 
     def test_amendment_a_on_the_committed_phase(self):
-        import numpy as np
         d = tr.model_file(48700, 'long').parent
-        st = tr.wire114('long').read_gz(d / 'steps' / 'phase139.steps.jsonl.gz')
-        lab = np.load(d / 'skill' / 'phase139.labels.npz')['skill']
+        read_gz = tr.wire114('long').read_gz
+        st = read_gz(d / 'steps' / 'phase139.steps.jsonl.gz')
+        lab = [int(r[8]) for r in read_gz(d / 'skill' / 'phase139.rows.jsonl.gz')]       # stored skill label (no numpy in CI)
         r = tr.amended_label_check(lab, json.loads((d / 'bomb' / 'phase139.json').read_text()), st, True)
         self.assertEqual((r['ok'], r['labels'], r['confirmed'], r['not_alive_labels']), (True, 3, 3, [13_470]))
 
