@@ -181,3 +181,10 @@ runner CPUs differ per job. The first S6 Easy clears (one per trained arm, linea
 
 **Used so far:** 11,137,003 decisions (step 0 617,551 + training 3,913,728 + CP1 6,605,724). CP2, if opened: ≈ 4M expected, worst case 6,343,660,
 which fits the 19M hard stop (`cp2-launch` ok).
+
+## Amendment A2 (run 3; before any CP2 job)
+
+The preregistration leaves a borderline CP1 to the supervisor. Supervisor ruling (Cycle 104, brief `claude/taisei-rsi-worker-brief-20261216.md`,
+lane A §1): **CP2 is opened with every criterion, seed and arm unchanged**; chosen arm SHORT. Reason given: clears and the S3H guard pass,
+only R misses the self-continue bar (by 0.008), the training is paid for, and CP2 gives H143 its preregistered verdict. No dev episode of
+M143 had been played.
