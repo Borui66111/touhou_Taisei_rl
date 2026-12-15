@@ -72,3 +72,47 @@ Four row claims: a lone row win can be chance.
 Ledger event "M145 preregistration" (criteria above), committed and pushed before any counted episode and before any M143 CP2 output was
 read. Specs: m145-cp1-20261216-a … -d (shards 0–11, one job_id). Read before it: the committed REF numbers in the table, M143 CP1
 (other seeds) and the single check episodes above.
+
+## Result — H145 **SUPPORTED** (final; review_required)
+
+Fan-out runs **49636629864 / 49636639957 / 49636650213 / 49636662035** (12 shards, 59.8–131.1 min); 384/384 episodes, rc 0, nothing cut,
+no crash, no relaunch; **5,244,320 decisions**. `collect` → `cp1.json`; `recompute` reproduced; a separate raw recount (no driver import) gives
+the same clears, means, D and R. All 201 ARM clears genuine; stage and difficulty right at every step; the lowest-seed ARM clear of every
+row replays digest-equal (S3H 169201 / 48500, S4H 169300 / 48600, S4N 168000 / 48500, S3L 180201 / 48500; 65,755 decisions).
+
+**D = +26** (bar +20; 201 vs 175 of 384) and **R = 1.0477** (bar 1.04).
+
+| Row | REF (LATEH-125) clears of 96 (48500 / 48600 / 48700) | ARM (SHORT-143) clears | D | Mean value REF → ARM (ratio) | Seed-paired ARM-only / REF-only (sign p) | Deaths REF → ARM | Row claim |
+|---|---|---|---|---|---|---|---|
+| S3H | 44 (14 / 14 / 16) | 51 (17 / 20 / 14) | +7 | 14,490.5 → 15,027.8 (1.037) | 29 / 22 (0.40) | 229 → 221 | tied |
+| S4H | 37 (16 / 10 / 11) | 39 (16 / 12 / 11) | +2 | 15,261.6 → 15,187.0 (0.995) | 26 / 24 (0.89) | 237 → 236 | tied |
+| S4N | 77 (26 / 23 / 28) | 79 (28 / 23 / 28) | +2 | 18,810.7 → 18,768.2 (0.998) | 14 / 12 (0.85) | 132 → 132 | tied |
+| **S3L** | 17 (8 / 3 / 6) | **32** (12 / 14 / 6) | **+15** | 10,888.8 → 12,640.5 (1.161) | 27 / 12 (0.024) | 270 → 252 | **SHORT-143 holds** |
+| All four | 175 (64 / 50 / 61) | 201 (73 / 69 / 59) | +26 | R 1.0477 | 96 / 70 (0.052) | 868 → 841 | |
+
+**How strong is it?** Both bars are met, but not by much, and the gain is narrow:
+- **Most of it is Stage 3 Lunatic**, a row the added phases never trained (they were S3H, S5E, S4H, S6E). Without S3L (post hoc) D is +11 of 288 and R is
+  1.010: Stage 4 does not move, S3H gains 7 clears.
+- **Most of it is lineage 48600** (+19 of +26; 48500 +9, 48700 −2). 48600 was LATEH-125's weakest lineage on these rows.
+- The seed-cluster bootstrap 95 % interval of D (report only) is **0 to +52**; the pooled sign test is p ≈ 0.052 (post hoc).
+- So: plain extra training still helps on average, mainly by lifting the weak lineage on Stage 3; it is not shown to help Stage 4.
+
+**Consequence.** The preregistration says SUPPORTED → SHORT-143 is the base of the next training task. While these shards were playing and
+before any outcome was read, the supervisor replaced that rule (Cycle 105, brief 20261216-b): M146 trains from LATEH-125 whatever M145 says, and
+SHORT-143 serves as its matched comparison arm. M145 therefore decides only which model holds its own four rows: SHORT-143 holds S3L, the other three
+are tied. The criteria and the verdict are unaffected.
+
+Report only, REF → ARM:
+
+| Row | Life losses per 10k decisions before / after frame 10,000 | Stock empty at the life loss | Confirmed Bombs rule / learned / both | Shield override rate |
+|---|---|---|---|---|
+| S3H | 2.19 / 1.18 → 2.24 / 0.83 | 194/470 → 184/462 | 78 / 376 / 18 → 104 / 332 / 14 | 5.1 → 4.7 % |
+| S4H | 1.24 / 2.96 → 1.36 / 2.66 | 190/486 → 150/478 | 118 / 307 / 5 → 135 / 224 / 8 | 4.7 → 4.4 % |
+| S4N | 0.64 / 1.33 → 0.77 / 1.16 | 60/284 → 52/286 | 115 / 161 / 1 → 118 / 140 / 0 | 4.4 → 4.3 % |
+| S3L | 3.04 / 1.54 → 2.73 / 1.20 | 212/554 → 230/522 | 100 / 379 / 9 → 113 / 377 / 16 | 5.6 → 5.2 % |
+
+**Limits.** As preregistered: H145 was formed after seeing M143 CP1 val; the REF outcomes were known; 32 seeds per row shared by 3 lineages; runner CPUs
+differ between the arms. One of four row claims fired; S3L's p ≈ 0.024 is not corrected for four rows. The pooled SUPPORTED means it needs no separate recheck by
+the brief, but a new-seed check would be cheap insurance before a milestone rests on it.
+
+**Used:** 5,402,198 decisions (checks 92,123 + 5,244,320 + replays 65,755) of 6M.
