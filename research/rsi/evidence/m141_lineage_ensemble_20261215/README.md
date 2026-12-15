@@ -1,0 +1,84 @@
+# M141 — one agent that averages the training lineages (lane B, LONG, eval only)
+
+Brief `claude/taisei-rsi-worker-brief-20261215-b.md`, lane B section 1 (supervisor Cycle 100). Driver
+`research/rsi/m141_lineage_ensemble.py` (thin wrapper over the pinned `m137_frontier_b89_rows.py` 0312b215) +
+`fresh_eval_common.py` (seed scan, sharded runner, collection; shared with M142) + `test_m141_lineage_ensemble.py` (18 tests).
+
+**H141:** inside the frontier stack, one agent that averages the action probabilities of the three lineages clears S3H + S4H
+more often than the average single-lineage agent.
+
+## Arms (all in the M121 ARM stack: S30F guard + M112 learned Bomb layer + M98 rule + comb fork; only the policy differs)
+
+- **REF** = LATE-107, one lineage at a time (48500 / 48600 / 48700), exactly M140's K2.
+- **ENS3** = the three LATE-107 models averaged.
+- **ENS6** = the three LATE-107 + the three B89 models (B89_SHA in m112) averaged with equal weight.
+
+**Averaging rule (fixed).** One `nn.Module` whose forward runs every member on the same observation and returns log(mean of
+softmax) for the movement head and for the skill head separately (unmasked, float32, members in fixed order), and the mean
+value. Everything downstream is unchanged. It is injected by rebinding `torch_ppo.load_policy` in the episode child, as m112
+does. Every member keeps its sha gate, its skill-mask-version check and a check that architecture and observation schema are
+the same; the child stops on any difference. No temperature, weights or vote variants.
+
+Implementation note (disclosed): log(mean of softmax) is computed as logsumexp(log_softmax) − log n. It is the same quantity,
+but a very small probability cannot underflow to log 0 = −inf, which the pinned shield would read as "this move is masked".
+
+New code for the auditor: the averaging module and its gates, a read-only recorder around evaluate's wall-mask call
+(`<seed>.ens.json`: how often each member's own masked argmax differs from the averaged one), arms / seeds / criteria, the
+sharded queue and the loader of the committed REF episodes. No pinned file is edited; REF children run no ensemble code.
+
+## Seeds (lane B 169000–169999, scanned free)
+
+CP1 S3H = M140's 168100–168131 (REF = the committed M140 K2 episodes, read only); CP1 S4H 169000–169031; CP2 S3H
+169200–169247, S4H 169300–169347; pipelines 169990–169993 (169994–169995 unused). Dev 42152–42167 only at CP2, report only.
+No sealed seed.
+
+## Criteria (brief, verbatim)
+
+**Measures.** Value = cap if cleared, else alive frames. Pooled over S3H + S4H, each row weighted equally: Δ = ENS genuine
+clear rate − REF genuine clear rate (REF over all three lineages), in percentage points; R = ENS mean value / REF mean value.
+
+**CP1 (224 episodes to run: ENS3 + ENS6 on both rows, REF on S4H).** Chosen arm = higher Δ (tie → higher R; tie → ENS3).
+- **OPEN → self-continue:** Δ ≥ +5 pp AND R ≥ 1.02 for the chosen arm AND every reported clear genuine.
+- **FALSIFIED (final):** both arms have Δ ≤ 0 or R < 1.00.
+- Anything else: miss, no CP2. Finish M142 if it is not done, then END and wake the supervisor.
+
+**CP2 (chosen arm vs REF, new seeds; 48 seeds per row: ENS 96 episodes, REF 288).** CP2 data only; CP1 is not pooled in.
+- **SUPPORTED** iff Δ ≥ **+10 pp** AND R ≥ **1.05** AND every reported clear genuine AND the lowest-seed ENS clear of each row
+  with a clear replays digest-equal.
+- **FALSIFIED** iff Δ ≤ 0 OR R < 1.00. Else INDETERMINATE.
+- Report only: the chosen arm on dev S3H + S4H (32 episodes) next to the committed REF dev numbers; no claim from them.
+
+**Report:** per row and per REF lineage: clears, Wilson intervals, deaths; ENS vs the *best* single lineage; a seed-paired
+comparison; how often the ENS move differs from each member; override rate; Bombs rule / learned; stock empty at death.
+**Mechanism check (report only):** ENS override rate vs REF (a better proposer should be overridden less often).
+
+**Limits.** Three lineages only, so this compares against their average, not against a population of lineages. The REF
+episodes share seeds, so their effective number is below 288. M140's S3H REF results were known when this was written: the
+REF side of CP1 S3H (33/96) is fixed, the ENS side is new. CP2 uses seeds no stack has played.
+
+**Budget:** ≤ 9.5M decisions (step 0 0.35 + CP1 ≈ 2.8 + CP2 ≈ 5.0), hard 11.4M; jobs ≤ 330 min. CP1 = 9 shards × hard stop
+500,375 (25 episodes, the worst case). CP2 + dev = 9 shards with stop = min(shard worst, (11.4M − used − 40,030) // 9),
+launched only if 1.10 × the CP1 mean decisions per episode × the largest shard fits under it.
+
+**Fallback:** FALSIFIED → test-time averaging is retired; the single-lineage M121 stack stays. SUPPORTED → audit, then the
+averaged agent becomes the candidate for the other weak rows (S5E, S6E, S2H).
+
+## Step 0 checks — PASS (124,025 decisions ≤ 350,000; local 2 cores, pinned math env; library 19ad4ba8…, validate_rebuilt_sim PASS; torch 2.9.1+cu128 CPU; Python 3.13.18)
+
+- Pins and the sha gates of all six member models OK; the six checkpoints have one schema (612 inputs, 18 moves, 3 skills,
+  width 128, skill mask `taisei_skill_mask_v2_respawn`, same parameter shapes). Seed block 169000–169999 free (80,107 seed
+  integers, 0 ledger hits).
+- Committed REF recount: M140 K2 S3H 33 (14 / 13 / 6), M137 dev S3H 12 (8 / 1 / 3), M136 dev S4H 7 (2 / 4 / 1).
+- **REF identity** exact on every field vs M140 K2 S3H 48600 / 168100 and M136 CP2 S4H 48600 / 42152.
+- **Three copies of the 48600 model through the averaging code reproduce M140's S3H 48600 / 168100 episode exactly**: all
+  15,379 decisions, trace, shield rows, Bomb, learned and comb records; no differing decision.
+- Averaging: hand-computed unit test OK (2 members × 3 actions; also probability averaging ≠ logit averaging, no underflow).
+- Pipelines (never counted), stage and difficulty checked at every step: ENS3 S3H 169990 no clear, 6,092 frames, 3 deaths;
+  ENS3 S4H 169991 genuine clear, 2 deaths; ENS6 S3H 169992 genuine clear, 2 deaths; ENS6 S4H 169993 genuine clear, 1 death. One
+  member alone would choose another move on 22–40 % of decisions. Open-loop replays digest-equal 2/2 (ENS3 S3H, ENS6 S4H).
+- The `forwards` field in `.ens.json` is unused (always 0).
+
+## Preregistration
+
+**T-20261128-454** (criteria above, committed and pushed before any counted episode). CP1 specs: m141-cp1-20261215-a / -b / -c (shards
+0–2 / 3–5 / 6–8 of 9, one job_id; a spec holds at most 3 jobs).

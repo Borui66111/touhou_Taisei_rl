@@ -103,6 +103,10 @@ ALLOWED_ENTRIES |= {'research/rsi/m140_fresh_frontier.py'}                  # m1
 ALLOWED_MODES |= {'m140-cp1'}
 ALLOWED_ENTRIES |= {'research/rsi/m139_hard_exposure.py', 'research/rsi/m139_hard_eval.py'}   # m139: M139 Hard exposure for LATE-107: step 0, training, CP1 / CP2 (lane A)
 ALLOWED_MODES |= {'m139-checks', 'm139-train', 'm139-eval-checks', 'm139-cp1', 'm139-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m141_lineage_ensemble.py'}                 # m141: M141 lineage-averaged agent in the M121 ARM stack on S3H / S4H, CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m141-cp1', 'm141-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m142_lunatic_fresh.py'}                    # m142: M142 fresh-seed check of the M138 Lunatic rows, CP1 = final (lane B)
+ALLOWED_MODES |= {'m142-cp1'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 

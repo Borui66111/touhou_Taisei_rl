@@ -494,6 +494,13 @@ on:
       - "research/rsi/m140_fresh_frontier.py"
       - "research/rsi/test_m140_fresh_frontier.py"
       - "research/rsi/evidence/m140_fresh_frontier_20261215/**"
+      - "research/rsi/fresh_eval_common.py"
+      - "research/rsi/m141_lineage_ensemble.py"
+      - "research/rsi/test_m141_lineage_ensemble.py"
+      - "research/rsi/evidence/m141_lineage_ensemble_20261215/**"
+      - "research/rsi/m142_lunatic_fresh.py"
+      - "research/rsi/test_m142_lunatic_fresh.py"
+      - "research/rsi/evidence/m142_lunatic_fresh_20261215/**"
       - "research/rsi/vid4_milestone_video.py"
       - "research/rsi/test_vid4_milestone_video.py"
       - "research/rsi/evidence/vid4_milestone_video_20261215/**"
@@ -700,6 +707,8 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m137_frontier_b89_rows.py' -v
           python -m unittest discover -s research/rsi -p 'test_m138_lunatic_rows.py' -v
           python -m unittest discover -s research/rsi -p 'test_m140_fresh_frontier.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m141_lineage_ensemble.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m142_lunatic_fresh.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid4_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m139_hard_exposure.py' -v
           python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
@@ -824,6 +833,8 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m137_frontier_b89_rows.py' -v
           python -m unittest discover -s research/rsi -p 'test_m138_lunatic_rows.py' -v
           python -m unittest discover -s research/rsi -p 'test_m140_fresh_frontier.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m141_lineage_ensemble.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m142_lunatic_fresh.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid4_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m139_hard_exposure.py' -v
           python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
