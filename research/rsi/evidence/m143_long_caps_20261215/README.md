@@ -133,3 +133,51 @@ phases, all confirmed, one on a not-alive state (the death-bomb above). M111's s
 
 Point 2 is **not** relaxed: the cap claim (LONG vs SHORT) is **INDETERMINATE, final**, and R(LONG/SHORT) is a description only. The
 improvement claim and every other criterion are unchanged.
+
+## CP1 — PASS_BORDERLINE, stopped for the supervisor (396/396 episodes, rc 0; 6,605,724 decisions)
+
+Runs 49538080951 (REF), 49580047605 (SHORT), 49580107021 (LONG); 97–184 min per job. Every reported clear is genuine, stage and
+difficulty right at every step, training integrity ok under Amendment A. `recompute` reproduces `cp1.json`; a separate raw recount
+(no driver code) gives the same clears, values and pairs.
+
+| Row (val) | Genuine clears REF / SHORT / LONG | Mean value REF / SHORT / LONG | SHORT/REF | LONG/REF |
+|---|---|---|---|---|
+| S4H (36) | 12 / **19** / 15 | 14,439.5 / 16,412.4 / 15,977.1 | 1.137 | 1.106 |
+| S5E (36) | 17 / 15 / 14 | 21,498.0 / 21,276.4 / 19,559.7 | 0.990 | 0.910 |
+| S6E (36) | 0 / 1 / 1 | 21,830.5 / 23,787.3 / 23,206.0 | 1.090 | 1.063 |
+| **C and R (criterion, 108)** | 29 / **35** / 30 | | **1.0720** | 1.0264 |
+| S3H (guard, 24) | 5 / 15 / 11 | 11,817.0 / 15,945.5 / 14,209.2 | 1.349 | 1.202 |
+
+- **Chosen arm = SHORT** (higher R). PASS needs R ≥ 1.08 (has 1.0720) and C ≥ 33 (has 35); S3H 1.349 ≥ 0.92. Borderline rule met (R ≥ 1.04,
+  C ≥ REF), so no self-continue. No dev episode was played.
+- **Cap claim: INDETERMINATE, final** (mechanism gate). Description only: R(LONG/SHORT) = 0.956, clears 30 vs 35; longer training
+  episodes did not look better on any of the four rows (0.973 / 0.919 / 0.976 / 0.891).
+- **SHORT vs REF (does plain extra training on this schedule still help?):** probably yes on Hard, not on S5E. S3H seed-paired
+  12 / 2 (sign test p ≈ 0.013) and S4H 14 / 7, but S3H is a guard row and does not count in R or C. Over the three criterion rows the pairs are
+  27 / 21 (p ≈ 0.47). R per lineage 1.135 / 1.048 / 1.056.
+- **Post hoc, not preregistered:** seed-cluster bootstrap 95 % interval of R(SHORT/REF) 0.99–1.16, of R(LONG/REF) 0.95–1.11, of
+  R(LONG/SHORT) 0.89–1.04.
+
+Life losses per 10k frames, before → from frame 10,000:
+
+| Row | REF | SHORT | LONG |
+|---|---|---|---|
+| S4H | 1.33 → 3.75 | 1.20 → 1.97 | 1.11 → 2.74 |
+| S5E | 1.23 → 2.54 | 1.21 → 2.86 | 1.83 → 3.01 |
+| S6E | 1.12 → 1.56 | 0.62 → 1.75 | 0.61 → 1.85 |
+| S3H | 2.73 → 1.60 | 1.97 → 1.16 | 2.36 → 1.23 |
+
+LONG was meant to cut the late rate. Its late rate is below REF only on S4H and S3H, and above SHORT on all four rows.
+
+| Row | Clears per lineage 48500 / 48600 / 48700: REF, SHORT, LONG | Deaths | Bombs rule / learned / both | Stock empty at life loss |
+|---|---|---|---|---|
+| S4H | 4/4/4, 8/5/6, 5/7/3 | 96 / 78 / 86 | 50/93/2, 47/86/0, 51/104/3 | 32/98, 26/79, 32/87 |
+| S5E | 5/5/7, 9/4/2, 3/4/7 | 92 / 94 / 95 | 111/35/26, 117/54/21, 95/85/20 | 48/98, 46/105, 50/115 |
+| S6E | 0/0/0, 0/1/0, 0/1/0 | 105 / 107 / 107 | 177/26/3, 198/38/0, 188/50/1 | 63/108, 71/111, 70/111 |
+| S3H | 2/3/0, 6/3/6, 5/3/3 | 65 / 53 / 58 | 19/85/5, 26/83/0, 24/79/5 | 25/67, 24/56, 21/62 |
+
+**Limits.** 12 seeds per criterion row, shared by three lineages; the better of two arms was picked on these seeds, which favours it;
+runner CPUs differ per job. The first S6 Easy clears (one per trained arm, lineage 48600) are val only and prove no capability.
+
+**Used so far:** 11,137,003 decisions (step 0 617,551 + training 3,913,728 + CP1 6,605,724). CP2, if opened: ≈ 4M expected, worst case 6,343,660,
+which fits the 19M hard stop (`cp2-launch` ok).
