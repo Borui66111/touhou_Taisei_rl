@@ -89,3 +89,34 @@ on these phases is exhausted; LATEH-125 stays the base and the next idea needs a
 
 Library: rebuilt on each runner (validate_rebuilt_sim PASS); local 39fff63d…, validate_rebuilt_sim PASS; torch 2.9.1 CPU, pinned
 math environment.
+
+## Training — complete; STOPPED before any trained-arm val (3,913,728 decisions)
+
+Runs 49538015596 (LONG) and 49538045242 (SHORT): 6/6 chains 126–143 complete, rc 0, 107–146 min each. Every manifest, window, parent
+sha, row, stage, difficulty, cap, episode length and rollout seed check passes on all 108 phases. **Phase 126 is identical in both
+arms** for all three lineages (steps, labels, skill rows), so the arms are matched as intended (`train/train.json`,
+`train/{short,long}/DATASET_CARD.json`).
+
+| Stage (3 lineages) | SHORT: episodes, mean / max length | LONG: episodes, mean / max length | LONG decisions past frame 10,000 |
+|---|---|---|---|
+| S4H (18 phases) | 58, 7,786 / 10,000 | 49, 9,216 / 18,784 | 16–20 % per lineage |
+| S5E (9) | 27, 8,363 / 10,000 | 19, 11,884 / 17,712 | 24–30 % |
+| S6E (9) | 29, 7,786 / 10,000 | 18, 12,544 / 22,093 | 31–46 % |
+| S3H (18, same cap) | 77, 5,865 / 10,000 | 74, 6,102 / 10,000 | 0 % |
+
+Two preregistered checks did not pass:
+
+1. **Integrity: the rule-Bomb label check fails on 1 of 108 phases** (LONG 48700, index 139, S5E, seed 171440, decision 13,470).
+   The player had just been hit (not alive before the step), the M98 rule requested a Bomb, the native mask allowed it and the game
+   accepted it (stock 3 → 1, alive after the step, no death counted): a death-bomb. The recipe labels it 1, which is its own label
+   rule (request AND Bomb mask-valid; `check_phase_rows` ok; labels == confirmed Bombs in every phase). The M111 report check used
+   here also demands "never on a not-alive state" and flags it. The same event happened once in M114 (T-20261128-389), where no
+   criterion used the check; it did not occur in the 108 M111 / M139 phases. Here the label check is part of the preregistered
+   integrity condition, so it counts as an integrity failure.
+2. **Mechanism gate: 24.85 % < 25 %** of LONG's S4H + S5E + S6E decisions lie past frame 10,000: 224,437 of
+   903,168, which is 1,355 decisions short (per lineage 21.5 / 24.9 / 28.2 %; a separate count of the raw steps logs agrees). By the preregistered rule the **cap claim (LONG vs SHORT)
+   is INDETERMINATE whatever R says**.
+
+**Decision (preregistered: any integrity failure → END, wake the supervisor).** No criterion was changed. The six trained-arm val jobs
+were **not** launched, so a ruling on point 1 can be made before any trained-arm result exists. The REF val jobs (run 49538080951,
+frozen model) were already running; their outputs have not been read.
