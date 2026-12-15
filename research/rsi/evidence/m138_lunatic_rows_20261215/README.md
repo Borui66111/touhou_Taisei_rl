@@ -72,3 +72,30 @@ from a separate spec, disclosed.
 
 The pipeline seeds were seen before the preregistration; they are outside every criterion and changed nothing in the brief's
 design or thresholds.
+
+## Preregistration
+
+**T-20261128-445 @ 1d31acf4** (criteria above, verbatim from the brief). Spec m138-cp1-20261215 @ 90b87e71.
+
+## CP1 — S2L, S4L, S3L all OPEN; self-continue to CP2
+
+Fan-out run **49462516451** (cp1-48500 Xeon 6975P-C 62.9 min, cp1-48600 EPYC 9V45 58.5 min, cp1-48700 Xeon 6975P-C
+56.7 min); 144/144 rc 0, nothing cut, **1,497,163 decisions**; `collect` → `cp1.json`; `recompute --cp cp1` reproduced; a
+separate raw recount (per-episode report + m97obs finals) gives the same clears and means.
+
+| row (24 val eps per stack) | K1 B89-COMBO clears / mean | K2 M121 ARM clears / mean | chosen | verdict |
+|---|---|---|---|---|
+| S2L | 3 / **10,980.75** | 3 / 8,829.29 | **K1** (tie on clears → higher mean) | **OPEN** |
+| S4L | **6** / 13,100.46 | 5 / 13,496.04 | **K1** (more clears) | **OPEN** |
+| S3L | 0 / 8,278.96 | **4** / 10,281.71 | **K2** | **OPEN** |
+
+All 21 reported clears genuine (stage + Lunatic at every step). Stack choice fixed here and in the CP1 measurement.
+Per-lineage genuine val clears (48500 / 48600 / 48700): S2L K1 0 / 3 / 0, K2 0 / 3 / 0; S4L K1 0 / 3 / 3, K2 3 / 0 / 2;
+S3L K1 0 / 0 / 0, K2 2 / 2 / 0. The S2L clears of both stacks come from lineage 48600 only.
+
+Report only: deaths K1 / K2 S2L 68 / 68, S4L 67 / 69, S3L 72 / 68; confirmed Bombs rule + learned + both: S2L 5 + 53 + 0 vs
+8 + 36 + 0, S4L 19 + 113 + 1 vs 48 + 98 + 0, S3L 19 + 92 + 1 vs 38 + 89 + 3; override rate S2L 5.6 / 5.8 %, S4L 7.8 /
+7.5 %, S3L 6.2 / 7.1 %; stock empty at the life loss S2L 5/68 vs 7/68, S4L 32/67 vs 36/70, S3L 22/74 vs 32/70.
+
+`cp2-launch`: used 1,621,559 (checks 124,396 + CP1 1,497,163); pairs per job S2L K1 + S4L K1 + S3L K2 (48 dev episodes);
+per-job stop **960,720** (= worst); projections 525,823 / 615,306 / 501,854 ≤ stop → ok.
