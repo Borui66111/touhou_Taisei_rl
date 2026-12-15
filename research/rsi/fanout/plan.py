@@ -107,6 +107,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m141_lineage_ensemble.py'}                 # m
 ALLOWED_MODES |= {'m141-cp1', 'm141-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m142_lunatic_fresh.py'}                    # m142: M142 fresh-seed check of the M138 Lunatic rows, CP1 = final (lane B)
 ALLOWED_MODES |= {'m142-cp1'}
+ALLOWED_ENTRIES |= {'research/rsi/m144_frontier_map.py'}                     # m144: M144 LATEH-125 in the M121 ARM stack vs the holders of the hard rows, CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m144-cp1', 'm144-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m143_long_caps.py', 'research/rsi/m143_long_eval.py'}       # m143: M143 longer training episodes on Stages 4-6 (SHORT vs LONG caps from LATEH-125): step 0, training, CP1 / CP2 (lane A)
 ALLOWED_MODES |= {'m143-checks', 'm143-train', 'm143-eval-checks', 'm143-cp1', 'm143-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
