@@ -122,3 +122,45 @@ a thread race, the only non-zero return code among 4,228 runner episodes checked
 does not name this case. **Ruling** (supervisor, brief `claude/taisei-rsi-worker-brief-20261216.md`, lane B): re-run exactly that
 episode once, unchanged; if it completes, use it and disclose the crash; if it crashes again, count it as not cleared; never drop or
 replace the seed. S5N is not part of D or R. Recorded as **T-20261128-470**, pushed before the re-run and before any CP2 outcome was read.
+
+## CP2 (= final) — H144 INDETERMINATE: more clears, but the value bar is missed
+
+The re-run of the crashed episode completed (local, rc 0, 17,438 decisions; `crash_rerun/`) and is used. `collect` → `cp2.json`, `recompute`
+reproduced for both checkpoints; a separate raw recount (no driver import) gives the same clears, means, D and R. All reported
+clears genuine. The lowest-seed ARM clears of all eight rows replay digest-equal (126,488 decisions). Measurement **T-20261128-472**, result
+**T-20261128-473**.
+
+**Pooled, seven rows, 672 pairs: D = +38 (bar +34, met; 242 vs 204) and R = 1.0110 (bar 1.05, missed) → INDETERMINATE.**
+
+| Row | Holder (REF) | REF clears of 96 (48500 / 48600 / 48700) | ARM clears | D | Value ratio | Seed-paired ARM-only / REF-only | Row claim |
+|---|---|---|---|---|---|---|---|
+| S3H | M121 stack | 33 (6 / 14 / 13) | **44** (14 / 14 / 16) | **+11** | 1.104 | 25 / 14 | **ARM holds** |
+| S4H | M121 stack | 27 (3 / 13 / 11) | **37** (16 / 10 / 11) | **+10** (exactly at the bar) | 1.067 | 27 / 17 | **ARM holds** |
+| S4N | M121 stack | 71 (21 / 28 / 22) | 77 (26 / 23 / 28) | +6 | 1.021 | 22 / 16 | tied |
+| S3L | M121 stack | 11 (6 / 0 / 5) | 17 (8 / 3 / 6) | +6 | 1.081 | 16 / 10 | tied |
+| S4L | B89-COMBO | 18 (0 / 7 / 11) | 20 (8 / 1 / 11) | +2 | 1.007 | 17 / 15 | tied |
+| S2L | B89-COMBO | 8 (1 / 5 / 2) | 7 (1 / 3 / 3) | −1 | **0.790** | 7 / 8 | tied |
+| S2H | B89-COMBO | 36 (4 / 18 / 14) | 40 (5 / 14 / 21) | +4 | 1.007 | 25 / 21 | tied |
+
+**S5N (30k probe): 7/48 genuine clears (0 / 4 / 3), bar 3 → first capability SUPPORTED.** The re-run episode (48700 / 181106) is one of the
+seven: counting it as not cleared gives 6/48, so the claim does not depend on it. Mean value 14,712; 141 deaths. Furthest boss
+phase (episodes): 6 in 14, 5 in 13, 4 in 1, 3 in 2, 2 in 7, 1 in 9, no boss 2.
+
+**Reading.**
+- LATEH-125 helps where its own stack was already the holder (S3H, S4H, S4N, S3L: +33 of 384). Against B89-COMBO it adds almost
+  nothing (S4L, S2L, S2H: +5 of 288).
+- **S2L gets worse in survival**: mean value 7,836 vs 9,919, lower in all three lineages. The ARM loses 169 lives outside a boss
+  fight (REF 86), 14 of 96 episodes never reach a boss (REF 1), and it confirms 137 Bombs (REF 270). The cause is not tested here.
+- S2L is not the only reason R misses: without it the mean over the other six rows is 1.048, still below 1.05 (post hoc).
+- The gain is uneven by lineage: 48500 78 vs 41 clears over the seven rows, 48700 96 vs 78, **48600 68 vs 85**.
+- The S3H and S4H row claims come without the pooled SUPPORTED, so by the preregistration they need their own recheck. M139's dev
+  result on the same two rows is separate evidence in the same direction.
+
+Report only: seed-cluster bootstrap 95 % interval of D +8 to +68; seed-paired clears 139 vs 101 over the seven rows. Deaths REF → ARM:
+S4L 278 → 270, S2L 277 → 277, S2H 238 → 234. Life losses per 10k decisions before / after frame 10,000: S4L 1.87 / 3.60 → 1.78 /
+3.62; S2L 2.89 / 3.77 → 3.82 / 3.63; S2H 2.07 / 2.07 → 2.09 / 2.12; S5N ARM 1.96 / 3.50. Confirmed Bombs rule + learned + both: S4L 70 +
+467 + 4 → 147 + 369 + 3; S2L 33 + 235 + 2 → 15 + 118 + 4; S2H 26 + 152 + 1 → 25 + 122 + 1; S5N ARM 139 + 95 + 23. Stock empty at the life
+loss: S4L 121/280 → 130/271; S2L 36/277 → 14/277; S2H 22/238 → 6/234; S5N ARM 62/151.
+
+**Decisions M144: 10,339,818** (checks 196,492 + CP1 5,151,434 + CP2 4,847,966, which charges the crashed attempt at its worst case
+30,015, + re-run 17,438 + replays 126,488) ≤ 12M. One worker run. No dev episode beyond the two identity re-runs; no sealed seed.
