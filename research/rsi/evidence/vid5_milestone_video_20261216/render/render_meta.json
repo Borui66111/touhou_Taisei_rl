@@ -1,0 +1,79 @@
+{
+  "command": "xvfb-run -a -s '-screen 0 1280x960x24' /tmp/claude-0/-home-claude-touhou-taisei-rl/50060c8b-93ec-5100-be86-02cc27f38027/scratchpad/work/taisei-sim-rebuild/build/src/taisei --replay /tmp/claude-0/-home-claude-touhou-taisei-rl/50060c8b-93ec-5100-be86-02cc27f38027/scratchpad/vid/resim/42152.tsr --width 800 --height 600",
+  "events": {
+    "B": 7935,
+    "C": 15886,
+    "C_source": "stage_clear_or_won",
+    "D": 15761,
+    "boss_segments": [
+      [
+        2700,
+        4784
+      ],
+      [
+        7934,
+        15760
+      ]
+    ],
+    "last_observed_frame": 15886,
+    "stage_boss_attacks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "stage_boss_segment": [
+      7934,
+      15760
+    ]
+  },
+  "ffmpeg_rc": 0,
+  "global_symbol_offset": "0x00000000002e9260",
+  "keep_frames": [
+    7935,
+    7995,
+    9667,
+    9698,
+    15751,
+    15761
+  ],
+  "kept_swaps": [
+    [
+      7936,
+      7935
+    ],
+    [
+      7996,
+      7995
+    ],
+    [
+      9668,
+      9667
+    ],
+    [
+      9699,
+      9698
+    ],
+    [
+      15752,
+      15751
+    ],
+    [
+      15762,
+      15761
+    ]
+  ],
+  "master_ffmpeg": "ffmpeg -loglevel error -y -f image2pipe -framerate 60 -c:v ppm -i - -c:v libx264 -preset veryfast -crf 16 -pix_fmt yuv420p /tmp/claude-0/-home-claude-touhou-taisei-rl/50060c8b-93ec-5100-be86-02cc27f38027/scratchpad/vid/master_crf16.mp4",
+  "master_sha256_not_committed": "5513328006ad7ae4c09370b3a4d820a8914649c638017c8597a622a45b4e1a1c",
+  "ppm_fed_to_master": 15885,
+  "probe_so_sha256": "caf7cb779511a0a5b84584cbfbb3828cf2c800c0687b1a96a0e2a31bf11f6238",
+  "returncode": 0,
+  "sdl_x11_libdir": "/tmp/claude-0/-home-claude-touhou-taisei-rl/50060c8b-93ec-5100-be86-02cc27f38027/scratchpad/work/sdl3-x11/lib",
+  "swap_max": 40000,
+  "swap_tail": 180,
+  "taisei_exe_sha256": "621c9821d4ddf24d873924db1301e68e6797ab7d717bfd5fc5089b31348a2fbc",
+  "tsr_sha256": "579f73dab8f2607cf450d0f367641f127f05d0c72b2a03c7da669880122eeae6",
+  "wall_s": 1621.0
+}
