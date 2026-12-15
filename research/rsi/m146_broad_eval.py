@@ -495,7 +495,7 @@ def used_before(out_dir, cp):
 
     def charged(f):
         return json.loads(f.read_text())['charged']
-    n = sum(sum(charged(o / 'checks' / k / 'budget.json').values()) for k in tr.PARTS + ('eval',))
+    n = sum(sum(charged(f).values()) for f in sorted((o / 'checks').glob('*/budget.json')))      # failed attempts included
     n += int(json.loads((o / 'train' / 'train.json').read_text())['decisions'])
     if cp == 'cp1':
         return n, None

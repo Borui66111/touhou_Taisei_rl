@@ -53,14 +53,16 @@ class Training(unittest.TestCase):
         self.assertEqual(m143.prereg_id(e), 'b')
 
     def good(self):
-        it = {str(j): {k: True for k in m143.IDENT_KEYS} for j in (108, 109)}
-        return {'identity': {'window_at_107': {'ok': True}, 'identity_train': it},
+        it = {'108': {k: True for k in m143.IDENT_KEYS + ('update_stats_identical',)}}
+        return {'identity': {'window_at_107': {'ok': True}, 'identity_train': it, 'same_vendor': True},
                 'smoke': {'window': {'ok': True}, 'n_phases': 144,
                           'smoke': {tr.smoke_key(*x): {'pass': True} for x in tr.SMOKES}}}
 
     def test_train_part_rule(self):
         self.assertTrue(tr.train_part_ok(self.good()))
-        for f in (lambda r: r['identity']['identity_train']['109'].update(steps_identical=False),
+        for f in (lambda r: r['identity']['identity_train']['108'].update(steps_identical=False),
+                  lambda r: r['identity']['identity_train']['108'].update(update_stats_identical=False),
+                  lambda r: r['identity'].update(same_vendor=False),
                   lambda r: r['identity'].pop('window_at_107'), lambda r: r['smoke'].update(n_phases=126),
                   lambda r: r['smoke']['smoke'].pop('s2d4'), lambda r: r['smoke']['smoke']['s5d2'].update({'pass': False}),
                   lambda r: r['smoke'].update(window={'ok': False})):
@@ -75,9 +77,17 @@ class Training(unittest.TestCase):
         self.assertFalse(src & set(tr.SMOKES))
 
     def test_budgets(self):
-        self.assertGreaterEqual(tr.CHECKS_STOP['identity'], 8 * 25_088 + 2 * 25_088)
+        self.assertGreaterEqual(tr.CHECKS_STOP['identity'], 8 * 25_088 + 25_088)
         self.assertGreaterEqual(tr.CHECKS_STOP['smoke'], 8 * 25_088 + 5 * tr.SMOKE_STEPS)
         self.assertLess(sum(tr.CHECKS_STOP.values()), 800_000)
+
+    def test_identity_is_like_for_like(self):
+        self.assertEqual([tr.vendor_of(x) for x in ('AMD EPYC 7763 64-Core Processor', 'INTEL(R) XEON(R) PLATINUM 8573C',
+                                                    'Intel(R) Xeon(R) 6975P-C', 'Neoverse-N1')], ['AMD', 'Intel', 'Intel', None])
+        for v, p in tr.IDENTITY_BY_VENDOR.items():
+            d = m143.lateh_dir(p)
+            self.assertEqual(tr.vendor_of(json.loads((d.parent / 'runner_job.json').read_text())['cpu']['model_name']), v)
+            self.assertEqual(len(tr.update_stats(d / 'train.jsonl', tr.IDENTITY_INDEX)), 49)
 
     def test_amended_label_rule_is_m143s(self):
         steps = [{'alive': True, 'post_alive': True, 'pre_deaths': 0, 'post_deaths': 0},

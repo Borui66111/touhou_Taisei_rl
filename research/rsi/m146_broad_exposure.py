@@ -17,8 +17,11 @@ m114 / m106 / m90 / m87 / m75 / m67 / m61 phase process. Constants and names are
     stage = v3-m3 (as M139's Stage 4), both replaced by the S30F action on overrides; rollouts keep the v1 fork.
   * rollout seeds 183000-183599 (200 per lineage); 183600-184999 (pipelines, CP2) are forbidden to rollouts.
 Label condition = M143 Amendment A (amended_label_check): labels = 1 exactly on the Bombs the game accepted.
-Step 0 (training part, two runner jobs): `--part identity` = window 100..107 + M139's OWN phase child on indices 108 / 109 of
-  48600 == its committed phases (109's committed rollouts are sampled from the index-108 model, so they verify the 108 update);
+Step 0 (training part, two runner jobs): `--part identity` = window 100..107 + M139's OWN phase child on index 108 == its committed
+  phase 108, rollouts AND per-update statistics, exactly. PPO updates are bit-identical on one CPU vendor and differ by ~1e-6
+  between Intel and AMD even under the pinned math env (measured on committed pairs, see the README), so the check is like for
+  like: the lineage whose committed M139 phases were made on this runner's vendor (AMD: 48600, Intel: 48700). A first attempt that
+  compared an Intel runner with the AMD-made 48600 diverged at decision 12,348 and is kept as checks/identity_attempt1;
   `--part smoke` = window 118..125 + one smoke phase at index 126 for each never-trained (stage, difficulty) pair on the standing
   smoke seeds 47900+. Smoke phases are never counted.
 Modes: phase / restore (children), m146-checks (step 0, training part), m146-train (runner), train-report.
@@ -60,9 +63,12 @@ LANE_B146 = (183000, 184999)
 RESERVED = (183600, 184999)                                       # pipelines + CP2: never a rollout seed
 SMOKES = ((3, LUNATIC), (5, NORMAL), (2, LUNATIC), (4, LUNATIC), (2, HARD))
 SMOKE_STEPS = 12_288                                              # 24 rollouts of 512 (as M139)
-IDENTITY_TRAIN = m143.IDENTITY_TRAIN                              # (48600, (108, 109)), M139's own child
+WINDOW_PARENT = 48600                                             # lineage of the smoke part's window
+IDENTITY_BY_VENDOR = {'AMD': 48600, 'Intel': 48700}               # lineage whose committed M139 phases ran on that CPU vendor
+IDENTITY_INDEX = 108                                              # M139's own child on one committed M139 phase (brief)
+UPDATE_KEYS = ('updates', 'steps', 'policy_loss', 'value_loss', 'entropy', 'explained_variance', 'grad_telemetry', 'aux')
 PARTS = ('identity', 'smoke')
-CHECKS_STOP = {'identity': 250_900, 'smoke': 262_200}             # 200,704 + 50,176 = 250,880; 200,704 + 61,440 = 262,144
+CHECKS_STOP = {'identity': 225_800, 'smoke': 262_200}             # 200,704 + 25,088 = 225,792; 200,704 + 61,440 = 262,144
 TRAIN_JOB_STOP = m143.TRAIN_JOB_STOP                              # 653,000 (worst 652,288)
 JOBS = {'checks': 'm146-step0-20261216', 'train': 'm146-train-20261216'}
 ME = [sys.executable, str(pathlib.Path(__file__).resolve())]
@@ -90,8 +96,8 @@ def train_part_ok(r):
     ident, smoke = r.get('identity') or {}, r.get('smoke') or {}
     it, sm = ident.get('identity_train') or {}, smoke.get('smoke') or {}
     return bool((ident.get('window_at_107') or {}).get('ok') and (smoke.get('window') or {}).get('ok')
-                and sorted(it) == [str(j) for j in IDENTITY_TRAIN[1]]
-                and all(it[k].get(x) is True for k in it for x in m143.IDENT_KEYS)
+                and sorted(it) == [str(IDENTITY_INDEX)] and ident.get('same_vendor') is True
+                and all(it[k].get(x) is True for k in it for x in m143.IDENT_KEYS + ('update_stats_identical',))
                 and smoke.get('n_phases') == m143.N_PHASES143
                 and all(sm.get(smoke_key(*x), {}).get('pass') is True for x in SMOKES))
 
@@ -174,10 +180,24 @@ PIN_FILES = ('m143_long_caps.py', 'm139_hard_exposure.py', 'm111_late_exposure.p
              'm98_shield_bomb.py')
 
 
+def vendor_of(model_name):
+    """'AMD' / 'Intel' from a /proc/cpuinfo model name (else None)."""
+    s = str(model_name).upper()
+    return 'AMD' if 'AMD' in s else 'Intel' if 'INTEL' in s else None
+
+
+def update_stats(train_jsonl, j):
+    return [{k: r.get(k) for k in UPDATE_KEYS} for r in map(json.loads, pathlib.Path(train_jsonl).read_text().splitlines())
+            if r.get('phase') == j]
+
+
 def cmd_checks(a):
     """Step 0, one training part (fail closed; before the preregistration)."""
-    p = IDENTITY_TRAIN[0]
     m75 = (m139.bind() if a.part == 'identity' else m143.bind()).apply87()
+    vendor = vendor_of(m75.cpu_record()['model_name'])
+    if a.part == 'identity' and vendor not in IDENTITY_BY_VENDOR:
+        sys.exit(f'identity: no committed M139 phase for this CPU vendor ({vendor})')
+    p = IDENTITY_BY_VENDOR[vendor] if a.part == 'identity' else WINDOW_PARENT
     m67 = m75.m67
     out = pathlib.Path(a.out_dir) / 'checks'
     out.mkdir(parents=True, exist_ok=True)
@@ -201,12 +221,15 @@ def cmd_checks(a):
         rec['window_at_107'] = r107.get('window')
         if wi is None:
             return done(False, 'window restore (107) failed')
-        m114, ident = m143.wire114(), {}
-        cdir = out / 'identity_train' / f'm146_ident_of_{p}'
-        for j in IDENTITY_TRAIN[1]:
-            ident[str(j)] = m114.identity_phase(a, R, bud, out, p, j, wi, cdir)
-        rec['identity_train'] = ident
-        return done(all(ident[k].get(x) is True for k in ident for x in m143.IDENT_KEYS))
+        m114, j = m143.wire114(), IDENTITY_INDEX
+        cdir, src = out / 'identity_train' / f'm146_ident_of_{p}', m143.lateh_dir(p)
+        r = m114.identity_phase(a, R, bud, out, p, j, wi, cdir)
+        theirs = update_stats(src / 'train.jsonl', j)
+        r['update_stats_identical'] = bool(theirs) and update_stats(cdir / 'train.jsonl', j) == theirs
+        r['updates_compared'] = len(theirs)
+        made = json.loads((src.parent / 'runner_job.json').read_text())['cpu']['model_name']
+        rec.update(identity_train={str(j): r}, lineage=p, committed_phase_cpu=made, same_vendor=vendor_of(made) == vendor)
+        return done(rec['same_vendor'] and all(r.get(x) is True for x in m143.IDENT_KEYS + ('update_stats_identical',)))
     names = {x: f'm146_smoke{smoke_key(*x)}_of_{p}' for x in SMOKES}
     ws = m143.prepare143(a, R, bud, p, rec, list(names.values()))
     if ws is None:
@@ -261,6 +284,10 @@ def main(argv=None):
     if argv and argv[0] == 'phase':
         if '--identity' in argv:
             m139.CAP10_STAGES = M139_CAP10_STAGES        # M139's own child runs on its own constants
+            p = int(argv[argv.index('--parent') + 1])
+            if p not in IDENTITY_BY_VENDOR.values():
+                sys.exit('identity: the lineages of IDENTITY_BY_VENDOR only')
+            m143.IDENTITY_TRAIN = (p, (IDENTITY_INDEX,))
         return m143.cmd_phase(argv)
     if argv and argv[0] == 'restore':                    # indices 118..125 (M139's commits); 100..107 re-enter m139 itself
         return m143.wire114().cmd_restore(argv)
