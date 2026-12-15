@@ -1,0 +1,35 @@
+{
+ "args": [
+  "m143-train",
+  "--arm",
+  "long",
+  "--parent",
+  "48600",
+  "--hard-stop",
+  "653000"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "INTEL(R) XEON(R) PLATINUM 8573C"
+ },
+ "job_id": "m143-train-20261215",
+ "name": "train-long-48600",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "49538015596",
+  "GITHUB_SHA": "e96be0f253d0a556b85afa9cc7e4af40f5e138e0",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "0255456dcae69e45c794aefbcc5302e5c8505e8561dbd9309d6d3bbad216163c",
+ "wall_s": 8782.4
+}
