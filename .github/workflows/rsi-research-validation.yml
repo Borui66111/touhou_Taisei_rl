@@ -515,6 +515,14 @@ on:
       - "research/rsi/m143_long_eval.py"
       - "research/rsi/test_m143_long_caps.py"
       - "research/rsi/evidence/m143_long_caps_20261215/**"
+      - "research/rsi/m145_short_fresh.py"
+      - "research/rsi/test_m145_short_fresh.py"
+      - "research/rsi/evidence/m145_short_fresh_20261216/**"
+      - "research/rsi/vid5_milestone_video.py"
+      - "research/rsi/test_vid5_milestone_video.py"
+      - "research/rsi/evidence/vid5_milestone_video_20261216/**"
+      - "research/rsi/sealed4_eval.py"
+      - "research/rsi/test_sealed4_eval.py"
       - "research/rsi/m88_long_horizon.py"
       - "research/rsi/test_m88_long_horizon.py"
       - "research/rsi/evidence/m88_long_horizon_20261210/**"
@@ -720,6 +728,9 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_vid4_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m139_hard_exposure.py' -v
           python -m unittest discover -s research/rsi -p 'test_m143_long_caps.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m145_short_fresh.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid5_milestone_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_sealed4_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
@@ -848,6 +859,9 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_vid4_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m139_hard_exposure.py' -v
           python -m unittest discover -s research/rsi -p 'test_m143_long_caps.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m145_short_fresh.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid5_milestone_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_sealed4_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
           python -m unittest discover -s research/rsi -p 'test_m79_laser_tti_v13.py' -v
       - name: Diagnose pinned source access without running native Taisei
