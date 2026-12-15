@@ -112,3 +112,31 @@ Mechanism (REF → ARM): shield overrides S3H 6.5 → 5.2 %, S4H 5.3 → 4.8 %; 
 
 **Decision (preregistered rule):** continue to CP2 on S3H + S4H, plus S5E (val ratio ≥ 1.05). S6E stays closed (0.991 < 1.05).
 Used before CP2: 6,600,858; CP2 per-job stop 1,120,720 (its worst case); all within the 16M hard stop.
+
+## CP2 — H139 SUPPORTED (dev, 144 ARM episodes, 2,051,678 decisions + 49,596 replay decisions)
+
+Run 49522537324 (3 jobs, 144/144 rc 0, nothing cut; Xeon 6975P-C 108 / 104 min, Xeon 8573C 153 min). REF = the committed LATE-107
+episodes of the same stack (M137 / M136 / M121 CP2).
+
+| Row (48 dev eps) | Mean value REF → ARM | Ratio | Genuine clears REF → ARM | ARM per lineage (48500 / 48600 / 48700) | Deaths | Seed-paired ARM-only / REF-only |
+|---|---|---|---|---|---|---|
+| S3H | 11,972.17 → 15,421.54 | 1.288 | 12 → **26** | 9 / 9 / 8 (REF 8 / 1 / 3) | 128 → 106 | 20 / 6 (p ≈ 0.009) |
+| S4H | 12,929.19 → 14,314.62 | 1.107 | 7 → **13** | 4 / 4 / 5 (REF 2 / 4 / 1) | 135 → 128 | 13 / 7 (p ≈ 0.26) |
+| **S3H + S4H (criterion)** | 12,450.68 → 14,868.08 | **1.194** (≥ 1.05) | 19 → **39** /96 (≥ 27) | 13 / 13 / 13 (REF 10 / 5 / 4) | 263 → 234 | 33 / 13 (p ≈ 0.005) |
+| S5E (secondary) | 21,395.98 → 22,703.79 | 1.061 (≥ 1.02) | 22 → **26** (≥ 26) | 8 / 8 / 10 (REF 7 / 10 / 5) | 136 → 117 | 16 / 12 (p ≈ 0.57) |
+
+All 65 reported clears are genuine. The lowest-seed clears replay digest-equal: S3H 42152 / 48500, S4H 42152 / 48700, S5E 42152 /
+48600. `recompute --cp cp2` and a separate raw recount of the per-episode files reproduce every number.
+
+**Verdicts (preregistered rules):** primary claim **SUPPORTED**. Secondary **S5E SUPPORTED, exactly at its bar** (26; one fewer
+clear would have been NOT_SUPPORTED) and weak seed-paired. S6E was not run (closed at CP1).
+
+Mechanism (REF → ARM): shield overrides S3H 6.7 → 5.2 %, S4H 5.2 → 4.4 %, S5E 7.7 → 6.2 %; life losses before the boss S3H 72 → 56,
+S4H 47 → 33, S5E 60 → 47; confirmed Bombs (rule / learned / both) S3H 40 / 161 / 7 → 52 / 178 / 7, S4H 68 / 161 / 0 → 63 / 146 / 1,
+S5E 143 / 79 / 28 → 154 / 61 / 25; stock empty at a life loss S3H 47 → 50, S4H 55 → 45, S5E 62 → 61.
+
+**Limits.** No matched continuation arm: the gain belongs to this continuation, not to the Hard phases alone. The dev seeds have been
+used for many stack choices (no selection was made on them here: one ARM, fixed at CP1). S4H alone is not significant seed-paired.
+
+**M139 total: 8,702,132 decisions** (step 0 788,338 + training 2,281,897 + CP1 3,530,623 + CP2 2,051,678 + replays 49,596), within the
+13M budget; 2 of ≤ 3 worker runs. LATEH-125 replaces LATE-107 as the base of the M121 stack on S3H / S4H once audited.
