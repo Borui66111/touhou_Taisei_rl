@@ -1,0 +1,39 @@
+{
+ "job_id": "m139-cp2-20261215",
+ "entry": "research/rsi/m139_hard_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M139 CP2 dev (after the unambiguous CP1 pass; prereg T-20261128-447; lane A): ARM only (LATEH-125 in the M121 ARM stack) on dev 42152-42167, S3 Hard + S4 Hard (20k) + S5 Easy (30k; secondary, val ratio 1.297 >= 1.05); 48 eps per lineage job, per-job hard stop 1,120,720 (= worst); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp2-48500",
+   "args": [
+    "m139-cp2",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1120720"
+   ]
+  },
+  {
+   "name": "cp2-48600",
+   "args": [
+    "m139-cp2",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1120720"
+   ]
+  },
+  {
+   "name": "cp2-48700",
+   "args": [
+    "m139-cp2",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1120720"
+   ]
+  }
+ ]
+}
