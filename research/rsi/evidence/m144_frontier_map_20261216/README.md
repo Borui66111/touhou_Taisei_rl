@@ -108,3 +108,17 @@ Report only, REF → ARM. Life losses per 10k decisions before / after frame 10,
 6.8 → 5.1 %, 5.6 → 4.7 %, 4.8 → 4.4 %, 7.7 → 5.6 %.
 
 CP2 launch check: used 5,347,926; stop 760,540 per shard (its own worst case), projection 570,810; worst total 14,644,526 ≤ 15M.
+
+## CP2 delivery — one crashed episode, ruled on before any CP2 outcome was read
+
+Fan-out runs **49612207052 / 49612228053 / 49612251328 / 49612274743** and **49614489715** (unchanged relaunch of shard 11, whose first
+job died in the apt step, packages.microsoft.com 403, before the simulator was built: 0 episodes; allowed by the
+preregistration). An outcome-blind audit (`cp2_delivery_audit_blind.json`: manifests, return codes, file names and decision
+totals only) finds **431 of 432 episodes** delivered, nothing cut, nothing twice.
+
+**The missing one:** shard 8, S5N probe, ARM 48700, seed 181106: rc −4 after 13.6 s. Taisei's own resource loader hit
+`resource/resource.c:931: assertion !thread_current_is_main() failed` while Stage 5 was loading; no episode record was written. It is
+a thread race, the only non-zero return code among 4,228 runner episodes checked in the M13x / M14x budgets. The preregistration
+does not name this case. **Ruling** (supervisor, brief `claude/taisei-rsi-worker-brief-20261216.md`, lane B): re-run exactly that
+episode once, unchanged; if it completes, use it and disclose the crash; if it crashes again, count it as not cleared; never drop or
+replace the seed. S5N is not part of D or R. Recorded as **T-20261128-470**, pushed before the re-run and before any CP2 outcome was read.
