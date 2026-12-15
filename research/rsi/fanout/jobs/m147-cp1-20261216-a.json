@@ -1,0 +1,39 @@
+{
+ "job_id": "m147-cp1-20261216",
+ "entry": "research/rsi/m147_nofork.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M147 CP1 = final (lane B; prereg in the ledger), shards 0-2 of 6: LATEH-125 without the comb fork (NOFORK) on S2L / S4L / S2H, 48 episodes each on the committed paired seeds; stop 730,533 per shard (equal share of the hard budget).",
+ "matrix": [
+  {
+   "name": "cp1-s0",
+   "args": [
+    "m147-cp1",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "730533"
+   ]
+  },
+  {
+   "name": "cp1-s1",
+   "args": [
+    "m147-cp1",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "730533"
+   ]
+  },
+  {
+   "name": "cp1-s2",
+   "args": [
+    "m147-cp1",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "730533"
+   ]
+  }
+ ]
+}
