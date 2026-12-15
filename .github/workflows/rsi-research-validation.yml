@@ -488,6 +488,9 @@ on:
       - "research/rsi/m137_frontier_b89_rows.py"
       - "research/rsi/test_m137_frontier_b89_rows.py"
       - "research/rsi/evidence/m137_frontier_b89_rows_20261214/**"
+      - "research/rsi/m138_lunatic_rows.py"
+      - "research/rsi/test_m138_lunatic_rows.py"
+      - "research/rsi/evidence/m138_lunatic_rows_20261215/**"
       - "research/rsi/m88_long_horizon.py"
       - "research/rsi/test_m88_long_horizon.py"
       - "research/rsi/evidence/m88_long_horizon_20261210/**"
@@ -685,6 +688,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m133_intercept_layer.py' -v
           python -m unittest discover -s research/rsi -p 'test_m136_new_rows.py' -v
           python -m unittest discover -s research/rsi -p 'test_m137_frontier_b89_rows.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m138_lunatic_rows.py' -v
           python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
@@ -805,6 +809,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m133_intercept_layer.py' -v
           python -m unittest discover -s research/rsi -p 'test_m136_new_rows.py' -v
           python -m unittest discover -s research/rsi -p 'test_m137_frontier_b89_rows.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m138_lunatic_rows.py' -v
           python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
           python -m unittest discover -s research/rsi -p 'test_m79_laser_tti_v13.py' -v
       - name: Diagnose pinned source access without running native Taisei
