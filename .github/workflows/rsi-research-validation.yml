@@ -518,6 +518,13 @@ on:
       - "research/rsi/m145_short_fresh.py"
       - "research/rsi/test_m145_short_fresh.py"
       - "research/rsi/evidence/m145_short_fresh_20261216/**"
+      - "research/rsi/m146_broad_exposure.py"
+      - "research/rsi/m146_broad_eval.py"
+      - "research/rsi/test_m146_broad_exposure.py"
+      - "research/rsi/evidence/m146_broad_exposure_20261216/**"
+      - "research/rsi/m147_nofork.py"
+      - "research/rsi/test_m147_nofork.py"
+      - "research/rsi/evidence/m147_nofork_20261216/**"
       - "research/rsi/vid5_milestone_video.py"
       - "research/rsi/test_vid5_milestone_video.py"
       - "research/rsi/evidence/vid5_milestone_video_20261216/**"
@@ -725,6 +732,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m141_lineage_ensemble.py' -v
           python -m unittest discover -s research/rsi -p 'test_m142_lunatic_fresh.py' -v
           python -m unittest discover -s research/rsi -p 'test_m144_frontier_map.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m146_broad_exposure.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid4_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m139_hard_exposure.py' -v
           python -m unittest discover -s research/rsi -p 'test_m143_long_caps.py' -v
@@ -856,6 +864,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m141_lineage_ensemble.py' -v
           python -m unittest discover -s research/rsi -p 'test_m142_lunatic_fresh.py' -v
           python -m unittest discover -s research/rsi -p 'test_m144_frontier_map.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m146_broad_exposure.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid4_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m139_hard_exposure.py' -v
           python -m unittest discover -s research/rsi -p 'test_m143_long_caps.py' -v

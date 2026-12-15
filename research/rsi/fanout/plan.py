@@ -113,6 +113,10 @@ ALLOWED_ENTRIES |= {'research/rsi/m143_long_caps.py', 'research/rsi/m143_long_ev
 ALLOWED_MODES |= {'m143-checks', 'm143-train', 'm143-eval-checks', 'm143-cp1', 'm143-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m145_short_fresh.py'}                      # m145: M145 SHORT-143 vs LATEH-125 in the M121 ARM stack on the M144 CP1 seeds, CP1 = final (lane A)
 ALLOWED_MODES |= {'m145-cp1'}
+ALLOWED_ENTRIES |= {'research/rsi/m146_broad_exposure.py', 'research/rsi/m146_broad_eval.py'}   # m146: M146 new phase types (S3L / S5N / S2L / S4L / S2H) from LATEH-125: step 0, training, CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m146-checks', 'm146-train', 'm146-cp1', 'm146-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m147_nofork.py'}                          # m147: M147 LATEH-125 without the comb fork on S2L / S4L / S2H, CP1 = final (lane B)
+ALLOWED_MODES |= {'m147-cp1'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
