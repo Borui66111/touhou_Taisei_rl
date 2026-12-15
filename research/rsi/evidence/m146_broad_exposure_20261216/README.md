@@ -72,3 +72,47 @@ if it crashes again it counts as not cleared; never drop or replace a seed.
 LATEH-125 alone does not separate "new types" from "more training" (SHORT-143 on S3L / S3H is the only matched evidence). Three lineages.
 
 **Fallback:** FALSIFIED → these phase types are retired on the LATE chain; the next training idea needs a different signal.
+
+## Step 0 checks — PASS on the second identity attempt (801,928 decisions; brief ≤ 800,000, see the note)
+
+Runs 49643790465 (identity attempt 1, smoke) and 49650552180 (identity attempt 2); evaluation part local (library a919f67c…,
+validate_rebuilt_sim PASS, torch 2.9.1+cu128 CPU, Python 3.13.18). Pinned math env everywhere.
+
+- **Smoke** (262,144): window 118–125 of 48600 digest-equal; one phase of 12,288 decisions at index 126 per never-trained pair, stage
+  and difficulty right at every state, cap 10,000, labels and masks valid, labels = confirmed Bombs:
+
+| Phase type | Label valid under the mask | Skill labels / confirmed Bombs | Overrides | Life losses | Episode lengths |
+|---|---|---|---|---|---|
+| S3L | 0.984 | 5 / 5 | 922 | 7 | 5388, 2191, 4709 |
+| S5N | 0.997 | 2 / 2 | 971 | 3 | 10000, 2288 |
+| S2L | 1.000 | 0 / 0 | 898 | 5 | 5642, 6646 |
+| S4L | 0.986 | 5 / 5 | 1511 | 3 | 10000, 2288 |
+| S2H | 1.000 | 0 / 0 | 936 | 4 | 9919, 2369 |
+
+- **Evaluation** (63,112): pins and gates OK; M144 evidence manifest OK; REF recount S2L 7, S3L 17, S4L 20, S2H 40, S3H 44 of 96 and S5N
+  7 of 48, every clear genuine; block 183000–184999 free; the CP1 seeds are held only by files of the tasks excused by name (M141, M142,
+  M144, M145, M147); REF identity exact vs M144 CP2 S2L 48600 / 180000; REF pipelines S2L 183990 and S5N 183991 + replays digest-equal.
+- **Training-child identity, attempt 1 (250,880): FAILED, kept in `checks/identity_attempt1/`.** An Intel Xeon 6975P-C runner re-played M139's
+  phase 108 of 48600, which was made on an AMD EPYC 7763: equal for 12,348 decisions (24 PPO updates), then one sampled action
+  differs.
+- **Cause (measured on committed files, no new decisions).** PPO updates are bit-identical on the same CPU vendor and differ by ≈ 1e-6 between
+  Intel and AMD in every update, although the math env is pinned:
+
+| Pair (same code, same phase) | CPUs | Updates that differ | Largest difference (policy / value loss, entropy) |
+|---|---|---|---|
+| M143 step 0 vs M139, phases 108 + 109 of 48600 | AMD 9V45 vs AMD 7763 | 0 of 98 | 0 |
+| M143 SHORT vs LONG, phase 126 of 48500 | Intel 6975P-C vs same | 0 of 49 | 0 |
+| M143 SHORT vs LONG, phase 126 of 48600 | Intel 6975P-C vs 8573C | 0 of 49 | 0 |
+| M143 SHORT vs LONG, phase 126 of 48700 | AMD 9V74 vs Intel 6975P-C | 49 of 49 | 4.0e-6 |
+| M139 step 0 vs M111, phases 99 + 100 of 48600 | Intel 6975P-C vs AMD 9V74 | 98 of 98 | 1.7e-5 |
+
+  In the last two the rollouts stayed equal only because no sampled action happened to flip. So M139's "exact" identity was exact in its
+  rollouts, not in its updates. This does not touch any evaluation result (evaluation is deterministic and has matched across vendors in
+  every identity so far); it means a training chain is bit-reproducible only on one CPU vendor.
+- **Training-child identity, attempt 2 (225,792): PASS, like for like and stricter.** Runner Intel(R) Xeon(R) 6975P-C; target = M139's committed phase 108 of 48700, made on
+  Intel(R) Xeon(R) 6975P-C. Window 100–107 digest-equal; steps, labels, skill rows, Bomb record and skill summary identical AND the statistics of all 49 PPO
+  updates identical.
+- **Overshoot, disclosed:** 801,928 decisions against the brief's 800,000 for step 0. The failed attempt counts, and the repeat needs a full window (200,704).
+  The total budget of M146 is unchanged.
+- The seed scan was run before M147 existed. Re-run just before the preregistration, the block's only hits are M147's own pipeline seeds
+  183980–183985 (reserved for M147 by the brief, never used here).
