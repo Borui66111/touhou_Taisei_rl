@@ -111,6 +111,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m144_frontier_map.py'}                     # m
 ALLOWED_MODES |= {'m144-cp1', 'm144-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m143_long_caps.py', 'research/rsi/m143_long_eval.py'}       # m143: M143 longer training episodes on Stages 4-6 (SHORT vs LONG caps from LATEH-125): step 0, training, CP1 / CP2 (lane A)
 ALLOWED_MODES |= {'m143-checks', 'm143-train', 'm143-eval-checks', 'm143-cp1', 'm143-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m145_short_fresh.py'}                      # m145: M145 SHORT-143 vs LATEH-125 in the M121 ARM stack on the M144 CP1 seeds, CP1 = final (lane A)
+ALLOWED_MODES |= {'m145-cp1'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
