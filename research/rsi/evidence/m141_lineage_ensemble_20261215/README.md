@@ -109,3 +109,54 @@ Report only: deaths per episode REF / ENS3 / ENS6 S3H 2.57 / 2.47 / 2.75, S4H 2.
 loss S3H 109/250, 23/80, 15/88; S4H 104/261, 26/74, 22/79. One member alone would choose another move than ENS3 on 25–28 % of
 decisions; on ≈ 0.6 % no member agrees with the average. Seed-paired: ENS3's value is above the three-lineage mean of the same
 seed on 44 of 64 seeds.
+
+## CP2 (= final) — INDETERMINATE: Δ +7.99 pp (bar +10), R 1.0514 (bar 1.05)
+
+**Launch error (mine), no effect on data.** The first CP2 specs (runs 49532584872 / 49532608884 / 49532630429) gave the largest
+shard's stop (923,837) to all nine shards. The seven 46-episode shards have a worst case of 920,690, so the runner refused the
+argument after 0.2 s with **0 episodes played** (records kept as `cp2-s2` … `cp2-s8`, rc 1). They were relaunched with stop
+920,690 = the preregistered min(shard worst, budget share), same shards, seeds, arms and driver, as `cp2-r2` … `cp2-r8` (runs
+49535965820 / 49535989164 / 49536014040). Shards 0 and 1 ran in 49532584872.
+
+416/416 episodes rc 0, nothing cut, 94.6–165.0 min per shard, **5,264,146 decisions**; `collect` → `cp2.json`; `recompute --cp cp2`
+reproduced; a separate raw recount gives the same clears, means, Δ and R. Every reported clear is genuine. The lowest-seed ENS3
+clears (S3H 169204, S4H 169301) replay open-loop digest-equal (32,324 decisions). CP2 **T-20261128-463**, result **T-20261128-464**.
+
+| arm (fresh seeds) | S3H clears (95 % Wilson) / mean value | S4H clears (95 % Wilson) / mean value |
+|---|---|---|
+| REF, 144 per row | 41 = 28.5 % (21.7–36.3) / 12,501.58 | 44 = 30.6 % (23.6–38.5) / 14,292.27 |
+| – 48500 / 48600 / 48700 (of 48) | 9 / 15 / 17 | 7 / 23 / 14 |
+| **ENS3**, 48 per row | **18** = 37.5 % (25.2–51.6) / 13,281.27 | **18** = 37.5 % (25.2–51.6) / 14,890.29 |
+
+| condition | value | bar | met |
+|---|---|---|---|
+| Δ clear rate | **+7.99 pp** | ≥ +10 pp | **no** |
+| R mean value | 1.0514 | ≥ 1.05 | yes (barely) |
+| all reported clears genuine | yes | yes | yes |
+| lowest-seed clear of each row replays | 2/2 | all | yes |
+
+Not SUPPORTED (Δ), not FALSIFIED (Δ > 0 and R ≥ 1.00) → **H141 INDETERMINATE.**
+
+**Reading.**
+- **ENS3 only matches the best single lineage; it does not beat it:** 36/96 vs 38/96 for 48600 (48700 31/96, 48500 16/96). The
+  gain over the average comes from not being the weak lineage 48500.
+- CP1's +19.3 pp shrank to +8.0 pp on new seeds. Part of that is the REF side: S4H REF cleared 24 % on the CP1 seeds and 31 % on
+  the CP2 seeds.
+- Which lineage is best is not stable between seed sets (S3H: 48700 is worst at CP1, 6/32, and best at CP2, 17/48). An averaged
+  agent removes that choice, which is its practical value here, not a higher ceiling.
+- Post hoc, not preregistered (seed-cluster bootstrap, 10,000 draws): Δ 95 % interval −3.1 to +19.1 pp; R 0.96 to 1.15. The data
+  are compatible with no effect and with a gain above the bar.
+
+**Mechanism check (report only).** The override rate is lower for ENS3 than for REF on both rows: S3H 5.8 vs 6.7 %, S4H 4.2 vs 5.6 %
+(the same direction as at CP1). The averaged proposer is corrected less often, but that only partly turns into clears.
+
+Report only: deaths per episode ENS3 / REF S3H 2.54 / 2.65, S4H 2.52 / 2.62. Confirmed Bombs rule + learned + both: ENS3 S3H 51 +
+120 + 5, S4H 82 + 95 + 3; REF (144 eps) S3H 126 + 535 + 7, S4H 224 + 447 + 4. Stock empty at the life loss ENS3 35/122 and 35/121, REF
+155/389 and 160/379. One member alone would choose another move than ENS3 on 23–28 % of decisions; on ≈ 0.6 % no member agrees.
+Seed-paired, only-ENS3 / only-REF clears vs 48500 / 48600 / 48700: S3H 16/7, 13/10, 14/13; S4H 15/4, 7/12, 11/7.
+
+**Dev (report only, no claim).** ENS3 S3H 8/16 and S4H 4/16 vs the committed REF dev S3H 12/48 (8 / 1 / 3) and S4H 7/48 (2 / 4 / 1).
+This is +17.7 pp, larger than on the fresh CP2 seeds; only 16 much-reused seeds, so it does not change the verdict.
+
+**Decisions M141: 8,341,901** (checks 124,025 + CP1 2,921,406 + CP2 5,264,146 + replays 32,324) ≤ 9.5M; 1 of ≤ 2 runs. No sealed
+seed touched.
