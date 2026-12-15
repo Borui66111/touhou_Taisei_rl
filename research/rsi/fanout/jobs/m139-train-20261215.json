@@ -1,0 +1,39 @@
+{
+ "job_id": "m139-train-20261215",
+ "entry": "research/rsi/m139_hard_exposure.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M139 training (preregistration in the ledger; lane A): per lineage, from M111 ARM-L's committed index-107 chain state (model + Adam; FIFO window 100-107 replayed digest-checked from its committed steps logs), one LATEH chain 108-125 on M111's ARM-L recipe, schedule j mod 6: S3H, S5E, S3E, S4H, S3H, S6E (S4 TRAIN_CAP 10k); rollout blocks 159000-159199 / 159200-159399 / 159400-159599; report only: learned-only S3 Easy of LATE-107 and LATEH-125 on 159800-159803; per-job hard stop 813,000; CPU recorded",
+ "matrix": [
+  {
+   "name": "train-48500",
+   "args": [
+    "m139-train",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "813000"
+   ]
+  },
+  {
+   "name": "train-48600",
+   "args": [
+    "m139-train",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "813000"
+   ]
+  },
+  {
+   "name": "train-48700",
+   "args": [
+    "m139-train",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "813000"
+   ]
+  }
+ ]
+}
