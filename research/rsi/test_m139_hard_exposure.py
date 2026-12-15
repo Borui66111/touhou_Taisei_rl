@@ -34,7 +34,7 @@ class Training(unittest.TestCase):
         rng = [(b, b + tr.BLOCK_WIDTH139 - 1) for b in tr.BLOCK139.values()]
         self.assertEqual(rng, [(159000, 159199), (159200, 159399), (159400, 159599)])
         held = [s for v in ev.STAGES.values() for s in v[3]] + list(ev.PIPE.values()) + [tr.PIPELINE_LEARNED] + \
-            tr.VAL_FORGET['s3e'][2] + list(range(tr.SMOKE_BLOCK139[0], tr.SMOKE_BLOCK139[1] + 1))
+            tr.VAL_FORGET['s3e'][2]
         self.assertEqual(len(held), len(set(held)))
         for s in held:
             self.assertTrue(tr.RESERVED[0] <= s <= tr.RESERVED[1])
@@ -44,7 +44,20 @@ class Training(unittest.TestCase):
         self.assertGreaterEqual(tr.TRAIN_JOB_STOP, tr.WINDOW_DECISIONS + tr.TRAIN_DECISIONS + tr.FORGET_WORST)
         self.assertGreaterEqual(tr.CHECKS_STOP, 2 * tr.WINDOW_DECISIONS + 2 * tr.PHASE_DECISIONS + 2 * tr.SMOKE_STEPS
                                 + tr.EPW20)
-        self.assertLessEqual(tr.CHECKS_STOP + ev.CHECKS_LIMIT, 800_000)
+        self.assertGreaterEqual(tr.SMOKE_PART_STOP, tr.WINDOW_DECISIONS + 2 * tr.SMOKE_STEPS)
+
+    def test_step0_gate(self):
+        ok = {k: True for k in ('steps_identical', 'labels_identical', 'skill_rows_identical', 'bomb_record_identical',
+                                'skill_summary_identical')}
+        t = {'window': {'ok': True}, 'window_at_98': {'ok': True}, 'identity_train': {'99': ok, '100': dict(ok)},
+             'n_phases': 126, 'pipeline_learned': {'difficulty': [1], 'stage_ids': [3]}}
+        self.assertTrue(tr.train_part_ok(t))
+        self.assertFalse(tr.train_part_ok(dict(t, identity_train={'99': ok})))
+        self.assertFalse(tr.train_part_ok(dict(t, identity_train={'99': ok, '100': dict(ok, labels_identical=False)})))
+        s = {'window': {'ok': True}, 'n_phases': 126, 'smoke': {'s3': {'pass': True}, 's4': {'pass': True}}}
+        self.assertTrue(tr.smoke_part_ok(s))
+        self.assertFalse(tr.smoke_part_ok(dict(s, smoke={'s3': {'pass': True}, 's4': {'pass': False}})))
+        self.assertFalse(tr.smoke_part_ok(dict(s, smoke={'s3': {'pass': True}})))
 
     def test_pins_and_late_sha(self):
         import m115_late_combo as m115

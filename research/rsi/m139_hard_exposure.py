@@ -17,7 +17,8 @@ from M110 HN to M111 LATE (constants / accessors only: `wire114`).
     (S3 share 1/2 as M111; over 108..125: S3H 6, S3E / S4H / S5E / S6E 3 each). Constants rebound: m75.stage_of,
     m61.STAGE_OF_PHASE, m67.STAGE_DIFF of the one stage a phase process trains, m61.N_PHASES 108 -> 126 (as M114: the
     recipe's index range ends at 107), m61.TRAIN_CAP[4] = 10,000 (= S5 / S6 in M111 and the recipe's S3 cap), rollout
-    blocks, names, index range, budget; the smoke seed block (159990-159996).
+    blocks, names, index range, budget. Smoke phases (step 0, never
+    counted) use M61's own smoke block 47900-47999: the pinned torch_ppo refuses any other smoke seed base.
   * Labels: Stage 3 (Easy and Hard) = the recipe's v3.1 path (as M110's S3 Normal phases); Stage 4 = the recipe's
     non-Stage-3 path v3-m3 (as M111 treats S5 / S6); both replaced by the S30F action on overrides.
   * FIFO windows (movement aux and skill aux) at index 108 = LATE's own indices 100..107 by digest-checked replay of
@@ -70,7 +71,7 @@ BLOCK139 = {48500: 159000, 48600: 159200, 48700: 159400}
 BLOCK_WIDTH139 = 200
 LANE_A139 = (159000, 159999)
 RESERVED = (159600, 159999)                           # validation + pipeline + smoke: never a rollout seed
-SMOKE_BLOCK139 = (159990, 159996)
+SMOKE_BLOCK139 = (47900, 47999)                       # = m61.SMOKE_BLOCK (checked); torch_ppo accepts only 47xxx here
 PIPELINE_LEARNED = 159997                             # learned-only val-child pipeline (S3 Easy)
 VAL_FORGET = {'s3e': (3, EASY, [159800, 159801, 159802, 159803], CAP20)}   # report only (learned-only S3 Easy)
 SMOKE_STEPS = 12_288
@@ -85,6 +86,7 @@ EPW20 = CAP20 + 15
 FORGET_WORST = 2 * 4 * EPW20                          # 160,120
 TRAIN_JOB_STOP = 813_000                              # worst 200,704 + 451,584 + 160,120 = 812,408
 CHECKS_STOP = 520_000                                 # 2 windows + 2 phases + 2 smokes + 1 episode = 496,175
+SMOKE_PART_STOP = 226_000                             # --part smoke: 1 window + 2 smokes = 225,280
 JOB_WALL_S = 4.75 * 3600
 JOBS = {'checks': 'm139-step0-20261215', 'train': 'm139-train-20261215'}
 ME = [sys.executable, str(pathlib.Path(__file__).resolve())]
@@ -131,9 +133,30 @@ def prereg_id(events=None):
 
 
 def checks_passed(out_dir=None):
+    """Step 0 = three committed records: train (windows, identity of the training child, learned-only pipeline), smoke
+    (S3 / S4 Hard smoke phases) and eval (m139_hard_eval.py)."""
     d = pathlib.Path(out_dir or OUT_DIR) / 'checks'
-    fs = [d / 'train' / 'checks.json', d / 'eval' / 'checks.json']
-    return all(f.exists() and json.loads(f.read_text()).get('pass') is True for f in fs)
+    rec = {}
+    for k in ('train', 'smoke', 'eval'):
+        f = d / k / 'checks.json'
+        if not f.exists():
+            return False
+        rec[k] = json.loads(f.read_text())
+    return bool(train_part_ok(rec['train']) and smoke_part_ok(rec['smoke']) and rec['eval'].get('pass') is True)
+
+
+def train_part_ok(r):
+    ident = r.get('identity_train') or {}
+    pl = r.get('pipeline_learned') or {}
+    return bool((r.get('window') or {}).get('ok') and (r.get('window_at_98') or {}).get('ok') and sorted(ident) == ['100', '99']
+                and all(ident[k].get(x) for k in ident for x in ('steps_identical', 'labels_identical', 'skill_rows_identical',
+                                                                 'bomb_record_identical', 'skill_summary_identical'))
+                and r.get('n_phases') == N_PHASES139 and pl.get('difficulty') == [EASY] and pl.get('stage_ids') == [3])
+
+
+def smoke_part_ok(r):
+    return bool((r.get('window') or {}).get('ok') and r.get('n_phases') == N_PHASES139
+                and all((r.get('smoke') or {}).get(f's{s}', {}).get('pass') is True for s, _ in SMOKES))
 
 
 # ------------------------------------------------------------------ wiring
@@ -187,7 +210,7 @@ def bind():
 def apply139():
     """M111's apply111 (M106 recipe + ARM-L schedule through 107), then the LATEH schedule for 108..125, N_PHASES 126,
     the difficulty of the one stage this phase process trains (smoke: the smoke's), TRAIN_CAP 10k for Stage 4 (as 5 / 6),
-    the smoke seed block and the M139 reserved range (forbidden for rollouts)."""
+    and the M139 reserved range (forbidden for rollouts)."""
     m111 = m111mod()
     m75 = m111.apply111()
     m61, m67 = m75.m61, m75.m67
@@ -197,7 +220,8 @@ def apply139():
     m61.STAGE_OF_PHASE = [m75.stage_of(j) for j in range(N_PHASES139)]
     for s in CAP10_STAGES:
         m61.TRAIN_CAP[s] = NEW_STAGE_TRAIN_CAP
-    m61.SMOKE_BLOCK = SMOKE_BLOCK139
+    if tuple(m61.SMOKE_BLOCK) != SMOKE_BLOCK139:
+        raise SystemExit('unexpected M61 smoke block')
     m67.STAGE_DIFF.clear()
     m67.STAGE_DIFF.update(DEFAULT_STAGE_DIFF)
     if _STATE['smoke'] is not None:
@@ -354,11 +378,12 @@ def cmd_checks(a):
     m61, m67 = m75.m61, m75.m67
     out = pathlib.Path(a.out_dir) / 'checks'
     out.mkdir(parents=True, exist_ok=True)
-    bud = m67.Budget(out / 'budget.json', 0, min(int(a.hard_stop), CHECKS_STOP))
+    only_smoke = a.part == 'smoke'
+    bud = m67.Budget(out / 'budget.json', 0, min(int(a.hard_stop), SMOKE_PART_STOP if only_smoke else CHECKS_STOP))
     bud.write()
     R = m75.Run(a)
     p = IDENTITY_TRAIN[0]
-    rec = {'task': TASK_ID, 'cpu': m75.cpu_record(),
+    rec = {'task': TASK_ID, 'part': a.part, 'cpu': m75.cpu_record(),
            'pins': {f: sha256(HERE / f) for f in ('m111_late_exposure.py', 'm114_mix_curriculum.py',
                                                   'm106_learned_bomb.py', 'm109_stage_exposure.py',
                                                   'm90_scale_distill.py', 'm87_shield_distill.py', 'm75_scale_ppo.py',
@@ -380,8 +405,8 @@ def cmd_checks(a):
         ws[s] = m114.prepare(a, R, bud, p, rec, START, f'm139_smoke{s}_of_{p}')
         if ws[s] is None:
             fail('window restore (107) failed')
-    wi = m114.prepare(a, R, bud, p, rec, 98, f'm139_ident_of_{p}')
-    if wi is None:
+    wi = None if only_smoke else m114.prepare(a, R, bud, p, rec, 98, f'm139_ident_of_{p}')
+    if wi is None and not only_smoke:
         fail('window restore (98) failed')
     import threading
     ident, smoke = {}, {}
@@ -406,8 +431,9 @@ def cmd_checks(a):
                                                                    'pipeline'), str(pre) + '.stderr.txt', 0, None,
               lambda rc: m114._ep_used(pre, rc, EPW20))
         rec['pipeline_learned'] = m114._episode(pre, CAP20) if m114._ep_done(pre) else {'failed': True}
-    ths = [threading.Thread(target=run_ident)] + [threading.Thread(target=run_smoke, args=x) for x in SMOKES] + \
-        [threading.Thread(target=run_pipe)]
+    ths = [threading.Thread(target=run_smoke, args=x) for x in SMOKES]
+    if not only_smoke:
+        ths += [threading.Thread(target=run_ident), threading.Thread(target=run_pipe)]
     for t in ths:
         t.start()
     for t in ths:
@@ -416,14 +442,8 @@ def cmd_checks(a):
     rec['identity_train_note'] = ('checkpoint files embed the EnvConfig library / resource paths, so their sha256 differs '
                                   'between machines; the index-99 update is verified by index 100, whose committed '
                                   'rollouts are sampled from the index-99 model')
-    ok_ident = len(ident) == 2 and all(ident[k].get(x) for k in ident for x in (
-        'steps_identical', 'labels_identical', 'skill_rows_identical', 'bomb_record_identical',
-        'skill_summary_identical'))
-    pl = rec.get('pipeline_learned', {})
     rec['decisions'] = sum(json.loads(bud.path.read_text())['charged'].values())
-    rec['pass'] = bool(rec['window']['ok'] and rec['window_at_98']['ok'] and ok_ident and m61.N_PHASES == N_PHASES139
-                       and all(smoke.get(f's{s}', {}).get('pass') for s, _ in SMOKES)
-                       and pl.get('difficulty') == [EASY] and pl.get('stage_ids') == [3])
+    rec['pass'] = smoke_part_ok(rec) if only_smoke else bool(train_part_ok(rec) and smoke_part_ok(rec))
     m114._wj(out / 'checks.json', rec)
     print(json.dumps({'pass': rec['pass'], 'identity_train': ident, 'decisions': rec['decisions'],
                       'smoke': {k: {x: v.get(x) for x in ('pass', 'label_check', 'episodes', 'failed')}
@@ -568,6 +588,7 @@ def main(argv=None):
         s.add_argument('--nproc', type=int, default=os.cpu_count() or 2)
         s.add_argument('--label-procs', type=int, default=1)
         s.add_argument('--hard-stop', type=int, default=hs)
+        s.add_argument('--part', choices=['all', 'smoke'], default='all')
         s.add_argument('--wall-limit-s', type=float, default=JOB_WALL_S)
     s = sub.add_parser('train-report')
     s.add_argument('--out-dir', default=str(OUT_DIR))

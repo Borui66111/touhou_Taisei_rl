@@ -695,6 +695,9 @@ def cmd_collect_step0(a):
             dst.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(d / 'checks' / f, dst / f)
         shutil.copyfile(d / 'runner_job.json', dst / 'runner_job.json')
+    sd = pathlib.Path(a.out_dir) / 'checks' / 'smoke'
+    if not (sd / 'checks.json').exists():
+        sys.exit('the smoke part (m139-checks --part smoke) is missing')
     ok = tr.checks_passed(a.out_dir)
     print(json.dumps({'checks_passed': ok, 'decisions': used_before(a.out_dir, ('checks',))}))
     return 0 if ok else 1
@@ -703,7 +706,7 @@ def cmd_collect_step0(a):
 def used_before(out_dir, parts=('checks', 'train', 'cp1')):
     o, n = pathlib.Path(out_dir), 0
     if 'checks' in parts:
-        for name in ('train', 'eval'):
+        for name in ('train', 'smoke', 'eval'):
             n += sum(json.loads((o / 'checks' / name / 'budget.json').read_text())['charged'].values())
     if 'train' in parts:
         n += json.loads((o / 'train' / 'train.json').read_text())['decisions']
