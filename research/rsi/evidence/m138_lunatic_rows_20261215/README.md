@@ -99,3 +99,35 @@ Report only: deaths K1 / K2 S2L 68 / 68, S4L 67 / 69, S3L 72 / 68; confirmed Bom
 
 `cp2-launch`: used 1,621,559 (checks 124,396 + CP1 1,497,163); pairs per job S2L K1 + S4L K1 + S3L K2 (48 dev episodes);
 per-job stop **960,720** (= worst); projections 525,823 / 615,306 / 501,854 ≤ stop → ok.
+
+CP1 measurement **T-20261128-448 @ 63751145** (succeeded). Spec m138-cp2-20261215 @ eac17dbf.
+
+## CP2 — S2L, S4L, S3L SUPPORTED → H138 SUPPORTED (first capabilities on Stages 2, 4 and 3 Lunatic)
+
+Fan-out run **49472815126** (cp2-48500 EPYC 9V45 45.8 min, cp2-48600 EPYC 7763 81.7 min, cp2-48700 EPYC 9V74 60.8 min);
+144/144 rc 0, nothing cut, manifests checked, **1,501,779 decisions**; `collect --cp cp2` (replays 48,962 decisions) →
+`cp2.json`; `recompute --cp cp2` reproduced; a separate raw recount gives the same clears and means.
+
+| row (20k, 48 dev eps) | stack (from CP1) | genuine dev clears | 95 % Wilson | per lineage 48500 / 48600 / 48700 | mean value | lowest-seed clear replay | verdict |
+|---|---|---|---|---|---|---|---|
+| S2L | K1 B89-COMBO | **3** (≥ 3) | 2.1–16.8 % | 0 / 2 / 1 | 9,581.54 | 42153 / 48700 digest-equal ✔ | **SUPPORTED** |
+| S4L | K1 B89-COMBO | **4** (≥ 3) | 3.3–19.6 % | 0 / 3 / 1 | 11,818.23 | 42155 / 48700 digest-equal ✔ | **SUPPORTED** |
+| S3L | K2 M121 ARM | **7** (≥ 3) | 7.2–27.2 % | 3 / 2 / 2 | 10,569.96 | 42153 / 48500 digest-equal ✔ | **SUPPORTED** |
+
+All 14 reported dev clears genuine. **H138 SUPPORTED** (claims per row).
+
+**How strong this is.** The bar is a first-capability bar, not a competence bar. S2L passes with exactly the minimum (3/48)
+and S4L with one to spare; one fewer S2L clear would have been FALSIFIED. Lineage 48500 never clears S2L or S4L with K1, on
+val or dev. S3L is the firmest row: all three lineages clear it.
+
+Report only: deaths S2L 140, S4L 143, S3L 137; confirmed Bombs rule + learned + both: S2L 8 + 104 + 0, S4L 33 + 241 + 2, S3L
+58 + 205 + 6; override rate 5.3 / 7.4 / 7.6 %; Bomb stock empty at the life loss S2L 16/140, S4L 68/143, S3L 66/138; life
+losses by boss phase: S2L 67/140 in phase 1 and 43 outside a boss fight; S4L 62 outside, 30 / 32 in phases 1 / 2; S3L 70
+outside, 38 in phase 1. The unchosen stacks' numbers exist on val only (see CP1).
+
+**Decisions M138: 3,172,300** (checks 124,396 + CP1 1,497,163 + CP2 1,501,779 + replays 48,962) ≤ 4.5M budget.
+
+Limits: dev seeds 42152–42167 only; the stack per row was chosen on 24 val episodes (S2L by the mean-value tie-break, S4L by
+one clear); K1 and K2 differ in model, learned Bomb head and fork, so this is not an ablation. Bombs are part of both stacks.
+The m138 wrapper needs the auditor (LIGHT) before any row counts; G2 / G4 use is the supervisor's call. No sealed seed was
+touched.
