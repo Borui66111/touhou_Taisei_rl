@@ -1,0 +1,39 @@
+{
+ "job_id": "m141-cp1-20261215",
+ "entry": "research/rsi/m141_lineage_ensemble.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M141 CP1 (M141 preregistration, lane B), shards [6, 7, 8] of 9: ENS3 + ENS6 on S3H 168100-168131, ENS3 + ENS6 + REF x 3 lineages on S4H 169000-169031 (20k, Bombs), 224 episodes in total; per-shard hard stop 500,375 = worst case; three specs share one job_id (max 3 jobs per spec)",
+ "matrix": [
+  {
+   "name": "cp1-s6",
+   "args": [
+    "m141-cp1",
+    "--shard",
+    "6",
+    "--hard-stop",
+    "500375"
+   ]
+  },
+  {
+   "name": "cp1-s7",
+   "args": [
+    "m141-cp1",
+    "--shard",
+    "7",
+    "--hard-stop",
+    "500375"
+   ]
+  },
+  {
+   "name": "cp1-s8",
+   "args": [
+    "m141-cp1",
+    "--shard",
+    "8",
+    "--hard-stop",
+    "500375"
+   ]
+  }
+ ]
+}
