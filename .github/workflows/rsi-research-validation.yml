@@ -579,6 +579,10 @@ on:
       - "research/rsi/m157_swept_eval.py"
       - "research/rsi/test_m157_swept_inputs.py"
       - "research/rsi/evidence/m157_swept_inputs_20261216/**"
+      - "research/rsi/m163_teach_both.py"
+      - "research/rsi/m163_both_eval.py"
+      - "research/rsi/test_m163_teach_both.py"
+      - "research/rsi/evidence/m163_teach_both_20261217/**"
       - "research/rsi/cap40.py"
       - "research/rsi/m159_cap_check.py"
       - "research/rsi/test_m159_cap_check.py"
@@ -829,6 +833,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m153_teach_deathbomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m153_stack_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m157_swept_inputs.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m163_teach_both.py' -v
           python -m unittest discover -s research/rsi -p 'test_m159_cap_check.py' -v
           python -m unittest discover -s research/rsi -p 'test_m159_stage6_life.py' -v
           python -m unittest discover -s research/rsi -p 'test_m162_aim_stage6.py' -v
@@ -985,6 +990,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m153_teach_deathbomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m153_stack_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m157_swept_inputs.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m163_teach_both.py' -v
           python -m unittest discover -s research/rsi -p 'test_m159_cap_check.py' -v
           python -m unittest discover -s research/rsi -p 'test_m159_stage6_life.py' -v
           python -m unittest discover -s research/rsi -p 'test_m162_aim_stage6.py' -v
