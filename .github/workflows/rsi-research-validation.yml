@@ -578,6 +578,9 @@ on:
       - "research/rsi/vid6_milestone_video.py"
       - "research/rsi/test_vid6_milestone_video.py"
       - "research/rsi/evidence/vid6_milestone_video_20261216/**"
+      - "research/rsi/vid7_milestone_video.py"
+      - "research/rsi/test_vid7_milestone_video.py"
+      - "research/rsi/evidence/vid7_milestone_video_20261217/**"
       - "research/rsi/vid5_milestone_video.py"
       - "research/rsi/test_vid5_milestone_video.py"
       - "research/rsi/evidence/vid5_milestone_video_20261216/**"
@@ -808,6 +811,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m145_short_fresh.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid5_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid6_milestone_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid7_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_sealed4_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
@@ -958,6 +962,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m145_short_fresh.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid5_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid6_milestone_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid7_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_sealed4_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
           python -m unittest discover -s research/rsi -p 'test_m79_laser_tti_v13.py' -v
