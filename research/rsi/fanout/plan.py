@@ -127,6 +127,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m150_death_bomb.py'}                     # m15
 ALLOWED_MODES |= {'m150-cp1', 'm150-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m151_first_clears.py'}                   # m151: M151 first clears on S5H / S6N / S5L / S6H in the DB stack, CP1 = final, opened by M150 CP1 (lane B)
 ALLOWED_MODES |= {'m151-cp1'}
+ALLOWED_ENTRIES |= {'research/rsi/m152_hold_bombs.py'}                     # m152: M152 hold back proactive Bombs in the DB stack (HOLD1 / DBONLY), CP1 / CP2 (lane A)
+ALLOWED_MODES |= {'m152-cp1', 'm152-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
