@@ -70,3 +70,57 @@ rows); seeds shared by three lineages; one model family.
 Ledger event **T-20261128-483** ("M148 preregistration", criteria above), committed and pushed before any counted episode. Specs: m148-cp1-20261216-a … -f (shards
 0–17, one job_id). Read before it: the committed COMB numbers in the table, M147's result (LATEH-125) and the single check episodes above. No M146 outcome
 was read.
+
+## Result — H148 **FALSIFIED** (final; review_required): the fork stays on, on every stage
+
+Fan-out runs **49693308109** (shards 0–2), **49696998970 / 49697006400 / 49697013723 / 49697019747 / 49697026200** (3–17); 816/816 episodes, rc 0, nothing cut, no
+crash, no relaunch, 40.7–66.1 min per shard; **10,129,180 decisions**. `collect` → `cp1.json`; `recompute` reproduced; a separate raw recount (no driver
+import) gives the same clears, means, D and R. Every clear genuine in both arms; stage and difficulty right at every step; the lowest-seed NOFORK clear of
+all seven rows replays digest-equal (111,858 decisions).
+
+**Primary: D = −35 of 408** (NOFORK 181 vs COMB 216; bar +18) **and R = 0.9508** (bar 1.02). Both falsification conditions hold (D ≤ 0; R < 1.00).
+**Stage 3 claim: FORK_STAYS_ON.** D = −28 of 192 (55 vs 83; bar +12), R = 0.8716 (bar 1.03).
+**Consequence (as preregistered):** the M121 stack stays everywhere, so M149 CP2 plays both arms in the M121 ARM stack.
+
+| Row | Pairs | COMB clears (48500 / 48600 / 48700) | NOFORK clears | D | Mean value COMB → NOFORK (ratio) | Seed-paired NOFORK-only / COMB-only (sign p) | Deaths |
+|---|---|---|---|---|---|---|---|
+| S4H | 96 | 39 (16 / 12 / 11) | 38 (21 / 12 / 5) | −1 | 15,187.0 → 14,559.8 (0.959) | 23 / 24 (1.00) | 236 → 241 |
+| S4N | 96 | 79 (28 / 23 / 28) | 75 (25 / 26 / 24) | −4 | 18,768.2 → 18,654.9 (0.994) | 14 / 18 (0.60) | 132 → 151 |
+| **S2L** (new seeds) | 72 | 29 (14 / 7 / 8) | 11 (6 / 1 / 4) | **−18** | 12,781.3 → 10,191.8 (0.797) | 6 / 24 (0.001) | 176 → 204 |
+| S2H (new seeds) | 72 | 42 (16 / 13 / 13) | 40 (17 / 15 / 8) | −2 | 15,423.7 → 15,752.9 (1.021) | 13 / 15 (0.85) | 149 → 155 |
+| S4L (new seeds) | 72 | 27 (10 / 10 / 7) | 17 (10 / 4 / 3) | −10 | 14,229.6 → 13,979.4 (0.982) | 10 / 20 (0.10) | 192 → 201 |
+| **Primary** | 408 | 216 | 181 | **−35** | R 0.9508 | 66 / 101 (0.008) | 885 → 952 |
+| S3H | 96 | 51 (17 / 20 / 14) | 38 (12 / 15 / 11) | −13 | 15,027.8 → 13,403.1 (0.892) | 17 / 30 (0.08) | 221 → 240 |
+| S3L | 96 | 32 (12 / 14 / 6) | 17 (8 / 5 / 4) | −15 | 12,640.5 → 10,760.6 (0.851) | 11 / 26 (0.02) | 252 → 269 |
+| **Stage 3** | 192 | 83 | 55 | **−28** | R 0.8716 | 28 / 56 (0.003) | 473 → 509 |
+
+Seed-cluster bootstrap 95 % interval of D (report only): primary −59 to −11, Stage 3 −47 to −9.
+
+**Parts (report only).** Stage 2 alone D −20 of 144, R 0.909; Stage 4 alone D −15 of 264, R 0.978; the new-seed rows D −30 of 216, R 0.934; the committed-seed primary
+rows D −5 of 192, R 0.976. No part favours NOFORK.
+
+**This disagrees with M147, and I cannot explain it fully.** M147 (LATEH-125, S2L seeds 180000–180031) had NOFORK 17 vs COMB 7 of 96 on S2L; here (SHORT-143, seeds
+175000–175023) it is 11 vs 29 of 72. NOFORK clears a similar share in both (18 % and 15 %); what changed is COMB, from 7 % to 40 %, up in all three lineages. Two things
+differ at once, the model and the seeds, so this run cannot say which one moved it. Either way M147's "the fork costs Stage 2 Lunatic" does not carry over to the current
+base model.
+
+**Mechanism (report only).**
+
+| Row | Life losses outside a boss fight COMB → NOFORK | Override rate COMB → NOFORK (own states) | On the COMB states: v1 / fork2 / full fork override rate | Extra overrides: accelerating half / other half | COMB episodes that ever show a telegraph |
+|---|---|---|---|---|---|
+| S2L | 73 → 88 | 4.9 → 3.9 % | 3.9 / 4.6 / 4.9 % | 5,735 / 2,643 | 0 of 72 |
+| S2H | 49 → 58 | 4.0 → 3.2 % | 3.0 / 3.7 / 4.0 % | 6,124 / 2,497 | 0 of 72 |
+| S4H | 54 → 66 | 4.4 → 3.8 % | 3.5 / 3.7 / 4.4 % | 2,714 / 9,973 | 96 of 96 |
+| S4N | 33 → 33 | 4.3 → 3.5 % | 3.4 / 3.6 / 4.3 % | 3,229 / 9,634 | 96 of 96 |
+| S4L | 77 → 62 | 5.5 → 4.6 % | 4.6 / 4.7 / 5.5 % | 1,526 / 7,508 | 72 of 72 |
+| S3H | 115 → 122 | 4.7 → 3.3 % | 3.3 / 3.8 / 4.7 % | 6,562 / 10,926 | 63 of 96 |
+| S3L | 140 → 136 | 5.2 → 3.8 % | 3.8 / 4.3 / 5.2 % | 5,012 / 9,778 | 47 of 96 |
+
+"Accelerating half" = fork2 − v1 (accelerating-bullet paths). "Other half" = full fork − fork2 (telegraphs plus the exported constant-velocity paths). **Stage 2 never shows a
+telegraph**, so the extra overrides there come from bullet paths only, mostly the accelerating ones. On Stage 4 the other half dominates. These are net counts on the states
+COMB visited; they say what the fork does, not which override saved a life.
+
+**Limits.** As preregistered. H148 was motivated by M147 and went the other way, so the sign of the fork effect is not stable across (model, seeds) pairs: the claim is for
+SHORT-143 only, and a later base model may need its own check. Runner CPUs differ between arms on the four committed rows.
+
+**Used:** 10,316,243 decisions (checks 75,205 + 10,129,180 + replays 111,858) of 12M.
