@@ -30,13 +30,78 @@ def state_row(st):
             'game_over': int(st.game_over), 'episode_status': int(st.episode_status), 'logical_frame': int(st.logical_frame), 'digest': str(int(st.gameplay_digest))}
 
 
+# ------------------------------------------------------------------ the account of lives and Bombs (QA-19; read only, tested)
+# Units as the game keeps them (src/player.c): 5 fragments = 1 life, 500 fragments = 1 Bomb; a real death costs one life and sets the stock to 3 Bombs.
+LIFE, BOMB, START_BOMBS = 5, 500, 3
+ITEMS = {'bomb_voltage': (6, 1), 'bomb_fragment': (7, 100), 'life_fragment': (8, 1), 'bomb': (9, BOMB), 'life': (10, LIFE)}   # item type, units it gives
+
+
+def thresholds(a, b):
+    """Extra-life score thresholds passed between two scores (player_next_extralife_threshold: 5M, 10M, 20M, 35M, 55M ...)."""
+    n, k = 0, 0
+    while 2_500_000 * (k * k + k + 2) <= b:
+        n += 2_500_000 * (k * k + k + 2) > a
+        k += 1
+    return n
+
+
+def units(p):
+    return LIFE * p['lives'] + p['life_fragments'], BOMB * p['bombs'] + p['bomb_fragments']
+
+
+def items_of(arrays):
+    return {int(z.spawn_id): int(z.item_type) for z in (arrays or {}).get('items', [])}
+
+
+def worth(types, kind):
+    return sum(v * sum(t == ty for t in types) for k, (ty, v) in ITEMS.items() if k.startswith(kind))
+
+
+def gain(a, b, types):
+    """Pure. From state a to state b with items of `types` possibly taken on the way: (unexplained life units, unexplained Bomb units, thresholds passed).
+    <= 0 = covered by score thresholds, items and the refill after a death; the caps (8 and 8) can only make a gain smaller."""
+    (la, ba), (lb, bb), t = units(a), units(b), thresholds(a['score'], b['score'])
+    dead, used = b['deaths'] - a['deaths'], b['bombs_used'] - a['bombs_used']
+    life = lb - la + LIFE * dead - LIFE * t - worth(types, 'life')
+    bomb = (bb - ba + BOMB * used if not dead else bb - BOMB * START_BOMBS) - worth(types, 'bomb')
+    return life, bomb, t
+
+
+class Account:
+    """One stage, step by step. `unexplained` must stay empty."""
+    def __init__(self):
+        self.last, self.items, self.n = None, {}, 0
+        self.rec = {'steps': 0, 'unexplained': [], 'score_lives': 0, 'items_gone_at_a_gain': {}, 'deaths': 0, 'items_at_end': {}}
+
+    def see(self, out):
+        now, it = state_row(out[0]), items_of(out[1])
+        a, self.last, gone = self.last, now, [t for k, t in self.items.items() if k not in it]
+        self.items = it
+        if a is None:
+            return
+        self.rec['steps'] += 1
+        life, bomb, t = gain(a, now, gone)
+        self.rec['score_lives'] += t
+        self.rec['deaths'] += now['deaths'] - a['deaths']
+        if units(now)[0] > units(a)[0] or units(now)[1] > units(a)[1]:
+            for k, (ty, _) in ITEMS.items():
+                n = sum(x == ty for x in gone)
+                if n:
+                    self.rec['items_gone_at_a_gain'][k] = self.rec['items_gone_at_a_gain'].get(k, 0) + n
+        if life > 0 or bomb > 0:
+            self.rec['unexplained'].append([now['logical_frame'], life, bomb])
+
+    def close(self):
+        self.rec['items_at_end'] = {str(t): sum(x == t for x in self.items.values()) for t in sorted(set(self.items.values()))}
+
+
 class GameNative:
     def __init__(self, library_path, resource_path, mode='game'):
         from native_rl.taisei_ffi import NativeTaisei
         if mode not in ('game', 'fresh'):
             raise ValueError(mode)
         self.real, self.mode, self.cfg = NativeTaisei(library_path, resource_path), mode, None
-        self.starts, self.ends = [], []
+        self.starts, self.ends, self.accounts = [], [], []
         if mode == 'game':
             f = self.real.lib.taisei_sim_next_stage
             f.argtypes, f.restype = [C.c_void_p, C.c_uint64], C.c_int32
@@ -54,10 +119,14 @@ class GameNative:
             out = self.real.get_state()
         self.cfg = cfg
         self.starts.append({**state_row(out[0]), 'seed': int(seed)})
+        self.accounts.append(Account())
+        self.accounts[-1].see(out)
         return out
 
     def step(self, buttons, frames=1):
         out = self.real.step(buttons, frames=frames)
+        self.accounts[-1].see(out)
+        self.accounts[-1].close()
         if out[0].episode_status != 1:                                        # no longer running: won or lost
             self.ends.append(state_row(out[0]))
         return out

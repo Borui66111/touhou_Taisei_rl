@@ -173,7 +173,7 @@ def cmd_game(a):
             state.restore()
             rep = json.loads(pathlib.Path(f'{pre}.json').read_text())
             won = bool(rep['report'].get('cleared'))
-            rows.append({'row': row, 'stage': k, 'seed': seed, 'cap': cap, 'switches': switches(k), 'decisions': rep['decisions'], 'cleared': won, 'start': game.starts[-1],
+            rows.append({'row': row, 'stage': k, 'seed': seed, 'cap': cap, 'switches': switches(k), 'decisions': rep['decisions'], 'cleared': won, 'start': game.starts[-1], 'account': game.accounts[-1].rec,
                          'end': game.ends[-1] if len(game.ends) == len(game.starts) else wg.state_row(game.get_state()[0])})
             if not won:
                 break
@@ -212,7 +212,7 @@ def cmd_replay(a):
     g = json.loads(pathlib.Path(f'{f}.json').read_text())
     with gzip.open(f'{f}.replay.json.gz', 'rt') as z:
         js = json.loads(z.read())
-    game, eq, n = wg.GameNative(a.library, a.resource_path), [], 0
+    game, eq, n, tail = wg.GameNative(a.library, a.resource_path), [], 0, []
     with wg.shared_native(game):
         for r, s in zip(js, g['stages']):
             cfg = EnvConfig(library_path=a.library, resource_path=a.resource_path, stage_id=r['stage'], difficulty=DIFFS[g['diff']], practice=False,
@@ -227,7 +227,10 @@ def cmd_replay(a):
                         break
             end = game.ends[-1] if len(game.ends) == len(game.starts) else wg.state_row(game.get_state()[0])
             eq.append([game.starts[-1] == r['start'] == s['start'], end == r['end'] == s['end'], i + 1 == len(r['moves'])])
-    res = {'game': f.name, 'stages': len(eq), 'equal': eq, 'decisions': n, 'steps': n, 'pass': len(eq) == len(g['stages']) and all(all(x) for x in eq),
+            tail.append({**s, 'start': game.starts[-1], 'end': end, 'account': game.accounts[-1].rec})
+    bal = balance(tail)
+    res = {'game': f.name, 'stages': len(eq), 'equal': eq, 'decisions': n, 'steps': n, 'balance': bal, 'accounts': [x['account'] for x in tail],
+           'pass': len(eq) == len(g['stages']) and all(all(x) for x in eq) and not bal['failures'],
            'library_sha256': fec.sha256(a.library)}
     pathlib.Path(f'{a.out_prefix}.json').write_text(json.dumps(res, sort_keys=True) + '\n')
     print(json.dumps(res))
@@ -293,9 +296,37 @@ def chain_ok(j):
     return bad
 
 
+def balance(stages):
+    """Pure (tested; QA-19). Where the lives and Bombs of one game came from. Inside a stage every step's gain must be covered by a score threshold, items that
+    vanished in that step, or the refill after a death (whole_game.Account). Between two stages the player may gain what score thresholds and the items still on
+    the screen at the clear can give, nothing more. Failures break the game's genuineness; every other change at a stage change is listed."""
+    bad, moves = [], []
+    for i, r in enumerate(stages):
+        q = r.get('account')
+        if not q or q['steps'] != r['decisions'] or q['deaths'] != r['end']['deaths'] - r['start']['deaths']:
+            bad.append(f'stage {i + 1}: no complete account')
+            continue
+        if q['unexplained']:
+            bad.append(f"stage {i + 1}: unexplained gain {q['unexplained'][:3]}")
+        if i + 1 < len(stages):
+            a, b = r['end'], stages[i + 1]['start']
+            left = {int(t): n for t, n in q['items_at_end'].items()}
+            life, bomb, t = wg.gain(a, b, [t for t, n in left.items() for _ in range(n)])
+            if life > 0 or bomb > 0 or b['deaths'] != a['deaths']:
+                bad.append(f'stage change {i + 1}-{i + 2}: gain not covered (life units {life}, Bomb units {bomb})')
+            bonus = r['stage'] * 1_000_000 + a['voltage'] * (b['point_item_value'] // 25) + a['lives'] * b['point_item_value'] * 5
+            over = b['score'] - a['score'] - bonus
+            worth = left.get(2, 0) * b['point_item_value'] + 25 * (left.get(4, 0) + left.get(5, 0)) + 5 * left.get(3, 0)          # point, power, surge, small power items
+            moves.append({'from': i + 1, 'score_lives': t, 'lives': b['lives'] - a['lives'], 'life_fragments': b['life_fragments'] - a['life_fragments'],
+                          'bombs': b['bombs'] - a['bombs'], 'bomb_fragments': b['bomb_fragments'] - a['bomb_fragments'], 'power': b['stored_power'] - a['stored_power'],
+                          'point_item_value': b['point_item_value'] - a['point_item_value'], 'score_beyond_clear_bonus': over, 'score_beyond_bonus_and_items': max(0, over - worth),              # a surge that ends on the score screen also pays
+                          'items_on_screen_at_the_clear': q['items_at_end']})
+    return {'failures': bad, 'stage_changes': moves}
+
+
 def genuine_game(g):
     """(ok, reasons) for a game reported as cleared on one credit."""
-    bad = chain_ok(g) + [f"stage {x['stage_record']['stage']}: {x['genuine'][1]}" for x in g['eps'] if not x['genuine'][0]]
+    bad = chain_ok(g) + balance(g['stages'])['failures'] + [f"stage {x['stage_record']['stage']}: {x['genuine'][1]}" for x in g['eps'] if not x['genuine'][0]]
     bad += [f"stage {x['stage_record']['stage']}: unexplained invulnerability" for x in g['eps'] if x['obs']['invulnerable_unexplained_alive_frames']]
     last = g['stages'][-1]
     if len(g['stages']) != 6 or not last['cleared'] or last['end']['episode_status'] != wg.STATUS_WON or last['end']['game_over']:
@@ -426,7 +457,7 @@ def compute(out_dir):
             out['difficulties'][d] = {'verdict': 'INCOMPLETE', 'lowest_cleared_game': None}                     # the two claims are separate
             continue
         games = [load_game(out_dir, 'cp1', p, x, d) for x in FIRST[d] for p in PARENTS]
-        bad = {f"{g['lineage']}/{g['first_seed']}": chain_ok(g) for g in games if chain_ok(g)}
+        bad = {f"{g['lineage']}/{g['first_seed']}": x for g in games if (x := chain_ok(g) + balance(g['stages'])['failures'])}
         won = [g for g in games if g['one_credit_clear']]
         gen = {f"{g['lineage']}/{g['first_seed']}": genuine_game(g) for g in won}
         low = min(((g['first_seed'], g['lineage']) for g in won), default=None)
@@ -436,7 +467,8 @@ def compute(out_dir):
         stages_ok = all(x['genuine'][0] for g in games for x in g['eps'] if x['stage_record']['cleared'])
         out['difficulties'][d] = {**rule(len(won), not bad and stages_ok and all(v[0] for v in gen.values()), rp_ok), 'games': len(games), 'chain_failures': bad,
                                   'genuine': gen, 'lowest_cleared_game': low, 'replay': rp, 'per_lineage': {str(p): sum(g['lineage'] == p for g in won) for p in PARENTS},
-                                  'map': game_map(games), 'decisions': sum(g['decisions'] for g in games)}
+                                  'map': game_map(games), 'stage_changes_of_the_cleared_games': {f"{g['lineage']}/{g['first_seed']}": balance(g['stages'])['stage_changes'] for g in won},
+                                  'decisions': sum(g['decisions'] for g in games)}
     out['verdict'] = {d: x['verdict'] for d, x in out['difficulties'].items()}
     return out
 

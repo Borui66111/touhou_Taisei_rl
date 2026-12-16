@@ -75,8 +75,28 @@ Every stage's clear passes the genuine-clear checks; no unexplained invulnerabil
 replayed three times and up to 600 frames of the next stage). Library 912f9d45… (`build_whole_game_sim.sh`); torch 2.9.1+cu128 CPU; Python 3.13.18. The identity child ran on its own before the
 game, with the same code. My first reading of the game's log needed a debug build and counted no stages; it was replaced by the resource log, nothing was played again.
 
+## QA-19 (auditor, run 32, MINOR) — fixed before any counted game
+
+**Finding:** the one-credit check could not see a gift at a stage change: lives, Bombs, fragments, power or score could have jumped and the game would still have counted as genuine.
+
+**Fix (read only; no rule, layer or call of the game changed):** `whole_game.Account` keeps an account of lives and Bombs on every step, in the game's own units (`src/player.c`: 5 fragments = 1 life, 500 = 1 Bomb).
+- **Inside a stage:** a gain in a step must be covered by a passed score threshold (5M, 10M, 20M, 35M, 55M …), by items that vanished in that step, or by the refill to 3 Bombs after a lost life.
+- **At a stage change:** the player may gain what score thresholds and the items still on screen at the clear can give, nothing more. Power, point value and score beyond the clear bonus are listed.
+- Any uncovered gain, a death or Bomb that costs nothing, or a missing account makes the game not genuine (`m161_one_credit.balance`). The auditor's repro is now a test and fails as it should (4 new tests, 21 in all).
+
+**On the real game:** the committed pipeline game replayed with the account (102,882 decisions; `checks/qa19_replay.json`): equal at all six starts and ends, **0 uncovered gains in 102,882 steps, all five stage changes covered.**
+
+| Stage change | Lives | Passed thresholds | Bomb fragments | On screen at the clear | Power |
+|---|---|---|---|---|---|
+| 1 → 2 | 0 | 0 | +100 | 1 Bomb fragment | +90 |
+| 2 → 3 | +1 | 1 | 0 | nothing | 0 |
+| 3 → 4 | +1 | 1 | 0 | no life or Bomb item | −130 (a surge started) |
+| 4 → 5 | 0 | 0 | +100 | 1 Bomb fragment | −130 (a surge started) |
+| 5 → 6 | 0 | 0 | +100 | 1 Bomb fragment | +75 |
+
+No score at any stage change goes beyond the clear bonus and the items on screen. Step 0 in total: 391,537 decisions of ≤ 1M. The replay ran on a game library built here (e2f831b5…).
+
 ## Next
 
-Preregistration and the 96 games wait for M155 CP2 (M158 is final: HOLD1 stays on at Stage 5). Seeds 178700–178795 / 178800–178895 are scanned and free. The runner entry `m161-cp1` (12 shards of
-8 games; it builds the library itself), the rule, the map and the collection are written and tested; no counted game can start before the preregistration event.
-
+Preregistration and the 96 games wait for M155 CP2 (M158 is final: HOLD1 stays on at Stage 5). Seeds 178700–178795 / 178800–178895 are scanned and free. Brief 20261217-c: **24 shards of 4 games** (0–11 Easy, 12–23
+Normal) instead of 12 of 8, so that no job comes near the 330-minute limit; the two difficulties get separate verdicts. No counted game can start before the preregistration event.

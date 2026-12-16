@@ -63,7 +63,7 @@ class FakeNative:
 
 def game(mode='game'):
     g = wg.GameNative.__new__(wg.GameNative)
-    g.real, g.mode, g.cfg, g.starts, g.ends = FakeNative(), mode, None, [], []
+    g.real, g.mode, g.cfg, g.starts, g.ends, g.accounts = FakeNative(), mode, None, [], [], []
     return g
 
 
@@ -189,8 +189,9 @@ def rec(stages_cleared, diff='e', first=178700, lineage=48600):
     for k in range(1, 7):
         won = k <= stages_cleared
         base = dict(practice_mode=0, continues_used=0, difficulty=m.DIFFS[diff], stage_id=k, lives=2, bombs=3, stored_power=200, point_item_value=10000, graze=k, deaths=k - 1,
-                    bombs_used=k)
+                    bombs_used=k, life_fragments=0, bomb_fragments=0, voltage=0)
         out.append({'row': f's{k}{diff}', 'stage': k, 'seed': first + k - 1, 'cap': m.CAPS[k], 'decisions': 100, 'cleared': won,
+                    'account': {'steps': 100, 'unexplained': [], 'deaths': 1, 'items_at_end': {}},
                     'start': {**base, 'score': score, 'logical_frame': 1, 'episode_status': 1, 'game_over': 0},
                     'end': {**base, 'score': score + 5, 'deaths': k, 'bombs_used': k + 1, 'graze': k + 1, 'logical_frame': 101, 'episode_status': 2 if won else 3,
                             'game_over': int(not won)}})
@@ -217,6 +218,58 @@ class Rules(unittest.TestCase):
         g = rec(6)
         g['eps'][3]['obs']['invulnerable_unexplained_alive_frames'] = 2
         self.assertFalse(m.genuine_game(g)[0])
+
+    def test_no_gift_at_a_stage_change(self):
+        """QA-19: the auditor's repro, one field at a time, and what the game may give."""
+        self.assertEqual(m.balance(rec(6)['stages'])['failures'], [])
+        for k, v in (('lives', 8), ('bombs', 8), ('life_fragments', 4), ('bomb_fragments', 1)):
+            g = rec(6)
+            g['stages'][3]['start'][k] = v
+            self.assertFalse(m.genuine_game(g)[0], k)
+        g = rec(6)
+        g['stages'][3]['start'].update(lives=3, bomb_fragments=100)
+        g['stages'][3]['start']['score'] = 5_000_000
+        g['stages'][3]['end']['score'] = 5_000_001
+        for q in g['stages'][4:]:
+            for e in ('start', 'end'):
+                q[e].update(score=q[e]['score'] + 5_000_000)
+        self.assertEqual(len(m.balance(g['stages'])['failures']), 1)          # the life is covered by 5M, the Bomb fragment by nothing
+        g['stages'][2]['account']['items_at_end'] = {'7': 1, '3': 4}
+        self.assertEqual(m.balance(g['stages'])['failures'], [])
+        self.assertEqual(m.balance(g['stages'])['stage_changes'][2]['score_lives'], 1)
+
+    def test_listed_at_a_stage_change(self):
+        g = rec(6)
+        g['stages'][3]['start'].update(stored_power=600)
+        self.assertEqual(m.balance(g['stages'])['stage_changes'][2]['power'], 400)
+        self.assertEqual([x['score_beyond_bonus_and_items'] for x in m.balance(g['stages'])['stage_changes']], [0] * 5)
+        g['stages'][3]['start']['score'] = 10**9
+        self.assertGreater(m.balance(g['stages'])['stage_changes'][2]['score_beyond_bonus_and_items'], 9 * 10**8)
+
+    def test_account_is_needed_and_must_balance(self):
+        for k, v in (('steps', 99), ('deaths', 0), ('unexplained', [[5, 5, 0]])):
+            g = rec(6)
+            g['stages'][1]['account'][k] = v
+            self.assertFalse(m.genuine_game(g)[0], k)
+        g = rec(6)
+        del g['stages'][1]['account']
+        self.assertFalse(m.genuine_game(g)[0])
+
+    def test_gain(self):
+        a = dict(lives=2, life_fragments=0, bombs=1, bomb_fragments=499, score=4_999_999, deaths=0, bombs_used=0)
+        f = lambda types=(), **kw: wg.gain(a, {**a, **kw}, list(types))[:2]  # noqa: E731
+        self.assertEqual(f(lives=3, score=5_000_000), (0, 0))
+        self.assertEqual(f(lives=3), (5, 0))
+        self.assertEqual(f([10], lives=3), (0, 0))
+        self.assertEqual(f([8], life_fragments=1), (0, 0))
+        self.assertEqual(f([6], bombs=2, bomb_fragments=0), (0, 0))
+        self.assertEqual(f(bombs=2, bomb_fragments=0), (0, 1))
+        self.assertEqual(f(lives=1, deaths=1, bombs=3, bomb_fragments=0), (0, 0))
+        self.assertEqual(f(lives=1, deaths=1, bombs=4, bomb_fragments=0), (0, 500))
+        self.assertEqual(f(lives=2, deaths=1, bombs=3, bomb_fragments=0), (5, 0))                 # a death that costs nothing
+        self.assertEqual(f(bombs=1, bombs_used=1), (0, 500))                                     # a Bomb that costs nothing
+        self.assertLessEqual(f(bombs=0, bombs_used=1)[1], 0)
+        self.assertEqual([wg.thresholds(0, x) for x in (4_999_999, 5_000_000, 10_000_000, 20_000_000, 35_000_000, 55_000_000)], [0, 1, 2, 3, 4, 5])
 
     def test_rule(self):
         f = lambda *a: m.rule(*a)['verdict']  # noqa: E731
