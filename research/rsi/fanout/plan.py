@@ -117,6 +117,10 @@ ALLOWED_ENTRIES |= {'research/rsi/m146_broad_exposure.py', 'research/rsi/m146_br
 ALLOWED_MODES |= {'m146-checks', 'm146-train', 'm146-cp1', 'm146-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m147_nofork.py'}                          # m147: M147 LATEH-125 without the comb fork on S2L / S4L / S2H, CP1 = final (lane B)
 ALLOWED_MODES |= {'m147-cp1'}
+ALLOWED_ENTRIES |= {'research/rsi/m149_long_scale.py', 'research/rsi/m149_scale_eval.py'}       # m149: M149 72 more phases from SHORT-143 on a merged schedule: step 0, training segments, CP1 (lane A)
+ALLOWED_MODES |= {'m149-checks', 'm149-eval-checks', 'm149-train', 'm149-cp1'}
+ALLOWED_ENTRIES |= {'research/rsi/m148_fork_switch.py'}                     # m148: M148 SHORT-143 with and without the comb fork on Stages 2 / 3 / 4, CP1 = final (lane A)
+ALLOWED_MODES |= {'m148-cp1'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
