@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m146-cp1",
+  "--shard",
+  "9",
+  "--hard-stop",
+  "920660"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "AMD EPYC 9V74 80-Core Processor"
+ },
+ "job_id": "m146-cp1-20261216",
+ "name": "cp1-s9",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "49682938352",
+  "GITHUB_SHA": "8130c1e7a600a046803be90f9a163eee68815c82",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "ee47789f731ff0dec037ddb3ee405471c361b54d8fa92281074b0beb59b058ad",
+ "wall_s": 5328.0
+}
