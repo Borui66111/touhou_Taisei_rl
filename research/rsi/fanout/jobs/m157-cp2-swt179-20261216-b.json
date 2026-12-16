@@ -1,0 +1,45 @@
+{
+ "job_id": "m157-cp2-swt179-20261216",
+ "entry": "research/rsi/m157_swept_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M157 CP2 (lane B; prereg T-20261128-510, CP1 T-20261128-531): SWT-179 learned-only, 240 episodes in 6 shards; CTRL was played by M153 CP2; shards 3,4,5, stops 800600 each",
+ "matrix": [
+  {
+   "name": "cp2-swt-s3",
+   "args": [
+    "m157-cp2",
+    "--who",
+    "swt179",
+    "--shard",
+    "3",
+    "--hard-stop",
+    "800600"
+   ]
+  },
+  {
+   "name": "cp2-swt-s4",
+   "args": [
+    "m157-cp2",
+    "--who",
+    "swt179",
+    "--shard",
+    "4",
+    "--hard-stop",
+    "800600"
+   ]
+  },
+  {
+   "name": "cp2-swt-s5",
+   "args": [
+    "m157-cp2",
+    "--who",
+    "swt179",
+    "--shard",
+    "5",
+    "--hard-stop",
+    "800600"
+   ]
+  }
+ ]
+}
