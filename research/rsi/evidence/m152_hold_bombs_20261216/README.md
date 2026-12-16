@@ -90,3 +90,23 @@ any episode is relaunched unchanged. Jobs ≤ 330 min.
 
 **T-20261128-496**, pushed before any counted episode and before any M150 CP2 outcome was read. Specs m152-cp1-20261216-a … -d (3 shards each), one job_id,
 stop 720,480 per shard (the own worst case).
+
+## CP1 — PASS for HOLD1, self-continue to CP2
+
+Runs 49758088681 / 49758096704 / 49758104998 / 49758114011 (12 shards, 384/384 episodes rc 0; 5,945,577 decisions). REF = the committed M150 DB episodes. Collected
+after M150's result event (T-20261128-498).
+
+| Row (48 pairs) | REF | HOLD1 (ratio) | DBONLY (ratio) | HOLD1-only / REF-only | DBONLY-only / REF-only |
+|---|---|---|---|---|---|
+| S3L | 34 | **41** (1.072) | 35 (1.024) | 8 / 1 | 10 / 9 |
+| S2L | 47 | 47 (1.000) | 48 (1.008) | 0 / 0 | 1 / 0 |
+| S4L | 37 | 42 (1.035) | 46 (1.054) | 9 / 4 | 11 / 2 |
+| S5N | 28 | 35 (1.086) | 27 (0.980) | 13 / 6 | 12 / 13 |
+| **All (192)** | 146 | **165: D +19** (bar +12), **R 1.0479** (bar 1.01) | 156: D +10, R 1.0166 | 30 / 11 | 34 / 24 |
+
+- **Chosen arm HOLD1** (higher D). All clears genuine; integrity 0 mismatches of 384 pairs; every accepted death-bomb confirmed. `recompute` and a separate raw
+  recount reproduce the table. Seed bootstrap of D (report only): HOLD1 +7 to +32, DBONLY −3 to +24.
+- **Mechanism.** HOLD1 takes *more* hits per episode than REF (S3L 5.2 v 3.7, S4L 5.0 v 4.0, S5N 5.5 v 4.6) but turns more of them into death-bombs (S3L 3.2 v 1.5),
+  so real life losses fall slightly (S3L 2.04 v 2.23, S4L 1.94 v 2.19, S5N 2.19 v 2.50). Proactive Bombs per episode: 3.5 v 5.7 on S3L.
+- **DBONLY splits by row:** best on S4L (46), no gain on S3L, and S5N falls by one. Holding back every early Bomb adds two to four times as many hits as HOLD1 does.
+- **Limits.** S2L had no headroom (47 of 48 in REF). Choosing between two arms inflates D; CP2 on new seeds is the test.
