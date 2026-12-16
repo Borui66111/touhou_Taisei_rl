@@ -28,7 +28,7 @@ from 42152 until the first genuine clear. No sealed seed is used. Code and runs 
 | Mapping (M47 rule) | offset **0**; 28,987 frames compared, 0 position / projectile / laser-count mismatches |
 | Captured frames | all 29,001 captured swaps show a simulated frame with the sim's player position |
 | Full MP4 | 25,365,410 bytes (limit 30,000,000), 480×360 CRF 34, 60 fps, 483.4 s, 29,001 frames. sha256 `5b67a472…2ede` |
-| Highlight | sim frames 23,478–28,878 = 5,401 frames = 90.0 s, **includes the defeat (28,818)**, 640×480 CRF 23, 36,155,822 bytes. sha256 `e7da41ab…cbb9` |
+| Highlight | sim frames 23,478–28,878 = 5,401 frames = 90.0 s, **includes the defeat (28,818)**, 640×480 CRF 23, 36,155,822 bytes. sha256 `e7da41ab…5cb9` |
 
 Stills and frames decoded from both MP4s were viewed by eye: the Easy badge, boss Elly, the spell "Theory of Everything", the end of the last spell ("Spell Card
 failed…", because a Bomb was used) as the boss goes down.
