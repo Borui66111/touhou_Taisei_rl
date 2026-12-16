@@ -46,3 +46,23 @@ not by itself evidence of a gain. The S5H and S5L capability claims use the arm 
 ## Preregistration
 
 **T-20261128-515**, pushed before any counted episode. Specs m158-cp1-20261217-a … -d (3 shards each), one job_id, stop per shard 684,179 (equal share of the hard budget). Runs 49867702780 / 49867729898 / 49867757423 / 49867783763.
+
+## Result — H158 SUPPORTED (final): T-20261128-523
+
+12/12 shards, 384/384 episodes rc 0, 6,325,831 decisions (81–144 min per shard) + 51,698 replayed; 6,477,333 in total. Collected 2026-12-17 by the next lane-A session.
+Genuine clears; REF = DB + LIFE5, ARM = + HOLD1.
+
+| Row | REF → ARM | Value ratio | ARM per lineage 48500 / 48600 / 48700 (REF) | ARM-only / REF-only |
+|---|---|---|---|---|
+| S5H (72) | 51 → **61** | 1.0797 | 20 / 20 / 21 (15 / 19 / 17) | 16 / 6 |
+| S5L (72) | 29 → **36** | 1.0797 | 13 / 16 / 7 (11 / 13 / 5) | 17 / 10 |
+| **Primary (144)** | 80 → **97**: **D +17 (bar +14), R 1.0797 (bar 1.03)** | | | 33 / 16 |
+| S5N, guard (48) | 46 → 47: D +1 (bar ≥ −5) | 1.0119 | 15 / 16 / 16 (16 / 15 / 15) | 2 / 1 |
+
+- All clears genuine; 0 pairing mismatches of 192; the lowest-seed ARM clears (178620, 178650, 178680; all 48500) replay digest-equal; `recompute` and a separate raw recount from the
+  runners' files reproduce every number. Seed bootstrap of D (report only): +3 to +31, so the size of the gain is uncertain.
+- **First-capability claims on new seeds (REF arm alone, bar 5 of 72 each): S5H 51 of 72 and S5L 29 of 72, both SUPPORTED.** They confirm M156's row numbers on fresh seeds (there 29 and 15 of 48).
+- **Mechanism:** the same trade as in M152. More hits (S5H 410 → 531, S5L 444 → 587), but many more of them saved by a death-bomb (176 → 318, 179 → 332), so real life losses fall
+  (S5H 234 → 213, S5L 265 → 255). The life was collected in 384 of 384 episodes, with no hit while seeking.
+- **Consequence, as fixed before:** the standard stack is DB + HOLD1 + LIFE5 on every stage.
+- **Limits:** old shield (M155's SWEPT+BODY is not in either arm); three lineages share the seeds of a row; S5N has no headroom (46 of 48).
