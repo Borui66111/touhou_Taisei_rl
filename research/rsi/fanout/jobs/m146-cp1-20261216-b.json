@@ -1,0 +1,39 @@
+{
+ "job_id": "m146-cp1-20261216",
+ "entry": "research/rsi/m146_broad_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M146 CP1 (lane B; prereg T-20261128-477), shards 3-5 of 12: BROAD-143 in the M121 ARM stack on the committed M144 seeds (S2L, S3L, S4L, S2H, S5N + S3H guard), 44 episodes each; stop = the shard's own worst case.",
+ "matrix": [
+  {
+   "name": "cp1-s3",
+   "args": [
+    "m146-cp1",
+    "--shard",
+    "3",
+    "--hard-stop",
+    "920660"
+   ]
+  },
+  {
+   "name": "cp1-s4",
+   "args": [
+    "m146-cp1",
+    "--shard",
+    "4",
+    "--hard-stop",
+    "920660"
+   ]
+  },
+  {
+   "name": "cp1-s5",
+   "args": [
+    "m146-cp1",
+    "--shard",
+    "5",
+    "--hard-stop",
+    "920660"
+   ]
+  }
+ ]
+}
