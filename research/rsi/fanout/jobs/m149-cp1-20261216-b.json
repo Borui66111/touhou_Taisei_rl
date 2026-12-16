@@ -1,0 +1,39 @@
+{
+ "job_id": "m149-cp1-20261216",
+ "entry": "research/rsi/m149_scale_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M149 CP1, spec b of a-c (lane A; prereg T-20261128-486): shards 3-5 of 9, 32 episodes each, SCALE-179 in the M121 ARM stack on the committed M145 seeds of S3H / S4H / S3L; stop 640,480 each (own worst case).",
+ "matrix": [
+  {
+   "name": "cp1-s3",
+   "args": [
+    "m149-cp1",
+    "--shard",
+    "3",
+    "--hard-stop",
+    "640480"
+   ]
+  },
+  {
+   "name": "cp1-s4",
+   "args": [
+    "m149-cp1",
+    "--shard",
+    "4",
+    "--hard-stop",
+    "640480"
+   ]
+  },
+  {
+   "name": "cp1-s5",
+   "args": [
+    "m149-cp1",
+    "--shard",
+    "5",
+    "--hard-stop",
+    "640480"
+   ]
+  }
+ ]
+}
