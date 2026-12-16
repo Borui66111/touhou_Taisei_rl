@@ -1,0 +1,12 @@
+{
+ "job_id": "m149-step0-20261216",
+ "entry": "research/rsi/m149_long_scale.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M149 step 0 (before the preregistration; lane A; nothing here is counted). identity: window 118..125 digest-checked, M143's own phase child (SHORT) on index 126 of the lineage whose committed phases ran on this runner's CPU vendor (Intel 48500, AMD 48700) == its committed phase, rollouts and all update statistics; hard stop 225,800. window: window 136..143 of 48600 digest-checked through the M149 wiring + one 2,048-decision plumbing smoke at index 144; hard stop 202,800. eval: pins, seed scan, REF recount from M145, REF identity, one pipeline + replay; limit 100,000.",
+ "matrix": [
+  {"name": "identity", "args": ["m149-checks", "--part", "identity", "--hard-stop", "225800"]},
+  {"name": "window", "args": ["m149-checks", "--part", "window", "--hard-stop", "202800"]},
+  {"name": "eval", "args": ["m149-eval-checks"]}
+ ]
+}
