@@ -1,0 +1,889 @@
+{
+ "any_timing_rescues": 32,
+ "decisions": 1120930,
+ "dropped": [],
+ "episodes": 60,
+ "item_gate": {
+  "mean_lost_per_episode": {
+   "s3l": 0.13853333333333334,
+   "s4l": 0.232,
+   "s5n": 1.0555999999999999,
+   "s6e": 0.3298666666666667
+  },
+  "pass": false,
+  "rows_at_or_above": 1
+ },
+ "lost_near_and_safe_share": {
+  "all": 0.3953125,
+  "n": 640,
+  "n_without_voltage": 70,
+  "without_voltage": 0.38571428571428573
+ },
+ "rescue_all": {
+  "A1": {
+   "applicable": 0,
+   "rescued": 0,
+   "share_of_all": 0.0
+  },
+  "D1": {
+   "applicable": 20,
+   "rescued": 14,
+   "share_of_all": 0.09859154929577464
+  },
+  "D10": {
+   "applicable": 20,
+   "rescued": 12,
+   "share_of_all": 0.08450704225352113
+  },
+  "D5": {
+   "applicable": 20,
+   "rescued": 12,
+   "share_of_all": 0.08450704225352113
+  },
+  "S30": {
+   "applicable": 122,
+   "rescued": 13,
+   "share_of_all": 0.09154929577464789
+  },
+  "S60": {
+   "applicable": 124,
+   "rescued": 19,
+   "share_of_all": 0.13380281690140844
+  }
+ },
+ "rescue_by_lineage": {
+  "48500": {
+   "A1": {
+    "applicable": 0,
+    "rescued": 0,
+    "share_of_all": 0.0
+   },
+   "D1": {
+    "applicable": 10,
+    "rescued": 6,
+    "share_of_all": 0.11764705882352941
+   },
+   "D10": {
+    "applicable": 10,
+    "rescued": 6,
+    "share_of_all": 0.11764705882352941
+   },
+   "D5": {
+    "applicable": 10,
+    "rescued": 6,
+    "share_of_all": 0.11764705882352941
+   },
+   "S30": {
+    "applicable": 41,
+    "rescued": 3,
+    "share_of_all": 0.058823529411764705
+   },
+   "S60": {
+    "applicable": 42,
+    "rescued": 5,
+    "share_of_all": 0.09803921568627451
+   }
+  },
+  "48600": {
+   "A1": {
+    "applicable": 0,
+    "rescued": 0,
+    "share_of_all": 0.0
+   },
+   "D1": {
+    "applicable": 7,
+    "rescued": 5,
+    "share_of_all": 0.1111111111111111
+   },
+   "D10": {
+    "applicable": 7,
+    "rescued": 5,
+    "share_of_all": 0.1111111111111111
+   },
+   "D5": {
+    "applicable": 7,
+    "rescued": 5,
+    "share_of_all": 0.1111111111111111
+   },
+   "S30": {
+    "applicable": 38,
+    "rescued": 6,
+    "share_of_all": 0.13333333333333333
+   },
+   "S60": {
+    "applicable": 38,
+    "rescued": 7,
+    "share_of_all": 0.15555555555555556
+   }
+  },
+  "48700": {
+   "A1": {
+    "applicable": 0,
+    "rescued": 0,
+    "share_of_all": 0.0
+   },
+   "D1": {
+    "applicable": 3,
+    "rescued": 3,
+    "share_of_all": 0.06521739130434782
+   },
+   "D10": {
+    "applicable": 3,
+    "rescued": 1,
+    "share_of_all": 0.021739130434782608
+   },
+   "D5": {
+    "applicable": 3,
+    "rescued": 1,
+    "share_of_all": 0.021739130434782608
+   },
+   "S30": {
+    "applicable": 43,
+    "rescued": 4,
+    "share_of_all": 0.08695652173913043
+   },
+   "S60": {
+    "applicable": 44,
+    "rescued": 7,
+    "share_of_all": 0.15217391304347827
+   }
+  }
+ },
+ "rows": {
+  "s3l": {
+   "clears": 13,
+   "empty_losses": 32,
+   "episodes": 15,
+   "items": {
+    "BOMB": {
+     "appeared": 0,
+     "collected": 0,
+     "lost": 0,
+     "lost_median_min_dist": null,
+     "lost_near_and_safe": 0,
+     "lost_worth_per_episode": 0.0,
+     "median_birth_decision": null,
+     "median_birth_y": null,
+     "source": {},
+     "still_there": 0,
+     "unit": "bomb",
+     "worth": 1.0
+    },
+    "BOMB_FRAGMENT": {
+     "appeared": 36,
+     "collected": 18,
+     "lost": 9,
+     "lost_median_min_dist": 84.1,
+     "lost_near_and_safe": 6,
+     "lost_worth_per_episode": 0.12000000000000001,
+     "median_birth_decision": 6452,
+     "median_birth_y": 280.0,
+     "source": {
+      "boss": 15,
+      "other": 18,
+      "player": 3
+     },
+     "still_there": 9,
+     "unit": "bomb",
+     "worth": 0.2
+    },
+    "LIFE": {
+     "appeared": 0,
+     "collected": 0,
+     "lost": 0,
+     "lost_median_min_dist": null,
+     "lost_near_and_safe": 0,
+     "lost_worth_per_episode": 0.0,
+     "median_birth_decision": null,
+     "median_birth_y": null,
+     "source": {},
+     "still_there": 0,
+     "unit": "life",
+     "worth": 1.0
+    },
+    "LIFE_FRAGMENT": {
+     "appeared": 0,
+     "collected": 0,
+     "lost": 0,
+     "lost_median_min_dist": null,
+     "lost_near_and_safe": 0,
+     "lost_worth_per_episode": 0.0,
+     "median_birth_decision": null,
+     "median_birth_y": null,
+     "source": {},
+     "still_there": 0,
+     "unit": "life",
+     "worth": 0.2
+    },
+    "VOLTAGE": {
+     "appeared": 509,
+     "collected": 370,
+     "lost": 139,
+     "lost_median_min_dist": 176.6,
+     "lost_near_and_safe": 22,
+     "lost_worth_per_episode": 0.018533333333333336,
+     "median_birth_decision": 7155,
+     "median_birth_y": 459.0,
+     "source": {
+      "boss": 3,
+      "enemy_alive": 8,
+      "other": 349,
+      "player": 149
+     },
+     "still_there": 0,
+     "unit": "bomb",
+     "worth": 0.002
+    }
+   },
+   "lost_stock_per_episode": [
+    0.012,
+    0,
+    0.2,
+    0.144,
+    0.4,
+    0.122,
+    0,
+    0,
+    0,
+    0.2,
+    0.4,
+    0.2,
+    0,
+    0.2,
+    0.2
+   ],
+   "power_200_no_surge_at_hit": 29,
+   "power_at_hit": [
+    415,
+    435,
+    455,
+    470,
+    480,
+    484,
+    485,
+    490,
+    490,
+    490,
+    490,
+    490,
+    495,
+    500,
+    520,
+    520,
+    530,
+    530,
+    530,
+    531,
+    535,
+    540,
+    540,
+    550,
+    550,
+    555,
+    555,
+    569,
+    570,
+    588,
+    595,
+    595
+   ],
+   "rescue": {
+    "A1": {
+     "applicable": 0,
+     "rescued": 0,
+     "share_of_all": 0.0
+    },
+    "D1": {
+     "applicable": 3,
+     "rescued": 1,
+     "share_of_all": 0.03125
+    },
+    "D10": {
+     "applicable": 3,
+     "rescued": 1,
+     "share_of_all": 0.03125
+    },
+    "D5": {
+     "applicable": 3,
+     "rescued": 1,
+     "share_of_all": 0.03125
+    },
+    "S30": {
+     "applicable": 29,
+     "rescued": 2,
+     "share_of_all": 0.0625
+    },
+    "S60": {
+     "applicable": 30,
+     "rescued": 2,
+     "share_of_all": 0.0625
+    }
+   },
+   "stock_gains": {
+    "bombs_without_life_loss": 0,
+    "lives": 0
+   },
+   "surge_active_at_hit": 3,
+   "surges": {
+    "ended_by_hit": 3,
+    "starts": 19
+   }
+  },
+  "s4l": {
+   "clears": 12,
+   "empty_losses": 32,
+   "episodes": 15,
+   "items": {
+    "BOMB": {
+     "appeared": 0,
+     "collected": 0,
+     "lost": 0,
+     "lost_median_min_dist": null,
+     "lost_near_and_safe": 0,
+     "lost_worth_per_episode": 0.0,
+     "median_birth_decision": null,
+     "median_birth_y": null,
+     "source": {},
+     "still_there": 0,
+     "unit": "bomb",
+     "worth": 1.0
+    },
+    "BOMB_FRAGMENT": {
+     "appeared": 29,
+     "collected": 11,
+     "lost": 14,
+     "lost_median_min_dist": 136.0,
+     "lost_near_and_safe": 4,
+     "lost_worth_per_episode": 0.18666666666666668,
+     "median_birth_decision": 6266,
+     "median_birth_y": 187.2,
+     "source": {
+      "boss": 29
+     },
+     "still_there": 4,
+     "unit": "bomb",
+     "worth": 0.2
+    },
+    "LIFE": {
+     "appeared": 1,
+     "collected": 1,
+     "lost": 0,
+     "lost_median_min_dist": null,
+     "lost_near_and_safe": 0,
+     "lost_worth_per_episode": 0.0,
+     "median_birth_decision": 6016,
+     "median_birth_y": 142.5,
+     "source": {
+      "other": 1
+     },
+     "still_there": 0,
+     "unit": "life",
+     "worth": 1.0
+    },
+    "LIFE_FRAGMENT": {
+     "appeared": 0,
+     "collected": 0,
+     "lost": 0,
+     "lost_median_min_dist": null,
+     "lost_near_and_safe": 0,
+     "lost_worth_per_episode": 0.0,
+     "median_birth_decision": null,
+     "median_birth_y": null,
+     "source": {},
+     "still_there": 0,
+     "unit": "life",
+     "worth": 0.2
+    },
+    "VOLTAGE": {
+     "appeared": 1562,
+     "collected": 1143,
+     "lost": 340,
+     "lost_median_min_dist": 110.2,
+     "lost_near_and_safe": 160,
+     "lost_worth_per_episode": 0.04533333333333334,
+     "median_birth_decision": 6961,
+     "median_birth_y": 438.2,
+     "source": {
+      "boss": 58,
+      "enemy_alive": 163,
+      "enemy_killed": 10,
+      "other": 1071,
+      "player": 260
+     },
+     "still_there": 79,
+     "unit": "bomb",
+     "worth": 0.002
+    }
+   },
+   "lost_stock_per_episode": [
+    0.2,
+    0.004,
+    0.16,
+    0.256,
+    0.658,
+    0.2,
+    0.2,
+    0.202,
+    0.4,
+    0,
+    0.2,
+    0.2,
+    0.2,
+    0.4,
+    0.2
+   ],
+   "power_200_no_surge_at_hit": 27,
+   "power_at_hit": [
+    379,
+    396,
+    455,
+    470,
+    470,
+    475,
+    475,
+    480,
+    485,
+    490,
+    490,
+    495,
+    495,
+    500,
+    505,
+    510,
+    526,
+    535,
+    545,
+    549,
+    556,
+    560,
+    563,
+    565,
+    570,
+    571,
+    580,
+    580,
+    585,
+    586,
+    590,
+    590
+   ],
+   "rescue": {
+    "A1": {
+     "applicable": 0,
+     "rescued": 0,
+     "share_of_all": 0.0
+    },
+    "D1": {
+     "applicable": 5,
+     "rescued": 5,
+     "share_of_all": 0.15625
+    },
+    "D10": {
+     "applicable": 5,
+     "rescued": 5,
+     "share_of_all": 0.15625
+    },
+    "D5": {
+     "applicable": 5,
+     "rescued": 5,
+     "share_of_all": 0.15625
+    },
+    "S30": {
+     "applicable": 27,
+     "rescued": 5,
+     "share_of_all": 0.15625
+    },
+    "S60": {
+     "applicable": 27,
+     "rescued": 5,
+     "share_of_all": 0.15625
+    }
+   },
+   "stock_gains": {
+    "bombs_without_life_loss": 1,
+    "lives": 7
+   },
+   "surge_active_at_hit": 5,
+   "surges": {
+    "ended_by_hit": 5,
+    "starts": 28
+   }
+  },
+  "s5n": {
+   "clears": 8,
+   "empty_losses": 37,
+   "episodes": 15,
+   "items": {
+    "BOMB": {
+     "appeared": 0,
+     "collected": 0,
+     "lost": 0,
+     "lost_median_min_dist": null,
+     "lost_near_and_safe": 0,
+     "lost_worth_per_episode": 0.0,
+     "median_birth_decision": null,
+     "median_birth_y": null,
+     "source": {},
+     "still_there": 0,
+     "unit": "bomb",
+     "worth": 1.0
+    },
+    "BOMB_FRAGMENT": {
+     "appeared": 19,
+     "collected": 5,
+     "lost": 14,
+     "lost_median_min_dist": 148.3,
+     "lost_near_and_safe": 3,
+     "lost_worth_per_episode": 0.18666666666666668,
+     "median_birth_decision": 10849,
+     "median_birth_y": 197.5,
+     "source": {
+      "boss": 19
+     },
+     "still_there": 0,
+     "unit": "bomb",
+     "worth": 0.2
+    },
+    "LIFE": {
+     "appeared": 15,
+     "collected": 2,
+     "lost": 13,
+     "lost_median_min_dist": 132.5,
+     "lost_near_and_safe": 3,
+     "lost_worth_per_episode": 0.8666666666666667,
+     "median_birth_decision": 3936,
+     "median_birth_y": 170.0,
+     "source": {
+      "other": 15
+     },
+     "still_there": 0,
+     "unit": "life",
+     "worth": 1.0
+    },
+    "LIFE_FRAGMENT": {
+     "appeared": 0,
+     "collected": 0,
+     "lost": 0,
+     "lost_median_min_dist": null,
+     "lost_near_and_safe": 0,
+     "lost_worth_per_episode": 0.0,
+     "median_birth_decision": null,
+     "median_birth_y": null,
+     "source": {},
+     "still_there": 0,
+     "unit": "life",
+     "worth": 0.2
+    },
+    "VOLTAGE": {
+     "appeared": 199,
+     "collected": 153,
+     "lost": 17,
+     "lost_median_min_dist": 141.8,
+     "lost_near_and_safe": 5,
+     "lost_worth_per_episode": 0.002266666666666667,
+     "median_birth_decision": 16645,
+     "median_birth_y": 440.5,
+     "source": {
+      "other": 152,
+      "player": 47
+     },
+     "still_there": 29,
+     "unit": "bomb",
+     "worth": 0.002
+    }
+   },
+   "lost_stock_per_episode": [
+    1.0,
+    1.0,
+    1.4,
+    1.2,
+    1.0,
+    1.2,
+    1.4,
+    1.2,
+    1.0,
+    0.2,
+    1.4,
+    1.2,
+    0.2,
+    1.2,
+    1.234
+   ],
+   "power_200_no_surge_at_hit": 33,
+   "power_at_hit": [
+    400,
+    415,
+    420,
+    420,
+    420,
+    430,
+    430,
+    430,
+    435,
+    435,
+    440,
+    445,
+    457,
+    465,
+    465,
+    465,
+    465,
+    467,
+    480,
+    490,
+    500,
+    500,
+    505,
+    510,
+    515,
+    515,
+    525,
+    535,
+    540,
+    549,
+    565,
+    570,
+    570,
+    572,
+    573,
+    588,
+    590
+   ],
+   "rescue": {
+    "A1": {
+     "applicable": 0,
+     "rescued": 0,
+     "share_of_all": 0.0
+    },
+    "D1": {
+     "applicable": 4,
+     "rescued": 3,
+     "share_of_all": 0.08108108108108109
+    },
+    "D10": {
+     "applicable": 4,
+     "rescued": 1,
+     "share_of_all": 0.02702702702702703
+    },
+    "D5": {
+     "applicable": 4,
+     "rescued": 1,
+     "share_of_all": 0.02702702702702703
+    },
+    "S30": {
+     "applicable": 33,
+     "rescued": 3,
+     "share_of_all": 0.08108108108108109
+    },
+    "S60": {
+     "applicable": 34,
+     "rescued": 7,
+     "share_of_all": 0.1891891891891892
+    }
+   },
+   "stock_gains": {
+    "bombs_without_life_loss": 0,
+    "lives": 2
+   },
+   "surge_active_at_hit": 4,
+   "surges": {
+    "ended_by_hit": 4,
+    "starts": 8
+   }
+  },
+  "s6e": {
+   "clears": 5,
+   "empty_losses": 41,
+   "episodes": 15,
+   "items": {
+    "BOMB": {
+     "appeared": 0,
+     "collected": 0,
+     "lost": 0,
+     "lost_median_min_dist": null,
+     "lost_near_and_safe": 0,
+     "lost_worth_per_episode": 0.0,
+     "median_birth_decision": null,
+     "median_birth_y": null,
+     "source": {},
+     "still_there": 0,
+     "unit": "bomb",
+     "worth": 1.0
+    },
+    "BOMB_FRAGMENT": {
+     "appeared": 46,
+     "collected": 26,
+     "lost": 19,
+     "lost_median_min_dist": 93.0,
+     "lost_near_and_safe": 10,
+     "lost_worth_per_episode": 0.25333333333333335,
+     "median_birth_decision": 13885,
+     "median_birth_y": 209.0,
+     "source": {
+      "boss": 46
+     },
+     "still_there": 1,
+     "unit": "bomb",
+     "worth": 0.2
+    },
+    "LIFE": {
+     "appeared": 2,
+     "collected": 1,
+     "lost": 1,
+     "lost_median_min_dist": 79.3,
+     "lost_near_and_safe": 1,
+     "lost_worth_per_episode": 0.06666666666666667,
+     "median_birth_decision": 904,
+     "median_birth_y": 376.0,
+     "source": {
+      "other": 2
+     },
+     "still_there": 0,
+     "unit": "life",
+     "worth": 1.0
+    },
+    "LIFE_FRAGMENT": {
+     "appeared": 0,
+     "collected": 0,
+     "lost": 0,
+     "lost_median_min_dist": null,
+     "lost_near_and_safe": 0,
+     "lost_worth_per_episode": 0.0,
+     "median_birth_decision": null,
+     "median_birth_y": null,
+     "source": {},
+     "still_there": 0,
+     "unit": "life",
+     "worth": 0.2
+    },
+    "VOLTAGE": {
+     "appeared": 1239,
+     "collected": 1165,
+     "lost": 74,
+     "lost_median_min_dist": 99.3,
+     "lost_near_and_safe": 39,
+     "lost_worth_per_episode": 0.009866666666666666,
+     "median_birth_decision": 20485,
+     "median_birth_y": 390.0,
+     "source": {
+      "boss": 169,
+      "other": 793,
+      "player": 277
+     },
+     "still_there": 0,
+     "unit": "bomb",
+     "worth": 0.002
+    }
+   },
+   "lost_stock_per_episode": [
+    0.2,
+    0.2,
+    0.6,
+    0.2,
+    0.2,
+    0.2,
+    0,
+    1.2,
+    0.206,
+    0.342,
+    0.6,
+    0.2,
+    0.2,
+    0.2,
+    0.4
+   ],
+   "power_200_no_surge_at_hit": 33,
+   "power_at_hit": [
+    332,
+    353,
+    400,
+    400,
+    415,
+    415,
+    425,
+    425,
+    428,
+    434,
+    435,
+    445,
+    445,
+    465,
+    473,
+    475,
+    480,
+    480,
+    480,
+    485,
+    490,
+    495,
+    495,
+    498,
+    515,
+    515,
+    517,
+    522,
+    525,
+    525,
+    530,
+    545,
+    545,
+    555,
+    565,
+    567,
+    571,
+    575,
+    575,
+    575,
+    585
+   ],
+   "rescue": {
+    "A1": {
+     "applicable": 0,
+     "rescued": 0,
+     "share_of_all": 0.0
+    },
+    "D1": {
+     "applicable": 8,
+     "rescued": 5,
+     "share_of_all": 0.12195121951219512
+    },
+    "D10": {
+     "applicable": 8,
+     "rescued": 5,
+     "share_of_all": 0.12195121951219512
+    },
+    "D5": {
+     "applicable": 8,
+     "rescued": 5,
+     "share_of_all": 0.12195121951219512
+    },
+    "S30": {
+     "applicable": 33,
+     "rescued": 3,
+     "share_of_all": 0.07317073170731707
+    },
+    "S60": {
+     "applicable": 33,
+     "rescued": 5,
+     "share_of_all": 0.12195121951219512
+    }
+   },
+   "stock_gains": {
+    "bombs_without_life_loss": 0,
+    "lives": 2
+   },
+   "surge_active_at_hit": 8,
+   "surges": {
+    "ended_by_hit": 9,
+    "starts": 35
+   }
+  }
+ },
+ "surge_gate": {
+  "best_timing": "S60",
+  "losses": 142,
+  "pass": false,
+  "share": 0.13380281690140844
+ },
+ "task": "M154"
+}

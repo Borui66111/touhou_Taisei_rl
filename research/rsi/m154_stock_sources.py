@@ -17,7 +17,7 @@ the five lowest CP2 seeds x 3 lineages = 60. One native process per episode, sin
       no surge at the press, stored power >= 200 : S60 / S30 = start one 60 / 30 frames before, discharge 5 before.
     Rescued = alive after decision h + 30. SURGE GATE: the best single fixed timing rescues >= 25 % of ALL empty-stock losses.
     The timings use knowledge of the hit, so the rates are upper estimates for a real rule.
-Modes: episode / probe (children), run, probes, summarize.
+Modes: episode / probe / fresh (children), run, probes, fidelity, summarize.
 """
 from __future__ import annotations
 
@@ -338,6 +338,44 @@ def cmd_probe(a):
     os._exit(0)
 
 
+def cmd_fresh(a):
+    """Fidelity of one fork: a fresh process WITHOUT the single-thread shim replays the episode from reset with the same presses and must end in the
+    fork's state (added after the 60 replays; a check of the forks, not a new measurement)."""
+    g, p, s, h = a.row, int(a.parent), int(a.seed), int(a.hit)
+    stage, diff, cap, _ = ROWS[g]
+    pre = prefix_of(g, p, s)
+    moves = [int(r[0]) for r in read_gz(f'{pre}.trace.jsonl.gz')]
+    bombs = set(int(x) for x in json.loads(pathlib.Path(f'{pre}.bomb.json').read_text())['bomb_steps'])
+    pr = plans(h)[a.timing][1]
+    with make_env(a, stage, diff, cap) as env:
+        env.reset(seed=s)
+        r = press_run(env, 0, pr, h + AFTER, moves, bombs)
+    want = next(x for x in read_gz(OUT_DIR / 'episodes' / f'{g}_{p}_{s}.json.gz')[0]['losses'] if x['decision'] == h)[a.timing]
+    same = json.loads(json.dumps(r['end'])) == want['end'] and r['alive'] == want['alive']
+    pathlib.Path(a.out).write_text(json.dumps({'row': g, 'lineage': p, 'seed': s, 'hit': h, 'timing': a.timing, 'rescued': r['alive'],
+                                               'equal': same, 'decisions': r['steps']}) + '\n')
+    sys.stdout.flush()
+    os._exit(0)
+
+
+def cmd_fidelity(a):
+    """Two rescued and one failed fork per row (the first ones in file order), each re-played from reset in a normal process."""
+    out = []
+    for g in ROWS:
+        pool = [(e['lineage'], e['seed'], h['decision'], t, h[t]['rescued']) for f in sorted((OUT_DIR / 'episodes').glob(f'{g}_*.json.gz'))
+                for e in read_gz(f) for h in e['losses'] for t in TIMINGS if h[t]]
+        for p, s, h, t, _ in [x for x in pool if x[4]][:2] + [x for x in pool if not x[4]][:1]:
+            f = pathlib.Path(a.work_dir) / f'fresh_{g}_{p}_{s}_{h}_{t}.json'
+            f.parent.mkdir(parents=True, exist_ok=True)
+            subprocess.run([sys.executable, __file__, 'fresh', '--library', a.library, '--resource-path', a.resource_path, '--row', g, '--parent', str(p),
+                            '--seed', str(s), '--hit', str(h), '--timing', t, '--out', str(f)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            out.append(json.loads(f.read_text()) if f.exists() else {'row': g, 'equal': False, 'failed': True, 'decisions': 0})
+    r = {'checked': len(out), 'equal': sum(x['equal'] for x in out), 'decisions': sum(x['decisions'] for x in out), 'forks': out}
+    (OUT_DIR / 'fidelity.json').write_text(json.dumps(r, indent=1) + '\n')
+    print(json.dumps({k: r[k] for k in ('checked', 'equal', 'decisions')}))
+    return 0 if r['equal'] == r['checked'] else 1
+
+
 # ------------------------------------------------------------------ runner / summary
 def child_env(a):
     e = dict(os.environ, TAISEI_LOG_ASYNC='0', OMP_NUM_THREADS='1')
@@ -422,16 +460,21 @@ def summarize():
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest='mode', required=True)
-    for name in ('episode', 'probe', 'run', 'probes'):
+    for name in ('episode', 'probe', 'fresh', 'run', 'probes', 'fidelity'):
         s = sub.add_parser(name)
         s.add_argument('--library', required=True)
         s.add_argument('--resource-path', required=True)
-        if name in ('episode', 'probe'):
+        if name in ('episode', 'probe', 'fresh'):
             s.add_argument('--row', choices=list(ROWS), required=True)
             s.add_argument('--out', required=True)
-        if name == 'episode':
+        if name in ('episode', 'fresh'):
             s.add_argument('--parent', required=True)
             s.add_argument('--seed', required=True)
+        if name == 'fresh':
+            s.add_argument('--hit', required=True)
+            s.add_argument('--timing', choices=TIMINGS, required=True)
+        if name == 'fidelity':
+            s.add_argument('--work-dir', required=True)
         if name in ('probe', 'probes'):
             s.add_argument('--steps', type=int, default=4000)
             s.add_argument('--hold', type=int, default=120)
@@ -446,6 +489,8 @@ def main(argv=None):
         return cmd_episode(a)
     if a.mode == 'probe':
         return cmd_probe(a)
+    if a.mode in ('fresh', 'fidelity'):
+        return {'fresh': cmd_fresh, 'fidelity': cmd_fidelity}[a.mode](a)
     if a.mode == 'run':
         return cmd_run(a)
     if a.mode == 'probes':
