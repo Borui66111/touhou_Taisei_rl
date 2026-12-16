@@ -104,3 +104,20 @@ be relaunched unchanged, disclosed. A crashed episode follows T-20261128-470 (on
 ## Preregistration
 
 Ledger event **M157 preregistration** (ID in `research/rsi/trajectory/events.jsonl`), pushed before any counted phase or episode and before any M153 CP1 episode existed.
+
+## ZERO (report only; read after M153 CP1, before any ARM episode exists)
+
+SCALE-179's weights with swept inputs, no training (run 49826962702, 3 shards; 120 episodes rc 0; 1,320,685 decisions) v CTRL = SCALE-179 with the old inputs (M153 CP1).
+
+| Row (24 pairs) | CTRL → ZERO, genuine clears | Value ratio |
+|---|---|---|
+| S1H | 18 → 21 | 1.102 |
+| S2H | 4 → 7 | 1.201 |
+| S3E | 12 → 11 | 0.961 |
+| S3N | 8 → 10 | 1.124 |
+| S3H | 0 → 1 | 1.187 |
+| **All (120)** | 42 → 50: D +8 | R 1.1151 |
+
+- **ZERO does not meet the ARM bars by itself** (D +12 and R 1.08 are both needed; D is +8). Seed-paired 26 v 18. All clears genuine; `recompute` equal; a separate raw recount agrees.
+- **Killers on the matched subset** (30 episodes each: the first two seeds per row and lineage; CTRL's from digest-equal replays), hits CTRL / ZERO: swept only **17 / 2**, end point 48 / 56, laser 4 / 9,
+  body 6 / 5. So the policy does use the new warning without training, but most hits are end-point hits that it could already see. 30 episodes; a description, not a test.
