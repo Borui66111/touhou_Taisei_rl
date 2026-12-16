@@ -139,6 +139,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m153_stack_eval.py'}                      # m1
 ALLOWED_MODES |= {'m153-stack'}
 ALLOWED_ENTRIES |= {'research/rsi/m157_swept_inputs.py', 'research/rsi/m157_swept_eval.py'}      # m157: M157 swept contact test in the policy's 18 time-to-impact inputs (SWT v SCALE-179; ZERO), learned-only CP1 / CP2 (lane B)
 ALLOWED_MODES |= {'m157-checks', 'm157-train', 'm157-cp1', 'm157-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m159_cap_check.py'}                       # m159 step 0 (a): committed Stage 6 episodes continued to 40k frames (lane B)
+ALLOWED_MODES |= {'m159-cap'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
