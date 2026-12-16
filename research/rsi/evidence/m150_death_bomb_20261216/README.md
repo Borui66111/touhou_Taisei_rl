@@ -110,3 +110,49 @@ Report only: seed-cluster bootstrap 95 % interval of D +56 to +79. The REF seeds
 
 **CP2 launch check:** used 3,109,782; stop = min(own worst case, equal share 925,559) per shard; worst total 19,935,049 ≤ 20M. M148 is final (T-20261128-489, the comb fork
 stays on), so its COMB episodes may now serve as REF for S2L / S2H / S4L.
+
+## CP2 = final — H150 SUPPORTED
+
+Runs **49735582845 / 49735602684 / 49735621131 / 49735642404 / 49735661800 / 49735682324** (18 shards, 78–141 min; Intel and AMD); 695 of 696 episodes rc 0, nothing cut, plus one
+crash re-run (below); **11,642,148 decisions**. `collect` → `cp2.json`; `recompute` reproduced; a separate raw recount (no driver import, without the re-run episode) gives the same numbers on
+the other 551 pairs. All 677 reported clears genuine (DB 449, REF 228), stage and difficulty right at every state. The lowest-seed DB clear of each of the ten rows replays digest-equal (10/10,
+172,864 decisions). Measurement **T-20261128-497**, result **T-20261128-498**.
+
+**D = +221 of 552 (bar +60; 449 vs 228), R = 1.3288 (bar 1.08).**
+
+| Row (pairs) | REF clears (48500 / 48600 / 48700) | DB clears | D | Mean value REF → DB (ratio) | Seed-paired DB-only / REF-only | Real life losses REF → DB | …with a Bomb in stock | Row claim (CP1 + CP2) |
+|---|---|---|---|---|---|---|---|---|
+| S2H (72) | 42 (16 / 13 / 13) | **72** (24 / 24 / 24) | +30 | 15,424 → 20,000 (1.297) | 30 / 0 | 149 → 57 | 140 → 0 | +30 of 72, 1.297: **DB holds** |
+| S2L (72) | 29 (14 / 7 / 8) | **70** (22 / 24 / 24) | +41 | 12,781 → 19,771 (1.547) | 41 / 0 | 176 → 101 | 148 → 0 | +41 of 72, 1.547: **DB holds** |
+| S3H (48) | 26 (9 / 10 / 7) | **44** (15 / 16 / 13) | +18 | 15,389 → 19,327 (1.256) | 18 / 0 | 109 → 83 | 61 → 1 | +35 of 96, 1.276: **DB holds** |
+| S3L (48) | 13 (5 / 4 / 4) | **33** (7 / 14 / 12) | +20 | 11,843 → 17,922 (1.513) | 22 / 2 | 130 → 110 | 73 → 0 | +35 of 96, 1.404: **DB holds** |
+| S4H (48) | 18 (8 / 6 / 4) | **46** (15 / 15 / 16) | +28 | 15,010 → 19,809 (1.320) | 28 / 0 | 122 → 72 | 89 → 0 | +54 of 96, 1.306: **DB holds** |
+| S4L (72) | 27 (10 / 10 / 7) | **54** (17 / 19 / 18) | +27 | 14,230 → 18,588 (1.306) | 30 / 3 | 192 → 157 | 106 → 0 | +27 of 72, 1.306: **DB holds** |
+| S4N (48) | 40 (15 / 10 / 15) | **48** (16 / 16 / 16) | +8 | 18,795 → 20,000 (1.064) | 8 / 0 | 64 → 32 | 50 → 0 | +17 of 96, 1.066: **DB holds** |
+| S5E (48, 30k, new seeds) | 24 (4 / 12 / 8) | **42** (12 / 15 / 15) | +18 | 22,180 → 28,292 (1.276) | 20 / 2 | 124 → 92 | 59 → 0 | +18 of 48, 1.276: **DB holds** |
+| S5N (48, 30k, new seeds) | 7 (3 / 1 / 3) | **28** (9 / 9 / 10) | +21 | 14,808 → 23,797 (1.607) | 21 / 0 | 145 → 120 | 73 → 0 | +21 of 48, 1.607: **DB holds** |
+| S6E (48, 30k, new seeds) | 2 (1 / 1 / 0) | **12** (1 / 8 / 3) | +10 | 24,079 → 26,541 (1.102) | 10 / 0 | 140 → 130 | 49 → 0 | +10 of 48, 1.102: **DB holds** |
+
+**S6E first capability: SUPPORTED, 12/48 genuine (bar 3).** Eight of the twelve are lineage 48600's; 48500 clears one.
+
+**Reading.**
+- **The gain is large, on every row, and in both kinds of seeds.** On the three rows with fully new seeds alone it is +49 of 144 (82 vs 33). Pooled seed-paired 228 / 7.
+- **Mechanism as intended.** 883 death-bombs requested, **883 accepted, none refused**, each confirmed natively with the expected stock cost and an unchanged deaths counter. With the accidental
+  ones, 916 of 1,870 hits are saved. Real life losses 1,351 → 954; those with a Bomb in stock 848 → **1**. That one is on S3H, in a phase where the skill mask forbids Bombs for the whole window.
+- **Nothing looks like abuse.** No hit within 150 frames after a saved one; median 1,688–4,062 frames to the next hit; at most 5 DB Bombs in one episode.
+- **What still limits the weak rows is an empty stock.** Every other remaining life loss (953 of 954) comes with no Bomb left. S3L (33/48), S5N (28/48), S4L (54/72) and S6E (12/48) have room left.
+- The supervisor's model for "all rescues work" predicted ≈ +196; the result is slightly above it.
+
+**Pairing: 2 mismatches of 552 (0.4 %, limit 5 %), cause found.** S4H 48700 / 169324 and S5N 48600 / 185100 differ from REF before the first request, at decisions 2,135 and 9,428. In both the policy picks
+another movement (4 instead of 6) at a single decision, and in both DB ran on Intel and REF on AMD. Over CP1 and CP2 it happens in 2 of 366 cross-vendor pairs and in 0 of 377 same-vendor pairs. So
+deterministic **evaluation is not fully vendor-independent** either, despite the pinned math env. Without the two pairs D is +220 of 550.
+
+**Crash (preregistered rule T-20261128-470).** S4H 48600 / 169318 (DB) died in shard 0 after 9.3 s, rc −4, at Taisei's `resource/resource.c:931` assertion `!thread_current_is_main()` while the stage was
+loading, before any decision was recorded. Re-run once, unchanged, locally, before any CP2 outcome was read: 15,280 decisions, cleared with 3 deaths. `crash_rerun/`. Counted as not cleared instead, D would be
++220.
+
+**Limits.** H150 was formed on committed episodes that include the REF seeds of the seven 20k rows' models (only S5E / S5N / S6E seeds are fully new). The rule reacts in one frame, faster than a human. Three lineages share seeds; one
+model family; 20k / 30k frame caps. The comparison says nothing about a death-bomb rule in other stacks. The new code has not been audited.
+
+**Decisions, final:** step 0 70,034 + CP1 3,039,748 + CP2 11,642,148 (the crash charged at its worst case) + re-run 15,280 + replays 172,864 = **14,940,074** (≤ 17M; hard 20M). 1 of ≤ 2 runs.
+Report only: seed-cluster bootstrap 95 % interval of D +199 to +244.
