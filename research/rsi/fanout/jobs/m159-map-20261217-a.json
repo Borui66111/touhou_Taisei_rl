@@ -1,0 +1,39 @@
+{
+ "job_id": "m159-map-20261217",
+ "entry": "research/rsi/m159_stage6_life.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M159 map (lane B; preregistered): the standard stack alone on Stage 6 at 40k, 144 episodes in 6 shards; spec a = shards 0,1,2",
+ "matrix": [
+  {
+   "name": "map-s0",
+   "args": [
+    "m159-map",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "960360"
+   ]
+  },
+  {
+   "name": "map-s1",
+   "args": [
+    "m159-map",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "960360"
+   ]
+  },
+  {
+   "name": "map-s2",
+   "args": [
+    "m159-map",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "960360"
+   ]
+  }
+ ]
+}
