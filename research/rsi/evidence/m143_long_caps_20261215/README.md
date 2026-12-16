@@ -188,3 +188,50 @@ The preregistration leaves a borderline CP1 to the supervisor. Supervisor ruling
 lane A §1): **CP2 is opened with every criterion, seed and arm unchanged**; chosen arm SHORT. Reason given: clears and the S3H guard pass,
 only R misses the self-continue bar (by 0.008), the training is paid for, and CP2 gives H143 its preregistered verdict. No dev episode of
 M143 had been played.
+
+## CP2 (dev) = final — improvement claim **SUPPORTED** (review_required); cap claim INDETERMINATE (final, unchanged)
+
+Fan-out runs 49631400434 (SHORT) and 49631426369 (REF S6E), 240/240 episodes, rc 0, nothing cut, 48–262 min per job; 4,236,612 decisions +
+80,667 replay decisions. REF on S4H / S5E / S3H = the committed M139 CP2 episodes. All 79 SHORT clears and the REF clears are genuine; stage and
+difficulty right at every step; the lowest-seed clear of every row replays digest-equal (S4H 42152 / 48500, S5E 42152 / 48500, S6E
+42160 / 48700, S3H 42152 / 48600). `recompute` reproduces `cp2.json`; a separate raw recount (no driver import) gives the same clears, means, C and R.
+
+| Row (dev, 48) | REF (LATEH-125) clears (48500 / 48600 / 48700) | SHORT-143 clears | Mean value REF → SHORT (ratio) | Seed-paired SHORT-only / REF-only (sign p) |
+|---|---|---|---|---|
+| S4H | 13 (4 / 4 / 5) | **28** (10 / 11 / 7) | 14,314.6 → 16,943.5 (1.184) | 23 / 8 (0.011) |
+| S5E | 26 (8 / 8 / 10) | 25 (9 / 8 / 8) | 22,703.8 → 22,087.2 (0.973) | 13 / 14 (1.0) |
+| S6E | 1 (1 / 0 / 0) | 2 (0 / 0 / 2) | 20,670.4 → 23,677.9 (1.146) | 2 / 1 |
+| **C and R (criterion, 144)** | 40 | **55** (bar 46) | **R = 1.1007** (bar 1.05) | 38 / 23 (0.072) |
+| S3H (guard) | 26 (9 / 9 / 8) | 24 (9 / 10 / 5) (bar ≥ 22) | 15,421.5 → 15,032.6 (0.975) | 11 / 13 (0.84) |
+
+**Verdict by the preregistered rule: SUPPORTED** (C +15, R 1.1007, guard, genuine clears and replays all hold). **S6E first capability: NOT
+SUPPORTED** (2/48, bar 3).
+
+**What this does and does not say:**
+- **It supports "the chosen arm beats LATEH-125", and the chosen arm is SHORT,** i.e. 18 more phases with the OLD 10k caps. H143 as worded
+  (longer training episodes help more) is **not** supported: the cap claim is INDETERMINATE by the mechanism gate, and LONG was below SHORT on every CP1 row.
+- **All of the extra clears come from S4H** (+15 of +15). S5E does not move, at CP1 either. S6E survives longer (value 1.15) but hardly clears.
+- **The S4H jump is probably inflated by these seeds.** On M145's fresh seeds the same two models give 39 vs 37 of 96 (value 0.995, pairs 26 / 24).
+  LATEH-125 clears 27 % of S4H on dev but 39 % on the fresh seeds, so REF looks unlucky on dev; SHORT clears 58 % and 41 %. Over all three seed sets (post hoc,
+  CP1 val 19 vs 12 of 36 included) S4H is 86 vs 62 of 180. The 16 dev seeds have been reused on about 15 rows.
+- **S3H points the other way:** up at CP1 (15 vs 5 of 24) and on the fresh seeds (51 vs 44 of 96), slightly down on dev (24 vs 26 of 48).
+- Post hoc, not preregistered: seed-cluster bootstrap (16 dev seeds, shared across rows) R 1.04–1.18, C gain +1 to +32.
+
+Together with M145 (D +26 of 384, R 1.048): plain extra training gives a modest average gain over LATEH-125, whose row-by-row location changes with the seeds. No single-row
+claim from this table should be used without a fresh-seed check.
+
+Report, REF → SHORT (dev):
+
+| Row | Deaths | Life losses per 10k decisions before / from frame 10,000 | Confirmed Bombs rule / learned / both | Stock empty at the life loss | Shield override rate |
+|---|---|---|---|---|---|
+| S4H | 128 → 102 | 1.40 / 3.56 → 1.16 / 2.11 | 63 / 146 / 1 → 77 / 121 / 3 | 45/131 → 36/107 | 4.4 → 4.6 % |
+| S5E | 117 → 122 | 1.03 / 2.78 → 1.46 / 2.36 | 154 / 61 / 25 → 152 / 74 / 27 | 61/129 → 60/132 | 6.2 → 5.8 % |
+| S6E | 142 → 136 | 1.19 / 1.65 → 0.68 / 1.60 | 221 / 36 / 2 → 269 / 35 / 0 | 82/143 → 85/139 | 8.8 → 9.2 % |
+| S3H | 106 → 108 | 2.04 / 0.90 → 2.03 / 1.10 | 52 / 178 / 7 → 54 / 146 / 11 | 50/108 → 42/112 | 5.2 → 5.0 % |
+
+Per lineage over the criterion rows (clears REF → SHORT, R): 48500 13 → 19, 1.137; 48600 12 → 19, 1.073; 48700 15 → 17, 1.096.
+
+**Limits.** CP2 was opened by the supervisor after a borderline CP1 (Amendment A2); SHORT was picked as the better of two arms at CP1; REF's dev outcomes on
+S4H / S5E / S3H were known; three lineages; runner CPUs differ. The training driver has not been audited yet.
+
+**Used:** M143 total **15,454,282** decisions of 16M (step 0 617,551 + training 3,913,728 + CP1 6,605,724 + CP2 4,236,612 + replays 80,667), 3 of ≤ 3 runs.
