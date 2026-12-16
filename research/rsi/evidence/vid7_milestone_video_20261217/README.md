@@ -17,7 +17,7 @@ The first seed was a clear, so no other was played. One episode says nothing abo
 
 | Item | Result |
 |---|---|
-| Pipeline identity | There is no committed runner episode of this dev seed. Instead: the same wrapper reproduces the committed M156 episode S5H 48600 / 186015 on all 20 compared fields + the comb, death-bomb and LIFE5 records (Intel runner, Intel here); the dev episode's open-loop replay in a fresh process is digest-equal (17,023 steps, 3 lost lives, 9 Bombs, won); **genuine clear** |
+| Pipeline identity | There is no committed runner episode of this dev seed. Instead: the same wrapper reproduces the committed M156 episode S5H 48600 / 186015 on all 20 compared fields (incl. the comb record) + the death-bomb and LIFE5 records (Intel runner, Intel here); the dev episode's open-loop replay in a fresh process is digest-equal (17,023 steps, 3 lost lives, 9 Bombs, won); **genuine clear** |
 | Episode | 6 hits. Saved by a Bomb: frames 285, 6,120, 16,407. Lives lost: 3,579, 8,323, 15,561. Bombs at 286, 1,387, 5,520, 5,820, 6,121, 9,357, 12,194, 12,552, 16,408. **The extra life appears at decision 3,936 and is collected at 4,248; the rule changed 312 actions.** Three lost lives would have been game over without it |
 | verify-replay | rc 0, no desync (`.tsr` sha256 `1ca2500b…0751`, 36,317 bytes) |
 | tamper | event 1009 (frame 1,074, 0 → 1) desyncs at frame 1,200, rc 1 |
