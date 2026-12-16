@@ -140,3 +140,17 @@ Report only:
   Chance would as well.
 
 CP2 stays closed (the supervisor's brief 2026-12-16-e keeps it closed after any CP1 verdict). Both arms here play the old stack without M150's death-bomb rule.
+
+## Training segment 2 (180–215) — integrity PASS; the task is closed (stopped by the supervisor at CP1)
+
+Fan-out run **49736132182** (three jobs, rc 0; 262.4 / 257.5 / 192.7 min on AMD EPYC 7763 64-Core / INTEL(R) XEON(R) PLATINUM 8573C / Intel(R) Xeon(R) 6973P-C); **3,311,616 decisions**.
+`train-report --segment 2` → `train/seg2.json`: on all 108 phases the manifests, window, parent, rows, stage, difficulty, cap, lengths, rollout seeds and model sha are
+right, and labels = confirmed Bombs (146 / 134 / 135). 3 of them (2 / 1 / 0) are death-bombs on a not-alive state that the game accepted, which the preregistered label condition
+allows; M111's older report check flags them, as in segment 1.
+
+Index-215 models: 48500 273cddd2…, 48600 097a4fc9…, 48700 4fa0b415…. **They are not evaluated** (supervisor, Cycle 111: "flat signal", governance G6 rule 3).
+
+## Result — INDETERMINATE, stopped at CP1
+
+The only checkpoint read, CP1, is flat: 122 v 122 clears of 288, D 0, R 1.0021, seed-paired 74 v 74. By the preregistered rules that is neither a PASS (D ≥ +8 and
+R ≥ 1.02) nor FALSIFIED. CP2 was never opened, so nothing here says how the index-215 models play. Total 10,814,513 of 25M decisions, 3 worker sessions.
