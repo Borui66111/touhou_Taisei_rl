@@ -151,6 +151,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m159_stage6_life.py'}                     # m1
 ALLOWED_MODES |= {'m159-map', 'm159-cp1'}
 ALLOWED_ENTRIES |= {'research/rsi/m162_aim_stage6.py'}                     # m162: AIM over the whole of Stage 6 against M159's map, one test (lane B)
 ALLOWED_MODES |= {'m162-cp1'}
+ALLOWED_ENTRIES |= {'research/rsi/m164_plan_shield.py'}                    # m164: one-turn plans in the shield's fallback on top of SWEPT+BODY, CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m164-cp1', 'm164-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
