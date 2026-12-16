@@ -1,0 +1,39 @@
+{
+ "job_id": "m153-stack-20261216",
+ "entry": "research/rsi/m153_stack_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M153 CP2 secondary (lane B; prereg T-20261128-504, CP1 PASS T-20261128-516): DBT-179 in the DB stack, 144 episodes in 6 shards; spec a = shards 0,1,2",
+ "matrix": [
+  {
+   "name": "stack-s0",
+   "args": [
+    "m153-stack",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "550360"
+   ]
+  },
+  {
+   "name": "stack-s1",
+   "args": [
+    "m153-stack",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "560360"
+   ]
+  },
+  {
+   "name": "stack-s2",
+   "args": [
+    "m153-stack",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "570360"
+   ]
+  }
+ ]
+}
