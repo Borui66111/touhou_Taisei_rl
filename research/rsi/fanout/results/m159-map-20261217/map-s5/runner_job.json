@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m159-map",
+  "--shard",
+  "5",
+  "--hard-stop",
+  "960360"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6975P-C"
+ },
+ "job_id": "m159-map-20261217",
+ "name": "map-s5",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "49879187354",
+  "GITHUB_SHA": "dd1091cfa5ef77370f72d519003ce0a40d77fc65",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "0bc5317ee83b30fcce87d216666c91506420fffc3d0cd9ff65dcf59c5744ed75",
+ "wall_s": 6535.6
+}
