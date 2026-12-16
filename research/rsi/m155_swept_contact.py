@@ -658,7 +658,7 @@ def ref_recount():
 
 
 def contact_decisions(out_dir=None):
-    return sum(json.loads(f.read_text())['decisions'] for f in sorted((pathlib.Path(out_dir or OUT_DIR) / 'checks' / 'contact').glob('*/*.json')))
+    return sum(json.loads(f.read_text())['decisions'] for f in sorted((pathlib.Path(out_dir or OUT_DIR) / 'checks').glob('contact*/*/*.json')))   # both attempts
 
 
 def cmd_step0(a):

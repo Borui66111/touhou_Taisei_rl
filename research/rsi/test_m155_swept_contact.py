@@ -226,12 +226,15 @@ class ContactCheck(unittest.TestCase):
         self.assertEqual(cc.killer(c[:1], [], [1]), 'projectile_swept_only')
         self.assertEqual([cc.killer(c, [1], []), cc.killer([], [], [1]), cc.killer([], [], [])], ['body', 'laser', 'unknown'])
 
-    def test_survivor_uses_the_tested_position(self):
-        before = snap(100, 100, [proj(1, 100, 90, 0, 20)])                                  # alone this would be a SWEPT contact
-        after = snap(100, 100, [proj(1, 300, 300, 0, 20, prev=(150.0, 90.0))])              # still there: the game tested it at (150, 90)
+    def test_a_script_that_moves_a_bullet_after_the_test(self):
+        """Stage 6 scripts wrap a bullet around and overwrite prevpos after the test: the tested position is position + velocity before the step."""
+        before = snap(100, 100, [proj(1, 5, 100, -6, 0)])
+        after = snap(100, 100, [proj(1, 479, 100, -6, 0, prev=(479.0, 100.0))])             # read literally, it swept across the whole field
         c, n, err = cc.projectile_contacts(before, after)
         self.assertEqual((c, n), ([], 1))
-        self.assertAlmostEqual(err, math.hypot(50, 20))
+        self.assertAlmostEqual(err, 480.0)
+        c, _, _ = cc.projectile_contacts(snap(100, 100, [proj(1, 100, 90, 0, 20)]), snap(100, 100, [proj(1, 300, 300, 0, 20, prev=(300.0, 300.0))]))
+        self.assertEqual([x['kind'] for x in c], ['SWEPT'])
 
     def test_capsule(self):
         self.assertAlmostEqual(cc.capsule_dist((5, 3), (0, 0), (10, 0), 2, 2), 1.0)

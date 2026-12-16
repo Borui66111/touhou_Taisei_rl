@@ -7,10 +7,12 @@ step is compared with the engine's own contact rules.
 
 (a) GROUND TRUTH PER STEP (Taisei 5668c41b; frame order in src/stage.c stage_comain: input -> boss -> enemies -> projectiles -> lasers -> other tasks)
   player      p1 = exported position after the step, p0 = p1 - exported velocity (src/player.c player_move: velocity = displacement of this frame).
-  projectile  every PROJ_ENEMY of the snapshot before without PFLAG_NOCOLLISION. Its position when it was tested = previous_position of the snapshot
-              after (src/projectile.c: prevpos = pos right after the test); for a projectile that is gone = position + velocity (move_update adds the
-              exported velocity; PFLAG_NOMOVE: unchanged). Segment (p0 - previous_position before) -> (p1 - tested position). Ellipse angle: the
-              exported one after the step; if gone, the direction of its displacement (PFLAG_MANUALANGLE: the exported angle before).
+  projectile  every PROJ_ENEMY of the snapshot before without PFLAG_NOCOLLISION. Its position when it was tested = position + velocity of the snapshot
+              before (move_update adds the exported velocity; PFLAG_NOMOVE: unchanged). Segment (p0 - previous_position before) -> (p1 - tested position).
+              Ellipse angle: the exported one after the step; if gone, the direction of its displacement (PFLAG_MANUALANGLE: the exported angle before).
+              CORRECTED ONCE (attempt 1 failed on S6E): attempt 1 took the tested position of a surviving projectile from previous_position after the
+              step (src/projectile.c sets prevpos = pos right after the test). Stage scripts that run later in the same frame may overwrite both
+              (stages/stage6/spells/toe.c:192 wrap_around + "don't lerp"; ricci.c:222, 252), so that field is not where the game tested.
               END = tested position inside the ellipse (what the old forks test); SWEPT = the segment touches it (what the game tests).
   body        enemy: |position + velocity - p1| < hurt_radius if harmful; boss: < 16 while a non-Move attack is active.
   laser       src/lasers/laser.c laser_collision on the segments exported after the step (the collision geometry of this frame), active before the step.
@@ -86,7 +88,7 @@ def segments_cross(a0, a1, b0, b1):
 
 
 def projectile_contacts(before, after):
-    """[{id, kind END / SWEPT, gone, metric_before, metric_after, ...}] of one step + (n tested, largest |tested position - extrapolation|)."""
+    """[{id, kind END / SWEPT, gone, metric_before, metric_after, ...}] of one step + (n tested, largest displacement by a script after the test)."""
     sb, ab = before
     sa, aa = after
     p1 = np.array([sa.player.position.x, sa.player.position.y])
@@ -100,14 +102,14 @@ def projectile_contacts(before, after):
         ex, ey = (z.position.x, z.position.y) if still else (z.position.x + z.velocity.x, z.position.y + z.velocity.y)
         q = post.get(int(z.spawn_id))
         if q is not None:
-            x, y, ang = q.previous_position.x, q.previous_position.y, q.angle
-            err = max(err, math.hypot(x - ex, y - ey))
+            ang = q.angle
+            err = max(err, math.hypot(q.previous_position.x - ex, q.previous_position.y - ey))     # > 0: a script moved it after the test
         else:
-            x, y, ang = ex, ey, z.angle
+            ang = z.angle
             dx, dy = ex - z.previous_position.x, ey - z.previous_position.y
             if not int(z.flags) & MANUALANGLE and (dx or dy):
                 ang = math.atan2(dy, dx)
-        rows.append((int(z.spawn_id), z.previous_position.x, z.previous_position.y, x, y, ang, z.collision_size.x, z.collision_size.y, q is None,
+        rows.append((int(z.spawn_id), z.previous_position.x, z.previous_position.y, ex, ey, ang, z.collision_size.x, z.collision_size.y, q is None,
                      int(z.flags), int(z.age_frames)))
     if not rows:
         return [], 0, err
@@ -204,7 +206,7 @@ def cmd_diag(a):
     hist, bodies, ring, hits, false = f2.ProjectileHistory(), fs.BodyHistory(), [], [], []
     n = {k: 0 for k in ('steps', 'alive', 'vulnerable', 'alarm_old', 'alarm_swept', 'alarm_body', 'new_swept', 'new_body', 'policy_tti_mismatch',
                         'swept_false', 'end_false', 'body_false', 'laser_false', 'nocollision_rows', 'enemy_rows', 'fast_rows')}
-    err_max, prev = 0.0, []
+    err_max = 0.0
     with TaiseiEnv(cfg) as env:
         obs, info = env.reset(seed=int(ep['seed']))
         for i, row in enumerate(trace):
