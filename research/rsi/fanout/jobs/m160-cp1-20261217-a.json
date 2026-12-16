@@ -1,0 +1,39 @@
+{
+ "job_id": "m160-cp1-20261217",
+ "entry": "research/rsi/m160_moving_lasers.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M160 (lane A; prereg T-20261128-521): moving lasers on top of SWEPT+BODY, ARM only, 6 shards of 24 episodes; shards 0,1,2, stops 640360, 640360, 640360",
+ "matrix": [
+  {
+   "name": "cp1-s0",
+   "args": [
+    "m160-cp1",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "640360"
+   ]
+  },
+  {
+   "name": "cp1-s1",
+   "args": [
+    "m160-cp1",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "640360"
+   ]
+  },
+  {
+   "name": "cp1-s2",
+   "args": [
+    "m160-cp1",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "640360"
+   ]
+  }
+ ]
+}
