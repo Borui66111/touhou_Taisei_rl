@@ -160,3 +160,32 @@ Alarms (a hit predicted within 30 frames for the policy's own action) per 1,000 
 ## Preregistration
 
 **T-20261128-509**, pushed before any counted episode. Specs m155-cp1-20261216-a … -d (3 shards each), one job_id, stop per shard = its own worst case.
+
+## CP1 — PASS, unambiguous, for SWEPT+BODY (`body`)
+
+Runs 49814470705 / 49814485569 / 49814494014 / 49814509010 (12 shards; 384/384 episodes rc 0; 7,394,107 decisions; 106–207 min per shard). Genuine clears of 48; REF = the committed M150 DB episodes.
+
+| Row | REF | SWEPT (ratio) | **SWEPT+BODY (ratio)** | SWEPT+BODY per lineage 48500 / 48600 / 48700 (REF) | SWEPT+BODY-only / REF-only |
+|---|---|---|---|---|---|
+| S3L | 34 | 48 (1.139) | **47 (1.129)** | 15 / 16 / 16 (14 / 13 / 7) | 14 / 1 |
+| S4L | 37 | 48 (1.068) | **48 (1.068)** | 16 / 16 / 16 (13 / 13 / 11) | 11 / 0 |
+| S5N | 28 | 31 (1.048) | **36 (1.109)** | 9 / 12 / 15 (9 / 9 / 10) | 13 / 5 |
+| S6E | 12 | 11 (1.028) | **16 (1.064)** | 1 / 12 / 3 (1 / 8 / 3) | 10 / 6 |
+| **All (192)** | 111 | 138: D +27, R 1.0706 | **147: D +36 (bar +16), R 1.0925 (bar 1.04)** | 41 / 56 / 50 (37 / 43 / 31) | 48 / 12 |
+
+- All clears genuine; 0 pairing mismatches of 384; every accepted death-bomb confirmed; `recompute` and a separate raw recount reproduce the table. Seed bootstrap of D (report only): +22 to +50.
+- **Mechanism, as hypothesised: fewer hits.** Per 192 episodes:
+
+  | | Hits | Saved by a death-bomb | Real life losses | Proactive Bombs | Overrides per 1,000 decisions |
+  |---|---|---|---|---|---|
+  | REF | 783 | 321 | 462 | 1,067 | 77.2 |
+  | SWEPT | 502 | 116 | 386 | 1,231 | 91.2 |
+  | SWEPT+BODY | **471** (−40 %) | 98 | **373** (−19 %) | 1,254 | 92.3 |
+
+  Real life losses fall less than hits, because the extra alarms spend more Bombs early (683 M98-rule Bombs that the old fork would not have asked for), and fewer are left for death-bombs.
+- **What still hits** (SWEPT+BODY, 471 hits): lasers 251, projectiles at a frame's end point 186, swept-only projectiles 34, bodies **0** (SWEPT alone: 48 body hits). In step 0 swept-only contacts were 53 of 90 hits. Of the 373 real
+  losses, end-point projectiles cause 185 and lasers 158.
+- **The gain sits on S3L and S4L**, where both arms now clear almost everything (SWEPT 96 of 96, SWEPT+BODY 95 of 96). On S5N and S6E it is smaller and less certain: 18 and 16 pairs decide there.
+- The choice between two arms inflates D; CP2 on new seeds decides. One S3L loss came with a Bomb in stock (the window did not allow one).
+
+**Self-continue as preregistered:** CP2 = SWEPT+BODY and REF on new seeds, 480 episodes, 15 shards.
