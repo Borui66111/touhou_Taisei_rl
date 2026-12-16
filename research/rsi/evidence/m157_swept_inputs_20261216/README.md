@@ -140,3 +140,22 @@ Read before any ARM episode existed. `train/train.json`, `train/DATASET_CARD.jso
 
   It does not grow over the phases, so it comes from the shield's better contact test (as in M155), not from learning. CP1 plays without the shield.
 - **Learning statistics** stay near CTRL's: entropy 0.96–0.97 v 0.93–0.96, value loss 0.10–0.11 v 0.13–0.14, explained variance 0.69 v 0.62–0.68 (phases 168–179). Rule Bombs per phase 6.0 v 4.0.
+
+## CP1 (run 3 of ≤ 3) — ARM PASS, unambiguous → CP2 launched
+
+SWT-179 (trained 144–179 with swept inputs) v CTRL = SCALE-179 (M153 CP1's episodes), learned-only, 120 pairs. Run 49888438383, 3 shards rc 0, 1,513,922 decisions. `cp1.json`; `recompute` equal; a separate recount
+straight from the episode files agrees; every clear genuine.
+
+| Row (24 pairs) | CTRL → ARM, genuine clears | Value ratio | ZERO (no training) | ARM per lineage 48500 / 48600 / 48700 (CTRL) |
+|---|---|---|---|---|
+| S1H | 18 → **23** | 1.157 | 21 | 7 / 8 / 8 (7 / 6 / 5) |
+| S2H | 4 → **13** | 1.471 | 7 | 4 / 4 / 5 (0 / 0 / 4) |
+| S3E | 12 → **21** | 1.297 | 11 | 7 / 7 / 7 (3 / 6 / 3) |
+| S3N | 8 → 11 | 1.285 | 10 | 3 / 5 / 3 (2 / 2 / 4) |
+| S3H | 0 → 0 | 1.431 | 1 | 0 / 0 / 0 (0 / 0 / 0) |
+| **All (120)** | **42 → 68: D +26** (bar +12) | **R 1.3283** (bar 1.08) | 50 | |
+
+- Seed-paired 35 v 9. All three lineages gain.
+- **Training matters, not only the input:** ARM v ZERO (same inputs, no training) is 68 v 50, R 1.195 (report only).
+- **Where it comes from (description):** lost lives 288 → 245. On the matched subset of 30 episodes swept-only hits fall 17 → 4 and end-point hits 48 → 44, but laser hits rise 4 → 14 and body hits 6 → 8. The policy also
+  uses more Bombs while alive on every row (S3N 3.3 → 4.6 per episode). So the gain is not only dodging.
