@@ -558,6 +558,11 @@ on:
       - "research/rsi/m158_hold_life5.py"
       - "research/rsi/test_m158_hold_life5.py"
       - "research/rsi/evidence/m158_hold_life5_20261217/**"
+      - "research/rsi/tti_fork_moving_laser.py"
+      - "research/rsi/m160_laser_check.py"
+      - "research/rsi/m160_moving_lasers.py"
+      - "research/rsi/test_m160_moving_lasers.py"
+      - "research/rsi/evidence/m160_moving_lasers_20261217/**"
       - "research/rsi/m153_teach_deathbomb.py"
       - "research/rsi/m153_learned_eval.py"
       - "research/rsi/test_m153_teach_deathbomb.py"
@@ -804,6 +809,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m156_life5.py' -v
           python -m unittest discover -s research/rsi -p 'test_std_stack.py' -v
           python -m unittest discover -s research/rsi -p 'test_m158_hold_life5.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m160_moving_lasers.py' -v
           python -m unittest discover -s research/rsi -p 'test_m153_teach_deathbomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m153_stack_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m157_swept_inputs.py' -v
@@ -956,6 +962,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m156_life5.py' -v
           python -m unittest discover -s research/rsi -p 'test_std_stack.py' -v
           python -m unittest discover -s research/rsi -p 'test_m158_hold_life5.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m160_moving_lasers.py' -v
           python -m unittest discover -s research/rsi -p 'test_m153_teach_deathbomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m153_stack_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m157_swept_inputs.py' -v
