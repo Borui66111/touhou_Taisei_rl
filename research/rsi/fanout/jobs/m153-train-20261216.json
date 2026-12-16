@@ -1,0 +1,39 @@
+{
+ "job_id": "m153-train-20261216",
+ "entry": "research/rsi/m153_teach_deathbomb.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M153 training (lane B; prereg in the ledger): SHORT-143 -> indices 144..179 = M149 segment 1 with the death-bomb rule active in the rollouts; window 136..143 restored first; hard stop 1,104,000 per lineage.",
+ "matrix": [
+  {
+   "name": "train-dbt-48500",
+   "args": [
+    "m153-train",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-dbt-48600",
+   "args": [
+    "m153-train",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-dbt-48700",
+   "args": [
+    "m153-train",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1104000"
+   ]
+  }
+ ]
+}
