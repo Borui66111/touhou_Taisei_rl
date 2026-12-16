@@ -37,3 +37,25 @@ Order note: the brief lists human_review → prereg → checks; I ran the checks
 before the preregistration. They touch dev seeds only. The driver needed no change.
 
 Environment: library 0a1eba21… (validate_rebuilt_sim PASS), torch 2.9.1+cu128 CPU, Python 3.13.18, Intel Xeon @ 2.30 GHz, pinned math env.
+
+## Result — REPORT-ONLY (G2), run 2026-12-16 07:16:05 → 07:29:48 UTC (15:16–15:30 SGT); UNVERIFIED until audited
+
+**No verdict, no selection.** These numbers are a generalisation report on sealed block 4 and must never be used for training, tuning, early stopping, checkpoint
+selection or method choice. Per-seed rows: `result.json`; per-job decisions and wall time: `run_meta.json`; every file: `SHA256SUMS` (`recompute` → reproduced, 0
+manifest mismatches; a separate raw recount gives the same clears, deaths and mean value). Ledger: T-20261128-484 (G2 record), T-20261128-485 (preregistration), T-20261128-495
+(result).
+
+| Stage 2 Hard, 20k cap | Clears (genuine) | Deaths | Mean 20k value | Mean alive (report only) | Bombs | Fatal outward | Distinct first hits | Wilson 95 % (clear rate) | Decisions |
+|---|---|---|---|---|---|---|---|---|---|
+| B89-COMBO-48600, **sealed** 43048–43063 | **7/16 (7)** | 37 | **14,872.81** | 12,533.88 | 60 | 0 | 16 | [0.231, 0.668] | 203,052 |
+| B89-COMBO-48600, dev 42152–42167 (M136 CP2) | 12/16 (12) | 33 | 17,894.56 | 13,896.69 | 59 | — | — | [0.505, 0.898] | 224,638 |
+| teacher v3-m3, **sealed** 43048–43063 | 0/16 | 48 | 1,531.19 | 1,531.19 | 0 | 0 | 15 | [0.000, 0.194] | 27,699 |
+
+**Generalisation gap (dev − sealed), agent:** clears **+5**, mean 20k value **+3,021.75**, deaths −4. The agent does worse on the sealed block than on dev. The gap points the way
+the preregistration expected, because this lineage was the best of three on these same dev seeds; the two intervals still overlap, so 16 seeds cannot size it well. The
+committed fresh-seed run of the same agent (M144, seeds 181000–181031) had 18/32 = 56 %, between the two. So dev 12/16 overstates this agent, but it does clear Stage 2
+Hard on seeds nobody had played.
+
+Agent detail: the 7 clears (43048, 43049, 43052, 43055–43058) all pass the native checks (stage clear, no game over, before the cap, not practice, no continues, final stage 2, 0
+unexplained invulnerable frames), with 1–2 deaths each; the 9 non-clears are game overs with 3 deaths, five of them at boss phase 4 or 5. All 32 jobs rc 0, nothing
+cut, 230,751 sealed decisions ≤ 500,000. Block 4 is spent.
