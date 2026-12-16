@@ -1,0 +1,35 @@
+{
+ "args": [
+  "m149-train",
+  "--segment",
+  "2",
+  "--parent",
+  "48500",
+  "--hard-stop",
+  "1104000"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": false,
+  "model_name": "AMD EPYC 7763 64-Core Processor"
+ },
+ "job_id": "m149-seg2-20261216",
+ "name": "train-scale-48500",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "49736132182",
+  "GITHUB_SHA": "3879109e9151e67d5ac3b813c2f97562f0692ca0",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "8d634bbe97a8dba667a3135a11135e8fca9ac8864c72f7a988ef2b4ef4e876a1",
+ "wall_s": 15741.5
+}
