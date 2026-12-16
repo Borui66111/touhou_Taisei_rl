@@ -1,0 +1,39 @@
+{
+ "job_id": "m157-train-20261216",
+ "entry": "research/rsi/m157_swept_inputs.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M157 training (lane B; prereg T-20261128-510): SHORT-143 -> indices 144..179 = M149 segment 1 with the swept contact test in the 18 time-to-impact inputs; window 136..143 restored first; hard stop 1,104,000 per lineage.",
+ "matrix": [
+  {
+   "name": "train-swt-48500",
+   "args": [
+    "m157-train",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-swt-48600",
+   "args": [
+    "m157-train",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-swt-48700",
+   "args": [
+    "m157-train",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1104000"
+   ]
+  }
+ ]
+}
