@@ -1,0 +1,39 @@
+{
+ "job_id": "m152-cp2-20261216",
+ "entry": "research/rsi/m152_hold_bombs.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M152 CP2 = final (lane A; prereg T-20261128-496, CP1 PASS T-20261128-505): HOLD1 v REF on new seeds, S3L / S2L / S4L / S5N / S6E; shards 12,13,14 of 15, 32 episodes each, stops 770480, 770480, 770480",
+ "matrix": [
+  {
+   "name": "cp2-s12",
+   "args": [
+    "m152-cp2",
+    "--shard",
+    "12",
+    "--hard-stop",
+    "770480"
+   ]
+  },
+  {
+   "name": "cp2-s13",
+   "args": [
+    "m152-cp2",
+    "--shard",
+    "13",
+    "--hard-stop",
+    "770480"
+   ]
+  },
+  {
+   "name": "cp2-s14",
+   "args": [
+    "m152-cp2",
+    "--shard",
+    "14",
+    "--hard-stop",
+    "770480"
+   ]
+  }
+ ]
+}
