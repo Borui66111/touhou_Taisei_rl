@@ -60,25 +60,33 @@ def to_ellipse(rel, axes, angle):
 
 
 def swept_hits(paths, p0, pos0, bpos, axes, angle):
-    """(A, T) bool. paths (A, T, 2) = player at t = 1..T, p0 = player at t = 0; pos0 (B, 2) and bpos (T, B, 2) = projectiles likewise."""
+    """(A, T) bool. paths (A, T, 2) = player at t = 1..T, p0 = player at t = 0; pos0 (B, 2) and bpos (T, B, 2) = projectiles likewise.
+    Only pairs that can touch are evaluated. Exact: if the segment of frame t touches the ellipse, some point of it is within max(axes) / 2 of the
+    origin, so at the frame's end the two are at most (player's step + projectile's step + max(axes) / 2) apart on each axis."""
     A, T, _ = paths.shape
+    out = np.zeros((A, T), dtype=bool)
     if not len(pos0):
-        return np.zeros((A, T), dtype=bool)
+        return out
     p0, axes = np.asarray(p0, dtype=np.float64), np.asarray(axes, dtype=np.float64)
     allb = np.concatenate((pos0[None], bpos))                                     # (T + 1, B, 2)
-    # projectiles that no path can meet are dropped first (exact: |player(t) - p0| <= speed * t on each axis, for every action)
-    step = np.abs(np.diff(allb, axis=0)).max(axis=2)
-    t = np.arange(1, T + 1, dtype=np.float64)[:, None]
-    reach = np.abs(paths - p0).max(axis=(0, 2))[:, None] if A else t
-    reach = np.maximum.accumulate(reach)
-    need = np.abs(bpos - p0).max(axis=2)
-    keep = (need <= reach + step + 0.5 * axes.max(axis=1) + t3.SPEED_UNFOCUSED + 1.0).any(axis=0) & (axes > 0).all(axis=1)
-    if not keep.any():
-        return np.zeros((A, T), dtype=bool)
-    allb, axes, angle = allb[:, keep], axes[keep], np.asarray(angle, dtype=np.float64)[keep]
     full = np.concatenate((np.broadcast_to(p0, (A, 1, 2)), paths), axis=1)        # (A, T + 1, 2)
-    u, w = to_ellipse(full[:, :, None, :] - allb[None], axes, angle)
-    return segment_touches(u[:, :-1], w[:, :-1], u[:, 1:], w[:, 1:]).any(axis=2)
+    near = np.abs(np.diff(allb, axis=0)).max(axis=2) + 0.5 * axes.max(axis=1) + np.abs(np.diff(full, axis=1)).max() + 1.0      # (T, B)
+    reach = np.abs(paths - p0).max(axis=(0, 2))[:, None]                          # the farthest any of the A paths gets by frame t
+    keep = np.nonzero((np.abs(bpos - p0).max(axis=2) <= reach + near).any(axis=0) & (axes > 0).all(axis=1))[0]
+    if not len(keep):
+        return out
+    # coarse pass in float32 (its rounding stays inside the 1 px of slack, also for extrapolations far off screen); the test itself is float64
+    q, b, lim = paths.astype(np.float32), bpos[:, keep].astype(np.float32), near[:, keep].astype(np.float32)[None]
+    d = np.abs(q[:, :, 0, None] - b[None, :, :, 0]) <= lim
+    d &= np.abs(q[:, :, 1, None] - b[None, :, :, 1]) <= lim
+    ai, ti, bi = np.nonzero(d)
+    bi = keep[bi]
+    ax, ang = axes[bi], np.asarray(angle, dtype=np.float64)[bi]
+    u0, w0 = to_ellipse(full[ai, ti] - allb[ti, bi], ax, ang)
+    u1, w1 = to_ellipse(full[ai, ti + 1] - allb[ti + 1, bi], ax, ang)
+    h = segment_touches(u0, w0, u1, w1)
+    out[ai[h], ti[h]] = True
+    return out
 
 
 # ------------------------------------------------------------------ bodies

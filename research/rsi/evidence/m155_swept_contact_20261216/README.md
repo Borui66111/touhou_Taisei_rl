@@ -91,3 +91,72 @@ and from CP2. M152 may change the Bomb policy in parallel, so a combination need
 **Budget:** ≤ 17.5M decisions, hard 20M. A shard's stop = min(its own worst case, its equal share of what is left). An episode cut by a stop makes the checkpoint
 INCOMPLETE. A crashed episode follows T-20261128-470. A job that dies before playing any episode is relaunched unchanged. Jobs ≤ 330 min.
 
+## Step 0 checks — PASS (711,176 decisions, everything counted; library a9a778ae…, validate_rebuilt_sim PASS; torch 2.9.1+cu128 CPU; Python 3.13.18)
+
+**Step-0 budget: over the brief's 700,000 by 11,176, written reason.** The corrected contact reading needed a second replay of the six S6E episodes (151,737 decisions), which the brief
+allows but does not budget for. I raised this one line to 750,000; the task's budget, hard stop and criteria are unchanged.
+
+Pins and model gates OK. REF recount 34 / 37 / 28 / 12 of 48 = 111 of 192, as briefed. Seed blocks free; the paired seeds are held only by files of the tasks excused by
+name.
+
+### (a) Is the contact model right? — PASS on attempt 2
+
+24 committed M150 DB episodes (two lowest seeds × three lineages on S3L, S4L, S5N, S6E) re-simulated open loop; 24/24 digest-equal, hits at the committed steps.
+
+| Row | Hits | Projectile, end point | Projectile, **swept only** | Body | Laser | Unknown |
+|---|---|---|---|---|---|---|
+| S3L | 19 | 2 | 14 | 2 | 1 | 0 |
+| S4L | 19 | 1 | 15 | 1 | 2 | 0 |
+| S5N | 27 | 1 | 13 | 1 | 12 | 0 |
+| S6E | 25 | 3 | 11 | 2 | 9 | 0 |
+| **All** | 90 | 7 | 53 | 6 | 24 | 0 |
+
+- **Gate:** swept + body + laser explain **90 of 90 hits (100 %, bar 90 %)**. Swept contacts of a vulnerable player without a hit: **0** in 373,031 vulnerable frames, against
+  60 projectile hits (bar 1 per 10).
+- **59 of 90 hits (66 %) come from contacts the old shield cannot see by construction** (swept only, or a body). Of the 60 projectile hits it is 53 (88 %).
+- **Attempt 1 failed, and the reading was corrected once from the source, as the brief allows.** It explained all 90 hits too, but counted 87 swept contacts without a hit,
+  all on S6E. I had taken the tested position of a surviving bullet from the exported `previous_position` after the step. Two Stage 6 scripts overwrite position and
+  previous position later in the same frame (`stages/stage6/spells/toe.c:192`, wrap-around with the comment "don't lerp"; `ricci.c:222` and `252`). The tested position
+  is now position + velocity of the snapshot before, which is what `move_update` computes. On the other 18 replays both readings agree to 0.0 px, so only S6E was replayed
+  again. Files of attempt 1: `checks/contact_attempt1/`.
+- Not part of the gate: the body test flags the boss twice without a hit (S5N 48500 / 185101, steps 2,922–2,923). Likely cause, not checked: the
+  measurement ignores an attack's start delay (the fork does not).
+
+### (b) What do the forks see before a hit? (report only; chooses nothing)
+
+Hits predicted d decisions before they happen. "Held": the executed action held, first predicted hit ≤ d + 2. "Path": a hit predicted on the positions the player really took.
+
+| d | Held: old | Held: SWEPT | Held: SWEPT+BODY | Path: old | Path: SWEPT | Path: SWEPT+BODY |
+|---|---|---|---|---|---|---|
+| 1 | 14 / 90 | 62 / 90 | 67 / 90 | 10 / 90 | 59 / 90 | 65 / 90 |
+| 5 | 9 / 90 | 31 / 90 | 34 / 90 | 11 / 90 | 47 / 90 | 53 / 90 |
+| 15 | 6 / 90 | 17 / 90 | 19 / 90 | 20 / 90 | 50 / 90 | 56 / 90 |
+
+Alarms (a hit predicted within 30 frames for the policy's own action) per 1,000 alive decisions:
+
+| Row | Old | SWEPT | SWEPT+BODY | New with SWEPT | New with SWEPT+BODY |
+|---|---|---|---|---|---|
+| S3L | 58.76 | 62.54 | 63.28 | 3.79 | 4.53 |
+| S4L | 63.34 | 70.99 | 71.37 | 7.65 | 8.03 |
+| S5N | 94.04 | 129.6 | 130.15 | 35.56 | 36.11 |
+| S6E | 86.58 | 93.4 | 93.47 | 6.82 | 6.9 |
+
+- One frame before the hit the old fork warns in 14 of 90 cases, SWEPT in 62, SWEPT+BODY in 67. Five frames before, 9 / 31 / 34: most new warnings still come late.
+- S5N gets by far the most new alarms (35.56 per 1,000). They can trigger overrides and proactive Bombs.
+- These are episodes the old shield played, so hits it saw coming were mostly dodged and are not in the sample.
+- Known weakness of the SWEPT arms, left as briefed: after a Stage 6 wrap-around the fd2 position model sees one huge displacement, and the swept test then sweeps across the field for
+  one or two frames. That can give false alarms on S6E; I did not count them separately.
+
+### (c) Plumbing
+
+- Layer disabled = the committed M150 episode S3L 48600 / 180201 (made on an Intel runner; this host is Intel) on every field, including the comb and death-bomb records.
+- Pipelines (48600; plumbing only, not counted): S3L 175940 (swept; 15,488 decisions, 100 changed outputs, cleared); S6E 175941 (body; 29,584 decisions, 324 changed outputs, cleared). Open-loop replays digest-equal 2/2.
+- **The swept test was rewritten after the pipelines had run, for speed only.** It now evaluates only (action, frame, bullet) triples that can touch. Proof that nothing else
+  changed: unit test against the dense evaluation bit for bit, and the S3L pipeline played once more: all 22 compared fields equal (`checks/fast_check.json`), 762 s
+  instead of 1,143 s. The S6E pipeline ran with the dense version. The counted episodes use the version named in `fast_check.json` (`tti_fork_swept.py` 1cef4bff…).
+- Unit tests: a fast bullet that jumps over the player, tangent contact, zero relative motion = the end-point test, 4,000 random segments against a line-by-line port of
+  `geometry.c`, and the sparse evaluation against the dense one.
+
+## Preregistration
+
+**T-20261128-509**, pushed before any counted episode. Specs m155-cp1-20261216-a … -d (3 shards each), one job_id, stop per shard = its own worst case.

@@ -145,21 +145,25 @@ class Swept(unittest.TestCase):
             n[int(want)] += 1
         self.assertGreater(min(n), 500)
 
-    def test_dropping_far_projectiles_is_exact(self):
-        rng = np.random.default_rng(3)
-        for k in range(6):
-            p0 = (rng.uniform(20, 460), rng.uniform(20, 540))
-            paths = t3.player_paths(*p0)
-            pos0, vel = rng.uniform(0, 560, (80, 2)), rng.uniform(-14, 14, (80, 2))
-            axes, ang = rng.uniform(2, 40, (80, 2)), rng.uniform(-4, 4, 80)
+    def test_sparse_evaluation_is_exact(self):
+        """Against the dense evaluation of every (action, frame, projectile), bit for bit: slow and fast bullets, wrap-around jumps, large and zero axes."""
+        rng, hits = np.random.default_rng(3), 0
+        for k in range(60):
+            p0 = (rng.uniform(16, 464), rng.uniform(16, 544))
+            paths = t3.player_paths(*p0)[[int(a) for a in rng.permutation(18)[:1 + k % 18]]]
+            n = int(rng.integers(1, 120))
+            pos0, vel = rng.uniform(-40, 600, (n, 2)), rng.uniform(-1, 1, (n, 2)) * rng.choice([0.0, 2.0, 15.0, 60.0, 558.0], (n, 1))
+            axes, ang = rng.uniform(1, 60, (n, 2)), rng.uniform(-7, 7, n)
+            axes[rng.random(n) < 0.05] = 0.0
             bpos = pos0[None] + vel[None] * np.arange(1, 61)[:, None, None]
-            full = np.concatenate((np.broadcast_to(np.array(p0), (18, 1, 2)), paths), axis=1)
-            u, w = fs.to_ellipse(full[:, :, None, :] - np.concatenate((pos0[None], bpos))[None], axes, ang)
+            full, ok = np.concatenate((np.broadcast_to(np.array(p0), (len(paths), 1, 2)), paths), axis=1), (axes > 0).all(axis=1)
+            u, w = fs.to_ellipse(full[:, :, None, :] - np.concatenate((pos0[None], bpos))[:, ok][None], axes[ok], ang[ok])
             want = fs.segment_touches(u[:, :-1], w[:, :-1], u[:, 1:], w[:, 1:]).any(axis=2)
             got = fs.swept_hits(paths, p0, pos0, bpos, axes, ang)
             self.assertTrue((got == want).all())
             self.assertTrue((got | ~f2._bullet_hits(paths, bpos, axes, ang)).all())         # contains every end-point contact
-            self.assertTrue(want.any())
+            hits += int(want.sum())
+        self.assertGreater(hits, 1000)
 
     def test_forks(self):
         """A 20 px/frame bullet falling past a resting player: the old fork is blind, the swept fork names the frame; nothing moves later; the masks used by

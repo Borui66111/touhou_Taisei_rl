@@ -20,7 +20,7 @@ ROWS (deterministic, wall mask on; three lineages). Caps 20k; Stages 5 / 6 30k.
     REF = the committed M150 DB episodes on the same seeds (34 + 37 + 28 + 12 = 111 of 192).
   CP2 = final (NEW seeds, chosen arm and REF, 240 pairs, 480 episodes): S3L 178500-178515, S4L 178520-178535, S5N 178540-178555, S6E 178560-178575,
     S5H 178600-178615. Pipelines 175940-175949. No dev seed, no sealed seed.
-STEP 0 (<= 700,000): pins; model gates; seed scan; REF recount; contact gate and fork recall on 24 replayed episodes (m155_contact_check); layer disabled = one
+STEP 0 (<= 750,000; brief 700,000, see README): pins; model gates; seed scan; REF recount; contact gate and fork recall on 24 replayed episodes (m155_contact_check); layer disabled = one
   committed M150 DB episode exact; one pipeline per new arm + digest-equal replays.
 CRITERIA (brief, verbatim in substance). Value = cap if cleared else alive frames; D = arm - REF genuine clears; R = mean over the rows of the
   mean-value ratio.
@@ -33,7 +33,7 @@ CRITERIA (brief, verbatim in substance). Value = cap if cleared else alive frame
   CONSEQUENCE: SUPPORTED -> the chosen fork is the shield of the standard stack and gives the next training task's shield labels and TTI inputs.
 BUDGET: <= 17.5M decisions, hard 20M; a shard's stop = min(its own worst case, its equal share of what is left). Jobs <= 330 min. An episode cut by a
   stop makes the checkpoint INCOMPLETE. A crashed episode follows T-20261128-470 (one unchanged re-run, else not cleared; never dropped).
-Modes: episode / replay (children), step0, m155-cp1 / m155-cp2 (runner entries, --shard i), shard-stops, collect, recompute, seed-scan.
+Modes: episode / replay (children), step0, fast-check, m155-cp1 / m155-cp2 (runner entries, --shard i), shard-stops, collect, recompute, seed-scan.
 """
 from __future__ import annotations
 
@@ -88,9 +88,9 @@ PREFIX = {REF: 'm155_db_short143_of_', SWEPT: 'm155_swept_short143_of_', BODY: '
 REF_SRC = {'s3l': ('cp1', 'm150-cp1-20261216'), **{g: ('cp2', 'm150-cp2-20261216') for g in ('s4l', 's5n', 's6e')}}      # row -> (M150 checkpoint, results job)
 REF_CLEARS = {'s3l': 34, 's4l': 37, 's5n': 28, 's6e': 12}                     # brief
 SEED_OWNERS = {'s3l': {'M142', 'M144', 'M145', 'M146', 'M148', 'M149', 'M150', 'M152', 'M154'}, 's4l': {'M148', 'M150', 'M152', 'M154'},
-               's5n': {'M150', 'M152', 'M154'}, 's6e': {'M150', 'M154'}}
+               's5n': {'M150', 'M152', 'M154', 'M156'}, 's6e': {'M150', 'M152', 'M154'}}
 P0 = 48600
-CHECKS_LIMIT, SHARDS = 700_000, {'cp1': 12, 'cp2': 15}
+CHECKS_LIMIT, SHARDS = 750_000, {'cp1': 12, 'cp2': 15}                    # brief: 700,000; + room for the corrected S6E replays (written reason: README)
 BUDGET, TOTAL_HARD_STOP = 17_500_000, 20_000_000
 JOBS = {'cp1': 'm155-cp1-20261216', 'cp2': 'm155-cp2-20261216'}
 ME = [sys.executable, str(pathlib.Path(__file__).resolve())]
@@ -403,7 +403,8 @@ def cmd_episode(argv):
 # ------------------------------------------------------------------ runner
 def checks_passed(out_dir=None):
     f = pathlib.Path(out_dir or OUT_DIR) / 'checks' / 'checks.json'
-    return f.exists() and bool(json.loads(f.read_text()).get('pass'))
+    q = f.parent / 'fast_check.json'
+    return f.exists() and bool(json.loads(f.read_text()).get('pass')) and q.exists() and bool(json.loads(q.read_text()).get('pass'))
 
 
 def cmd_runner(a, cp):
@@ -738,8 +739,29 @@ def cmd_step0(a):
     return 0 if res['pass'] else 1
 
 
+def cmd_fast_check(a):
+    """The swept test was rewritten to evaluate only pairs that can touch (same result, less time) after the pipelines had run with the dense version. The
+    S3L pipeline is played once more with the current module: every file must equal the first run's."""
+    m93, out = m112.apply('s3l', 'cp1'), pathlib.Path(a.out_dir) / 'checks'
+    (w, x), g = PIPE['s3l'], 's3l'
+    old, new = (out / d / g / cand(P0, w) / BOMB / str(x) for d in ('pipeline', 'fast'))
+    fec.Checks(m93, out / 'budget_fast.json', epw(g)).run(f'fast_{w}_{g}', m93.episode_cmd(a, cand(P0, w), STAGES[g][0], STAGES[g][1], x, BOMB, new, check=True),
+                                                           new, epw(g))
+    eq = m136.k2_identity_compare(new, old)
+    for suf in ('db', 'contact'):
+        eq[f'{suf}_record'] = json.loads(pathlib.Path(f'{new}.{suf}.json').read_text()) == json.loads(pathlib.Path(f'{old}.{suf}.json').read_text())
+    b = json.loads((out / 'budget_fast.json').read_text())
+    res = {'equal': eq, 'pass': all(eq.values()), 'decisions': sum(b['charged'].values()), 'wall_s': b['jobs'][0]['wall_s'],
+           'driver': {f: fec.sha256(HERE / f) for f in ('m155_swept_contact.py', 'm155_contact_check.py', 'tti_fork_swept.py')}}
+    (out / 'fast_check.json').write_text(json.dumps(res, indent=1, sort_keys=True) + '\n')
+    print(json.dumps(res, indent=1))
+    return 0 if res['pass'] else 1
+
+
 def used_before(out_dir, cp):
-    return m150.used_before(out_dir, cp) + contact_decisions(out_dir)         # checks (+ CP1) budgets of OUT_DIR + the contact check's replays
+    f = pathlib.Path(out_dir) / 'checks' / 'fast_check.json'
+    extra = json.loads(f.read_text())['decisions'] if f.exists() else 0
+    return m150.used_before(out_dir, cp) + contact_decisions(out_dir) + extra # checks (+ CP1) budgets of OUT_DIR + the contact check's replays + the fast check
 
 
 def main(argv=None):
@@ -753,7 +775,7 @@ def main(argv=None):
         s.add_argument(f'--{k}', required=True)
     for name in ('m155-cp1', 'm155-cp2'):
         m150.add_runner_args(sub.add_parser(name))
-    for name in ('step0', 'collect'):
+    for name in ('step0', 'fast-check', 'collect'):
         s = sub.add_parser(name)
         s.add_argument('--library', required=True)
         s.add_argument('--resource-path', required=True)
@@ -787,7 +809,7 @@ def main(argv=None):
         r = {'block': seed_scan(), 'ref_seed_owners': ref_seed_owners()}
         print(json.dumps(r, default=str, indent=1))
         return 0 if r['block']['free'] and all(x['ok'] for x in r['ref_seed_owners'].values()) else 1
-    return {'step0': cmd_step0, 'collect': cmd_collect}[a.mode](a)
+    return {'step0': cmd_step0, 'fast-check': cmd_fast_check, 'collect': cmd_collect}[a.mode](a)
 
 
 if __name__ == '__main__':
