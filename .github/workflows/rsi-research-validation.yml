@@ -558,6 +558,10 @@ on:
       - "research/rsi/m153_stack_eval.py"
       - "research/rsi/test_m153_stack_eval.py"
       - "research/rsi/evidence/m153_teach_deathbomb_20261216/**"
+      - "research/rsi/m157_swept_inputs.py"
+      - "research/rsi/m157_swept_eval.py"
+      - "research/rsi/test_m157_swept_inputs.py"
+      - "research/rsi/evidence/m157_swept_inputs_20261216/**"
       - "research/rsi/m154_stock_sources.py"
       - "research/rsi/test_m154_stock_sources.py"
       - "research/rsi/evidence/m154_stock_sources_20261216/**"
@@ -783,6 +787,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m156_life5.py' -v
           python -m unittest discover -s research/rsi -p 'test_m153_teach_deathbomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m153_stack_eval.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m157_swept_inputs.py' -v
           python -m unittest discover -s research/rsi -p 'test_m154_stock_sources.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid4_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m139_hard_exposure.py' -v
@@ -929,6 +934,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m156_life5.py' -v
           python -m unittest discover -s research/rsi -p 'test_m153_teach_deathbomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m153_stack_eval.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m157_swept_inputs.py' -v
           python -m unittest discover -s research/rsi -p 'test_m154_stock_sources.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid4_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m139_hard_exposure.py' -v
