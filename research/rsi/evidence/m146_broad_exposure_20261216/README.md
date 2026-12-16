@@ -135,3 +135,42 @@ labels ok on all 54 phases; labels = confirmed Bombs everywhere, none on a not-a
 
 M145 became final while this training played (SHORT-143 vs LATEH-125, T-20261128-479). By the brief it changes nothing here: the parent stays
 LATEH-125 and REF stays LATEH-125.
+
+## CP1 — PASS (unambiguous) → self-continue to CP2
+
+Runs **49682885342 / 49682902922 / 49682920909 / 49682938352** (12 shards, 86–138 min); 528/528 rc 0, nothing cut; **6,270,596 decisions**. `collect`
+→ `cp1.json`; `recompute` reproduced; a separate raw recount (no driver import) gives the same clears, means, D and R. All 173 reported ARM
+clears genuine. Measurement **T-20261128-487**.
+
+**D = +27 of 432 (bar +18; 118 vs 91), R = 1.1229 (bar 1.04), S3H guard 55 clears (bar 36) at value ratio 1.088 (bar 0.92).**
+
+| Row | LATEH-125 clears (48500 / 48600 / 48700) | BROAD-143 clears | D | Mean value REF → ARM (ratio) | Seed-paired ARM-only / REF-only | Deaths REF → ARM | B89-COMBO |
+|---|---|---|---|---|---|---|---|
+| S2L (96) | 7 (1 / 3 / 3) | **18** (4 / 7 / 7) | +11 | 7,836 → 10,666 (1.361) | 17 / 6 | 277 → 266 | 8 |
+| S3L (96) | 17 (8 / 3 / 6) | **35** (7 / 16 / 12) | +18 | 10,889 → 13,519 (1.242) | 29 / 11 | 270 → 250 | — |
+| S4L (96) | 20 (8 / 1 / 11) | 18 (9 / 5 / 4) | −2 | 13,152 → 12,854 (0.977) | 15 / 17 | 270 → 265 | 18 |
+| S2H (96) | 40 (5 / 14 / 21) | 39 (6 / 17 / 16) | −1 | 13,909 → 12,981 (0.933) | 20 / 21 | 234 → 227 | 36 |
+| S5N (48, 30k) | 7 (0 / 4 / 3) | 8 (5 / 0 / 3) | +1 | 14,712 → 16,201 (1.101) | 8 / 7 | 141 → 143 | — |
+| S3H guard (96) | 44 (14 / 14 / 16) | 55 (14 / 28 / 13) | +11 | 14,490 → 15,764 (1.088) | 31 / 20 | 229 → 221 | — |
+
+**Reading.**
+- The whole gain sits on S2L and S3L. S4L, S2H and S5N do not move, although each had its own three phases.
+- **On Stage 3 the new phase types are hardly better than more of the old ones.** SHORT-143 has the same parent and the same number of phases on
+  the old schedule; on the same seeds (M145, report only) BROAD-143 clears S3L 35 vs 32 (value 1.070, seed-paired 23 / 20) and S3H 55 vs 51
+  (1.049, 26 / 22). So most of the S3L gain is what plain continuation also gives. For S2L there is no matched SHORT arm.
+- **Mechanism, Stage 2.** S2L moves back towards B89-COMBO, as hoped: life losses outside a boss fight 169 → 129 (B89 86), episodes that never
+  reach a boss 14 → 7 (1), confirmed Bombs 137 → 251 (270). S2H does not: losses outside a boss fight rise 84 → 131 (B89 74), episodes that
+  never reach a boss 1 → 8, Bombs 148 → 130 (179).
+- By lineage over the five rows: 48500 31 vs 22, 48600 45 vs 25, 48700 42 vs 44. 48700 loses clears on S4L (11 → 4) and S2H (21 → 16).
+- For S2L, M147 found another route: LATEH-125 without the comb fork clears 17 of the same 96 episodes.
+
+Row claims need CP2 as well. After CP1 only S2L and S3L can still become BROAD-143 rows (S2L 18 = exactly B89-COMBO's 8 + 10).
+
+Report only: seed-cluster bootstrap 95 % interval of D +4 to +49. Life losses per 10k decisions before / after frame 10,000, REF → ARM: S2L 3.82 /
+3.63 → 2.86 / 2.84; S3L 3.04 / 1.54 → 2.59 / 1.23; S4L 1.78 / 3.62 → 1.62 / 4.25; S2H 2.09 / 2.12 → 2.31 / 1.79; S5N 1.96 / 3.50 → 1.66 / 3.41.
+Confirmed Bombs rule + learned + both, REF → ARM: S2L 15 + 118 + 4 → 26 + 216 + 9; S3L 100 + 379 + 9 → 129 + 392 + 12; S4L 147 + 369 + 3 → 148 + 300 +
+3; S2H 25 + 122 + 1 → 11 + 116 + 3; S5N 139 + 95 + 23 → 169 + 123 + 15. Stock empty at the life loss: S2L 14 → 35, S3L 106 → 131, S4L 130 → 108, S2H 6 →
+5, S5N 62 → 78.
+
+**CP2 launch check:** used 9,029,388; stop 603,363 per shard (the equal budget share; own worst case 880,600), projection 510,521; worst total
+19,999,997 ≤ 20M.
