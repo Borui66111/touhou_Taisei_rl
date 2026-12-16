@@ -529,6 +529,9 @@ on:
       - "research/rsi/m149_scale_eval.py"
       - "research/rsi/test_m149_long_scale.py"
       - "research/rsi/evidence/m149_long_scale_20261216/**"
+      - "research/rsi/m148_fork_switch.py"
+      - "research/rsi/test_m148_fork_switch.py"
+      - "research/rsi/evidence/m148_fork_switch_20261216/**"
       - "research/rsi/vid5_milestone_video.py"
       - "research/rsi/test_vid5_milestone_video.py"
       - "research/rsi/evidence/vid5_milestone_video_20261216/**"
@@ -739,6 +742,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m146_broad_exposure.py' -v
           python -m unittest discover -s research/rsi -p 'test_m147_nofork.py' -v
           python -m unittest discover -s research/rsi -p 'test_m149_long_scale.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m148_fork_switch.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid4_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m139_hard_exposure.py' -v
           python -m unittest discover -s research/rsi -p 'test_m143_long_caps.py' -v
@@ -873,6 +877,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m146_broad_exposure.py' -v
           python -m unittest discover -s research/rsi -p 'test_m147_nofork.py' -v
           python -m unittest discover -s research/rsi -p 'test_m149_long_scale.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m148_fork_switch.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid4_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m139_hard_exposure.py' -v
           python -m unittest discover -s research/rsi -p 'test_m143_long_caps.py' -v
