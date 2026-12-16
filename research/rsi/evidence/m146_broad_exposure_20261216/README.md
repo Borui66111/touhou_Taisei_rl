@@ -174,3 +174,36 @@ Confirmed Bombs rule + learned + both, REF → ARM: S2L 15 + 118 + 4 → 26 + 21
 
 **CP2 launch check:** used 9,029,388; stop 603,363 per shard (the equal budget share; own worst case 880,600), projection 510,521; worst total
 19,999,997 ≤ 20M.
+
+## CP2 = final — H146 SUPPORTED
+
+Runs **49706433754 / 49706449403 / 49706461920 / 49706475929 / 49706490447 / 49706503772** (18 shards, 64.7–100.5 min; Intel and AMD); 720/720 rc 0, nothing
+cut; **8,334,967 decisions**. `collect` → `cp2.json`; `recompute` reproduced; a separate raw recount (no driver import) gives the same clears, means, D and R.
+All 168 reported clears genuine, stage and difficulty right at every state. The lowest-seed ARM clear of each row replays digest-equal (5/5, 76,809 decisions).
+Measurement **T-20261128-490**, result **T-20261128-491**.
+
+**D = +20 of 360 (bar +16; 94 vs 74), R = 1.0682 (bar 1.03).** New seeds, both arms played here, same stack.
+
+| Row (72 pairs) | LATEH-125 clears (48500 / 48600 / 48700) | BROAD-143 clears | D | Mean value REF → ARM (ratio) | Seed-paired ARM-only / REF-only | Deaths REF → ARM | Row claim |
+|---|---|---|---|---|---|---|---|
+| S2L | 10 (1 / 4 / 5) | **20** (3 / 11 / 6) | +10 | 9,674 → 11,266 (1.164) | 18 / 8 (p ≈ 0.08) | 201 → 193 | **BROAD-143 holds** |
+| S3L | 16 (8 / 4 / 4) | 18 (8 / 3 / 7) | +2 | 11,169 → 11,765 (1.053) | 14 / 12 | 198 → 196 | **BROAD-143 holds** by the rule (CP1 +18, CP2 > 0) |
+| S4L | 8 (3 / 2 / 3) | 10 (4 / 3 / 3) | +2 | 12,669 → 12,493 (0.986) | 10 / 8 | 211 → 203 | no change |
+| S2H | 32 (5 / 10 / 17) | 37 (5 / 16 / 16) | +5 | 14,115 → 14,632 (1.037) | 18 / 13 | 168 → 152 | no change |
+| S5N (30k) | 8 (2 / 3 / 3) | 9 (5 / 1 / 3) | +1 | 14,487 → 15,939 (1.100) | 7 / 6 | 213 → 216 | no change |
+
+**Reading.**
+- **The gain is real but modest.** Pooled seed-paired 67 / 47 (p ≈ 0.075); seed-cluster bootstrap of D 0 to +40 (both report only). Half of D is S2L, the only row
+  that repeats its CP1 gain at full size.
+- **The S3L row claim is thin:** it meets the preregistered rule, but +18 of 96 at CP1 shrank to +2 of 72 on new seeds. SHORT-143 (the current S3L holder, same
+  parent, same amount of training) was not played here; on the CP1 seeds BROAD-143 beat it by 35 vs 32 only. These data do not show that BROAD-143 is
+  better than SHORT-143 on S3L.
+- **This does not separate new phase types from more training.** SHORT-143 gained +26 of 384 over the same parent with the old schedule (M145).
+- **The Stage 2 mechanism of CP1 does not repeat:** S2L life losses outside a boss fight 94 → 101 here (CP1 169 → 129). Confirmed Bombs do rise again, 122 → 188.
+  S2H losses outside a boss fight rise again, 57 → 86, while its deaths fall.
+- By lineage over the five rows: 48500 25 vs 19, 48600 34 vs 23, 48700 35 vs 32.
+
+**Limits.** The rows were chosen after M144; three lineages share 24 seeds per row; the runner CPUs differ between episodes (pinned math env); the training driver
+has had a LIGHT audit only, and the evaluation driver none.
+
+**Decisions, final:** step 0 801,928 + training 1,956,864 + CP1 6,270,596 + CP2 8,334,967 + replays 76,809 = **17,441,164** (≤ 18M; hard 20M). 2 of ≤ 3 runs.
