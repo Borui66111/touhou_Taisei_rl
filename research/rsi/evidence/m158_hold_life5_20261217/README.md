@@ -45,4 +45,4 @@ not by itself evidence of a gain. The S5H and S5L capability claims use the arm 
 
 ## Preregistration
 
-**T-20261128-515**, pushed before any counted episode. Specs m158-cp1-20261217-a … -d (3 shards each), one job_id, stop per shard 684,179 (equal share of the hard budget).
+**T-20261128-515**, pushed before any counted episode. Specs m158-cp1-20261217-a … -d (3 shards each), one job_id, stop per shard 684,179 (equal share of the hard budget). Runs 49867702780 / 49867729898 / 49867757423 / 49867783763.

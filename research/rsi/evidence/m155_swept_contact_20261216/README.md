@@ -189,3 +189,6 @@ Runs 49814470705 / 49814485569 / 49814494014 / 49814509010 (12 shards; 384/384 e
 - The choice between two arms inflates D; CP2 on new seeds decides. One S3L loss came with a Bomb in stock (the window did not allow one).
 
 **Self-continue as preregistered:** CP2 = SWEPT+BODY and REF on new seeds, 480 episodes, 15 shards.
+
+CP2 specs m155-cp2-20261216-a … -e (3 shards each), stop per shard 784,309 (equal share of the hard budget). Runs 49881075803 / 49881104376 / 49881135058 / 49881167697 / 49881191988. Nothing is left to launch
+before the verdict.
