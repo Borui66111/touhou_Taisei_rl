@@ -1,0 +1,82 @@
+# M161 — Play the whole game on one credit (lane A, LONG, eval only)
+
+Brief `claude/taisei-rsi-worker-brief-20261217-b.md`, lane A 2 (supervisor Cycle 115). LONG, run 1 of ≤ 3: **step 0 only; not preregistered, no counted game.**
+Files: patch `my_test/sim_rebuild/0003-sim-next-stage.patch` + `build_whole_game_sim.sh` (a separate library), `research/rsi/whole_game.py` (several stages in one
+process), `full_stack.py` (std_stack + the contact switch), driver `m161_one_credit.py`, tests `test_m161_one_credit.py` (17).
+
+**H161:** the standard stack clears all six stages of Taisei in one game, without a continue, on Easy.
+
+## (a) What the game carries from stage to stage (Taisei 5668c41b)
+
+`src/menu/common.c` start_game_do_leave_stage → `src/stage.c` _stage_enter. On entry the game writes the player into the replay (`replay_stage_new`), wipes the player
+(`player_init`) and copies back exactly what the replay stores (`replay_stage_sync_player_state`). Whatever is not stored there is reset.
+
+| State | At the next stage |
+|---|---|
+| Lives, life fragments, Bombs, Bomb fragments | carried |
+| Stored power (100 per level, up to 600) | carried |
+| Point item value, score, graze | carried |
+| Lives / Bombs / continues used (totals) | carried |
+| Position | carried, rounded down to whole pixels |
+| Keys held | carried |
+| **Extra lives already given for score** | **recomputed from the score** (`player_stage_post_init` counts the thresholds passed and gives nothing). Thresholds: 5M, 10M, 20M, 35M, 55M … |
+| Voltage | reset to 0 |
+| Power surge | reset (off) |
+| Invulnerability, Bomb, respawn timers; stage statistics; frame counter; RNG | reset; new seed per stage |
+
+**What happens between two stages also changes the state**, and the new call plays it through the game's own code:
+- From the clear on, every item on screen flies to the player and can no longer be missed; no damage is possible.
+- 60 frames after the clear: the clear bonus, stage × 1M + voltage × (point item value / 25) + lives × point item value × 5. It often passes an extra-life threshold.
+- The game then waits for the fire key (accepted 120 frames after the clear) and fades out.
+- At 600 power the game starts a power surge by itself (its default setting `auto_surge`), which costs 200 power; this can happen on the score screen.
+
+**One premise of the brief is not right, and I say so here:** score lives would not be handed out twice by chaining separate episodes through `initial_*`, because the game
+recomputes the count from the score. Chaining would still be wrong in other ways: it leaves out the clear bonus, the items collected after the clear, the position, the
+totals (continues) and the single replay. So the new call is needed all the same.
+
+## (b) The new call
+
+`taisei_sim_next_stage(sim, seed)`, patch 0003 (108 added lines, none changed or removed). Only after a genuine clear of a story stage outside practice mode: runs the
+score screen without input, presses fire as soon as the game accepts it, lets the stage end with the game's own `GAMEOVER_WIN`, then calls `stage_enter` for the next story
+stage, as the game's menu code does. It gives no life, Bomb, item or score and applies none of the `initial_*` fields. The pinned library, its patch and build script
+are untouched.
+
+Checks of the call:
+- **Nothing else changed:** one process with the new library plays five committed episodes one after another, each equal on all 22 compared fields: S3L 180201, S5N 185111
+  and S6E 185202 of M155's `body` arm, and the HOLD1 and LIFE5 identity episodes of `std_stack` (82,891 decisions). The same run shows that the layers restart cleanly between stages.
+- It refuses a stage that is still running, a stage out of order, another difficulty and practice mode.
+
+## (c) Driver
+
+One process per game. `whole_game.GameNative` gives every stage's environment the same native player; `RepoState` puts every module of this repository back as it was before the
+first stage, so observation, fork histories and layers start afresh at each stage. Stack: DB + HOLD1 + LIFE5 + SWEPT+BODY (`full_stack.py`; the contact layer sits under LIFE5, so LIFE5's
+safety test reads the frames the shield plays with). M160's member has a switch, off.
+
+## (d) One whole pipeline game — and it is cleared on one credit
+
+Lineage 48600, Easy, seeds 175970–175975 (pipeline seeds; **plumbing only, not counted**). **All six stages cleared, no continue, 2 lives lost, 12 Bombs, 102,882 decisions, score 39.6M.**
+Every stage's clear passes the genuine-clear checks; no unexplained invulnerability.
+
+| Stage | Frames | Lives in reserve, start → clear | Bombs | Power | Score at the clear | Lives lost |
+|---|---|---|---|---|---|---|
+| 1 | 11,992 | 2 → 2 | 3 → 3 | 100 → 485 | 0.76M | 0 |
+| 2 | 12,842 | 2 → 2 | 3 → 4 | 575 → 435 | 3.48M | 0 |
+| 3 | 16,969 | 3 → 3 | 4 → 1 | 435 → 535 | 7.57M | 0 |
+| 4 | 15,817 | 4 → 4 | 1 → 1 | 405 → 540 | 15.16M | 0 |
+| 5 | 16,456 | 4 → 5 | 1 → 1 | 410 → 510 | 25.38M | 1 |
+| 6 | 28,806 | 5 → 5 | 1 → 0 | 585 → 545 | 39.60M | 1 |
+
+- **Lives grow along the game**: score lives from the clear bonuses, and LIFE5's free life on Stage 5. Bombs do not: the game enters Stage 4, 5 and 6 with one.
+- The open-loop replay from the single replay file (`games/48600_175970.replay.json.gz`) is equal to the game at every stage's start and end, 6 of 6, digests included.
+- The one `.tsr` file holds all six stages and passes the game's own `--verify-replay` without a desync, all six stages entered. Control: without instant dialogue it desyncs in Stage 1.
+- **One game says little about the rate.** It is one lineage on one set of seeds. The test is 48 games per difficulty.
+
+**Step 0: PASS.** 288,655 decisions (identity 82,891, game 102,882, replay 102,882) of ≤ 1M, plus about 50,000 plumbing decisions while the call was written (a committed S4L clear
+replayed three times and up to 600 frames of the next stage). Library 912f9d45… (`build_whole_game_sim.sh`); torch 2.9.1+cu128 CPU; Python 3.13.18. The identity child ran on its own before the
+game, with the same code. My first reading of the game's log needed a debug build and counted no stages; it was replaced by the resource log, nothing was played again.
+
+## Next
+
+Preregistration and the 96 games wait for M155 CP2 (M158 is final: HOLD1 stays on at Stage 5). Seeds 178700–178795 / 178800–178895 are scanned and free. The runner entry `m161-cp1` (12 shards of
+8 games; it builds the library itself), the rule, the map and the collection are written and tested; no counted game can start before the preregistration event.
+

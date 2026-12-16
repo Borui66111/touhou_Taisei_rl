@@ -28,6 +28,8 @@ import hashlib
 import json
 import os
 import pathlib
+import re
+import shutil
 import subprocess
 import sys
 import time
@@ -459,13 +461,19 @@ def cmd_collect(a):
 
 # ------------------------------------------------------------------ step 0
 def verify_tsr(exe, tsr, resources, storage):
-    """The unmodified game's own replay check (--verify-replay) on the one .tsr file that holds the whole game."""
-    env = dict(os.environ, TAISEI_SIM_SKIP_DIALOG_WAITS='1', TAISEI_RES_PATH=str(resources), TAISEI_STORAGE_PATH=str(storage), SDL_AUDIODRIVER='dummy',
-               SDL_VIDEODRIVER='dummy', TAISEI_RENDERER='null', TAISEI_AUDIO_BACKEND='null', TAISEI_LOGLVLS_CONSOLE='+d')
-    p = subprocess.run([str(exe), '--verify-replay', str(tsr)], env=env, capture_output=True, text=True, timeout=3600)
-    lines = (p.stdout + p.stderr).splitlines()
-    return {'returncode': p.returncode, 'desync': [x for x in lines if 'desync detected' in x][:2], 'stages_entered': sum('REPLAY_PLAY mode' in x for x in lines),
-            'sync_checks_ok': sum(x.rstrip().endswith(' OK') and 'Frame ' in x for x in lines)}
+    """The unmodified game code's own replay check (--verify-replay: it stops at the first desync) on the one .tsr file that holds the whole game. The stages it
+    really entered are read from its resource log (each stage asks for its own music). Control: without instant dialogue the same file must desync."""
+    out = {}
+    for skip in ('1', '0'):
+        env = dict(os.environ, TAISEI_SIM_SKIP_DIALOG_WAITS=skip, TAISEI_RES_PATH=str(resources), TAISEI_STORAGE_PATH=f'{storage}{skip}', SDL_AUDIODRIVER='dummy',
+                   SDL_VIDEODRIVER='dummy', TAISEI_RENDERER='null', TAISEI_AUDIO_BACKEND='null')
+        p = subprocess.run([str(exe), '--verify-replay', str(tsr)], env=env, capture_output=True, text=True, timeout=3600)
+        log = p.stdout + p.stderr
+        out[skip] = {'returncode': p.returncode, 'desync': [x for x in log.splitlines() if 'desync detected' in x][:2],
+                     'stages_entered': sorted({int(x) for x in re.findall(r"locate bgm 'stage(\d)", log)})}
+        shutil.rmtree(f'{storage}{skip}', ignore_errors=True)
+    return {**out['1'], 'control_without_instant_dialogue': out['0'],
+            'pass': out['1']['returncode'] == 0 and not out['1']['desync'] and out['0']['returncode'] != 0}
 
 
 def cmd_step0(a):
@@ -502,8 +510,8 @@ def cmd_step0(a):
     res['decisions'] = sum(ch.values()) + (0 if 'identity' in ch else res['identity']['decisions'])              # the identity child may have run on its own
     v = res.get('verify_replay_by_the_game')
     res['pass'] = bool(res['seed_scan']['free'] and all(res['models'].values()) and res['identity']['pass'] and res['replay']['pass'] and not res['pipeline']['chain']
-                       and len(g['stages']) >= 2 and all(x[0] for x in res['pipeline']['genuine']) and v and v['returncode'] == 0 and not v['desync']
-                       and v['stages_entered'] == len(g['stages']) and res['decisions'] <= CHECKS_LIMIT)
+                       and len(g['stages']) >= 2 and all(x[0] for x in res['pipeline']['genuine']) and v and v['pass']
+                       and v['stages_entered'] == [r['stage'] for r in g['stages']] and res['decisions'] <= CHECKS_LIMIT)
     (out / 'checks.json').write_text(json.dumps(res, indent=1, sort_keys=True, default=str) + '\n')
     print(json.dumps({k: res.get(k) for k in ('pass', 'decisions', 'seed_scan', 'pipeline', 'replay', 'verify_replay_by_the_game')}, default=str, indent=1))
     return 0 if res['pass'] else 1
