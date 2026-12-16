@@ -123,3 +123,29 @@ Read before any CP1 episode existed. `train/train.json`, `train/DATASET_CARD.jso
 - **The disclosed risk did not show.** Over phases 144–149 (ARM / M149): entropy 0.976 / 0.962, 0.947 / 0.962, 0.944 / 0.958; value loss 0.120 / 0.136, 0.134 / 0.138, 0.124 / 0.143; mean gradient norm
   before clipping 4.26 / 4.58, 4.30 / 4.26, 4.13 / 3.97, largest 17.5 / 34.3, 15.2 / 12.0, 14.7 / 17.8. Later phases stay at M149's level too.
 - **Bombs while alive** fell in all three lineages (48500 98 v 149, 48600 120 v 147, 48700 109 v 137), because death-bombs use part of the stock. So no sign of wasting Bombs while alive.
+
+## CP1 (run 3) — PASS, unambiguous → CP2 and the stack jobs are launched
+
+Runs 49827267477 / 49827305217 (6 shards, rc 0, 34–53 min; 240/240 episodes; 2,891,344 decisions). Learned-only: no shield, no rule; the policy's own Bombs.
+
+**Recall first: the skill is learned.** At 216 of 241 hits with a Bomb allowed in the death window the ARM policy's own Bomb saves the life: **0.896** (48500 0.92, 48600 0.84, 48700 0.91). CTRL: 12 of
+273 (0.044).
+
+| Row (24 pairs) | CTRL → ARM, genuine clears | Value ratio | ARM per lineage 48500 / 48600 / 48700 (CTRL) | ARM-only / CTRL-only |
+|---|---|---|---|---|
+| S1H | 18 → **24** | 1.179 | 8 / 8 / 8 (7 / 6 / 5) | 6 / 0 |
+| S2H | 4 → **22** | 1.944 | 7 / 8 / 7 (0 / 0 / 4) | 18 / 0 |
+| S3E | 12 → **21** | 1.286 | 8 / 6 / 7 (3 / 6 / 3) | 11 / 2 |
+| S3N | 8 → **14** | 1.388 | 7 / 3 / 4 (2 / 2 / 4) | 9 / 3 |
+| S3H | 0 → **6** | 2.170 | 2 / 3 / 1 (0 / 0 / 0) | 6 / 0 |
+| **All (120)** | 42 → **87: D +45** (bar +12) | **R 1.5932** (bar 1.08) | 32 / 28 / 27 (12 / 14 / 16) | 50 / 5 |
+
+- All 129 clears genuine (native status, stage clear, no continue, no game over). `recompute` is equal; a separate raw recount that imports no project code reproduces every number, and in all 240 episodes the
+  executed Bombs are exactly the Bombs in the policy's own action rows.
+- **Why it clears more: lives, not dodging.** The ARM is hit more often (433 v 301 hits, its episodes last longer), but loses fewer lives (counter 215 v 288). CTRL loses 262 of its 289 lives with a Bomb in stock, the
+  ARM 27 of 217.
+- **Transfer.** The recent phases hold no S1 and no S3E / S3N. Recall is 0.94 on S1H, 0.99 on S2H and 0.98 on S3H, but 0.73 on S3E and 0.79 on S3N.
+- **Bombs while alive** did not fall at test time (357 v 278), in longer episodes. Both arms are learned-only.
+
+**Amendment of the run count (supervisor, brief 20261217 lane B 1):** ≤ 4 runs instead of 3, the fourth only to collect CP2 / stack. No criterion, seed or budget changed. CP2: 12 shards, stop 800,600 each (own worst
+case; total if every shard hits its stop 19.63M < 20M hard).
