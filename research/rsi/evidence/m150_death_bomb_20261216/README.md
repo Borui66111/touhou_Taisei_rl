@@ -138,8 +138,8 @@ the other 551 pairs. All 677 reported clears genuine (DB 449, REF 228), stage an
 **Reading.**
 - **The gain is large, on every row, and in both kinds of seeds.** On the three rows with fully new seeds alone it is +49 of 144 (82 vs 33). Pooled seed-paired 228 / 7.
 - **Mechanism as intended.** 883 death-bombs requested, **883 accepted, none refused**, each confirmed natively with the expected stock cost and an unchanged deaths counter. With the accidental
-  ones, 916 of 1,870 hits are saved. Real life losses 1,351 → 954; those with a Bomb in stock 848 → **1**. That one is on S3H, in a phase where the skill mask forbids Bombs for the whole window.
-- **Nothing looks like abuse.** No hit within 150 frames after a saved one; median 1,688–4,062 frames to the next hit; at most 5 DB Bombs in one episode.
+  ones, 916 of 1,870 hits are saved. Real life losses 1,351 → 954; those with a Bomb in stock 848 → **1**. That one (48600 / 169221, cleared) is in the S3H boss's extra spell, where the game forbids Bombs.
+- **Nothing looks like abuse.** No hit within 150 frames after a saved one; median 1,687–4,062 frames to the next hit; at most 5 DB Bombs in one episode.
 - **What still limits the weak rows is an empty stock.** Every other remaining life loss (953 of 954) comes with no Bomb left. S3L (33/48), S5N (28/48), S4L (54/72) and S6E (12/48) have room left.
 - The supervisor's model for "all rescues work" predicted ≈ +196; the result is slightly above it.
 
@@ -151,7 +151,7 @@ deterministic **evaluation is not fully vendor-independent** either, despite the
 loading, before any decision was recorded. Re-run once, unchanged, locally, before any CP2 outcome was read: 15,280 decisions, cleared with 3 deaths. `crash_rerun/`. Counted as not cleared instead, D would be
 +220.
 
-**Limits.** H150 was formed on committed episodes that include the REF seeds of the seven 20k rows' models (only S5E / S5N / S6E seeds are fully new). The rule reacts in one frame, faster than a human. Three lineages share seeds; one
+**Limits.** H150 was formed on committed episodes that include the M145 REF seeds (S3H, S4H, S4N, S3L). The M148 REF episodes (S2L, S2H, S4L) were not read when it was formed, but they existed; only the S5E / S5N / S6E seeds are fully new. The rule reacts in one frame, faster than a human. Three lineages share seeds; one
 model family; 20k / 30k frame caps. The comparison says nothing about a death-bomb rule in other stacks. The new code has not been audited.
 
 **Decisions, final:** step 0 70,034 + CP1 3,039,748 + CP2 11,642,148 (the crash charged at its worst case) + re-run 15,280 + replays 172,864 = **14,940,074** (≤ 17M; hard 20M). 1 of ≤ 2 runs.
