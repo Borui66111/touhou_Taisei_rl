@@ -1,0 +1,39 @@
+{
+ "job_id": "m146-cp2-20261216",
+ "entry": "research/rsi/m146_broad_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M146 CP2 = final (lane B; prereg T-20261128-477, opened by the unambiguous CP1 T-20261128-487), shards 9-11 of 18: BROAD-143 and LATEH-125 in the M121 ARM stack on new seeds 184000-184423, 40 episodes each; stop 603,363 (equal budget share).",
+ "matrix": [
+  {
+   "name": "cp2-s9",
+   "args": [
+    "m146-cp2",
+    "--shard",
+    "9",
+    "--hard-stop",
+    "603363"
+   ]
+  },
+  {
+   "name": "cp2-s10",
+   "args": [
+    "m146-cp2",
+    "--shard",
+    "10",
+    "--hard-stop",
+    "603363"
+   ]
+  },
+  {
+   "name": "cp2-s11",
+   "args": [
+    "m146-cp2",
+    "--shard",
+    "11",
+    "--hard-stop",
+    "603363"
+   ]
+  }
+ ]
+}
