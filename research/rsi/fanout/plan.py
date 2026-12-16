@@ -149,6 +149,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m159_cap_check.py'}                       # m1
 ALLOWED_MODES |= {'m159-cap'}
 ALLOWED_ENTRIES |= {'research/rsi/m159_stage6_life.py'}                     # m159: the standard stack alone on Stage 6 at 40k (map); the paired AIM test stays closed (lane B)
 ALLOWED_MODES |= {'m159-map', 'm159-cp1'}
+ALLOWED_ENTRIES |= {'research/rsi/m162_aim_stage6.py'}                     # m162: AIM over the whole of Stage 6 against M159's map, one test (lane B)
+ALLOWED_MODES |= {'m162-cp1'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
