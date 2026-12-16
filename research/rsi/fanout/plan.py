@@ -129,6 +129,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m151_first_clears.py'}                   # m15
 ALLOWED_MODES |= {'m151-cp1'}
 ALLOWED_ENTRIES |= {'research/rsi/m152_hold_bombs.py'}                     # m152: M152 hold back proactive Bombs in the DB stack (HOLD1 / DBONLY), CP1 / CP2 (lane A)
 ALLOWED_MODES |= {'m152-cp1', 'm152-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m153_teach_deathbomb.py', 'research/rsi/m153_learned_eval.py'}   # m153: M153 death-bomb rule in the training rollouts (DBT vs SCALE-179), learned-only CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m153-checks', 'm153-train', 'm153-cp1', 'm153-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
