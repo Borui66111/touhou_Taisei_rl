@@ -231,12 +231,13 @@ class Rules(unittest.TestCase):
         self.assertAlmostEqual(g['mean_stages_cleared'], 8 / 3, 3)
 
     def test_queue(self):
-        s = m.run_specs()
-        self.assertEqual((len(s), len(set(s))), (96, 96))
-        parts = [m.fec.shard_of(s, i, 12) for i in range(12)]
-        self.assertTrue(all(len(p) == m.GAMES_PER_SHARD and sum(x[0] == 'e' for x in p) == 4 and len({x[1] for x in p}) == 3 for p in parts))
+        parts = [m.shard_specs(i) for i in range(24)]
+        s = [x for p in parts for x in p]
+        self.assertEqual((len(s), set(s)), (96, {(d, p, x) for d in m.DIFFS for p in m.PARENTS for x in m.FIRST[d]}))
+        self.assertTrue(all(len(p) == m.GAMES_PER_SHARD and {x[0] for x in p} == {'e' if i < 12 else 'n'} and len({x[1] for x in p}) == 3 for i, p in enumerate(parts)))
+        self.assertRaises(ValueError, m.shard_specs, 24)
         r = m.shard_stops(1_000_000)
-        self.assertTrue(r['ok'] and r['total_if_all_stop'] <= m.TOTAL_HARD_STOP and all(r['stops'][i] == m.shard_worst(i) for i in range(12)))
+        self.assertTrue(r['ok'] and r['total_if_all_stop'] <= m.TOTAL_HARD_STOP and all(r['stops'][i] == m.shard_worst(i) for i in range(24)))
 
 
 if __name__ == '__main__':

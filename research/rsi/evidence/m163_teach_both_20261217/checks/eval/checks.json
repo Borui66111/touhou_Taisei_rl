@@ -1,0 +1,179 @@
+{
+ "decisions": 47732,
+ "driver_sha256": "7f37317376c6b6ae28421bc75bdfc6ac0e22ff8338c518a79ce130ddbe8c5290",
+ "errors": [],
+ "first_verdict": {
+  "driver_sha256": "72b5033ae2e85bb61cc62f5206091223132acacfae866373f6256cfb0bfb5ddd",
+  "pass": false,
+  "rows_equal": false
+ },
+ "identity": {
+  "committed_on": "AMD EPYC 9V45 96-Core Processor",
+  "decisions": 9142,
+  "episode": "evidence/m153_teach_deathbomb_20261216/cp2/s3h/m153_dbt179_of_48600/learned/187420",
+  "here": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "killers": [
+   [
+    2173,
+    "projectile_end"
+   ],
+   [
+    3227,
+    "projectile_end"
+   ],
+   [
+    3526,
+    "projectile_end"
+   ],
+   [
+    6339,
+    "projectile_end"
+   ],
+   [
+    6696,
+    "body"
+   ],
+   [
+    7250,
+    "laser"
+   ],
+   [
+    9084,
+    "projectile_swept_only"
+   ]
+  ],
+  "p_bomb_max_abs_diff": 1.000000000001e-06,
+  "p_bomb_rows_different": 7,
+  "record_equal": true,
+  "report_equal": true,
+  "rows_equal": false,
+  "rows_equal_but_p_bomb": true,
+  "rows_ok": true,
+  "same_vendor": false
+ },
+ "library_sha256": "9f333b7f5da3319c9086d9ea1a50e1c02ab8c3f20220e1736b0e3e27f093bf41",
+ "m153_learned_eval_sha256": "1ac358539665917edfd703724c5f0b46a850285b5b010421cce1eae65a122fa4",
+ "models": {
+  "m163_dbt179_of_48500": "1ae2a7934a0c608d5a94e81b329761949d3d0ad111938fa607f53cf47326f74d",
+  "m163_dbt179_of_48600": "9c9a6a863c08dc0adc99e8df9fc84736139f202e20cc33c3dde787501fd4ad69",
+  "m163_dbt179_of_48700": "e66eaff23a86375eacde0aaf3be9b6fa82b49a97855446d4266d6832773e9eda"
+ },
+ "part": "eval",
+ "pass": true,
+ "pipelines": {
+  "s4h": {
+   "cap": 20000,
+   "cleared": false,
+   "deaths": 3,
+   "decisions": 9994,
+   "genuine": false,
+   "independent_checked": 9995,
+   "independent_mismatches": 0,
+   "killers": [
+    [
+     1683,
+     "laser"
+    ],
+    [
+     2682,
+     "projectile_end"
+    ],
+    [
+     6996,
+     "projectile_end"
+    ],
+    [
+     9936,
+     "projectile_end"
+    ]
+   ],
+   "seed": 178896
+  },
+  "s5e": {
+   "cap": 30000,
+   "cleared": false,
+   "deaths": 3,
+   "decisions": 14298,
+   "genuine": false,
+   "independent_checked": 14299,
+   "independent_mismatches": 0,
+   "killers": [
+    [
+     5585,
+     "projectile_end"
+    ],
+    [
+     8634,
+     "projectile_end"
+    ],
+    [
+     12183,
+     "laser"
+    ],
+    [
+     12447,
+     "laser"
+    ],
+    [
+     14240,
+     "projectile_end"
+    ]
+   ],
+   "seed": 178897
+  }
+ },
+ "replay": {
+  "committed_digest": "10483240117253083005",
+  "deaths": 3,
+  "decisions": 14298,
+  "digest_equal": true,
+  "episode": "/home/claude/rsi_worker/research/rsi/evidence/m163_teach_both_20261217/checks/eval/pipeline/s5e/178897",
+  "final_digest": "10483240117253083005",
+  "frames": 14298,
+  "pass": true,
+  "won": false
+ },
+ "seed_scan": {
+  "blocks": {
+   "175340-175435": {
+    "block": [
+     175340,
+     175435
+    ],
+    "block_value_hits": [],
+    "files_scanned": 253517,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 131550,
+    "used_overlaps": []
+   },
+   "178896-178905": {
+    "block": [
+     178896,
+     178905
+    ],
+    "block_value_hits": [],
+    "files_scanned": 253517,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 131550,
+    "used_overlaps": []
+   }
+  },
+  "free": true
+ },
+ "task": "M163",
+ "training_driver_sha256": "9dc7f4c4997931ad0e8f6f323b110c0c4b043b3db761ef1eecf26d0422d14e56"
+}

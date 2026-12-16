@@ -16,7 +16,7 @@ seeds per game, one per stage. Caps 20k / 20k / 20k / 20k / 30k / 40k.
   AND the lowest-seed cleared game replays digest-equal from its single replay file. Normal: the same bar, a separate claim. 0 of 48 = NOT SHOWN.
 STEP 0 (<= 1M): `identity` = committed episodes of Stages 3, 5 and 6 and of every switch, played one after another in ONE process with the new library
   (fresh resets): library, stack and restart between stages are exact; `pipeline` = one whole game (48600, Easy, 175970-175975) + its open-loop replay.
-BUDGET: <= 16M decisions, hard 19M; 12 shards of 8 games, a shard's stop = min(its own worst case, its equal share of what is left). Jobs <= 330 min. A game cut by a
+BUDGET: <= 16M decisions, hard 19M; 24 shards of 4 games (0-11 Easy, 12-23 Normal; brief 20261217-c), a shard's stop = min(its own worst case, its equal share of what is left). Jobs <= 330 min. A game cut by a
   stop makes the test INCOMPLETE. A crashed game follows T-20261128-470 (one unchanged re-run, else not cleared; never dropped).
 Modes: game / identity / replay (children), step0, m161-cp1 (runner entry, --shard i; builds the game library first), shard-stops, collect, recompute, seed-scan.
 """
@@ -56,7 +56,7 @@ PIPE_FIRST = {'e': 175970, 'n': 175976}
 ROWS = GROUPS = tuple(f's{k}{d}' for d in DIFFS for k in CAPS)
 STAGES = {f's{k}{d}': (k, v, CAPS[k], [f + k - 1 for f in FIRST[d]]) for d, v in DIFFS.items() for k in CAPS}
 CONTACT, HOLD1_STAGE5 = m155.BODY, True                                       # the step-0 stack; the preregistration fixes the counted one (brief's rule)
-SHARDS, GAMES_PER_SHARD = {'cp1': 12}, 8
+SHARDS, GAMES_PER_SHARD = {'cp1': 24}, 4
 BUDGET, TOTAL_HARD_STOP, MIN_GAMES = 16_000_000, 19_000_000, 5
 JOBS = {'cp1': 'm161-cp1-20261217'}
 PREFIX = 'm161_game_short143_of_'
@@ -308,14 +308,21 @@ def game_worst():
     return sum(c + 15 for c in CAPS.values())
 
 
-def run_specs():
-    """Seed-major [(diff, lineage, first seed)]; the order rotates, so that every shard mixes difficulties and lineages."""
-    per = [(d, p) for p in PARENTS for d in DIFFS]
-    return [(*per[(i // 2 + k) % 6], FIRST[per[(i // 2 + k) % 6][0]][i]) for i in range(16) for k in range(6)]
+def run_specs(diff):
+    """One difficulty, seed-major [(diff, lineage, first seed)]; the lineage order rotates every four seeds, so that every shard mixes lineages."""
+    return [(diff, PARENTS[(i // 4 + k) % 3], FIRST[diff][i]) for i in range(16) for k in range(3)]
+
+
+def shard_specs(i):
+    """Shards 0-11 = Easy, 12-23 = Normal: 4 games each."""
+    if not 0 <= int(i) < SHARDS['cp1']:
+        raise ValueError('shard out of range')
+    n = SHARDS['cp1'] // len(DIFFS)
+    return fec.shard_of(run_specs(list(DIFFS)[int(i) // n]), int(i) % n, n)
 
 
 def shard_worst(i):
-    return len(fec.shard_of(run_specs(), i, SHARDS['cp1'])) * game_worst()
+    return len(shard_specs(i)) * game_worst()
 
 
 def shard_stops(used):
@@ -388,7 +395,7 @@ def cmd_runner(a):
     if int(a.hard_stop) > shard_worst(a.shard):
         sys.exit("per-shard hard stop above this shard's own worst case")
     lib, res = game_library(a)
-    out, specs, cut = pathlib.Path(a.out_dir) / 'cp1', fec.shard_of(run_specs(), a.shard, SHARDS['cp1']), []
+    out, specs, cut = pathlib.Path(a.out_dir) / 'cp1', shard_specs(a.shard), []
     (out / 'games').mkdir(parents=True, exist_ok=True)
     bud = m93.Budget(out / f'budget_{a.shard}.json', int(a.hard_stop))
 
@@ -416,7 +423,8 @@ def compute(out_dir):
     out_dir, out = pathlib.Path(out_dir), {'difficulties': {}}
     for d in DIFFS:
         if any(not (out_dir / 'cp1' / 'games' / f'{p}_{x}.json').exists() for p in PARENTS for x in FIRST[d]):
-            return {'verdict': 'INCOMPLETE'}
+            out['difficulties'][d] = {'verdict': 'INCOMPLETE', 'lowest_cleared_game': None}                     # the two claims are separate
+            continue
         games = [load_game(out_dir, 'cp1', p, x, d) for x in FIRST[d] for p in PARENTS]
         bad = {f"{g['lineage']}/{g['first_seed']}": chain_ok(g) for g in games if chain_ok(g)}
         won = [g for g in games if g['one_credit_clear']]
@@ -438,7 +446,7 @@ def cmd_collect(a):
     m93, od = m112.apply(ROWS[0], 'cp1'), pathlib.Path(a.out_dir)
     _, runners = fec.collect_outputs(pathlib.Path(a.results_dir) / JOBS['cp1'], 'cp1', od / 'cp1')
     r = compute(od)
-    if r['verdict'] == 'INCOMPLETE':
+    if all(v == 'INCOMPLETE' for v in r['verdict'].values()):
         sys.exit('M161 games incomplete')
     for d, x in r['difficulties'].items():
         if x['lowest_cleared_game'] is not None and not (od / f'replay_{d}.json').exists():
