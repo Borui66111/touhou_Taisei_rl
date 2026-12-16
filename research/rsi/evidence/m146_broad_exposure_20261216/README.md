@@ -116,3 +116,22 @@ validate_rebuilt_sim PASS, torch 2.9.1+cu128 CPU, Python 3.13.18). Pinned math e
   The total budget of M146 is unchanged.
 - The seed scan was run before M147 existed. Re-run just before the preregistration, the block's only hits are M147's own pipeline seeds
   183980–183985 (reserved for M147 by the brief, never used here).
+
+## Preregistration
+
+**T-20261128-477** @ 59aec8f2, pushed before any counted phase.
+
+## Training — complete, integrity PASS
+
+Run **49659347470** (3 jobs, 111–120 min; 48500 on Intel 6975P-C, 48600 and 48700 on AMD 9V74); 3 × 652,288 = **1,956,864 decisions** (window
+replay 200,704 + 18 phases each). `train/train.json`: manifests, windows, parents, rows, stages, difficulties, caps, lengths, seeds and
+labels ok on all 54 phases; labels = confirmed Bombs everywhere, none on a not-alive state. `train/DATASET_CARD.json`.
+
+| Lineage | BROAD-143 sha256 | Rule-Bomb labels S3L / S5N / S2L / S4L / S2H / S3H |
+|---|---|---|
+| 48500 | bd7e021a312d… | 27 / 12 / 4 / 21 / 1 / 12 |
+| 48600 | e2ac9871e2d5… | 27 / 12 / 9 / 24 / 3 / 21 |
+| 48700 | 35eb2a9cb900… | 31 / 13 / 8 / 26 / 3 / 16 |
+
+M145 became final while this training played (SHORT-143 vs LATEH-125, T-20261128-479). By the brief it changes nothing here: the parent stays
+LATEH-125 and REF stays LATEH-125.
