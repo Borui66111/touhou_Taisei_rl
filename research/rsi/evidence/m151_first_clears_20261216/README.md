@@ -1,0 +1,35 @@
+# M151 — First clears on rows nobody has cleared (lane B, eval only, single run)
+
+Brief `claude/taisei-rsi-worker-brief-20261216-d.md`, lane B 3 (supervisor Cycle 107); opened only by the M150 CP1 pass. Driver
+`research/rsi/m151_first_clears.py` (thin wrapper over the pinned `m150_death_bomb.py` 3cf50043), tests `test_m151_first_clears.py` (5).
+
+**H151:** SHORT-143 in the DB stack (M150's death-bomb rule in the M121 ARM stack) clears Stage 5 Hard, Stage 6 Normal, Stage 5 Lunatic and Stage 6 Hard
+at least sometimes.
+
+## Design
+
+DB arm only, 30k cap, 16 new seeds × 3 lineages = 48 episodes per row: S5H 186000–186015, S6N 186100–186115, S5L 186200–186215, S6H 186300–186315.
+Pipelines 186990–186993. No dev seed, no sealed seed. 12 shards of 16 episodes.
+
+## Criteria (brief, verbatim in substance; per row, no pooling; fixed before any counted episode)
+
+- **SUPPORTED** iff ≥ **3/48** genuine clears AND the lowest-seed clear replays digest-equal. **FALSIFIED** iff 0/48. Else INDETERMINATE.
+- The claim is a capability of the whole stack, not of the DB rule: there is no REF arm.
+
+**Report:** mean value, boss phase reached, real life losses with a Bomb in stock, the last three hits of every episode.
+
+**Budget:** ≤ 4.5M decisions, hard 5.8M. A shard's stop = min(its own worst case, its equal share of what is left). An episode cut by a stop makes the task
+INCOMPLETE. Crash rule T-20261128-470. A job that dies before playing any episode is relaunched unchanged. Jobs ≤ 330 min.
+
+## Step 0 checks — PASS (157,132 decisions ≤ 250,000; local 2 cores, pinned math env; library 24390655…, validate_rebuilt_sim PASS; torch 2.9.1+cu128 CPU; Python 3.13.18)
+
+- The gate is open: M150 CP1 passed (T-20261128-492). Pins and the model gates OK. Seed blocks 186000–186399 and 186990–186999 free.
+- One DB pipeline per row (48600; plumbing only, not counted): stage and difficulty right at every state, death-bombs accepted 0 / 2 / 2 / 1 (S5H / S6N / S5L / S6H), none refused,
+  none of the four episodes cleared. Open-loop replays digest-equal 4/4.
+
+**Limits (disclosed in advance).** Three lineages share 16 seeds per row; a row at exactly 3/48 is weak evidence of a rate; there is no REF arm, so nothing here says what
+the DB rule adds on these rows.
+
+## Preregistration
+
+**T-20261128-494**, pushed before any counted episode. Specs m151-cp1-20261216-a … -d (3 shards each), one job_id.
