@@ -48,3 +48,26 @@ line to 0.5M; the task's budget and hard stop are unchanged.
 **Limits (disclosed in advance).** The item was found on S5N 185100–185104. REF outcomes are known. The rows S5H and S5L have almost no REF clears, so D there can
 hardly fall. Lineages share seeds. M155 may change the shield in parallel, so a combination needs its own check.
 
+## Step 0 checks — PASS (451,135 decisions; library a9a778ae…, validate_rebuilt_sim PASS; torch 2.9.1+cu128 CPU; Python 3.13.18)
+
+- Pins and model gates OK. REF recount: 42 / 28 / 3 / 2 of 48, as briefed. Seed blocks free; the paired seeds are held only by files of the tasks excused by name.
+- **The item is the same on every Stage 5 difficulty:** frame 3,936 at (160, 170) on S5E, S5H and S5L too (one committed episode each, and all 96 short episodes).
+  It is in the agent's own observation (`obs['items']`, type 10) for 333–397 frames. All three committed episodes lost it.
+- **Mechanism gate PASS** (runs 49792422096 / 49792437718, 96 short episodes rc 0):
+
+  | Row (12 pairs) | Collected, rule on | Collected, rule off | Hits before frame 4,400, on / off |
+  |---|---|---|---|
+  | S5E | 12 / 12 | 2 / 12 | 6 / 6 |
+  | S5H | 12 / 12 | 0 / 12 | 14 / 14 |
+  | S5L | 12 / 12 | 1 / 12 | 21 / 21 |
+  | S5N | 12 / 12 | 3 / 12 | 10 / 10 |
+  | **All** | **48 / 48** (bar 60 %) | 6 / 48 | 51 / 51 (bar +0.25 per episode) |
+
+  The first action the rule changes comes after the item appears; every pair is equal up to it. On S5N 48600 / 175310 the
+  player reaches the item's column about 47 frames after it appears and waits there; the life arrives 246–310 frames after it appears.
+- Rule off = the committed M150 episode S5N 48600 / 185100 (made on an Intel runner; this host is Intel) on every field, including the death-bomb record.
+
+## Preregistration
+
+**T-20261128-506**, pushed before any counted episode. Specs m156-cp1-20261216-a / -b (3 shards each), one job_id, stops = min(own worst case, equal share of the hard
+budget).
