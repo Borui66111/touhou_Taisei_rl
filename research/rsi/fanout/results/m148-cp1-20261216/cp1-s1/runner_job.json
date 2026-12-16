@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m148-cp1",
+  "--shard",
+  "1",
+  "--hard-stop",
+  "765816"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6975P-C"
+ },
+ "job_id": "m148-cp1-20261216",
+ "name": "cp1-s1",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "49693308109",
+  "GITHUB_SHA": "aec3d242b97bc162e9f709d7cd6aa22f148edc50",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "7be01527d84da0bd08c8d061d851cf276d2b43f7a58e9cf8776e67ab3623849a",
+ "wall_s": 2882.2
+}
