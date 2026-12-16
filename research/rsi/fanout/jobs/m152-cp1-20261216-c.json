@@ -1,0 +1,39 @@
+{
+ "job_id": "m152-cp1-20261216",
+ "entry": "research/rsi/m152_hold_bombs.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M152 CP1 (lane A; prereg T-20261128-496): hold back proactive Bombs in the death-bomb stack, HOLD1 + DBONLY on S3L / S2L / S4L / S5N; shards 6,7,8 of 12, 32 episodes each, stops 720480, 720480, 720480",
+ "matrix": [
+  {
+   "name": "cp1-s6",
+   "args": [
+    "m152-cp1",
+    "--shard",
+    "6",
+    "--hard-stop",
+    "720480"
+   ]
+  },
+  {
+   "name": "cp1-s7",
+   "args": [
+    "m152-cp1",
+    "--shard",
+    "7",
+    "--hard-stop",
+    "720480"
+   ]
+  },
+  {
+   "name": "cp1-s8",
+   "args": [
+    "m152-cp1",
+    "--shard",
+    "8",
+    "--hard-stop",
+    "720480"
+   ]
+  }
+ ]
+}
