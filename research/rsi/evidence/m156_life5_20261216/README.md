@@ -71,3 +71,29 @@ hardly fall. Lineages share seeds. M155 may change the shield in parallel, so a 
 
 **T-20261128-506**, pushed before any counted episode. Specs m156-cp1-20261216-a / -b (3 shards each), one job_id, stops = min(own worst case, equal share of the hard
 budget).
+
+## Result — SUPPORTED
+
+Runs 49800845027 / 49800859297 (6 shards; 192/192 episodes rc 0; 3,119,461 decisions; replays 68,083).
+
+| Row (48 pairs, 30k) | REF → LIFE5 | Value ratio | LIFE5 per lineage 48500 / 48600 / 48700 (REF) | LIFE5-only / REF-only |
+|---|---|---|---|---|
+| S5E | 42 → **48** | 1.060 | 16 / 16 / 16 (12 / 15 / 15) | 6 / 0 |
+| S5N | 28 → **44** | 1.211 | 14 / 16 / 14 (9 / 9 / 10) | 17 / 1 |
+| S5H | 3 → **29** | 1.667 | 9 / 12 / 8 (0 / 2 / 1) | 28 / 2 |
+| S5L | 2 → **15** | 1.591 | 8 / 4 / 3 (1 / 1 / 0) | 15 / 2 |
+| **All (192)** | 75 → **136: D +61** (bar +14) | **R 1.3823** (bar 1.04) | 47 / 48 / 41 (22 / 27 / 26) | 66 / 5 |
+
+- All 136 clears genuine; 0 pairing mismatches of 192; every requested death-bomb accepted; lowest-seed LIFE5 clears replay digest-equal 4/4; `recompute` and a separate raw recount
+  reproduce the table.
+- **Without S5N 185100–185104** (the seeds on which the item was found): **D +54** of 177. Seed bootstrap of D (report only): +48 to +74.
+- **The life was collected in 192 of 192 episodes**, with 0 hits while the rule was steering (53,191 decisions).
+- **Where the clears come from: the extra life, not fewer hits.** 71 of the 136 clears (S5E 3, S5N 27, S5H 26, S5L 15) come after three or more lost lives, which is game over without an extra life.
+  Real life losses per episode rise on S5N, S5H and S5L (2.50 → 2.71, 2.96 → 3.33, 3.08 → 3.79), because the episodes last longer.
+- Every real life loss still comes with an empty Bomb stock.
+
+**What this does not show.** The rule exploits one item that the game drops at the same frame and place in every Stage 5 run. It is a legitimate pickup that any player can make, and the
+rule itself hard-codes nothing, but the gain is specific to Stage 5: nothing here says that items help elsewhere (M154's general item gate failed). It is a fixed rule, not a learned skill. No
+row claims were preregistered; S5H 29/48 and S5L 15/48 are reported as they are. Combinations with M152 (HOLD1) and M155 are untested.
+
+**Total:** 3,638,679 of 4M decisions (step 0 451,135 + test 3,119,461 + replays 68,083), single run.
