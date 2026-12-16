@@ -102,3 +102,24 @@ M149's.
 ## Preregistration
 
 Ledger event **M153 preregistration** (ID in `research/rsi/trajectory/events.jsonl`), pushed before any counted phase or episode.
+
+## Training (run 2 of ≤ 3) — integrity PASS (run 49784590381; 3/3 chains 144–179 complete, rc 0, 192 / 190 / 185 min for 48500 / 48600 / 48700; 3,311,616 decisions)
+
+Read before any CP1 episode existed. `train/train.json`, `train/DATASET_CARD.json`.
+
+- **Integrity:** manifests, windows, parents, schedule, caps, lengths, seeds, labels = confirmed Bombs, model shas ok on all 108 phases. 507 death-bombs requested, **507 accepted**; the stored
+  log-probability equals the recomputed one (largest difference 6e-6). Phase 144 equals CTRL's up to the first death-bomb request in **all three** lineages (48600 on the same CPU vendor = the
+  preregistered check; 48500 and 48700 across vendors, reported). M111's stricter report check is false, as expected: death-bombs are labels on not-alive states (Amendment A condition used).
+- **The skill is learned in the rollouts.** P(Bomb) of the policy's own skill head at window states with a Bomb allowed, by phase group:
+
+  | Phases | 48500 | 48600 | 48700 |
+  |---|---|---|---|
+  | 144 (first) | 0.000 | 0.000 | 0.000 |
+  | 144–149 | 0.23 | 0.38 | 0.36 |
+  | 150–155 | 0.78 | 0.76 | 0.72 |
+  | 156–167 | 0.94 | 0.90 | 0.87 |
+  | 168–179 | 0.95 | 0.89 | 0.93 |
+
+- **The disclosed risk did not show.** Over phases 144–149 (ARM / M149): entropy 0.976 / 0.962, 0.947 / 0.962, 0.944 / 0.958; value loss 0.120 / 0.136, 0.134 / 0.138, 0.124 / 0.143; mean gradient norm
+  before clipping 4.26 / 4.58, 4.30 / 4.26, 4.13 / 3.97, largest 17.5 / 34.3, 15.2 / 12.0, 14.7 / 17.8. Later phases stay at M149's level too.
+- **Bombs while alive** fell in all three lineages (48500 98 v 149, 48600 120 v 147, 48700 109 v 137), because death-bombs use part of the stock. So no sign of wasting Bombs while alive.
