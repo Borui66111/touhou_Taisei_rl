@@ -110,3 +110,28 @@ after M150's result event (T-20261128-498).
   so real life losses fall slightly (S3L 2.04 v 2.23, S4L 1.94 v 2.19, S5N 2.19 v 2.50). Proactive Bombs per episode: 3.5 v 5.7 on S3L.
 - **DBONLY splits by row:** best on S4L (46), no gain on S3L, and S5N falls by one. Holding back every early Bomb adds two to four times as many hits as HOLD1 does.
 - **Limits.** S2L had no headroom (47 of 48 in REF). Choosing between two arms inflates D; CP2 on new seeds is the test.
+
+## CP2 (new seeds) and result — SUPPORTED
+
+Runs 49798716658 / 49798729628 / 49798746977 / 49798761556 / 49798779286 (15 shards, 85–177 min; 480/480 episodes rc 0; 8,468,546 decisions; replays 96,391). Both arms
+played here.
+
+| Row (48 pairs) | REF → HOLD1 | Value ratio | HOLD1 per lineage 48500 / 48600 / 48700 (REF) | HOLD1-only / REF-only | Row claim |
+|---|---|---|---|---|---|
+| S3L | 33 → **43** | 1.089 | 14 / 14 / 15 (10 / 14 / 9) | 12 / 2 | **holds** |
+| S2L | 46 → 47 | 1.010 | 15 / 16 / 16 (14 / 16 / 16) | 1 / 0 | not shown (no headroom) |
+| S4L | 33 → **44** | 1.080 | 15 / 15 / 14 (10 / 10 / 13) | 13 / 2 | **holds** |
+| S5N | 29 → 29 | 1.002 | 5 / 10 / 14 (7 / 11 / 11) | 9 / 9 | not shown |
+| S6E | 5 → **17** | 1.066 | 3 / 9 / 5 (1 / 3 / 1) | 14 / 2 | **holds** |
+| **All (240)** | 146 → **180: D +34** (bar +16) | **R 1.0494** (bar 1.02) | 52 / 64 / 64 (42 / 54 / 50) | 49 / 15 | |
+
+- All 326 clears genuine; 0 pairing mismatches of 240; 648 of 648 (HOLD1) and 395 of 395 (REF) requested death-bombs accepted; lowest-seed HOLD1 clears replay digest-equal 5/5;
+  `recompute` and a separate raw recount reproduce the table. Seed bootstrap of D (report only): +20 to +48.
+- **Consequence (preregistered): HOLD1 is the Bomb policy of the standard stack.** Keep the last Bomb for a death-bomb: no proactive Bomb at stock 1.
+- **Mechanism.** HOLD1 is hit more often (4.95 v 3.91 hits per episode) but saves far more hits (2.98 v 1.69 death-bombs), so real life losses fall from 2.23 to 1.98 per
+  episode. Finished boss attacks take about as long in both arms, so the missing Bomb damage does not drag the fights out.
+- **S5N does not repeat CP1** (35 v 28 there, 29 v 29 here). 48700 gains 3, 48500 and 48600 together lose 3. No claim on Stage 5 Normal.
+- Every real life loss in both arms comes with an empty stock. The next gain has to come from fewer hits or more stock.
+- I looked at the raw recount once with 14 of 15 shards in (D +32 of 208). Nothing depended on it; the verdict uses the complete set.
+
+**Total:** 14,640,532 of 17M decisions (checks 130,018 + CP1 5,945,577 + CP2 8,468,546 + replays 96,391), 2 of ≤ 3 runs.
