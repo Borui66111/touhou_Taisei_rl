@@ -67,6 +67,6 @@ rows); seeds shared by three lineages; one model family.
 
 ## Preregistration
 
-Ledger event **@@EID@@** ("M148 preregistration", criteria above), committed and pushed before any counted episode. Specs: m148-cp1-20261216-a … -f (shards
+Ledger event **T-20261128-483** ("M148 preregistration", criteria above), committed and pushed before any counted episode. Specs: m148-cp1-20261216-a … -f (shards
 0–17, one job_id). Read before it: the committed COMB numbers in the table, M147's result (LATEH-125) and the single check episodes above. No M146 outcome
 was read.
