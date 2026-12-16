@@ -2,6 +2,7 @@
 from brief 2026-12-17 lane B 3, queue / stops, seed gates, binding. Imports only; no native library."""
 import argparse
 import ast
+import importlib.util
 import math
 import pathlib
 import sys
@@ -12,7 +13,9 @@ from fractions import Fraction as F
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / 'my_test'))
-import aim_layer as al  # noqa: E402
+HAVE_NP = importlib.util.find_spec('numpy') is not None
+if HAVE_NP:
+    import aim_layer as al  # noqa: E402
 import m159_boss_alignment as ba  # noqa: E402
 import m159_stage6_life as m  # noqa: E402
 
@@ -33,6 +36,7 @@ def big(x=240.0, y=200.0, sid=7, dmg=1, hp=28000.0):
     return (sid, x, y, hp, 28000.0, dmg)
 
 
+@unittest.skipUnless(HAVE_NP, 'obs_tskill3 needs numpy')
 class Rule(unittest.TestCase):
     def step(self, o, a):
         return al.ll.next_xy(*al.ll.player_xy(o), a)
