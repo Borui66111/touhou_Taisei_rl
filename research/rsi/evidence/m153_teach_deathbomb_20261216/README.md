@@ -80,3 +80,25 @@ cleared; never dropped).
 
 **Fallback:** FALSIFIED with recall ≥ 0.8 → lives are not what limits the policy alone; then fewer hits is the only lever.
 
+## Step 0 — PASS (359,788 decisions ≤ 700,000; local Intel 2-core session, pinned math env; library 5889c289…, validate_rebuilt_sim PASS; torch 2.9.1+cu128 CPU; Python 3.13.18)
+
+- **(a) Identity, rule off** (48600, index 144; committed phase made on an Intel runner, replayed here on Intel = like for like): steps, labels, skill
+  rows, Bomb record and all 49 updates' statistics identical to M149's. The window 136–143 is digest-equal. So the new layer changes nothing when off.
+- **(b) Plumbing, rule on** (S3 Hard, standing smoke seeds 47900+, 16,384 decisions, never counted): 7 hits, 4 with a Bomb allowed → **4 death-bombs requested,
+  4 accepted**, no death counted. 8 labels = 8 confirmed Bombs (4 from the M98 rule, 4 from the new one). The stored log-probability equals the recomputed one for the
+  executed Bomb (largest difference 4e-6).
+- **(c) Evaluation child:** M106's committed learned-only episode (48600 index 80, S3E 136800) is reproduced exactly (report, every decision row). SHORT-143 (48600) played one
+  pipeline seed per row; replays digest-equal 5/5. S3E was cleared without a hit; on the other rows the policy used **0 of 11** chances to death-bomb.
+- **(d) How the recipe labels the window** (M149 segment 1, `checks/label_reading.json`): **8,580 of 8,581** window states where a Bomb was allowed carry the label "no Bomb"
+  (99.99 %), and 716 of 737 training hits came with a Bomb in stock. The supervisor's reading holds.
+- **Seed scan:** 187000–187499 and 187990–187999 free. The first scan wrongly included 187980–187983, which are M154's pipeline seeds (brief); the block was corrected to
+  the brief's and only the scan repeated (`first_seed_scan` in `checks/eval/checks.json`). The correction touches no episode code.
+
+**A risk seen in step 0, disclosed before training:** the parent's skill head is extremely sure of "no Bomb" in the window (P(Bomb) 5e-14 to 5e-9 in the smoke phase), so the first
+executed death-bombs are stored with log-probabilities of −20 to −31. PPO's ratio for those few samples can become very large once the label loss raises P(Bomb). The same happened for
+the M98 rule's Bombs in M106 and the chain stayed healthy; nothing is changed here (one factor), but entropy, value loss and gradient norms of the first phases will be reported next to
+M149's.
+
+## Preregistration
+
+Ledger event **M153 preregistration** (ID in `research/rsi/trajectory/events.jsonl`), pushed before any counted phase or episode.

@@ -16,7 +16,7 @@ mean-value ratio.
 RECALL = share of the hits with a Bomb allowed at some decision of the native death window at which the policy's own Bomb is accepted in it.
 Step 0: pins; model gates; seed scan; identity = M106's committed learned-only episode (48600 index 80, S3E 136800) exact; SHORT-143 (48600) on one
 pipeline seed per row + replay digest-equal.
-Modes: episode / replay (children), step0, m153-cp1 / m153-cp2 (runner entries, --shard i), shard-stops, collect, recompute, seed-scan.
+Modes: episode / replay (children), step0, rescan, m153-cp1 / m153-cp2 (runner entries, --shard i), shard-stops, collect, recompute, seed-scan.
 """
 from __future__ import annotations
 
@@ -46,7 +46,7 @@ ROWS = tuple(SD)
 BASE = {'s1h': 187000, 's2h': 187100, 's3e': 187200, 's3n': 187300, 's3h': 187400}
 SEEDS = {'cp1': {g: list(range(b, b + 8)) for g, b in BASE.items()}, 'cp2': {g: list(range(b + 20, b + 36)) for g, b in BASE.items()}}
 PIPE = {g: 187990 + i for i, g in enumerate(ROWS)}
-SCAN_BLOCKS = ((187000, 187499), (187980, 187999))
+SCAN_BLOCKS = ((187000, 187499), (187990, 187999))                  # 187980-187989 are M154's pipelines (brief)
 LANE_B = (180000, 189999)
 USED = [(104000, 109999), (120000, 181999), (183000, 186999), (42152, 42167), (43000, 43099)]
 SEALED = range(43000, 43100)
@@ -530,6 +530,12 @@ def cmd_recompute(a):
     return 0 if same else 1
 
 
+def step0_pass(rec):
+    return bool(not rec['errors'] and rec['seed_scan']['free'] and all(rec['models'].values())
+                and all(rec['identity'][x] for x in ('report_equal', 'rows_equal', 'skill_summary_equal'))
+                and sorted(rec['pipelines']) == sorted(ROWS) and all(x['replay'] for x in rec['pipelines'].values()))
+
+
 def cmd_step0(a):
     out = OUT_DIR / 'checks' / 'eval'
     work = pathlib.Path(a.work_dir)
@@ -563,11 +569,23 @@ def cmd_step0(a):
     errs = sh['pipeline'].pool_run([lambda g=g: one(g) for g in ROWS], a.nproc)
     rec['errors'] = [str(e) for e in errs]
     rec['decisions'] = sum(json.loads((out / 'budget.json').read_text())['charged'].values())
-    rec['pass'] = bool(not errs and rec['seed_scan']['free'] and all(rec['models'].values())
-                       and all(rec['identity'][x] for x in ('report_equal', 'rows_equal', 'skill_summary_equal'))
-                       and sorted(rec['pipelines']) == sorted(ROWS) and all(x['replay'] for x in rec['pipelines'].values()))
+    rec['pass'] = step0_pass(rec)
     _wj(out / 'checks.json', rec)
     print(json.dumps({x: rec[x] for x in ('pass', 'identity', 'pipelines', 'errors', 'decisions')}, indent=1), rec['seed_scan']['free'])
+    return 0 if rec['pass'] else 1
+
+
+def cmd_rescan(_):
+    """Step 0 again, seed scan only (the first scan block wrongly held M154's pipeline seeds); episodes and replays are not repeated."""
+    f = OUT_DIR / 'checks' / 'eval' / 'checks.json'
+    rec = json.loads(f.read_text())
+    if not rec['seed_scan']['free']:
+        rec['first_seed_scan'] = rec['seed_scan']
+    rec['episodes_played_with_driver_sha256'] = rec.get('episodes_played_with_driver_sha256', rec['driver_sha256'])
+    rec.update(seed_scan=seed_scan(), driver_sha256=sha256(__file__))
+    rec['pass'] = step0_pass(rec)
+    _wj(f, rec)
+    print(json.dumps({'free': rec['seed_scan']['free'], 'pass': rec['pass'], 'decisions': rec['decisions']}))
     return 0 if rec['pass'] else 1
 
 
@@ -587,7 +605,7 @@ def main(argv=None):
         s.add_argument('--label-procs', type=int, default=1)
         s.add_argument('--shard', type=int, required=True)
         s.add_argument('--hard-stop', type=int, required=True)
-    for name in ('step0', 'collect', 'recompute', 'shard-stops', 'seed-scan'):
+    for name in ('step0', 'rescan', 'collect', 'recompute', 'shard-stops', 'seed-scan'):
         s = sub.add_parser(name)
         if name in ('step0', 'collect'):
             s.add_argument('--library', required=True)
@@ -604,6 +622,8 @@ def main(argv=None):
         return cmd_runner(a, a.mode[-3:])
     if a.mode == 'step0':
         return cmd_step0(a)
+    if a.mode == 'rescan':
+        return cmd_rescan(a)
     if a.mode == 'collect':
         return cmd_collect(a)
     if a.mode == 'recompute':
