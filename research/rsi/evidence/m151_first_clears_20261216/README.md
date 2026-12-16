@@ -33,3 +33,27 @@ the DB rule adds on these rows.
 ## Preregistration
 
 **T-20261128-494**, pushed before any counted episode. Specs m151-cp1-20261216-a … -d (3 shards each), one job_id.
+
+## Result (2026-12-16): first clears on S5H and S6N → SUPPORTED; S5L and S6H INDETERMINATE (final; review_required)
+
+Runs 49739567186 / 49739585748 / 49739604863 / 49739623558; 192/192 rc 0, no crash, no cut; 43–70 min per shard.
+
+| Row (48 episodes each) | Genuine clears | Per lineage 48500 / 48600 / 48700 | Verdict (bar 3) | Mean value (cap 30k) | Real life losses / episode (with a Bomb in stock) |
+|---|---|---|---|---|---|
+| S5H | **3** | 0 / 2 / 1 | **SUPPORTED** (exactly at the bar) | 14,428.5 | 2.96 (0) |
+| S6N | **5** | 0 / 4 / 1 | **SUPPORTED** | 25,215.0 | 2.90 (0) |
+| S5L | 2 | 1 / 1 / 0 | INDETERMINATE | 12,130.6 | 3.08 (0) |
+| S6H | 1 | 0 / 0 / 1 | INDETERMINATE | 19,179.2 | 3.04 (0) |
+
+- All 11 clears are genuine; the lowest-seed clear of every row replays digest-equal (4/4). `recompute` and a separate raw recount agree.
+- 260 of 260 requested death-bombs were accepted; no real life loss came with a Bomb in stock; no hit within 150 frames after a saved one.
+- **Where episodes end (last hit):** S5H boss phases 3 / 5 / 6 (14 / 12 / 10 of 48); S6N boss phases 16 and 11 (20 and 14); S5L phase 3 (14), with 8 episodes ending before
+  the boss; S6H phases 9 and 8 (17 and 14).
+- **Systematic early hits:** lineage 48600 is hit at frame 283 in 13 of its 16 S5H episodes, lineage 48700 at frame 261 in all 16 of its S5L episodes; nobody else is hit before
+  frame 400. Each costs Bombs right at the start, every time, in the same place.
+- **The 30,000-frame cap binds on Stage 6 Normal:** the five clears come at frames 29,405–29,959, and five more episodes (48700: four, 48500: one) are still alive at the cap
+  without a clear. The one S6H clear comes at frame 29,822. With this cap the Stage 6 rates are lower bounds.
+- **Decisions:** step 0 157,132 + episodes 3,375,895 + replays 92,700 = **3,625,727** of 4.5M.
+
+**Reading.** The whole stack can clear two more rows, rarely. S5H sits exactly at its bar, so its rate is poorly known (3/48, 95 % interval about 2–17 %). Nothing here says
+what the DB rule adds on these rows, and the three lineages share 16 seeds.
