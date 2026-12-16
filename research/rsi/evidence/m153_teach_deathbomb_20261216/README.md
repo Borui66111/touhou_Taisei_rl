@@ -149,3 +149,25 @@ Runs 49827267477 / 49827305217 (6 shards, rc 0, 34–53 min; 240/240 episodes; 2
 
 **Amendment of the run count (supervisor, brief 20261217 lane B 1):** ≤ 4 runs instead of 3, the fourth only to collect CP2 / stack. No criterion, seed or budget changed. CP2: 12 shards, stop 800,600 each (own worst
 case; total if every shard hits its stop 19.63M < 20M hard).
+
+## CP2 primary — H153 SUPPORTED on new seeds (the secondary stack jobs are still playing)
+
+Runs 49871113404 / 49871139279 / 49871169395 / 49871196237 (12 shards, rc 0, 29–43 min; 480/480 episodes; 5,852,267 decisions; replays 74,248). Learned-only, both arms played.
+
+| Row (48 pairs) | CTRL → ARM, genuine clears | Value ratio | ARM per lineage 48500 / 48600 / 48700 (CTRL) | ARM-only / CTRL-only | Row claim |
+|---|---|---|---|---|---|
+| S1H | 42 → **48** | 1.079 | 16 / 16 / 16 (14 / 15 / 13) | 6 / 0 | holds |
+| S2H | 5 → **43** | 2.145 | 13 / 14 / 16 (1 / 1 / 3) | 38 / 0 | holds |
+| S3E | 28 → **43** | 1.197 | 16 / 13 / 14 (12 / 6 / 10) | 17 / 2 | holds |
+| S3N | 13 → **35** | 1.577 | 13 / 11 / 11 (6 / 1 / 6) | 26 / 4 | holds |
+| S3H | 0 → **7** | 1.792 | 2 / 1 / 4 (0 / 0 / 0) | 7 / 0 | holds |
+| **All (240)** | 88 → **176: D +88** (bar +24) | **R 1.5580** (bar 1.08) | 60 / 55 / 61 (33 / 23 / 32) | 94 / 6 | |
+
+- Every clear genuine; the lowest-seed ARM clear of each row replays digest-equal 5/5; `recompute` equal; a separate raw recount without project code agrees on every number, and the executed Bombs equal the policy's own
+  action rows in all 480 episodes.
+- **Recall 0.932** (463 of 497; 48500 0.94, 48600 0.93, 48700 0.92; CTRL 0.044). By row: S1H 0.98, S2H 0.97, S3E 0.76, S3N 0.93, S3H 0.98.
+- **Same mechanism as at CP1:** more hits (884 v 607) in longer episodes, fewer lives lost (counter 420 v 583). CTRL loses 520 of 583 lives with a Bomb in stock, the ARM 34 of 421.
+- **What it does not show.** The policy does not dodge better. A 1-frame reaction is not human-like. S3 Hard stays at 7 of 48. Nothing is said about the full stack: there the rule already does this (the
+  secondary test asks whether DBT-179 helps there too).
+
+**Total so far:** 12,489,263 of 17M decisions (+ the stack jobs, ≤ 3.36M).
