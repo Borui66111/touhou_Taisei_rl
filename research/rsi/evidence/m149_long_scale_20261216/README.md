@@ -116,3 +116,27 @@ which the preregistered label condition (M143 Amendment A) allows; M111's older,
 | 48700 | eb253291… | 0.946, 0.974 / 0.953 / 0.964 | 0.127, 0.133 / 0.125 / 0.129 | 3.2 / 4.0 / 4.3 |
 
 No sign of collapse: entropy and value loss stay where the parent left them. By the preregistration segment 2 and the CP1 jobs start now; segment 2 does not wait for CP1.
+
+## CP1 (model 179 vs SHORT-143) — BORDERLINE → stopped for the supervisor (T-20261128-501)
+
+Runs **49736140236 / 49736149281 / 49736156644** (9 shards, 81–127 min; Intel and AMD); 288/288 rc 0, nothing cut; **3,700,897 decisions**. `collect` → `cp1.json`;
+`recompute` reproduced; a separate raw recount (no driver import) gives the same clears, values, D and R. All 122 ARM clears genuine; training integrity PASS.
+
+**D = 0 of 288 (bar +8; 122 vs 122), R = 1.0021 (bar 1.02).** Neither PASS nor FALSIFIED (D ≤ −8 or R < 0.97), so by the preregistration: stop, wake the supervisor.
+
+| Row (96 pairs) | REF clears (48500 / 48600 / 48700) | SCALE-179 clears | D | Mean value REF → ARM (ratio) | Seed-paired ARM-only / REF-only |
+|---|---|---|---|---|---|
+| S3H | 51 (17 / 20 / 14) | 44 (13 / 15 / 16) | −7 | 15,028 → 14,610 (0.972) | 23 / 30 |
+| S4H | 39 (16 / 12 / 11) | **53** (21 / 15 / 17) | +14 | 15,187 → 16,406 (1.080) | 32 / 18 |
+| S3L | 32 (12 / 14 / 6) | 25 (7 / 8 / 10) | −7 | 12,640 → 12,058 (0.954) | 19 / 26 |
+| **All** | 122 (45 / 46 / 31) | 122 (41 / 38 / 43) | **0** | 1.0021 | 74 / 74 |
+
+Report only:
+- The previous 18 phases gained +24 on the same 288 pairs (M145: 122 v 98). These 36 phases add nothing on average.
+- Per lineage −4 / −8 / +12: the weakest lineage catches up, the two stronger ones fall back.
+- Seed-cluster bootstrap 95 % interval of D: −24 to +24. A modest effect in either direction is not excluded.
+- S4H: fewer life losses in boss fights (185 → 152). S3H and S3L: more (116 → 131, 121 → 136). Learned Bombs used: S3H 332 → 327, S4H 224 → 202, S3L 377 → 380.
+- One reading, not tested: M143's schedule against this one differs in the share of each phase type, so a shift of skill from Stage 3 to Stage 4 would look like this.
+  Chance would as well.
+
+CP2 stays closed (the supervisor's brief 2026-12-16-e keeps it closed after any CP1 verdict). Both arms here play the old stack without M150's death-bomb rule.
