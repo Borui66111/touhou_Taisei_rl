@@ -88,3 +88,20 @@ NOT_SHOWN. The bar is the brief's bar for "the chosen arm"; no arm was chosen, s
 claimed S6N (5 of 48, DB stack at 30k). If a rule for the fairy is tested later on these seeds, REF is then known in advance. M155 may replace the shield.
 
 **Budget:** ≤ 5.76M worst case; task total then ≤ 7.0M of 10M (hard 12M). Jobs ≤ 330 min. An episode cut by a stop makes the map INCOMPLETE. A crashed episode follows T-20261128-470.
+
+## Result of the map: S6N SUPPORTED (20 of 48), S6H NOT_SHOWN (4 of 48, bar 5)
+
+Runs 49879159765 / 49879187354, 6 shards, 144/144 episodes rc 0 (106–162 min per shard), 3,748,070 decisions + 86,377 for three replays. `map.json`; recompute equal; a separate recount straight from the
+episode files agrees. Every clear is genuine; the lowest-seed clear of each row replays digest-equal (3/3). No episode reached the 40,000 cap.
+
+| Row (48 episodes) | Genuine clears (95 % interval) | by frame 30,000 | per lineage 48500 / 48600 / 48700 | Real life losses / episode | Hits / episode | Claim (≥ 5 of 48) |
+|---|---|---|---|---|---|---|
+| S6E | **29** (46–73 %) | 19 | 6 / 13 / 10 | 2.40 | 5.60 | description only |
+| S6N | **20** (29–56 %) | 11 | 5 / 8 / 7 | 2.52 | 5.92 | **SUPPORTED** |
+| S6H | **4** (3–20 %) | 3 | 0 / 1 / 3 | 3.04 | 6.73 | **NOT_SHOWN** |
+
+- Clears come at frames 27,885–31,514. At the old 30k cap 20 of the 53 clears would have been cut off.
+- No real life was lost with a Bomb in stock. The fairy's extra life fell to the stack by chance in 2 of 144 episodes (both S6E), so LIFE5 played almost no part here.
+- S6E and S6N are mostly lost late (median frame 27,799 and 28,186, close to the final boss); S6H is lost earlier (median 20,683).
+- **Reading:** Stage 6 Normal is cleared in about two of five games by the standard stack, on new seeds. Stage 6 Hard is at the edge: 4 of 48 is one below the bar, and the interval contains it. No comparison arm, so this
+  says nothing about which layer helps. H159 itself (does AIM raise clears?) is M162's question.
