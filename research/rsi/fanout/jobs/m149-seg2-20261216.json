@@ -1,0 +1,45 @@
+{
+ "job_id": "m149-seg2-20261216",
+ "entry": "research/rsi/m149_long_scale.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M149 training segment 2 (lane A; prereg T-20261128-486): index-179 models -> indices 180..215, same recipe and schedule; window 172..179 restored first; opened by the passing segment-1 integrity report (train/seg1.json), not by CP1; hard stop 1,104,000 per lineage.",
+ "matrix": [
+  {
+   "name": "train-scale-48500",
+   "args": [
+    "m149-train",
+    "--segment",
+    "2",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-scale-48600",
+   "args": [
+    "m149-train",
+    "--segment",
+    "2",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-scale-48700",
+   "args": [
+    "m149-train",
+    "--segment",
+    "2",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1104000"
+   ]
+  }
+ ]
+}
