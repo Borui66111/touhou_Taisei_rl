@@ -528,6 +528,8 @@ on:
       - "research/rsi/m149_long_scale.py"
       - "research/rsi/m149_scale_eval.py"
       - "research/rsi/test_m149_long_scale.py"
+      - "research/rsi/m149_cp2_eval.py"
+      - "research/rsi/test_m149_cp2_eval.py"
       - "research/rsi/evidence/m149_long_scale_20261216/**"
       - "research/rsi/m148_fork_switch.py"
       - "research/rsi/test_m148_fork_switch.py"
@@ -748,6 +750,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m146_broad_exposure.py' -v
           python -m unittest discover -s research/rsi -p 'test_m147_nofork.py' -v
           python -m unittest discover -s research/rsi -p 'test_m149_long_scale.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m149_cp2_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m148_fork_switch.py' -v
           python -m unittest discover -s research/rsi -p 'test_m150_death_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m151_first_clears.py' -v
@@ -885,6 +888,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m146_broad_exposure.py' -v
           python -m unittest discover -s research/rsi -p 'test_m147_nofork.py' -v
           python -m unittest discover -s research/rsi -p 'test_m149_long_scale.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m149_cp2_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m148_fork_switch.py' -v
           python -m unittest discover -s research/rsi -p 'test_m150_death_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m151_first_clears.py' -v

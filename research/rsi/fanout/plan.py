@@ -119,6 +119,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m147_nofork.py'}                          # m1
 ALLOWED_MODES |= {'m147-cp1'}
 ALLOWED_ENTRIES |= {'research/rsi/m149_long_scale.py', 'research/rsi/m149_scale_eval.py'}       # m149: M149 72 more phases from SHORT-143 on a merged schedule: step 0, training segments, CP1 (lane A)
 ALLOWED_MODES |= {'m149-checks', 'm149-eval-checks', 'm149-train', 'm149-cp1'}
+ALLOWED_ENTRIES |= {'research/rsi/m149_cp2_eval.py'}                       # m149 CP2 = final; opened only by the supervisor (lane A)
+ALLOWED_MODES |= {'m149-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m148_fork_switch.py'}                     # m148: M148 SHORT-143 with and without the comb fork on Stages 2 / 3 / 4, CP1 = final (lane A)
 ALLOWED_MODES |= {'m148-cp1'}
 ALLOWED_ENTRIES |= {'research/rsi/m150_death_bomb.py'}                     # m150: M150 death-bomb rule on SHORT-143 in the M121 ARM stack, CP1 / CP2 (lane B)
