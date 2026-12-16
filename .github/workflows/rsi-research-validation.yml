@@ -543,6 +543,15 @@ on:
       - "research/rsi/m152_hold_bombs.py"
       - "research/rsi/test_m152_hold_bombs.py"
       - "research/rsi/evidence/m152_hold_bombs_20261216/**"
+      - "research/rsi/tti_fork_swept.py"
+      - "research/rsi/m155_contact_check.py"
+      - "research/rsi/m155_swept_contact.py"
+      - "research/rsi/test_m155_swept_contact.py"
+      - "research/rsi/evidence/m155_swept_contact_20261216/**"
+      - "research/rsi/life5_layer.py"
+      - "research/rsi/m156_life5.py"
+      - "research/rsi/test_m156_life5.py"
+      - "research/rsi/evidence/m156_life5_20261216/**"
       - "research/rsi/m153_teach_deathbomb.py"
       - "research/rsi/m153_learned_eval.py"
       - "research/rsi/test_m153_teach_deathbomb.py"
@@ -770,6 +779,8 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m150_death_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m151_first_clears.py' -v
           python -m unittest discover -s research/rsi -p 'test_m152_hold_bombs.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m155_swept_contact.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m156_life5.py' -v
           python -m unittest discover -s research/rsi -p 'test_m153_teach_deathbomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m153_stack_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m154_stock_sources.py' -v
@@ -914,6 +925,8 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m150_death_bomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m151_first_clears.py' -v
           python -m unittest discover -s research/rsi -p 'test_m152_hold_bombs.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m155_swept_contact.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m156_life5.py' -v
           python -m unittest discover -s research/rsi -p 'test_m153_teach_deathbomb.py' -v
           python -m unittest discover -s research/rsi -p 'test_m153_stack_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m154_stock_sources.py' -v
