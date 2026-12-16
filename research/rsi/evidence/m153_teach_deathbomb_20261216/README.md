@@ -171,3 +171,23 @@ Runs 49871113404 / 49871139279 / 49871169395 / 49871196237 (12 shards, rc 0, 29�
   secondary test asks whether DBT-179 helps there too).
 
 **Total so far:** 12,489,263 of 17M decisions (+ the stack jobs, ≤ 3.36M).
+
+## CP2 secondary — OPEN: DBT-179 does not change the full stack (runs 49871227299 / 49871252861; 6 shards, rc 0, 60–85 min; 144/144 episodes; 2,246,170 decisions)
+
+DBT-179 in M150's DB stack v the committed M150 DB episodes of SHORT-143, same seeds. Bars: candidate iff D ≥ +10 AND R ≥ 1.03; D ≤ −10 → keep SHORT-143; else open.
+
+| Row (48 pairs) | SHORT-143 → DBT-179, genuine clears | Value ratio | DBT-179-only / SHORT-143-only |
+|---|---|---|---|
+| S3L | 34 → 36 | 1.028 | 10 / 8 |
+| S4L | 37 → 43 | 1.040 | 10 / 4 |
+| S5N | 28 → 21 | 0.903 | 12 / 19 |
+| **All (144)** | 99 → 100: **D +1** | **R 0.9905** | 32 / 31 |
+
+- All clears genuine; `recompute` equal; a separate raw recount agrees. REF outcomes were known in advance.
+- The policy now does the rule's work: the rule had to ask for only 20 of the 235 saving Bombs. The stack gains nothing from that, because the rule did it already.
+- **So the standard stack keeps SHORT-143.** S5N (−7) is a possible weak spot of DBT-179 and not a finding.
+
+## Result — H153 SUPPORTED
+
+**A death-bomb taught by the rule becomes the policy's own skill and doubles its clears when it plays alone (176 v 88 of 240, D +88, R 1.558, recall 0.93).** In the full stack it makes no difference (D +1 of 144).
+Total 14,735,433 of 17M decisions; 3 of ≤ 4 runs.
