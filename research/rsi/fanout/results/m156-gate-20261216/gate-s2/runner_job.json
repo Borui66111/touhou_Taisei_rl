@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m156-gate",
+  "--shard",
+  "2",
+  "--hard-stop",
+  "105960"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6975P-C"
+ },
+ "job_id": "m156-gate-20261216",
+ "name": "gate-s2",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "49792422096",
+  "GITHUB_SHA": "75a45b21701e50c5cd9b4bc0296011b4257ea861",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "19f42d41b9a7e65c5d786ebebd3197d3f85d7a6910ca89edb438a7fccb8894fb",
+ "wall_s": 558.4
+}
