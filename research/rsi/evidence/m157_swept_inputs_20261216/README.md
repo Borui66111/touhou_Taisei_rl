@@ -121,3 +121,22 @@ SCALE-179's weights with swept inputs, no training (run 49826962702, 3 shards; 1
 - **ZERO does not meet the ARM bars by itself** (D +12 and R 1.08 are both needed; D is +8). Seed-paired 26 v 18. All clears genuine; `recompute` equal; a separate raw recount agrees.
 - **Killers on the matched subset** (30 episodes each: the first two seeds per row and lineage; CTRL's from digest-equal replays), hits CTRL / ZERO: swept only **17 / 2**, end point 48 / 56, laser 4 / 9,
   body 6 / 5. So the policy does use the new warning without training, but most hits are end-point hits that it could already see. 30 episodes; a description, not a test.
+
+## Training (run 2 of ≤ 3) — integrity PASS (run 49826927734; 3/3 chains 144–179 complete, rc 0, 199 / 179 / 159 min for 48500 / 48600 / 48700; 3,311,616 decisions)
+
+Read before any ARM episode existed. `train/train.json`, `train/DATASET_CARD.json`, `train/audit/`.
+
+- **Integrity:** M149's conditions hold on all 108 phases (manifest, window, parent, schedule, caps, lengths, seeds, labels, model sha); the stored inputs equal the swept frames on every row and the shield read the
+  same frames (0 mismatches). Phase 144 equals CTRL's up to the first decision whose inputs differ (decision 99) in all three lineages, each on the same CPU vendor as its control. M111's stricter
+  label report is false for 48600 and 48700, as in M143, M146 and M149 (labels on not-alive states; M143's Amendment A condition is the one used).
+- **Audit:** one trained phase per lineage re-simulated (48500 phase 147, 48600 151, 48700 152; 75,264 decisions): digest-equal, stored inputs = replayed inputs = the independent recomputation on every row.
+- **In the rollouts (policy + shield + M98 rule) hits fall by about two thirds**, from the first phases on (ARM / CTRL, hits per 10,000 alive decisions):
+
+  | Phases | 48500 | 48600 | 48700 |
+  |---|---|---|---|
+  | 144–155 | 0.94 / 2.33 | 0.90 / 2.74 | 0.87 / 2.60 |
+  | 156–167 | 0.80 / 2.81 | 0.87 / 3.61 | 0.80 / 2.60 |
+  | 168–179 | 0.94 / 2.53 | 0.84 / 3.05 | 0.80 / 2.67 |
+
+  It does not grow over the phases, so it comes from the shield's better contact test (as in M155), not from learning. CP1 plays without the shield.
+- **Learning statistics** stay near CTRL's: entropy 0.96–0.97 v 0.93–0.96, value loss 0.10–0.11 v 0.13–0.14, explained variance 0.69 v 0.62–0.68 (phases 168–179). Rule Bombs per phase 6.0 v 4.0.
