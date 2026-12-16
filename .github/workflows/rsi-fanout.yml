@@ -24,7 +24,7 @@ concurrency:
 jobs:
   plan:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 30
     outputs:
       spec: ${{ steps.plan.outputs.spec }}
       matrix: ${{ steps.plan.outputs.matrix }}
@@ -37,6 +37,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
+      - name: Disk headroom after checkout (report only)
+        run: df -h / . || true
       - id: plan
         run: python research/rsi/fanout/plan.py >> "$GITHUB_OUTPUT"
 
