@@ -143,6 +143,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m158_hold_life5.py'}                    # m158
 ALLOWED_MODES |= {'m158-cp1'}
 ALLOWED_ENTRIES |= {'research/rsi/m159_cap_check.py'}                       # m159 step 0 (a): committed Stage 6 episodes continued to 40k frames (lane B)
 ALLOWED_MODES |= {'m159-cap'}
+ALLOWED_ENTRIES |= {'research/rsi/m159_stage6_life.py'}                     # m159: the standard stack alone on Stage 6 at 40k (map); the paired AIM test stays closed (lane B)
+ALLOWED_MODES |= {'m159-map', 'm159-cp1'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
