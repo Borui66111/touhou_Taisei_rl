@@ -121,6 +121,10 @@ ALLOWED_ENTRIES |= {'research/rsi/m149_long_scale.py', 'research/rsi/m149_scale_
 ALLOWED_MODES |= {'m149-checks', 'm149-eval-checks', 'm149-train', 'm149-cp1'}
 ALLOWED_ENTRIES |= {'research/rsi/m148_fork_switch.py'}                     # m148: M148 SHORT-143 with and without the comb fork on Stages 2 / 3 / 4, CP1 = final (lane A)
 ALLOWED_MODES |= {'m148-cp1'}
+ALLOWED_ENTRIES |= {'research/rsi/m150_death_bomb.py'}                     # m150: M150 death-bomb rule on SHORT-143 in the M121 ARM stack, CP1 / CP2 (lane B)
+ALLOWED_MODES |= {'m150-cp1', 'm150-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m151_first_clears.py'}                   # m151: M151 first clears on S5H / S6N / S5L / S6H in the DB stack, CP1 = final, opened by M150 CP1 (lane B)
+ALLOWED_MODES |= {'m151-cp1'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
