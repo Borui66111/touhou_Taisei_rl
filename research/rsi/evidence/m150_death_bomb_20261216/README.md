@@ -81,3 +81,32 @@ playing any episode is relaunched unchanged. Jobs ≤ 330 min.
 ## Preregistration
 
 **T-20261128-488**, pushed before any counted episode. Specs m150-cp1-20261216-a … -d (3 shards each), one job_id.
+
+## CP1 — PASS (unambiguous) → self-continue to CP2
+
+Runs **49714962380 / 49714988231 / 49715014153 / 49715039886** (12 shards, 38–65 min; Intel and AMD); 192/192 rc 0, nothing cut; **3,039,748 decisions**.
+`collect` → `cp1.json`; `recompute` reproduced; a separate raw recount (no driver import) gives the same clears, values, D and R. All 171 DB clears genuine.
+Measurement **T-20261128-492**.
+
+**D = +67 of 192 (bar +24; 171 vs 104), R = 1.2410 (bar 1.08).** Pairing: 0 mismatches of 192 (44 episodes without a request are identical to REF on every
+field; 148 are identical up to the first request).
+
+| Row (48 pairs) | REF clears (48500 / 48600 / 48700) | DB clears | D | Mean value REF → DB (ratio) | Seed-paired DB-only / REF-only | Real life losses REF → DB | …with a Bomb in stock |
+|---|---|---|---|---|---|---|---|
+| S3H | 25 (8 / 10 / 7) | **42** (14 / 16 / 12) | +17 | 14,667 → 19,015 (1.296) | 19 / 2 | 113 → 89 | 69 → **0** |
+| S4H | 21 (8 / 6 / 7) | **47** (16 / 15 / 16) | +26 | 15,364 → 19,873 (1.293) | 27 / 1 | 114 → 70 | 72 → **0** |
+| S4N | 39 (13 / 13 / 13) | **48** (16 / 16 / 16) | +9 | 18,741 → 20,000 (1.067) | 9 / 0 | 68 → 37 | 56 → **0** |
+| S3L | 19 (7 / 10 / 2) | **34** (14 / 13 / 7) | +15 | 13,438 → 17,565 (1.307) | 16 / 1 | 122 → 107 | 64 → **0** |
+
+**Mechanism.**
+- 259 death-bombs requested by the rule, **259 accepted, 0 refused**, every one confirmed natively with the expected stock cost and an unchanged deaths counter. With the
+  accidental ones, 271 of 574 hits are saved.
+- **No real life loss is left with a Bomb in stock** (0 of 303; REF 261 of 417). Every remaining loss comes with an empty stock.
+- Hits rise (438 → 574) because the episodes last longer; real life losses per episode fall on every row (S4H 2.38 → 1.46, S4N 1.42 → 0.77, S3H 2.35 → 1.85, S3L 2.54 → 2.23).
+- **Nothing looks like abuse:** no hit within 150 frames after a saved one; median 1,672–3,780 frames to the next hit; at most 5 DB Bombs in one episode.
+- All three lineages gain on all four rows. The gain is close to the supervisor's model for "all rescues work" (≈ +59).
+
+Report only: seed-cluster bootstrap 95 % interval of D +56 to +79. The REF seeds were known when H150 was formed (disclosed above); CP2 has three rows on fully new seeds.
+
+**CP2 launch check:** used 3,109,782; stop = min(own worst case, equal share 925,559) per shard; worst total 19,935,049 ≤ 20M. M148 is final (T-20261128-489, the comb fork
+stays on), so its COMB episodes may now serve as REF for S2L / S2H / S4L.
