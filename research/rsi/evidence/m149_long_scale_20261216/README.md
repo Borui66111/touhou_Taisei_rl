@@ -101,3 +101,18 @@ Fan-out run 49691398240 (three jobs: identity, window, eval), pinned math env, v
 
 Ledger event **T-20261128-486** ("M149 preregistration", criteria above), committed and pushed before any counted phase. Spec of segment 1: m149-seg1-20261216.
 Read before it: the committed M143 / M145 numbers. No M146 CP1 outcome was read.
+
+## Training segment 1 (144–179) — integrity PASS (T-20261128-493)
+
+Fan-out run **49696965274** (three jobs, rc 0; 162.6 / 197.9 / 254.0 min on AMD EPYC 9V45 / Intel 8573C / AMD EPYC 7763); **3,311,616 decisions** (3 × 1,103,872).
+`train-report --segment 1` → `train/seg1.json` (+ `train/seg1/DATASET_CARD.json`): on all 108 phases the manifests, window, parent, rows, stage, difficulty, cap, lengths,
+rollout seeds and model sha are right, and labels = confirmed Bombs (149 / 148 / 137). One of them (48600) is a death-bomb on a not-alive state that the game accepted,
+which the preregistered label condition (M143 Amendment A) allows; M111's older, stricter report check flags it, as in M143.
+
+| Lineage | SCALE-179 sha256 | Entropy: SHORT 132–143, then 144–155 / 156–167 / 168–179 | Value loss, same phases | Rule Bombs per phase (144–155 / 156–167 / 168–179) |
+|---|---|---|---|---|
+| 48500 | 9fba8f17… | 0.941, 0.965 / 0.957 / 0.934 | 0.134, 0.128 / 0.131 / 0.125 | 4.6 / 4.1 / 3.8 |
+| 48600 | 4eae00b7… | 0.970, 0.974 / 0.971 / 0.950 | 0.142, 0.137 / 0.143 / 0.139 | 4.0 / 4.3 / 4.1 |
+| 48700 | eb253291… | 0.946, 0.974 / 0.953 / 0.964 | 0.127, 0.133 / 0.125 / 0.129 | 3.2 / 4.0 / 4.3 |
+
+No sign of collapse: entropy and value loss stay where the parent left them. By the preregistration segment 2 and the CP1 jobs start now; segment 2 does not wait for CP1.
