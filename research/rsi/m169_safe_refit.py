@@ -117,7 +117,8 @@ def attach_skip(model, weight=None):
         def forward(self, x):
             lg, sk, v = super().forward(x)
             return lg + self.skip(x[:, TTI]), sk, v
-    model.skip = torch.nn.Linear(18, 18, bias=False)
+    with torch.random.fork_rng(devices=[]):                         # the layer's own (discarded) initialisation must not move the global stream
+        model.skip = torch.nn.Linear(18, 18, bias=False)
     with torch.no_grad():
         model.skip.weight.zero_() if weight is None else model.skip.weight.copy_(weight)
     model.__class__ = WithSkip

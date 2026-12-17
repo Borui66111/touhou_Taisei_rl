@@ -100,3 +100,5 @@ fan-out runs are red only for those stops. **The soft budget of 13M was passed b
 
 **Limits.** Designed after M160's first shards had been read; new seeds. Three lineages of one policy family share the seeds. AIM is a Stage 6 rule found by reading the game's source. Reaction time of one frame. Replays and recounts of this
 session used library 58ab08b7….
+
+**Limits, added 2026-12-18 (QA-20, wording only; no rerun, no number changed).** The stack is not observation-only. AIM picks its target by an ordinary enemy's `max_hp` (≥ 20,000) and `damageable`; the moving-laser layer reads a laser's `death_time`, `timespan`, `time_shift` and `speed`, so it knows when a laser will stop growing; the telegraph fork (M121) reads `death_time` in both arms. These simulator values are neither on screen nor in the policy's input. No later snapshot is read.

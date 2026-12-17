@@ -174,3 +174,5 @@ The same checks as on Easy (`recount/distributions_normal.txt`): all 249 lives w
 
 - **Where the lives go:** Stages 5 and 6 take 394 of 437 lives (Easy 180 of 188, Normal 214 of 249), lasers 291 of these 394. These two stages decide harder difficulties.
 - **Not shown:** Hard and Lunatic; other characters; the policy without the shield and the rules; sealed seeds. With 48 of 48 the true rate could still be about 94 % (one-sided 95 % bound for independent games; the games share seeds and lineages, so the real bound is wider).
+
+**Limits, added 2026-12-18 (QA-20, wording only; no rerun, no number changed).** The shield is not observation-only. Its telegraph fork (M121, part of the stack played here) reads each laser's `death_time` from the simulator, so it knows how long a warning line lives. That value is neither on screen nor in the policy's input. No later snapshot is read. AIM and the moving-laser layer were not part of this stack.
