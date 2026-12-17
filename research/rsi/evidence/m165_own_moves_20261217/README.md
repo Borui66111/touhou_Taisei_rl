@@ -82,3 +82,26 @@ left). A runner job that fails before any counted phase or episode may be relaun
 
 Ledger event **M165 preregistration** (ID in `research/rsi/trajectory/events.jsonl`), pushed before any counted phase. No M163 evaluation episode existed in the repository at that point (its training was still queued), and none
 was read.
+
+## Training report (run 2 of ≤ 3) — integrity PASS, read before any M165 or M163 evaluation episode
+
+Run 49941425338, 3 jobs rc 0, 3,311,616 decisions, 134 / 199 / 157 min (48500 and 48600 on AMD, 48700 on Intel). `train/train.json`, `train/DATASET_CARD.json`, `train/audit/`.
+
+- **Integrity, 108 of 108 phases:** M163's conditions; executed = stored = drawn move on every row; label = the shield's move on every overridden row and the recipe's elsewhere; stored log-probabilities = recomputation (largest difference 3.0e-5, tolerance 1e-4). 1,031 of 1,031
+  requested death-bombs accepted. `m111_label_check_ok` is false in all lineages, as in M153 and M163 (labels on not-alive states; Amendment A's condition `labels_ok` is the one used, and it holds).
+- **Against DBS-215, phase 180:** equal up to the first override in all three lineages (decisions 271 / 420 / 264; same state, shield row and label there). Only 48600 ran on the same CPU vendor as its control, so only there is it a test; it passes.
+- **Audit:** one phase per lineage re-simulated here (48500 phase 183, 48600 187, 48700 188; 75,264 decisions): digest-equal, stored inputs = replayed inputs = independent recomputation.
+- Models (index 215): 0329c883… (48500), 58bfc49d… (48600), f526a266… (48700).
+
+| 36 phases × 3 lineages, 2,709,504 decisions per arm | OWN-215 (own moves) | DBS-215 (shield's moves) |
+|---|---|---|
+| Hits | **1,565** (0.59 per 1,000 alive) | 289 (0.11) |
+| Hits, phases 180–191 / 192–203 / 204–215 | 530 / 511 / 524 | 103 / 105 / 81 |
+| Death-bombs requested = accepted | **1,031** | 186 |
+| Shield overrides per 1,000 alive | 58.8 | 70.9 |
+| Overrides (thousands), phases 180–191 / 192–203 / 204–215 | 52.4 / 53.1 / 51.5 | 66.0 / 61.8 / 63.6 |
+| Decisions past frame 3,000 / 6,000 of an episode | 64 % / 30 % | 64 % / 32 % |
+
+- **The feared loss of late states did not happen** (30 v 32 % past frame 6,000), so the brief's first fallback reading would not apply.
+- **In the rollouts there is no sign of learning to dodge:** neither the hits nor the overrides fall over the 36 phases. This is under sampled moves, not the argmax policy that CP1 plays, so it is a hint, not the result.
+- The arm saw 5.5 times as many death-bomb examples as its control. A gain at CP1 may come from that; recall is reported next to the hits.
