@@ -159,3 +159,24 @@ straight from the episode files agrees; every clear genuine.
 - **Training matters, not only the input:** ARM v ZERO (same inputs, no training) is 68 v 50, R 1.195 (report only).
 - **Where it comes from (description):** lost lives 288 → 245. On the matched subset of 30 episodes swept-only hits fall 17 → 4 and end-point hits 48 → 44, but laser hits rise 4 → 14 and body hits 6 → 8. The policy also
   uses more Bombs while alive on every row (S3N 3.3 → 4.6 per episode). So the gain is not only dodging.
+
+## CP2 (final) — H157 SUPPORTED: 139 v 88 of 240, D +51, R 1.3029
+
+SWT-179 v CTRL = SCALE-179 (M153 CP2's episodes), learned-only (no shield, no rule), 240 pairs on seeds not used at CP1. Runs 49933618690 / 49933644238, 6 shards rc 0, 3,012,505 decisions, 0 cut. `cp2.json`;
+`recompute` equal; a separate recount straight from the runner files agrees; every clear genuine; the lowest-seed clear of each row with a clear replays digest-equal (4 of 4, 59,757 decisions).
+
+| Row (48 pairs) | CTRL → ARM, genuine clears | Value ratio | Paired, only ARM v only CTRL | ARM per lineage 48500 / 48600 / 48700 (CTRL) | Row claim |
+|---|---|---|---|---|---|
+| S1H | 42 → **47** | 1.069 | 5 v 0 | 16 / 16 / 15 (14 / 15 / 13) | holds (D +5, bar 4.8) |
+| S2H | 5 → **30** | 1.722 | 25 v 0 | 8 / 12 / 10 (1 / 1 / 3) | holds |
+| S3E | 28 → **40** | 1.177 | 15 v 3 | 13 / 14 / 13 (12 / 6 / 10) | holds |
+| S3N | 13 → **22** | 1.350 | 15 v 6 | 8 / 9 / 5 (6 / 1 / 6) | holds |
+| S3H | 0 → 0 | 1.197 | 0 v 0 | 0 / 0 / 0 | not shown |
+| **All (240)** | **88 → 139: D +51** (bar +24) | **R 1.3029** (bar 1.08) | **60 v 9** | | |
+
+- **Not the best policy alone:** on the same seeds DBT-179 (M153, death-bomb learned) clears 176 of 240. SWT-179 hardly death-bombs (recall 0.00 to 0.23 per row): 328 of its 483 lost lives came
+  with a Bomb in stock.
+  M163 trains both skills together.
+- **S3H stays at 0 of 48.** Half of the gain (25 of 51) is on one row, S2H.
+- CP1's reading holds here too: training with the input helps beyond dodging; Bombs while alive rise (S2H 1.8 → 2.4 per episode).
+- **Limits.** CTRL's outcomes were known before the ARM was read. Three lineages share 16 seeds per row. CTRL's killers are not logged at CP2. No shield: says nothing about the stack.

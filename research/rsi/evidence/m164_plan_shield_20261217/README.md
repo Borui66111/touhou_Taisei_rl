@@ -95,3 +95,23 @@ checkpoint INCOMPLETE. Crashes: T-20261128-470.
 ## Preregistration
 
 **T-20261128-528**, pushed before any counted episode and before any M155 CP2 outcome was read. Specs m164-cp1-20261217-a / -b (3 shards of 24 episodes each), stop per shard 640,360 = its own worst case.
+
+## CP1 (run 2) — FALSIFIED (final): D 0 of 96, R 1.0121 → no CP2
+
+Runs 49928762303 / 49928795884, 6 shards rc 0, 144 episodes, 2,955,444 decisions, 0 cut by a stop. `cp1.json`; `recompute` equal; a separate recount straight from the runner files agrees; every clear genuine;
+144 of 144 pairs equal up to the first changed output (0 mismatches); death-bomb check passes.
+
+| Row | Pairs | REF → ARM, genuine clears | Value ratio | Alive when cut, REF → ARM | Hits per episode | Real life losses per episode |
+|---|---|---|---|---|---|---|
+| S5N | 48 | 36 → 37 | 1.0141 | 0 → 0 | 3.31 → 3.25 | 2.29 → 2.13 |
+| S6E (30k cap) | 48 | 16 → 15 | 1.0101 | **11 → 16** | 2.94 → 2.88 | 2.48 → 2.27 |
+| **Primary** | **96** | **52 → 52: D 0** (bar +8, FALSIFIED at ≤ 0) | **R 1.0121** (bar 1.03) | | | |
+| Guard S3L + S4L | 48 | 47 → 48 (+1; bar −3) | 1.017 / 1.000 | 0 → 0 | | |
+
+Seed-paired on the primary rows: 17 v 17. Seed bootstrap of D −11 to +12 (report only).
+
+- **What the rule did:** the shield's fallback decisions fall from 26,315 to 5,152 on S6E and from 16,216 to 8,414 on S5N, and on S6E laser hits fall 104 → 78, but end-point hits rise 30 → 52. Hits and lost lives barely move.
+  My reading: the missing way out was mostly one that was not needed; the alarms go away, the hits do not.
+- **Plans are almost never carried out:** 20,294 plans were started on S6E and 70 were followed to their turn (S5N 7,204 and 131); they are re-planned nearly every frame.
+- **Known defect, played as briefed (disclosed before the preregistration):** about one played plan in six ends in an action that the wall mask forbids at the turn. I did not measure whether a fixed rule would do better.
+- **The 30k cap cuts S6E games alive in both arms (11 and 16 of 48),** so this row cannot show a gain that would come after frame 30,000. That is a description; the verdict follows the preregistration.
