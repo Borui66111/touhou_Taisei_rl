@@ -1,0 +1,19 @@
+{
+ "job_id": "m166-rest-20261217",
+ "entry": "research/rsi/m166_full_lasers.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M166 (lane B; prereg T-20261128-544): the preregistered rest phase; the 4 episodes cut by shard stops (S5L FULL 48600/182221, S5L LASER 48700/182223, S6L FULL 48600/182414 and 182415); used 13,429,249; stop 140,060.",
+ "matrix": [
+  {
+   "name": "rest-s0",
+   "args": [
+    "m166-rest",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "140060"
+   ]
+  }
+ ]
+}
