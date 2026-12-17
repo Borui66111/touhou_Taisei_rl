@@ -173,6 +173,10 @@ ALLOWED_ENTRIES |= {'research/rsi/m170_own_stack.py'}                      # m17
 ALLOWED_MODES |= {'m170-main', 'm170-rest'}
 ALLOWED_ENTRIES |= {'research/rsi/m171_fresh_refit.py'}                   # m171: M171 SAFE+SKIP refit v OWN-215, policy alone, fresh seeds (lane A)
 ALLOWED_MODES |= {'m171-main', 'm171-side', 'm171-rest'}
+ALLOWED_ENTRIES |= {'research/rsi/m172_shield_inputs.py', 'research/rsi/m172_shield_eval.py'}   # m172: M172 the final shield's hit times as the policy's inputs: replay + refit per lineage, CP1 / CP2 (lane A)
+ALLOWED_MODES |= {'m172-gate', 'm172-cp1', 'm172-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/vid9_whole_game_video.py'}               # vid9: render one stage of the whole Lunatic game film (lane A)
+ALLOWED_MODES |= {'vid9-render'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 

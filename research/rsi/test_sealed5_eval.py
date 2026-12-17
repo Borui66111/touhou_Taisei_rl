@@ -1,0 +1,119 @@
+"""Pure tests for the SEALED-5 driver: every refusal. No simulator, no sealed episode."""
+import datetime
+import pathlib
+import sys
+import tempfile
+import types
+import unittest
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE.parents[1] / 'my_test'))
+try:
+    import numpy  # noqa: F401
+except ImportError:
+    raise unittest.SkipTest('numpy missing')
+import sealed5_eval as s5  # noqa: E402
+
+UTC = datetime.timezone.utc
+HR = {'event_id': 'T-1', 'kind': 'human_review', 'intervention': 'SEALED-5 (worker lane A): record of the approval', 'observation': 'quote: ' + s5.APPROVAL_QUOTE}
+AUD = {'event_id': 'T-2', 'kind': 'decision', 'intervention': 'supervisor Cycle 130', 'decision': 'Audit 34 PASS: M166, M167 counted'}
+PLAN = {'event_id': 'T-3', 'kind': 'experiment_plan', 'intervention': 'SEALED-5 preregistration (lane A)'}
+
+
+class Refusals(unittest.TestCase):
+    def test_time(self):
+        self.assertFalse(s5.time_ok(datetime.datetime(2026, 12, 19, 7, 29, 59, tzinfo=UTC)))
+        self.assertTrue(s5.time_ok(datetime.datetime(2026, 12, 19, 7, 30, 0, tzinfo=UTC)))
+        with self.assertRaises(SystemExit):
+            s5.require_time(datetime.datetime(2026, 12, 18, 23, 0, tzinfo=UTC))
+        self.assertEqual(s5.EARLIEST_UTC.astimezone(datetime.timezone(datetime.timedelta(hours=8))).strftime('%Y-%m-%d %H:%M'), '2026-12-19 15:30')
+
+    def test_ledger(self):
+        self.assertEqual(s5.ledger_records([HR, AUD, PLAN]), ('T-1', 'T-2', 'T-3'))
+        self.assertEqual(s5.ledger_records([AUD, HR, PLAN]), ('T-1', 'T-2', 'T-3'))
+        for evs, why in (([AUD, PLAN], 'human_review'), ([HR, PLAN], 'audit 34'), ([HR, AUD], 'experiment_plan'), ([PLAN, HR, AUD], 'experiment_plan'),
+                         ([HR, PLAN, AUD], 'experiment_plan'), ([dict(HR, observation='no quote'), AUD, PLAN], 'human_review'),
+                         ([dict(HR, kind='decision'), AUD, PLAN], 'human_review'), ([HR, dict(AUD, decision='audit 34 started'), PLAN], 'audit 34'),
+                         ([HR, dict(AUD, decision='Audit 33 PASS'), PLAN], 'audit 34')):
+            with self.assertRaises(SystemExit) as c:
+                s5.require_ledger(evs)
+            self.assertIn(why, str(c.exception))
+
+    def test_seeds(self):
+        self.assertEqual(s5.check_episode_seed(43064, 'agent', True), 43064)
+        self.assertEqual(s5.check_episode_seed(43079, 'teacher', True), 43079)
+        for args in ((43063, 'agent', True), (43080, 'agent', True), (43064, 'agent', True, 5, 3), (43064, 'agent', True, 6, 4), (43064, 'teacher', True, 5, 4, 20_000),
+                     (43064, 'agent', False), (43000, 'teacher', False, 3, 1, 10_000), (42152, 'agent', False), (182201, 'agent', False), (42153, 'teacher', False, 3, 1, 10_000),
+                     (43064, 'nobody', True)):
+            with self.assertRaises(SystemExit):
+                s5.check_episode_seed(*args)
+        self.assertEqual(s5.check_episode_seed(182200, 'agent', False), 182200)
+        self.assertEqual(s5.check_episode_seed(42152, 'teacher', False, 3, 1, 10_000), 42152)
+        self.assertEqual(s5.BLOCK_5, tuple(range(43064, 43080)))
+
+    def test_done_and_preconditions(self):
+        late = datetime.datetime(2026, 12, 20, tzinfo=UTC)
+        with tempfile.TemporaryDirectory() as t:
+            ev = pathlib.Path(t)
+            out = ev / 'sealed_5_20261219'
+            (out / 'checks').mkdir(parents=True)
+            full = s5._events() + [HR, AUD, PLAN]
+            for evs, now, why in (([HR, AUD, PLAN], datetime.datetime(2026, 12, 19, 7, tzinfo=UTC), '15:30'), ([HR, PLAN], late, 'audit 34'),
+                                  (full, late, 'checks')):
+                with self.assertRaises(SystemExit) as c:
+                    s5.run_preconditions(out, evs, now, ev)
+                self.assertIn(why, str(c.exception))
+            with self.assertRaises(SystemExit) as c:
+                s5.run_preconditions(ev / 'sealed_4_x', [HR, AUD, PLAN], late, ev)
+            self.assertIn('sealed_5_', str(c.exception))
+            (out / 'checks' / 'checks.json').write_text('{"all_pass": false}')
+            with self.assertRaises(SystemExit):
+                s5.run_preconditions(out, [HR, AUD, PLAN], late, ev)
+            (out / 'checks' / 'checks.json').write_text('{"all_pass": true}')
+            if s5.m167.stack_ok([HR, AUD, PLAN]):
+                self.fail('the stack rule needs M166\'s result event')
+            with self.assertRaises(SystemExit) as c:
+                s5.run_preconditions(out, [HR, AUD, PLAN], late, ev)
+            self.assertIn('stack', str(c.exception))
+            evs = s5._events() + [HR, AUD, PLAN]
+            self.assertEqual(s5.run_preconditions(out, evs, late, ev), ('T-1', 'T-2', 'T-3'))
+            (out / 'result.json').write_text('{}')
+            with self.assertRaises(SystemExit) as c:
+                s5.run_preconditions(out, evs, late, ev)
+            self.assertIn('already', str(c.exception))
+
+    def test_budget(self):
+        self.assertTrue(s5.can_launch(0, 13 * 30_015))
+        self.assertFalse(s5.can_launch(0, 16 * 30_015))
+        self.assertTrue(s5.can_launch(469_985, 0))
+        self.assertFalse(s5.can_launch(469_986, 0))
+
+    def test_child_gate(self):
+        a = types.SimpleNamespace(arm=s5.m166.BOMB, cand=s5.agent_cand(), dev=False, identity=False, check=False, stage=5, difficulty=4, seed=43064)
+        evs = s5._events() + [HR, AUD, PLAN]
+        s5.OUT['sealed'] = True
+        try:
+            if s5.time_ok():
+                self.assertTrue(s5.seed_allowed(a, evs))
+            else:
+                self.assertFalse(s5.seed_allowed(a, evs))                 # before 2026-12-19 15:30 SGT nothing sealed may start
+            self.assertFalse(s5.seed_allowed(a, s5._events()))
+            for k, v in (('seed', 43080), ('stage', 6), ('difficulty', 3), ('check', True), ('identity', True), ('cand', 'm166_laser_short143_of_48500')):
+                self.assertFalse(s5.seed_allowed(types.SimpleNamespace(**{**vars(a), k: v}), evs), k)
+            s5.OUT['sealed'] = False
+            self.assertFalse(s5.seed_allowed(a, evs))
+            self.assertTrue(s5.seed_allowed(types.SimpleNamespace(**{**vars(a), 'seed': 182200}), evs))
+        finally:
+            s5.OUT['sealed'] = False
+
+    def test_agent_is_fixed(self):
+        self.assertEqual(s5.agent_sha(), s5.AGENT_SHA256)
+        self.assertEqual((s5.LINEAGE, s5.dv.who()), (48600, s5.m166.ARM))
+
+    def test_never_run(self):
+        self.assertFalse(list((HERE / 'evidence').glob('sealed_5_*')))
+
+
+if __name__ == '__main__':
+    unittest.main()

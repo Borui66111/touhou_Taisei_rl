@@ -617,6 +617,15 @@ on:
       - "research/rsi/m171_fresh_refit.py"
       - "research/rsi/test_m171_fresh_refit.py"
       - "research/rsi/evidence/m171_fresh_refit_20261218/**"
+      - "research/rsi/m172_shield_inputs.py"
+      - "research/rsi/m172_shield_eval.py"
+      - "research/rsi/test_m172_shield_inputs.py"
+      - "research/rsi/evidence/m172_shield_inputs_20261218/**"
+      - "research/rsi/vid9_whole_game_video.py"
+      - "research/rsi/test_vid9_whole_game_video.py"
+      - "research/rsi/evidence/vid9_whole_game_video_20261218/**"
+      - "research/rsi/sealed5_eval.py"
+      - "research/rsi/test_sealed5_eval.py"
       - "research/rsi/vid8_whole_game_video.py"
       - "research/rsi/test_vid8_whole_game_video.py"
       - "research/rsi/evidence/vid8_whole_game_video_20261218/**"
@@ -877,6 +886,9 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m166_full_lasers.py' -v
           python -m unittest discover -s research/rsi -p 'test_m167_hard_one_credit.py' -v
           python -m unittest discover -s research/rsi -p 'test_m171_fresh_refit.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m172_shield_inputs.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid9_whole_game_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_sealed5_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid8_whole_game_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_sealed5_dev.py' -v
           python -m unittest discover -s research/rsi -p 'test_m154_stock_sources.py' -v
@@ -1043,6 +1055,9 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m166_full_lasers.py' -v
           python -m unittest discover -s research/rsi -p 'test_m167_hard_one_credit.py' -v
           python -m unittest discover -s research/rsi -p 'test_m171_fresh_refit.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m172_shield_inputs.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid9_whole_game_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_sealed5_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid8_whole_game_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_sealed5_dev.py' -v
           python -m unittest discover -s research/rsi -p 'test_m154_stock_sources.py' -v
