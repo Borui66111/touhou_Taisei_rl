@@ -1,0 +1,29 @@
+{
+ "job_id": "m167-step0-20261218",
+ "entry": "research/rsi/m167_hard_one_credit.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M167 step 0 (lane A, brief 20261218): one Hard pipeline game (48600, 175440-175445) per contact switch + its open-loop replay. Plumbing, not counted; no preregistration needed.",
+ "matrix": [
+  {
+   "name": "step0-laser",
+   "args": [
+    "m167-step0",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "300180"
+   ]
+  },
+  {
+   "name": "step0-full",
+   "args": [
+    "m167-step0",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "300180"
+   ]
+  }
+ ]
+}
