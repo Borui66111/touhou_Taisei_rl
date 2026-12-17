@@ -192,3 +192,30 @@ Runs 49814470705 / 49814485569 / 49814494014 / 49814509010 (12 shards; 384/384 e
 
 CP2 specs m155-cp2-20261216-a … -e (3 shards each), stop per shard 784,309 (equal share of the hard budget). Runs 49881075803 / 49881104376 / 49881135058 / 49881167697 / 49881191988. Nothing is left to launch
 before the verdict.
+
+## CP2 = final — H155 **SUPPORTED** for SWEPT+BODY (new seeds)
+
+15 shards, 480/480 episodes rc 0, 91–159 min per shard; 8,676,609 decisions + 96,666 for the replays. Genuine clears of 48; REF (the DB stack with the old shield) was played on the same new seeds.
+
+| Row | REF | **SWEPT+BODY** | Value ratio | Per lineage 48500 / 48600 / 48700 (REF) | Arm-only / REF-only | Row claim (D ≥ 4.8, ratio ≥ 1.03) |
+|---|---|---|---|---|---|---|
+| S3L | 34 | **45** | 1.095 | 13 / 16 / 16 (12 / 11 / 11) | 13 / 2 | holds |
+| S4L | 36 | **47** | 1.087 | 15 / 16 / 16 (10 / 13 / 13) | 11 / 0 | holds |
+| S5N | 20 | **33** | 1.193 | 8 / 12 / 13 (4 / 13 / 3) | 18 / 5 | holds |
+| S6E | 6 | **11** | 1.076 | 1 / 8 / 2 (0 / 4 / 2) | 9 / 4 | holds (D +5, just over the bar) |
+| S5H | 5 | **10** | 1.195 | 1 / 5 / 4 (1 / 0 / 4) | 9 / 4 | holds (D +5, just over the bar) |
+| **All (240)** | 101 | **146** | **R 1.1291** (bar 1.04) | 38 / 57 / 51 (27 / 41 / 33) | 60 / 15 | **D +45** (bar +20) |
+
+- All clears genuine; 0 pairing mismatches of 240; every accepted death-bomb confirmed; the lowest-seed clear of each row replays digest-equal (5/5). `recompute` and a separate raw recount reproduce the table.
+  Seed bootstrap of D (report only): +31 to +60.
+- **Mechanism: fewer hits, as hypothesised.** Per 240 episodes, REF → SWEPT+BODY: hits 1,004 → **626** (−38 %), real life losses 605 → **505** (−17 %), hits saved by a death-bomb 399 → 121, proactive Bombs 1,365 → 1,660.
+
+  | Hits by killer | Swept only | End point | Laser | Body | Unknown |
+  |---|---|---|---|---|---|
+  | REF | **558** | 90 | 308 | 47 | 1 |
+  | SWEPT+BODY | **41** | 223 | 362 | 0 | 0 |
+
+  Swept-only contacts were 56 % of REF's hits and are almost gone. End-point and laser hits rise, partly because the arm lives longer (4.48M v 4.20M decisions) and partly because avoiding one hazard leads into another.
+- **What is left is lasers** (362 of 626 hits, 247 of 505 real losses), above all on S5N, S5H and S6E (338 of 465). That is M160's question.
+- **Consequence, fixed before the test:** SWEPT+BODY is the shield of the standard stack from now on.
+- **Limits:** three lineages share 16 seeds per row; S6E and S5H hold by 0.2 clears; LIFE5, HOLD1 and the 40k cap are not part of this comparison. Total 16,878,558 of 17.5M decisions, 3 of ≤ 3 runs.
