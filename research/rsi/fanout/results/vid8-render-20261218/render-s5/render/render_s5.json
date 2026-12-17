@@ -1,0 +1,80 @@
+{
+ "bit_rate": 132935,
+ "command": "xvfb-run -a -s '-screen 0 1280x960x24' /home/runner/work/_temp/taisei-sim-rebuild/build/src/taisei --replay /home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/fanout/results/vid8-render-20261218/render-s5/render/stage_5.tsr --width 800 --height 600",
+ "ended": "game exited",
+ "ffmpeg_rcs": [
+  0,
+  0,
+  0
+ ],
+ "film": {
+  "fps": 30,
+  "size": [
+   384,
+   288
+  ]
+ },
+ "first_seed": 42152,
+ "highlight": null,
+ "last_frame": 17071,
+ "part": {
+  "bytes": 4804549,
+  "sha256": "bb03c4d1ddef423fc420af33ac6dd540e86df27500dd2791c1d9568f6a0df5d2"
+ },
+ "probe_so_sha256": "9a9e622c41542c696ddd3aabf9bf178605e10d7bb682c14a804068996cd38b59",
+ "sha256_over_all_captured_frames": "e139ecaf9a6941de79a7e4fb3aad5a63638639159c8f1fd46a7e48b703b57d21",
+ "stage": 5,
+ "stage_tsr_sha256": "cae81becc376f707ab18883ecb12b49226ad7ab6573dc48577bc6750e27bf857",
+ "stills": [
+  {
+   "frame": 5558,
+   "label": "first_life_lost",
+   "png": "still_s5_f005558_first_life_lost.png",
+   "sha256": "ba8e1c6f4d5eced2696e03a708691804fd257e9b0618a4d66cee052aa6a87fa4"
+  },
+  {
+   "frame": 8092,
+   "label": "boss",
+   "png": "still_s5_f008092_boss.png",
+   "sha256": "dcbe7eaaaa525466e81ec09c95ff8a29c3d581f264fa4da5459be26be219f189"
+  },
+  {
+   "frame": 16830,
+   "label": "before_defeat",
+   "png": "still_s5_f016830_before_defeat.png",
+   "sha256": "814fbc309bc7a1cef9e433ebae06e59835e9b40e82f48467c03663d691df6e04"
+  },
+  {
+   "frame": 16840,
+   "label": "defeat",
+   "png": "still_s5_f016840_defeat.png",
+   "sha256": "b9b6310598fc6782fa4326485832f1c9b673303bd204d53786fb6b1e41e2b508"
+  }
+ ],
+ "swaps_fed": 17085,
+ "swaps_of_other_screens": 0,
+ "taisei_exe_sha256": "bfd17c587b033975207e084d872eb80b6f4c8d2bc05f9fafabc2386cdcc0565c",
+ "tsr_sha256": "901b13a66115667cadd4f743916d44e6e08d95e20c82c92591e3f2c44f4dc084",
+ "verify_replay_of_the_stage": {
+  "control_without_instant_dialogue": {
+   "desync": [
+    "W: replay/state>replay_state_check_desync: Frame 8100: replay desync detected! 0xbc36 != 0x0a36"
+   ],
+   "returncode": 1,
+   "stages_entered": [
+    5
+   ]
+  },
+  "desync": [],
+  "pass": true,
+  "returncode": 0,
+  "stages_entered": [
+   5
+  ]
+ },
+ "wall_s": 971.6,
+ "window": [
+  800,
+  600
+ ]
+}
