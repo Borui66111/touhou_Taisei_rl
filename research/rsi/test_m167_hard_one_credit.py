@@ -20,6 +20,10 @@ def result(verdict, task='M166'):
     return {'event_id': 'T-1', 'kind': 'result', 'intervention': f'{task} result', 'metrics': {'task': task, 'verdict': verdict}}
 
 
+def setUpModule():
+    m.rebind()                                                                # another driver may have put its names over M161's module in this process
+
+
 def ns(stage, diff, seed, cand=C6, dev=False, identity=False, check=False, arm='bomb'):
     return argparse.Namespace(cand=cand, stage=stage, difficulty=diff, seed=seed, dev=dev, identity=identity, check=check, arm=arm)
 
