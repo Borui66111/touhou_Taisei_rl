@@ -1,0 +1,39 @@
+{
+ "job_id": "m167-cp1-20261218",
+ "entry": "research/rsi/m167_hard_one_credit.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M167 (lane A; prereg T-20261128-559): the whole game on one credit, Lunatic, shards 18-20 of 24 (4 games each), FULL + LASER, stop 600,360 each.",
+ "matrix": [
+  {
+   "name": "cp1-s18",
+   "args": [
+    "m167-cp1",
+    "--shard",
+    "18",
+    "--hard-stop",
+    "600360"
+   ]
+  },
+  {
+   "name": "cp1-s19",
+   "args": [
+    "m167-cp1",
+    "--shard",
+    "19",
+    "--hard-stop",
+    "600360"
+   ]
+  },
+  {
+   "name": "cp1-s20",
+   "args": [
+    "m167-cp1",
+    "--shard",
+    "20",
+    "--hard-stop",
+    "600360"
+   ]
+  }
+ ]
+}
