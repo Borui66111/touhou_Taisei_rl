@@ -89,3 +89,22 @@ spec, jobs ≤ 330 min. A runner job that fails before any counted phase or epis
 
 Ledger event **M163 preregistration** (ID in `research/rsi/trajectory/events.jsonl`), pushed before any counted phase or episode. M157's CP1 outcome is not in the ledger at this point and was not read.
 
+
+## Training report (run 2 of ≤ 3) — integrity PASS, read before any evaluation episode
+
+Run 49930529388, 3 jobs, 3,311,616 decisions, 135–160 min each (48500 on Intel, 48600 and 48700 on AMD). 108 of 108 phases meet every condition of M153 and M157. Audit: 3 of 3 phases re-simulated here, digest-equal, stored inputs =
+replayed inputs = independent recomputation (75,264 decisions). Models (index 215): 652c07d3… (48500), a0e1c615… (48600), cc6a9aa0… (48700). `train/train.json`, `train/DATASET_CARD.json`.
+
+| 36 phases per lineage (48500 / 48600 / 48700) | M153 (DBT-179, old shield) | **M163 (DBS-215, swept)** |
+|---|---|---|
+| Hits in the rollouts (shield on) | 248 / 242 / 228 | **87 / 98 / 104** |
+| Death-bombs requested = accepted | 176 / 167 / 164 | **59 / 61 / 66** |
+| All Bomb labels | 274 / 287 / 274 | 241 / 233 / 242 |
+| Phases without any death-bomb state | 1 / 0 / 0 | 8 / 8 / 9 |
+| P(Bomb) of the skill head at death-bomb states, first → last phase that has any | 0.00 → 1.00 | 0.99 / 1.00 / 0.93 → 1.00 |
+| Shield overrides per 1,000 alive decisions, first → last 12 phases | 69 / 69 / 64 → 64 / 64 / 63 | 75 / 73 / 72 → 70 / 69 / 73 |
+
+- As feared in step 0, the policy saw only about a third of the death-bomb examples (186 v 507). The skill is still there at the end on the states the rollouts reach; recall of the policy alone is CP1's first number.
+- The hits fall because of the shield's contact test, not because of learning: the number of shield overrides does not fall.
+- `m111_label_check_ok` is false in all three lineages, as it was in M153. It is the first form of the check, replaced by M143's Amendment A (`labels_ok`, true here).
+- Entropy and value loss stay at M153's level.
