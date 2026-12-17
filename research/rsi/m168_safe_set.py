@@ -419,6 +419,14 @@ def own_model():
     return f, h
 
 
+def load_own():
+    """OWN-215 with the recipe's widened input layer (m61._install patches the loader in this process)."""
+    import m61_stage3_ppo as m61
+    from native_rl import torch_ppo
+    m61._install()
+    return torch_ppo.load_policy(str(own_model()[0]), 'cpu')[0]
+
+
 def cmd_gate_arm(a):
     import numpy as np
     import torch
@@ -426,7 +434,7 @@ def cmd_gate_arm(a):
     from native_rl import torch_ppo
     torch.set_num_threads(1)
     f, h = own_model()
-    model, obj = torch_ppo.load_policy(str(f), 'cpu')
+    model = load_own()
     model.train()
     opt = torch.optim.Adam(model.parameters(), lr=m143.bind().apply87().m61.LR)
     torch_ppo._restore_init_optimizer(opt, str(f), opt.param_groups[0]['lr'])
@@ -464,7 +472,6 @@ def cmd_gate(a):
     """Held-out phases are read here for the first time, once, after the three fits are finished."""
     import numpy as np
     import torch
-    from native_rl import torch_ppo
     m75 = m143.bind().apply87()
     out, f = OUT_DIR / 'gate', own_model()
     if (out / 'gate.json').exists():
@@ -475,16 +482,15 @@ def cmd_gate(a):
     S, counts = safe_set(d['X'][:, TTI], d['M'], d['A'])
     r = {'task': TASK_ID, 'driver_sha256': sha256(__file__), 'start_model_sha256': f[1], 'cpu': m75.cpu_record(), 'torch': torch.__version__, 'lineage': LINEAGE, 'fit': FIT, 'hold_out': HOLD,
          'steps': GATE_STEPS, 'held_out_alive': int(d['A'].sum()), 'held_out_counting': int(counts.sum()), 'arms': {}}
-    base, _ = torch_ppo.load_policy(str(f[0]), 'cpu')
+    base = load_own()
     r['arms']['start'], g0 = gate_measure(base, d, S, counts)
-    zero = skip_policy(torch_ppo.load_policy(str(f[0]), 'cpu')[0])
+    zero = skip_policy(load_own())
     r['skip_zero_identity'] = bool(np.array_equal(greedy(zero, d['X'], d['M']), g0))
     for arm in ARMS:
         z = torch.load(pathlib.Path(a.work_dir) / f'gate_{arm}.pt', weights_only=False)
         if z['steps'] != GATE_STEPS or z['start_sha256'] != f[1] or z['arm'] != arm:
             sys.exit(f'{arm}: unfinished or foreign fit')
-        model, _ = torch_ppo.load_policy(str(f[0]), 'cpu')
-        model = skip_policy(model) if arm == 'safe_skip' else model
+        model = skip_policy(load_own()) if arm == 'safe_skip' else load_own()
         model.load_state_dict(z['state'])
         r['arms'][arm], _ = gate_measure(model, d, S, counts, g0)
         r['arms'][arm].update(fit_log=z['log'], fit_rows=z['fit_rows'], fit_counting=z['fit_counting'])
