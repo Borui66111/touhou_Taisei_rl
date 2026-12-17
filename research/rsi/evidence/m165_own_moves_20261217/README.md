@@ -105,3 +105,31 @@ Run 49941425338, 3 jobs rc 0, 3,311,616 decisions, 134 / 199 / 157 min (48500 an
 - **The feared loss of late states did not happen** (30 v 32 % past frame 6,000), so the brief's first fallback reading would not apply.
 - **In the rollouts there is no sign of learning to dodge:** neither the hits nor the overrides fall over the 36 phases. This is under sampled moves, not the argmax policy that CP1 plays, so it is a hint, not the result.
 - The arm saw 5.5 times as many death-bomb examples as its control. A gain at CP1 may come from that; recall is reported next to the hits.
+
+## CP1 (run 2 of ≤ 3) — neither PASS nor FALSIFIED: D +6 of 144, R 1.0236 → stop, the supervisor decides; CP2 not launched
+
+OWN-215 v DBS-215 (M163 CP1's committed episodes), learned-only. Runs 49986976935 / 49986994992, 6 shards rc 0, 144 episodes, 2,067,669 decisions, 0 cut. `cp1.json`; `recompute` equal; a separate recount straight from the runner files
+agrees; every clear genuine. M163's CP1 outcome (100 of 144) was published before these episodes were read; nothing was chosen from it.
+
+| Row (48 pairs) | DBS-215 → OWN-215, genuine clears | Value ratio | Paired, only OWN v only DBS | OWN per lineage 48500 / 48600 / 48700 (DBS) |
+|---|---|---|---|---|
+| S2H | 48 → 48 | 1.000 | 0 v 0 | 16 / 16 / 16 (16 / 16 / 16) |
+| S3N | 39 → 42 | 1.032 | 7 v 4 | 15 / 12 / 15 (16 / 11 / 12) |
+| S3H | 13 → 16 | 1.038 | 11 v 8 | 5 / 4 / 7 (8 / 4 / 1) |
+| **All (144)** | **100 → 106: D +6** (PASS ≥ +10, FALSIFIED ≤ 0) | **R 1.0236** (PASS ≥ 1.04, FALSIFIED < 1.00) | **18 v 12** | 36 / 32 / 38 (40 / 31 / 29) |
+
+| Mechanism | DBS-215 | OWN-215 |
+|---|---|---|
+| Hits; per 1,000 alive decisions | 518; 0.258 | 471; **0.230** (−11 %) |
+| by killer: end point / swept only / body / laser | 389 / 43 / 49 / 37 | 355 / 36 / 49 / 31 |
+| Death-bomb recall | 0.860 (240 of 279) | **0.920** (218 of 237) |
+| Lives lost | 275 | 252 |
+| Hits with an `override` alarm in the last 30 decisions | 78 % (403) | 79 % (370) |
+| Override alarms per 1,000 alive | 32.6 | 32.1 |
+
+- **The policy did not learn to act on the alarms.** Its share of hits that were preceded by a visible alarm is the same, and so is the rate of alarms. The small gain goes with 11 % fewer hits and a better death-bomb, which the arm practised 5.5 times as
+  often. So the result says little for H165 as it was meant.
+- **S2H cannot show a difference:** both arms clear 48 of 48. The test rests on 96 pairs, where the split is 18 v 12.
+- **One lineage carries the gain:** 48700 gains 9 clears, 48500 loses 4, 48600 gains 1.
+- **The brief's fallback reading** (late states kept, so "the labels are too few to be learned; next lever = their weight in the aux batch") is tied to FALSIFIED, which was not reached. It is the supervisor's call.
+- CP2's control (DBS-215 and DBT-179 on the CP2 rows) does not exist either: M163 stopped before its CP2. If the supervisor opens CP2, both arms are needed (`--who ref` after an event "M165 REF played here CP2", or M163's own CP2).
