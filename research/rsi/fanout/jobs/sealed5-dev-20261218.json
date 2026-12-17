@@ -1,0 +1,19 @@
+{
+ "job_id": "sealed5-dev-20261218",
+ "entry": "research/rsi/sealed5_dev.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "DEV side of SEALED-5 (lane A, brief 20261218 lane A 3; report only): SHORT-143-48600, FULL + LASER (T-20261128-555), Stage 5 Lunatic, 30k, dev seeds 42152-42167. No sealed seed.",
+ "matrix": [
+  {
+   "name": "dev-s0",
+   "args": [
+    "sealed5-dev",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "319000"
+   ]
+  }
+ ]
+}
