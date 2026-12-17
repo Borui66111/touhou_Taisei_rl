@@ -1,0 +1,39 @@
+{
+ "job_id": "m166-main-20261217",
+ "entry": "research/rsi/m166_full_lasers.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M166 (lane B; prereg T-20261128-544): complete stack with and without moving lasers, phase main, shards [6, 7, 8]; stop 740,288 each.",
+ "matrix": [
+  {
+   "name": "main-s6",
+   "args": [
+    "m166-main",
+    "--shard",
+    "6",
+    "--hard-stop",
+    "740288"
+   ]
+  },
+  {
+   "name": "main-s7",
+   "args": [
+    "m166-main",
+    "--shard",
+    "7",
+    "--hard-stop",
+    "740288"
+   ]
+  },
+  {
+   "name": "main-s8",
+   "args": [
+    "m166-main",
+    "--shard",
+    "8",
+    "--hard-stop",
+    "740288"
+   ]
+  }
+ ]
+}
