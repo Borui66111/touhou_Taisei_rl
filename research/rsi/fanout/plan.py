@@ -155,6 +155,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m162_aim_stage6.py'}                     # m16
 ALLOWED_MODES |= {'m162-cp1'}
 ALLOWED_ENTRIES |= {'research/rsi/m164_plan_shield.py'}                    # m164: one-turn plans in the shield's fallback on top of SWEPT+BODY, CP1 / CP2 (lane B)
 ALLOWED_MODES |= {'m164-cp1', 'm164-cp2'}
+ALLOWED_ENTRIES |= {'research/rsi/m166_full_lasers.py'}                    # m166: moving lasers on the complete stack, Stage 6 at 40k (lane B)
+ALLOWED_MODES |= {'m166-main', 'm166-side', 'm166-rest'}
 ALLOWED_ENTRIES |= {'research/rsi/m165_own_moves.py', 'research/rsi/m165_own_eval.py'}          # m165: M165 the rollouts execute the policy's own move, the shield only labels (DBT-179 -> OWN-215 v M163's DBS-215), learned-only CP1 / CP2 (lane B)
 ALLOWED_MODES |= {'m165-checks', 'm165-train', 'm165-cp1', 'm165-cp2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')

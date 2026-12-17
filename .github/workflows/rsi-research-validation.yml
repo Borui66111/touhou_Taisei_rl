@@ -595,6 +595,9 @@ on:
       - "research/rsi/m159_boss_alignment.py"
       - "research/rsi/test_m159_stage6_life.py"
       - "research/rsi/plan_shield.py"
+      - "research/rsi/m166_full_lasers.py"
+      - "research/rsi/test_m166_full_lasers.py"
+      - "research/rsi/evidence/m166_full_lasers_20261217/**"
       - "research/rsi/m164_plan_check.py"
       - "research/rsi/m164_mask_check.py"
       - "research/rsi/m164_plan_shield.py"
@@ -843,6 +846,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m159_stage6_life.py' -v
           python -m unittest discover -s research/rsi -p 'test_m162_aim_stage6.py' -v
           python -m unittest discover -s research/rsi -p 'test_m164_plan_shield.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m166_full_lasers.py' -v
           python -m unittest discover -s research/rsi -p 'test_m154_stock_sources.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid4_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m139_hard_exposure.py' -v
@@ -1001,6 +1005,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m159_stage6_life.py' -v
           python -m unittest discover -s research/rsi -p 'test_m162_aim_stage6.py' -v
           python -m unittest discover -s research/rsi -p 'test_m164_plan_shield.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m166_full_lasers.py' -v
           python -m unittest discover -s research/rsi -p 'test_m154_stock_sources.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid4_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m139_hard_exposure.py' -v
