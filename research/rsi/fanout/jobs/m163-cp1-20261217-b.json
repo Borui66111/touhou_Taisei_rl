@@ -1,0 +1,39 @@
+{
+ "job_id": "m163-cp1-20261217",
+ "entry": "research/rsi/m163_both_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M163 CP1 (lane A; prereg T-20261128-529): DBS-215 learned-only on S2H, S3N, S3H, shards 3-5 of 6 (24 episodes each); REF = M153 CP2's committed DBT-179 episodes; stop 480,360 each.",
+ "matrix": [
+  {
+   "name": "cp1-s3",
+   "args": [
+    "m163-cp1",
+    "--shard",
+    "3",
+    "--hard-stop",
+    "480360"
+   ]
+  },
+  {
+   "name": "cp1-s4",
+   "args": [
+    "m163-cp1",
+    "--shard",
+    "4",
+    "--hard-stop",
+    "480360"
+   ]
+  },
+  {
+   "name": "cp1-s5",
+   "args": [
+    "m163-cp1",
+    "--shard",
+    "5",
+    "--hard-stop",
+    "480360"
+   ]
+  }
+ ]
+}
