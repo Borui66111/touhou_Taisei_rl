@@ -118,3 +118,33 @@ and SWEPT+BODY were never tested together on single stages. LIFE5 is a Stage 5 r
 The first launch of all 24 shards failed before any game: the simulator sets the C locale, and Python on the runners then read the ledger as ASCII (T-20261128-537; fixed in the fan-out workflow with `PYTHONUTF8=1`). 96 of 96 games ended
 within 0.4 s; 0 decisions were played and nobody has seen a game. The failed outputs were moved unchanged to `fanout/results/m161-cp1-20261217-failed1/`, because their budget files already held each shard's full stop (a failed game is
 charged its worst case) and would have refused every game of a relaunch. The eight specs were then pushed again with the same job_id, shard names, arguments and stops (files `m161-cp1-20261217-a2.json` … `-h2.json`; T-20261128-538).
+
+## Easy — SUPPORTED (first capability): 48 of 48 games cleared on one credit (bar 5)
+
+Runs 49972979380 / 49972987139 / 49972995613 / 49973004472, 12 shards, 5,080,109 decisions, no crash, no game cut by a stop. Every lineage 16 of 16. Every game clears all six stages without a continue; no unexplained invulnerability, no
+uncovered gain of a life or a Bomb on any step or stage change (QA-19 account), 0 chain failures. The lowest-seed game (48500 / 178700) replays digest-equal at all six stage starts and ends from its single replay file, and passes
+the game's own `--verify-replay` (control without instant dialogue desyncs, as it must). A separate recount from the raw runner files, without the project's modules, agrees (`recount/`).
+
+| Stage | Entered → cleared | Lives lost (game's counter) | Hits | Saved by a death-bomb | Lives in reserve at the start | Bombs | Power |
+|---|---|---|---|---|---|---|---|
+| 1 | 48 → 48 | 0 | 0 | 0 | 2.00 | 3.00 | 100 |
+| 2 | 48 → 48 | 0 | 0 | 0 | 2.00 | 2.90 | 499 |
+| 3 | 48 → 48 | 1 | 41 | 20 | 3.00 | 2.54 | 483 |
+| 4 | 48 → 48 | 7 | 30 | 23 | 3.96 | 1.15 | 494 |
+| 5 | 48 → 48 | 79 | 177 | 98 | 4.50 | 1.23 | 500 |
+| 6 | 48 → 48 | 101 | 226 | 125 | 4.21 | 1.13 | 494 |
+
+Lives lost per game 2 / 3 / 4 / 5 in 1 / 15 / 19 / 13 games (mean 3.9); 2 to 5 in reserve at the end. Of the 180 lives lost on Stages 5 and 6, lasers take 141.
+
+**The result is far above the bar, so I tried to break it before writing it down:**
+1. **The narrow spread (2–5 lives lost in every game) is real.** All 180 lives lost on Stages 5 and 6 were lost with an empty Bomb stock. A lost life refills the stock and the next hits are death-bombed, so one life takes several hits and the count
+   evens out. Earlier single-stage games show the same spread without any whole-game code (M159's map on S6E: mean 2.3, variance 0.27).
+2. **20 hits on Stage 3 cost no life and no Bomb. This is the game's own rule, not a gift of the simulator.** Stage 3's boss has a bonus spell (`AT_ExtraSpell`) that appears at 50 voltage or more on Easy; `player_realdeath` returns before the life is taken
+   ("deaths in extra spells don't count"), and Bombs are refused there. It appeared in exactly the 20 games with ≥ 50 voltage, and the player was hit in all 20. The same is in older single-stage games (M132: 9 of 9). The driver's map (`cp1.json`)
+   lists them as real losses on Stage 3 (21 instead of 1), as M150's hit count does everywhere; the table above uses the game's counter. Even if each had cost a life, every game would have kept at least one.
+3. **One more game** (48700 / 178700) was replayed, and the preregistered one (48500 / 178700) a second time, each in a fresh process: equal at all stage starts and ends; the game's own verifier passes on both.
+
+**Why it is so much better than the single-stage rows** (S6E 29 of 48 from a fresh start, M159): Stage 6 starts with 4.2 lives in reserve instead of 2 and with about 490 power instead of 100. My reading, not tested.
+
+**What this does not show.** Easy only. The agent is SHORT-143 with fixed rules around it (shield that reads exact positions, death-bomb rule, HOLD1, LIFE5), not the policy alone, and it reacts within one frame. 16 seed groups shared by three lineages. Dialogues are
+skipped. Seeds are fresh but not sealed.
