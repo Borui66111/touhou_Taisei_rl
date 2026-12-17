@@ -306,7 +306,12 @@ def side_table(eps):
 
 def committed_controls():
     """OWN-215, DBS-215 and DBT-179 on CP1's rows and seeds: M165's and M163's committed CP2 games through M165's own loader."""
-    return {k: e for k, e in ev65.load('cp2', False).items() if k[0] in ROWS['cp1']}
+    keep = ev63.OUT_DIR
+    ev63.OUT_DIR = ev65.M163_OUT                                    # M165's gate asks M163's own training report, which reads this (rebound) name
+    try:
+        return {k: e for k, e in ev65.load('cp2', False).items() if k[0] in ROWS['cp1']}
+    finally:
+        ev63.OUT_DIR = keep
 
 
 def compute(cp, replays=None, out_dir=OUT_DIR):

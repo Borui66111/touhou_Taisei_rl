@@ -75,3 +75,45 @@ A runner job that fails before any episode may be relaunched unchanged, disclose
 **Limits, known in advance.** CP1's and CP2's seeds are M163's and M165's, on which OWN-215's results are known; only CP3 is fresh. CP1 compares two refits of OWN-215 by a supervised loss alone (no rollouts, no value loss, no skill
 loss), so a refit can be worse than OWN-215 itself; its games are shown next to it. Q counts every hit once, whether it costs a life or a death-bomb saves it. Three lineages share the seeds. Nothing here speaks about the full stack. A
 1-frame reaction is not human-like.
+
+## CP1 — PASS, unambiguous: the safe-set refit is hit 30 % less when it plays alone, and clears twice as many games
+
+288 games, 4,196,513 decisions, 9 of 9 shards clean, 0 cut, every clear genuine; runs 50145010529, 50145026296, 50145042553. `cp1.json` (recompute equal); a separate recount straight from the runner files agrees
+(`recount/raw_recount.py`, `recount/cp1.txt`). Report only: seeds resampled give Q between 0.650 and 0.762 (95 %).
+
+| | CE | SAFE+SKIP | Number | Bar |
+|---|---|---|---|---|
+| **Hits per 1,000 alive decisions** | 0.319 (648 hits) | 0.225 (476 hits) | **Q = 0.704** | ≤ 0.85 |
+| **Genuine clears of 144** | 42 | 85 | **D = +43** (paired 63 v 20) | ≥ 0 |
+| Mean value, ratio over the rows (report) | | | R = 1.162 | |
+
+| Row (48 pairs) | Clears CE → SAFE+SKIP | Hit ratio | | Lineage | Clears CE → SAFE+SKIP | Hit ratio |
+|---|---|---|---|---|---|---|
+| S3H | 21 → 36 | 0.694 | | 48500 | 16 → 24 | 0.744 |
+| S4H | 9 → 27 | 0.655 | | 48600 | 13 → 22 | 0.726 |
+| S5E | 12 → 22 | 0.759 | | 48700 | 13 → 39 | 0.652 |
+
+**Next to the committed policies on the same 144 games (report, not part of the rule):**
+
+| | DBT-179 | DBS-215 | OWN-215 | CE | **SAFE+SKIP** |
+|---|---|---|---|---|---|
+| Clears (S3H / S4H / S5E) | 16 (4 / 1 / 11) | 34 (14 / 7 / 13) | 45 (15 / 18 / 12) | 42 (21 / 9 / 12) | **85 (36 / 27 / 22)** |
+| Hits per 1,000 alive | 0.428 | 0.365 | 0.365 | 0.319 | **0.225** |
+| Unsafe share in play (alive decisions the shield would have overridden with a free move) | 3.7 % | 3.6 % | 3.5 % | 3.1 % | **1.6 %** |
+| Hits that come after a visible alarm (last 30 decisions) | 85 % | 82 % | 77 % | 81 % | **64 %** |
+| Hits by end point / laser / body / swept only | 582 / 147 / 15 / 82 | 504 / 168 / 16 / 20 | 509 / 158 / 41 / 42 | 458 / 142 / 25 / 23 | **280 / 142 / 39 / 15** |
+| Death-bomb recall | 0.933 | 0.859 | 0.906 | 0.884 | 0.845 |
+
+- **The mechanism shows:** the policy chooses a predicted hit half as often, and the hits that disappear are those of ordinary projectiles (458 → 280). Laser hits do not change (142 v 142): the 18 inputs hold a laser only once it is active.
+- The refit itself does no harm: CE clears 42 against OWN-215's 45 and is hit a little less.
+- Recall falls a little (0.884 → 0.845), all of it on S4H (0.839 → 0.682); no arm trains the Bomb head here, but the movement changes the states in which a Bomb is asked for.
+- **Not shown:** that this is a better policy on fresh seeds. These seeds are M163's and M165's, and the models were refitted from OWN-215, which was chosen on them. CP3 uses fresh seeds.
+
+**One fault of my report code, found at this point:** the table of committed policies refused to load, because a rebound name hid M163's training report. I fixed that loader (report only). No rule, queue, seed or child changed.
+
+## Training step 0 — PASS (250,880 decisions, lineage 48600, Intel on Intel; run while CP1 played, nothing counted; `checks/train/`)
+
+- **Weight 0 with the layer frozen at zero = M165's committed plumbing phase** (index 180, S3H, own moves, 25,088 decisions) on every field: steps, shield rows, labels, all phase records and all update statistics.
+- **Weight 1 with the layer trained:** equal through the first rollout, first difference at decision 714, i.e. after the first update. S agrees with the shield's own decision on every row and the buffer's S with the shield's own decoder. The
+  layer moved (norm 0.28, mean of its diagonal −0.05: an imminent hit lowers that move's logit).
+- The files keep M168's plumbing names (`m168_w0_…`, `m168_w1_…`).

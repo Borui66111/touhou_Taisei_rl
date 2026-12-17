@@ -1,0 +1,1364 @@
+{
+ "D": 43,
+ "Q": 0.7044935120690377,
+ "R": 1.1620419082277291,
+ "alive": {
+  "ce": 2029615,
+  "safe_skip": 2116258
+ },
+ "all_clears_genuine": true,
+ "checkpoint": "CP1",
+ "clears_by_lineage": {
+  "s3h": {
+   "ce": {
+    "48500": 6,
+    "48600": 8,
+    "48700": 7
+   },
+   "safe_skip": {
+    "48500": 9,
+    "48600": 11,
+    "48700": 16
+   }
+  },
+  "s4h": {
+   "ce": {
+    "48500": 6,
+    "48600": 1,
+    "48700": 2
+   },
+   "safe_skip": {
+    "48500": 12,
+    "48600": 2,
+    "48700": 13
+   }
+  },
+  "s5e": {
+   "ce": {
+    "48500": 4,
+    "48600": 4,
+    "48700": 4
+   },
+   "safe_skip": {
+    "48500": 3,
+    "48600": 9,
+    "48700": 10
+   }
+  }
+ },
+ "committed_on_the_same_seeds": {
+  "dbs215": {
+   "all": {
+    "alarms": {
+     "alarm_at_the_hit": 338,
+     "alarm_in_last_30": 582,
+     "alive": 1937367,
+     "decisions": 1964867,
+     "hits": 708,
+     "no_alarm_in_30": 54,
+     "override_decisions": 70189,
+     "overrides_per_1000_alive": 36.22906759534977,
+     "share_alarm_in_last_30": 0.8220338983050848
+    },
+    "by_killer": {
+     "body": {
+      "hits": 16,
+      "per_1000": 0.008258631431215665
+     },
+     "laser": {
+      "hits": 168,
+      "per_1000": 0.08671563002776449
+     },
+     "projectile_end": {
+      "hits": 504,
+      "per_1000": 0.26014689008329345
+     },
+     "projectile_swept_only": {
+      "hits": 20,
+      "per_1000": 0.010323289289019582
+     }
+    },
+    "clears": 34,
+    "games": 144,
+    "hits_per_1000": 0.3654444408312932,
+    "mean_value": 15422.152777777777,
+    "recall": {
+     "hits": 708,
+     "hits_bomb_allowed": 355,
+     "recall": 0.8591549295774648,
+     "saved": 305
+    },
+    "unsafe_in_play": 0.03622906759534977
+   },
+   "s3h": {
+    "alarms": {
+     "alarm_at_the_hit": 95,
+     "alarm_in_last_30": 169,
+     "alive": 619026,
+     "decisions": 627894,
+     "hits": 207,
+     "no_alarm_in_30": 14,
+     "override_decisions": 20999,
+     "overrides_per_1000_alive": 33.922646221644975,
+     "share_alarm_in_last_30": 0.8164251207729468
+    },
+    "by_killer": {
+     "body": {
+      "hits": 6,
+      "per_1000": 0.00969264618933615
+     },
+     "laser": {
+      "hits": 13,
+      "per_1000": 0.021000733410228328
+     },
+     "projectile_end": {
+      "hits": 174,
+      "per_1000": 0.28108673949074836
+     },
+     "projectile_swept_only": {
+      "hits": 14,
+      "per_1000": 0.02261617444178435
+     }
+    },
+    "clears": 14,
+    "games": 48,
+    "hits_per_1000": 0.3343962935320972,
+    "mean_value": 14295.916666666666,
+    "recall": {
+     "hits": 207,
+     "hits_bomb_allowed": 90,
+     "recall": 0.8555555555555555,
+     "saved": 77
+    },
+    "unsafe_in_play": 0.033922646221644974
+   },
+   "s4h": {
+    "alarms": {
+     "alarm_at_the_hit": 122,
+     "alarm_in_last_30": 214,
+     "alive": 620383,
+     "decisions": 629673,
+     "hits": 232,
+     "no_alarm_in_30": 12,
+     "override_decisions": 32988,
+     "overrides_per_1000_alive": 53.173604047822074,
+     "share_alarm_in_last_30": 0.9224137931034483
+    },
+    "by_killer": {
+     "body": {
+      "hits": 7,
+      "per_1000": 0.011283352380706758
+     },
+     "laser": {
+      "hits": 12,
+      "per_1000": 0.0193428897954973
+     },
+     "projectile_end": {
+      "hits": 209,
+      "per_1000": 0.3368886639382446
+     },
+     "projectile_swept_only": {
+      "hits": 4,
+      "per_1000": 0.006447629931832432
+     }
+    },
+    "clears": 7,
+    "games": 48,
+    "hits_per_1000": 0.3739625360462811,
+    "mean_value": 13637.5625,
+    "recall": {
+     "hits": 232,
+     "hits_bomb_allowed": 117,
+     "recall": 0.811965811965812,
+     "saved": 95
+    },
+    "unsafe_in_play": 0.05317360404782207
+   },
+   "s5e": {
+    "alarms": {
+     "alarm_at_the_hit": 121,
+     "alarm_in_last_30": 199,
+     "alive": 697958,
+     "decisions": 707300,
+     "hits": 269,
+     "no_alarm_in_30": 28,
+     "override_decisions": 16202,
+     "overrides_per_1000_alive": 23.213431180672764,
+     "share_alarm_in_last_30": 0.7397769516728625
+    },
+    "by_killer": {
+     "body": {
+      "hits": 3,
+      "per_1000": 0.004298252903469836
+     },
+     "laser": {
+      "hits": 143,
+      "per_1000": 0.20488338839872886
+     },
+     "projectile_end": {
+      "hits": 121,
+      "per_1000": 0.17336286710661672
+     },
+     "projectile_swept_only": {
+      "hits": 2,
+      "per_1000": 0.0028655019356465575
+     }
+    },
+    "clears": 13,
+    "games": 48,
+    "hits_per_1000": 0.385410010344462,
+    "mean_value": 18332.979166666668,
+    "recall": {
+     "hits": 269,
+     "hits_bomb_allowed": 148,
+     "recall": 0.8986486486486487,
+     "saved": 133
+    },
+    "unsafe_in_play": 0.02321343118067276
+   }
+  },
+  "dbt179": {
+   "all": {
+    "alarms": {
+     "alarm_at_the_hit": 449,
+     "alarm_in_last_30": 700,
+     "alive": 1931476,
+     "decisions": 1960406,
+     "hits": 826,
+     "no_alarm_in_30": 93,
+     "override_decisions": 70518,
+     "overrides_per_1000_alive": 36.50990227163061,
+     "share_alarm_in_last_30": 0.847457627118644
+    },
+    "by_killer": {
+     "body": {
+      "hits": 15,
+      "per_1000": 0.007766081483797883
+     },
+     "laser": {
+      "hits": 147,
+      "per_1000": 0.07610759854121925
+     },
+     "projectile_end": {
+      "hits": 582,
+      "per_1000": 0.3013239615713579
+     },
+     "projectile_swept_only": {
+      "hits": 82,
+      "per_1000": 0.042454578778095095
+     }
+    },
+    "clears": 16,
+    "games": 144,
+    "hits_per_1000": 0.4276522203744701,
+    "mean_value": 14629.895833333334,
+    "recall": {
+     "hits": 826,
+     "hits_bomb_allowed": 430,
+     "recall": 0.9325581395348838,
+     "saved": 401
+    },
+    "unsafe_in_play": 0.03650990227163061
+   },
+   "s3h": {
+    "alarms": {
+     "alarm_at_the_hit": 132,
+     "alarm_in_last_30": 215,
+     "alive": 604959,
+     "decisions": 614446,
+     "hits": 252,
+     "no_alarm_in_30": 24,
+     "override_decisions": 18828,
+     "overrides_per_1000_alive": 31.122770303442053,
+     "share_alarm_in_last_30": 0.8531746031746031
+    },
+    "by_killer": {
+     "body": {
+      "hits": 6,
+      "per_1000": 0.009918027502690266
+     },
+     "laser": {
+      "hits": 15,
+      "per_1000": 0.02479506875672566
+     },
+     "projectile_end": {
+      "hits": 194,
+      "per_1000": 0.3206828892536519
+     },
+     "projectile_swept_only": {
+      "hits": 37,
+      "per_1000": 0.0611611695999233
+     }
+    },
+    "clears": 4,
+    "games": 48,
+    "hits_per_1000": 0.41655715511299113,
+    "mean_value": 13006.208333333334,
+    "recall": {
+     "hits": 252,
+     "hits_bomb_allowed": 119,
+     "recall": 0.9411764705882353,
+     "saved": 112
+    },
+    "unsafe_in_play": 0.03112277030344205
+   },
+   "s4h": {
+    "alarms": {
+     "alarm_at_the_hit": 152,
+     "alarm_in_last_30": 253,
+     "alive": 624742,
+     "decisions": 634492,
+     "hits": 281,
+     "no_alarm_in_30": 24,
+     "override_decisions": 35419,
+     "overrides_per_1000_alive": 56.69380320196177,
+     "share_alarm_in_last_30": 0.900355871886121
+    },
+    "by_killer": {
+     "laser": {
+      "hits": 19,
+      "per_1000": 0.030412554302416038
+     },
+     "projectile_end": {
+      "hits": 228,
+      "per_1000": 0.36495065162899243
+     },
+     "projectile_swept_only": {
+      "hits": 34,
+      "per_1000": 0.05442246559379712
+     }
+    },
+    "clears": 1,
+    "games": 48,
+    "hits_per_1000": 0.4497856715252056,
+    "mean_value": 13109.166666666666,
+    "recall": {
+     "hits": 281,
+     "hits_bomb_allowed": 153,
+     "recall": 0.8954248366013072,
+     "saved": 137
+    },
+    "unsafe_in_play": 0.05669380320196177
+   },
+   "s5e": {
+    "alarms": {
+     "alarm_at_the_hit": 165,
+     "alarm_in_last_30": 232,
+     "alive": 701775,
+     "decisions": 711468,
+     "hits": 293,
+     "no_alarm_in_30": 45,
+     "override_decisions": 16271,
+     "overrides_per_1000_alive": 23.18549392611592,
+     "share_alarm_in_last_30": 0.7918088737201365
+    },
+    "by_killer": {
+     "body": {
+      "hits": 9,
+      "per_1000": 0.012824623276691247
+     },
+     "laser": {
+      "hits": 113,
+      "per_1000": 0.16102027002956787
+     },
+     "projectile_end": {
+      "hits": 160,
+      "per_1000": 0.2279933026967333
+     },
+     "projectile_swept_only": {
+      "hits": 11,
+      "per_1000": 0.015674539560400415
+     }
+    },
+    "clears": 11,
+    "games": 48,
+    "hits_per_1000": 0.4175127355633928,
+    "mean_value": 17774.3125,
+    "recall": {
+     "hits": 293,
+     "hits_bomb_allowed": 158,
+     "recall": 0.9620253164556962,
+     "saved": 152
+    },
+    "unsafe_in_play": 0.02318549392611592
+   }
+  },
+  "own215": {
+   "all": {
+    "alarms": {
+     "alarm_at_the_hit": 311,
+     "alarm_in_last_30": 576,
+     "alive": 2057057,
+     "decisions": 2084042,
+     "hits": 750,
+     "no_alarm_in_30": 76,
+     "override_decisions": 72078,
+     "overrides_per_1000_alive": 35.03937907408497,
+     "share_alarm_in_last_30": 0.768
+    },
+    "by_killer": {
+     "body": {
+      "hits": 41,
+      "per_1000": 0.01993138741415527
+     },
+     "laser": {
+      "hits": 158,
+      "per_1000": 0.07680876125454958
+     },
+     "projectile_end": {
+      "hits": 509,
+      "per_1000": 0.2474408827757325
+     },
+     "projectile_swept_only": {
+      "hits": 42,
+      "per_1000": 0.02041751881450052
+     }
+    },
+    "clears": 45,
+    "games": 144,
+    "hits_per_1000": 0.3645985502589379,
+    "mean_value": 16526.4375,
+    "recall": {
+     "hits": 750,
+     "hits_bomb_allowed": 394,
+     "recall": 0.9060913705583756,
+     "saved": 357
+    },
+    "unsafe_in_play": 0.03503937907408497
+   },
+   "s3h": {
+    "alarms": {
+     "alarm_at_the_hit": 92,
+     "alarm_in_last_30": 177,
+     "alive": 654585,
+     "decisions": 663404,
+     "hits": 215,
+     "no_alarm_in_30": 15,
+     "override_decisions": 21782,
+     "overrides_per_1000_alive": 33.276045127829086,
+     "share_alarm_in_last_30": 0.8232558139534883
+    },
+    "by_killer": {
+     "body": {
+      "hits": 1,
+      "per_1000": 0.0015276854801133542
+     },
+     "laser": {
+      "hits": 18,
+      "per_1000": 0.027498338642040376
+     },
+     "projectile_end": {
+      "hits": 174,
+      "per_1000": 0.2658172735397236
+     },
+     "projectile_swept_only": {
+      "hits": 22,
+      "per_1000": 0.033609080562493794
+     }
+    },
+    "clears": 15,
+    "games": 48,
+    "hits_per_1000": 0.3284523782243712,
+    "mean_value": 15108.791666666666,
+    "recall": {
+     "hits": 215,
+     "hits_bomb_allowed": 95,
+     "recall": 0.9052631578947369,
+     "saved": 86
+    },
+    "unsafe_in_play": 0.033276045127829085
+   },
+   "s4h": {
+    "alarms": {
+     "alarm_at_the_hit": 120,
+     "alarm_in_last_30": 224,
+     "alive": 680753,
+     "decisions": 689377,
+     "hits": 259,
+     "no_alarm_in_30": 24,
+     "override_decisions": 33816,
+     "overrides_per_1000_alive": 49.674404666597134,
+     "share_alarm_in_last_30": 0.8648648648648649
+    },
+    "by_killer": {
+     "body": {
+      "hits": 32,
+      "per_1000": 0.0470067704439055
+     },
+     "laser": {
+      "hits": 17,
+      "per_1000": 0.024972346798324795
+     },
+     "projectile_end": {
+      "hits": 203,
+      "per_1000": 0.2981992000035255
+     },
+     "projectile_swept_only": {
+      "hits": 7,
+      "per_1000": 0.010282731034604328
+     }
+    },
+    "clears": 18,
+    "games": 48,
+    "hits_per_1000": 0.38046104828036015,
+    "mean_value": 15920.6875,
+    "recall": {
+     "hits": 259,
+     "hits_bomb_allowed": 152,
+     "recall": 0.881578947368421,
+     "saved": 134
+    },
+    "unsafe_in_play": 0.04967440466659714
+   },
+   "s5e": {
+    "alarms": {
+     "alarm_at_the_hit": 99,
+     "alarm_in_last_30": 175,
+     "alive": 721719,
+     "decisions": 731261,
+     "hits": 276,
+     "no_alarm_in_30": 37,
+     "override_decisions": 16480,
+     "overrides_per_1000_alive": 22.834371826153948,
+     "share_alarm_in_last_30": 0.6340579710144928
+    },
+    "by_killer": {
+     "body": {
+      "hits": 8,
+      "per_1000": 0.01108464651755046
+     },
+     "laser": {
+      "hits": 123,
+      "per_1000": 0.17042644020733833
+     },
+     "projectile_end": {
+      "hits": 132,
+      "per_1000": 0.18289666753958259
+     },
+     "projectile_swept_only": {
+      "hits": 13,
+      "per_1000": 0.018012550591019496
+     }
+    },
+    "clears": 12,
+    "games": 48,
+    "hits_per_1000": 0.38242030485549083,
+    "mean_value": 18549.833333333332,
+    "recall": {
+     "hits": 276,
+     "hits_bomb_allowed": 147,
+     "recall": 0.9319727891156463,
+     "saved": 137
+    },
+    "unsafe_in_play": 0.022834371826153946
+   }
+  }
+ },
+ "decisions_played_here": 4196513,
+ "description": {
+  "s3h": {
+   "ce": {
+    "bombs_alive_per_episode": 6.75,
+    "bombs_refused": 0,
+    "bombs_window_per_episode": 1.0625,
+    "clears": 21,
+    "deaths": 122,
+    "episodes": 48,
+    "hits": 173,
+    "hits_bomb_allowed": 51,
+    "mean_alive": 13759.145833333334,
+    "mean_p_bomb_window": 0.962969641509434,
+    "mean_value": 15855.333333333334,
+    "real_life_losses": 122,
+    "real_losses_with_stock": 0,
+    "recall": 1.0,
+    "saved": 51
+   },
+   "safe_skip": {
+    "bombs_alive_per_episode": 7.354166666666667,
+    "bombs_refused": 0,
+    "bombs_window_per_episode": 0.4166666666666667,
+    "clears": 36,
+    "deaths": 105,
+    "episodes": 48,
+    "hits": 125,
+    "hits_bomb_allowed": 20,
+    "mean_alive": 14330.645833333334,
+    "mean_p_bomb_window": 0.9690265,
+    "mean_value": 17947.604166666668,
+    "real_life_losses": 105,
+    "real_losses_with_stock": 0,
+    "recall": 1.0,
+    "saved": 20
+   }
+  },
+  "s4h": {
+   "ce": {
+    "bombs_alive_per_episode": 4.5,
+    "bombs_refused": 0,
+    "bombs_window_per_episode": 1.9583333333333333,
+    "clears": 9,
+    "deaths": 134,
+    "episodes": 48,
+    "hits": 228,
+    "hits_bomb_allowed": 112,
+    "mean_alive": 13799.145833333334,
+    "mean_p_bomb_window": 0.3177242619047619,
+    "mean_value": 14681.395833333334,
+    "real_life_losses": 134,
+    "real_losses_with_stock": 18,
+    "recall": 0.8392857142857143,
+    "saved": 94
+   },
+   "safe_skip": {
+    "bombs_alive_per_episode": 5.729166666666667,
+    "bombs_refused": 0,
+    "bombs_window_per_episode": 0.9375,
+    "clears": 27,
+    "deaths": 112,
+    "episodes": 48,
+    "hits": 157,
+    "hits_bomb_allowed": 66,
+    "mean_alive": 14510.479166666666,
+    "mean_p_bomb_window": 0.17166258657243816,
+    "mean_value": 17163.3125,
+    "real_life_losses": 112,
+    "real_losses_with_stock": 21,
+    "recall": 0.6818181818181818,
+    "saved": 45
+   }
+  },
+  "s5e": {
+   "ce": {
+    "bombs_alive_per_episode": 4.791666666666667,
+    "bombs_refused": 0,
+    "bombs_window_per_episode": 2.2083333333333335,
+    "clears": 12,
+    "deaths": 141,
+    "episodes": 48,
+    "hits": 247,
+    "hits_bomb_allowed": 121,
+    "mean_alive": 14725.354166666666,
+    "mean_p_bomb_window": 0.39125149458483754,
+    "mean_value": 18266.6875,
+    "real_life_losses": 141,
+    "real_losses_with_stock": 15,
+    "recall": 0.8760330578512396,
+    "saved": 106
+   },
+   "safe_skip": {
+    "bombs_alive_per_episode": 6.125,
+    "bombs_refused": 0,
+    "bombs_window_per_episode": 1.4791666666666667,
+    "clears": 22,
+    "deaths": 123,
+    "episodes": 48,
+    "hits": 194,
+    "hits_bomb_allowed": 75,
+    "mean_alive": 15247.583333333334,
+    "mean_p_bomb_window": 0.6118514529914529,
+    "mean_value": 21648.104166666668,
+    "real_life_losses": 123,
+    "real_losses_with_stock": 4,
+    "recall": 0.9466666666666667,
+    "saved": 71
+   }
+  }
+ },
+ "episodes": 288,
+ "hit_ratio_by_lineage": {
+  "48500": 0.7437776154387024,
+  "48600": 0.72645465648152,
+  "48700": 0.6523731474581078
+ },
+ "hit_ratio_by_row": {
+  "s3h": 0.6937286340731836,
+  "s4h": 0.6548400844408901,
+  "s5e": 0.7585243204731654
+ },
+ "hit_ratio_seeds_resampled": {
+  "high_97_5": 0.7617364501180975,
+  "low_2_5": 0.6495307100533343,
+  "median": 0.7039939706181455,
+  "n": 10000,
+  "seed": 169
+ },
+ "hits": {
+  "ce": 648,
+  "safe_skip": 476
+ },
+ "not_genuine": [],
+ "paired": {
+  "s3h": [
+   23,
+   8,
+   13
+  ],
+  "s4h": [
+   23,
+   5,
+   4
+  ],
+  "s5e": [
+   17,
+   7,
+   5
+  ]
+ },
+ "per_row": {
+  "s3h": {
+   "D": 15,
+   "clears": {
+    "ce": 21,
+    "safe_skip": 36
+   },
+   "mean_value": {
+    "ce": 15855.333333333334,
+    "safe_skip": 17947.604166666668
+   },
+   "pairs": 48,
+   "ratio": 1.1319600660135392
+  },
+  "s4h": {
+   "D": 18,
+   "clears": {
+    "ce": 9,
+    "safe_skip": 27
+   },
+   "mean_value": {
+    "ce": 14681.395833333334,
+    "safe_skip": 17163.3125
+   },
+   "pairs": 48,
+   "ratio": 1.169051818699119
+  },
+  "s5e": {
+   "D": 10,
+   "clears": {
+    "ce": 12,
+    "safe_skip": 22
+   },
+   "mean_value": {
+    "ce": 18266.6875,
+    "safe_skip": 21648.104166666668
+   },
+   "pairs": 48,
+   "ratio": 1.1851138399705292
+  }
+ },
+ "replays": null,
+ "self_continue": true,
+ "table": {
+  "ce": {
+   "alarms": {
+    "alarm_at_the_hit": 301,
+    "alarm_in_last_30": 526,
+    "alive": 2029615,
+    "decisions": 2056737,
+    "hits": 648,
+    "no_alarm_in_30": 52,
+    "override_decisions": 63550,
+    "overrides_per_1000_alive": 31.311357080037347,
+    "share_alarm_in_last_30": 0.8117283950617284
+   },
+   "by_killer": {
+    "body": {
+     "hits": 25,
+     "per_1000": 0.012317607033846321
+    },
+    "laser": {
+     "hits": 142,
+     "per_1000": 0.0699640079522471
+    },
+    "projectile_end": {
+     "hits": 458,
+     "per_1000": 0.22565856086006458
+    },
+    "projectile_swept_only": {
+     "hits": 23,
+     "per_1000": 0.011332198471138614
+    }
+   },
+   "clears": 42,
+   "games": 144,
+   "hits_per_1000": 0.3192723743172966,
+   "mean_value": 16267.805555555555,
+   "recall": {
+    "hits": 648,
+    "hits_bomb_allowed": 284,
+    "recall": 0.8838028169014085,
+    "saved": 251
+   },
+   "unsafe_in_play": 0.03131135708003735
+  },
+  "safe_skip": {
+   "alarms": {
+    "alarm_at_the_hit": 119,
+    "alarm_in_last_30": 303,
+    "alive": 2116258,
+    "decisions": 2139776,
+    "hits": 476,
+    "no_alarm_in_30": 89,
+    "override_decisions": 34181,
+    "overrides_per_1000_alive": 16.151622344723563,
+    "share_alarm_in_last_30": 0.6365546218487395
+   },
+   "by_killer": {
+    "body": {
+     "hits": 39,
+     "per_1000": 0.01842875490606533
+    },
+    "laser": {
+     "hits": 142,
+     "per_1000": 0.06709956914516094
+    },
+    "projectile_end": {
+     "hits": 280,
+     "per_1000": 0.13230900958200748
+    },
+    "projectile_swept_only": {
+     "hits": 15,
+     "per_1000": 0.007087982656178973
+    }
+   },
+   "clears": 85,
+   "games": 144,
+   "hits_per_1000": 0.22492531628941273,
+   "mean_value": 18919.67361111111,
+   "recall": {
+    "hits": 476,
+    "hits_bomb_allowed": 161,
+    "recall": 0.84472049689441,
+    "saved": 136
+   },
+   "unsafe_in_play": 0.016151622344723563
+  }
+ },
+ "table_by_lineage": {
+  "48500": {
+   "ce": {
+    "alarms": {
+     "alarm_at_the_hit": 95,
+     "alarm_in_last_30": 168,
+     "alive": 680842,
+     "decisions": 689598,
+     "hits": 209,
+     "no_alarm_in_30": 22,
+     "override_decisions": 21519,
+     "overrides_per_1000_alive": 31.606452010892394,
+     "share_alarm_in_last_30": 0.8038277511961722
+    },
+    "by_killer": {
+     "body": {
+      "hits": 17,
+      "per_1000": 0.024969082400909462
+     },
+     "laser": {
+      "hits": 46,
+      "per_1000": 0.06756339943775501
+     },
+     "projectile_end": {
+      "hits": 141,
+      "per_1000": 0.20709650697224907
+     },
+     "projectile_swept_only": {
+      "hits": 5,
+      "per_1000": 0.007343847764973371
+     }
+    },
+    "clears": 16,
+    "games": 48,
+    "hits_per_1000": 0.3069728365758869,
+    "mean_value": 16576.708333333332,
+    "recall": {
+     "hits": 209,
+     "hits_bomb_allowed": 81,
+     "recall": 1.0,
+     "saved": 81
+    },
+    "unsafe_in_play": 0.0316064520108924
+   },
+   "safe_skip": {
+    "alarms": {
+     "alarm_at_the_hit": 39,
+     "alarm_in_last_30": 93,
+     "alive": 683253,
+     "decisions": 691287,
+     "hits": 156,
+     "no_alarm_in_30": 33,
+     "override_decisions": 10157,
+     "overrides_per_1000_alive": 14.865650059348441,
+     "share_alarm_in_last_30": 0.5961538461538461
+    },
+    "by_killer": {
+     "body": {
+      "hits": 13,
+      "per_1000": 0.019026627032738972
+     },
+     "laser": {
+      "hits": 58,
+      "per_1000": 0.08488802829991234
+     },
+     "projectile_end": {
+      "hits": 84,
+      "per_1000": 0.12294128236539027
+     },
+     "projectile_swept_only": {
+      "hits": 1,
+      "per_1000": 0.0014635866948260747
+     }
+    },
+    "clears": 24,
+    "games": 48,
+    "hits_per_1000": 0.22831952439286765,
+    "mean_value": 17312.291666666668,
+    "recall": {
+     "hits": 156,
+     "hits_bomb_allowed": 39,
+     "recall": 1.0,
+     "saved": 39
+    },
+    "unsafe_in_play": 0.01486565005934844
+   }
+  },
+  "48600": {
+   "ce": {
+    "alarms": {
+     "alarm_at_the_hit": 80,
+     "alarm_in_last_30": 159,
+     "alive": 669124,
+     "decisions": 678250,
+     "hits": 198,
+     "no_alarm_in_30": 15,
+     "override_decisions": 19699,
+     "overrides_per_1000_alive": 29.43998421817182,
+     "share_alarm_in_last_30": 0.803030303030303
+    },
+    "by_killer": {
+     "body": {
+      "hits": 5,
+      "per_1000": 0.007472456525247936
+     },
+     "laser": {
+      "hits": 44,
+      "per_1000": 0.06575761742218184
+     },
+     "projectile_end": {
+      "hits": 140,
+      "per_1000": 0.2092287827069422
+     },
+     "projectile_swept_only": {
+      "hits": 9,
+      "per_1000": 0.013450421745446285
+     }
+    },
+    "clears": 13,
+    "games": 48,
+    "hits_per_1000": 0.2959092783998183,
+    "mean_value": 16017.5625,
+    "recall": {
+     "hits": 198,
+     "hits_bomb_allowed": 89,
+     "recall": 0.7191011235955056,
+     "saved": 64
+    },
+    "unsafe_in_play": 0.02943998421817182
+   },
+   "safe_skip": {
+    "alarms": {
+     "alarm_at_the_hit": 30,
+     "alarm_in_last_30": 98,
+     "alive": 702441,
+     "decisions": 710655,
+     "hits": 151,
+     "no_alarm_in_30": 28,
+     "override_decisions": 10938,
+     "overrides_per_1000_alive": 15.571414538729943,
+     "share_alarm_in_last_30": 0.6490066225165563
+    },
+    "by_killer": {
+     "body": {
+      "hits": 16,
+      "per_1000": 0.02277771371545795
+     },
+     "laser": {
+      "hits": 35,
+      "per_1000": 0.04982624875256427
+     },
+     "projectile_end": {
+      "hits": 90,
+      "per_1000": 0.12812463964945098
+     },
+     "projectile_swept_only": {
+      "hits": 10,
+      "per_1000": 0.014236071072161221
+     }
+    },
+    "clears": 22,
+    "games": 48,
+    "hits_per_1000": 0.21496467318963444,
+    "mean_value": 18473.6875,
+    "recall": {
+     "hits": 151,
+     "hits_bomb_allowed": 51,
+     "recall": 0.6078431372549019,
+     "saved": 31
+    },
+    "unsafe_in_play": 0.015571414538729943
+   }
+  },
+  "48700": {
+   "ce": {
+    "alarms": {
+     "alarm_at_the_hit": 126,
+     "alarm_in_last_30": 199,
+     "alive": 679649,
+     "decisions": 688889,
+     "hits": 241,
+     "no_alarm_in_30": 15,
+     "override_decisions": 22332,
+     "overrides_per_1000_alive": 32.85813706781,
+     "share_alarm_in_last_30": 0.8257261410788381
+    },
+    "by_killer": {
+     "body": {
+      "hits": 3,
+      "per_1000": 0.0044140431310867815
+     },
+     "laser": {
+      "hits": 52,
+      "per_1000": 0.07651008093883754
+     },
+     "projectile_end": {
+      "hits": 177,
+      "per_1000": 0.26042854473412014
+     },
+     "projectile_swept_only": {
+      "hits": 9,
+      "per_1000": 0.013242129393260344
+     }
+    },
+    "clears": 13,
+    "games": 48,
+    "hits_per_1000": 0.3545947981973048,
+    "mean_value": 16209.145833333334,
+    "recall": {
+     "hits": 241,
+     "hits_bomb_allowed": 114,
+     "recall": 0.9298245614035088,
+     "saved": 106
+    },
+    "unsafe_in_play": 0.03285813706781
+   },
+   "safe_skip": {
+    "alarms": {
+     "alarm_at_the_hit": 50,
+     "alarm_in_last_30": 112,
+     "alive": 730564,
+     "decisions": 737834,
+     "hits": 169,
+     "no_alarm_in_30": 28,
+     "override_decisions": 13086,
+     "overrides_per_1000_alive": 17.91218839143456,
+     "share_alarm_in_last_30": 0.6627218934911243
+    },
+    "by_killer": {
+     "body": {
+      "hits": 10,
+      "per_1000": 0.01368805470841706
+     },
+     "laser": {
+      "hits": 49,
+      "per_1000": 0.06707146807124359
+     },
+     "projectile_end": {
+      "hits": 106,
+      "per_1000": 0.14509337990922083
+     },
+     "projectile_swept_only": {
+      "hits": 4,
+      "per_1000": 0.005475221883366824
+     }
+    },
+    "clears": 39,
+    "games": 48,
+    "hits_per_1000": 0.2313281245722483,
+    "mean_value": 20973.041666666668,
+    "recall": {
+     "hits": 169,
+     "hits_bomb_allowed": 71,
+     "recall": 0.9295774647887324,
+     "saved": 66
+    },
+    "unsafe_in_play": 0.017912188391434564
+   }
+  }
+ },
+ "table_by_row": {
+  "s3h": {
+   "ce": {
+    "alarms": {
+     "alarm_at_the_hit": 68,
+     "alarm_in_last_30": 144,
+     "alive": 660439,
+     "decisions": 668803,
+     "hits": 173,
+     "no_alarm_in_30": 12,
+     "override_decisions": 19643,
+     "overrides_per_1000_alive": 29.742338050902507,
+     "share_alarm_in_last_30": 0.8323699421965318
+    },
+    "by_killer": {
+     "body": {
+      "hits": 4,
+      "per_1000": 0.0060565775188927366
+     },
+     "laser": {
+      "hits": 10,
+      "per_1000": 0.01514144379723184
+     },
+     "projectile_end": {
+      "hits": 146,
+      "per_1000": 0.2210650794395849
+     },
+     "projectile_swept_only": {
+      "hits": 13,
+      "per_1000": 0.019683876936401393
+     }
+    },
+    "clears": 21,
+    "games": 48,
+    "hits_per_1000": 0.26194697769211084,
+    "mean_value": 15855.333333333334,
+    "recall": {
+     "hits": 173,
+     "hits_bomb_allowed": 51,
+     "recall": 1.0,
+     "saved": 51
+    },
+    "unsafe_in_play": 0.029742338050902505
+   },
+   "safe_skip": {
+    "alarms": {
+     "alarm_at_the_hit": 20,
+     "alarm_in_last_30": 90,
+     "alive": 687871,
+     "decisions": 695190,
+     "hits": 125,
+     "no_alarm_in_30": 17,
+     "override_decisions": 11359,
+     "overrides_per_1000_alive": 16.51327065685281,
+     "share_alarm_in_last_30": 0.72
+    },
+    "by_killer": {
+     "body": {
+      "hits": 6,
+      "per_1000": 0.008722565713629445
+     },
+     "laser": {
+      "hits": 17,
+      "per_1000": 0.02471393618861676
+     },
+     "projectile_end": {
+      "hits": 97,
+      "per_1000": 0.1410148123703427
+     },
+     "projectile_swept_only": {
+      "hits": 5,
+      "per_1000": 0.007268804761357871
+     }
+    },
+    "clears": 36,
+    "games": 48,
+    "hits_per_1000": 0.18172011903394678,
+    "mean_value": 17947.604166666668,
+    "recall": {
+     "hits": 125,
+     "hits_bomb_allowed": 20,
+     "recall": 1.0,
+     "saved": 20
+    },
+    "unsafe_in_play": 0.016513270656852812
+   }
+  },
+  "s4h": {
+   "ce": {
+    "alarms": {
+     "alarm_at_the_hit": 128,
+     "alarm_in_last_30": 210,
+     "alive": 662359,
+     "decisions": 671462,
+     "hits": 228,
+     "no_alarm_in_30": 12,
+     "override_decisions": 29452,
+     "overrides_per_1000_alive": 44.465312617477835,
+     "share_alarm_in_last_30": 0.9210526315789473
+    },
+    "by_killer": {
+     "body": {
+      "hits": 17,
+      "per_1000": 0.025665839824022926
+     },
+     "laser": {
+      "hits": 13,
+      "per_1000": 0.019626818688958707
+     },
+     "projectile_end": {
+      "hits": 194,
+      "per_1000": 0.2928925250506145
+     },
+     "projectile_swept_only": {
+      "hits": 4,
+      "per_1000": 0.006039021135064217
+     }
+    },
+    "clears": 9,
+    "games": 48,
+    "hits_per_1000": 0.3442242046986604,
+    "mean_value": 14681.395833333334,
+    "recall": {
+     "hits": 228,
+     "hits_bomb_allowed": 112,
+     "recall": 0.8392857142857143,
+     "saved": 94
+    },
+    "unsafe_in_play": 0.04446531261747783
+   },
+   "safe_skip": {
+    "alarms": {
+     "alarm_at_the_hit": 49,
+     "alarm_in_last_30": 128,
+     "alive": 696503,
+     "decisions": 704234,
+     "hits": 157,
+     "no_alarm_in_30": 20,
+     "override_decisions": 15738,
+     "overrides_per_1000_alive": 22.59573899897057,
+     "share_alarm_in_last_30": 0.8152866242038217
+    },
+    "by_killer": {
+     "body": {
+      "hits": 25,
+      "per_1000": 0.035893599883991885
+     },
+     "laser": {
+      "hits": 9,
+      "per_1000": 0.012921695958237079
+     },
+     "projectile_end": {
+      "hits": 118,
+      "per_1000": 0.1694177914524417
+     },
+     "projectile_swept_only": {
+      "hits": 5,
+      "per_1000": 0.007178719976798377
+     }
+    },
+    "clears": 27,
+    "games": 48,
+    "hits_per_1000": 0.22541180727146903,
+    "mean_value": 17163.3125,
+    "recall": {
+     "hits": 157,
+     "hits_bomb_allowed": 66,
+     "recall": 0.6818181818181818,
+     "saved": 45
+    },
+    "unsafe_in_play": 0.02259573899897057
+   }
+  },
+  "s5e": {
+   "ce": {
+    "alarms": {
+     "alarm_at_the_hit": 105,
+     "alarm_in_last_30": 172,
+     "alive": 706817,
+     "decisions": 716472,
+     "hits": 247,
+     "no_alarm_in_30": 28,
+     "override_decisions": 14455,
+     "overrides_per_1000_alive": 20.45083805284819,
+     "share_alarm_in_last_30": 0.6963562753036437
+    },
+    "by_killer": {
+     "body": {
+      "hits": 4,
+      "per_1000": 0.005659173449421844
+     },
+     "laser": {
+      "hits": 119,
+      "per_1000": 0.16836041012029987
+     },
+     "projectile_end": {
+      "hits": 118,
+      "per_1000": 0.16694561675794442
+     },
+     "projectile_swept_only": {
+      "hits": 6,
+      "per_1000": 0.008488760174132767
+     }
+    },
+    "clears": 12,
+    "games": 48,
+    "hits_per_1000": 0.3494539605017989,
+    "mean_value": 18266.6875,
+    "recall": {
+     "hits": 247,
+     "hits_bomb_allowed": 121,
+     "recall": 0.8760330578512396,
+     "saved": 106
+    },
+    "unsafe_in_play": 0.02045083805284819
+   },
+   "safe_skip": {
+    "alarms": {
+     "alarm_at_the_hit": 50,
+     "alarm_in_last_30": 85,
+     "alive": 731884,
+     "decisions": 740352,
+     "hits": 194,
+     "no_alarm_in_30": 52,
+     "override_decisions": 7084,
+     "overrides_per_1000_alive": 9.679129479535009,
+     "share_alarm_in_last_30": 0.4381443298969072
+    },
+    "by_killer": {
+     "body": {
+      "hits": 8,
+      "per_1000": 0.01093069393510447
+     },
+     "laser": {
+      "hits": 116,
+      "per_1000": 0.1584950620590148
+     },
+     "projectile_end": {
+      "hits": 65,
+      "per_1000": 0.08881188822272382
+     },
+     "projectile_swept_only": {
+      "hits": 5,
+      "per_1000": 0.006831683709440294
+     }
+    },
+    "clears": 22,
+    "games": 48,
+    "hits_per_1000": 0.2650693279262834,
+    "mean_value": 21648.104166666668,
+    "recall": {
+     "hits": 194,
+     "hits_bomb_allowed": 75,
+     "recall": 0.9466666666666667,
+     "saved": 71
+    },
+    "unsafe_in_play": 0.009679129479535009
+   }
+  }
+ },
+ "task": "M169",
+ "thresholds": {
+  "D": 0,
+  "Q": 0.85,
+  "falsified": "Q >= 0.95 or D <= -8"
+ },
+ "verdict": "PASS"
+}

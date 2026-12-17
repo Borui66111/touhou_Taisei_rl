@@ -112,6 +112,11 @@ class Queue(unittest.TestCase):
         self.assertIs(ev.ev.install_window_recorder, ev.install_recorders)
         self.assertEqual((ev.ev.TASK_ID, ev.ev63.TASK_ID, ev.ev65.TASK_ID), ('M169', 'M169', 'M165'))
 
+    def test_committed_controls_are_m165s_and_m163s(self):
+        k = ev.committed_controls()
+        self.assertEqual({w: sum(e['cleared'] and e['genuine'] for (g, ww, p, x), e in k.items() if ww == w) for w in ('dbt179', 'dbs215', 'own215')}, {'dbt179': 16, 'dbs215': 34, 'own215': 45})
+        self.assertEqual(ev.ev63.OUT_DIR, ev.OUT_DIR)
+
     def test_committed_result_if_there(self):
         for cp in ev.ROWS:
             f = ev.OUT_DIR / f'{cp}.json'
