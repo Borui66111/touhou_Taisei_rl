@@ -86,3 +86,38 @@ On Stages 1, 3 and 4 AIM brings no life item: the one on Stage 4 is a single gam
 harm. (On Stages 2 and 5 it never speaks; the 48 life items of Stage 5 are LIFE5's.) Lives from score: 0 / 38 / 45 / 48 / 41 / 42 by stage.
 
 **What this does not show.** Not the policy alone; not a human-like reaction (one frame); not sealed seeds; not which of AIM and LASER matters, because no game was played without them on Hard. 16 seed groups shared by three lineages. Dialogues are skipped.
+
+## Lunatic — SUPPORTED (separate claim, first capability): 43 of 48 games cleared on one credit (bar 5)
+
+Runs 50126194742 / 50126238888 / 50126279804 / 50126329808, 12 shards, 5,184,894 decisions, no crash, no game cut by a stop, no stage cap reached. Launched at 02:27 SGT, when the first Hard shard had played for more than 5 minutes; no Hard outcome existed then.
+By lineage 13 / 14 / 16 of 16; Wilson 95 % interval 78–95 %. Every account complete, 0 uncovered gains, 0 chain failures, no unexplained invulnerability. The lowest-seed cleared game (48700 / 175600) replays equal at all six stage starts and
+ends and passes the game's own verifier. `recompute` reproduces both difficulties; the separate raw recount agrees (`recount/raw_recount_lunatic.txt`).
+
+| Stage | Entered → cleared | Lives lost (game's counter) | Hits | Saved by a death-bomb | Lives in reserve at the start | Bombs | Power | Lives lost to lasers |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 48 → 48 | 7 | 37 | 30 | 2.00 | 3.00 | 100 | 7 |
+| 2 | 48 → 48 | 18 | 38 | 20 | 1.85 | 0.73 | 507 | 0 |
+| 3 | 48 → 48 | 57 | 135 | 73 | 2.56 | 1.06 | 506 | 12 |
+| 4 | 48 → 48 | 37 | 97 | 60 | 2.33 | 1.10 | 486 | 2 |
+| 5 | 48 → 48 | 102 | 229 | 127 | 3.19 | 1.27 | 499 | 33 |
+| 6 | 48 → **43** | 174 | 342 | 168 | 3.27 | 0.75 | 496 | 95 |
+
+- **Games alive after each stage:** 48 / 48 / 48 / 48 / 48 / 43. **All five lost games end on Stage 6** (frames 20,509 to 28,594): 48500 three, 48600 two.
+- **Lives lost per game:** 5 / 7 / 8 / 9 / 10 in 2 / 8 / 18 / 15 / 5 games, mean 8.2. **In reserve at the end of the cleared games:** 0 / 1 / 2 / 3 / 5 in 3 / 17 / 15 / 6 / 2 games: 20 of 43 clears end with one life or none.
+- All 395 lives were lost with an empty Bomb stock. Stages 5 and 6 take 276 of them, lasers 128 of those.
+- 5 hits on Stage 3 cost no life: the boss's bonus spell again, in exactly the 5 games with ≥ 600 voltage (the game's Lunatic threshold), 259 steps before the stage's end. No clear leans on them.
+- **AIM** (`recount/aim_by_stage_lunatic.txt`): as on Hard. Stages 1 / 3 / 4: it speaks on 4.7 / 6.5 / 6.2 % of the decisions; 0 of 7, 7 of 57 and 0 of 37 lives are lost near it; one life item in 48 games. Stage 6: 48 of 48 life items, no lost life near it.
+
+**Why whole games look better than single stages.** M166 cleared 35 of 72 single Stage 6 Hard games with the same stack; here 46 of 48 games that reach Stage 6 clear it. They enter it with 3.5 lives in reserve instead of 2 and about 490 power instead of 100.
+My reading, as in M161; not tested.
+
+**Tried to break it:** three more cleared games were replayed in fresh processes, two of them Lunatic clears with no life in reserve (48700 / 175606, 48600 / 175672) and one Hard clear of the weakest lineage (48500 / 175506): equal at all stage starts and ends,
+and the game's own verifier passes on each (`recount/extra_replay_*.json`).
+
+## Result (final)
+
+**H167 SUPPORTED on Hard (46 of 48) and, as a separate claim, on Lunatic (43 of 48).** 11,509,272 decisions of 12M (step 0 572,011; games 10,395,906; five replays 541,355). Longest job 148 min.
+
+- **Where it would pay to work next:** Stage 6, where all seven lost games end and 329 of 724 lives go; then Stage 5 (202) and Stage 3 (104). On these three stages lasers take 270 of 635 lives, bullets the rest.
+- **The margin is small:** on Lunatic one more lost life per game would turn at least 3 clears into losses, two more at least 20.
+- **Not shown:** the policy without the shield and the rules; other characters; sealed seeds; a human-like reaction; the share of AIM and LASER.
