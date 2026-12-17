@@ -1,0 +1,33 @@
+{
+ "args": [
+  "vid8-render",
+  "--shard",
+  "2",
+  "--hard-stop",
+  "1"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6975P-C"
+ },
+ "job_id": "vid8-render-20261218",
+ "name": "render-s3",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "50117383820",
+  "GITHUB_SHA": "e639e25f8e7640b0fb1f183afd7d3b1f02c1a6db",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "50138cec248a4a0865ab4223e3967c48ad8fd80a153a055ba3550d6ed1c61cb3",
+ "wall_s": 1017.7
+}
