@@ -169,12 +169,28 @@ def cmd_episode(argv):
         sys.exit('M170 episode: seed / model / gate refused')
     if who_of_arm(a.cand) == ARM:
         import m157_swept_inputs as m157
-        rec = m157.install_swept(independent=bool(a.check))
+        rec = m157.install_swept(independent=bool(a.check))         # rebinds the observation block only, not the env class
+        import tti_fork2 as f2
+        f2.first_hit = swept_sync_check(f2.first_hit, m157.brute_first)
+    m166.install(a.stage, a.out_prefix, SWITCHES)                   # its first act needs the unpatched env class
+    if who_of_arm(a.cand) == ARM:
         install_swept_record(a.out_prefix, rec)
-    m166.install(a.stage, a.out_prefix, SWITCHES)
     if a.check:
         install_inputs(f'{a.out_prefix}.inputs.npz')
     return m98.cmd_episode(argv)
+
+
+def swept_sync_check(real, brute):
+    """Pure (tested). M121's comb guard recomputes the policy's 18 first-hit frames from the snapshot on every 10th observation and fails closed if they are not the ones in
+    its input. Its recomputation (tti_fork2.first_hit, no history, mode 'v1') is the OLD contact test; OWN-215's input holds the swept one, so for this arm the same call
+    answers with M157's independent recomputation of the swept frames from the raw snapshot. Every other call is untouched: the shield's own frames do not change."""
+    def first_hit(snapshot, history, mode, *args, **kw):
+        if history is None and mode == 'v1':
+            if args or kw:
+                raise RuntimeError('unexpected sync-check call (fail closed)')
+            return brute(snapshot), {'n_proj': 0, 'n_fd1': 0, 'n_fd2': 0}
+        return real(snapshot, history, mode, *args, **kw)
+    return first_hit
 
 
 def install_swept_record(prefix, rec):

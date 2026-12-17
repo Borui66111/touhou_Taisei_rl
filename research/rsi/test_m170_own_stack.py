@@ -52,6 +52,15 @@ class Rules(unittest.TestCase):
         self.assertIsNone(d.first_acting(tr, {1}, [[0, 1, 0], [1, 2, 1], [2, 3, 0]]))
 
 
+    def test_sync_check_only_replaces_the_v1_recomputation(self):
+        f = d.swept_sync_check(lambda *a, **k: ('real', a, k), lambda snap: ('brute', snap))
+        self.assertEqual(f('s', None, 'v1')[0], ('brute', 's'))
+        self.assertEqual(f('s', 'h', 'fd2', 0.0, horizon=60), ('real', ('s', 'h', 'fd2', 0.0), {'horizon': 60}))
+        self.assertEqual(f('s', 'h', 'v1'), ('real', ('s', 'h', 'v1'), {}))
+        with self.assertRaises(RuntimeError):
+            f('s', None, 'v1', 1.0)
+
+
 class Queue(unittest.TestCase):
     def test_design(self):
         s = [x for i in range(d.SHARDS) for x in d.shard_specs(i)]
