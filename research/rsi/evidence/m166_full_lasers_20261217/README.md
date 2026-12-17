@@ -61,3 +61,42 @@ never dropped). A runner job that fails before any episode may be relaunched unc
 
 Ledger event **M166 preregistration** (ID in `research/rsi/trajectory/events.jsonl`), pushed before any counted episode. **Known at that time:** lane A had published M160's CP1 result while step 0 ran (FALSIFIED, 45 v 52 of 96 at the 30k cap,
 D −7). I read its headline only. Nothing here was changed because of it: rows, seeds, arms and criteria are the brief's, written before.
+
+## Result — H166 SUPPORTED (final; review_required): 174 v 150 of 216, D +24, R 1.0577; LASER joins the standard shield
+
+528 episodes, 13,333,498 decisions, all from the runners. `cp1.json` (recompute equal); a separate recount straight from the runner files agrees (`recount/raw_recount.py`, `.txt`). Every clear genuine; 240 of 240 pairs equal up to the
+first changed output; nobody alive when cut; all six replays digest-equal.
+
+| Row | FULL → FULL + LASER, genuine clears | Value ratio | Paired, only LASER v only FULL | By lineage 48500 / 48600 / 48700, LASER (FULL) | Real lives lost |
+|---|---|---|---|---|---|
+| S6N | 60 → **68** of 72 | 1.031 | 11 v 3 | 22 / 23 / 23 (16 / 22 / 22) | 166 → 123 |
+| S6H | 19 → **35** of 72 | 1.142 | 26 v 10 | 7 / 14 / 14 (3 / 11 / 5) | 217 → 201 |
+| S5L | 71 → 71 of 72 | 1.000 | 1 v 1 | 23 / 24 / 24 (23 / 24 / 24) | 173 → 151 |
+| **Primary (216)** | **150 → 174: D +24** (bar +18) | **R 1.0577** (bar 1.03) | **38 v 14** | | 556 → 475 |
+| S6E, guard | 20 → 24 of 24: **+4** (bar −3) | 1.047 | 4 v 0 | 8 / 8 / 8 (6 / 7 / 7) | 49 → 31 |
+
+Report only: resampling the seeds gives D between +11 and +37 (95 %).
+
+**Separate claims, FULL alone, no laser layer:** S6H **19 of 72** genuine clears (bar 8) → SUPPORTED. S6L **5 of 48** (bar 5; 1 / 3 / 1 by lineage) → SUPPORTED, **exactly at its bar**: the first clears of Stage 6 Lunatic, Wilson interval 5–22 %.
+
+**Mechanism.** Real lives lost, by killer (laser / projectile end point / swept only):
+
+| Row | FULL | FULL + LASER |
+|---|---|---|
+| S6N | 121 / 37 / 8 | 66 / 51 / 6 |
+| S6H | 140 / 70 / 7 | 117 / 70 / 14 |
+| S5L | 116 / 50 / 7 | 65 / 80 / 6 |
+
+- Lasers kill less on every row. On S6N and S5L part of that comes back as end-point hits: on S5L 51 laser deaths fewer come to only 22 lives saved, because end-point deaths rise from 50 to 80. This is M160's finding on S5N again.
+- **S5L cannot show a gain in clears:** FULL already clears 71 of 72. The claim rests on Stage 6, mostly on S6H.
+- The shield finds "no way out" far more often with the laser hazard on Stage 6 (fallbacks per 1,000 decisions 18 → 58 on S6N, 26 → 56 on S6H).
+
+**Against M160 (FALSIFIED at the 30k cap).** Both readings stand as preregistered. The difference is the cap: here clears on Stage 6 come at a median of about 30,600 frames, so a 30k cap removes most of them. Also different: AIM, HOLD1, LIFE5 and new seeds.
+
+**Runs and budget, disclosed.** Main 49979899658, 49979914780, 49979929877, 49979945647, 49979960538, 49979974277; side 50003716322; rest 50096462176. The side run was first pushed as 49979990123 and cancelled by lane B before its plan job started
+(nothing played), then pushed again unchanged. Four episodes were cut by shard stops (S5L FULL 48600 / 182221, S5L LASER 48700 / 182223, S6L FULL 48600 / 182414 and 182415); the preregistered `rest` run played them unchanged. Three
+fan-out runs are red only for those stops. **The soft budget of 13M was passed by 0.67M:** 13,666,604 decisions in all (step 0 165,288, episodes 13,333,498, replays 167,818); the hard stop of 15M held. Before my own recount I had seen the supervisor's
+(172 v 148 of 214 without the open episodes); the two agree.
+
+**Limits.** Designed after M160's first shards had been read; new seeds. Three lineages of one policy family share the seeds. AIM is a Stage 6 rule found by reading the game's source. Reaction time of one frame. Replays and recounts of this
+session used library 58ab08b7….
