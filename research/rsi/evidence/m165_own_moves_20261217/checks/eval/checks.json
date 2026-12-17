@@ -1,0 +1,93 @@
+{
+ "decisions": 39174,
+ "driver_sha256": "ff1905d9b1cac00465b68fb964b43305701b2ed44c479e4035ff6565b27c3976",
+ "errors": [],
+ "identity": {
+  "decisions": 9994,
+  "episode": "evidence/m163_teach_both_20261217/checks/eval/pipeline/s4h/178896",
+  "record_equal": true,
+  "report_equal": true,
+  "rows_equal": true
+ },
+ "library_sha256": "156e766c3e8344ec01c704379acbfd7aa56f52f299369118d538d6dd671b2213",
+ "m153_learned_eval_sha256": "1ac358539665917edfd703724c5f0b46a850285b5b010421cce1eae65a122fa4",
+ "m163_both_eval_sha256": "7f37317376c6b6ae28421bc75bdfc6ac0e22ff8338c518a79ce130ddbe8c5290",
+ "models": {
+  "m165_dbt179_of_48500": "1ae2a7934a0c608d5a94e81b329761949d3d0ad111938fa607f53cf47326f74d",
+  "m165_dbt179_of_48600": "9c9a6a863c08dc0adc99e8df9fc84736139f202e20cc33c3dde787501fd4ad69",
+  "m165_dbt179_of_48700": "e66eaff23a86375eacde0aaf3be9b6fa82b49a97855446d4266d6832773e9eda"
+ },
+ "part": "eval",
+ "pass": true,
+ "pipeline": {
+  "alarms": {
+   "alarm_at_the_hit": 1,
+   "alarm_in_last_30": 2,
+   "alive": 14389,
+   "decisions": 14590,
+   "hits": 4,
+   "no_alarm_in_30": 1,
+   "override_decisions": 392,
+   "overrides_per_1000_alive": 27.243032872333032,
+   "share_alarm_in_last_30": 0.5
+  },
+  "cap": 30000,
+  "cleared": false,
+  "deaths": 3,
+  "decisions": 14590,
+  "genuine": false,
+  "independent_checked": 14591,
+  "independent_mismatches": 0,
+  "killers": [
+   [
+    6181,
+    "projectile_end"
+   ],
+   [
+    11511,
+    "laser"
+   ],
+   [
+    12775,
+    "laser"
+   ],
+   [
+    14532,
+    "projectile_end"
+   ]
+  ],
+  "row": "s5e",
+  "seed": 187530
+ },
+ "replay": {
+  "committed_digest": "998535945664103703",
+  "deaths": 3,
+  "decisions": 14590,
+  "digest_equal": true,
+  "episode": "/home/claude/touhou_taisei_rl/research/rsi/evidence/m165_own_moves_20261217/checks/eval/pipeline/s5e/187530",
+  "final_digest": "998535945664103703",
+  "frames": 14590,
+  "pass": true,
+  "won": false
+ },
+ "seed_scan": {
+  "block": [
+   187530,
+   187539
+  ],
+  "block_value_hits": [],
+  "files_scanned": 263115,
+  "free": true,
+  "in_lane_block": true,
+  "ledger_digits_inside_sha_digests": [],
+  "ledger_seed_key_hits": [],
+  "ledger_text_hits": [],
+  "ledger_text_not_seed": [],
+  "n_block_value_hits": 0,
+  "reservation_mentions_next_action": [],
+  "seed_integers_scanned": 134428,
+  "used_overlaps": []
+ },
+ "task": "M165",
+ "training_driver_sha256": "2510b99aeed6895944cf8f4e53896f2475d93f02264442303a60d8f728465bf4"
+}
