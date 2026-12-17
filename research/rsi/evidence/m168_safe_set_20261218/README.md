@@ -32,3 +32,38 @@ M165's recipe byte for byte (own moves executed, the shield only labels), plus o
 
 **(a) The wrapper, lineage 48600, Intel on Intel** (`m168-checks`): window 172–179 replayed; weight 0 (the whole new path runs, times 0) = M165's committed plumbing phase (index 180, S3 Hard, 25,088 decisions) on every field
 incl. all update statistics; the same phase at weight 1 is equal through the first rollout, and all records hold (S against the shield's own decisions on every row, the buffer's S against the shield's own decoder).
+
+## Result of the offline gate — H168 FALSIFIED at the gate: neither arm passes; no training
+
+301,056 decisions replayed (12 of 12 phases digest-equal, stored inputs = replayed inputs = independent recomputation); library 58ab08b7…, validate_rebuilt_sim PASS; torch 2.9.1+cu128 CPU; local 2-core Intel session, pinned math env.
+`gate/gate.json` (read once), `gate/replay.json`, `gate/fits/` (the three fits). Held out: 150,528 decisions, 103,126 counting rows.
+
+| Held-out rows | Start (OWN-215) | CE | SAFE | SAFE+SKIP | Bar |
+|---|---|---|---|---|---|
+| **Unsafe share** | 4.74 % | 4.78 % | **2.76 %** | **2.26 %** | |
+| ÷ start | 1 | 1.008 | **0.583** (miss) | 0.477 (ok) | ≤ 0.5 |
+| ÷ CE | | 1 | **0.578** (miss) | 0.473 (ok) | ≤ 0.5 |
+| **Moves changed where the start was safe** | 0 | 17.5 % | **17.6 %** (miss) | **17.5 %** (miss) | ≤ 15 % |
+| Probability on unsafe moves | 8.1 % | 7.9 % | 5.5 % | 4.9 % | |
+| Agrees with the label (alive) / on overridden rows | 68 / 45 % | 65 / 45 % | 65 / 54 % | 65 / 57 % | |
+
+- **What failed.** SAFE fails all three conditions. SAFE+SKIP halves the unsafe share but misses the drift bar (17.5 % against 15 %).
+- **The drift bar could not tell the arms apart: CE, the control without the new loss, changes 17.5 % of the moves as well.** So this miss is caused by refitting the label loss on six phases, not by L_safe. I noticed this only after
+  reading the gate; the criteria stand as declared, and the verdict is FALSIFIED. Whether the gate asked the right question is the supervisor's call.
+- **The premise is weaker than the brief had it.** On these rows the policy alone already picks a safe move 95 % of the time. "79 % of the hits come after an alarm" holds, but unsafe choices are rare.
+
+**Post hoc description** (`gate/posthoc.py`, `posthoc.json`; written after the gate was read, same fits, changes no verdict):
+
+| | Start | CE | SAFE | SAFE+SKIP |
+|---|---|---|---|---|
+| Unsafe share in the 30 decisions up to a hit (2,785 rows, 100 hits) | 18.1 % | 19.8 % | 12.7 % | 10.1 % |
+| Unsafe share elsewhere | 4.4 % | 4.4 % | 2.5 % | 2.0 % |
+| Start's unsafe moves made safe | | 28 % | 53 % | 59 % |
+| Start's safe moves made unsafe | | 1.4 % | 0.6 % | 0.3 % |
+| Moves that differ from CE's (where the start was safe) | | 0 | 6.3 % | 5.9 % |
+
+Before a hit the loss helps less than elsewhere (0.70 × and 0.56 × the start's share against 0.57 × and 0.47 ×). Whether fewer unsafe moves mean fewer hits was not tested: nothing was played.
+
+**Limits.** One lineage. The fits hold no PPO term, so they do not show what training with rollouts would do. OWN-215 had been trained on most of the held-out phases. Part (a) of step 0 (weight 0 = M165's committed phase) and the evaluation
+step 0 were **not run**, because the gate stopped the task first; the training and evaluation drivers are therefore untested on the simulator and refuse to start without a gate PASS. No pipeline seed (187550–187559) and no CP2 seed
+(182416–182495) was played. A loading error in the gate's fit code was found by a smoke run and fixed before the fits (a23e1cdb); no held-out row had been read.
