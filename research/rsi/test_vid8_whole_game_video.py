@@ -116,6 +116,15 @@ class Frames(unittest.TestCase):
         self.assertTrue(r['pass'], r)
         self.assertEqual((r['offset'], r['swaps_shown'], r['swaps_after_the_last_observed_frame'], r['sim_frames_not_shown']), (0, 230, 30, 0))
 
+    def test_the_last_stage_may_fade_out_after_the_defeat_only(self):
+        end = [swap(f, f) for f in range(1, 186)] + [swap(185 + i, 185) for i in range(1, 15)]
+        r = v.check_stage(self.rows, end, 199)
+        self.assertTrue(r['pass'], r)
+        self.assertEqual((r['sim_frames_not_shown'], r['first_not_shown']), (15, [186, 187, 188]))
+        self.assertFalse(v.check_stage(self.rows, [swap(f, f) for f in range(1, 176)], 175)['pass'])             # 25 frames
+        late = [row(f, boss=50 <= f < 190) for f in range(1, 201)]
+        self.assertFalse(v.check_stage(late, end, 199)['pass'])                                                  # the defeat is not shown
+
     def test_a_moved_player_a_missing_frame_or_a_lost_swap_fails(self):
         bad = [dict(g) for g in self.log]
         bad[120]['x'] += 1

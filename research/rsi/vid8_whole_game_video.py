@@ -43,7 +43,7 @@ TASK_ID, LINEAGE, DIFF, DEV_FIRST, IDENT_FIRST = 'VID-8', 48600, 'n', (42152, 42
 OUT_DIR = HERE / 'evidence' / 'vid8_whole_game_video_20261218'
 VIDEO_DIR = HERE / 'evidence' / 'videos' / 'G2-8_whole_game_48600_normal'
 JOBS = {'render': 'vid8-render-20261218'}
-LIMIT, FULL_MAX_BYTES, FULL_TARGET_BYTES = 600_000, 30_000_000, 28_600_000
+LIMIT, FULL_MAX_BYTES, FULL_TARGET_BYTES, HIGHLIGHT_MAX_BYTES = 600_000, 30_000_000, 28_600_000, 45_000_000
 FULL_SIZE, FULL_FPS, WINDOW, SWAP_TAIL, SWAP_MAX = (384, 288), 30, (800, 600), 600, 60_000
 NAME = 'short143_48600_whole_game_normal'
 ME = [sys.executable, '-X', 'utf8', str(pathlib.Path(__file__).resolve())]
@@ -398,9 +398,14 @@ def stage_log(log):
     return out
 
 
+PLAYBACK_TAIL = 20
+
+
 def check_stage(rows, log, fed):
     """Pure (tested). Frame-exact: M47's mapping rule (offset 0, equal player position, projectile and laser counts on every common frame), every simulated frame
-    shown, every captured swap of the stage used once. Frames after the last observed one are the game's own score screen."""
+    shown, every captured swap of the stage used once. Frames after the last observed one are the game's own score screen. A replay that ends with this stage (the game's
+    last one: nothing follows in the file) fades out on a standing frame a little before the simulator's last frame, as in VID-3 .. VID-7; so up to PLAYBACK_TAIL frames may
+    be missing, but only at the very end and after the last boss is down."""
     ev, seen = m46.events(rows), stage_log(log)
     mc = m47.mapping_check(rows, seen, ev)
     sim, shown = {r['logical_frame'] for r in rows}, [g['frames'] for g in seen]
@@ -409,7 +414,8 @@ def check_stage(rows, log, fed):
     res = {'offset': mc.get('frame_offset_game_minus_sim'), 'frames_compared': mc.get('frames_compared'), 'position_mismatches': mc.get('position_mismatches'),
            'projectile_mismatches': mc.get('projectile_mismatches'), 'laser_count_mismatches': mc.get('laser_count_mismatches'), 'swaps_shown': len(seen),
            'sim_frames': len(sim), 'sim_frames_not_shown': len(missing), 'first_not_shown': missing[:3], 'swaps_after_the_last_observed_frame': n, 'swaps_fed': fed}
-    res['pass'] = bool(mc.get('pass_')) and len(missing) <= 1 and fed == len(seen)
+    tail = len(missing) <= PLAYBACK_TAIL and missing == list(range(max(sim) - len(missing) + 1, max(sim) + 1)) and (not missing or missing[0] > (ev['D'] or max(sim)))
+    res['pass'] = bool(mc.get('pass_')) and (not missing or tail) and fed == len(seen)
     return res
 
 
@@ -435,7 +441,8 @@ def cmd_join(a):
     metas, parts, hl = {}, [], None
     for s in sel['stages']:
         k = s['stage']
-        d = pathlib.Path(a.parts_dir) if a.parts_dir else take('render', f'render-s{k}') / 'render'
+        local = pathlib.Path(a.parts_dir or '.') / f'render_s{k}.json'                     # a stage rendered in the worker's session with the same function
+        d = local.parent if a.parts_dir and local.exists() else take('render', f'render-s{k}') / 'render'
         for f in (f'render_s{k}.json', f'probe_s{k}.jsonl.gz'):
             (OUT_DIR / 'render' / f).write_bytes((d / f).read_bytes())
         metas[k] = json.loads((d / f'render_s{k}.json').read_text())
@@ -448,7 +455,11 @@ def cmd_join(a):
     film, high = VIDEO_DIR / f'{NAME}_full.mp4', VIDEO_DIR / f'{NAME}_last_boss_highlight.mp4'
     rc = subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', str(lst), '-c', 'copy', '-movflags', '+faststart', str(film)]).returncode
     lst.unlink()
-    high.write_bytes(hl.read_bytes())
+    if hl.stat().st_size <= HIGHLIGHT_MAX_BYTES:
+        high.write_bytes(hl.read_bytes())
+    else:                                                                     # over the repository's file limit: the same frames, encoded smaller
+        rc = rc or subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(hl), '-c:v', 'libx264', '-preset', 'slow', '-crf', '27', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
+                                   str(high)]).returncode
     _, checks = derive()
     pf, ph = ffprobe(film), ffprobe(high)
     w = sel['highlight_window']
