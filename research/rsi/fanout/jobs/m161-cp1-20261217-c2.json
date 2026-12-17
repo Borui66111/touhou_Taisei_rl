@@ -1,0 +1,39 @@
+{
+ "job_id": "m161-cp1-20261217",
+ "entry": "research/rsi/m161_one_credit.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M161 (lane A; prereg T-20261128-536): the whole game on one credit, Easy, shards 6-8 of 24 (4 games each), stop 600,360 each. Second launch, unchanged (the first failed before any game: T-20261128-537, -538).",
+ "matrix": [
+  {
+   "name": "cp1-s6",
+   "args": [
+    "m161-cp1",
+    "--shard",
+    "6",
+    "--hard-stop",
+    "600360"
+   ]
+  },
+  {
+   "name": "cp1-s7",
+   "args": [
+    "m161-cp1",
+    "--shard",
+    "7",
+    "--hard-stop",
+    "600360"
+   ]
+  },
+  {
+   "name": "cp1-s8",
+   "args": [
+    "m161-cp1",
+    "--shard",
+    "8",
+    "--hard-stop",
+    "600360"
+   ]
+  }
+ ]
+}
