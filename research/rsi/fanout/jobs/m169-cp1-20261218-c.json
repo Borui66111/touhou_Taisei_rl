@@ -1,0 +1,39 @@
+{
+ "job_id": "m169-cp1-20261218",
+ "entry": "research/rsi/m169_safe_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M169 (lane B; prereg T-20261128-562): CP1, SAFE+SKIP refit v CE refit of OWN-215, policy alone, 288 games, 9 shards.",
+ "matrix": [
+  {
+   "name": "cp1-s6",
+   "args": [
+    "m169-cp1",
+    "--shard",
+    "6",
+    "--hard-stop",
+    "740480"
+   ]
+  },
+  {
+   "name": "cp1-s7",
+   "args": [
+    "m169-cp1",
+    "--shard",
+    "7",
+    "--hard-stop",
+    "750480"
+   ]
+  },
+  {
+   "name": "cp1-s8",
+   "args": [
+    "m169-cp1",
+    "--shard",
+    "8",
+    "--hard-stop",
+    "750480"
+   ]
+  }
+ ]
+}
