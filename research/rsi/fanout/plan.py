@@ -167,6 +167,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m165_own_moves.py', 'research/rsi/m165_own_eva
 ALLOWED_MODES |= {'m165-checks', 'm165-train', 'm165-cp1', 'm165-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/m168_safe_set.py', 'research/rsi/m168_safe_eval.py'}          # m168: M165's recipe + a loss on the set of safe moves (SAFE-215 v OWN-215), learned-only CP1 (lane B)
 ALLOWED_MODES |= {'m168-checks', 'm168-train', 'm168-cp1'}
+ALLOWED_ENTRIES |= {'research/rsi/m169_safe_eval.py'}                      # m169: M169 refits of OWN-215 with the safe-set loss + skip layer v CE, learned-only CP1 / CP2 / CP3 (lane B)
+ALLOWED_MODES |= {'m169-cp1', 'm169-cp2', 'm169-cp3'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
