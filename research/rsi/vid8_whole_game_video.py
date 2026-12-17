@@ -117,7 +117,11 @@ def cmd_play(a):
 
     def play(key, first):
         f = game_file('play', first)
-        if not pathlib.Path(f'{f}.json').exists():
+        if pathlib.Path(f'{f}.json').exists():
+            if key not in json.loads(ck.bud.path.read_text() if ck.bud.path.exists() else '{"charged": {}}')['charged']:
+                ck.bud.reserve(key, 125_000)
+                ck.bud.settle(key, json.loads(pathlib.Path(f'{f}.json').read_text())['decisions'], {'job': key, 'rc': 0, 'wall_s': None, 'note': 'played by the same child, started by hand'})
+        else:
             ck.run(key, ME + ['game', *args, '--out-dir', str(OUT_DIR), '--cp', 'play', '--lineage', str(LINEAGE), '--diff', DIFF, '--first', str(first)], f, 125_000)
 
     def replay(first):
@@ -167,7 +171,8 @@ def highlight_window(ev):
 def cmd_select(a):
     ref = HERE / m167.ID_GAME[3]
     g = g61.load_game(OUT_DIR, 'play', LINEAGE, IDENT_FIRST, DIFF)
-    eq = {'game': m167.game_equal({k: v for k, v in g.items() if k != 'eps'}, json.loads((ref / 'games' / f'{LINEAGE}_{IDENT_FIRST}.json').read_text()))}
+    eq = {'game': {**m167.game_equal({k: v for k, v in g.items() if k != 'eps'}, json.loads((ref / 'games' / f'{LINEAGE}_{IDENT_FIRST}.json').read_text())),
+                   'replay_file': m167.same_tsr(f"{game_file('play', IDENT_FIRST)}.tsr", ref / 'games' / f'{LINEAGE}_{IDENT_FIRST}.tsr')}}
     for r in g['stages']:
         eq[r['row']] = m167.same_records(g61.stage_prefix(OUT_DIR, 'play', r['row'], LINEAGE, r['seed']), ref / r['row'] / f'm161_game_short143_of_{LINEAGE}' / 'bomb' / str(r['seed']))
     games = [(f, cleared('play', f), json.loads(pathlib.Path(f'{game_file("play", f)}.json').read_text())['stages_cleared'])

@@ -163,8 +163,10 @@ class Compare(unittest.TestCase):
             c = copy.deepcopy(b)
             c['stages'][0][k] = v
             self.assertFalse(m.game_equal(self.J, c)['stage_records_incl_account'])
-        b['tsr_sha256'] = 'b'
-        self.assertFalse(m.game_equal(self.J, b)['tsr_sha256'])
+        b['tsr_sha256'] = 'b'                                                 # holds the wall clock
+        self.assertTrue(all(m.game_equal(self.J, b).values()))
+        b['decisions'] = 6
+        self.assertFalse(m.game_equal(self.J, b)['decisions'])
 
 
 class Lives(unittest.TestCase):

@@ -51,7 +51,7 @@ TASK_ID, PREREG_MARK = 'M167', 'M167 preregistration'
 OUT_DIR = HERE / 'evidence' / 'm167_hard_one_credit_20261218'
 RESULTS, PARENTS, BOMB, P0, CAPS = m150.RESULTS, list(m150.PARENTS), m150.BOMB, 48600, g61.CAPS
 FULL, LASER, M161 = 'full', 'laser', 'm161'
-COUNTED = None                                                                # set at the preregistration, from M166's result event only
+COUNTED = LASER                                                               # M166 SUPPORTED (T-20261128-555): the brief's rule, decision 3
 SWITCHES = {FULL: m166.SWITCHES[m166.REF], LASER: m166.SWITCHES[m166.ARM], M161: {**m166.SWITCHES[m166.REF], 'aim': False}}
 DIFFS = {'h': 3, 'l': 4}
 FIRST = {'h': list(range(175500, 175596, 6)), 'l': list(range(175600, 175696, 6))}
@@ -168,11 +168,28 @@ def same_records(pre, ref):
 
 
 def game_equal(new, ref):
-    """Pure (tested). The two game records, without what must differ (names, times, switches' spelling, library build)."""
+    """Pure (tested). The two game records, without what must differ (names, times, switches' spelling, library build, and the .tsr's sha256: the file holds the wall clock
+    of every stage start; same_tsr compares its content)."""
     def core(j):
-        return [{k: v for k, v in r.items() if k != 'switches'} for r in j['stages']], {k: j[k] for k in ('lineage', 'diff', 'first_seed', 'stages_cleared', 'one_credit_clear', 'decisions', 'tsr_sha256')}
+        return [{k: v for k, v in r.items() if k != 'switches'} for r in j['stages']], {k: j[k] for k in ('lineage', 'diff', 'first_seed', 'stages_cleared', 'one_credit_clear', 'decisions')}
     (a, x), (b, y) = core(new), core(ref)
     return {**{k: x[k] == y[k] for k in x}, 'stage_records_incl_account': a == b}
+
+
+EV_FPS = 6                                                                    # src/replay/eventcodes.h: the measured frames per second, "replay-only"
+
+
+def same_tsr(a, b):
+    """The two replay files are equal in every stage record and event (the game's own desync checksums included), except what records the wall clock: the start
+    time and the EV_FPS readings, with the event count and the checksum that follow from them."""
+    import human_demo_convert as hdc
+    x, y = (hdc.parse_tsr(pathlib.Path(f).read_bytes()) for f in (a, b))
+    for j in (x, y):
+        for s in j['stages']:
+            for k in ('start_time', 'num_events', 'checksum'):
+                s.pop(k)
+            s['events'] = [e for e in s['events'] if e[1] != EV_FPS]
+    return x == y
 
 
 def _lib(a):
@@ -245,7 +262,7 @@ def cmd_step0(a):
     rebind(M161, {'n': 2})
     g = g61.load_game(out, 'identity', p, first, d)
     r0 = json.loads((HERE / ref / 'games' / f'{p}_{first}.json').read_text())
-    eq = {'game': game_equal({k: v for k, v in g.items() if k != 'eps'}, r0)}
+    eq = {'game': {**game_equal({k: v for k, v in g.items() if k != 'eps'}, r0), 'replay_file': same_tsr(out / 'identity' / 'games' / f'{p}_{first}.tsr', HERE / ref / 'games' / f'{p}_{first}.tsr')}}
     for r in g['stages']:
         eq[r['row']] = same_records(g61.stage_prefix(out, 'identity', r['row'], p, r['seed']), HERE / ref / r['row'] / f'm161_game_short143_of_{p}' / BOMB / str(r['seed']))
     res['identity_game'] = {'ref': ref, 'equal': eq, 'fields': sum(len(v) for v in eq.values()), 'pass': len(g['stages']) == 6 and all(all(v.values()) for v in eq.values())}
