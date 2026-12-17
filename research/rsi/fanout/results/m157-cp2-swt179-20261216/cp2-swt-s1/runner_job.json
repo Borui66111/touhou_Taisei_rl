@@ -1,0 +1,35 @@
+{
+ "args": [
+  "m157-cp2",
+  "--who",
+  "swt179",
+  "--shard",
+  "1",
+  "--hard-stop",
+  "800600"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": false,
+  "model_name": "AMD EPYC 7763 64-Core Processor"
+ },
+ "job_id": "m157-cp2-swt179-20261216",
+ "name": "cp2-swt-s1",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "49933618690",
+  "GITHUB_SHA": "57d4703ed61bcbd391f4a91a4d42663d4cdeb130",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "7331c5d51b8444dc39191d22547dca15c76e8b54090b1d2d3bc32609dc703f96",
+ "wall_s": 2777.7
+}
