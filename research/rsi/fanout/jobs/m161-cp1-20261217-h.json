@@ -1,0 +1,39 @@
+{
+ "job_id": "m161-cp1-20261217",
+ "entry": "research/rsi/m161_one_credit.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M161 (lane A; prereg T-20261128-536): the whole game on one credit, Normal, shards 21-23 of 24 (4 games each), stop 600,360 each.",
+ "matrix": [
+  {
+   "name": "cp1-s21",
+   "args": [
+    "m161-cp1",
+    "--shard",
+    "21",
+    "--hard-stop",
+    "600360"
+   ]
+  },
+  {
+   "name": "cp1-s22",
+   "args": [
+    "m161-cp1",
+    "--shard",
+    "22",
+    "--hard-stop",
+    "600360"
+   ]
+  },
+  {
+   "name": "cp1-s23",
+   "args": [
+    "m161-cp1",
+    "--shard",
+    "23",
+    "--hard-stop",
+    "600360"
+   ]
+  }
+ ]
+}
