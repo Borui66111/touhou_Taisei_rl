@@ -1,0 +1,39 @@
+{
+ "job_id": "m169-train-20261218",
+ "entry": "research/rsi/m169_safe_train.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M169 training (lane B; prereg T-20261128-562, opened by CP1 T-20261128-565): SAFE-215 = DBT-179 -> indices 180..215, M165's recipe + safe-set loss at weight 1.0 + zero-initialised time-to-impact layer; window 172..179 restored first; hard stop 1,104,000 per lineage.",
+ "matrix": [
+  {
+   "name": "train-safe-48500",
+   "args": [
+    "m169-train",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-safe-48600",
+   "args": [
+    "m169-train",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-safe-48700",
+   "args": [
+    "m169-train",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1104000"
+   ]
+  }
+ ]
+}
