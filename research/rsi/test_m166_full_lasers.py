@@ -8,6 +8,7 @@ import tempfile
 import unittest
 from collections import Counter
 from fractions import Fraction as F
+from types import SimpleNamespace
 from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -53,13 +54,12 @@ class M166(unittest.TestCase):
             self.assertEqual(log, want)
 
     def test_ref_output(self):
-        import aim_layer as al
-        import life5_layer as ll
         safe, lg = [0] * 18, [0.0] * 18
         quiet = [3, 3, 0, None, None, 0]
 
         def out(shield, life=None, aim=None, stock=2, active=False, **k):
-            with mock.patch.object(ll, 'choose', lambda *a: (life, 'x')), mock.patch.object(al, 'choose', lambda *a: (aim, 'x')):
+            rules = {'life5_layer': SimpleNamespace(choose=lambda *a: (life, 'x')), 'aim_layer': SimpleNamespace(choose=lambda *a: (aim, 'x'))}
+            with mock.patch.dict(sys.modules, rules):                          # stand-ins: the real modules need numpy, which this CI step does not have
                 return m.ref_output({}, 3, safe, lg, shield, stock, active, k.get('life5', True), k.get('aim_on', True), [])
         self.assertEqual(out(quiet), (3, 0))
         self.assertEqual((out(quiet, life=5, aim=7), out(quiet, aim=7), out(quiet, aim=7, aim_on=False), out(quiet, life=5, life5=False, aim_on=False)), ((5, 0), (7, 0), (3, 0), (3, 0)))
