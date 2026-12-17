@@ -80,3 +80,33 @@ checkpoint INCOMPLETE. Crashes: T-20261128-470.
 
 **T-20261128-521**, pushed before any counted episode and before any M155 CP2 outcome was read. Specs m160-cp1-20261217-a / -b (3 shards of 24 episodes each), stop per shard
 640,360 = its own worst case.
+
+## CP1 — FALSIFIED (final, no CP2)
+
+Runs 49901182299 (shards 0–2) and 49901209955 (shards 3–5), 3,011,214 decisions. **Re-run, disclosed:** the second run's plan job was cancelled at its 10-minute limit during checkout, before any episode; it was run again unchanged (attempt 2).
+144 of 144 episodes, no crash, none cut by a stop; all manifests pass; 0 mismatches in 144 pairs; death-bomb check OK; 0 clears that are not genuine. `recompute` reproduces `cp1.json`; a separate recount from the raw runner files, without the
+project's modules, gives the same numbers (`recount/`).
+
+| | REF (SWEPT+BODY) | ARM (+ moving lasers) | D | ratio of mean value |
+|---|---|---|---|---|
+| **S5N** | 36 of 48 | 35 of 48 | −1 | 0.9941 |
+| **S6E** | 16 of 48 | 10 of 48 | −6 | 1.0353 |
+| **Primary** | **52 of 96** | **45 of 96** | **−7** (bar +8; D ≤ 0 = FALSIFIED) | **R 1.0147** (bar 1.03) |
+| Guard S3L + S4L | 47 of 48 | 48 of 48 | +1 (bar −3) | |
+
+Paired (ARM only v REF only): S5N 8 v 9, S6E 6 v 12. Bootstrap over seed groups for D: −19 to +4 (report only). Clears of 48600 / 48700 / 48500: S5N 11 / 15 / 9 v 12 / 15 / 9; S6E 7 / 3 / 0 v 12 / 3 / 1.
+
+**How the games end, all 96 primary pairs (report only; asked for by the supervisor after 64 pairs had been seen):**
+
+| | Cleared | Lost all lives | **Alive when cut at 30k** | Lives lost | Hits | Laser | End point | Swept only | Body |
+|---|---|---|---|---|---|---|---|---|---|
+| S5N REF | 36 | 12 | **0** | 110 | 159 | 114 | 35 | 10 | 0 |
+| S5N ARM | 35 | 13 | **0** | 108 | 126 | **57** | **64** | 5 | 0 |
+| S6E REF | 16 | 21 | 11 | 119 | 141 | 104 | 30 | 7 | 0 |
+| S6E ARM | 10 | **8** | **30** | **87** | 92 | **44** | 36 | 11 | 1 |
+
+- **The hazard does what it was built for:** laser hits fall by half on both rows (114 → 57, 104 → 44).
+- **On S5N, the clean row (no game is cut), this buys nothing:** end-point hits rise from 35 to 64, and as many lives are lost (108 v 110). The shield seems to leave the laser and to be hit by something else; that reading is mine and was not tested.
+- **On S6E the 30k cap hides the outcome:** the ARM loses 8 games instead of 21, but 30 of its 48 games are still running when they are cut (REF 11), and Stage 6 clears come at ≈ 29,400 frames. Whether these games would have been cleared is unknown.
+  This does not change the verdict, which is read by the preregistration. M166 (lane B) asks the question again with its own preregistration, new seeds and a 40k cap; its Stage 5 row says whether S5N's picture holds.
+- **Consequence, as fixed:** moving lasers do not join the standard shield on this evidence.
