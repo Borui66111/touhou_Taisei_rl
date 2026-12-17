@@ -112,3 +112,9 @@ follows T-20261128-470. A runner job that fails before any game may be relaunche
 
 **Limits (disclosed in advance).** One pipeline game was seen (cleared; not counted). The stack's parts were tested on single stages that start with three lives and 100 power; here lives, Bombs and power carry over. HOLD1, LIFE5
 and SWEPT+BODY were never tested together on single stages. LIFE5 is a Stage 5 rule. Three lineages share 16 seed groups per difficulty. A 1-frame reaction is not human-like.
+
+## Relaunch (12-17, disclosed; nothing preregistered changed)
+
+The first launch of all 24 shards failed before any game: the simulator sets the C locale, and Python on the runners then read the ledger as ASCII (T-20261128-537; fixed in the fan-out workflow with `PYTHONUTF8=1`). 96 of 96 games ended
+within 0.4 s; 0 decisions were played and nobody has seen a game. The failed outputs were moved unchanged to `fanout/results/m161-cp1-20261217-failed1/`, because their budget files already held each shard's full stop (a failed game is
+charged its worst case) and would have refused every game of a relaunch. The eight specs were then pushed again with the same job_id, shard names, arguments and stops (files `m161-cp1-20261217-a2.json` … `-h2.json`; T-20261128-538).
