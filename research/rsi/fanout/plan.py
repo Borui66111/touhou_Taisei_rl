@@ -171,6 +171,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m169_safe_eval.py', 'research/rsi/m169_safe_tr
 ALLOWED_MODES |= {'m169-cp1', 'm169-cp2', 'm169-cp3', 'm169-checks', 'm169-train'}
 ALLOWED_ENTRIES |= {'research/rsi/m170_own_stack.py'}                      # m170: M170 OWN-215 v SHORT-143 as the base of FULL + LASER on S6H / S6L (lane B)
 ALLOWED_MODES |= {'m170-main', 'm170-rest'}
+ALLOWED_ENTRIES |= {'research/rsi/m171_fresh_refit.py'}                   # m171: M171 SAFE+SKIP refit v OWN-215, policy alone, fresh seeds (lane A)
+ALLOWED_MODES |= {'m171-main', 'm171-side', 'm171-rest'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
