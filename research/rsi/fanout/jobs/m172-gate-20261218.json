@@ -1,0 +1,33 @@
+{
+ "job_id": "m172-gate-20261218",
+ "entry": "research/rsi/m172_shield_inputs.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M172 (lane A; prereg T-20261128-569): step 0 + gate numbers, one lineage per job: 12 replays of OWN-215 phases 204-215 with the new inputs recorded, loop identity, the refit, held-out counts.",
+ "matrix": [
+  {
+   "name": "gate-48500",
+   "args": [
+    "m172-gate",
+    "--lineage",
+    "48500"
+   ]
+  },
+  {
+   "name": "gate-48600",
+   "args": [
+    "m172-gate",
+    "--lineage",
+    "48600"
+   ]
+  },
+  {
+   "name": "gate-48700",
+   "args": [
+    "m172-gate",
+    "--lineage",
+    "48700"
+   ]
+  }
+ ]
+}
