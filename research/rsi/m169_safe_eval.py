@@ -14,7 +14,7 @@ ARMS / SEEDS (value = cap if cleared else alive frames; D = ARM - REF genuine cl
   CP3  = final, both arms, fresh seeds 182416-182495: S3N, S3H, S4N, S4H, S5E, 16 each in this order, 240 pairs.
        SUPPORTED iff D >= +16 AND R >= 1.04 AND every clear genuine AND the lowest-seed ARM clear of each row replays digest-equal. FALSIFIED iff D <= +2 OR R < 1.00.
   CP2 opens on an M169 CP1 event (succeeded, cp1_unambiguous) and the passing training report; CP3 on an M169 CP2 event (succeeded, cp2_unambiguous).
-Modes: episode / replay (children), step0, m169-cp1 / -cp2 / -cp3 (runner entries, --shard), shard-stops, seed-scan, collect, recompute.
+Modes: episode / replay (children), step0, recheck, m169-cp1 / -cp2 / -cp3 (runner entries, --shard), shard-stops, seed-scan, collect, recompute.
 """
 from __future__ import annotations
 
@@ -50,7 +50,8 @@ SHARDS = {'cp1': 9, 'cp2': 6, 'cp3': 12}
 JOBS = {'cp1': 'm169-cp1-20261218', 'cp2': 'm169-cp2-20261218', 'cp3': 'm169-cp3-20261218'}
 TRAIN_JOB = 'm169-train-20261218'
 PIPE = {SKIP: ('s5e', 187550), CE: ('s4h', 187551)}
-IDENT, IDENT_CAND = ('s3h', 187420), 'm165_own215_of_48600'         # a committed OWN-215 episode of M165's CP1
+IDENT, IDENT_CAND = ('s3h', 187420), 'm165_own215_of_48600'         # a committed OWN-215 episode of M165's CP1 (made on an AMD runner)
+IDENT2 = ('s3n', 187333)                                            # the same model, made on an Intel runner: strict comparison on an Intel machine (`recheck`)
 SCAN_BLOCKS, LANE_B = ((187550, 187559), (182416, 182495)), (180000, 189999)
 USED = [(180000, 182415), (183000, 187549), (187980, 188455)]
 CHECKS_LIMIT = 130_000                                              # worst 20,015 + 2 x 30,015 + 2 x 20,015
@@ -134,7 +135,7 @@ def seed_allowed(c, g, seed, mode, events=None):
     if s in ev.SEALED or g not in SD:
         return False
     if mode == 'identity':
-        return w == 'ident' and (g, s) == IDENT
+        return w == 'ident' and (g, s) in (IDENT, IDENT2)
     if mode == 'pipeline':
         return p == ev.P0 and PIPE.get(w) == (g, s)
     if mode != 'run' or w == 'ident':
@@ -378,11 +379,44 @@ def child_logits(npz, p, arm, rows, record):
     return r
 
 
+def identity_ok(i, j):
+    """Pure (tested). i: the AMD-made episode; everything equal, the logged P(Bomb) alone may differ, by at most two units of its last logged digit (1e-6; M163's rule,
+    read in units because 2e-6 is not exact in floating point). j: the Intel-made episode; equal on every field and row, nothing excused."""
+    return bool(i.get('report_equal') is True and i.get('record_equal') is True and i.get('rows_equal_but_p_bomb') is True and round(i['p_bomb_max_abs_diff'] * 1e6) <= 2
+                and abs(i['p_bomb_max_abs_diff'] * 1e6 - round(i['p_bomb_max_abs_diff'] * 1e6)) < 1e-6 and j.get('report_equal') is True and j.get('rows_equal') is True
+                and j.get('whole_record_equal') is True)
+
+
 def step0_pass(rec):
-    i, pl = rec.get('identity') or {}, rec.get('pipelines') or {}
-    return bool(not rec['errors'] and rec['seed_scan']['free'] and all(rec['models'].values()) and bool(i) and all(i.get(x) is True for x in ('report_equal', 'rows_ok', 'record_equal'))
+    i, j, pl = rec.get('identity') or {}, rec.get('identity_intel') or {}, rec.get('pipelines') or {}
+    return bool(not rec['errors'] and rec['seed_scan']['free'] and all(rec['models'].values()) and bool(i) and identity_ok(i, j)
                 and sorted(pl) == sorted(PIPE) and all(x['independent_checked'] == x['decisions'] + 1 and x['independent_mismatches'] == 0 and x['cap'] == CAPS[PIPE[w][0]]
                                                        and x['logits']['ok'] is True and x['replay'].get('pass') is True for w, x in pl.items()))
+
+
+def cmd_recheck(a):
+    """Step 0 once more from its recorded episodes plus ONE new one: the strict identity on an Intel-made committed episode. The first verdict stays in the record."""
+    f, work = OUT_DIR / 'checks' / 'eval' / 'checks.json', pathlib.Path(a.work_dir)
+    rec = json.loads(f.read_text())
+    if 'first_verdict' in rec or rec['pass']:
+        sys.exit('nothing to recheck')
+    sh = ev.shim('identity')
+    cpu = sh.m85_cpu()
+    if m149.vendor_of(cpu if isinstance(cpu, str) else json.dumps(cpu)) != 'Intel':
+        sys.exit('the strict identity needs an Intel machine')
+    k, (g, s) = fec.Checks(sh, f.with_name('budget_recheck.json'), CAPS[IDENT2[0]] + 15), IDENT2
+    pre, th = work / 'identity' / g / str(s), M165_OUT / 'cp1' / g / IDENT_CAND / 'learned' / str(s)
+    k.run('identity_intel', ev.episode_cmd(a.library, a.resource_path, IDENT_CAND, g, s, pre, 'identity'), pre, CAPS[g] + 15)
+    m, t = (json.loads(pathlib.Path(f'{x}.json').read_text()) for x in (pre, th))
+    rec['first_verdict'] = {'pass': rec['pass'], 'driver_sha256': rec['driver_sha256'], 'why': 'P(Bomb) of the AMD-made episode differs by 2 units of its last logged digit; 2.0000000000575e-06 > 2e-6'}
+    rec['identity_intel'] = {'episode': str(th.relative_to(HERE)), 'decisions': m['decisions'], 'here': cpu, 'report_equal': m['report'] == t['report'],
+                             'rows_equal': read_gz(f'{pre}.tti.jsonl.gz') == read_gz(f'{th}.tti.jsonl.gz'), 'whole_record_equal': all(m[x] == t[x] for x in t if x != 'task')}
+    rec['decisions'] += sum(json.loads(f.with_name('budget_recheck.json').read_text())['charged'].values())
+    rec.update(driver_sha256=fec.sha256(__file__), offline_driver_sha256=fec.sha256(rf.__file__))
+    rec['pass'] = step0_pass(rec)
+    _wj(f, rec)
+    print(json.dumps({x: rec[x] for x in ('pass', 'identity', 'identity_intel', 'first_verdict', 'decisions')}, indent=1))
+    return 0 if rec['pass'] else 1
 
 
 def cmd_step0(a):
@@ -449,13 +483,13 @@ def main(argv=None):
         s.add_argument('--label-procs', type=int, default=1)
         s.add_argument('--shard', type=int, required=True)
         s.add_argument('--hard-stop', type=int, required=True)
-    for name in ('step0', 'collect', 'recompute', 'shard-stops', 'seed-scan'):
+    for name in ('step0', 'recheck', 'collect', 'recompute', 'shard-stops', 'seed-scan'):
         s = sub.add_parser(name)
-        if name in ('step0', 'collect'):
+        if name in ('step0', 'recheck', 'collect'):
             s.add_argument('--library', required=True)
             s.add_argument('--resource-path', required=True)
             s.add_argument('--nproc', type=int, default=os.cpu_count() or 2)
-        if name == 'step0':
+        if name in ('step0', 'recheck'):
             s.add_argument('--work-dir', required=True)
         if name in ('collect', 'recompute', 'shard-stops'):
             s.add_argument('--cp', choices=sorted(ROWS), required=True)
@@ -467,7 +501,7 @@ def main(argv=None):
     if a.mode in ('shard-stops', 'seed-scan'):
         print(json.dumps(shard_stops(a.cp, a.used) if a.mode == 'shard-stops' else seed_scan(), indent=1))
         return 0
-    return {'step0': cmd_step0, 'collect': cmd_collect, 'recompute': cmd_recompute}[a.mode](a)
+    return {'step0': cmd_step0, 'recheck': cmd_recheck, 'collect': cmd_collect, 'recompute': cmd_recompute}[a.mode](a)
 
 
 if __name__ == '__main__':

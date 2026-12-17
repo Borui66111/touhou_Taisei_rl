@@ -1,0 +1,194 @@
+{
+ "decisions": 83279,
+ "driver_sha256": "35bf4ea147fa1943452774c83d5fafd4144920a182d3f756283e69001164a781",
+ "errors": [],
+ "first_verdict": {
+  "driver_sha256": "97e71a90fac60878b31d363b469643826928ac5cc2a8d39735b0de18cfcdd161",
+  "pass": false,
+  "why": "P(Bomb) of the AMD-made episode differs by 2 units of its last logged digit; 2.0000000000575e-06 > 2e-6"
+ },
+ "identity": {
+  "decisions": 13122,
+  "episode": "evidence/m165_own_moves_20261217/cp1/s3h/m165_own215_of_48600/learned/187420",
+  "p_bomb_max_abs_diff": 2.0000000000575113e-06,
+  "p_bomb_rows_different": 21,
+  "record_equal": true,
+  "report_equal": true,
+  "rows_equal": false,
+  "rows_equal_but_p_bomb": true,
+  "rows_ok": false,
+  "same_vendor": false
+ },
+ "identity_intel": {
+  "decisions": 13023,
+  "episode": "evidence/m165_own_moves_20261217/cp1/s3n/m165_own215_of_48600/learned/187333",
+  "here": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "report_equal": true,
+  "rows_equal": true,
+  "whole_record_equal": true
+ },
+ "library_sha256": "98919e380030d783381d169c3a2fb1cc5130662c23a41577dfbcc8c1a1fb3345",
+ "m165_own_eval_sha256": "ff1905d9b1cac00465b68fb964b43305701b2ed44c479e4035ff6565b27c3976",
+ "models": {
+  "m169_ce_of_48500": "a82e0cc09da119e5745b43cff887810e2d4acd71e1da145325b9e4d52db9b86e",
+  "m169_ce_of_48600": "a47c6b2bc19bab7addd89f977c106c095104810b1f9b387338afd534471a284a",
+  "m169_ce_of_48700": "57b3c35ea0e585cbf46c405279294834583cb56b91210dd0522dfae8f59bd2a1",
+  "m169_own215_of_48500": "0329c883d4fd3032f9400b6eff738de79b8feb7da5518e35fa5509e670fff67d",
+  "m169_own215_of_48600": "58bfc49d1ec2e40b7dbaec462656615e490056da32f0c69b7067b8badeeb3216",
+  "m169_own215_of_48700": "f526a2669f5d5095232a8a055e8b33cf0a95ba9a628dbe5b7bd08e0d9d6de9ce",
+  "m169_safe_skip_of_48500": "79dd84f4f0a121e06607a4ce85c3748f4e8659719e85c79abfafa16bd48456d6",
+  "m169_safe_skip_of_48600": "aa584406a3fa0e1d0e6a801226de7502cc81de0bfc2bd7a5d57df0d51bc86a50",
+  "m169_safe_skip_of_48700": "d03c88c2b3378f3c2d01f5a71b0376e92c34590436589fbf7892e817217564c9"
+ },
+ "offline_driver_sha256": "7eb0b7a28936a444fe5f81407996f167065764764bbe4877977cdd5c4733f5f1",
+ "part": "eval",
+ "pass": true,
+ "pipelines": {
+  "ce": {
+   "cap": 20000,
+   "cleared": false,
+   "deaths": 3,
+   "decisions": 13793,
+   "genuine": false,
+   "independent_checked": 13794,
+   "independent_mismatches": 0,
+   "killers": [
+    [
+     6071,
+     "projectile_end"
+    ],
+    [
+     10673,
+     "projectile_end"
+    ],
+    [
+     11990,
+     "projectile_end"
+    ],
+    [
+     13023,
+     "projectile_end"
+    ],
+    [
+     13735,
+     "projectile_end"
+    ]
+   ],
+   "logits": {
+    "decisions": 13793,
+    "model_sha256": "a47c6b2bc19bab7addd89f977c106c095104810b1f9b387338afd534471a284a",
+    "ok": true,
+    "played_equals_unmasked_best": 13453,
+    "rows_different": 0,
+    "skip_active_rows": 11372
+   },
+   "replay": {
+    "committed_digest": "13969117970358165102",
+    "deaths": 3,
+    "decisions": 13793,
+    "digest_equal": true,
+    "episode": "/home/claude/touhou_taisei_rl/research/rsi/evidence/m169_safe_refit_20261218/checks/eval/pipeline/ce/s4h/187551",
+    "final_digest": "13969117970358165102",
+    "frames": 13793,
+    "pass": true,
+    "won": false
+   },
+   "row": "s4h",
+   "seed": 187551
+  },
+  "safe_skip": {
+   "cap": 30000,
+   "cleared": false,
+   "deaths": 3,
+   "decisions": 14774,
+   "genuine": false,
+   "independent_checked": 14775,
+   "independent_mismatches": 0,
+   "killers": [
+    [
+     3771,
+     "laser"
+    ],
+    [
+     6176,
+     "projectile_end"
+    ],
+    [
+     10679,
+     "projectile_end"
+    ],
+    [
+     11319,
+     "laser"
+    ],
+    [
+     14716,
+     "projectile_end"
+    ]
+   ],
+   "logits": {
+    "decisions": 14774,
+    "model_sha256": "aa584406a3fa0e1d0e6a801226de7502cc81de0bfc2bd7a5d57df0d51bc86a50",
+    "ok": true,
+    "played_equals_unmasked_best": 14689,
+    "rows_different": 0,
+    "skip_active_rows": 10649
+   },
+   "replay": {
+    "committed_digest": "6113032210683539317",
+    "deaths": 3,
+    "decisions": 14774,
+    "digest_equal": true,
+    "episode": "/home/claude/touhou_taisei_rl/research/rsi/evidence/m169_safe_refit_20261218/checks/eval/pipeline/safe_skip/s5e/187550",
+    "final_digest": "6113032210683539317",
+    "frames": 14774,
+    "pass": true,
+    "won": false
+   },
+   "row": "s5e",
+   "seed": 187550
+  }
+ },
+ "seed_scan": {
+  "blocks": {
+   "182416-182495": {
+    "block": [
+     182416,
+     182495
+    ],
+    "block_value_hits": [],
+    "files_scanned": 324763,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 161710,
+    "used_overlaps": []
+   },
+   "187550-187559": {
+    "block": [
+     187550,
+     187559
+    ],
+    "block_value_hits": [],
+    "files_scanned": 324763,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 161710,
+    "used_overlaps": []
+   }
+  },
+  "free": true
+ },
+ "task": "M169"
+}

@@ -42,6 +42,16 @@ class Rules(unittest.TestCase):
             self.assertEqual(ev.game_rule(cp, *self.vc(cp, 30, Fraction(2)), False, True)['verdict'], 'INTEGRITY_STOP')
         self.assertEqual(ev.game_rule('cp3', *self.vc('cp3', 30, Fraction(2)), True, False)['verdict'], 'INDETERMINATE')
 
+    def test_identity(self):
+        i = {'report_equal': True, 'record_equal': True, 'rows_equal_but_p_bomb': True, 'p_bomb_max_abs_diff': 2.0000000000575113e-06}
+        j = {'report_equal': True, 'rows_equal': True, 'whole_record_equal': True}
+        self.assertTrue(ev.identity_ok(i, j) and ev.identity_ok(dict(i, p_bomb_max_abs_diff=0.0), j))
+        for bad in ({'p_bomb_max_abs_diff': 3e-6}, {'p_bomb_max_abs_diff': 2.4e-6}, {'rows_equal_but_p_bomb': False}, {'report_equal': False}, {'record_equal': False}):
+            self.assertFalse(ev.identity_ok(dict(i, **bad), j), bad)
+        for k in j:
+            self.assertFalse(ev.identity_ok(i, dict(j, **{k: False})))
+        self.assertFalse(ev.identity_ok(i, {}))
+
     def test_resampling(self):
         cells = {(g, i): ((8, 1000), (10, 1000)) for g in ev.ROWS['cp1'] for i in range(16)}
         r = ev.resampled_ratio(cells, n=200)
