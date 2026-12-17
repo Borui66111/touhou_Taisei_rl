@@ -53,6 +53,9 @@ jobs:
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       OUT: ${{ github.workspace }}/research/rsi/fanout/results/${{ needs.plan.outputs.job_id }}/${{ matrix.name }}
+      # The simulator calls setlocale(LC_ALL, "C") when it starts. With LANG=C.UTF-8 (runner default) Python then reads
+      # text files as ASCII and the first ledger read AFTER the native start fails (all 24 M161 shards, 2026-12-17).
+      PYTHONUTF8: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
