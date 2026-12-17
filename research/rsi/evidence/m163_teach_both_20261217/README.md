@@ -131,3 +131,26 @@ driver's field `self_continue` is true; M132 went on with 1.8 % on one stage, bu
 `cp1_unambiguous: false`; the CP2 gate opens with an event that starts with "M163 Amendment A" and cites the CP1 event. No criterion is changed.
 
 (Ledger: T-20261128-547 is a second copy of T-20261128-546 that I appended by mistake in this step; T-20261128-548 says so, T-20261128-549 is the CP1 event.)
+
+## CP2 (final; lane B, opened by the supervisor with Amendment A, T-20261128-552) — H163 SUPPORTED: 99 v 69 of 240, D +30, R 1.0504 (bar 1.05, met by 0.0004)
+
+Runs 50096781062, 50096802983, 50096820095, 50096837077; 12 shards rc 0, 480 episodes, 6,789,993 decisions, 0 cut. `cp2.json` (recompute equal); the raw recount agrees (`recount/raw_recount_cp2.txt`; the script's fixed path was pointed at this
+session's checkout, nothing else). Every clear genuine, the lowest-seed clear of all five rows replays digest-equal. Seeds never played before. Criteria unchanged; the CP1 miss of the older 2 % margin is settled by the amendment.
+
+**Recall first:** death-bomb recall alone **0.828** (462 of 558) v DBT-179's 0.925 (658 of 711). The skill is weaker, as at CP1.
+
+| Genuine clears of 48 | REF DBT-179 | **ARM DBS-215** | D | Value ratio | ARM only v REF only | Hits | Lives lost |
+|---|---|---|---|---|---|---|---|
+| S3N | 31 | **39** | +8 | 1.0504 | 15 v 7 | 205 → 143 | 105 → 89 |
+| S3H | 4 | **14** | +10 | 1.0992 | 14 v 4 | 252 → 207 | 140 → 130 |
+| S4N | 22 | **26** | +4 | 1.0307 | 15 v 11 | 278 → 214 | 119 → 110 |
+| S4H | 1 | **7** | +6 | 1.0403 | 7 v 1 | 281 → 232 | 144 → 137 |
+| S5E (30k) | 11 | **13** | +2 | 1.0314 | 12 v 10 | 293 → 269 | 141 → 136 |
+| **Total of 240** | **69** | **99** | **+30** (bar +20) | **R 1.0504** (bar 1.05) | 63 v 33 | 1,309 → 1,065 | 649 → 602 |
+
+- **Separate claim, first learned-only clears at ≥ 3 of 48:** S4N 26 (DBT-179 22), S4H 7 (DBT-179 1), S5E 13 (DBT-179 11) → holds for DBS-215 on all three rows, and for DBT-179 on S4N and S5E.
+- **Read it with care.** (1) R passes by 0.04 %; resampling the seeds gives R 1.006–1.101 and D +13 to +47 (report only, `m165_own_moves_20261217/recount/seed_bootstrap_cp2.txt`). (2) **One lineage does not gain:** 48500 24 → 48, 48600 17 → 29, 48700
+  28 → 22, as at CP1. All seven S4H clears come from 48500. (3) Two agents, not one factor: 36 more phases and the swept inputs.
+- **Mechanism:** hits per 1,000 alive 0.392 → 0.317 (end point 973 → 814, swept only 139 → 29, laser 177 → 200, body 20 → 22). The gain comes from fewer hits, against a weaker death-bomb.
+- **It is not the best policy alone:** on the same games OWN-215 (M165) clears 134. Both tasks try to beat the same DBT-179 games.
+- **Budget:** 12,818,866 decisions in all (before 5,949,989, CP2 6,789,993, replays 78,884): 0.32M over the soft 12.5M, below the hard 14.5M.

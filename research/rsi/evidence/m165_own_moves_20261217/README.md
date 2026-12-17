@@ -133,3 +133,38 @@ agrees; every clear genuine. M163's CP1 outcome (100 of 144) was published befor
 - **One lineage carries the gain:** 48700 gains 9 clears, 48500 loses 4, 48600 gains 1.
 - **The brief's fallback reading** (late states kept, so "the labels are too few to be learned; next lever = their weight in the aux batch") is tied to FALSIFIED, which was not reached. It is the supervisor's call.
 - CP2's control (DBS-215 and DBT-179 on the CP2 rows) does not exist either: M163 stopped before its CP2. If the supervisor opens CP2, both arms are needed (`--who ref` after an event "M165 REF played here CP2", or M163's own CP2).
+
+## CP2 (final; opened by the supervisor with Amendment A after a first miss, T-20261128-553) — H165 SUPPORTED by its criteria: 134 v 99 of 240, D +35, R 1.0852; best learned-only policy so far
+
+OWN-215 v DBS-215 and v DBT-179, learned-only, on M163's CP2 games. Runs 50096850397 / 50096877436, 6 shards rc 0, 240 episodes, 3,585,280 decisions, 0 cut. `cp2.json` (recompute equal); the separate raw recount agrees (`recount/`). Every clear
+genuine, the lowest-seed clear of all five rows replays digest-equal. No criterion changed.
+
+**Recall first:** death-bomb recall alone **0.920** (532 of 578) v 0.828 for DBS-215 and 0.925 for DBT-179.
+
+| Genuine clears of 48 | DBT-179 | DBS-215 | **OWN-215** | Value ratio v DBS / v DBT | Only OWN v only DBS | Only OWN v only DBT | By lineage, OWN (DBS) |
+|---|---|---|---|---|---|---|---|
+| S3N | 31 | 39 | **44** | 1.049 / 1.102 | 9 v 4 | 16 v 3 | 15 / 15 / 14 (16 / 12 / 11) |
+| S3H | 4 | 14 | **15** | 1.057 / 1.162 | 11 v 10 | 13 v 2 | 4 / 3 / 8 (6 / 5 / 3) |
+| S4N | 22 | 26 | **45** | 1.141 / 1.176 | 21 v 2 | 25 v 2 | 14 / 16 / 15 (15 / 8 / 3) |
+| S4H | 1 | 7 | **18** | 1.167 / 1.214 | 14 v 3 | 17 v 0 | 8 / 0 / 10 (7 / 0 / 0) |
+| S5E (30k) | 11 | 13 | **12** | 1.012 / 1.044 | 7 v 8 | 8 v 7 | 2 / 4 / 6 (4 / 4 / 5) |
+| **Total of 240** | **69** | **99** | **134** | | **62 v 27** | **79 v 14** | 43 / 38 / 53 (48 / 29 / 22) |
+
+- **H165's test (v DBS-215): D +35** (bar +16), **R 1.0852** (bar 1.04) → SUPPORTED. Seeds resampled, report only: D +19 to +51, R 1.050–1.124.
+- **Separate claim "best learned-only policy" (v DBT-179): D +65** (bar +20), **R 1.1395** (bar 1.05) → holds. D +49 to +81, R 1.102–1.179.
+- The gain sits on Stage 4 (+30 of the +35). S3H and S5E show none against DBS-215. Lineage 48500 loses 5 clears against its control, 48600 gains 9, 48700 gains 31. 48600 clears no S4H game.
+
+| Mechanism, 240 games per arm | DBT-179 | DBS-215 | OWN-215 |
+|---|---|---|---|
+| Hits; per 1,000 alive | 1,309; 0.392 | 1,065; 0.317 | 1,095; **0.309** |
+| By killer: end point / swept only / body / laser | 973 / 139 / 20 / 177 | 814 / 29 / 22 / 200 | 786 / 57 / 53 / 199 |
+| Lives lost | 649 | 602 | **560** |
+| Hits after a visible alarm (last 30 decisions) | 86 % | 85 % | **79 %** |
+| Override alarms per 1,000 alive | 37.2 | 38.1 | 36.9 |
+
+- **The outcome supports H165, the intended mechanism only weakly.** The hypothesis says "it is hit less". Hits per 1,000 alive fall by 2 % only, and it is hit by enemy bodies more often (53 v 22). What differs clearly is the death-bomb: recall 0.92 v 0.83, and 42
+  fewer lives lost on 30 more hits. OWN-215 saw 5.5 times as many death-bomb examples in training (training report). This test cannot separate that from learning to dodge.
+- CP1's number stands as a first miss (D +6 of 144, 48 of those pairs saturated); CP2 is the preregistered final test on seeds never used before M163's CP2.
+- DBS-215's and DBT-179's numbers were read first, in the same minute (one script), after all 18 shards were in. Nothing was chosen from them.
+
+**Budget:** 9,436,842 decisions in all (before 5,773,787, CP2 3,585,280, replays 77,775) of 13M. Replays of this session: library 58ab08b7….
