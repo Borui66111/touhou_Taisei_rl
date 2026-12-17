@@ -96,7 +96,19 @@ game, with the same code. My first reading of the game's log needed a debug buil
 
 No score at any stage change goes beyond the clear bonus and the items on screen. Step 0 in total: 391,537 decisions of ≤ 1M. The replay ran on a game library built here (e2f831b5…).
 
-## Next
+## Preregistration (run 2 of ≤ 3; fixed before any counted game)
 
-Preregistration and the 96 games wait for M155 CP2 (M158 is final: HOLD1 stays on at Stage 5). Seeds 178700–178795 / 178800–178895 are scanned and free. Brief 20261217-c: **24 shards of 4 games** (0–11 Easy, 12–23
-Normal) instead of 12 of 8, so that no job comes near the 330-minute limit; the two difficulties get separate verdicts. No counted game can start before the preregistration event.
+**The stack, by the brief's rule and from final results only:** SHORT-143 + DB + HOLD1 + LIFE5 + **SWEPT+BODY** (M155 final, SUPPORTED: T-20261128-535). HOLD1 stays on at Stage 5 (M158 SUPPORTED). M160's member is off (not final).
+
+**Test.** 16 games × three lineages per difficulty; six consecutive seeds per game, one per stage. Easy 178700–178795, Normal 178800–178895 (scanned free). Caps per stage 20k / 20k / 20k / 20k / 30k / 40k; hitting a cap ends
+the game as not cleared.
+- **SUPPORTED (Easy, first capability)** iff ≥ **5 of 48** games are cleared on one credit (Stage 6 cleared, continues 0, never game over, no unexplained invulnerability, and since QA-19 a complete account of lives and Bombs
+  without an uncovered gain) AND the lowest-seed cleared game replays digest-equal from the single replay file.
+- **Normal: the same bar, a separate claim.** 0 of 48 on a difficulty = NOT SHOWN; 1–4 = INDETERMINATE.
+- **Report:** share of games alive at the end of each stage; lives, Bombs, power at each stage start; life losses per stage and killer; mean stages cleared per game; what changed at each stage change of the cleared games.
+
+**Runs.** 24 shards of 4 games (0–11 Easy, 12–23 Normal), job_id m161-cp1-20261217, stop per shard 600,360 = its own worst case; total if every stop is reached 15.1M (budget 16M, hard 19M). Jobs ≤ 330 min. A crashed game
+follows T-20261128-470. A runner job that fails before any game may be relaunched unchanged, disclosed.
+
+**Limits (disclosed in advance).** One pipeline game was seen (cleared; not counted). The stack's parts were tested on single stages that start with three lives and 100 power; here lives, Bombs and power carry over. HOLD1, LIFE5
+and SWEPT+BODY were never tested together on single stages. LIFE5 is a Stage 5 rule. Three lineages share 16 seed groups per difficulty. A 1-frame reaction is not human-like.
