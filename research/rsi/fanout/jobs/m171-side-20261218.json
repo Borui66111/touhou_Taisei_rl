@@ -1,0 +1,39 @@
+{
+ "job_id": "m171-side-20261218",
+ "entry": "research/rsi/m171_fresh_refit.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M171 (lane A; prereg T-20261128-568): guard S1H / S2H + map S6E, SAFE+SKIP refit v OWN-215, policy alone, fresh seeds.",
+ "matrix": [
+  {
+   "name": "side-s0",
+   "args": [
+    "m171-side",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "900000"
+   ]
+  },
+  {
+   "name": "side-s1",
+   "args": [
+    "m171-side",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "900000"
+   ]
+  },
+  {
+   "name": "side-s2",
+   "args": [
+    "m171-side",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "900000"
+   ]
+  }
+ ]
+}
