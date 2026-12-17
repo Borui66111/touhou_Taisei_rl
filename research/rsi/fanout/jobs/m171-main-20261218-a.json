@@ -1,0 +1,39 @@
+{
+ "job_id": "m171-main-20261218",
+ "entry": "research/rsi/m171_fresh_refit.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M171 (lane A; prereg T-20261128-568): primary rows, SAFE+SKIP refit v OWN-215, policy alone, fresh seeds.",
+ "matrix": [
+  {
+   "name": "main-s0",
+   "args": [
+    "m171-main",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "1007982"
+   ]
+  },
+  {
+   "name": "main-s1",
+   "args": [
+    "m171-main",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "1007982"
+   ]
+  },
+  {
+   "name": "main-s2",
+   "args": [
+    "m171-main",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "1007982"
+   ]
+  }
+ ]
+}
