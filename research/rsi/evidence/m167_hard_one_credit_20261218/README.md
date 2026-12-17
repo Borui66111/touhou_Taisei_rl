@@ -47,3 +47,42 @@ worst case; all shards at their stop plus step 0 make 14.98M. The replays are pl
 
 **Limits (disclosed in advance).** Two Hard pipeline games were seen, both cleared. AIM was never tested on Stages 1–4, nor LASER on Stages 1–4. The stack's parts were chosen on Stages 3–6 of single-stage games that start with three lives and 100 power.
 LIFE5 is a Stage 5 rule. Three lineages share 16 seed groups per difficulty. A one-frame reaction and a shield that reads exact positions are not human-like.
+
+**Limits, what the stack reads (QA-20).** It is not observation-only. AIM picks its target by an ordinary enemy's `max_hp` (≥ 20,000) and `damageable`; the moving-laser layer reads a laser's `death_time`, `timespan`, `time_shift` and `speed`, so it knows
+when a laser will stop growing; the telegraph fork (M121) reads `death_time`. These simulator values are neither on screen nor in the policy's input. No later snapshot is read.
+
+## Checkpoint 1, Hard — SUPPORTED (first capability): 46 of 48 games cleared on one credit (bar 5)
+
+Runs 50121770766 / 50121791591 / 50121810119 / 50121829920, 12 shards, 5,211,012 decisions, no crash, no game cut by a stop, no stage cap reached. By lineage 14 / 16 / 16 of 16 (48500 / 48600 / 48700); Wilson 95 % interval 86–99 %.
+Every game has a complete account of lives and Bombs, 0 uncovered gains, 0 chain failures, no unexplained invulnerability. The lowest-seed cleared game (48600 / 175500) replays equal at all six stage starts and ends from its single
+replay file and passes the game's own `--verify-replay` (control desyncs). `recompute` reproduces the result; a separate recount from the raw runner files, without the project's modules, agrees (`recount/raw_recount_hard.txt`).
+
+| Stage | Entered → cleared | Lives lost (game's counter) | Hits | Saved by a death-bomb | Lives in reserve at the start | Bombs | Power | Lives lost to lasers |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 48 → 48 | 2 | 15 | 13 | 2.00 | 3.00 | 100 | 2 |
+| 2 | 48 → 48 | 7 | 26 | 19 | 1.96 | 0.79 | 491 | 0 |
+| 3 | 48 → 48 | 47 | 121 | 66 | 2.81 | 1.15 | 482 | 3 |
+| 4 | 48 → 48 | 18 | 52 | 34 | 2.85 | 1.54 | 497 | 6 |
+| 5 | 48 → 48 | 100 | 227 | 127 | 3.62 | 1.12 | 487 | 35 |
+| 6 | 48 → **46** | 155 | 307 | 152 | 3.50 | 0.81 | 494 | 92 |
+
+- **Games alive after each stage:** 48 / 48 / 48 / 48 / 48 / 46. **Both lost games belong to 48500 and end on Stage 6** (175500 at frame 30,493 after 10 lives lost, 175590 at frame 20,740 after 9).
+- **Lives lost per game:** 5 / 6 / 7 / 8 / 9 / 10 in 8 / 8 / 18 / 12 / 1 / 1 games, mean 6.9 (Easy 3.9, Normal 5.2 in M161). **In reserve at the end of the cleared games:** 1 / 2 / 3 / 4 / 5 in 13 / 17 / 7 / 8 / 1 games.
+- **The margin is thin:** 13 of the 46 clears end with one life in reserve. Stages 5 and 6 take 255 of 329 lives, lasers 127 of those (half; on Easy and Normal, without LASER and AIM, it was 291 of 394). Stage 3 is new as a cost: 47 lives.
+- **Every one of the 329 lives was lost with an empty Bomb stock.**
+- **Hits that cost no life:** 8, all on Stage 3, 259 steps before its end, in exactly the 8 games with ≥ 300 voltage. That is the boss's bonus spell, where the game takes no life and refuses Bombs (M161, Hard threshold 300). No clear would be lost
+  if they had cost a life. The driver's own table (`cp1.json`, `map`) counts them as real losses (Stage 3: 55, lasers 11); the table here uses the game's counter.
+
+**What AIM does per stage (asked by the supervisor, Cycle 123; `recount/aim_by_stage_hard.txt`; report only, there is no arm without AIM).** "Near AIM" = while AIM speaks or within 60 decisions after it changed a move.
+
+| Stage | Big enemies per game | AIM speaks / changes the move, % of decisions | Hits near AIM | Lives lost near AIM | Life items taken (48 games) |
+|---|---|---|---|---|---|
+| 1 | 1 | 5.0 / 2.4 | 0 of 15 | 0 of 2 | 0 |
+| 3 | 2 | 6.7 / 4.4 | 14 of 121 | 3 of 47 | 0 |
+| 4 | 2 | 6.6 / 3.0 | 2 of 52 | 1 of 18 | 1 |
+| 6 | 1 | 1.6 / 0.6 | 0 of 307 | 0 of 155 | 48 |
+
+On Stages 1, 3 and 4 AIM brings no life item: the one on Stage 4 is a single game, while on Stage 6, the stage it was made for, all 48 games take theirs. It costs little there too: at most 4 of 67 lives. So outside Stage 6 I see neither a gain in lives nor a clear
+harm. (On Stages 2 and 5 it never speaks; the 48 life items of Stage 5 are LIFE5's.) Lives from score: 0 / 38 / 45 / 48 / 41 / 42 by stage.
+
+**What this does not show.** Not the policy alone; not a human-like reaction (one frame); not sealed seeds; not which of AIM and LASER matters, because no game was played without them on Hard. 16 seed groups shared by three lineages. Dialogues are skipped.
