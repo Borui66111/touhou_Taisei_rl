@@ -19,6 +19,7 @@ try:
 except ImportError:
     torch = None
 import m168_safe_set as tr  # noqa: E402
+import m168_safe_eval as ev  # noqa: E402
 
 
 def child(code):
@@ -200,6 +201,54 @@ print(json.dumps({{'lo': [m.START, m.LO, m.HI], 'sd': [list(m.m143_sd(j)) for j 
         b = tr.blocks12({str(j): j for j in range(180, 216)})
         self.assertEqual([(k, len(v)) for k, v in b.items()], [('180-191', 12), ('192-203', 12), ('204-215', 12)])
         self.assertEqual((tr.GATE_STEPS, tr.GATE_STOP, tr.CHECKS_STOP), (18_816, 301_056, 250_880))
+
+
+
+class Evaluation(unittest.TestCase):
+    PRE = {'event_id': 'T-1', 'kind': 'experiment_plan', 'intervention': 'M168 preregistration (lane B)', 'status': 'running'}
+
+    def vc(self, dclears, scale=Fraction(110, 100)):
+        v = {g: {ev.REF: [10_000] * 48, ev.ARM: [int(10_000 * scale)] * 48} for g in ev.ROWS}
+        c = {g: {ev.REF: 10, ev.ARM: 10} for g in ev.ROWS}
+        c['s3n'][ev.ARM] += dclears
+        return v, c
+
+    def test_cp1_rule(self):
+        for d, r, want in ((18, '1.05', 'PASS'), (17, '1.05', 'BORDERLINE'), (18, '1.0499', 'BORDERLINE'), (2, '1.2', 'FALSIFIED'), (3, '1.00', 'BORDERLINE'), (40, '0.9999', 'FALSIFIED')):
+            self.assertEqual(ev.cp1_rule(*self.vc(d, Fraction(r)), True)['verdict'], want, (d, r))
+        self.assertEqual(ev.cp1_rule(*self.vc(30), False)['verdict'], 'INTEGRITY_STOP')
+
+    def test_queue_is_m163s_cp2_block(self):
+        s = ev.run_specs()
+        self.assertEqual(len(s), 240)
+        self.assertEqual(len({(x[0], x[1], x[4]) for x in s}), 240)
+        self.assertEqual({x[4] for x in s}, {x for b in (175340, 175360, 175380, 175400, 175420) for x in range(b, b + 16)})
+        self.assertEqual({x[-1] for x in s if x[0] == 's5e'}, {30_015})
+        self.assertEqual({x[1].split('_of_')[0] for x in s}, {'m168_safe215'})
+        self.assertEqual(sum(ev.shard_worst(i) for i in range(ev.SHARDS)), 192 * 20_015 + 48 * 30_015)
+        st = ev.shard_stops(9_000_000)
+        self.assertLessEqual(st['total_if_all_stop'], ev.TOTAL_HARD_STOP)
+
+    def test_seed_gate(self):
+        a, ok = ev.cand(48600, ev.ARM), [self.PRE]
+        self.assertTrue(ev.seed_allowed(a, 's3n', 175340, 'run', ok))
+        self.assertFalse(ev.seed_allowed(a, 's3n', 175340, 'run', []))
+        self.assertFalse(ev.seed_allowed(a, 's3h', 175340, 'run', ok))
+        for s in (182416, 182495, 42152, 43000, 187550):
+            for g in ev.ROWS:
+                self.assertFalse(ev.seed_allowed(a, g, s, 'run', ok))
+        self.assertTrue(ev.seed_allowed(ev.cand(48600, ev.PIPE_WHO), 's5e', 187550, 'pipeline'))
+        self.assertFalse(ev.seed_allowed(ev.cand(48500, ev.PIPE_WHO), 's5e', 187550, 'pipeline'))
+        self.assertFalse(ev.seed_allowed(ev.cand(48600, ev.PIPE_WHO), 's3n', 175340, 'run', ok))
+        self.assertTrue(ev.seed_allowed(ev.IDENT_CAND, *ev.IDENT, 'identity'))
+        with self.assertRaises(ValueError):
+            ev.parse('m168_own215_of_48600')
+
+    def test_models(self):
+        self.assertEqual(ev.committed_model_sha(ev.cand(48600, ev.PIPE_WHO)), ev.own_sha(48600))
+        self.assertIsNotNone(ev.own_sha(48600))
+        if not ev.training_passed():
+            self.assertIsNone(ev.committed_model_sha(ev.cand(48600, ev.ARM)))
 
 
 if __name__ == '__main__':
