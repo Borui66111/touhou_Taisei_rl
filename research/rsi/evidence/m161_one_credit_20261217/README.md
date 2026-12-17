@@ -148,3 +148,29 @@ Lives lost per game 2 / 3 / 4 / 5 in 1 / 15 / 19 / 13 games (mean 3.9); 2 to 5 i
 
 **What this does not show.** Easy only. The agent is SHORT-143 with fixed rules around it (shield that reads exact positions, death-bomb rule, HOLD1, LIFE5), not the policy alone, and it reacts within one frame. 16 seed groups shared by three lineages. Dialogues are
 skipped. Seeds are fresh but not sealed.
+
+## Normal — SUPPORTED (separate claim): 48 of 48 games cleared on one credit (bar 5)
+
+Runs 49975821294 / 49975831426 / 49975841856 / 49975849632, 12 shards, 5,135,164 decisions, no crash, no game cut by a stop. Every lineage 16 of 16; 0 chain failures, 0 uncovered gains, no unexplained invulnerability. The lowest-seed game (48500 / 178800)
+replays digest-equal at all six stage starts and ends and passes the game's own verifier. `recompute` reproduces both difficulties; the separate raw recount agrees.
+
+| Stage | Entered → cleared | Lives lost (game's counter) | Hits | Saved by a death-bomb | Lives in reserve at the start | Bombs | Power |
+|---|---|---|---|---|---|---|---|
+| 1 | 48 → 48 | 0 | 0 | 0 | 2.00 | 3.00 | 100 |
+| 2 | 48 → 48 | 0 | 2 | 2 | 2.00 | 2.83 | 511 |
+| 3 | 48 → 48 | 20 | 89 | 50 | 3.00 | 1.79 | 485 |
+| 4 | 48 → 48 | 15 | 40 | 25 | 3.58 | 1.19 | 495 |
+| 5 | 48 → 48 | 102 | 226 | 124 | 4.27 | 1.48 | 497 |
+| 6 | 48 → 48 | 112 | 248 | 136 | 4.04 | 1.17 | 502 |
+
+Lives lost per game 3 / 4 / 5 / 6 / 7 in 3 / 10 / 14 / 17 / 4 games (mean 5.2). **The margin is smaller than on Easy:** lives in reserve at the end 0 / 1 / 2 / 3 or more in 1 / 8 / 16 / 23 games (Easy never below 2).
+
+The same checks as on Easy (`recount/distributions_normal.txt`): all 249 lives were lost with an empty Bomb stock. 19 hits cost no life; all 19 fall in Stage 3's bonus spell, which appeared in exactly the 19 games with ≥ 125 voltage (the game's threshold on Normal).
+**One clear leans on that rule:** 48500 / 178824 ended with no life in reserve and had one of these hits. Counted as a lost life, it would leave 47 of 48. One game of each other lineage (178800) was replayed as well: equal.
+
+## Result (final)
+
+**H161 SUPPORTED on Easy and, as a separate claim, on Normal: 96 of 96 whole games cleared on one credit.** M161 used ≈ 11.4M decisions of 16M, replays included.
+
+- **Where the lives go:** Stages 5 and 6 take 394 of 437 lives (Easy 180 of 188, Normal 214 of 249), lasers 291 of these 394. These two stages decide harder difficulties.
+- **Not shown:** Hard and Lunatic; other characters; the policy without the shield and the rules; sealed seeds. With 48 of 48 the true rate could still be about 94 % (one-sided 95 % bound for independent games; the games share seeds and lineages, so the real bound is wider).
