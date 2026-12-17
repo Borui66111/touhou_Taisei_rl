@@ -608,6 +608,9 @@ on:
       - "research/rsi/vid8_whole_game_video.py"
       - "research/rsi/test_vid8_whole_game_video.py"
       - "research/rsi/evidence/vid8_whole_game_video_20261218/**"
+      - "research/rsi/sealed5_dev.py"
+      - "research/rsi/test_sealed5_dev.py"
+      - "research/rsi/evidence/sealed5_dev_20261218/**"
       - "research/rsi/m164_plan_check.py"
       - "research/rsi/m164_mask_check.py"
       - "research/rsi/m164_plan_shield.py"
@@ -860,6 +863,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m166_full_lasers.py' -v
           python -m unittest discover -s research/rsi -p 'test_m167_hard_one_credit.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid8_whole_game_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_sealed5_dev.py' -v
           python -m unittest discover -s research/rsi -p 'test_m154_stock_sources.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid4_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m139_hard_exposure.py' -v
@@ -1022,6 +1026,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m166_full_lasers.py' -v
           python -m unittest discover -s research/rsi -p 'test_m167_hard_one_credit.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid8_whole_game_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_sealed5_dev.py' -v
           python -m unittest discover -s research/rsi -p 'test_m154_stock_sources.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid4_milestone_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_m139_hard_exposure.py' -v

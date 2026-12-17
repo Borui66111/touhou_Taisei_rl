@@ -80,8 +80,9 @@ def attach(eps, **sw):
 
 
 def stack_of(events):
-    """Pure (tested). The stack the brief fixes: (LASER or FULL, event id) from M166's one result event, or (None, None)."""
-    r = [e for e in events if e.get('kind') == 'result' and (e.get('metrics') or {}).get('task') == 'M166' and (e.get('metrics') or {}).get('verdict')]
+    """Pure (tested). The stack the brief fixes: (LASER or FULL, event id) from M166's result event (a single-run task: its only event with a final verdict), or (None, None)."""
+    r = [e for e in events if e.get('kind') != 'experiment_plan' and (m := e.get('metrics') or {}).get('task') == 'M166'
+         and m.get('verdict') in ('SUPPORTED', 'INDETERMINATE', 'FALSIFIED')]
     return (None, None) if not r else (LASER if r[-1]['metrics']['verdict'] == 'SUPPORTED' else FULL, r[-1]['event_id'])
 
 

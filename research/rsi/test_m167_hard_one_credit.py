@@ -17,7 +17,7 @@ PRE = {'event_id': 'T-2', 'kind': 'experiment_plan', 'intervention': 'M167 prere
 
 
 def result(verdict, task='M166'):
-    return {'event_id': 'T-1', 'kind': 'result', 'intervention': f'{task} result', 'metrics': {'task': task, 'verdict': verdict}}
+    return {'event_id': 'T-1', 'kind': 'measurement', 'intervention': f'{task} result', 'metrics': {'task': task, 'verdict': verdict}}
 
 
 def setUpModule():
@@ -78,6 +78,8 @@ class Stack(unittest.TestCase):
         self.assertEqual(m.stack_of([]), (None, None))
         self.assertEqual(m.stack_of([result('SUPPORTED', 'M162')]), (None, None))
         self.assertEqual(m.stack_of([result('SUPPORTED')]), (m.LASER, 'T-1'))
+        self.assertEqual(m.stack_of([result('INCOMPLETE')]), (None, None))
+        self.assertEqual(m.stack_of([{**result('SUPPORTED'), 'kind': 'experiment_plan'}]), (None, None))
         for v in ('INDETERMINATE', 'FALSIFIED'):
             self.assertEqual(m.stack_of([result(v)])[0], m.FULL)
 
