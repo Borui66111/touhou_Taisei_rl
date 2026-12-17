@@ -44,3 +44,24 @@ T-20261128-470 (one unchanged re-run; a second crash = not cleared; never droppe
 ## Preregistration
 
 Ledger event **M162 preregistration** (ID in `research/rsi/trajectory/events.jsonl`), pushed before any counted episode and before any map outcome was read.
+
+## Result (final) — H162 SUPPORTED: 77 v 53 of 144, D +24, R 1.1162
+
+Runs 49905856384 / 49905880551, 6 shards rc 0, 144 episodes, 3,972,337 decisions, 0 cut by a stop. `cp1.json`; `recompute` equal; a separate recount straight from the runner files agrees; every clear genuine; 144 of 144 pairs equal up to
+the first action the rule changed (0 mismatches), and REF's log names the same first action in all of them; the lowest-seed ARM clear of each row replays digest-equal (3 of 3, 88,160 decisions). Nobody was alive when cut at 40,000.
+
+| Row (48 pairs) | REF → ARM, genuine clears | Value ratio | Paired, only ARM v only REF | ARM per lineage 48500 / 48600 / 48700 (REF) | Clears by frame 30,000 |
+|---|---|---|---|---|---|
+| S6E | 29 → **42** | 1.108 | 15 v 2 | 13 / 16 / 13 (6 / 13 / 10) | 19 → 25 |
+| S6N | 20 → 24 | 1.017 | 14 v 10 | 8 / **3** / 13 (5 / **8** / 7) | 11 → **5** |
+| S6H | 4 → **11** | 1.224 | 10 v 3 | 1 / 7 / 3 (0 / 1 / 3) | 3 → 8 |
+| **All (144)** | **53 → 77: D +24** (bar +14) | **R 1.1162** (bar 1.03) | **39 v 15** | 22 / 26 / 29 (11 / 22 / 20) | 33 → 38 |
+
+Seed bootstrap of D +11 to +37 (report only).
+
+- **The life is taken:** it drops and is collected in 125 of 144 ARM episodes (S6E 48, S6H 46, S6N 31) against 2 of 144 in REF. S6N is the weak row: the fairy survives in a third of the games there.
+- **The price, at the first boss** (72 open-loop replays, 273,528 decisions, the first 4 seeds per row and lineage): lives 1.97 → 2.81, Bombs 0.94 → 0.50. Death-bombs before frame 1,500 rise 36 → 131 in 144 episodes, proactive Bombs fall
+  103 → 49. So the trade is about 0.8 of a life for about half a Bomb.
+- **The ARM is hit more, not less** (1,124 v 876 hits, 451 v 382 real life losses), partly because it lives longer. It clears by having more lives.
+- **Weak spot: lineage 48600 on S6N clears 3 of 16 against 8 of 16 without the rule.** One lineage, one row; no row claims were preregistered. S6N alone (14 v 10) shows no gain.
+- **Limits.** Designed after M159's gate was seen. A rule for Stage 6 only, found by reading the game's source. Old shield; M166 plays it with SWEPT+BODY. Three lineages share 16 seeds per row.
