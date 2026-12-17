@@ -140,11 +140,14 @@ class Queue(unittest.TestCase):
         self.assertEqual(len({y for x in s for y in x}), 96)
         self.assertTrue(all(len({p for _, p, _ in x}) == 3 for x in s))
 
-    def test_stops_stay_inside_the_hard_stop(self):
-        r = m.g61.shard_stops(m.CHECKS_LIMIT)
+    def test_stops_stay_inside_the_hard_stop_and_admit_four_games_at_once(self):
+        r = m.shard_stops(572_011)
         self.assertTrue(r['ok'])
-        self.assertLessEqual(r['total_if_all_stop'], m.TOTAL_HARD_STOP)
-        self.assertGreater(min(r['stops'].values()), 4 * 130_000)
+        self.assertEqual(set(r['stops'].values()), {4 * m.GAME_WORST})
+        self.assertEqual((r['total_if_all_stop'], m.TOTAL_HARD_STOP), (14_980_651, 15_000_000))
+        self.assertFalse(m.shard_stops(m.CHECKS_LIMIT)['ok'])
+        self.assertTrue(m.replays_fit(572_011, 10_600_000, [m.GAME_WORST] * 2))
+        self.assertFalse(m.replays_fit(572_011, 24 * 4 * m.GAME_WORST, [m.GAME_WORST] * 2))
 
     def test_seed_blocks_do_not_overlap_used(self):
         for lo, hi in m.SCAN_BLOCKS:

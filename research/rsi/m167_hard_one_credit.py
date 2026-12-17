@@ -312,6 +312,20 @@ def used_before(out_dir=None):
     return int(json.loads((pathlib.Path(out_dir or OUT_DIR) / 'checks' / 'checks.json').read_text())['total_decisions'])
 
 
+def shard_stops(used):
+    """Pure (tested). Every shard gets its own worst case: four games start side by side and each reserves one worst case, so a smaller stop (M161's equal share after
+    the replays are set aside) would refuse the fourth game at once. All shards at their stop stay inside the hard stop; replays_fit() holds the replays to what is
+    really left."""
+    stops = {i: g61.shard_worst(i) for i in range(SHARDS['cp1'])}
+    total = int(used) + sum(stops.values())
+    return {'ok': total <= TOTAL_HARD_STOP, 'stops': stops, 'used': int(used), 'total_if_all_stop': total, 'left_for_replays_then': TOTAL_HARD_STOP - total}
+
+
+def replays_fit(used, charged, replays):
+    """Pure (tested)."""
+    return int(used) + int(charged) + sum(replays) <= TOTAL_HARD_STOP
+
+
 def lives_report(games):
     """Report only, by the game's own counters (M161's table counts bonus-spell hits as lost lives). Lives lost, hits that cost nothing, where the lost games end."""
     out = {'per_stage': {}, 'games_ended_at': {}, 'lives_in_reserve_at_the_end_of_cleared_games': {}, 'alive_after_stage': {}}
@@ -333,6 +347,10 @@ def lives_report(games):
 def cmd_collect(a):
     if not stack_ok():
         sys.exit("M167: COUNTED is not the stack that M166's result event fixes")
+    root = pathlib.Path(a.results_dir) / JOBS['cp1']
+    charged = sum(sum(json.loads(f.read_text())['charged'].values()) for f in root.glob('*/cp1/budget_*.json'))
+    if not replays_fit(used_before(a.out_dir), charged, [GAME_WORST] * len(DIFFS)):
+        sys.exit('M167: the replays could pass the hard stop')
     rc = g61.cmd_collect(a)
     f = pathlib.Path(a.out_dir) / 'cp1.json'
     r = json.loads(f.read_text())
@@ -383,7 +401,7 @@ def main(argv=None):
         print(json.dumps(r, default=str, indent=1))
         return 0 if r['free'] else 1
     if a.mode == 'shard-stops':
-        r = g61.shard_stops(used_before(a.out_dir))
+        r = shard_stops(used_before(a.out_dir))
         print(json.dumps(r, indent=1))
         return 0 if r['ok'] else 1
     return {'game': cmd_game, 'episodes': cmd_episodes, 'replay': g61.cmd_replay, 'local': cmd_local, 'step0': cmd_step0, 'm167-step0': cmd_step0_runner, 'm167-cp1': cmd_cp1,
