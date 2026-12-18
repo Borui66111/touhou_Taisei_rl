@@ -67,3 +67,9 @@ Before a hit the loss helps less than elsewhere (0.70 × and 0.56 × the start's
 **Limits.** One lineage. The fits hold no PPO term, so they do not show what training with rollouts would do. OWN-215 had been trained on most of the held-out phases. Part (a) of step 0 (weight 0 = M165's committed phase) and the evaluation
 step 0 were **not run**, because the gate stopped the task first; the training and evaluation drivers are therefore untested on the simulator and refuse to start without a gate PASS. No pipeline seed (187550–187559) and no CP2 seed
 (182416–182495) was played. A loading error in the gate's fit code was found by a smoke run and fixed before the fits (a23e1cdb); no held-out row had been read.
+
+## Dataset card (QA-21, written afterwards; no number changed)
+
+`gate/DATASET_CARD.json`: the refit dataset of lineage 48600 (OWN-215's rollouts, phases 204–215, replayed; fit 204–209, held out 210–215): source chain, replay digests per phase, the safe set S and its 30-frame horizon, the counting-row
+rule, rows / alive / overridden / counting rows per split, game seeds per phase, the fits and the M169 models exported from them. Fit: 150,528 rows, 148,686 alive, 8,248 overridden, 101,276 counting; held out: 150,528 / 148,104 /
+9,127 / 103,126. Written by `research/rsi/qa21_refit_cards.py` from committed files only (`--check` recomputes and compares).

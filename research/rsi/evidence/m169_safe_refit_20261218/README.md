@@ -117,3 +117,14 @@ loss), so a refit can be worse than OWN-215 itself; its games are shown next to 
 - **Weight 1 with the layer trained:** equal through the first rollout, first difference at decision 714, i.e. after the first update. S agrees with the shield's own decision on every row and the buffer's S with the shield's own decoder. The
   layer moved (norm 0.28, mean of its diagonal −0.05: an imminent hit lowers that move's logit).
 - The files keep M168's plumbing names (`m168_w0_…`, `m168_w1_…`).
+
+## Dataset cards (QA-21, written afterwards; no number changed)
+
+`offline/48500/DATASET_CARD.json` and `offline/48700/DATASET_CARD.json` (48600's card is M168's `gate/DATASET_CARD.json`, whose two fits are reused here): source chain, replay digests per phase, the safe set S and its 30-frame horizon,
+the counting-row rule, rows / alive / overridden / counting rows per split, game seeds per phase, fits and exported models. Written by `research/rsi/qa21_refit_cards.py` from committed files only (`--check` recomputes and compares).
+
+| Rows (fit 204–209 / held out 210–215) | All | Alive | Overridden | Counting |
+|---|---|---|---|---|
+| 48500 | 150,528 / 150,528 | 148,476 / 148,229 | 8,358 / 8,812 | 99,719 / 103,154 |
+| 48600 (M168) | 150,528 / 150,528 | 148,686 / 148,104 | 8,248 / 9,127 | 101,276 / 103,126 |
+| 48700 | 150,528 / 150,528 | 148,527 / 148,232 | 8,344 / 8,743 | 100,212 / 102,431 |

@@ -1,0 +1,448 @@
+{
+ "created_by": "lane B worker",
+ "exported_models": {
+  "48500_ce": {
+   "file": "models/m169_ce_of_48500.pt",
+   "fit_sha256": "c3538f609569c1a2879fdb5c2d7d34cf23e72fae332d1b10c61847a391554924",
+   "sha256": "a82e0cc09da119e5745b43cff887810e2d4acd71e1da145325b9e4d52db9b86e"
+  },
+  "48500_safe_skip": {
+   "file": "models/m169_safe_skip_of_48500.pt",
+   "fit_sha256": "7d09759263c95f081e8c1e6f0f4d0e7d1142416df09f5599d55a5eba5cbd19f6",
+   "sha256": "79dd84f4f0a121e06607a4ce85c3748f4e8659719e85c79abfafa16bd48456d6"
+  }
+ },
+ "features": "x = the recipe's 570 inputs as stored and replayed (x[552:570] = first-hit frames of the swept projectile test, tti_fork_swept 1cef4bff, + v1 lasers); M = the 18-move wall mask; alive from the committed steps",
+ "fit": {
+  "adam": "OWN-215's restored",
+  "fits": {
+   "ce": {
+    "arm": "ce",
+    "fit_counting": 99719,
+    "fit_rows": 150528,
+    "sha256": "c3538f609569c1a2879fdb5c2d7d34cf23e72fae332d1b10c61847a391554924",
+    "start_sha256": "0329c883d4fd3032f9400b6eff738de79b8feb7da5518e35fa5509e670fff67d",
+    "steps": 18816
+   },
+   "safe_skip": {
+    "arm": "safe_skip",
+    "fit_counting": 99719,
+    "fit_rows": 150528,
+    "sha256": "7d09759263c95f081e8c1e6f0f4d0e7d1142416df09f5599d55a5eba5cbd19f6",
+    "start_sha256": "0329c883d4fd3032f9400b6eff738de79b8feb7da5518e35fa5509e670fff67d",
+    "steps": 18816
+   }
+  },
+  "grad_clip": 0.5,
+  "lr": 0.0001,
+  "updates": 18816
+ },
+ "generator": "research/rsi/qa21_refit_cards.py",
+ "held_out_unsafe_share": {
+  "ce": 0.047036469744265855,
+  "safe_skip": 0.021220699148845414,
+  "start": 0.047433933730151034
+ },
+ "labels": {
+  "counting_row_rule": "a row counts iff the player is alive, S is not empty, and at least one move the wall mask allows is not in S (otherwise L_safe is constant or undefined). Unsafe share = counting rows whose greedy masked move is not in S.",
+  "horizon_frames": 30,
+  "movement_Y": "the recipe's stored movement label (v3.1 on Stage 3, v3-m3 on Stages 2/4/5/6), replaced by the shield's move wherever the shield would have overridden the played move (M165)",
+  "safe_set_S": "S = the moves the wall mask allows AND whose stored time-to-impact input is free for the shield's horizon: with v = x[552:570] (stored as 1 - t/60, 0 = no hit within 60 frames), a move a is free iff v[a] <= 1e-6 or rint(60 * (1 - v[a])) > 30 (m168_safe_set.safe_set; checked row by row against the shield's own pinned decoder tti_shield.predicted_first_hit and against the committed shield rows of every phase, rows_agree)"
+ },
+ "licence": "project-internal research data",
+ "lineage": 48500,
+ "losses": {
+  "ce": "the recipe's movement label loss alone (draws default_rng([lineage, 168, 0]))",
+  "safe": "ce + 1.0 x mean over 64 counting rows of -log sum_{a in S} pi(a), pi under the wall mask (draws default_rng([lineage, 168, 1]))",
+  "safe_skip": "safe + a zero-initialised 18x18 linear layer (no bias) from x[552:570] to the movement logits"
+ },
+ "name": "M169 refit dataset of lineage 48500: replayed OWN-215 rollouts, phases 204..215, with the safe-set labels S (fit 204..209, held out 210..215)",
+ "per_phase": {
+  "204": {
+   "alive_rows": 24609,
+   "difficulty": 3,
+   "game_seeds": [
+    176180,
+    176181,
+    176182
+   ],
+   "independent_recompute_mismatches": 0,
+   "overridden_rows": 1382,
+   "replay_digest_mismatches": 0,
+   "replay_inputs_equal": true,
+   "replay_tti_equal": true,
+   "replayed_features_sha256": "aa4c387ea5ad070abba09644b3b9c39f27e3105e95f98813a0d51fd5d7176de7",
+   "replayed_masks_sha256": "ecd7f45606d9c42fddf04023ff0a7f1d276f3657cb630fe16347edc618ec159e",
+   "rows": 25088,
+   "split": "fit",
+   "stage": 3,
+   "steps_file_sha256": "236983e799a8f663853da4a97c2d247135534324c67b5b5d0b37c6802d0f0395",
+   "torch_seed": 4850204
+  },
+  "205": {
+   "alive_rows": 24796,
+   "difficulty": 1,
+   "game_seeds": [
+    176183,
+    176184,
+    176185
+   ],
+   "independent_recompute_mismatches": 0,
+   "overridden_rows": 1127,
+   "replay_digest_mismatches": 0,
+   "replay_inputs_equal": true,
+   "replay_tti_equal": true,
+   "replayed_features_sha256": "310d767a945d1592d896f48409e5d2c626f395e539875c286fdfe34ef4879433",
+   "replayed_masks_sha256": "596a27c63b696d2d8244c847f43b0d78894bc8dc07ba7b697bbc18df33acd054",
+   "rows": 25088,
+   "split": "fit",
+   "stage": 5,
+   "steps_file_sha256": "ea5feb6eba855c0ac54210df430aeeadf4e8dfd8b36eced9cee67d7469eb98a1",
+   "torch_seed": 4850205
+  },
+  "206": {
+   "alive_rows": 24738,
+   "difficulty": 3,
+   "game_seeds": [
+    176186,
+    176187,
+    176188
+   ],
+   "independent_recompute_mismatches": 0,
+   "overridden_rows": 1785,
+   "replay_digest_mismatches": 0,
+   "replay_inputs_equal": true,
+   "replay_tti_equal": true,
+   "replayed_features_sha256": "d1043db391be3bf23b250bb363d2c7fc47d6814215c7eb89488304f60e245d77",
+   "replayed_masks_sha256": "4ff55abec0e39de27b71817305975524fc12b7c3d032bb8a6337bded2864e614",
+   "rows": 25088,
+   "split": "fit",
+   "stage": 4,
+   "steps_file_sha256": "6291edc710ae809569dca06acf26b1e70bbb21d664957038429feb67eb882be2",
+   "torch_seed": 4850206
+  },
+  "207": {
+   "alive_rows": 24597,
+   "difficulty": 4,
+   "game_seeds": [
+    176189,
+    176190,
+    176191
+   ],
+   "independent_recompute_mismatches": 0,
+   "overridden_rows": 1631,
+   "replay_digest_mismatches": 0,
+   "replay_inputs_equal": true,
+   "replay_tti_equal": true,
+   "replayed_features_sha256": "20ace8d31510e89fc0c89fe6c6d9a388c9eb7eacd997a0c040c37ef27e0730a9",
+   "replayed_masks_sha256": "812c535384bd3885b8ee8508516ca6d830c54efac4ca13701df61b8ee496c88a",
+   "rows": 25088,
+   "split": "fit",
+   "stage": 3,
+   "steps_file_sha256": "1c87d3793b3389c76fdf7f76e3ea76af61dae10619f01e0c69a007dfba01023c",
+   "torch_seed": 4850207
+  },
+  "208": {
+   "alive_rows": 24867,
+   "difficulty": 1,
+   "game_seeds": [
+    176192,
+    176193,
+    176194
+   ],
+   "independent_recompute_mismatches": 0,
+   "overridden_rows": 738,
+   "replay_digest_mismatches": 0,
+   "replay_inputs_equal": true,
+   "replay_tti_equal": true,
+   "replayed_features_sha256": "b33868b7d1758eceda58ba4e90b59a6d4330694bc667811e3b0f9939c257e261",
+   "replayed_masks_sha256": "093bb04ba2762a24938bb161faeda735f6e6a466a765b75f316d7f4049f430f2",
+   "rows": 25088,
+   "split": "fit",
+   "stage": 6,
+   "steps_file_sha256": "778d4a228670e012e440b31a585e298b1fb8c5891eeaeef3685ecb5c932a47b6",
+   "torch_seed": 4850208
+  },
+  "209": {
+   "alive_rows": 24869,
+   "difficulty": 3,
+   "game_seeds": [
+    176195,
+    176196,
+    176197
+   ],
+   "independent_recompute_mismatches": 0,
+   "overridden_rows": 1695,
+   "replay_digest_mismatches": 0,
+   "replay_inputs_equal": true,
+   "replay_tti_equal": true,
+   "replayed_features_sha256": "305e0a97611e819dbf539f70de0b1930e797d6770f8b65c8653f8c05caffc8dc",
+   "replayed_masks_sha256": "2f07040ab6eca4e4408010870839716b1e2452be3323ecdb53905d5b8d449860",
+   "rows": 25088,
+   "split": "fit",
+   "stage": 2,
+   "steps_file_sha256": "ddbf555ea868881ba1b68398b7d0f360b7a442b1db196b9449b992fb1df4c288",
+   "torch_seed": 4850209
+  },
+  "210": {
+   "alive_rows": 24726,
+   "difficulty": 3,
+   "game_seeds": [
+    176198,
+    176199,
+    176200
+   ],
+   "independent_recompute_mismatches": 0,
+   "overridden_rows": 1234,
+   "replay_digest_mismatches": 0,
+   "replay_inputs_equal": true,
+   "replay_tti_equal": true,
+   "replayed_features_sha256": "ad00bbdb288ed5f6e4671ea56801128bb6027cb211157bdb920223ae5e046e35",
+   "replayed_masks_sha256": "c3756805e2da43331afccb2d999167c295b7574889c5c4d9017236713c32d2ec",
+   "rows": 25088,
+   "split": "held_out",
+   "stage": 3,
+   "steps_file_sha256": "940133183c4e3c2e4dcd2793fc1465a9029dee284fd67d8ecaf649295559ec5d",
+   "torch_seed": 4850210
+  },
+  "211": {
+   "alive_rows": 24726,
+   "difficulty": 2,
+   "game_seeds": [
+    176201,
+    176202,
+    176203
+   ],
+   "independent_recompute_mismatches": 0,
+   "overridden_rows": 1489,
+   "replay_digest_mismatches": 0,
+   "replay_inputs_equal": true,
+   "replay_tti_equal": true,
+   "replayed_features_sha256": "5c43223c85a708e6e20f8c723c608db8fc6fb74719993d0b9a423f04cbe6bd9a",
+   "replayed_masks_sha256": "8fdec7055f4b0ef180a32b065a87cc76fb506928d9ea5b39d8758d616038693c",
+   "rows": 25088,
+   "split": "held_out",
+   "stage": 5,
+   "steps_file_sha256": "85544234df52d899e30285ec996cf06596bf509f8e65fffa2ebf1faee26c8478",
+   "torch_seed": 4850211
+  },
+  "212": {
+   "alive_rows": 24592,
+   "difficulty": 4,
+   "game_seeds": [
+    176204,
+    176205,
+    176206
+   ],
+   "independent_recompute_mismatches": 0,
+   "overridden_rows": 1880,
+   "replay_digest_mismatches": 0,
+   "replay_inputs_equal": true,
+   "replay_tti_equal": true,
+   "replayed_features_sha256": "f877919704bcb46a2f86b9fdfbe198285c47b18a83154ea2841d4e36c73e7ec6",
+   "replayed_masks_sha256": "7f25b2cebf95f58096ba039f68a0682bc3118e700363c2febc5d265cae10ae90",
+   "rows": 25088,
+   "split": "held_out",
+   "stage": 4,
+   "steps_file_sha256": "be37e5b082d4cf8ea314b664ac4ca9e63252eb45be0528baa6544dab600e3cdf",
+   "torch_seed": 4850212
+  },
+  "213": {
+   "alive_rows": 24665,
+   "difficulty": 4,
+   "game_seeds": [
+    176207,
+    176208,
+    176209
+   ],
+   "independent_recompute_mismatches": 0,
+   "overridden_rows": 1615,
+   "replay_digest_mismatches": 0,
+   "replay_inputs_equal": true,
+   "replay_tti_equal": true,
+   "replayed_features_sha256": "64a53d14ad89e73d13872360b393f9a4633eb775d80174b96033f56fc0a1b9ca",
+   "replayed_masks_sha256": "1a3984536c6ad3c647d0d9e6a87bc81b06449f10825495a30bcc686fb54fc3c8",
+   "rows": 25088,
+   "split": "held_out",
+   "stage": 2,
+   "steps_file_sha256": "4891fdaaf5c88562ff6003faef81527a6a605a1be7a4f570de5b5bce6c2e3bb5",
+   "torch_seed": 4850213
+  },
+  "214": {
+   "alive_rows": 24795,
+   "difficulty": 1,
+   "game_seeds": [
+    176210,
+    176211,
+    176212
+   ],
+   "independent_recompute_mismatches": 0,
+   "overridden_rows": 850,
+   "replay_digest_mismatches": 0,
+   "replay_inputs_equal": true,
+   "replay_tti_equal": true,
+   "replayed_features_sha256": "e92b1a6cde742f59a6b14823a0e18293043ed68a4b2a9175ff2393d030b09cb5",
+   "replayed_masks_sha256": "20e28f8259fa75587c5ce4e73e0a53a4d1b448fe3b66b982949e674f3fcb92dc",
+   "rows": 25088,
+   "split": "held_out",
+   "stage": 6,
+   "steps_file_sha256": "cc53979edbe0d855d8f6a2783b98b4987236f8442bf4d395451655f341605ed6",
+   "torch_seed": 4850214
+  },
+  "215": {
+   "alive_rows": 24725,
+   "difficulty": 3,
+   "game_seeds": [
+    176213,
+    176214,
+    176215
+   ],
+   "independent_recompute_mismatches": 0,
+   "overridden_rows": 1744,
+   "replay_digest_mismatches": 0,
+   "replay_inputs_equal": true,
+   "replay_tti_equal": true,
+   "replayed_features_sha256": "57b33b3312fe77c5e77f9bf19387fd662790eba939f8e21a29f6e0c9a64129e3",
+   "replayed_masks_sha256": "6b910aedffe1a54eef12040637d6562fbf2f91dfcaa077d456c567fad091ac0b",
+   "rows": 25088,
+   "split": "held_out",
+   "stage": 4,
+   "steps_file_sha256": "56f8335098e7632dd87735d107bdd126f5aced732a62294be320a961c02ff5ac",
+   "torch_seed": 4850215
+  }
+ },
+ "qa_finding": "QA-21 (audit run 34): card written afterwards from committed files; no number changed",
+ "replay": {
+  "all_ok": true,
+  "decisions": 301056,
+  "how": "M165's pinned audit child (`m165_own_moves.py restore --audit`), one process per phase; native digest checked on every decision; stored inputs = replayed inputs; x[552:570] recomputed independently (swept test) on every row",
+  "library_sha256": "98919e380030d783381d169c3a2fb1cc5130662c23a41577dfbcc8c1a1fb3345",
+  "record": "research/rsi/evidence/m169_safe_refit_20261218/offline/48500/gate/replay.json"
+ },
+ "seeds": {
+  "game_seeds_by_phase": {
+   "204": [
+    176180,
+    176181,
+    176182
+   ],
+   "205": [
+    176183,
+    176184,
+    176185
+   ],
+   "206": [
+    176186,
+    176187,
+    176188
+   ],
+   "207": [
+    176189,
+    176190,
+    176191
+   ],
+   "208": [
+    176192,
+    176193,
+    176194
+   ],
+   "209": [
+    176195,
+    176196,
+    176197
+   ],
+   "210": [
+    176198,
+    176199,
+    176200
+   ],
+   "211": [
+    176201,
+    176202,
+    176203
+   ],
+   "212": [
+    176204,
+    176205,
+    176206
+   ],
+   "213": [
+    176207,
+    176208,
+    176209
+   ],
+   "214": [
+    176210,
+    176211,
+    176212
+   ],
+   "215": [
+    176213,
+    176214,
+    176215
+   ]
+  },
+  "note": "training seeds of OWN-215's own rollouts; no dev seed (42152-42167), no sealed seed (43000-43099), no evaluation seed",
+  "rollout_block_of_lineage": [
+   176000,
+   176799
+  ]
+ },
+ "source_chain": {
+  "chain_dir": "research/rsi/fanout/results/m165-train-20261217/train-own-48500/m165_own_of_48500",
+  "m165_dataset_card": "research/rsi/evidence/m165_own_moves_20261217/train/DATASET_CARD.json",
+  "note": "these are the last 12 phases of OWN-215's own training; the refits are supervised continuations of the same policy on its own rollouts",
+  "phases": [
+   204,
+   205,
+   206,
+   207,
+   208,
+   209,
+   210,
+   211,
+   212,
+   213,
+   214,
+   215
+  ],
+  "policy": "OWN-215 of 48500 (M165 ARM: M163's recipe from DBT-179, the policy's own sampled move executed, the shield only labels)",
+  "start_model": "cp1_model_phase215.pt (+ its Adam state)",
+  "start_model_sha256": "0329c883d4fd3032f9400b6eff738de79b8feb7da5518e35fa5509e670fff67d"
+ },
+ "splits": {
+  "fit": {
+   "alive_rows": 148476,
+   "counting_rows": 99719,
+   "overridden_rows": 8358,
+   "phases": [
+    204,
+    205,
+    206,
+    207,
+    208,
+    209
+   ],
+   "rows": 150528
+  },
+  "held_out": {
+   "alive_rows": 148229,
+   "counting_rows": 103154,
+   "overridden_rows": 8812,
+   "phases": [
+    210,
+    211,
+    212,
+    213,
+    214,
+    215
+   ],
+   "rows": 150528
+  }
+ },
+ "task": "M169",
+ "used_by": [
+  "M169 offline gate (PASS, pooled with the other unseen lineage)",
+  "M169 CP1 (both arms), M171 arms and M172's start through models/m169_*_of_48500.pt"
+ ]
+}
