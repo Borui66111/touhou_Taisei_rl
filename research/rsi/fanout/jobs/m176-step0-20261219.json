@@ -1,0 +1,19 @@
+{
+ "job_id": "m176-step0-20261219",
+ "entry": "research/rsi/m176_safe_whole_game.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M176 step 0 (b) (lane A, brief 20261219): one SAFE-215 Hard pipeline game under FULL + LASER (48600, 175460-175465) + its open-loop replay. Plumbing, not counted; no preregistration needed.",
+ "matrix": [
+  {
+   "name": "step0-safe",
+   "args": [
+    "m176-step0",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "300180"
+   ]
+  }
+ ]
+}
