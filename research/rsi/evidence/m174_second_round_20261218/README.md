@@ -95,3 +95,19 @@ counts only with rc 0, 0 digest mismatches, 25,088 states, replay inputs sha = c
 Fan-out job `m174-killers-20261219` (9 jobs: 3 lineages × 3 blocks of 12 phases, ≈ 2.71M decisions), then `m174_killers.py report` →
 `killers/killers.json`. Local smoke (48600 / 240, Intel): 13 hits = 13 committed life losses at the same steps, 0 digest mismatches.
 No M174 rule reads this.
+
+### Result (runs 50338987884 / 50339076804 / 50339161983, 9 jobs rc 0, 2,709,504 decisions; 108 of 108 phases ok)
+
+Every phase: 0 digest mismatches, 25,088 states, replay inputs = committed, recorded hits = committed life losses (1,003 hits in all).
+The runners were AMD; the replay is digest-checked, so the vendor does not matter here. Pooled over the three lineages, per 1,000 alive decisions:
+
+| Phases | Alive | Hits | Laser | Body | Projectile end | Projectile swept only | **Laser + body** | Laser / 1,000 | Body / 1,000 | **Laser + body / 1,000** | All / 1,000 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 216–227 | 894,375 | 355 | 41 | 30 | 261 | 23 | 71 | 0.0458 | 0.0335 | 0.0794 | 0.397 |
+| 228–239 | 895,735 | 306 | 37 | 23 | 224 | 22 | 60 | 0.0413 | 0.0257 | 0.0670 | 0.342 |
+| **240–251** | 895,344 | 342 | 43 | 29 | 252 | 18 | **72** | 0.0480 | 0.0324 | **0.0804** | 0.382 |
+
+By lineage (laser, body; laser + body per 1,000): 240–251: 48500 15, 13 (0.094); 48600 15, 9 (0.080); 48700 13, 7 (0.067).
+No hit is `unknown`. Laser + body is a fifth of the hits (20–21 %) in every block; end-point projectile hits are three quarters.
+**For lane B's M175 CP1:** the control is 72 laser + body hits in 895,344 alive decisions over 240–251 = 0.080416 per 1,000; 0.85 × that = 0.068354.
+`killers/killers.json` holds every block, every lineage and the per-phase records' locations (`fanout/results/m174-killers-20261219/*/killers/`).
