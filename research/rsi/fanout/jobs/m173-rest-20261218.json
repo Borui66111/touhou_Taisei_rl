@@ -1,0 +1,39 @@
+{
+ "job_id": "m173-rest-20261218",
+ "entry": "research/rsi/m173_stack_base.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M173 (lane B; prereg T-20261128-578): preregistered rest phase, 16 games refused by main shard stops (all S5H guard row), 3 shards; stops = rest_stops(used 12,407,242), each = its shard's own worst case; total if all stop 13,047,542 <= hard 14M.",
+ "matrix": [
+  {
+   "name": "rest-s0",
+   "args": [
+    "m173-rest",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "180090"
+   ]
+  },
+  {
+   "name": "rest-s1",
+   "args": [
+    "m173-rest",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "150075"
+   ]
+  },
+  {
+   "name": "rest-s2",
+   "args": [
+    "m173-rest",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "150075"
+   ]
+  }
+ ]
+}
