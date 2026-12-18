@@ -1,0 +1,33 @@
+{
+ "args": [
+  "vid9-render",
+  "--shard",
+  "4",
+  "--hard-stop",
+  "1"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6975P-C"
+ },
+ "job_id": "vid9-render-20261218",
+ "name": "render-s5",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "50206475712",
+  "GITHUB_SHA": "ebdc52768c10bbec83d292e55d6b67387883e464",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "0ee30b4c55f253484d81a7c2a4fb7791c81337e2013cfcc963675fbfac673130",
+ "wall_s": 1147.0
+}
