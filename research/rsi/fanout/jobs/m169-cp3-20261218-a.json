@@ -1,0 +1,39 @@
+{
+ "job_id": "m169-cp3-20261218",
+ "entry": "research/rsi/m169_safe_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M169 (lane B; prereg T-20261128-562; Amendment B T-20261128-576, hard stop 20.6M, per-shard stops 680,000 by hand): CP3 = final, SAFE-215 v OWN-215 alone, fresh seeds 182416-182495, 240 pairs (480 games), 12 shards.",
+ "matrix": [
+  {
+   "name": "cp3-s0",
+   "args": [
+    "m169-cp3",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "680000"
+   ]
+  },
+  {
+   "name": "cp3-s1",
+   "args": [
+    "m169-cp3",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "680000"
+   ]
+  },
+  {
+   "name": "cp3-s2",
+   "args": [
+    "m169-cp3",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "680000"
+   ]
+  }
+ ]
+}
