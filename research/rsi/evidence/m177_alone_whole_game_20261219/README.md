@@ -21,3 +21,30 @@ step). Seeds 173000–173095 (16 games × three lineages), pipelines 175470–17
 - One pipeline game was seen (it reached Stage 6 alone); it is not counted.
 - 12 shards at their stops (7.2M) do not fit under the 6M hard stop: shards 0–8 start first, shards 9–11 only when `launch_gate()` holds.
 - The stage's own genuine-clear check is M169's (`m110.genuine_learned` through M153's `assemble`); the whole-game tests (chain, account, balance) are M161's.
+
+## Result — NOT_SHOWN (final; `result.json`, recompute equal, separate raw recount `recount/raw_recount.py` equal)
+
+**0 of 48 whole Easy games cleared on one credit by SAFE-215 alone (bar 5).** All 48 games are genuine up to where they ended (chain, QA-19 account and
+stage-change balance clean in every game; every cleared stage passes its own check); none was cut by a cap or a stop; 0 crashes. No clear → no replay.
+
+| Stage | Entered | Cleared | Lives lost | Lives gained by score | Bombs | Hits by killer (laser / body / end-point / swept-only) |
+|---|---|---|---|---|---|---|
+| 1 | 48 | 48 | 0 | 0 | 7 | 0 / 0 / 1 / 0 |
+| 2 | 48 | 48 | 3 | 0 | 52 | 0 / 4 / 4 / 0 |
+| 3 | 48 | 48 | 46 | 0 | 159 | 15 / 0 / 53 / 6 |
+| 4 | 48 | 48 | 35 | 13 | 84 | 3 / 1 / 46 / 2 |
+| 5 | 48 | 44 | 116 | 44 | 307 | 102 / 7 / 79 / 4 |
+| 6 | 44 | 0 | 112 | 5 | 208 | 55 / 11 / 63 / 12 |
+
+- **Stage reached:** 44 games enter Stage 6 and all 44 end there (game over); 4 end on Stage 5. By lineage 0 / 0 / 0.
+- **Game overs by killer:** Stage 6 end-point projectile 23, laser 16, body 3, swept-only 2; Stage 5 laser 2, end-point 2.
+- **Stage 6 (report only):** the games enter it with 1.16 lives in reserve on average (0–3), 0.95 Bombs, ≈ 499 power; they survive a median 19,164 frames
+  (3,920–28,019) of the 40,000 cap; by lineage 18,871 / 20,096 / 18,872 frames on average.
+- Lives lost by stage are the game's own death counter; hits that cost no life (bonus-spell rule, Stage 3) are counted under hits only.
+- **Decisions:** 4,523,679 in all (step 0 233,885 + games 4,289,794; 89,371 per game); hard stop 6M held, soft 5.5M held. Shards 0–8 (runs 50372415170,
+  50372456955, 50372499926), shards 9–11 after the launch gate (run 50379841618; 5,374,861 ≤ 6M at launch).
+
+## Reading
+- The policy alone loses most of its lives on Stages 5 and 6, and Stage 5 alone costs 116 lives against 44 gained by score. Lasers are the largest killer on
+  Stage 5 (102 of 192 hits) and a large one on Stage 6 (55 of 141). Single-stage numbers (M169: S5E 38 of 48 alone) do not carry into a whole game, where
+  Stage 6 is entered with about one life in reserve.
