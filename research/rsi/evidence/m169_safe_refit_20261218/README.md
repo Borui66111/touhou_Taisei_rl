@@ -184,6 +184,32 @@ and a Monte Carlo of that queue with the CP2 game lengths (`cp3_budget/sim_cp3.p
 cut one; at 680,000 or more none. `m169_safe_eval.py` has no `rest` mode and stays frozen. The prereg says: if the total would pass 20M, stop before CP3. A complete CP3 needs stops of ≈ 680,000 per shard (all-stop total ≈ 20.57M,
 expected actual ≈ 19.78M), i.e. an amendment of the hard stop. Nothing of CP3 was played; seeds 182416–182495 are unplayed.
 
+## CP3 (final) — opened by the supervisor with Amendment B; H169 SUPPORTED on fresh seeds: SAFE-215 alone clears 217 of 240 against OWN-215's 150
+
+**Amendment B** (T-20261128-576, supervisor Cycle 126, brief 20261218-d lane B 1): M169's hard stop raised from 20M to 20.6M for budget reasons only; per-shard stops 680,000 written into the specs by hand (the frozen driver's
+`shard-stops` uses 20M); seeds, rows, arms, criteria and replays unchanged. Pushed before the CP3 specs; nothing of CP3 had been played.
+
+480 games (both arms, fresh seeds 182416–182495; runs 50211476643 / 50211528374 / 50211579112 / 50211630660; 12 of 12 shards clean, **0 cut, 0 errors**; 7 Intel, 5 AMD runners; longest shard 50 min), 7,356,535 decisions.
+Every clear genuine. `cp3.json` (recompute equal); the separate recount straight from the runner files agrees (`recount/cp3.txt`). The lowest-seed SAFE-215 clear of each row replays digest-equal (5 of 5, 81,737 decisions; `replays.json`).
+
+| Row (48 pairs) | OWN-215 | **SAFE-215** | D | Mean-value ratio | Paired (SAFE only v OWN only) | Hits per 1,000 alive, OWN → SAFE |
+|---|---|---|---|---|---|---|
+| S3N | 43 | **48** | +5 | 1.038 | 5 v 0 | 0.185 → 0.108 |
+| S3H | 21 | **45** | +24 | 1.227 | 26 v 2 | 0.310 → 0.190 |
+| S4N | 43 | **48** | +5 | 1.029 | 5 v 0 | 0.259 → 0.096 |
+| S4H | 23 | **38** | +15 | 1.141 | 18 v 3 | 0.358 → 0.235 |
+| S5E | 20 | **38** | +18 | 1.277 | 20 v 2 | 0.377 → 0.236 |
+| **All 240** | 150 | **217** | **D = +67** (bar +16) | **R = 1.1423** (bar 1.04) | 74 v 7 | 0.297 → 0.173 (ratio 0.582; seeds resampled 0.542–0.623) |
+
+- **Verdict (preregistered rule): SUPPORTED** — D ≥ +16, R ≥ 1.04, every clear genuine, the lowest-seed SAFE-215 clear of each row replays digest-equal.
+- **Seeds resampled within each row (report only, written after the verdict; `recount/cp3_resampled.py` → `recount/cp3_resampled.txt`, 10,000 draws):** D +53 to +81, R 1.106 to 1.183.
+- **By lineage (48500 / 48600 / 48700):** SAFE-215 70 / 74 / 73 of 80 against OWN-215 52 / 41 / 57; D +18 / +33 / +16, R 1.125 / 1.221 / 1.091. Every lineage and every row goes the same way.
+- Mechanism (as at CP2): unsafe share in play 3.7 → 1.8 %; hits after a visible alarm 79 → 62 %; end-point hits 744 → 396, swept-only 50 → 24; lasers 206 → 177, bodies 58 → 45. Death-bomb recall 0.937 → 0.949. Lives lost 521 → 379.
+- **Budget:** M169 used 12,302,357 + 7,356,535 + 81,737 = **19,740,629** decisions (budget 19.5M passed by 1.2 %; the amended hard stop 20.6M held).
+
+**Limits.** Policy alone (no shield, no rule); nothing here speaks about the full stack (that is M173). Three lineages share the seeds. S3N and S4N are saturated for SAFE-215 (48 of 48), so most of the gain sits on S3H, S4H and S5E.
+Lasers and bodies are barely touched by the safe-set loss.
+
 ## Dataset cards (QA-21, written afterwards; no number changed)
 
 `offline/48500/DATASET_CARD.json` and `offline/48700/DATASET_CARD.json` (48600's card is M168's `gate/DATASET_CARD.json`, whose two fits are reused here): source chain, replay digests per phase, the safe set S and its 30-frame horizon,
