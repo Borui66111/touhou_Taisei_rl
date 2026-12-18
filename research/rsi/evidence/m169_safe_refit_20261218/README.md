@@ -118,6 +118,31 @@ loss), so a refit can be worse than OWN-215 itself; its games are shown next to 
   layer moved (norm 0.28, mean of its diagonal −0.05: an imminent hit lowers that move's logit).
 - The files keep M168's plumbing names (`m168_w0_…`, `m168_w1_…`).
 
+## Training of SAFE-215 — integrity PASS on 108 of 108 phases (`train/train.json`, `train/DATASET_CARD.json`)
+
+Run 50161623207 (job `m169-train-20261218`, 3 jobs, AMD runners, 146–152 min each), 3,311,616 decisions. Report by `m169_safe_train.py train-report`; audit by `m169_safe_train.py audit` in a local 2-core Intel session (pinned math env,
+library 91aea827…, torch 2.9.1): one phase per lineage replayed digest-equal with the inputs recomputed independently (48500 phase 183, 48600 phase 187, 48700 phase 188; 75,264 decisions).
+
+- Every M165 condition holds on all 108 phases (manifest, window, parent, rows, schedule, caps, lengths, labels, seeds, death-bombs, swept inputs, own moves executed). 748 of 748 requested death-bombs accepted; logged
+  log-probabilities within 5.3e-6. `m111_label_check_ok` is false here exactly as in M165's own report (an inherited check that M165's amended label check replaces).
+- The new parts: S agrees with the shield's own decision on every row, the buffer's S with the shield's decoder on every row, 64 counting rows per minibatch, the layer's record of every phase ok. Layer norm at the end 4.79 / 4.69 / 4.86.
+- First rollout equal to OWN-215's (M165) in every lineage; first difference at decision 589 / 537 / 531, i.e. after the first update. For 48700 the two chains ran on different CPU vendors (AMD v Intel), so that comparison is
+  reported, not judged (as M165's own prefix test).
+
+| Rollouts, sampled moves, Bombs on | 180–191 | 192–203 | 204–215 |
+|---|---|---|---|
+| Hits per 1,000 alive, SAFE-215 v OWN-215 | 0.462 v 0.595 | 0.430 v 0.574 | 0.382 v 0.589 |
+| Shield overrides per 1,000 alive, SAFE-215 v OWN-215 | 45.1 v 58.9 | 38.4 v 59.6 | 37.9 v 57.9 |
+| Unsafe share in the buffer's counting rows, drawn / greedy move | 5.8 / 2.9 % | 4.9 / 2.2 % | 4.7 / 2.1 % |
+| Entropy, SAFE-215 v OWN-215 | 0.890 v 0.921 | 0.878 v 0.912 | 0.882 v 0.888 |
+| Decisions past frame 6,000, SAFE-215 v OWN-215 | 31.1 v 30.5 % | 31.4 v 30.5 % | 31.5 v 30.4 % |
+
+Unlike OWN-215, whose rollout hits stayed flat (530 / 511 / 524), SAFE-215's fall over the phases (413 / 384 / 342), and the shield has to override a third fewer moves. Late states are kept. This is under sampled moves with Bombs
+on; CP2 tests the argmax policy alone.
+
+**CP2 launch** (`shard-stops --cp cp2 --used 8,519,664` = 5,132,784 up to CP1 + 3,311,616 training + 75,264 audit): stops 890,600 / 870,600 / 860,600 / 870,600 / 890,600 / 900,600 = each shard's own worst case; total if all stop
+13,803,264. Specs `m169-cp2-20261218-a`, `-b` (3 shards each).
+
 ## Dataset cards (QA-21, written afterwards; no number changed)
 
 `offline/48500/DATASET_CARD.json` and `offline/48700/DATASET_CARD.json` (48600's card is M168's `gate/DATASET_CARD.json`, whose two fits are reused here): source chain, replay digests per phase, the safe set S and its 30-frame horizon,
