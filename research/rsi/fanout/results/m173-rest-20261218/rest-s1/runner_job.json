@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m173-rest",
+  "--shard",
+  "1",
+  "--hard-stop",
+  "150075"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6975P-C"
+ },
+ "job_id": "m173-rest-20261218",
+ "name": "rest-s1",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "50333934371",
+  "GITHUB_SHA": "0ce49a016b7de89770073c9e0198f0e38110b9d0",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "8b096eeab15e1617d9baea7e39d8019f3ae80990af3c07dc90bb3df5f59a506b",
+ "wall_s": 1345.4
+}
