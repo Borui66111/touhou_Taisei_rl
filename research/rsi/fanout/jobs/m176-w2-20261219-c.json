@@ -1,0 +1,29 @@
+{
+ "job_id": "m176-w2-20261219",
+ "entry": "research/rsi/m176_safe_whole_game.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M176 (lane A; prereg T-20261128-587): SAFE-215 under FULL + LASER, whole game on one credit, wave 2 (opened by the preregistered wave2-gate), shards 6-7 of 8 (Lunatic seed groups 14-15); one seed group with all three lineages each, stop 450,270 each (its own worst case).",
+ "matrix": [
+  {
+   "name": "cp1-w2-s6",
+   "args": [
+    "m176-w2",
+    "--shard",
+    "6",
+    "--hard-stop",
+    "450270"
+   ]
+  },
+  {
+   "name": "cp1-w2-s7",
+   "args": [
+    "m176-w2",
+    "--shard",
+    "7",
+    "--hard-stop",
+    "450270"
+   ]
+  }
+ ]
+}
