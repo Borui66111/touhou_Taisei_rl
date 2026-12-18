@@ -634,6 +634,9 @@ on:
       - "research/rsi/m174_killers.py"
       - "research/rsi/test_m174_killers.py"
       - "research/rsi/evidence/m174_second_round_20261218/**"
+      - "research/rsi/m175_shield_inputs_train.py"
+      - "research/rsi/test_m175_shield_inputs_train.py"
+      - "research/rsi/evidence/m175_shield_inputs_20261219/**"
       - "research/rsi/vid9_whole_game_video.py"
       - "research/rsi/test_vid9_whole_game_video.py"
       - "research/rsi/evidence/vid9_whole_game_video_20261218/**"
@@ -903,6 +906,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m171_fresh_refit.py' -v
           python -m unittest discover -s research/rsi -p 'test_m172_shield_inputs.py' -v
           python -m unittest discover -s research/rsi -p 'test_m174_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m175_shield_inputs_train.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid9_whole_game_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_sealed5_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid8_whole_game_video.py' -v
@@ -1075,6 +1079,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m171_fresh_refit.py' -v
           python -m unittest discover -s research/rsi -p 'test_m172_shield_inputs.py' -v
           python -m unittest discover -s research/rsi -p 'test_m174_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m175_shield_inputs_train.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid9_whole_game_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_sealed5_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid8_whole_game_video.py' -v

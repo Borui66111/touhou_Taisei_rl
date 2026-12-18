@@ -1,0 +1,68 @@
+{
+ "audit_phases": {
+  "48500": 219,
+  "48600": 223,
+  "48700": 224
+ },
+ "cpu": {
+  "math_env": {
+   "ATEN_CPU_CAPABILITY": "default",
+   "MKL_CBWR": "COMPAT",
+   "ONEDNN_MAX_CPU_ISA": "SSE41"
+  },
+  "model_name": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "vendor": "Intel"
+ },
+ "decisions": 200704,
+ "driver_sha256": "5002a6a78358bd49b6d00d44ac52bf63a454c58e7c8d66252813175b33f04577",
+ "failed": "window restore 208..215 failed",
+ "library_sha256": "e58a6356b0d4db195b56a75746d6fb3a5f7de0f32e90f55ca400047e80220d87",
+ "lineage": 48600,
+ "math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "parent_gates": {
+  "48500": "adf54ab459c93bd5e82e76353c49f04532208a17776a7130ef3e6a6fd1236931",
+  "48600": "2f979091805f8115c0b32dfa3b0696eae4b6cc2f3b41766abb54ba39c3e75b4e",
+  "48700": "86f9340bc4bfac007a12f206400c8c696a2986dbf8d78b49a6967f02555c69be"
+ },
+ "part": "train",
+ "pass": false,
+ "pins": {
+  "m163_teach_both.py": "628dbdee4d6c3fc28150f7fd75a12f456e89362740abe5635d9c23d718e794a3",
+  "m165_own_moves.py": "2510b99aeed6895944cf8f4e53896f2475d93f02264442303a60d8f728465bf4",
+  "m168_safe_set.py": "a6dc023378f983a9571effed5cbad2c8453788ea26dc05a6729bda5117fab71a",
+  "m169_safe_train.py": "0b040d9f381e1c6a8574a0a21e759f6e8155e2e68094fa1810deb564099d997c"
+ },
+ "rollout_block": {
+  "48500": [
+   188456,
+   188755
+  ],
+  "48600": [
+   188756,
+   189055
+  ],
+  "48700": [
+   189056,
+   189355
+  ]
+ },
+ "task": "M175",
+ "window_208_215": {
+  "indices": [
+   208,
+   209,
+   210,
+   211,
+   212,
+   213,
+   214,
+   215
+  ],
+  "ok": false,
+  "summaries": {}
+ }
+}
