@@ -14,6 +14,22 @@ except ImportError:
     raise unittest.SkipTest('numpy missing')
 import m171_fresh_refit as d  # noqa: E402
 
+def same(t, a, b, path=''):
+    """Equal, floats to 1e-9 relative: Python 3.12+ sums floats with compensation, CI runs 3.11 (counts, bars and verdict stay exact)."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        t.assertEqual(sorted(a), sorted(b), path)
+        for k in a:
+            same(t, a[k], b[k], f'{path}.{k}')
+    elif isinstance(a, list) and isinstance(b, list):
+        t.assertEqual(len(a), len(b), path)
+        for i, (x, y) in enumerate(zip(a, b)):
+            same(t, x, y, f'{path}[{i}]')
+    elif isinstance(a, float) or isinstance(b, float):
+        t.assertAlmostEqual(a, b, delta=1e-9 * max(1.0, abs(b)), msg=path)
+    else:
+        t.assertEqual(a, b, path)
+
+
 PRE = {'event_id': 'T-1', 'kind': 'experiment_plan', 'intervention': 'M171 preregistration (lane A)', 'status': 'running', 'parent_ids': []}
 
 
@@ -98,7 +114,7 @@ class Queue(unittest.TestCase):
     def test_committed_result_if_there(self):
         f = d.OUT_DIR / 'result.json'
         if f.exists():
-            self.assertEqual(d.ev.jsonable(d.compute(json.loads((d.OUT_DIR / 'replays.json').read_text()))[0]), json.loads(f.read_text()))
+            same(self, d.ev.jsonable(d.compute(json.loads((d.OUT_DIR / 'replays.json').read_text()))[0]), json.loads(f.read_text()))
 
 
 if __name__ == '__main__':
