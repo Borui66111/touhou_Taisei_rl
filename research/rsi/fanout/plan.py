@@ -181,6 +181,8 @@ ALLOWED_ENTRIES |= {'research/rsi/vid9_whole_game_video.py'}               # vid
 ALLOWED_MODES |= {'vid9-render'}
 ALLOWED_ENTRIES |= {'research/rsi/m174_second_round.py', 'research/rsi/m174_cp2_eval.py'}   # m174: M174 second round of the M169 recipe from SAFE-215, training 216..251, CP2 SAFE-251 v SAFE-215 alone (lane A)
 ALLOWED_MODES |= {'m174-train', 'm174-cp2', 'm174-rest'}
+ALLOWED_ENTRIES |= {'research/rsi/m174_killers.py'}                           # m174: M174 CP1 report addition, killer of every rollout hit by replay (lane A)
+ALLOWED_MODES |= {'m174-killers'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 

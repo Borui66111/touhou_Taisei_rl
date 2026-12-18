@@ -48,6 +48,34 @@ rollout hits per 1,000 alive decisions over phases 240–251 (pooled over the th
 SAFE-215's reference, from its committed steps logs: **342 hits in 894,731 alive decisions = 0.382238 per 1,000; bar 0.363126.**
 Miss → stop and wake the supervisor (a plateau answers H174 as FALSIFIED).
 
+### CP1 result (run 2 of ≤ 3, lane A, 2026-12-19) — **MISS: integrity clean, no fall in hits → stopped, no CP2**
+
+Training run 50223805026 (job `m174-train-20261218`, 3 jobs, all rc 0; 48700 on a slower runner, 210 min). `train-report` → `train/train.json`
+and `train/DATASET_CARD.json`; audit (local, Intel) → `train/audit/`.
+
+* **Integrity: clean.** All 108 phases: M163's lineage report (manifest, window, parent, rows, schedule, caps, lengths, labels, seeds, new seeds,
+  model sha), death-bomb records (657 requests, 657 accepted), swept records, own moves, safe-set records at weight 1.0, skip records.
+  `m111_label_check_ok` is false as in M165's and M169's own reports; M165's amended label check holds. **Audit 3 of 3:** 48500 / 219,
+  48600 / 223, 48700 / 224 re-simulated open loop: 0 digest mismatches, stored inputs = replay = independent recomputation on every row.
+* **Rollout hits, the CP1 rule:** phases 240–251 **342 hits in 895,344 alive decisions = 0.381976 per 1,000**; SAFE-215's 204–215: 342 in
+  894,731 = 0.382238. **Ratio 0.9993, bar ≤ 0.95 → MISS.** Separate raw recount (`recount/cp1_recount.py`, no project imports, output
+  `recount/cp1.txt`) gives the same numbers.
+
+| Phases (3 lineages) | Alive decisions | Hits | Hits / 1,000 alive | Overrides / 1,000 alive | Drawn unsafe share | Greedy unsafe share | Entropy | Death-bombs |
+|---|---|---|---|---|---|---|---|---|
+| SAFE-215 204–215 (ref) | 894,731 | 342 | 0.382 | | | | | |
+| 216–227 | 894,375 | 355 | 0.397 | 35.2 | 4.42 % | 1.89 % | 0.866 | 230 |
+| 228–239 | 895,735 | 306 | 0.342 | 35.0 | 4.32 % | 1.85 % | 0.872 | 198 |
+| 240–251 | 895,344 | 342 | 0.382 | 35.5 | 4.37 % | 1.81 % | 0.864 | 229 |
+
+* **Reading:** a plateau. SAFE-215's own chain fell from 413 to 342 hits over its 36 phases (M169 report); the second round starts at that
+  level and stays there (355 / 306 / 342; the middle block is within noise of the others). Overrides and unsafe shares are flat too. By the
+  preregistration a plateau answers H174 as FALSIFIED; CP2 is not opened (it needs an unambiguous CP1).
+* **Recall** (preregistered among the per-12-phase reports) is an evaluation measure (the policy's own death-bomb at a hit); in training the
+  death-bomb rule executes, so the table reports the rule's death-bombs instead. No CP2 games exist, so no recall is reported.
+* The skip layer kept growing (norm at 251: 7.26 / 7.00 / 7.38 for 48500 / 48600 / 48700, from 4.79 / 4.69 / 4.86 at 215).
+* **Laser and body hits per 12 phases** (asked for by brief 20261218-e; control of lane B's M175): see the section below.
+
 ## CP2 (final, only after an unambiguous CP1)
 
 SAFE-251 v SAFE-215, policy alone, fresh seeds 178906–178985: S3L, S4L (20k), S5N, S5H (30k), S6E (40k), 16 seeds each in this order,
@@ -57,3 +85,13 @@ SAFE-251 v SAFE-215, policy alone, fresh seeds 178906–178985: S3L, S4L (20k), 
 ## Budget
 
 ≤ 13M decisions, hard 15M: step 0 ≤ 250,880; training 3 × 1,103,872 (window + 36 phases) = 3,311,616; audit 75,264; CP2 ≈ 9M.
+
+## Laser and body hits per 12 phases (report only; brief 20261218-e)
+
+`m174_killers.py` replays every committed phase 216–251 of the three lineages through this task's own audit replay child (M157's digest-checked
+replay) with the independent input recomputation off (as M172) and records the killer of every hit with M155's measurement
+(`m155_contact_check.killer`: body > projectile end / swept only > laser > unknown), as M157's `compare` and M172's gate replays do. A phase
+counts only with rc 0, 0 digest mismatches, 25,088 states, replay inputs sha = committed, and recorded hits = committed life losses.
+Fan-out job `m174-killers-20261219` (9 jobs: 3 lineages × 3 blocks of 12 phases, ≈ 2.71M decisions), then `m174_killers.py report` →
+`killers/killers.json`. Local smoke (48600 / 240, Intel): 13 hits = 13 committed life losses at the same steps, 0 digest mismatches.
+No M174 rule reads this.
