@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m174-train",
+  "--parent",
+  "48600",
+  "--hard-stop",
+  "1104000"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6975P-C"
+ },
+ "job_id": "m174-train-20261218",
+ "name": "train-safe-48600",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "50223805026",
+  "GITHUB_SHA": "445fb142e33a69f39a6b8baf6ed34d2b5d8f0ecb",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "be3b10a01f01cff85df074b65ba98e73e6798dcc35188b0afa4c17db5d8ef6af",
+ "wall_s": 7620.8
+}
