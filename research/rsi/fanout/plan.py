@@ -183,6 +183,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m174_second_round.py', 'research/rsi/m174_cp2_
 ALLOWED_MODES |= {'m174-train', 'm174-cp2', 'm174-rest'}
 ALLOWED_ENTRIES |= {'research/rsi/m174_killers.py'}                           # m174: M174 CP1 report addition, killer of every rollout hit by replay (lane A)
 ALLOWED_MODES |= {'m174-killers'}
+ALLOWED_ENTRIES |= {'research/rsi/m176_safe_whole_game.py'}                 # m176: M176 SAFE-215 as base of the final stack, whole game on one credit, Hard + Lunatic (lane A)
+ALLOWED_MODES |= {'m176-step0', 'm176-w1', 'm176-w2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 

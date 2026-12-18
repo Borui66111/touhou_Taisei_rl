@@ -617,6 +617,9 @@ on:
       - "research/rsi/m167_hard_one_credit.py"
       - "research/rsi/test_m167_hard_one_credit.py"
       - "research/rsi/evidence/m167_hard_one_credit_20261218/**"
+      - "research/rsi/m176_safe_whole_game.py"
+      - "research/rsi/test_m176_safe_whole_game.py"
+      - "research/rsi/evidence/m176_safe_whole_game_20261219/**"
       - "research/rsi/m171_fresh_refit.py"
       - "research/rsi/test_m171_fresh_refit.py"
       - "research/rsi/evidence/m171_fresh_refit_20261218/**"
@@ -896,6 +899,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m164_plan_shield.py' -v
           python -m unittest discover -s research/rsi -p 'test_m166_full_lasers.py' -v
           python -m unittest discover -s research/rsi -p 'test_m167_hard_one_credit.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m176_safe_whole_game.py' -v
           python -m unittest discover -s research/rsi -p 'test_m171_fresh_refit.py' -v
           python -m unittest discover -s research/rsi -p 'test_m172_shield_inputs.py' -v
           python -m unittest discover -s research/rsi -p 'test_m174_*.py' -v
@@ -1067,6 +1071,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m164_plan_shield.py' -v
           python -m unittest discover -s research/rsi -p 'test_m166_full_lasers.py' -v
           python -m unittest discover -s research/rsi -p 'test_m167_hard_one_credit.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m176_safe_whole_game.py' -v
           python -m unittest discover -s research/rsi -p 'test_m171_fresh_refit.py' -v
           python -m unittest discover -s research/rsi -p 'test_m172_shield_inputs.py' -v
           python -m unittest discover -s research/rsi -p 'test_m174_*.py' -v
