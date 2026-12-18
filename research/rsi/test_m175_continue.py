@@ -76,6 +76,7 @@ class Rules(unittest.TestCase):
 
     def test_strip_wall_and_tree(self):
         self.assertEqual(c.strip_wall({'a': 1, 'wall_s': 3, 'x': [{'final_ms_per_call': 2, 'b': 2}], 'finished_utc': 'z'}), {'a': 1, 'x': [{'b': 2}]})
+        self.assertEqual(c.strip_wall({'cost_ratio': 2.2, 'decisions_per_s': 72.1, 'decisions': 25088, 'ok': True}), {'decisions': 25088, 'ok': True})
         with tempfile.TemporaryDirectory() as t:
             a, b = pathlib.Path(t) / 'a', pathlib.Path(t) / 'b'
             for d, w in ((a, 1.0), (b, 2.0)):

@@ -1,0 +1,218 @@
+{
+ "A_window": true,
+ "B_continuation": {
+  "amendment_mark": "M175 Amendment A",
+  "copied_files": 20,
+  "driver_sha256": "57b9db53af21ea850b342d1aefcad9c0007eb4cb9cef69c9befcb58e06db78c3",
+  "from_job": "research/rsi/fanout/results/m175-contcheck-20261219/contcheck-48600/contcheck/A",
+  "k": 216,
+  "next_episode_index": 3,
+  "resume_model_sha256": "687ec77beb5212105aa88dda62e7e5cfe82ee37c0d4debb40cb7e55b597e0ed1",
+  "window": [
+   [
+    209,
+    "safe215"
+   ],
+   [
+    210,
+    "safe215"
+   ],
+   [
+    211,
+    "safe215"
+   ],
+   [
+    212,
+    "safe215"
+   ],
+   [
+    213,
+    "safe215"
+   ],
+   [
+    214,
+    "safe215"
+   ],
+   [
+    215,
+    "safe215"
+   ],
+   [
+    216,
+    "chain"
+   ]
+  ]
+ },
+ "B_window": true,
+ "chain_tree": {
+  "differ": [],
+  "equal": true,
+  "equal_wo_wall": [
+   "inputs175/phase217.json",
+   "phases.jsonl",
+   "swept/phase217.json"
+  ],
+  "files": 37,
+  "only_a": [],
+  "only_b": []
+ },
+ "cpu": {
+  "math_env": {
+   "ATEN_CPU_CAPABILITY": "default",
+   "MKL_CBWR": "COMPAT",
+   "ONEDNN_MAX_CPU_ISA": "SSE41"
+  },
+  "model_name": "AMD EPYC 9V74 80-Core Processor",
+  "vendor": "AMD"
+ },
+ "decisions": 476672,
+ "driver_sha256": "57b9db53af21ea850b342d1aefcad9c0007eb4cb9cef69c9befcb58e06db78c3",
+ "first_run": {
+  "chain_tree": {
+   "differ": [
+    "inputs175/phase217.json",
+    "phases.jsonl"
+   ],
+   "equal": false,
+   "equal_wo_wall": [
+    "swept/phase217.json"
+   ],
+   "files": 37,
+   "only_a": [],
+   "only_b": []
+  },
+  "pass": false
+ },
+ "k": 216,
+ "library_sha256": "05f16b5452462510ba87fb781d26a0e85765f138a5aa4943ef805c1929df75cf",
+ "lineage": 48600,
+ "m175_driver_sha256": "dcd3888fb72a2d202634cec1ba84b266dfd1d76564f68ee3e36877b7e090630f",
+ "math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "LANG": "C.UTF-8",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41",
+  "PYTHONUTF8": "1"
+ },
+ "part": "continuation check",
+ "pass": true,
+ "phase217": {
+  "inputs175_equal": true,
+  "inputs175_ok": [
+   true,
+   true
+  ],
+  "phase_equal": {
+   "bomb_record": true,
+   "db_record": true,
+   "difficulty_record": true,
+   "labels": true,
+   "model": true,
+   "record_db": true,
+   "record_own": true,
+   "record_safe": true,
+   "record_skip": true,
+   "record_swept": true,
+   "skill_record": true,
+   "skill_rows": true,
+   "state": true,
+   "steps": true,
+   "swept_record": true,
+   "update_stats": true
+  }
+ },
+ "rc": {
+  "A": 0,
+  "B": 0
+ },
+ "rc_ok": true,
+ "recheck_driver_sha256": "146a0425028af048f1faf9947ff5808f771966e7fe4ebc5e6a92abec857c6bf0",
+ "recheck_note": "The check's first run (runner, AMD EPYC 9V74) failed ONLY on `chain_tree`: two records differ in wall-time-derived fields the first key list\nmissed (inputs175 `cost_ratio` = wall / (wall - Final's time), phases.jsonl `decisions_per_s`). Both are added to WALL_KEYS; the chain-dir\ncomparison is recomputed from the committed chain dirs A and B (nothing is played again); the first verdict stays on record. The work-dir\ncomparison and phase 217's comparison are the runner's (the work dirs are not committed).",
+ "task": "M175",
+ "wall_s": 6318.7,
+ "workdir_216": {
+  "labels_checked": 507,
+  "labels_differ": [],
+  "labels_equal": true,
+  "model_equal": true,
+  "other_files": {
+   "differ": [],
+   "equal": false,
+   "equal_wo_wall": [
+    "phase209.summary.json",
+    "phase210.summary.json",
+    "phase211.summary.json",
+    "phase212.summary.json",
+    "phase213.summary.json",
+    "phase214.summary.json",
+    "phase215.summary.json"
+   ],
+   "files": 538,
+   "only_a": [
+    "model_phase215.pt",
+    "phase208.M.npy",
+    "phase208.X.npy",
+    "phase208.summary.json",
+    "state_phase215.json",
+    "train_phase216.jsonl"
+   ],
+   "only_b": [
+    "phase216.summary.json"
+   ]
+  },
+  "state_equal": true,
+  "window": [
+   209,
+   210,
+   211,
+   212,
+   213,
+   214,
+   215,
+   216
+  ],
+  "window_arrays": {
+   "209.K": true,
+   "209.M": true,
+   "209.S": true,
+   "209.X": true,
+   "209.Y": true,
+   "210.K": true,
+   "210.M": true,
+   "210.S": true,
+   "210.X": true,
+   "210.Y": true,
+   "211.K": true,
+   "211.M": true,
+   "211.S": true,
+   "211.X": true,
+   "211.Y": true,
+   "212.K": true,
+   "212.M": true,
+   "212.S": true,
+   "212.X": true,
+   "212.Y": true,
+   "213.K": true,
+   "213.M": true,
+   "213.S": true,
+   "213.X": true,
+   "213.Y": true,
+   "214.K": true,
+   "214.M": true,
+   "214.S": true,
+   "214.X": true,
+   "214.Y": true,
+   "215.K": true,
+   "215.M": true,
+   "215.S": true,
+   "215.X": true,
+   "215.Y": true,
+   "216.K": true,
+   "216.M": true,
+   "216.S": true,
+   "216.X": true,
+   "216.Y": true
+  },
+  "window_arrays_equal": true
+ }
+}

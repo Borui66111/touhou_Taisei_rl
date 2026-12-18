@@ -65,7 +65,7 @@ OUT_DIR = HERE / 'evidence' / 'm175_shield_inputs_20261219'
 RESULTS = HERE / 'fanout' / 'results'
 _PER_PHASE = re.compile(r'phase(\d+)\b')
 _NEVER_COPY = re.compile(r'(^|_)model_phase\d+\.pt$|(^|_)state_phase\d+\.json$|^model\.pt$|^failed_phase\d+\.log$')
-WALL_KEYS = re.compile(r'wall|_ms$|ms_per|^final_s$|^t$|elapsed|_utc$|seconds')
+WALL_KEYS = re.compile(r'wall|_ms$|ms_per|^final_s$|^t$|elapsed|_utc$|seconds|^cost_ratio$|per_s$')   # cost_ratio, decisions_per_s: wall-time ratios (added after the first check run, see cmd_recheck)
 
 
 def sha256(path):
@@ -424,6 +424,26 @@ def cmd_contcheck(a):
     return done()
 
 
+def cmd_recheck(a):
+    """The check's first run (runner, AMD EPYC 9V74) failed ONLY on `chain_tree`: two records differ in wall-time-derived fields the first key list
+    missed (inputs175 `cost_ratio` = wall / (wall - Final's time), phases.jsonl `decisions_per_s`). Both are added to WALL_KEYS; the chain-dir
+    comparison is recomputed from the committed chain dirs A and B (nothing is played again); the first verdict stays on record. The work-dir
+    comparison and phase 217's comparison are the runner's (the work dirs are not committed)."""
+    job = pathlib.Path(a.job_dir)
+    r = json.loads((job / 'contcheck' / 'contcheck.json').read_text())
+    name = m175().cand(CHECK_LINEAGE)
+    first = {k: r.get(k) for k in ('pass', 'chain_tree')}
+    r['chain_tree'] = tree_diff(job / 'contcheck' / 'A' / name, job / 'contcheck' / 'B' / name, skip=('resume_', '.log'))
+    r['first_run'] = first
+    r['recheck_note'] = cmd_recheck.__doc__.strip()
+    r['recheck_driver_sha256'] = sha256(__file__)
+    r['pass'] = check_pass(r) and not r.get('failed')
+    out = OUT_DIR / 'contcheck' / 'contcheck_recheck.json'
+    _wj(out, r)
+    print(json.dumps({'pass': r['pass'], 'chain_tree': r['chain_tree'], 'first_pass': first['pass']}, indent=1))
+    return 0 if r['pass'] else 1
+
+
 def cmd_stops(a):
     out = {}
     for p in PARENTS:
@@ -463,9 +483,13 @@ def main(argv=None):
             s.add_argument('--parent', required=True)
             s.add_argument('--arm', choices=[SAFE], default=SAFE)
     sub.add_parser('stops')
+    s = sub.add_parser('contcheck-recheck')
+    s.add_argument('--job-dir', default=str(RESULTS / JOB_CHECK / 'contcheck-48600'))
     a = ap.parse_args(argv)
     if a.mode == 'stops':
         return cmd_stops(a)
+    if a.mode == 'contcheck-recheck':
+        return cmd_recheck(a)
     if a.mode == 'm175-contcheck':
         return cmd_contcheck(a)
     return cmd_cont(a)
