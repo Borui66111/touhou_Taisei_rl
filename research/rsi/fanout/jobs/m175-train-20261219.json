@@ -1,0 +1,39 @@
+{
+ "job_id": "m175-train-20261219",
+ "entry": "research/rsi/m175_shield_inputs_train.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M175 training (lane B; prereg T-20261128-584): SAFE-L-251 = SAFE-215 + 18 appended inputs (M172's final-shield first-hit frames, zero-init add_in) -> indices 216..251, M169's recipe as M174 ran it; window 208..215 of SAFE-215's chain restored first; rollout block 188456-189355; hard stop 1,104,000 per lineage.",
+ "matrix": [
+  {
+   "name": "train-safe-48500",
+   "args": [
+    "m175-train",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-safe-48600",
+   "args": [
+    "m175-train",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-safe-48700",
+   "args": [
+    "m175-train",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1104000"
+   ]
+  }
+ ]
+}
