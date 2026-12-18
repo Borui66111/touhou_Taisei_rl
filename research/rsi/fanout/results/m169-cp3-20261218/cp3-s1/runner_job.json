@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m169-cp3",
+  "--shard",
+  "1",
+  "--hard-stop",
+  "680000"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6975P-C"
+ },
+ "job_id": "m169-cp3-20261218",
+ "name": "cp3-s1",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "50211476643",
+  "GITHUB_SHA": "f51bafcd12b8ca45961a9036afad761369a71879",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "ec590f9716da2d0ea4428a0a195bc620c4684401145b9c4246bfcbe2ddbaecd5",
+ "wall_s": 1709.8
+}
