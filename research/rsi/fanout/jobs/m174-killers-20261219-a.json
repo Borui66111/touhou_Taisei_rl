@@ -1,0 +1,39 @@
+{
+ "job_id": "m174-killers-20261219",
+ "entry": "research/rsi/m174_killers.py",
+ "timeout_minutes": 120,
+ "label_procs": 1,
+ "note": "M174 CP1 report addition (lane A; report only, no rule reads it; brief 20261218-e): killer of every rollout hit of phases 216-227, replayed through M174's own digest-checked audit child; 12 phases x 25,088 decisions per job.",
+ "matrix": [
+  {
+   "name": "k-48500-a",
+   "args": [
+    "m174-killers",
+    "--lineages",
+    "48500",
+    "--phases",
+    "216-227"
+   ]
+  },
+  {
+   "name": "k-48600-a",
+   "args": [
+    "m174-killers",
+    "--lineages",
+    "48600",
+    "--phases",
+    "216-227"
+   ]
+  },
+  {
+   "name": "k-48700-a",
+   "args": [
+    "m174-killers",
+    "--lineages",
+    "48700",
+    "--phases",
+    "216-227"
+   ]
+  }
+ ]
+}
