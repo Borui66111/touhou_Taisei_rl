@@ -179,6 +179,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m172_shield_inputs.py', 'research/rsi/m172_shi
 ALLOWED_MODES |= {'m172-gate', 'm172-cp1', 'm172-cp2'}
 ALLOWED_ENTRIES |= {'research/rsi/vid9_whole_game_video.py'}               # vid9: render one stage of the whole Lunatic game film (lane A)
 ALLOWED_MODES |= {'vid9-render'}
+ALLOWED_ENTRIES |= {'research/rsi/m174_second_round.py'}                  # m174: M174 second round of the M169 recipe from SAFE-215, training 216..251 (lane A)
+ALLOWED_MODES |= {'m174-train'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
