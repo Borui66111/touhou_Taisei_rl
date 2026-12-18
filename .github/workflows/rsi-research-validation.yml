@@ -600,6 +600,9 @@ on:
       - "research/rsi/m170_own_stack.py"
       - "research/rsi/test_m170_own_stack.py"
       - "research/rsi/evidence/m170_own_stack_20261218/**"
+      - "research/rsi/m173_stack_base.py"
+      - "research/rsi/test_m173_stack_base.py"
+      - "research/rsi/evidence/m173_stack_base_20261218/**"
       - "research/rsi/cap40.py"
       - "research/rsi/m159_cap_check.py"
       - "research/rsi/test_m159_cap_check.py"
@@ -879,6 +882,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m168_safe_set.py' -v
           python -m unittest discover -s research/rsi -p 'test_m169_safe_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m170_own_stack.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m173_stack_base.py' -v
           python -m unittest discover -s research/rsi -p 'test_m159_cap_check.py' -v
           python -m unittest discover -s research/rsi -p 'test_m159_stage6_life.py' -v
           python -m unittest discover -s research/rsi -p 'test_m162_aim_stage6.py' -v
@@ -1048,6 +1052,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m168_safe_set.py' -v
           python -m unittest discover -s research/rsi -p 'test_m169_safe_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m170_own_stack.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m173_stack_base.py' -v
           python -m unittest discover -s research/rsi -p 'test_m159_cap_check.py' -v
           python -m unittest discover -s research/rsi -p 'test_m159_stage6_life.py' -v
           python -m unittest discover -s research/rsi -p 'test_m162_aim_stage6.py' -v
