@@ -129,7 +129,8 @@ class Agent(unittest.TestCase):
             t = f.read_text(errors='ignore')
             if re.search(r'\bsealed4_eval\b', t) or re.search(r'\b430(?:4[89]|5\d|6[0-3])\b', t):
                 bad.append(f.name)
-        allowed = {'sealed3_eval.py'}                                         # BLOCK_3's exclusive range end
+        allowed = {'sealed3_eval.py',                                         # BLOCK_3's exclusive range end
+                   'sealed5_eval.py'}                                         # SEALED-5 reuses SEALED-4's pinned teacher child (import only, no block-4 seed)
         self.assertEqual(sorted(set(bad) - allowed), [])
 
 
