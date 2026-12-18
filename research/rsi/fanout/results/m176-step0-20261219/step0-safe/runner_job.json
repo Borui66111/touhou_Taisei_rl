@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m176-step0",
+  "--shard",
+  "0",
+  "--hard-stop",
+  "300180"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "INTEL(R) XEON(R) PLATINUM 8573C"
+ },
+ "job_id": "m176-step0-20261219",
+ "name": "step0-safe",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "50357908344",
+  "GITHUB_SHA": "2d6aa01064f4186e16fd235a0c3d6bef70cfa475",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "321b6366be598e55f616ec597bd371175a4d981ab1bd8fd35f2f07020d4f683a",
+ "wall_s": 6453.5
+}
