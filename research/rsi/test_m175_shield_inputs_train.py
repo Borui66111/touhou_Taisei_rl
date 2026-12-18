@@ -47,6 +47,14 @@ class Rules(unittest.TestCase):
         self.assertFalse(d.inputs_record_ok(dict(r, add_in=dict(add, changed=False))))
         self.assertEqual(d.strip_wall({'a': 1, 'final_s': 2, 'process_wall_s': 3, 'cost_ratio': 4, 'final_ms_per_call': 5}), {'a': 1})
 
+    def test_inputs_integrity(self):
+        ok = {'ok': True, 'killers_total': 2}
+        self.assertTrue(d.inputs_integrity({216: ok, 217: dict(ok, killers_total=0)}, {216: 2, 217: 0})['ok'])
+        self.assertEqual(d.inputs_integrity({216: ok}, {216: 3})['bad'], [216])                 # killers must equal the life losses
+        self.assertFalse(d.inputs_integrity({216: ok}, {216: 2, 217: 0})['ok'])                # a phase without its record
+        self.assertFalse(d.inputs_integrity({216: dict(ok, ok=False)}, {216: 2})['ok'])
+        self.assertAlmostEqual(0.85 * d.lb_rate(d.REF_M174), 0.068354, places=6)
+
     def test_append(self):
         class F:
             resets = [0]

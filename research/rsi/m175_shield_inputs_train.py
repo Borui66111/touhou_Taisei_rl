@@ -658,6 +658,63 @@ def lb_of_chain(c, phases):
     return tot
 
 
+REF_M174 = {'laser': 43, 'body': 29, 'alive': 895_344, 'event': 'T-20261128-582'}   # lane A's committed killer replay of M174's phases 240..251
+
+
+def inputs_integrity(recs, life_losses):
+    """Pure. recs = {phase: inputs175 record}, life_losses = {phase: committed life losses}: every record ok and its killer total = the life losses."""
+    bad = sorted(j for j, r in recs.items() if not r.get('ok') or r['killers_total'] != life_losses.get(j))
+    return {'phases': len(recs), 'bad': bad, 'ok': not bad and set(recs) == set(life_losses)}
+
+
+def train_report():
+    """M174's train report under M175's names (M163's lineage report, own / safe / skip records, audit, new seeds) + the inputs175 records of every phase,
+    the killers per 12 phases and M175's CP1 rule. M174's own CP1 rule (0.95 x SAFE-215's hits) is kept in the file under `m174_rule_report_only`."""
+    d = rebind175()
+    try:
+        d.train_report()
+    except SystemExit:
+        pass
+    f = OUT_DIR / 'train' / 'train.json'
+    t = json.loads(f.read_text())
+    t['m174_rule_report_only'] = t.pop('cp1', None)
+    lo, hi = d.LO, d.HI
+    per = {}
+    for p in PARENTS:
+        c = chain_dir(p)
+        recs = {j: json.loads((c / 'inputs175' / f'phase{j}.json').read_text()) for j in range(lo, hi + 1) if (c / 'inputs175' / f'phase{j}.json').exists()}
+        ll = {j: d.m165.stats_of(c, j)['hits'] for j in range(lo, hi + 1) if (c / 'steps' / f'phase{j}.steps.jsonl.gz').exists()}
+        per[str(p)] = dict(inputs_integrity(recs, ll), complete=len(recs) == hi - lo + 1)
+        t['per_lineage'][str(p)]['inputs175'] = per[str(p)]
+        t['per_lineage'][str(p)]['add_in_norm_at_end'] = recs.get(hi, {}).get('add_in', {}).get('norm_after')
+    integrity = bool(t['pass'] and all(x['ok'] and x['complete'] for x in per.values()))
+    blocks = {f'{a}-{a + 11}': range(a, a + 12) for a in (lo, lo + 12, lo + 24)}
+    t['killers_by_12_phases'] = {b: lb_of_chains(js) for b, js in blocks.items()}
+    arm = t['killers_by_12_phases'][f'{CP1_ARM[0]}-{CP1_ARM[1]}']
+    t['cp1_m175'] = dict(cp1_rule(arm, REF_M174, integrity), arm=arm, ref=REF_M174, inputs175=per)
+    t['pass_all'] = integrity
+    _wj(f, t)
+    card = json.loads((OUT_DIR / 'train' / 'DATASET_CARD.json').read_text())
+    card.update(name="M175 SAFE-L training rollouts and labels (M169's recipe continued from SAFE-215 with 18 appended shield hit-time inputs, indices 216..251)",
+                task=TASK_ID, created_by='lane B worker', source='GitHub-hosted runner jobs ' + JOBS['train'],
+                policy='the recipe network + skip layer + add_in (Linear 18 -> 128, zero-initialised) on x[612:630] = m172.encoded(m172.Final frames)',
+                seeds_note=f'new lane-B rollout block 188456-189355 {json.dumps({str(q): [b, b + BLOCK_WIDTH175 - 1] for q, b in BLOCK175.items()})}, counter from 0',
+                excluded='dev 42152-42167, the sealed range, M175 CP2 182552-182631, pipelines 187570-187579, every lane-A block')
+    _wj(OUT_DIR / 'train' / 'DATASET_CARD.json', card)
+    print(json.dumps({'integrity': integrity, 'cp1_m175': {k: v for k, v in t['cp1_m175'].items() if k != 'inputs175'}, 'inputs175': per,
+                      'killers_by_12_phases': t['killers_by_12_phases']}, indent=1, default=str))
+    return 0 if t['cp1_m175']['pass'] else 1
+
+
+def lb_of_chains(phases):
+    tot = {'laser': 0, 'body': 0, 'alive': 0, 'hits': 0, 'killer_total': 0}
+    for p in PARENTS:
+        x = lb_of_chain(chain_dir(p), phases)
+        for k in tot:
+            tot[k] += x[k]
+    return dict(tot, lb_per_1000=lb_rate(tot) if tot['alive'] else None)
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if not argv or argv[0] in ('-h', '--help'):
@@ -700,7 +757,10 @@ def main(argv=None):
     for k in ('library', 'resource-path', 'work-dir'):
         s.add_argument(f'--{k}', required=True)
     s.add_argument('--nproc', type=int, default=os.cpu_count() or 2)
+    sub.add_parser('train-report')
     a = ap.parse_args(argv)
+    if a.mode == 'train-report':
+        return train_report()
     if a.mode == 'm175-checks':
         return cmd_checks(a)
     d = rebind175()
