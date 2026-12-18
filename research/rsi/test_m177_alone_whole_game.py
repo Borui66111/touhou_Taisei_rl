@@ -7,6 +7,10 @@ import unittest
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / 'my_test'))
+try:
+    import numpy as np  # noqa: F401
+except ImportError:
+    raise unittest.SkipTest('numpy missing')
 import m177_alone_whole_game as m  # noqa: E402
 
 C = m.cand(48600)

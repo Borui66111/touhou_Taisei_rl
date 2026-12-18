@@ -9,6 +9,10 @@ from fractions import Fraction
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / 'my_test'))
+try:
+    import numpy as np  # noqa: F401
+except ImportError:
+    raise unittest.SkipTest('numpy missing')
 import m176_safe_whole_game as m  # noqa: E402
 
 S6, R6 = m.cand(48600, m.SAFE), m.cand(48600, m.REF)
