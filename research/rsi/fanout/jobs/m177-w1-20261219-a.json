@@ -1,0 +1,39 @@
+{
+ "job_id": "m177-w1-20261219",
+ "entry": "research/rsi/m177_alone_whole_game.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M177 (lane A; prereg T-20261128-586): SAFE-215 alone, whole game on one credit, Easy, shards 0-2 of 12 (4 games each), stop 600,360 each (its own worst case).",
+ "matrix": [
+  {
+   "name": "cp1-s0",
+   "args": [
+    "m177-w1",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "600360"
+   ]
+  },
+  {
+   "name": "cp1-s1",
+   "args": [
+    "m177-w1",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "600360"
+   ]
+  },
+  {
+   "name": "cp1-s2",
+   "args": [
+    "m177-w1",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "600360"
+   ]
+  }
+ ]
+}
