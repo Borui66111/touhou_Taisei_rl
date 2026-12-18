@@ -54,3 +54,23 @@ Value = cap if cleared, else alive frames. D = NEW − OLD genuine clears. R = m
 **Budget:** ≤ 12.5M, hard 14M (step 0 ≤ 1.3M, CP1 ≈ 2.8M, CP2 ≈ 8M). CP1 9 shards, CP2 12; jobs ≤ 330 min, ≤ 3 per spec. A runner job that fails before any episode may be relaunched unchanged, disclosed (failed outputs moved first, T-20261128-538); crashes follow T-20261128-470.
 
 **Limits, known in advance.** CP1's control games and seeds are M171's, read before CP1 plays. Three lineages share the seeds. The new inputs read simulator values that are not on screen (QA-20). A one-frame reaction is not human-like. Nothing here speaks about the full stack.
+
+## Gate — read once: H172 FALSIFIED at the gate (final; no CP1, no CP2)
+
+Gate jobs: run 50186097639 (`m172-gate-20261218`, three runners, 50–80 min each). For every lineage: 12 of 12 phases digest-equal, the stored old inputs equal OWN-215's committed ones (sha256 of the inputs and of x[552:570]), the new frames' episode starts equal the steps log's, and the fit loop with the old inputs equals M168's own `gate-arm` for 192 updates (state dicts equal). 3 × 301,056 = 903,168 decisions replayed. `gate/gate.json` (read once, here), the runners' `gate_numbers.json` and the three fits are in `fanout/results/m172-gate-20261218/`.
+
+| Pooled, three lineages | Old inputs (M157 swept) | New inputs (final shield) | Bar | |
+|---|---|---|---|---|
+| **1. Laser + body hits announced 5 decisions ahead for the executed move** (80 hits; laser 53, body 27) | 5 (6.3 %) | **52 (65.0 %)** | ≥ 1.5 × old and ≥ 35 % | **PASS** |
+| **2. Held-out unsafe share under the new S** (313,219 counting rows) | M169's refit: 15,556 (4.97 %) | new refit: 11,308 (3.61 %) | ratio ≤ 0.6 | **0.727 → MISS** |
+
+| Lineage | announced old / new of n | unsafe: start / M169's refit / new refit | ratio |
+|---|---|---|---|
+| 48500 | 2 / 16 of 25 | 7,539 / 4,876 / 3,677 | 0.754 |
+| 48600 | 2 / 19 of 28 | 7,753 / 5,445 / 3,730 | 0.685 |
+| 48700 | 1 / 17 of 27 | 7,745 / 5,235 / 3,901 | 0.745 |
+
+- **What it says.** The final shield's frames do see the laser and body hits coming: two thirds of them five decisions ahead, against one in sixteen for the old inputs. The new safe set is never larger than the old one (on 30 % of the alive rows it is smaller). But the refit trained on these inputs is not 40 % safer than M169's refit by its own measure: M169's refit already avoids much of the new set's danger, and the new refit cuts the rest by about a quarter (report: against the start it halves it, 7.4 % → 3.6 %).
+- **Drift against M169's refit** (report, no bar): 9.1 / 10.4 / 10.3 % of the counting rows where M169's refit's move was safe.
+- **The brief's fallback named part 1;** part 1 passed. So the shield's model reaches far enough ahead. The miss is in the refit: one supervised refit of 18,816 updates on 6 phases does not turn the better warning into a 40 % smaller unsafe share. Whether it would still be hit less in play is not tested. No other model, weight, input set or bar was tried.
+- **Disclosed:** before this gate was read I had run one smoke replay here (above) and the step-0 checks. The gate jobs ran on runners, not locally (above). Decisions of M172: 903,168 (gate replays) + 15,055 (shield check) = 918,223; the fits replay nothing.
