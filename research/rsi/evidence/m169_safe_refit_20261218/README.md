@@ -143,6 +143,47 @@ on; CP2 tests the argmax policy alone.
 **CP2 launch** (`shard-stops --cp cp2 --used 8,519,664` = 5,132,784 up to CP1 + 3,311,616 training + 75,264 audit): stops 890,600 / 870,600 / 860,600 / 870,600 / 890,600 / 900,600 = each shard's own worst case; total if all stop
 13,803,264. Specs `m169-cp2-20261218-a`, `-b` (3 shards each).
 
+## CP2 — PASS, unambiguous: SAFE-215 alone clears 222 of 240 against OWN-215's 134
+
+240 games of SAFE-215 (runs 50194927367 / 50194987990, 6 of 6 shards clean, 0 cut, AMD and Intel runners), 3,782,693 decisions; OWN-215 = M165's committed CP2 games. Every clear genuine. `cp2.json` (recompute equal); the
+separate recount straight from the runner files agrees (`recount/cp2.txt`).
+
+| Row (48 pairs) | OWN-215 | **SAFE-215** | D | Mean-value ratio | Paired (SAFE only v OWN only) | Hits per 1,000 alive, OWN → SAFE |
+|---|---|---|---|---|---|---|
+| S3N | 44 | **48** | +4 | 1.026 | 4 v 0 | 0.192 → 0.119 |
+| S3H | 15 | **42** | +27 | 1.265 | 29 v 2 | 0.329 → 0.189 |
+| S4N | 45 | **48** | +3 | 1.018 | 3 v 0 | 0.271 → 0.111 |
+| S4H | 18 | **44** | +26 | 1.231 | 27 v 1 | 0.381 → 0.217 |
+| S5E | 12 | **40** | +28 | 1.483 | 30 v 2 | 0.382 → 0.245 |
+| **All 240** | 134 | **222** | **D = +88** (bar +16) | **R = 1.2045** (bar 1.04) | 93 v 5 | 0.309 → 0.176 (ratio 0.569; seeds resampled 0.530–0.612) |
+
+- By lineage (48500 / 48600 / 48700): SAFE-215 70 / 75 / 77 of 80 against 43 / 38 / 53. Every row and every lineage goes the same way.
+- Mechanism: unsafe share in play 3.7 → 1.8 %; hits after a visible alarm 79 → 59 %; end-point hits 786 → 405, swept-only 57 → 21; laser hits barely change (199 → 182) and body hits not at all (53 → 52). Death-bomb recall 0.920 →
+  0.929. Lives lost 560 → 385.
+
+**Report only (supervisor Cycle 124): SAFE-215 v the SAFE+SKIP refit on the 144 games both have played** (CP1's rows and seeds; `m169_safe_vs_refit.py` → `safe215_v_refit.json`, recompute equal):
+
+| 144 games (S3H / S4H / S5E) | CE refit | OWN-215 | SAFE+SKIP refit | **SAFE-215** |
+|---|---|---|---|---|
+| Clears | 42 | 45 | 85 (36 / 27 / 22) | **126 (42 / 44 / 40)** |
+| Hits per 1,000 alive | 0.319 | 0.365 | 0.225 | 0.217 |
+| Unsafe share in play | 3.1 % | 3.5 % | 1.6 % | 1.8 % |
+| Hits after a visible alarm | 81 % | 77 % | 64 % | 57 % |
+| Death-bomb recall | 0.884 | 0.906 | 0.845 | **0.962** |
+
+SAFE-215 v the refit: D +41, R 1.159, paired 52 v 11; hit ratio 0.966 (seeds resampled 0.884–1.054). **Training with rollouts does not make the policy dodge much better than the supervised refit; the extra clears come with a much
+better death-bomb recall** (the refit trains no Bomb head; SAFE-215 trains it as M165 does). By lineage SAFE-215 38 / 43 / 45, the refit 24 / 22 / 39.
+
+**Limits.** CP2's seeds are M163's; OWN-215's games on them were known, and the training recipe is M165's, chosen after its CP1 on other seeds. Three lineages share the seeds. Policy alone; nothing here speaks about the full stack.
+
+## CP3 not launched: it cannot finish under the 20M hard stop — stopped before CP3 as preregistered; the supervisor decides
+
+Used so far 12,302,357 (8,519,664 + CP2 3,782,693). CP3 plays both arms (480 games, 12 shards) plus up to 110,075 replay decisions. `shard-stops --cp cp3 --used 12,302,357` gives 632,297 per shard (= the 20M hard stop exactly).
+Expected CP3 decisions from the committed CP2 games of the same rows: ≈ 7.37M, so the expected total is ≈ 19.75M (above the 19.5M budget, below 20M). But each runner reserves every game's worst case before it starts (4 at a time),
+and a Monte Carlo of that queue with the CP2 game lengths (`cp3_budget/sim_cp3.py`, `cp3_budget/sim_cp3.txt`, 400 draws) gives: at 632,297 per shard **every draw cuts games (≈ 11 on average) → CP3 INCOMPLETE**; at 660,000 19 % of draws
+cut one; at 680,000 or more none. `m169_safe_eval.py` has no `rest` mode and stays frozen. The prereg says: if the total would pass 20M, stop before CP3. A complete CP3 needs stops of ≈ 680,000 per shard (all-stop total ≈ 20.57M,
+expected actual ≈ 19.78M), i.e. an amendment of the hard stop. Nothing of CP3 was played; seeds 182416–182495 are unplayed.
+
 ## Dataset cards (QA-21, written afterwards; no number changed)
 
 `offline/48500/DATASET_CARD.json` and `offline/48700/DATASET_CARD.json` (48600's card is M168's `gate/DATASET_CARD.json`, whose two fits are reused here): source chain, replay digests per phase, the safe set S and its 30-frame horizon,
