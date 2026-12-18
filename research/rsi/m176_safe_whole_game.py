@@ -18,7 +18,7 @@ TEST: 16 games x three lineages per difficulty (96 paired games). Caps 20k x 4 /
   Guard (a breach turns SUPPORTED into INDETERMINATE): no lineage loses more than 2 clears (pooled over both difficulties, 32 paired games per lineage).
   Bootstrap: 10,000 resamples of the 96 paired games (random.Random(176)), ratio of sums, upper bound = the 97.5th percentile.
 STEP 0 (<= 700,000; `local` + runner `m176-step0` + `step0`): (a) M167's committed Hard game 48500 / 175590 (Intel runner) replayed in this driver with base =
-  SHORT-143 equals it on every field, record and replay-file event; (b) one SAFE Hard game on pipeline 175460-175465 (48600; runner) with a clean account, the skip
+  SHORT-143 equals it on every field, record and replay-file event; (b) one SAFE Hard game on pipeline 175462-175467 (48600; runner) with a clean account, the skip
   and swept records checked on load, its replay and the game's own --verify-replay; (c) SAFE in the whole-game process (fresh reset, whole-game library) = M173's
   committed SAFE pipeline episode s6h / 48600 / 187560 on every field and record, and = M173's own child re-run here on every input vector and movement logit.
 BUDGET <= 12M, hard 13.5M. Every shard stop is the shard's own worst case (no game is ever refused, M167's rule). Since 96 worst cases (14.41M) do not fit under
@@ -62,8 +62,8 @@ SAFE, REF = 'safe', 'ref'
 PREFIX = {SAFE: 'm176_game_safe215_of_', REF: 'm176_ref_short143_of_'}
 STACK = m167.SWITCHES[m167.LASER]                                             # FULL + LASER = M167's counted stack (M166 SUPPORTED, T-20261128-555)
 DIFFS, FIRST = dict(m167.DIFFS), {d: list(v) for d, v in m167.FIRST.items()}   # M167's seeds on purpose
-PIPE_FIRST = {'h': 175460}                                                    # 175460-175465; 175466-175469 stay unplayed
-SCAN_BLOCKS = ((175460, 175469),)
+PIPE_FIRST = {'h': 175462}                                                    # 175462-175467 (175460 is named in M174's unplayed pipeline range, T-20261128-580)
+SCAN_BLOCKS = ((175461, 175469),)
 USED = [(104000, 109999), (120000, 175435), (175440, 175451), (175500, 175695), (175700, 175891), (175900, 181999), (182000, 182631), (183000, 189355),
         (42152, 42167), (43000, 43099)]
 BUDGET, TOTAL_HARD_STOP, CHECKS_LIMIT = 12_000_000, 13_500_000, 700_000

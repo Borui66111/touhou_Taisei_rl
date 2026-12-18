@@ -78,9 +78,10 @@ class Seeds(unittest.TestCase):
         self.assertFalse(m.seed_allowed(ns(1, 3, 175500, dev=True), [PRE]))
 
     def test_pipeline_and_identities(self):
-        self.assertTrue(m.seed_allowed(ns(2, 3, 175461, check=True), []))
-        self.assertFalse(m.seed_allowed(ns(2, 3, 175461, cand=m.cand(48500, m.SAFE), check=True), []))
-        self.assertFalse(m.seed_allowed(ns(1, 4, 175460, check=True), []))
+        self.assertTrue(m.seed_allowed(ns(2, 3, 175463, check=True), []))
+        self.assertFalse(m.seed_allowed(ns(2, 3, 175463, cand=m.cand(48500, m.SAFE), check=True), []))
+        self.assertFalse(m.seed_allowed(ns(1, 4, 175462, check=True), []))
+        self.assertFalse(m.seed_allowed(ns(1, 3, 175460, check=True), []))
         self.assertTrue(m.seed_allowed(ns(6, 3, 175595, cand=m.cand(48500, m.REF), identity=True), []))
         self.assertFalse(m.seed_allowed(ns(6, 3, 175595, cand=m.cand(48600, m.REF), identity=True), []))
         self.assertFalse(m.seed_allowed(ns(6, 3, 175595, cand=m.cand(48500, m.SAFE), identity=True), []))
