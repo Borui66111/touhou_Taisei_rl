@@ -17,3 +17,13 @@ No other dev game was played. **Checks (`selected.json`):** identity = M167's co
 ## Film
 
 Rendered on six runners (`vid9-render-20261218`, one per stage) from the one committed `.tsr`; joined, frame-checked and recorded in `result.json`; files under `research/rsi/evidence/videos/G2-9_whole_game_48600_lunatic/`.
+
+## Result — VID-9 done: the whole Lunatic game on one credit, frame-exact
+
+Render runs 50206444363 / 50206475712 (six runners, all rc 0). `result.json` (all ten acceptance checks pass).
+
+- **Full film** `short143_48600_whole_game_lunatic_full.mp4`: 31 min 44 s, 29,274,557 bytes (≤ 30 MB), 384×288, 30 fps (every second presented frame).
+- **Highlight** `short143_48600_whole_game_lunatic_last_boss_highlight.mp4`: 90 s at 60 fps, 640×480, ending one second after the last boss is down (41.3 MB).
+- **Frame-exact:** 113,595 frames compared over the six stages, 0 position, projectile or laser-count mismatches, offset 0, every simulated frame shown except the last 15 of Stage 6, which fall after the last boss is down (the game's fade-out at the end of a replay, VID-8's rule).
+- **Film times:** stages start at 0:00, 3:41, 7:49, 12:28, 17:45, 23:25; last boss down at 31:40. 21 stills (boss, first life lost, defeat) next to the films.
+- **Seen in the decoded stills:** the Lunatic label, the game's own replay banner (`Replay: taisei-sim`), the Stage 3 boss's spell, four lives in reserve at the last boss's defeat.
