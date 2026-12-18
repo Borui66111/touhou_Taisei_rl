@@ -1,0 +1,39 @@
+{
+ "job_id": "m169-cp2-20261218",
+ "entry": "research/rsi/m169_safe_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M169 (lane B; prereg T-20261128-562; training T-20261128-570): CP2, SAFE-215 alone v OWN-215 (M165's committed CP2 games), 240 games, 6 shards.",
+ "matrix": [
+  {
+   "name": "cp2-s0",
+   "args": [
+    "m169-cp2",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "890600"
+   ]
+  },
+  {
+   "name": "cp2-s1",
+   "args": [
+    "m169-cp2",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "870600"
+   ]
+  },
+  {
+   "name": "cp2-s2",
+   "args": [
+    "m169-cp2",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "860600"
+   ]
+  }
+ ]
+}
