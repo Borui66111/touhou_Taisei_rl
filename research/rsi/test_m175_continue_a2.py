@@ -92,7 +92,10 @@ class A2(unittest.TestCase):
                 c.ROOT = real_root
 
     def test_cp2_arm_chain_takes_the_last_job_with_251(self):
-        import m175_cp2_eval as e
+        try:
+            import m175_cp2_eval as e
+        except ImportError as x:                                                 # the CI step without numpy / torch
+            self.skipTest(f'needs the CP2 driver stack: {x}')
         self.assertEqual(e.TRAIN_JOBS[-1], a2.JOB_CONT2)
         with tempfile.TemporaryDirectory() as t:
             res = pathlib.Path(t)
