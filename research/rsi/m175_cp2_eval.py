@@ -51,7 +51,7 @@ TRAIN_OUT = m175.OUT_DIR
 OUT_DIR, RESULTS, PARENTS = TRAIN_OUT / 'cp2', c74.RESULTS, list(c74.PARENTS)
 ARM, REF = 'safel251', 'safe251'
 WHO = (REF, ARM)
-TRAIN_JOBS = ('m175-train-20261219', 'm175-train-cont-20261219')                 # a lineage continued under Amendment A ends in the second
+TRAIN_JOBS = ('m175-train-20261219', 'm175-train-cont-20261219', 'm175-train-cont2-20261219')   # continued under Amendment A ends in the second, under A2 in the third
 M174_JOB = 'm174-train-20261218'
 SAFE251_SHA = {48500: '5e6fa31bd8d8bb41e0ec39ba71f328a81856609b92c06abf59f46d0d782de632',   # m174-train-20261218 runner manifests == states
                48600: '07d48dbd4264c988d3b31333859d44069a76d418974589055a6a777fe8e975f0',

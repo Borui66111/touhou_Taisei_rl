@@ -185,6 +185,7 @@ ALLOWED_ENTRIES |= {'research/rsi/m175_shield_inputs_train.py'}   # m175: M175 M
 ALLOWED_MODES |= {'m175-train'}
 ALLOWED_ENTRIES |= {'research/rsi/m175_continue.py', 'research/rsi/m175_cp2_eval.py'}   # m175: continuation path (Amendment A only) + its check; CP2 SAFE-L-251 v SAFE-251 alone (lane B)
 ALLOWED_MODES |= {'m175-cont', 'm175-contcheck', 'm175-cp2', 'm175-rest'}
+ALLOWED_ENTRIES |= {'research/rsi/m175_continue_a2.py'}   # m175: Amendment A2, a second continuation of a stopped Amendment-A continuation (supervisor NOTE 2026-12-19 08:05; lane B)
 ALLOWED_ENTRIES |= {'research/rsi/m174_killers.py'}                           # m174: M174 CP1 report addition, killer of every rollout hit by replay (lane A)
 ALLOWED_MODES |= {'m174-killers'}
 ALLOWED_ENTRIES |= {'research/rsi/m176_safe_whole_game.py'}                 # m176: M176 SAFE-215 as base of the final stack, whole game on one credit, Hard + Lunatic (lane A)
