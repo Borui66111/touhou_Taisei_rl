@@ -1,0 +1,19 @@
+{
+ "job_id": "m175-train-cont2-20261219",
+ "entry": "research/rsi/m175_continue_a2.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M175 Amendment A2 (lane B; T-20261128-592): second continuation of lineage 48700 from its stopped Amendment-A continuation (m175-train-cont-20261219, after 248) to index 251; window 241..248 rebuilt by digest-checked replay; counter continued; stop 128 + 3 x 25,088 + 200,704 = 276,096 (supervisor NOTE 2026-12-19 08:05).",
+ "matrix": [
+  {
+   "name": "train-safe-48700",
+   "args": [
+    "m175-cont",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "276096"
+   ]
+  }
+ ]
+}
