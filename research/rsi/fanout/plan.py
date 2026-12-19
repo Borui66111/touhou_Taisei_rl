@@ -191,6 +191,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m176_safe_whole_game.py'}                 # m1
 ALLOWED_MODES |= {'m176-step0', 'm176-w1', 'm176-w2'}
 ALLOWED_ENTRIES |= {'research/rsi/m177_alone_whole_game.py'}                # m177: M177 SAFE-215 alone, whole game on one credit, Easy, map (lane A)
 ALLOWED_MODES |= {'m177-step0', 'm177-w1', 'm177-w2'}
+ALLOWED_ENTRIES |= {'research/rsi/m178_safe_base_fresh.py'}                 # m178: M178 SAFE-215 v SHORT-143 as base of the final stack, whole game, fresh seeds, both arms (lane A)
+ALLOWED_MODES |= {'m178-step0', 'm178-cp1'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
