@@ -1,0 +1,29 @@
+{
+ "job_id": "m178-cp1-20261219",
+ "entry": "research/rsi/m178_safe_base_fresh.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M178 (lane A; prereg T-20261128-591): SAFE-215 v SHORT-143 under FULL + LASER, whole game on one credit, fresh seeds, both arms; shards 36-37 of 48 (two paired seeds each, SAFE then REF on each), stop 600,360 each (its own worst case), launched behind the preregistered launch gate (gates/upto_38.json).",
+ "matrix": [
+  {
+   "name": "cp1-s36",
+   "args": [
+    "m178-cp1",
+    "--shard",
+    "36",
+    "--hard-stop",
+    "600360"
+   ]
+  },
+  {
+   "name": "cp1-s37",
+   "args": [
+    "m178-cp1",
+    "--shard",
+    "37",
+    "--hard-stop",
+    "600360"
+   ]
+  }
+ ]
+}
