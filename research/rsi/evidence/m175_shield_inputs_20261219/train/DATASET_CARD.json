@@ -1,0 +1,2373 @@
+{
+ "arm": "safe",
+ "aux_fifo_start": {
+  "48500": [
+   {
+    "indices": [
+     208,
+     209,
+     210,
+     211,
+     212,
+     213,
+     214,
+     215
+    ],
+    "job": "m175-train-20261219",
+    "source": "SAFE-215's chain (M169 index 208..215), digest-checked replay"
+   },
+   {
+    "indices": [
+     232,
+     233,
+     234,
+     235,
+     236,
+     237,
+     238,
+     239
+    ],
+    "job": "m175-train-cont-20261219",
+    "source": "research/rsi/fanout/results/m175-train-20261219/train-safe-48500 indices 232..239 (digest-checked replay by M175's audit child)"
+   }
+  ],
+  "48600": [
+   {
+    "indices": [
+     208,
+     209,
+     210,
+     211,
+     212,
+     213,
+     214,
+     215
+    ],
+    "job": "m175-train-20261219",
+    "source": "SAFE-215's chain (M169 index 208..215), digest-checked replay"
+   }
+  ],
+  "48700": [
+   {
+    "indices": [
+     208,
+     209,
+     210,
+     211,
+     212,
+     213,
+     214,
+     215
+    ],
+    "job": "m175-train-20261219",
+    "source": "SAFE-215's chain (M169 index 208..215), digest-checked replay"
+   }
+  ]
+ },
+ "checks_ok": true,
+ "complete": false,
+ "continuations": "Amendment A T-20261128-589 (m175_continue.py); Amendment A2 per supervisor NOTE 2026-12-19 08:05 (m175_continue_a2.py) if used",
+ "created_by": "lane B worker",
+ "decisions_per_phase": 25088,
+ "excluded": "dev 42152-42167, the sealed range 43000-43099, M175 CP2 182552-182631, pipelines 187570-187579, every lane-A block (M174 172000-172899 and CP2 178906-178985, M176 / M178 whole-game seeds and pipelines)",
+ "executed_moves": "the move drawn from the policy's masked distribution on every decision (as M165)",
+ "extra_loss": "1.0 x mean of -log sum_{a in S} pi(a) on 64 counting rows of the aux buffer; S from the stored inputs x[552:570] and the wall mask (free for 30 frames)",
+ "inputs": "630 per decision: x[:612] as M169 / M174 (x[552:570] = first-hit frames of the swept projectile test, tti_fork_swept 1cef4bff); x[612:630] = m172.encoded(m172.Final().first(snapshot)), the final stack's shield first-hit frames per held move (QA-20: reads simulator values not on screen); Final's histories restart at every episode start",
+ "labels": {
+  "movement": "v3.1 (Stage 3) / v3-m3 (Stages 2, 4, 5, 6), replaced by the shield's move wherever the shield WOULD have overridden the played move",
+  "skill": "1 on the M98 rule-Bomb decisions (swept inputs) and on the death-bomb rule decisions (request AND Bomb valid under the native mask); the latter are listed in db/phase<j>.json; the M98 trigger is computed for the shield's best move, which is not the move played on overridden decisions"
+ },
+ "licence": "project-internal research data",
+ "name": "M175 SAFE-L training rollouts and labels (M169's recipe continued from SAFE-215 with 18 appended shield hit-time inputs, indices 216..251)",
+ "parents": "SAFE-215 = M169 index-215 models + Adam + skip layer, sha256 {\"48500\": \"adf54ab459c93bd5e82e76353c49f04532208a17776a7130ef3e6a6fd1236931\", \"48600\": \"2f979091805f8115c0b32dfa3b0696eae4b6cc2f3b41766abb54ba39c3e75b4e\", \"48700\": \"86f9340bc4bfac007a12f206400c8c696a2986dbf8d78b49a6967f02555c69be\"}",
+ "per_lineage": {
+  "48500": {
+   "charged_all_jobs": 1304576,
+   "complete": true,
+   "copied_or_manifest_mismatch": [],
+   "decisions_in_phases": 903168,
+   "files": {
+    "inputs175": [
+     {
+      "index": 216,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase216.json",
+      "sha256": "8d06910bc9c5a71b3e223fcd52b4195437afbdd8e0f5670211b6b76c67e9228a"
+     },
+     {
+      "index": 217,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase217.json",
+      "sha256": "df505fb551805a7c9563e059e1e1ca1a6d0fe1ae475367117f97affd8986be07"
+     },
+     {
+      "index": 218,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase218.json",
+      "sha256": "49256a09f5bf8c29ea703838c172dc846497abd573179eb313f84e321970681b"
+     },
+     {
+      "index": 219,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase219.json",
+      "sha256": "8e8fe7ad738885d0314352b25b34842f98f0517f7174ed241feb2f0918e2f44d"
+     },
+     {
+      "index": 220,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase220.json",
+      "sha256": "593ec26b532a8df0386d2f35f73ae94b5a9375f756a3c49fa2eb7fdaf48d716d"
+     },
+     {
+      "index": 221,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase221.json",
+      "sha256": "cadf1c1c53288de3e1fe5a0771b727acea41b11bf01d8253828df733d77c764a"
+     },
+     {
+      "index": 222,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase222.json",
+      "sha256": "bff919c8b4c8ed072f6e31af665eb0c3debb54d3108a5624a7925d66a7fe160d"
+     },
+     {
+      "index": 223,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase223.json",
+      "sha256": "ca25010fdc856e2d7257a1edebd42b477699a284793b6a32105bd1f9380f5c01"
+     },
+     {
+      "index": 224,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase224.json",
+      "sha256": "7fe53a397430ad147fc9d100eaa34883b085614b25c3d6202125e789db52c16f"
+     },
+     {
+      "index": 225,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase225.json",
+      "sha256": "e12ca2590eb5af7ee6b709ea8c9a858b519fe7bb734508bfee2b114d1e37d900"
+     },
+     {
+      "index": 226,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase226.json",
+      "sha256": "a0c729c738a3fbddd9b301ebe4f288abda84ef16961dbac1b848f97a69cadb4f"
+     },
+     {
+      "index": 227,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase227.json",
+      "sha256": "e3c429ae9f7c35bb1588524b728b778992d0c3e945b81c5ead82c727c5940240"
+     },
+     {
+      "index": 228,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase228.json",
+      "sha256": "981b12e45bfa26682e61ff17482ee4d39243b9924f0167e319f316f8495b8046"
+     },
+     {
+      "index": 229,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase229.json",
+      "sha256": "b5c73352964a9674619f44a6b33809c726bd3da138f7f1d542baa8ea360e9364"
+     },
+     {
+      "index": 230,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase230.json",
+      "sha256": "c5de6d6d5bc4933463b31011957f5466be5e2c7d7a5fdd035f4e7f7066116f7a"
+     },
+     {
+      "index": 231,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase231.json",
+      "sha256": "9624e647d5657778a033e2adc0cc16a4c053ea480bfb4324a0d1b5d9929304a3"
+     },
+     {
+      "index": 232,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase232.json",
+      "sha256": "a081a18981c1714dcb4a6015105e29c2e4a172ec6bc7a938853e1b693c941574"
+     },
+     {
+      "index": 233,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase233.json",
+      "sha256": "38adfb3ccf4347e2ecbf24db3fdf01510db265bb66d44805a71ddce3cabe869d"
+     },
+     {
+      "index": 234,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase234.json",
+      "sha256": "02bfc8e1125a7bf808d55e533920123adb4eff3e8c770af5cef4cb82bcff8c4c"
+     },
+     {
+      "index": 235,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase235.json",
+      "sha256": "a79f72178e8acccf520c1d53794b411a50828b47f703a90a50f6d7ccb16dc415"
+     },
+     {
+      "index": 236,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase236.json",
+      "sha256": "7ed500ff2e7b98f87fda3d7d48663824fbdf8033be1e31c4f17290d378787d87"
+     },
+     {
+      "index": 237,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase237.json",
+      "sha256": "1f34eaa3f8c3a69899e298ff0ce614378ef4872d9fbc28cacb240c77d2d12ed7"
+     },
+     {
+      "index": 238,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase238.json",
+      "sha256": "9bac4d227ec88c6769c75d02b28fc2dd190baa13140ef864b2639bfc131228ca"
+     },
+     {
+      "index": 239,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase239.json",
+      "sha256": "983744ff672d088de4a2997663b0e1b67d2acd4c56770b18600e4e732ef8c275"
+     },
+     {
+      "index": 240,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase240.json",
+      "sha256": "3cbbe1e881668df6007b5f1e16587d2a867c2caee1bbd0a80b5f01c2dbccf76b"
+     },
+     {
+      "index": 241,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase241.json",
+      "sha256": "572ed322422cc8b8c7a635feb9cd4a6c5769961e19c316dce4f91d66b5ed3a41"
+     },
+     {
+      "index": 242,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase242.json",
+      "sha256": "b9b78eea6d72d55a0034431ba20c683bc1738737345aa10e770591ef245bfb85"
+     },
+     {
+      "index": 243,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase243.json",
+      "sha256": "349eab81447d61a7bea4117bf8f07024754252ef220e77408104e97e69ebaeac"
+     },
+     {
+      "index": 244,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase244.json",
+      "sha256": "268812b8660b4dc783ff05d44defdec18f14ace7043d4b3ae26a86ba421cf8c7"
+     },
+     {
+      "index": 245,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase245.json",
+      "sha256": "8da6875f5a8f251199bd7dec59b8512daf135cb06698fa8e948e294250cffb0d"
+     },
+     {
+      "index": 246,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase246.json",
+      "sha256": "646235b7deb31356276863d8ce9b658dd30e49cb1d6f5e91b7462b4bdf5fa3ff"
+     },
+     {
+      "index": 247,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase247.json",
+      "sha256": "d00f0ad8381cb99ee1a6cb4ec6db6980b4ab9e829b148847d4f409798f3fa451"
+     },
+     {
+      "index": 248,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase248.json",
+      "sha256": "cf28e514c00c5c1036e3c1aa8738fbd9ac71530e9961a0b65a52949ff20cc40e"
+     },
+     {
+      "index": 249,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase249.json",
+      "sha256": "1d4f24013dcf0513668eb1554ec1e98ec4ae66ba61431f600750ca2d3227f84c"
+     },
+     {
+      "index": 250,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase250.json",
+      "sha256": "da6657d47df3e3144f34e9dd6da37b2be22ed1528793a314cd34b480f92f0386"
+     },
+     {
+      "index": 251,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase251.json",
+      "sha256": "61dae0c11865b552f8b4855b1b9ba022f7ef29acf7b183e5a8ef1c37577d111b"
+     }
+    ],
+    "labels": [
+     {
+      "index": 216,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase216.npz",
+      "sha256": "3ce8308325f564b387b09491d48be6282a367de3f146250a85ed450e766e1ae5"
+     },
+     {
+      "index": 217,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase217.npz",
+      "sha256": "3e3d90b586bd0a1157e278c59e330bbc9687f635b802bbca6a6a0b1b0fb3e991"
+     },
+     {
+      "index": 218,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase218.npz",
+      "sha256": "227d6dbfeb703e0ce8950b91ed215076de89f6e3eae63391e66d62102682df82"
+     },
+     {
+      "index": 219,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase219.npz",
+      "sha256": "8e701331ff42775bed714bc0b2095a0eafebbf20b47cffdd76c1f618fcb1f545"
+     },
+     {
+      "index": 220,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase220.npz",
+      "sha256": "dcc23f3f2e03f251838fbe265e70cfc97c97dcfa3eb9ecb9bf038e3ab4d724af"
+     },
+     {
+      "index": 221,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase221.npz",
+      "sha256": "06a91f7ba3ef98e7a90e7c604f8e91b5e052c33e461d975cd59f0287da7d4a4f"
+     },
+     {
+      "index": 222,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase222.npz",
+      "sha256": "c74d8c4ee45e730183e35e929d55a559b3e5c7fe3a2220a20ea659952fa37535"
+     },
+     {
+      "index": 223,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase223.npz",
+      "sha256": "3b38f53f13b8225450670dfd4b27152d0e97212f174466d667383310a7f3bbed"
+     },
+     {
+      "index": 224,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase224.npz",
+      "sha256": "c50d0e0ba1af5abb17577bf285b35494cbfd55b16808423f87f57fa8f48ef73d"
+     },
+     {
+      "index": 225,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase225.npz",
+      "sha256": "4d0448bd62089e532d2aad7cf84ea78fd933c24661240299120a47414ea9f5fa"
+     },
+     {
+      "index": 226,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase226.npz",
+      "sha256": "6e32cc8984512495c9ef9ea08562231795512d9f7a82076beae28c81f533d8db"
+     },
+     {
+      "index": 227,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase227.npz",
+      "sha256": "349670f011f94d6e7ed44adb8e80cac4db97e3bbad8fb18365160cd445c4db92"
+     },
+     {
+      "index": 228,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase228.npz",
+      "sha256": "57421147bcebb88c6a00552158170a6530bab9498fc70b6ed982e61d04be66ce"
+     },
+     {
+      "index": 229,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase229.npz",
+      "sha256": "c3de8fcf6e0b9540a9938787e5fabacc105e21bc24ff7f9b400fc20725dd88d6"
+     },
+     {
+      "index": 230,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase230.npz",
+      "sha256": "8104e67a6251678cdf27e195e22e08840a6ee812308aa415c7dc5a261053414b"
+     },
+     {
+      "index": 231,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase231.npz",
+      "sha256": "4301ee48304e37a939ac62c7ce6424a86d8bd0cd686f3c0a76647c96ae62c6a8"
+     },
+     {
+      "index": 232,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase232.npz",
+      "sha256": "54e7cb94bcf4c54f87a9623f105fa45c4018fa7603ca4b7cbd37fe7dc6a40fef"
+     },
+     {
+      "index": 233,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase233.npz",
+      "sha256": "6a9dac19d2b016394f14c73abd0a02e31ba15071a557d9921deb7d5a5cb04930"
+     },
+     {
+      "index": 234,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase234.npz",
+      "sha256": "10f3a46698a4f0e0bf0fe311d2110a8ffc978d92ce2264105b8fc3961413ddf2"
+     },
+     {
+      "index": 235,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase235.npz",
+      "sha256": "3151bbe7e22aa560f73c460c73652d3033aa198bd712d7dfaf22431e1c1c007b"
+     },
+     {
+      "index": 236,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase236.npz",
+      "sha256": "fe8e8602edb2c6d9b498fad364e97be333040b7603687f4b0f42b3d2f2f7a158"
+     },
+     {
+      "index": 237,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase237.npz",
+      "sha256": "d58fe0fceb7d4e38171d1ec77f134ad603a7cc0f0782863da01224aa4e7d1ee1"
+     },
+     {
+      "index": 238,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase238.npz",
+      "sha256": "6d2c97f67c0e3657c3f9c000837b3d60555c1b69bacdb8df452af3055e1ff25e"
+     },
+     {
+      "index": 239,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase239.npz",
+      "sha256": "d49bce8570bc3033a4f5aaca72cb3143282199d55496accfd50047c3a2927bd8"
+     },
+     {
+      "index": 240,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase240.npz",
+      "sha256": "91f561fa69a40413478fabf88f6c744ed97a6e0f8900c69f3ea2e6ffd957318b"
+     },
+     {
+      "index": 241,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase241.npz",
+      "sha256": "7dcebba94f0c89f3289e3d9049005219b82e00e6ad600596a210bf07a5c52d85"
+     },
+     {
+      "index": 242,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase242.npz",
+      "sha256": "217f9651d79b55501316a18726bdafe239549c8905375868d1b501876cd1029b"
+     },
+     {
+      "index": 243,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase243.npz",
+      "sha256": "d58df8885d27a0e9f0e04e6833476d019602e6ee5e72934cf95881753c8a44c5"
+     },
+     {
+      "index": 244,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase244.npz",
+      "sha256": "802b4e0c029832dcf1ecc8e909b979f34f187f99f68e2b90e23eb3fd69ea28bc"
+     },
+     {
+      "index": 245,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase245.npz",
+      "sha256": "ff3044ca58b3b229836149fd0092d1a6ac0236a8781c6c087f0b66da6b8ba13f"
+     },
+     {
+      "index": 246,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase246.npz",
+      "sha256": "314d5c33c941ace645031b114e52e276cee00133596caee435d89fd30752fb9f"
+     },
+     {
+      "index": 247,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase247.npz",
+      "sha256": "044c020c4d413bf104d0a6f4850c5586410c7750a66d215a1ce52ac6b164b29b"
+     },
+     {
+      "index": 248,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase248.npz",
+      "sha256": "a5717c1f467ee2222d1b91e846b9a4512be017d0457e83e99927f6de30103df6"
+     },
+     {
+      "index": 249,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase249.npz",
+      "sha256": "70dcf84ff01f8864c56ddfe2773acdb26e943747a3dbad532806bf072cc4ad19"
+     },
+     {
+      "index": 250,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase250.npz",
+      "sha256": "8b276430e443b3f4c44111dec6dd7e51697576fa1ea121e58bb680403d76bffa"
+     },
+     {
+      "index": 251,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/labels/phase251.npz",
+      "sha256": "a069a9cd64bbce192ba5840d797917ff4243c32bacaef0c0dfdbc6980ba373d2"
+     }
+    ],
+    "skill_labels": [
+     {
+      "index": 216,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase216.labels.npz",
+      "sha256": "909eca3395466326c2b3cb87d7642aaefb06188411ecb119947e55c0ce4deee0"
+     },
+     {
+      "index": 217,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase217.labels.npz",
+      "sha256": "070ad97e286a8a78312386f4578495be44bed12586557b13deddaa096b0d3bdf"
+     },
+     {
+      "index": 218,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase218.labels.npz",
+      "sha256": "85ea4383c07c613625fc77cf94af57a517a44f9d9004515fbc4f21b3c8eb3c93"
+     },
+     {
+      "index": 219,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase219.labels.npz",
+      "sha256": "749e75a56ebf1ca30358baa901d0ce3d4992652a4bbc22902be68ccee6e5206e"
+     },
+     {
+      "index": 220,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase220.labels.npz",
+      "sha256": "37c3fd64a41765e02e5a9e0c60790ee100d0c19dc08a78958ce3ea0c13c329db"
+     },
+     {
+      "index": 221,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase221.labels.npz",
+      "sha256": "646fb9b89960de55f32b88cd531fa77c65c9975b92ae451b3b97adca7941a148"
+     },
+     {
+      "index": 222,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase222.labels.npz",
+      "sha256": "c33f3ddec3c756f93f3850719a3a6a6e403f69ddbf98ab61cc833fe1ed09a94f"
+     },
+     {
+      "index": 223,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase223.labels.npz",
+      "sha256": "8245fb5f2414fb238d4453fa3395eab67716537ded73468da7dc190edfdcf245"
+     },
+     {
+      "index": 224,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase224.labels.npz",
+      "sha256": "9a9dcd5e9c9657f352a7c287e183adb4626822a771d38dfd556a52ccd72e3ba5"
+     },
+     {
+      "index": 225,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase225.labels.npz",
+      "sha256": "d0c042dc5a0e9de4f00c53012ae8f79011fc46d588252c50d2d3bb83f1211798"
+     },
+     {
+      "index": 226,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase226.labels.npz",
+      "sha256": "50b1d9a9defe8112ae687679b095b5912f252c62f8dc384e641a403ad0668c07"
+     },
+     {
+      "index": 227,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase227.labels.npz",
+      "sha256": "567a29122a75f2c0a0a127f06475565940043a2d87f42d363acf976b1fe49731"
+     },
+     {
+      "index": 228,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase228.labels.npz",
+      "sha256": "8edb2896ce348873f6a8efda7905b77a6c164bd44a77d030baebcafc393af183"
+     },
+     {
+      "index": 229,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase229.labels.npz",
+      "sha256": "6df7897ca8176c34c78790b09331f472ecdee8da8d03bd0793feca7b67de4a69"
+     },
+     {
+      "index": 230,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase230.labels.npz",
+      "sha256": "16a4370eddc6c0b9472fb2b823ac92a580ae8b83144880195a75b38ca6d525ee"
+     },
+     {
+      "index": 231,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase231.labels.npz",
+      "sha256": "46c1eacce0636b40bdf16a33bfc1487c90d544bcff1e92313fc8826402d6b5e3"
+     },
+     {
+      "index": 232,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase232.labels.npz",
+      "sha256": "1ad757dc3e895431019a3507efe99a20312be34e693eb3ac3c6058199298a2db"
+     },
+     {
+      "index": 233,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase233.labels.npz",
+      "sha256": "2dff85ed34c97764addac140cfc27d48e66c970fb4bfc97263e47391f2f07ecc"
+     },
+     {
+      "index": 234,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase234.labels.npz",
+      "sha256": "6ba0084991f46b3f9f516476a599beef7e5f8c7283244ad03e38c43a6a15b61f"
+     },
+     {
+      "index": 235,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase235.labels.npz",
+      "sha256": "99914c53a40ebea01c2bba9b75f29fade40ba9206dd3e992356d31328c8ea905"
+     },
+     {
+      "index": 236,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase236.labels.npz",
+      "sha256": "dc0eca92e67636399be7d493e3d3f0a48c56fd96375af9451a04c926d6f22439"
+     },
+     {
+      "index": 237,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase237.labels.npz",
+      "sha256": "07a6430e939b17ec999221e89567687011d82e41f8641edb6975d668564d5f80"
+     },
+     {
+      "index": 238,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase238.labels.npz",
+      "sha256": "7297f3f1418029b61c7ef48fa3a8f23d5a5ed46b246d6d77157c121d35e8a76c"
+     },
+     {
+      "index": 239,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase239.labels.npz",
+      "sha256": "7f59f2192488b0a621391e33e30a2405565a68e3bfe50cb7b8afbe9193fd9949"
+     },
+     {
+      "index": 240,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase240.labels.npz",
+      "sha256": "088f6c708d98b6dd366123c9fbce84817f2d257bd58fb49a3fa900fbe1544eae"
+     },
+     {
+      "index": 241,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase241.labels.npz",
+      "sha256": "d595707a346263694737982f19168aaf365778c644a517aa98404bd50f902f29"
+     },
+     {
+      "index": 242,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase242.labels.npz",
+      "sha256": "2ac6006d97f45d2948f3fd0f0c22b81bb8115f0d6691e40686dd14f7979e6c60"
+     },
+     {
+      "index": 243,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase243.labels.npz",
+      "sha256": "883f198b430b3f8f2ab2bb9ab0f5d7f5109118b165f6ec3b67933973f91a9e00"
+     },
+     {
+      "index": 244,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase244.labels.npz",
+      "sha256": "ecd9e1497bde40e4dd998a892a3549aa157db038db776aeb6df55d0c45505fed"
+     },
+     {
+      "index": 245,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase245.labels.npz",
+      "sha256": "0bb05b511dc1873fc590af61315d41d226f2403c229e8ce72d5780aeb5d38e07"
+     },
+     {
+      "index": 246,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase246.labels.npz",
+      "sha256": "cb901593aa839ccea87b9db45c685346bfa07154deb0effa2f32c3340122cea0"
+     },
+     {
+      "index": 247,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase247.labels.npz",
+      "sha256": "4739b4f3ffa72da32301eb2d157b930aed5a719835323bc2b284114cbecdf502"
+     },
+     {
+      "index": 248,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase248.labels.npz",
+      "sha256": "fbf0dcc8bf131f024832c68d01acf93414f82fbb8eb6867b68ceef5de236eaa9"
+     },
+     {
+      "index": 249,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase249.labels.npz",
+      "sha256": "5bd17bdb0c4798220adf0c3366503a32701e36d92d3530a22a0b2563cd432057"
+     },
+     {
+      "index": 250,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase250.labels.npz",
+      "sha256": "58e13c8599f7a4bec4a81beeadca9279f462d1222d4b9d33241a3195fe7a28c3"
+     },
+     {
+      "index": 251,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase251.labels.npz",
+      "sha256": "67ab4ac2dc677ed604d3b89b1db92699dc88db741e36e595c0f12e8217b3e160"
+     }
+    ],
+    "skill_rows": [
+     {
+      "index": 216,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase216.rows.jsonl.gz",
+      "sha256": "6f5dacc573c16904f7b53fe903224b63a8a0fa01d5949af81cd4eb0a466af738"
+     },
+     {
+      "index": 217,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase217.rows.jsonl.gz",
+      "sha256": "4aea72631fb62f6d31630fd21647667c596d4fb7ce57d38976c16bfdec0199b8"
+     },
+     {
+      "index": 218,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase218.rows.jsonl.gz",
+      "sha256": "4d45261ca43f8c65dbaf7487d08e89ffb1ab9e135b3badadd4f3e0c1f20335d9"
+     },
+     {
+      "index": 219,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase219.rows.jsonl.gz",
+      "sha256": "c53d5ae4a288f935bf865bff32353a05135d2760950a37982dfe2c63d7cf707c"
+     },
+     {
+      "index": 220,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase220.rows.jsonl.gz",
+      "sha256": "70c232293992f945e98f33e9981465ff3e7a49ecde07bcd95b9997176f98d76b"
+     },
+     {
+      "index": 221,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase221.rows.jsonl.gz",
+      "sha256": "f0136de951e535b025ef49f6497d5437312ec378e19cbd4371beb00ed89a9d0f"
+     },
+     {
+      "index": 222,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase222.rows.jsonl.gz",
+      "sha256": "d9e30ce62a784392a44587ae65bb2d53c5f6c38167c7334820aef21392e4a480"
+     },
+     {
+      "index": 223,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase223.rows.jsonl.gz",
+      "sha256": "d78f00521c742c9dda10573f679e05d3a101cc4bf731b9b9fd8d0591fef6c864"
+     },
+     {
+      "index": 224,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase224.rows.jsonl.gz",
+      "sha256": "1fe5ee7c4e4bae4e0526c8ab49bd6f328ade4c4950620f650e0c36b10a66389d"
+     },
+     {
+      "index": 225,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase225.rows.jsonl.gz",
+      "sha256": "5c41a6a51d4a205f931576e8508e65be3b4e1d51fdb4b58954a52ae351c7d590"
+     },
+     {
+      "index": 226,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase226.rows.jsonl.gz",
+      "sha256": "a28ad1be74466130e7237a62c2c33b4b8d7235dd7e1e09eb93deabf5ec87a739"
+     },
+     {
+      "index": 227,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase227.rows.jsonl.gz",
+      "sha256": "bd00a87dbc5bc8b5a9b4e3bc7101ad4c60f60ab76528fdd4220a3f5097848ac0"
+     },
+     {
+      "index": 228,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase228.rows.jsonl.gz",
+      "sha256": "c8e258b034d000abdbcc103077e1107269218280c15489d1d9063c683398af90"
+     },
+     {
+      "index": 229,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase229.rows.jsonl.gz",
+      "sha256": "20374d686acadc9e90ac35b8bc16912dae77b1ff8aff3ace810e56df73828964"
+     },
+     {
+      "index": 230,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase230.rows.jsonl.gz",
+      "sha256": "ff5f95240e2ac542672d9d7afcf205ac74ba423a829d6ebe7e4f0a27b7064399"
+     },
+     {
+      "index": 231,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase231.rows.jsonl.gz",
+      "sha256": "15e375c97526e3ee5be0f8bd55db1cfc04c678d46e42875d4c79861827c23a13"
+     },
+     {
+      "index": 232,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase232.rows.jsonl.gz",
+      "sha256": "2a7b1c8c37987ca9889875c9df315256699300f065584b7192409f6ffa2ad46b"
+     },
+     {
+      "index": 233,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase233.rows.jsonl.gz",
+      "sha256": "f2c6ff217108bd8cef9e1e25dacf62399aed4b7efeb1e240d044d55ac0982a25"
+     },
+     {
+      "index": 234,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase234.rows.jsonl.gz",
+      "sha256": "7f37d159235864f986badec7e0a79213ff70fd79f436a2d3f4448c87d15a6353"
+     },
+     {
+      "index": 235,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase235.rows.jsonl.gz",
+      "sha256": "68697ede7a9b8cd931892dbdfce8f6f656a119466d3712a3a7837a6e766db520"
+     },
+     {
+      "index": 236,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase236.rows.jsonl.gz",
+      "sha256": "1242c515745fb6dd20c42884297109871e5073ff3eec444be124e2bb9b2dd2a7"
+     },
+     {
+      "index": 237,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase237.rows.jsonl.gz",
+      "sha256": "ae44629d72f6432ef16bfce346ea442de6aabf3ea8a9e917249ec43ec4c380c4"
+     },
+     {
+      "index": 238,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase238.rows.jsonl.gz",
+      "sha256": "9a8c14384cd16cb99a3cc4b67b133e5b05240fc818740033e0e790e82dcdd2fd"
+     },
+     {
+      "index": 239,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase239.rows.jsonl.gz",
+      "sha256": "479023c20c579d192a35b30d037d954ece78876c45ccd04f4a3cb197fdc0624a"
+     },
+     {
+      "index": 240,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase240.rows.jsonl.gz",
+      "sha256": "55cdac3ffe125cdf1925724aecf099ecb037841feca5dd559d0f5d397b23cb24"
+     },
+     {
+      "index": 241,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase241.rows.jsonl.gz",
+      "sha256": "d9f3389e1fcde883a600599ff38e801c17b366d04f677cdf17c4b537ee05c9d1"
+     },
+     {
+      "index": 242,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase242.rows.jsonl.gz",
+      "sha256": "bf496a18eb9c6efee1fe95b22700c069347cc62a2a1f495f2642496491019903"
+     },
+     {
+      "index": 243,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase243.rows.jsonl.gz",
+      "sha256": "d5d547d8ad7467aa24d6fa7bf2773e5442f2bb2e7271d1b961ce9ad4a2c4852e"
+     },
+     {
+      "index": 244,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase244.rows.jsonl.gz",
+      "sha256": "d0fe85890770c3f07e079a6cdc7511121c45d17c40efbb7f90a3d224446c39db"
+     },
+     {
+      "index": 245,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase245.rows.jsonl.gz",
+      "sha256": "2d73d2253af609decd71bd6d9dcc5df3ead3bb9ef4ff84a48b56220e769818b1"
+     },
+     {
+      "index": 246,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase246.rows.jsonl.gz",
+      "sha256": "752913cfe9cdd0eb45b3905925c46cd88c29658d48657f23afcf909f70b6a2d5"
+     },
+     {
+      "index": 247,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase247.rows.jsonl.gz",
+      "sha256": "c141ce23ea7bcb359de967eb9313ec0151fa065711543507c1c14f8153cf5873"
+     },
+     {
+      "index": 248,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase248.rows.jsonl.gz",
+      "sha256": "a500fcedd23ab51cdb7e5b6935eb641b35d2b7760bf826a79016649042e26954"
+     },
+     {
+      "index": 249,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase249.rows.jsonl.gz",
+      "sha256": "a2c71917cf0e2a90e2652acd7e01a4599cdbe8461cf00723c6a53940488af778"
+     },
+     {
+      "index": 250,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase250.rows.jsonl.gz",
+      "sha256": "3ffa2dacf10193848a9f7289e67622a7c11e584a71319c01a099eda25b9de360"
+     },
+     {
+      "index": 251,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/skill/phase251.rows.jsonl.gz",
+      "sha256": "72fb0490b8afbec1df153505c7f97ea670dd1e7f2095f915a925909a00cd1b57"
+     }
+    ],
+    "steps": [
+     {
+      "index": 216,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase216.steps.jsonl.gz",
+      "sha256": "68f92e0c53469c16bfeefe0f155db525da788c28652651da67a6a616cd3a9a2e"
+     },
+     {
+      "index": 217,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase217.steps.jsonl.gz",
+      "sha256": "83f819da05c1d3111ae4bf3d01318f860b14d0c8e20d4d4e5093fdc985476488"
+     },
+     {
+      "index": 218,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase218.steps.jsonl.gz",
+      "sha256": "c8739398edc7042c83697b2095c7564463b19638546e7cc18d8b75082379019c"
+     },
+     {
+      "index": 219,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase219.steps.jsonl.gz",
+      "sha256": "5c73dbd18ea5bf02a60d9c192efeeebfbbb5d07a7c34afce1e399876e14ec6e0"
+     },
+     {
+      "index": 220,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase220.steps.jsonl.gz",
+      "sha256": "09a640bb64e740d3bae81f852f75031b0d4b50dad3ca15fcbed5cf2b65b2bd4f"
+     },
+     {
+      "index": 221,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase221.steps.jsonl.gz",
+      "sha256": "f8382b7858e7c3e94562ed41f55e37977898b5aaa90514721024741181045a0e"
+     },
+     {
+      "index": 222,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase222.steps.jsonl.gz",
+      "sha256": "17e7eefe5b8e29afc8c60780949d61cf01a2fa66d0be07c1f3c328b0a8dd01e3"
+     },
+     {
+      "index": 223,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase223.steps.jsonl.gz",
+      "sha256": "bbca92d5bfe15954f1002373aa8156e317b1bc8e3b9043c048f39ddffcc833ee"
+     },
+     {
+      "index": 224,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase224.steps.jsonl.gz",
+      "sha256": "e203b5233d25056ee0901b773e6ccf0264d567337e34114f858743801cb7dbf5"
+     },
+     {
+      "index": 225,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase225.steps.jsonl.gz",
+      "sha256": "536bf2dd361136aaa7481d893556ff9bedf1c823691e85a768a260584b32989b"
+     },
+     {
+      "index": 226,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase226.steps.jsonl.gz",
+      "sha256": "3cbacb81f811af3077a2b81d3bb3075f8220e745e1652fb2f75284dfe1c5c250"
+     },
+     {
+      "index": 227,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase227.steps.jsonl.gz",
+      "sha256": "1d4c9db80d1fbeac68b3bc9d3b81b09f92cef024f20b3c74d07f5f278a25e520"
+     },
+     {
+      "index": 228,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase228.steps.jsonl.gz",
+      "sha256": "6432f869da7a2aa109826deb758264f1e6b853bd1ae15beac49e2ed4b0164f9c"
+     },
+     {
+      "index": 229,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase229.steps.jsonl.gz",
+      "sha256": "39a042e6df32558627ea006daa15d8b2a1fe2764b6b6c603204a0c5a480ca8a6"
+     },
+     {
+      "index": 230,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase230.steps.jsonl.gz",
+      "sha256": "373fcad6f09d224bf5c33832294bfc55f1fa45f92b0bf07b95fc4431cb95cdac"
+     },
+     {
+      "index": 231,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase231.steps.jsonl.gz",
+      "sha256": "508703a906d374f1fdccf40c8c8c2703e8148557cf9de271d4f2ea1c6c086ecd"
+     },
+     {
+      "index": 232,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase232.steps.jsonl.gz",
+      "sha256": "44a2b5f9e5ce03092deb2c2bc5a8de23918852ea27ab7c239c39edcebabf74b0"
+     },
+     {
+      "index": 233,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase233.steps.jsonl.gz",
+      "sha256": "df5604fb0685670766abb791f539ae25e22d760a44c5270401807508f41507c2"
+     },
+     {
+      "index": 234,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase234.steps.jsonl.gz",
+      "sha256": "ee1d5aa50572751424bf200084989421c010ec8ee0bb32feaec2c23766effe21"
+     },
+     {
+      "index": 235,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase235.steps.jsonl.gz",
+      "sha256": "368dcf47d30dc6d46e8ea30327e37f2f60c004102964e5380f0e488a4c9804ab"
+     },
+     {
+      "index": 236,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase236.steps.jsonl.gz",
+      "sha256": "7fe79c9a0deea7ac104d3fb44ea13b84cfadcf911aba3a72690ef223426aa9ac"
+     },
+     {
+      "index": 237,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase237.steps.jsonl.gz",
+      "sha256": "98adfb05c3d5b84875fad8a653e03b913236acd97fb7443195e6a91323dcc9d3"
+     },
+     {
+      "index": 238,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase238.steps.jsonl.gz",
+      "sha256": "16d81201afbc2fc6734fa6d9fde1146ce722a00b429de9666ae74f441cfbe4b4"
+     },
+     {
+      "index": 239,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase239.steps.jsonl.gz",
+      "sha256": "ddc69218f4ec77aeb3c71f0b27dd87ac1f0cd960c91cfa75ef402de9c8d56ef0"
+     },
+     {
+      "index": 240,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase240.steps.jsonl.gz",
+      "sha256": "ea1ace3844f12118dd82b9c7ac727ace7bd734f1641a9e590571dd70391a5513"
+     },
+     {
+      "index": 241,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase241.steps.jsonl.gz",
+      "sha256": "0e3f7a61a1d2f8801a451310a8604e183d5013077e47639994e7cb6a74470cca"
+     },
+     {
+      "index": 242,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase242.steps.jsonl.gz",
+      "sha256": "74df63d417a0869b1d720ac0959a46654bc149d3cb29080952e49be37e4d740c"
+     },
+     {
+      "index": 243,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase243.steps.jsonl.gz",
+      "sha256": "38b08565021b63f375ced71a4c116f5a1f7c993cd01107f3ec1262b036093c67"
+     },
+     {
+      "index": 244,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase244.steps.jsonl.gz",
+      "sha256": "45acef8873fd08a58d5657a2128674744c1f94d66ee4d5a8df0021c6a2ff34b7"
+     },
+     {
+      "index": 245,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase245.steps.jsonl.gz",
+      "sha256": "3f1decd8810828210c3055bd05b173109a170ae4ca72d930d8da9078c8082037"
+     },
+     {
+      "index": 246,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase246.steps.jsonl.gz",
+      "sha256": "56fc18a663d189b7aac9dc7082bb6df1f8d2d95f5c8ef0535d63b014f6ad18e2"
+     },
+     {
+      "index": 247,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase247.steps.jsonl.gz",
+      "sha256": "b8cb88ddbc6c12ebef77bb4c4423905437be45499f3691ba38cec36c0bf248dc"
+     },
+     {
+      "index": 248,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase248.steps.jsonl.gz",
+      "sha256": "3105322b8da40529c965f4892529c9d9a8c1e27eeb2aa8508642322b683ccdf8"
+     },
+     {
+      "index": 249,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase249.steps.jsonl.gz",
+      "sha256": "944542d8db702f25efefab6430ea73254c80d11e054bc79bddbc545328debbdb"
+     },
+     {
+      "index": 250,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase250.steps.jsonl.gz",
+      "sha256": "8f05a52156012c2ff513158de0522b4d298e80fd354a5be66039d479b3def5bb"
+     },
+     {
+      "index": 251,
+      "path": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500/steps/phase251.steps.jsonl.gz",
+      "sha256": "96e59fd753862e4368ceb73783bcdec64093b9555b59d9dc436ae100d1ea75ef"
+     }
+    ]
+   },
+   "game_seeds": {
+    "all_in_block": true,
+    "block": [
+     188456,
+     188755
+    ],
+    "count": 108,
+    "max": 188563,
+    "min": 188456,
+    "unique": true
+   },
+   "indices_present": [
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232,
+    233,
+    234,
+    235,
+    236,
+    237,
+    238,
+    239,
+    240,
+    241,
+    242,
+    243,
+    244,
+    245,
+    246,
+    247,
+    248,
+    249,
+    250,
+    251
+   ],
+   "missing_files": [],
+   "schedule_stage_mismatch": [],
+   "segments": [
+    {
+     "aux_fifo_source": "SAFE-215's chain (M169 index 208..215), digest-checked replay",
+     "aux_fifo_start": [
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215
+     ],
+     "charged": 802816,
+     "complete": false,
+     "continuation": null,
+     "cpu": "Intel(R) Xeon(R) 6975P-C",
+     "hard_stop": 1104000,
+     "job": "m175-train-20261219",
+     "job_dir": "fanout/results/m175-train-20261219/train-safe-48500",
+     "played": [
+      216,
+      239
+     ],
+     "rc": 1,
+     "run_id": "50359291115",
+     "stopped_resume": "resume_model_phase239.pt",
+     "wall_s": 17257.2
+    },
+    {
+     "aux_fifo_source": "research/rsi/fanout/results/m175-train-20261219/train-safe-48500 indices 232..239 (digest-checked replay by M175's audit child)",
+     "aux_fifo_start": [
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239
+     ],
+     "charged": 501760,
+     "complete": true,
+     "continuation": {
+      "amendment_mark": "M175 Amendment A",
+      "copied_files": 412,
+      "from_job": "research/rsi/fanout/results/m175-train-20261219/train-safe-48500",
+      "k": 239,
+      "next_episode_index": 72,
+      "resume_model_sha256": "ba87c12ddbc9474128d44534d43bc11d23fe3cb1179dd2c668ee097ba95878cf"
+     },
+     "cpu": "AMD EPYC 9V74 80-Core Processor",
+     "hard_stop": 501888,
+     "job": "m175-train-cont-20261219",
+     "job_dir": "fanout/results/m175-train-cont-20261219/train-safe-48500",
+     "played": [
+      240,
+      251
+     ],
+     "rc": 0,
+     "run_id": "50410994981",
+     "stopped_resume": null,
+     "wall_s": 11152.6
+    }
+   ],
+   "torch_seed_range": [
+    4850216,
+    4850251
+   ],
+   "whole_chain_dir": "fanout/results/m175-train-cont-20261219/train-safe-48500/m175_safe_of_48500"
+  },
+  "48600": {
+   "charged_all_jobs": 627200,
+   "complete": false,
+   "copied_or_manifest_mismatch": [],
+   "decisions_in_phases": 426496,
+   "files": {
+    "inputs175": [
+     {
+      "index": 216,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase216.json",
+      "sha256": "d38b1be0fda09e0e5545fa19ce3df36deca1f1b0ccb04a2538e894a3dbddccf7"
+     },
+     {
+      "index": 217,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase217.json",
+      "sha256": "040138897a1844704f180c00fbdd016ac7ad0f991ae9150c0a57c9568f4d025f"
+     },
+     {
+      "index": 218,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase218.json",
+      "sha256": "61b62d02929ddc4d5f7bf1f8173848d6da3d76f2826036fdbbd7716a1b1161ae"
+     },
+     {
+      "index": 219,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase219.json",
+      "sha256": "119528ed570713f50aff67fe5210060f0d70c522f58794cae2b599039a60b6a0"
+     },
+     {
+      "index": 220,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase220.json",
+      "sha256": "609cb3442a8ae84d9f06d8cf43e9f06d36cd20706c1b90774502204247e77d12"
+     },
+     {
+      "index": 221,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase221.json",
+      "sha256": "f696b5ddd710d6b6498418a6a56b6ee36d4dc7c08e3798222e609c73a558cf74"
+     },
+     {
+      "index": 222,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase222.json",
+      "sha256": "2f5208a922cac5d3f80035ef2298290e6c4205acba4ff7499f8d7590aff40ff5"
+     },
+     {
+      "index": 223,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase223.json",
+      "sha256": "d00528f46668e884703c5817410cf7e9a779057c09aa5f653dcadeb9cdd0e650"
+     },
+     {
+      "index": 224,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase224.json",
+      "sha256": "4995900a82a5f47caec5de5c62d59e31624942c8b235dea58de0338e3ff49c19"
+     },
+     {
+      "index": 225,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase225.json",
+      "sha256": "c051e2770f173cee352cbd427aea6a21770d5ada5097f85b2981e962bd43b261"
+     },
+     {
+      "index": 226,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase226.json",
+      "sha256": "a50c6a291ec3d695b2dc3d53b481ab0d8bc3aac35e0e63527f44c9021326936d"
+     },
+     {
+      "index": 227,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase227.json",
+      "sha256": "7849bec6d509015539e7174e290edfd402a00f8097184d2877a6af39ab07d7c4"
+     },
+     {
+      "index": 228,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase228.json",
+      "sha256": "2859764139e8b4abd401a7dd50ae9dfac142070364b996731f8efb06b337c642"
+     },
+     {
+      "index": 229,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase229.json",
+      "sha256": "28c2b61fb91f3abaf2c1158853a92976d893a76abc2ecfcd80b6689e46c07737"
+     },
+     {
+      "index": 230,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase230.json",
+      "sha256": "c37670625383128c2e4b6419a4cf3ea40e5c1e46fc6bc706a2e11dc10e9f95f3"
+     },
+     {
+      "index": 231,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase231.json",
+      "sha256": "afb07e4a2e72e83af5ce494f5f3d1346fb25d8c9144f65933c31d912e10bfb95"
+     },
+     {
+      "index": 232,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase232.json",
+      "sha256": "dc97496e259306fe9fcabafc28429d41792b7fb38cda7d5bc9faf1f98db9d804"
+     }
+    ],
+    "labels": [
+     {
+      "index": 216,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/labels/phase216.npz",
+      "sha256": "bd6c787c80cc275fa77e68a90d74cdb2530a5972d264e8ba74c271fca92f08f5"
+     },
+     {
+      "index": 217,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/labels/phase217.npz",
+      "sha256": "88b3e5dc117d50b63ad7309174bfb1d7b593d9111f162090aa730b01a7a278da"
+     },
+     {
+      "index": 218,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/labels/phase218.npz",
+      "sha256": "70afba22ec77057dc1be38e4d7f35fb772e8e06f46db62425076afca25aece41"
+     },
+     {
+      "index": 219,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/labels/phase219.npz",
+      "sha256": "9faa6f4e35f2a14863464a15d283507b55c6504a30351ff50a25e6ca0f4c7e6e"
+     },
+     {
+      "index": 220,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/labels/phase220.npz",
+      "sha256": "044f831bc5f3625b87317e31ec1177cc8fca5d08d472585c760e20e8b8f8880e"
+     },
+     {
+      "index": 221,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/labels/phase221.npz",
+      "sha256": "272ff0c6fa77f5f9e4f0875c5aec54901f1a434329bf11a45dbf6b968047d9e2"
+     },
+     {
+      "index": 222,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/labels/phase222.npz",
+      "sha256": "634c2e96d3f76eda5071d4127af1513478e9dff9d1a3345381b4c163a73c7183"
+     },
+     {
+      "index": 223,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/labels/phase223.npz",
+      "sha256": "bc06fc4e871013d80e59b0e95cae059129d9ce0bebb3350ae28f95f6be1d2861"
+     },
+     {
+      "index": 224,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/labels/phase224.npz",
+      "sha256": "914dac67bf546a07b9251bdf7567976bbfbbb6657be53c2f825cfcb0632ae7dc"
+     },
+     {
+      "index": 225,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/labels/phase225.npz",
+      "sha256": "163eb5b2554b55d5bf9b22c04950ce7d5a79221cb36bf64a3f39b43e1a891b5d"
+     },
+     {
+      "index": 226,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/labels/phase226.npz",
+      "sha256": "795699e17314868c35841ef560884d9d9f8946248ac7be45c91e1d032267b6a7"
+     },
+     {
+      "index": 227,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/labels/phase227.npz",
+      "sha256": "059c4c2be2b7a7d1488083b6df17161aab606b431d99a210fa41d4e5efb597db"
+     },
+     {
+      "index": 228,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/labels/phase228.npz",
+      "sha256": "5536b5bd3e806aea4f659dd1cedd42d739a13f58362060fea1acf8cc829d2bdd"
+     },
+     {
+      "index": 229,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/labels/phase229.npz",
+      "sha256": "90be12f2731a938955f80a39a139127e3e0c2be3a0a6572302c3db6a7b234852"
+     },
+     {
+      "index": 230,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/labels/phase230.npz",
+      "sha256": "fcdf80aa2ca614060483d110b6302f40b7472a8f524bd40bdd2a8c1bdf33489c"
+     },
+     {
+      "index": 231,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/labels/phase231.npz",
+      "sha256": "0630e5fdcfa5c2fd74de2f3744c8b3ded0073ef5fc069484ad047bea1fd0b2d9"
+     },
+     {
+      "index": 232,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/labels/phase232.npz",
+      "sha256": "0578cf8ab5bea6725fb88b33cbf9dac2a932af120f2be292886bbb48686d06fa"
+     }
+    ],
+    "skill_labels": [
+     {
+      "index": 216,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase216.labels.npz",
+      "sha256": "4f01d5c32883b56681ef970984c508d95261480d6fe8a03f69b67f8c371d7ba7"
+     },
+     {
+      "index": 217,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase217.labels.npz",
+      "sha256": "0c54c0aaec7c6043e280b36747d517ccb04cd839cfc169f54952a205ff64b540"
+     },
+     {
+      "index": 218,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase218.labels.npz",
+      "sha256": "7c4c5d10912fcfcd6c3267425322298161112ccb076995a4db4ab270f7e05723"
+     },
+     {
+      "index": 219,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase219.labels.npz",
+      "sha256": "78416c7be3d402c43dc86e0b124c6ccbed1f5968d7a79d949eececf6274d3f59"
+     },
+     {
+      "index": 220,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase220.labels.npz",
+      "sha256": "f8f31443cde39165d54ea9064e0b5059149254d86e196263b08c0d19a7ebab44"
+     },
+     {
+      "index": 221,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase221.labels.npz",
+      "sha256": "581643fac8e8e04a000c06e21b0d464bbcbf53eab1d306eb0fa84172b580ac4a"
+     },
+     {
+      "index": 222,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase222.labels.npz",
+      "sha256": "3754ba3a2051f31abd9241333cf7ebe64f006625c466ecfa275d53f53f7cf42e"
+     },
+     {
+      "index": 223,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase223.labels.npz",
+      "sha256": "92dfdf0f4571a7564ac3af2b9171314b597fd5bee70ca6b6700962cfdc888f4f"
+     },
+     {
+      "index": 224,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase224.labels.npz",
+      "sha256": "7919373343d02d1da796f8159c24884cb8486f8b08190a8b71d6ce3ae8fd6753"
+     },
+     {
+      "index": 225,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase225.labels.npz",
+      "sha256": "c5497956f38ea2e54162b3eeeaf1338ea459b15c2c2821199c0a28ff80c29efb"
+     },
+     {
+      "index": 226,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase226.labels.npz",
+      "sha256": "81f276c14975d6f62fa65a22fcec31c66b79068281a6ea96d9158a780955fd2f"
+     },
+     {
+      "index": 227,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase227.labels.npz",
+      "sha256": "0c5d68db641d77f227f75ca5467f11f9d90c90c7dc725ec22bbd14bbfd149722"
+     },
+     {
+      "index": 228,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase228.labels.npz",
+      "sha256": "7812bcb681078c194aa306567b6bdaf56706ea7858710c0798e0127c50722e2e"
+     },
+     {
+      "index": 229,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase229.labels.npz",
+      "sha256": "ace3d1d822520e63452389ce135ff30e06252189f822ac1215a2d9d852fce7e7"
+     },
+     {
+      "index": 230,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase230.labels.npz",
+      "sha256": "8cbbd1b6deb7101fa656527d8ee04a791ab7c894c15d93f882034d4a66f0f47c"
+     },
+     {
+      "index": 231,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase231.labels.npz",
+      "sha256": "44c3590a690ab0992645661e7c126e1ebf99c65ea1c0704a7e253500fccc2780"
+     },
+     {
+      "index": 232,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase232.labels.npz",
+      "sha256": "52aaa0ac35b440131454a4a7c27969931febca970bde10ed7f3189a8b5185506"
+     }
+    ],
+    "skill_rows": [
+     {
+      "index": 216,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase216.rows.jsonl.gz",
+      "sha256": "c68733bce9bcf436f8972c9e5652d53709835f0c3db8a2575a35c8472ffa5a2f"
+     },
+     {
+      "index": 217,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase217.rows.jsonl.gz",
+      "sha256": "ee4e25032775ed65738e043017a2f31997586e5369a1fc53e189b661f45e6875"
+     },
+     {
+      "index": 218,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase218.rows.jsonl.gz",
+      "sha256": "9e4f3160fbd8180ce678e0c321c337dc5d5f5b1050d35b96ff0799c099f223c9"
+     },
+     {
+      "index": 219,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase219.rows.jsonl.gz",
+      "sha256": "7ff5736e913704d2c27a303262e904059aaad326ec78c0f8f64855cea056fdef"
+     },
+     {
+      "index": 220,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase220.rows.jsonl.gz",
+      "sha256": "59c4450404bbc8dd565c4fe2375be38e1ed2a1d5a6214d534dd7cf0791d94705"
+     },
+     {
+      "index": 221,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase221.rows.jsonl.gz",
+      "sha256": "18527b89547b3952caeae8da13fcf17b9ea4a7f67cf2b05e49ab7718d60a649a"
+     },
+     {
+      "index": 222,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase222.rows.jsonl.gz",
+      "sha256": "e463ac054ee7426304b7c4e85b038c7d0aaa1bd783e85d7c3d7c732e0a0c5b88"
+     },
+     {
+      "index": 223,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase223.rows.jsonl.gz",
+      "sha256": "15fc28f3a4d9dfb623badaa7d43021c7abc621f58832e9c26dcd124abfbc9697"
+     },
+     {
+      "index": 224,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase224.rows.jsonl.gz",
+      "sha256": "15603e3c3719bf387cc3a1a701d3a6b5b58aaf9d23deeeeafee5df68c6d37249"
+     },
+     {
+      "index": 225,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase225.rows.jsonl.gz",
+      "sha256": "c2d308c9ef5750da2d01604582e616e1f699e9b02c3312d695f06036b9d48096"
+     },
+     {
+      "index": 226,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase226.rows.jsonl.gz",
+      "sha256": "64ecdf84242a778365196b54df749488150e1b91dbc88c54116a18b0fe422852"
+     },
+     {
+      "index": 227,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase227.rows.jsonl.gz",
+      "sha256": "69c8c6bb6577ca0edb39f50263591267bfa51485dc055c69c5cd9b1425ebdbd6"
+     },
+     {
+      "index": 228,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase228.rows.jsonl.gz",
+      "sha256": "5a08e2b93cbee50fc3ed551bc8ffdeb33803b2115a50710f13cd5fa630b27fa7"
+     },
+     {
+      "index": 229,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase229.rows.jsonl.gz",
+      "sha256": "e91c3bb9b849aea916db9992a96142de378a09722d77a1f8d4fbd75578800a92"
+     },
+     {
+      "index": 230,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase230.rows.jsonl.gz",
+      "sha256": "effe4e5f1b4e75c850231bd5a4fa1275a86afcb32d656b8f64e346b00572e10a"
+     },
+     {
+      "index": 231,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase231.rows.jsonl.gz",
+      "sha256": "03a6e727a596bfbe1d482249678ddfaf65a86b53aee3150f3486fa0a3d564e10"
+     },
+     {
+      "index": 232,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/skill/phase232.rows.jsonl.gz",
+      "sha256": "f164924de393158d023d3af6f78cca551c7dd7f9faed62e34e6be4bbfa6af26d"
+     }
+    ],
+    "steps": [
+     {
+      "index": 216,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/steps/phase216.steps.jsonl.gz",
+      "sha256": "08a7edf0fbc2df83fff00c3ee49ff8e0f9461ffc24ceb35f126b5c377474d68c"
+     },
+     {
+      "index": 217,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/steps/phase217.steps.jsonl.gz",
+      "sha256": "2eda7ecfb95517ceee09d36f7fc64cd1fcdb461f7c7525528f91a756b34f3ee1"
+     },
+     {
+      "index": 218,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/steps/phase218.steps.jsonl.gz",
+      "sha256": "425f3f4c87b13e5e729febde0c0452700ea30629a2f04c4f1b2e8cea760ea99f"
+     },
+     {
+      "index": 219,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/steps/phase219.steps.jsonl.gz",
+      "sha256": "8569321913f81ea4b16ddb472735b87594c9df6cae3b224e2e0af1c75cc8fb2c"
+     },
+     {
+      "index": 220,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/steps/phase220.steps.jsonl.gz",
+      "sha256": "1ff8166d5260d8f379d6b42b4c6634fcefc1f6287914c3a9032f259abc496ff1"
+     },
+     {
+      "index": 221,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/steps/phase221.steps.jsonl.gz",
+      "sha256": "06d23ea9a2eb0aae6ac29b8f15ef5d971f7d4cfd0d614c38392779177ece02b1"
+     },
+     {
+      "index": 222,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/steps/phase222.steps.jsonl.gz",
+      "sha256": "b294b3ee72663f0902cd8b1df4d68d26858e78a2c7409ddc198e388be1065d4a"
+     },
+     {
+      "index": 223,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/steps/phase223.steps.jsonl.gz",
+      "sha256": "95c09d9ac75ca069732ada1e8d9edddd071f45a7ee1fefddaa82e8cedb31cd1e"
+     },
+     {
+      "index": 224,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/steps/phase224.steps.jsonl.gz",
+      "sha256": "1434bfc316fa020030f82d2e526996b008032170e57304aad6dc2ab8bd906d3e"
+     },
+     {
+      "index": 225,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/steps/phase225.steps.jsonl.gz",
+      "sha256": "e40c1433ab4547854f5d7993ad483a273ebdb8c3f1984ceb1702fc16c0c0b78d"
+     },
+     {
+      "index": 226,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/steps/phase226.steps.jsonl.gz",
+      "sha256": "34e1f967610ddccabc93b04058829d95aceaf2c44fb319d7da2cc2c8f17dcd91"
+     },
+     {
+      "index": 227,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/steps/phase227.steps.jsonl.gz",
+      "sha256": "ce6414529f755cc51ce3ee82888dd9da5b55e55b4f5a7b7cf3cf1d5680327617"
+     },
+     {
+      "index": 228,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/steps/phase228.steps.jsonl.gz",
+      "sha256": "1743413bfa3fc080b5d3fde2e0813d8e3d3dac67536c1cab0c28574034d5e714"
+     },
+     {
+      "index": 229,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/steps/phase229.steps.jsonl.gz",
+      "sha256": "4e7c0125d3656b1d25b4fc51125c4548317c753402eb405ece0719b40736964d"
+     },
+     {
+      "index": 230,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/steps/phase230.steps.jsonl.gz",
+      "sha256": "b1eb19b2859e9773c231bbdefb712e2e561c1630d2bdf4b077cc93a7550ec083"
+     },
+     {
+      "index": 231,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/steps/phase231.steps.jsonl.gz",
+      "sha256": "e8b9972b870b94868ac5c4bc5866844890d7b95e586fb37493a1c58a26bcfe0a"
+     },
+     {
+      "index": 232,
+      "path": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/steps/phase232.steps.jsonl.gz",
+      "sha256": "9c23a391e2071b4d116d709a071f73651fb60fc4f64184708f7b3feb8b1935d3"
+     }
+    ]
+   },
+   "game_seeds": {
+    "all_in_block": true,
+    "block": [
+     188756,
+     189055
+    ],
+    "count": 52,
+    "max": 188807,
+    "min": 188756,
+    "unique": true
+   },
+   "indices_present": [
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232
+   ],
+   "missing_files": [
+    "labels:233",
+    "skill_labels:233",
+    "skill_rows:233",
+    "steps:233",
+    "inputs175:233",
+    "labels:234",
+    "skill_labels:234",
+    "skill_rows:234",
+    "steps:234",
+    "inputs175:234",
+    "labels:235",
+    "skill_labels:235",
+    "skill_rows:235",
+    "steps:235",
+    "inputs175:235",
+    "labels:236",
+    "skill_labels:236",
+    "skill_rows:236",
+    "steps:236",
+    "inputs175:236",
+    "labels:237",
+    "skill_labels:237",
+    "skill_rows:237",
+    "steps:237",
+    "inputs175:237",
+    "labels:238",
+    "skill_labels:238",
+    "skill_rows:238",
+    "steps:238",
+    "inputs175:238",
+    "labels:239",
+    "skill_labels:239",
+    "skill_rows:239",
+    "steps:239",
+    "inputs175:239",
+    "labels:240",
+    "skill_labels:240",
+    "skill_rows:240",
+    "steps:240",
+    "inputs175:240",
+    "labels:241",
+    "skill_labels:241",
+    "skill_rows:241",
+    "steps:241",
+    "inputs175:241",
+    "labels:242",
+    "skill_labels:242",
+    "skill_rows:242",
+    "steps:242",
+    "inputs175:242",
+    "labels:243",
+    "skill_labels:243",
+    "skill_rows:243",
+    "steps:243",
+    "inputs175:243",
+    "labels:244",
+    "skill_labels:244",
+    "skill_rows:244",
+    "steps:244",
+    "inputs175:244",
+    "labels:245",
+    "skill_labels:245",
+    "skill_rows:245",
+    "steps:245",
+    "inputs175:245",
+    "labels:246",
+    "skill_labels:246",
+    "skill_rows:246",
+    "steps:246",
+    "inputs175:246",
+    "labels:247",
+    "skill_labels:247",
+    "skill_rows:247",
+    "steps:247",
+    "inputs175:247",
+    "labels:248",
+    "skill_labels:248",
+    "skill_rows:248",
+    "steps:248",
+    "inputs175:248",
+    "labels:249",
+    "skill_labels:249",
+    "skill_rows:249",
+    "steps:249",
+    "inputs175:249",
+    "labels:250",
+    "skill_labels:250",
+    "skill_rows:250",
+    "steps:250",
+    "inputs175:250",
+    "labels:251",
+    "skill_labels:251",
+    "skill_rows:251",
+    "steps:251",
+    "inputs175:251"
+   ],
+   "schedule_stage_mismatch": [],
+   "segments": [
+    {
+     "aux_fifo_source": "SAFE-215's chain (M169 index 208..215), digest-checked replay",
+     "aux_fifo_start": [
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215
+     ],
+     "charged": 627200,
+     "complete": false,
+     "continuation": null,
+     "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+     "hard_stop": 1104000,
+     "job": "m175-train-20261219",
+     "job_dir": "fanout/results/m175-train-20261219/train-safe-48600",
+     "played": [
+      216,
+      232
+     ],
+     "rc": 1,
+     "run_id": "50359291115",
+     "stopped_resume": "resume_model_phase232.pt",
+     "wall_s": 17249.3
+    }
+   ],
+   "torch_seed_range": [
+    4860216,
+    4860232
+   ],
+   "whole_chain_dir": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600"
+  },
+  "48700": {
+   "charged_all_jobs": 627200,
+   "complete": false,
+   "copied_or_manifest_mismatch": [],
+   "decisions_in_phases": 426496,
+   "files": {
+    "inputs175": [
+     {
+      "index": 216,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase216.json",
+      "sha256": "4e512b92d0808ebb14b3745dd8908cb4f109bde0cb2192222138b2864f15cfd4"
+     },
+     {
+      "index": 217,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase217.json",
+      "sha256": "0a17591377b55970a06b6c2d011e407f02b7f5edf6f813f167d120a4a76cde49"
+     },
+     {
+      "index": 218,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase218.json",
+      "sha256": "0187725fe23e4ecac2553d36a5c085d715120f72ee73e03ba20661ef2c354e8d"
+     },
+     {
+      "index": 219,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase219.json",
+      "sha256": "304de2a8c79f78ed048d08bfed3f1a0bf55d542d5e236875e2adab392e6dd6e4"
+     },
+     {
+      "index": 220,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase220.json",
+      "sha256": "0040e30eaae48bf4873c98f960f7c52770562cefdb390a24d2afd652668ccdd5"
+     },
+     {
+      "index": 221,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase221.json",
+      "sha256": "bd5875d03c3a930d5741d9a1a5c5b144872a7f57736a6820dcd4f541b3d1e81c"
+     },
+     {
+      "index": 222,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase222.json",
+      "sha256": "0a38e8302fe1248a6769d9e21b2ef562246db18aed52f46aed4aeb643703072c"
+     },
+     {
+      "index": 223,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase223.json",
+      "sha256": "055df477f98b22ebaffcb0e05b210b270037875c2c9ae03eb316e8fcaa5ad101"
+     },
+     {
+      "index": 224,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase224.json",
+      "sha256": "b58595650726bd2e564b90cc3e7a7a5528ed22dc8163040b6a63f7a38d558a21"
+     },
+     {
+      "index": 225,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase225.json",
+      "sha256": "94073db30fd1e8d9b5cc16bab96bcbba5d9e5f88bc67ab1fea68aa0f1631e932"
+     },
+     {
+      "index": 226,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase226.json",
+      "sha256": "bdd2887b14f3ed9a1f3887e9a95020b8788aca51ea8962201e9d2a031ad405ba"
+     },
+     {
+      "index": 227,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase227.json",
+      "sha256": "12b01c216314e2d1c3f02cf47de280758e7c2edc97f31e9dc30f00a2a22f1291"
+     },
+     {
+      "index": 228,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase228.json",
+      "sha256": "1aac9f2afe954bc42684689d240439ad7602d9902c0fb22c6ced5c975ad9b041"
+     },
+     {
+      "index": 229,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase229.json",
+      "sha256": "447ae0f74ac7a7306c23711b2a530c6bb6e78422090fdd42c84c3172ff619af0"
+     },
+     {
+      "index": 230,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase230.json",
+      "sha256": "8c50a9184a447a135a7d5da793d3367a8284a6335a7af7a709374555515cfbce"
+     },
+     {
+      "index": 231,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase231.json",
+      "sha256": "e2408ee301d3a1c5baa4fa9df0f481f78ab1161109027ad266e861f497ef3e0e"
+     },
+     {
+      "index": 232,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase232.json",
+      "sha256": "ec941ca0530ac8f8233ceb92f20d03fffbb6099c76a0cdb3e8353a93411e9572"
+     }
+    ],
+    "labels": [
+     {
+      "index": 216,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/labels/phase216.npz",
+      "sha256": "55f5b722b8eaf86d06ce187f81d89ab4a49cf1b569990312a7003d7868f24502"
+     },
+     {
+      "index": 217,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/labels/phase217.npz",
+      "sha256": "3974c659989fda647c03b8811bf935c6c870591809f41b94c04b4201298b1e84"
+     },
+     {
+      "index": 218,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/labels/phase218.npz",
+      "sha256": "03f41795de68ac10e1f9b5acc2c038d5b639502a150687ce50dc35dd03d8f549"
+     },
+     {
+      "index": 219,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/labels/phase219.npz",
+      "sha256": "e5e1d5650439e4817d5d684ae43ec5cbed8b3cab8c33ca8992e87e072bc717fe"
+     },
+     {
+      "index": 220,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/labels/phase220.npz",
+      "sha256": "ba73e8c24d5d995cc376858d0af1910aa0bd60495f20a4a23bb8c750e26e8d03"
+     },
+     {
+      "index": 221,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/labels/phase221.npz",
+      "sha256": "fd65c88bc1d98d32c0c9fccb75b99d32ba8757c37af14729095ee2311e75a2f7"
+     },
+     {
+      "index": 222,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/labels/phase222.npz",
+      "sha256": "d545c2b824e31848f758c53271b3435565ab8af431cfde12f1e36962d4b469e0"
+     },
+     {
+      "index": 223,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/labels/phase223.npz",
+      "sha256": "1de0a8311bd306e112f3fc335b564d1e5fd5d168482049249e701f1cac335749"
+     },
+     {
+      "index": 224,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/labels/phase224.npz",
+      "sha256": "8895e1b3092ae0de1558aa709e27e3d27b81bc7fcf60fe61b9a15eb2756df6cc"
+     },
+     {
+      "index": 225,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/labels/phase225.npz",
+      "sha256": "026cff0ecf52c298c54806bc2be748c367d404b78b4ef1347cc5d969616ca191"
+     },
+     {
+      "index": 226,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/labels/phase226.npz",
+      "sha256": "a5daf80d59e7aed2271c8a5f7efa63387b24be56beb6de1738053dd41729a8ed"
+     },
+     {
+      "index": 227,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/labels/phase227.npz",
+      "sha256": "0b9133ed4bd2a1d5a9822c24c072fadc62eebb445773ebe2489f8c61cccf9543"
+     },
+     {
+      "index": 228,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/labels/phase228.npz",
+      "sha256": "294aa5075d4abc7d568a789b89f1228b82c9fc7490d683664ecbd3156bc72d9f"
+     },
+     {
+      "index": 229,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/labels/phase229.npz",
+      "sha256": "4ac9278dee6920f04774349f5c8385ab8ea02bfe0d1a14f5444ec60112ba5bc5"
+     },
+     {
+      "index": 230,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/labels/phase230.npz",
+      "sha256": "e0cdb6f75b92c18f62f03ec0cc01bcc18a7767f3d3ce3facaac33899bd19037b"
+     },
+     {
+      "index": 231,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/labels/phase231.npz",
+      "sha256": "32cd1c3f6fe73c73a7e094f8deb7207b342bc57e15b7d89a9f9a78e01f85401a"
+     },
+     {
+      "index": 232,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/labels/phase232.npz",
+      "sha256": "625826b43b072ce327534db66c8b88f578d95dcce70deea4436a8e444ad985dc"
+     }
+    ],
+    "skill_labels": [
+     {
+      "index": 216,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase216.labels.npz",
+      "sha256": "3cfc225e12aebd83f076c1cd3af7d1559215c6ee15a99d16f6a1703d42c08f37"
+     },
+     {
+      "index": 217,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase217.labels.npz",
+      "sha256": "4af3e68bc894ae269a8d31525112cbee3b6dbac8950746861285dac15d83f784"
+     },
+     {
+      "index": 218,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase218.labels.npz",
+      "sha256": "eacbaddc5bf13282b6b5a70bd061702ce5a1e5a05582c472f5b8fb574ef60b67"
+     },
+     {
+      "index": 219,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase219.labels.npz",
+      "sha256": "9185c4ea036e66812db6946150a9be0b5ce618ae905111329148dfc4833892a7"
+     },
+     {
+      "index": 220,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase220.labels.npz",
+      "sha256": "3f1a6725edabe6c7b5f2b3ecb90fca2864649c9ca7cfea86c1f7b1ef59f27fb4"
+     },
+     {
+      "index": 221,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase221.labels.npz",
+      "sha256": "d7df2870eabebd85cfde2d8ea188106edb3fda2d236aa12d6d6099bdb54d8a69"
+     },
+     {
+      "index": 222,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase222.labels.npz",
+      "sha256": "1d016e4cc6268ad41395a83fb2966e962590f686d2c88f426c812c7fa01c05c5"
+     },
+     {
+      "index": 223,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase223.labels.npz",
+      "sha256": "5937abf4906c77f599ec86190fb004139433ee83bc6879b0ac90bcf88c1e766a"
+     },
+     {
+      "index": 224,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase224.labels.npz",
+      "sha256": "a7beb158dfb398ab000078f1c9276f1572d2740e9f0afeae391601b1a344e15e"
+     },
+     {
+      "index": 225,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase225.labels.npz",
+      "sha256": "18fe8a0a4dc2f5861043f08cb434b1b2e7581d0c5a7be4bdfd148e809cbe60c4"
+     },
+     {
+      "index": 226,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase226.labels.npz",
+      "sha256": "4f418facbecfdcf586dca4994e508f001a9983bf50b331074356e6f3164b470a"
+     },
+     {
+      "index": 227,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase227.labels.npz",
+      "sha256": "2331b87dc0b84b981edb1e555a3bf57c4e0ef7e2cb752fed1d6886095d0cb588"
+     },
+     {
+      "index": 228,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase228.labels.npz",
+      "sha256": "e973d5418f483c2368823585123a806d8e4e5b633fe3e524b56804cfb5c218fb"
+     },
+     {
+      "index": 229,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase229.labels.npz",
+      "sha256": "733af2cc4ec6af80740bd561869cf2fdf271d9d31aa843b44a659e0a497ad249"
+     },
+     {
+      "index": 230,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase230.labels.npz",
+      "sha256": "0178546176acf14e4ace1f09dee0eb19b4606da353f7d4a59f4820d6a63b252e"
+     },
+     {
+      "index": 231,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase231.labels.npz",
+      "sha256": "214adb60a06e740a56420c2a34377a9897483d1a17d56537b504db4d3aa7df07"
+     },
+     {
+      "index": 232,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase232.labels.npz",
+      "sha256": "c7dd5109269473067067cc265e15f7183c60b044ec7782387ed95a59d7728160"
+     }
+    ],
+    "skill_rows": [
+     {
+      "index": 216,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase216.rows.jsonl.gz",
+      "sha256": "ff6a30bb9ff318e497bc7963e5297f7fefad1dc20bbbb1fd650389924425bde4"
+     },
+     {
+      "index": 217,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase217.rows.jsonl.gz",
+      "sha256": "b09a337741baa867b03325082a7fe0dcde6fd37fc5ddd0ddc8c3734cc45faa85"
+     },
+     {
+      "index": 218,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase218.rows.jsonl.gz",
+      "sha256": "44e13249a19aab54472fd2719e7ada730acfcf8964d108bd1f15375124a53437"
+     },
+     {
+      "index": 219,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase219.rows.jsonl.gz",
+      "sha256": "341609e80bba55004b598531d0444ff1d55c129b3759d90ac4fe4a56a86521ec"
+     },
+     {
+      "index": 220,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase220.rows.jsonl.gz",
+      "sha256": "9996a4ebededa85299ffa8aaa77f0c22c6eaf53e676b839ba866af7873a616c6"
+     },
+     {
+      "index": 221,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase221.rows.jsonl.gz",
+      "sha256": "8cd1d20d3013c0a9487be7255cd9ec781d0866c63d37c0eb1d507f680cfb5dcd"
+     },
+     {
+      "index": 222,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase222.rows.jsonl.gz",
+      "sha256": "d83e88890e9f2248e4e079073335346966d327dad4aa5b5c46789867dfe03d2c"
+     },
+     {
+      "index": 223,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase223.rows.jsonl.gz",
+      "sha256": "70d2eed09441379ca646565197129897ae8aaa30a4b68a2c16a72480a72c10a0"
+     },
+     {
+      "index": 224,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase224.rows.jsonl.gz",
+      "sha256": "ee990ab03317e871c3e8afdefad5a0d0dda24cf1ba78f2ef9b03e9ab611c0106"
+     },
+     {
+      "index": 225,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase225.rows.jsonl.gz",
+      "sha256": "488e77587a87318a1ce709511599fe282996912edd132fe9726a351fdb0c96c9"
+     },
+     {
+      "index": 226,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase226.rows.jsonl.gz",
+      "sha256": "32ea7ac8a18610adf0e927cf9e7b589844cd9e86a7d4112ba659535cc068b569"
+     },
+     {
+      "index": 227,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase227.rows.jsonl.gz",
+      "sha256": "3b72e2be7f0e1a51f5ccca6f4ca5fddb38bba10c1ffef6b728940d35678afbe2"
+     },
+     {
+      "index": 228,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase228.rows.jsonl.gz",
+      "sha256": "62ff1e4540f73f33a15b996ea932df34b8ad0d7a418071979d685bda944995df"
+     },
+     {
+      "index": 229,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase229.rows.jsonl.gz",
+      "sha256": "81acb30ebfd27c8bd295af1f71c0c72ce57086076ca1323914e77acc9d47a0ad"
+     },
+     {
+      "index": 230,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase230.rows.jsonl.gz",
+      "sha256": "a81c9b08e884f8e0acbcdb9a0edbdb44a67f11f4f07f151c82db3ef782bdb0be"
+     },
+     {
+      "index": 231,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase231.rows.jsonl.gz",
+      "sha256": "616c09a54939a9c2839e5d4383b523a7e70d4efe6ee4b8a0b01ce864a414920b"
+     },
+     {
+      "index": 232,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/skill/phase232.rows.jsonl.gz",
+      "sha256": "0c92f96a8cd72f655559fc8af8d9d310fd6feedc25d79f5625430b947cd16cdb"
+     }
+    ],
+    "steps": [
+     {
+      "index": 216,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/steps/phase216.steps.jsonl.gz",
+      "sha256": "47d588d5c2c6eaf4de8f40cb8edc29f1a448a03a7ba086ff5b8a160bf2b93d22"
+     },
+     {
+      "index": 217,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/steps/phase217.steps.jsonl.gz",
+      "sha256": "c69114cc993eed41f3a0f500134cfaa3a0c7730afe5669e5540f195fa0d264d4"
+     },
+     {
+      "index": 218,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/steps/phase218.steps.jsonl.gz",
+      "sha256": "4c5d310c0f46abc1875cab8bb9b6ae5b455a1ded66e44f4a3207d35f911a3f9a"
+     },
+     {
+      "index": 219,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/steps/phase219.steps.jsonl.gz",
+      "sha256": "4d83a0e42f4537b85e14cb70db26e9e10b2bf84dd2c08a61f77884723affee65"
+     },
+     {
+      "index": 220,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/steps/phase220.steps.jsonl.gz",
+      "sha256": "028bbd4059d5db2d33fdb19ebeac1b157835ade61ec5e67382fd8d937d2eeb4e"
+     },
+     {
+      "index": 221,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/steps/phase221.steps.jsonl.gz",
+      "sha256": "3f95ab5ab12aa0cede5738a2853d3a655c443352fedad812651f889a46d84678"
+     },
+     {
+      "index": 222,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/steps/phase222.steps.jsonl.gz",
+      "sha256": "5dfe162eefdf6f6eb6202865564c3ac900ce686d7648f8ef0d58bfdaa12b9389"
+     },
+     {
+      "index": 223,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/steps/phase223.steps.jsonl.gz",
+      "sha256": "cc42345e30b1183890fded567aa1e4f473b46979bdb2560b37502932835a48a9"
+     },
+     {
+      "index": 224,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/steps/phase224.steps.jsonl.gz",
+      "sha256": "a31437820ae50c97a45030ba4dc8dcfe54bfa1322c2f908e9452537b2de37a1b"
+     },
+     {
+      "index": 225,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/steps/phase225.steps.jsonl.gz",
+      "sha256": "35bd3b7caf1aab86f6de14dc544c9fbdb6c7d3b55ef7e876ff7e7f8fc2999072"
+     },
+     {
+      "index": 226,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/steps/phase226.steps.jsonl.gz",
+      "sha256": "ece04e30e10031fd67ae36f329de25e87cb3f6bf0489a69835eb99359acc838b"
+     },
+     {
+      "index": 227,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/steps/phase227.steps.jsonl.gz",
+      "sha256": "587ab0be89a2e62c8c8da60cbdc5ba048424008bc2ac579061d1e7719a8d469a"
+     },
+     {
+      "index": 228,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/steps/phase228.steps.jsonl.gz",
+      "sha256": "472b3dd29bf872159ccf0268e60d9ea6b0f5ba5c641d2ad9f278e9e45368c2ba"
+     },
+     {
+      "index": 229,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/steps/phase229.steps.jsonl.gz",
+      "sha256": "69a390351196b73f4e20d3c1f5a5e4c10080cb54e99e0a9762f572248a007bd7"
+     },
+     {
+      "index": 230,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/steps/phase230.steps.jsonl.gz",
+      "sha256": "3d099dde80474e298ba1d87c70f839d44b1b3d751f8edc7ec39233bcf28f8bfd"
+     },
+     {
+      "index": 231,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/steps/phase231.steps.jsonl.gz",
+      "sha256": "7d7bf83ac6c85963770068d508f6f25ab0bf0b42fdc04f4adfb451b0d104cf9b"
+     },
+     {
+      "index": 232,
+      "path": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/steps/phase232.steps.jsonl.gz",
+      "sha256": "9b8915ec89f5b6c1120eb69367abf1019371460098ba03cf528773f0eb540ddf"
+     }
+    ]
+   },
+   "game_seeds": {
+    "all_in_block": true,
+    "block": [
+     189056,
+     189355
+    ],
+    "count": 51,
+    "max": 189106,
+    "min": 189056,
+    "unique": true
+   },
+   "indices_present": [
+    216,
+    217,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224,
+    225,
+    226,
+    227,
+    228,
+    229,
+    230,
+    231,
+    232
+   ],
+   "missing_files": [
+    "labels:233",
+    "skill_labels:233",
+    "skill_rows:233",
+    "steps:233",
+    "inputs175:233",
+    "labels:234",
+    "skill_labels:234",
+    "skill_rows:234",
+    "steps:234",
+    "inputs175:234",
+    "labels:235",
+    "skill_labels:235",
+    "skill_rows:235",
+    "steps:235",
+    "inputs175:235",
+    "labels:236",
+    "skill_labels:236",
+    "skill_rows:236",
+    "steps:236",
+    "inputs175:236",
+    "labels:237",
+    "skill_labels:237",
+    "skill_rows:237",
+    "steps:237",
+    "inputs175:237",
+    "labels:238",
+    "skill_labels:238",
+    "skill_rows:238",
+    "steps:238",
+    "inputs175:238",
+    "labels:239",
+    "skill_labels:239",
+    "skill_rows:239",
+    "steps:239",
+    "inputs175:239",
+    "labels:240",
+    "skill_labels:240",
+    "skill_rows:240",
+    "steps:240",
+    "inputs175:240",
+    "labels:241",
+    "skill_labels:241",
+    "skill_rows:241",
+    "steps:241",
+    "inputs175:241",
+    "labels:242",
+    "skill_labels:242",
+    "skill_rows:242",
+    "steps:242",
+    "inputs175:242",
+    "labels:243",
+    "skill_labels:243",
+    "skill_rows:243",
+    "steps:243",
+    "inputs175:243",
+    "labels:244",
+    "skill_labels:244",
+    "skill_rows:244",
+    "steps:244",
+    "inputs175:244",
+    "labels:245",
+    "skill_labels:245",
+    "skill_rows:245",
+    "steps:245",
+    "inputs175:245",
+    "labels:246",
+    "skill_labels:246",
+    "skill_rows:246",
+    "steps:246",
+    "inputs175:246",
+    "labels:247",
+    "skill_labels:247",
+    "skill_rows:247",
+    "steps:247",
+    "inputs175:247",
+    "labels:248",
+    "skill_labels:248",
+    "skill_rows:248",
+    "steps:248",
+    "inputs175:248",
+    "labels:249",
+    "skill_labels:249",
+    "skill_rows:249",
+    "steps:249",
+    "inputs175:249",
+    "labels:250",
+    "skill_labels:250",
+    "skill_rows:250",
+    "steps:250",
+    "inputs175:250",
+    "labels:251",
+    "skill_labels:251",
+    "skill_rows:251",
+    "steps:251",
+    "inputs175:251"
+   ],
+   "schedule_stage_mismatch": [],
+   "segments": [
+    {
+     "aux_fifo_source": "SAFE-215's chain (M169 index 208..215), digest-checked replay",
+     "aux_fifo_start": [
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215
+     ],
+     "charged": 627200,
+     "complete": false,
+     "continuation": null,
+     "cpu": "AMD EPYC 7763 64-Core Processor",
+     "hard_stop": 1104000,
+     "job": "m175-train-20261219",
+     "job_dir": "fanout/results/m175-train-20261219/train-safe-48700",
+     "played": [
+      216,
+      232
+     ],
+     "rc": 1,
+     "run_id": "50359291115",
+     "stopped_resume": "resume_model_phase232.pt",
+     "wall_s": 17303.7
+    }
+   ],
+   "torch_seed_range": [
+    4870216,
+    4870232
+   ],
+   "whole_chain_dir": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700"
+  }
+ },
+ "policy": "the recipe network + skip layer + add_in (Linear 18 -> 128, no bias, zero-initialised, Adam state from step 0) on x[612:630]",
+ "schedule": "indices 216..251, j mod 12: 0 S3 d3, 1 S5 d1, 2 S4 d3, 3 S3 d4, 4 S6 d1, 5 S2 d3, 6 S3 d3, 7 S5 d2, 8 S4 d4, 9 S2 d4, 10 S6 d1, 11 S4 d3",
+ "seeds": {
+  "rollouts": {
+   "48500": [
+    188456,
+    188755
+   ],
+   "48600": [
+    188756,
+    189055
+   ],
+   "48700": [
+    189056,
+    189355
+   ]
+  }
+ },
+ "seeds_note": "new lane-B rollout block 188456-189355, episode counter from 0 at index 216; a continuation continues the counter from its resume state (no seed twice in a chain)",
+ "segment": 2,
+ "source": "GitHub-hosted runner jobs m175-train-20261219, m175-train-cont-20261219",
+ "stored_per_phase": [
+  "labels",
+  "skill_labels",
+  "skill_rows",
+  "steps",
+  "inputs175",
+  "records: bomb, db, difficulty, own, safe, skip, swept, m67_phase_meta, m75_buffer, telemetry"
+ ],
+ "task": "M175",
+ "train_cap_frames": {
+  "2": 10000,
+  "3": 10000,
+  "4": 10000,
+  "5": 10000,
+  "6": 10000
+ }
+}
