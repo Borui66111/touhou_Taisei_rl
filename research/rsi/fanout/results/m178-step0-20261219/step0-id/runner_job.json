@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m178-step0",
+  "--shard",
+  "1",
+  "--hard-stop",
+  "150090"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "AMD EPYC 9V45 96-Core Processor"
+ },
+ "job_id": "m178-step0-20261219",
+ "name": "step0-id",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "50427715968",
+  "GITHUB_SHA": "2a76ce751b8fbf4dc211b1603247b39e37a98ccb",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "6189a6a65f8fb908a7704ac4d45a6b03beefb95f014e93ea3b739b254ad83c88",
+ "wall_s": 2206.2
+}
