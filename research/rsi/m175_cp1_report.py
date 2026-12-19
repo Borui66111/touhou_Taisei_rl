@@ -110,18 +110,38 @@ def wire(d, results=RESULTS):
     d.m143.lineage_report = lineage_report
 
 
+def retarget(tmp, real=RESULTS):
+    """Every loaded module of this directory: a module global or a function default equal to the committed results dir -> the virtual dir (the
+    pinned code binds `results=RESULTS` defaults at import and checks e.g. m163.chain_dir(p) == m174.chain_dir(p), so all must point at one dir)."""
+    import inspect
+    real, tmp, n = pathlib.Path(real), pathlib.Path(tmp), 0
+    for mod in list(sys.modules.values()):
+        f = getattr(mod, '__file__', None)
+        if not f or pathlib.Path(f).resolve().parent != HERE or mod.__name__ in ('m175_cp1_report', 'm175_dataset_card', '__main__'):
+            continue                                                         # this module and the card read the committed dirs
+        for k, v in list(vars(mod).items()):
+            if isinstance(v, pathlib.PurePath) and pathlib.Path(v) == real:
+                setattr(mod, k, tmp)
+                n += 1
+            elif inspect.isfunction(v) and v.__defaults__ and any(isinstance(x, pathlib.PurePath) and pathlib.Path(x) == real for x in v.__defaults__):
+                v.__defaults__ = tuple(tmp if isinstance(x, pathlib.PurePath) and pathlib.Path(x) == real else x for x in v.__defaults__)
+                n += 1
+    return n
+
+
 def cmd_train_report():
     import m175_shield_inputs_train as m175
-    with tempfile.TemporaryDirectory(prefix='m175_cp1_') as t:
+    with tempfile.TemporaryDirectory(prefix='.m175_cp1_virtual_', dir=HERE) as t:   # inside HERE: the pinned card code writes paths relative to it (never committed)
         last = virtual_results(t)
-        d = m175.rebind175()
-        d.RESULTS = pathlib.Path(t)
+        d = m175.rebind175()                                                  # imports the whole pinned stack
+        n = retarget(t)
         wire(d)
         real = m175.rebind175
 
         def rebind(old_block=False):                                          # train_report calls rebind175 again: keep the virtual dir and the wrap
+            retarget(t)
             x = real(old_block)
-            x.RESULTS = pathlib.Path(t)
+            retarget(t)
             wire(x)
             return x
         m175.rebind175 = rebind
@@ -131,7 +151,7 @@ def cmd_train_report():
             m175.rebind175 = real
     f = m175.OUT_DIR / 'train' / 'train.json'
     tr = json.loads(f.read_text())
-    tr['report_only_rewiring'] = {'module': 'm175_cp1_report.py', 'last_job': {str(p): j for p, j in last.items()},
+    tr['report_only_rewiring'] = {'module': 'm175_cp1_report.py', 'last_job': {str(p): j for p, j in last.items()}, 'retargeted_names': n,
                                   'note': 'report-only: the pinned report code read the whole continued chain of each lineage (disclosed; supervisor 08:05)'}
     m175._wj(f, tr)
     card.main([])
