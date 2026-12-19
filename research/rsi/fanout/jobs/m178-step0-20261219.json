@@ -1,0 +1,11 @@
+{
+ "job_id": "m178-step0-20261219",
+ "entry": "research/rsi/m178_safe_base_fresh.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M178 step 0 (lane A, brief 20261219-b): (a1) one REF (SHORT-143 under M167's FULL + LASER) Hard pipeline game, 48600, 175480-175485, and its open-loop replay; (a2) M167's committed Hard game 48500 / 175590 reproduced through M178's REF path. Plumbing, not counted; no preregistration needed.",
+ "matrix": [
+  {"name": "step0-ref", "args": ["m178-step0", "--shard", "0", "--hard-stop", "300180"]},
+  {"name": "step0-id", "args": ["m178-step0", "--shard", "1", "--hard-stop", "150090"]}
+ ]
+}
