@@ -30,3 +30,25 @@ repository and the checks were run again from an empty folder. Non-sealed episod
 
 Environment: library ad79f1f7… (local build; the build path differs from earlier sessions, hence another sha than their 8679355…; the identity checks above cover it), torch 2.9.1,
 Intel Xeon @ 2.10 GHz, math env ATEN_CPU_CAPABILITY=default, MKL_CBWR=COMPAT, ONEDNN_MAX_CPU_ISA=SSE41.
+
+## Result — REPORT-ONLY (G2), run 2026-12-21 07:11:12 → 09:33:16 UTC (15:11–17:33 SGT); UNVERIFIED until audited
+
+**No verdict, no selection.** Never to be used for training, tuning, early stopping, checkpoint selection or method choice. Per-seed rows: `result.json`; jobs: `run_meta.json`;
+every file: `SHA256SUMS`. `recompute` → reproduced; the separate `raw_recount.py` (no driver import; written after the result was known) gives the same numbers. Ledger: T-20261128-596
+(G2 record), -601 (preregistration), -602 (result).
+
+| Stage 5 Lunatic, 30k cap | Clears (genuine) | Deaths | Bombs | Mean 30k value | Mean alive | Wilson 95 % (clear rate) | Decisions |
+|---|---|---|---|---|---|---|---|
+| SHORT-143-48600 + final stack, **sealed** 43064–43079 | **16/16 (16)** | 31 | 132 | 30,000 | 17,534.2 | [0.806, 1.000] | 282,792 |
+| the same agent, dev 42152–42167 | 16/16 (16) | 35 | 138 | 30,000 | 17,968.5 | [0.806, 1.000] | 309,842 |
+| teacher v3-m3, **sealed** 43064–43079 | 0/16 | 48 | 0 | 713.0 | 713.0 | [0.000, 0.194] | 14,608 |
+
+- **Generalisation gap (dev − sealed):** clears **0**, mean 30k value 0, deaths +4 (fewer on the sealed block). Mean alive is lower on the sealed block only because the clears came
+  earlier. No drop is visible, unlike blocks 2 and 4.
+- **What this cannot show:** both sides are at the ceiling, so 16 seeds cannot tell a true rate of 81 % from 100 %. Every sealed clear cost 1–2 lives (dev 1–3).
+- It is the whole stack (network + shield, Bomb and death-bomb rules, swept / moving-laser contact, AIM), whose hit times read simulator values that are not on screen (QA-20). It says nothing
+  about the policy alone. Later agents (SAFE-215 base, M173 / M178) were not played here.
+- All 32 jobs rc 0, nothing cut, no seed played twice; 297,400 of 500,000 sealed decisions. `run_meta.json` names T-20261128-596 as the audit-34 record because it is the first event that
+  matches the driver's text rule; the sourced record is T-20261128-600.
+- Tests: `test_child_gate` and `test_never_run` assumed that the task had not started; they now test the gate without the task's records, and that block 5 was played exactly once. The
+  driver was not changed.

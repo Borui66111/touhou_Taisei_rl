@@ -1,6 +1,7 @@
 """Pure tests for the SEALED-5 driver: every refusal. No simulator, no sealed episode."""
 import contextlib
 import datetime
+import json
 import io
 import pathlib
 import shutil
@@ -171,12 +172,16 @@ class Refusals(unittest.TestCase):
                 with self.assertRaises(RuntimeError):
                     s5.finalize(out)
 
-    def test_never_run(self):
-        """No sealed episode of block 5 and no result on disk. evidence/sealed_5_20261221 holds the crashed dev checks only (T-20261128-597, BLOCKED)."""
-        for d in (HERE / 'evidence').glob('sealed_5_*'):
-            self.assertFalse((d / 'result.json').exists() or (d / 'run_meta.json').exists(), d)
-            self.assertFalse((d / 'agent').exists() or (d / 'teacher').exists(), d)
-            self.assertFalse([f for f in d.rglob('*') if any(str(x) in f.name for x in s5.BLOCK_5)], d)
+    def test_played_once(self):
+        """Block 5 was played once, in evidence/sealed_5_20261221b (T-20261128-601): 32 jobs, each player and seed once, none failed, and no other folder holds a sealed file."""
+        done = [d for d in (HERE / 'evidence').glob('sealed_5_*') if (d / 'result.json').exists() or (d / 'run_meta.json').exists() or (d / 'agent').exists() or (d / 'teacher').exists()
+                or any(str(x) in f.name for f in d.rglob('*') for x in s5.BLOCK_5)]
+        self.assertEqual([d.name for d in done], ['sealed_5_20261221b'])
+        jobs = json.loads((done[0] / 'run_meta.json').read_text())['jobs']
+        self.assertEqual(sorted((j['who'], j['seed']) for j in jobs), sorted((w, s) for w in s5.WHO for s in s5.BLOCK_5))
+        self.assertTrue(all(j['rc'] == 0 for j in jobs))
+        with self.assertRaises(SystemExit):
+            s5.refuse_if_done()
 
 
 if __name__ == '__main__':
