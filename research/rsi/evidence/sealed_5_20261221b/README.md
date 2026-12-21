@@ -35,7 +35,7 @@ Intel Xeon @ 2.10 GHz, math env ATEN_CPU_CAPABILITY=default, MKL_CBWR=COMPAT, ON
 
 **No verdict, no selection.** Never to be used for training, tuning, early stopping, checkpoint selection or method choice. Per-seed rows: `result.json`; jobs: `run_meta.json`;
 every file: `SHA256SUMS`. `recompute` → reproduced; the separate `raw_recount.py` (no driver import; written after the result was known) gives the same numbers. Ledger: T-20261128-596
-(G2 record), -601 (preregistration), -602 (result).
+(G2 record), -601 (preregistration), -604 (result).
 
 | Stage 5 Lunatic, 30k cap | Clears (genuine) | Deaths | Bombs | Mean 30k value | Mean alive | Wilson 95 % (clear rate) | Decisions |
 |---|---|---|---|---|---|---|---|
