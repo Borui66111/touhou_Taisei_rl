@@ -216,6 +216,7 @@ def report(name, write=True):
         per[str(p)], stats[p] = x if isinstance(x, tuple) else (x, {})
     rep = {'task': 'M180', 'checkpoint': name.upper(), 'indices': [LO, goal], 'per_lineage': per, 'audit': audit_ok(), 'decisions': sum(x.get('decisions', 0) for x in per.values())}
     rep['pass_all'] = all(x['pass'] for x in per.values()) and rep['audit']['pass'] and (name == 's1' or goal == t.HI)
+    rep['lineages_without_held_key_label'] = [p for p in PARENTS if (per[str(p)].get('held_key') or {}).get('held_key_labels') == 0]
     if all(stats[p] for p in PARENTS):
         rep['report_only'] = {'by_12_phases': by_blocks(stats, goal), 'by_stage': by_stage(stats), 'm174_same_indices': control(d, goal),
                               'add_in_norm': {str(p): stats[p][max(stats[p])]['add_in_norm'] for p in PARENTS}, 'skip_norm': {str(p): stats[p][max(stats[p])]['skip_norm'] for p in PARENTS}}

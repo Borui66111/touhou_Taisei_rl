@@ -67,3 +67,11 @@ clears more than SAFE-215.
 - S1 is read on all 3 × 18 phases before segment 2 starts; 48600's segment 2 then starts from the continuation job at 233.
 - Code after audit 37 (driver 350b359e): `amendment()` also matches the source job and takes a list of entries; `JOBS` gains the continuation job. `m180_report.py` gained the held-key
   label rule (supervisor ruling, Cycle 141), which opens only on an event "M180 Amendment A". No training, label or record code changed.
+
+## Amendment B — CP1 on a fresh panel (supervisor, Cycle 142, T-20261128-608; before any game of SAFE-M-251)
+
+- CP1 is played on M181's panel (S3L, S4L at 20,000 frames; S5E, S5N, S5H at 30,000; 16 seeds × 3 lineages, 240 pairs), REF = M181's SAFE-215 games. T-20261128-599's S4H and S5N
+  rows are not played; its S6E row is report-only, against M179's committed games. **SUPPORTED** iff D ≥ +18 of 240 AND R ≥ 1.04 AND no lineage < REF − 3 AND D > 0 over the lineages
+  without a held-key label AND all clears genuine AND the lowest-seed ARM clears replay equal. **FALSIFIED** iff D ≤ +2 or R < 1.00.
+- Carried into `m180_cp1_eval.py`, its tests and `recount/cp1_raw_recount.py`. The worker who did this had not read M179's CP1 result (the brief and the event were extracted for him without
+  the result). `--play-ref` is gone: if M181 does not deliver SAFE-215's games, CP1 stops and the supervisor is woken.
