@@ -8,6 +8,9 @@ INTEGRITY of a phase = the recipe's own record checks, by the pinned functions: 
 lineage's block and never twice in the chain, amended label check (M143), death-bomb check (M153), swept / own / safe / skip records (M157 / M165 / M168 / M169), inputs175
 (M175), m180 (hit-time switch 'new', cap, killers = life transitions). Of a job: SHA256SUMS, window digest-equal, decisions within the stop. Of a chain: first parent =
 SAFE-215's pinned sha, every link gated, last model sha = state = manifest. Audit: 219 / 223 / 224 (3 of 3), new inputs sha-equal.
+HELD-KEY RULE (supervisor ruling, Cycle 141; m179_held_key.py; added before any M180 training number was read): the strict label check is always reported
+(`strict_labels_ok`), next to the held-key record of every phase. Only once an event 'M180 Amendment A' (experiment_plan, parent = an M180 S1 / CP0 measurement event) is
+in the ledger does a label that meets the narrow rule pass the label condition; every other condition is unchanged.
 Usage: m180_report.py s1 | cp0 [--no-write]     m180_report.py audit --library .. --resource-path .. --work-dir ..
 """
 from __future__ import annotations
@@ -22,12 +25,29 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / 'my_test'))
 sys.path.insert(0, str(HERE))
 import m180_moving_labels as t  # noqa: E402
+import m179_held_key as hk  # noqa: E402  (the narrow held-key label rule, lane B)
 
 RESULTS, PARENTS, OUT_DIR, PHASE = t.RESULTS, t.PARENTS, t.OUT_DIR, t.PHASE
 JOBS = [t.JOBS['train'], t.JOBS['seg2']]                                        # in order; a wall-stop continuation is inserted where it belongs (disclosed)
 LO = t.START0 + 1
 GOAL = {'s1': t.SEG1_END, 'cp0': t.HI}
+AMEND_A_MARK, CHECKPOINT_MARKS = 'M180 Amendment A', ('M180 S1', 'M180 CP0')
 KINDS = ('bomb', 'db', 'difficulty', 'inputs175', 'm180', 'own', 'safe', 'skill', 'skip', 'swept')
+
+
+def amendment_a(events):
+    """Pure. ID of the first 'M180 Amendment A' plan event that names an earlier M180 S1 / CP0 measurement event as a parent, else None."""
+    for i, e in enumerate(events):
+        if e.get('kind') == 'measurement' and str(e.get('intervention', '')).startswith(CHECKPOINT_MARKS):
+            a = hk.amendment_of(events[i + 1:], AMEND_A_MARK, e.get('event_id'))
+            if a:
+                return a
+    return None
+
+
+def apply_held(phases, held, event):
+    """Pure. phases = {j: conditions}: with the amendment and the whole lineage inside the held-key rule, the label condition holds; else unchanged."""
+    return {j: dict(x, labels=True) if event and held['ok'] else dict(x) for j, x in phases.items()}
 
 
 def rj(p):
@@ -67,12 +87,13 @@ def check_phase(d, c, p, j, caps, block, kinds=KINDS, hits='new'):
     m143, m149, m153, m165, m168, m169 = d.m143, d.m149, d.m153, d.m165, d.m168, d.m169
     r = {k: rj(c / k / f'phase{j}.json') for k in kinds}
     x = m153.load_phase(c, j)
+    lab = m143.amended_label_check(x['labels'], x['bomb'], x['steps'], r['skill']['ok'])
     s, dif = m149.scale_sd(j)
     eps = m143.episode_rows(x['steps'])
     ok = {'length': len(x['steps']) == PHASE == sum(n for _, n in eps) == len(np.load(c / 'labels' / f'phase{j}.npz')['v31']),
           'schedule': (r['skill']['stage'], r['skill']['difficulty']) == (s, dif) and r['difficulty'].get('reported') == [dif] and {q['stage'] for q in x['steps']} == {s},
           'cap': r['skill']['max_frames'] == caps[s] and all(n <= caps[s] for _, n in eps), 'seeds': all(block[0] <= e <= block[1] for e, _ in eps),
-          'rows': bool(r['skill']['ok']), 'labels': m143.amended_label_check(x['labels'], x['bomb'], x['steps'], r['skill']['ok'])['ok'],
+          'rows': bool(r['skill']['ok']), 'labels': lab['ok'],
           'db': m153.db_phase_check(x['db'], x['bomb'], x['labels'], x['masks'], x['steps'], True)['ok'],
           'swept': bool(r['swept']['ok'] and r['swept']['shield_mismatches'] == 0 and r['swept']['rule']['ok']), 'own': bool(r['own']['ok'] and r['own']['moves'] == m165.OWN),
           'safe': bool(r['safe']['ok'] and r['safe']['weight'] == m168.WEIGHT), 'skip': m169.skip_record_ok(r['skip'], False)}
@@ -81,7 +102,7 @@ def check_phase(d, c, p, j, caps, block, kinds=KINDS, hits='new'):
     if 'm180' in kinds:
         ok['m180'] = bool(r['m180']['ok'] and r['m180']['hits_read'] == hits and (hits == 'old' or r['swept'].get('shield_reads') == 'x[612:630]'))
     st = m165.stats_of(c, j)
-    st.update(stage=s, difficulty=dif, unsafe_drawn=r['safe']['drawn_unsafe_share'], unsafe_greedy=r['safe']['greedy_unsafe_share'], counting=r['safe']['counting'],
+    st.update(stage=s, difficulty=dif, label_check=lab, unsafe_drawn=r['safe']['drawn_unsafe_share'], unsafe_greedy=r['safe']['greedy_unsafe_share'], counting=r['safe']['counting'],
               killers=r['inputs175']['killers'] if 'inputs175' in kinds else None, early=(r.get('m180') or {}).get('early'), late=(r.get('m180') or {}).get('late'),
               add_in_norm=((r.get('inputs175') or {}).get('add_in') or {}).get('norm_after'), skip_norm=r['skip'].get('norm_after'))
     return ok, eps, st
@@ -112,6 +133,9 @@ def lineage(d, p, goal, results=RESULTS):
     phases, eps, stats = {}, {}, {}
     for j in range(LO, min(goal, last) + 1):
         phases[j], eps[j], stats[j] = check_phase(d, c, p, j, t.CAPS180, block)
+    held = hk.held_lineage({j: hk.load_phase(c, j, stats[j]['label_check']) for j in phases})
+    r.update(strict_labels_ok=all(x['labels'] for x in phases.values()), held_key=held, amendment_a=amendment_a(t._events()))
+    phases = apply_held(phases, held, r['amendment_a'])
     seeds = [e for v in eps.values() for e, _ in v]
     tag = 'cp1' if last == t.HI else 'resume'
     mf, st = c / f'{tag}_model_phase{last}.pt', rj(c / f'{tag}_state_phase{last}.json')
@@ -201,7 +225,7 @@ def report(name, write=True):
         if all(x['pass'] for x in per.values()):
             t._wj(out / 'DATASET_CARD.json', card(rep, goal))
     print(json.dumps({k: v for k, v in rep.items() if k != 'per_lineage'}, indent=1, default=str))
-    print(json.dumps({p: {k: x.get(k) for k in ('pass', 'jobs', 'rc', 'cpu', 'wall_s', 'conditions', 'failed_phases', 'decisions')} for p, x in per.items()}, indent=1))
+    print(json.dumps({p: {k: x.get(k) for k in ('pass', 'jobs', 'rc', 'cpu', 'wall_s', 'conditions', 'failed_phases', 'decisions', 'strict_labels_ok', 'amendment_a')} for p, x in per.items()}, indent=1))
     return 0 if rep['pass_all'] else 1
 
 

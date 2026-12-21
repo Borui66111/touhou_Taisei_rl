@@ -55,6 +55,33 @@ class T(unittest.TestCase):
         self.assertEqual(r.job_dirs(48600, 232, jobs=['m175-train-20261219', 'm175-train-cont-20261219']), [a])
         self.assertEqual(r.job_dirs(48600, 251, jobs=['m175-train-20261219', 'm175-train-cont-20261219']), [a, b])
 
+    def test_held_key_hook(self):
+        """The label rule opens only on 'M180 Amendment A' with an S1 / CP0 parent, only for the label condition, and only if the whole lineage is inside the rule."""
+        s1 = {'event_id': 'T-1', 'kind': 'measurement', 'intervention': 'M180 S1 (lane A)'}
+        am = {'event_id': 'T-2', 'kind': 'experiment_plan', 'intervention': 'M180 Amendment A (lane A)', 'parent_ids': ['T-1']}
+        self.assertEqual(r.amendment_a([s1, am]), 'T-2')
+        for ev in ([am, s1], [s1], [s1, dict(am, parent_ids=['T-0'])], [s1, dict(am, intervention='M179 Amendment A')], [s1, dict(am, kind='decision')], [dict(s1, intervention='M179 CP0'), am]):
+            self.assertIsNone(r.amendment_a(ev))
+        x = {216: {'labels': False, 'cap': True}, 217: {'labels': True, 'cap': False}}
+        self.assertEqual(r.apply_held(x, {'ok': True}, 'T-2'), {216: {'labels': True, 'cap': True}, 217: {'labels': True, 'cap': False}})
+        self.assertEqual(r.apply_held(x, {'ok': False}, 'T-2'), x)
+        self.assertEqual(r.apply_held(x, {'ok': True}, None), x)
+
+    M179 = r.RESULTS / 'm179-train-20261221' / 'train-safe-48500'
+
+    @unittest.skipUnless(M179.exists(), 'needs the committed M179 chain')
+    def test_held_key_on_the_known_case(self):
+        """M179's 48500 / phase 244 (T-20261128-602): the strict check fails, the rule finds the six labels and passes; phase 223 has none."""
+        c = next(self.M179.glob('m179_*'))
+        kinds = tuple(k for k in r.KINDS if k not in ('inputs175', 'm180'))
+        rec = {}
+        for j in (223, 244):
+            ok, _, st = r.check_phase(self.d, c, 48500, j, t.CAPS180, (189356, 189555), kinds)
+            self.assertEqual(ok['labels'], j == 223)
+            rec[j] = r.hk.load_phase(c, j, st['label_check'])
+        h = r.hk.held_lineage(rec)
+        self.assertEqual((h['ok'], h['held_key_labels'], h['held_key_by_phase']), (True, 6, {'244': 6}))
+
     def test_goals(self):
         self.assertEqual((r.LO, r.GOAL), (216, {'s1': 233, 'cp0': 251}))
 
