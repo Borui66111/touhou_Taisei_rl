@@ -109,3 +109,14 @@ Asked for by the supervisor (Cycle 140). FAR = alive decisions with no life loss
   not far above their own base rate.
 - **Limits:** training rollouts (sampled moves), no Stage 6, one phase per stage, few hits of any kind; the gate's hits came from argmax games on S5 / S6 Easy after frame 10,000. "Any hit" here
   is mostly projectiles, not lasers. FAR blocks overlap harder and easier patterns alike.
+
+## Segment 2 and checkpoint 0 (2026-12-22)
+
+- **Wall stop:** 48700 stopped after 247 (4.75 h, Xeon 8573C) → Amendment W2 (T-20261128-615) → 248..251 in `m180-train-seg2-cont-20261222`. 48500 and 48600 reached 251 in the first job.
+- **CP0 on the strict check: not passed** (T-20261128-618, `train/cp0_strict.json`). 106 of 108 phases hold every condition. 1,247 labels, 1,244 confirmed Bombs: 48500 / phase 250 has
+  2 labels without a Bomb, 48600 / phase 247 has 1, 48700 none. Everything else holds, audit 3 of 3.
+- **Amendment A** (T-20261128-619, before any game of SAFE-M-251): the supervisor's held-key rule of Cycle 141, which named M180 in advance. The three labels meet it (limits 10 labels and 2
+  phases per lineage). `train/train.json` is CP0 read under the rule: PASS; the strict result stays in it (`strict_labels_ok`).
+- **Size:** 2 of about 101 positive skill samples in 48500's buffer (phase 251 only), 1 of about 97 in 48600's (phases 248–251).
+- **Consequence:** the added CP1 condition, D > 0 over the lineages without such a label, rests on **48700 alone** (80 pairs).
+- **Rollouts (report):** hits per 1,000 alive by 12 phases 0.367 / 0.350 / 0.368; late laser hits 0.099 / 0.123 / 0.088. They did not fall. Rollouts sample their moves.
