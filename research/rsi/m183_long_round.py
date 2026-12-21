@@ -392,7 +392,7 @@ def cmd_checks(a):
 
     def done(why=None):
         rec['decisions'] = sum(json.loads(bud.path.read_text())['charged'].values())
-        rec['pass'] = why is None and part_ok(rec)
+        rec.update({'pass': why is None and part_ok(rec), 'driver_sha256': sha256(__file__)})      # M149's prepare writes its own file's sha over this key
         if why:
             rec['failed'] = why
         _wj(out / 'checks.json', rec)
