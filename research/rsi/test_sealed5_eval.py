@@ -21,6 +21,11 @@ AUD = {'event_id': 'T-2', 'kind': 'decision', 'intervention': 'supervisor Cycle 
 PLAN = {'event_id': 'T-3', 'kind': 'experiment_plan', 'intervention': 'SEALED-5 preregistration (lane A)'}
 
 
+def ledger_without_task():
+    """The real ledger without SEALED-5's own events (T-20261128-596 on), so that HR / AUD / PLAN below are the only records of the task."""
+    return [e for e in s5._events() if not str(e.get('intervention', '')).startswith('SEALED-5')]
+
+
 class Refusals(unittest.TestCase):
     def test_time(self):
         self.assertFalse(s5.time_ok(datetime.datetime(2026, 12, 19, 7, 29, 59, tzinfo=UTC)))
@@ -58,7 +63,7 @@ class Refusals(unittest.TestCase):
             ev = pathlib.Path(t)
             out = ev / 'sealed_5_20261219'
             (out / 'checks').mkdir(parents=True)
-            full = s5._events() + [HR, AUD, PLAN]
+            full = ledger_without_task() + [HR, AUD, PLAN]
             for evs, now, why in (([HR, AUD, PLAN], datetime.datetime(2026, 12, 19, 7, tzinfo=UTC), '15:30'), ([HR, PLAN], late, 'audit 34'),
                                   (full, late, 'checks')):
                 with self.assertRaises(SystemExit) as c:
@@ -76,7 +81,7 @@ class Refusals(unittest.TestCase):
             with self.assertRaises(SystemExit) as c:
                 s5.run_preconditions(out, [HR, AUD, PLAN], late, ev)
             self.assertIn('stack', str(c.exception))
-            evs = s5._events() + [HR, AUD, PLAN]
+            evs = ledger_without_task() + [HR, AUD, PLAN]
             self.assertEqual(s5.run_preconditions(out, evs, late, ev), ('T-1', 'T-2', 'T-3'))
             (out / 'result.json').write_text('{}')
             with self.assertRaises(SystemExit) as c:
@@ -91,7 +96,7 @@ class Refusals(unittest.TestCase):
 
     def test_child_gate(self):
         a = types.SimpleNamespace(arm=s5.m166.BOMB, cand=s5.agent_cand(), dev=False, identity=False, check=False, stage=5, difficulty=4, seed=43064)
-        evs = s5._events() + [HR, AUD, PLAN]
+        evs = ledger_without_task() + [HR, AUD, PLAN]
         s5.OUT['sealed'] = True
         try:
             if s5.time_ok():
@@ -112,7 +117,11 @@ class Refusals(unittest.TestCase):
         self.assertEqual((s5.LINEAGE, s5.dv.who()), (48600, s5.m166.ARM))
 
     def test_never_run(self):
-        self.assertFalse(list((HERE / 'evidence').glob('sealed_5_*')))
+        """No sealed episode of block 5 and no result on disk. evidence/sealed_5_20261221 holds the crashed dev checks only (T-20261128-597, BLOCKED)."""
+        for d in (HERE / 'evidence').glob('sealed_5_*'):
+            self.assertFalse((d / 'result.json').exists() or (d / 'run_meta.json').exists(), d)
+            self.assertFalse((d / 'agent').exists() or (d / 'teacher').exists(), d)
+            self.assertFalse([f for f in d.rglob('*') if any(str(x) in f.name for x in s5.BLOCK_5)], d)
 
 
 if __name__ == '__main__':
