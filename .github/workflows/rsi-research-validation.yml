@@ -626,6 +626,11 @@ on:
       - "research/rsi/m178_safe_base_fresh.py"
       - "research/rsi/test_m178_safe_base_fresh.py"
       - "research/rsi/evidence/m178_safe_base_fresh_20261219/**"
+      - "research/rsi/m180_moving_labels.py"
+      - "research/rsi/test_m180_moving_labels.py"
+      - "research/rsi/m180_cp1_eval.py"
+      - "research/rsi/test_m180_cp1_eval.py"
+      - "research/rsi/evidence/m180_moving_labels_20261221/**"
       - "research/rsi/m171_fresh_refit.py"
       - "research/rsi/test_m171_fresh_refit.py"
       - "research/rsi/evidence/m171_fresh_refit_20261218/**"
@@ -927,6 +932,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m176_safe_whole_game.py' -v
           python -m unittest discover -s research/rsi -p 'test_m177_alone_whole_game.py' -v
           python -m unittest discover -s research/rsi -p 'test_m178_safe_base_fresh.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m180_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m171_fresh_refit.py' -v
           python -m unittest discover -s research/rsi -p 'test_m172_shield_inputs.py' -v
           python -m unittest discover -s research/rsi -p 'test_m174_*.py' -v
@@ -1103,6 +1109,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m176_safe_whole_game.py' -v
           python -m unittest discover -s research/rsi -p 'test_m177_alone_whole_game.py' -v
           python -m unittest discover -s research/rsi -p 'test_m178_safe_base_fresh.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m180_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m171_fresh_refit.py' -v
           python -m unittest discover -s research/rsi -p 'test_m172_shield_inputs.py' -v
           python -m unittest discover -s research/rsi -p 'test_m174_*.py' -v
