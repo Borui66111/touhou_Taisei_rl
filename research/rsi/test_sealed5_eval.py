@@ -108,7 +108,7 @@ class Refusals(unittest.TestCase):
                 self.assertTrue(s5.seed_allowed(a, evs))
             else:
                 self.assertFalse(s5.seed_allowed(a, evs))                 # before 2026-12-19 15:30 SGT nothing sealed may start
-            self.assertFalse(s5.seed_allowed(a, s5._events()))
+            self.assertFalse(s5.seed_allowed(a, ledger_without_task()))         # no record of the task: closed (the real ledger holds the plan since T-20261128-601)
             for k, v in (('seed', 43080), ('stage', 6), ('difficulty', 3), ('check', True), ('identity', True), ('cand', 'm166_laser_short143_of_48500')):
                 self.assertFalse(s5.seed_allowed(types.SimpleNamespace(**{**vars(a), k: v}), evs), k)
             s5.OUT['sealed'] = False
