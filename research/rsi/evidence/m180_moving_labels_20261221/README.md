@@ -126,3 +126,24 @@ Asked for by the supervisor (Cycle 140). FAR = alive decisions with no life loss
 **PASS, 60,256 of 100,000 decisions** (local, Intel; `cp1/checks/checks.json`): M169's committed SAFE-215 game S3H / 175374 equal on every field and row; SAFE-M-251's pipeline game S6E / 175490
 (not counted, lost at 22,607 frames) with the 18 inputs recomputed independently on 22,608 of 22,608 calls, 0 mismatches, replay digest-equal; seed scan free; six model gates.
 M180 total before CP1: 5,083,590.
+
+## CP1 result (2026-12-22): SUPPORTED
+
+SAFE-M-251 v SAFE-215 alone on M181's panel (amendment B, T-20261128-608; held-key condition of Amendment A, T-20261128-619). `cp1/result.json`, `cp1/raw_recount.txt`.
+
+| Condition | Value | Bar |
+|---|---|---|
+| D (genuine clears, 240 pairs) | 139 v 113 = **+26** | ≥ +18 |
+| R | **1.0758** | ≥ 1.04 |
+| lineages | +11 / +13 / +2 | none < −3 |
+| D over the lineages without a held-key label (48700, 80 pairs) | **+2** (42 v 40) | > 0 |
+| clears genuine | 139 of 139, 113 of 113 | all |
+| lowest-seed SAFE-M clear of each row replays digest-equal | 5 of 5 | all |
+
+FALSIFIED would need D ≤ +2 or R < 1.00. `recompute` equal; the separate raw recount (committed before any game) gives the same numbers.
+
+- **By row (of 48):** S3L 23 v 19, S4L 40 v 32, S5E 47 v 37, S5N 24 v 22, S5H 5 v 3. Report row S6E: 0 v 0 (R 1.081).
+- **Without one lineage:** D +15 / +13 / +24 (48500 / 48600 / 48700 left out). The gain is smallest in 48700, the only lineage without a held-key label: +2 of 80.
+- **It is hit less:** 0.202 v 0.258 hits per 1,000 alive (ratio 0.782); lasers 282 v 430, body 26 v 57; lives lost 0.152 v 0.167 per 1,000. S5N from frame 10,000 on: lasers 0.181 v 0.313 per 1,000. S6E before frame 10,000: 4 v 17 hits (no forgetting seen there).
+- **Against LATE-251 (report, labels + inputs isolated):** D **−7** of 240 (R 0.978); S6E 0 v 0.
+- **Decisions:** CP1 4,772,543 + replays 79,629; **M180 total 9,935,762** (soft 12M, hard 15M).
