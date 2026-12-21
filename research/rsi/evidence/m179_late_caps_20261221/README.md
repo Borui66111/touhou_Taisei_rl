@@ -74,8 +74,8 @@ here 463 accepted, 6 refused).
 touched. The preregistration says an integrity failure stops the task, and Amendment A says any other label case is still a failure, so I did not relax it. **No arm result
 exists, so a ruling can still be made blind.**
 
-**A side effect worth knowing:** the same held button exists wherever the M98 rule plays (the final stack too): a request that begins while the Bomb is masked and
-continues without a gap is lost.
+**Known mechanism:** lane B already met the held Bomb key in evaluation games on 2026-12-16 (M150, preregistration T-20261128-488: 27 of 3,964 episodes). New here is that it
+reached a training label, because the rule's request starts while the Bomb is masked and continues without a gap.
 
 ### Rollout report (never a gate)
 
