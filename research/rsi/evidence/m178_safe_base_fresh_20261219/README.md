@@ -25,3 +25,32 @@ Hard). Rule (M176's, unchanged), budget and the launch gate: the driver's docstr
 
 ## Separate raw recount
 `recount/raw_recount.py` (no project imports) was committed with the step-0 checks, before any counted game was played.
+
+## Result — SUPPORTED (final; `result.json`, recompute equal, separate raw recount `recount/raw_recount.py` equal; awaits the supervisor and audit 37)
+
+Collected 2026-12-21 12:12–12:21 SGT (lane A, Cycle 139 dispatch) from the 48 committed shards (every runner rc 0, no game error, no cut, 192 of 192 games, 96 pairs).
+Prereg T-20261128-591 unchanged. The supervisor had read these outcomes with the same raw recount before this collection (Cycle 139); the numbers are equal.
+
+| Condition (pooled 96 paired games) | Bar | SAFE v REF | Holds |
+|---|---|---|---|
+| L = lives lost, SAFE / REF | ≤ 0.93 | 644 / 713 = **0.9032** | yes |
+| D = clears SAFE − REF | ≥ 0 | 93 − 85 = **+8** | yes |
+| paired-game bootstrap 95 % upper bound of the ratio | < 1.00 | **0.9520** (lower 0.8550) | yes |
+| all clears genuine, both arms (one credit; chain, QA-19 account, stage-change balance clean) | all | 178 of 178; 0 chain / account failures | yes |
+| lowest-seed SAFE clear per difficulty replays digest-equal and passes `--verify-replay` | both | Hard 48500 / 173096, Lunatic 48500 / 173192: open-loop replay equal on all 6 stages, the game's own verifier passes on stages 1–6 (the control without instant dialogue desyncs, as expected) | yes |
+| guard: no lineage loses > 2 clears | each ≥ −2 | 48500 **+3** (31 v 28), 48600 **+4** (32 v 28), 48700 **+1** (30 v 29) | yes |
+
+| Arm / difficulty | Clears (48500 / 48600 / 48700) | Lives lost | Lost by stage 1 / 2 / 3 / 4 / 5 / 6 | Clears with ≤ 1 life in reserve | Bombs | Frames per lost life |
+|---|---|---|---|---|---|---|
+| SAFE Hard | 47 of 48 (15 / 16 / 16) | 269 | 4 / 1 / 36 / 14 / 91 / 123 | 2 | 1,022 | 19,067.9 |
+| REF Hard | 48 of 48 (16 / 16 / 16) | 314 | 0 / 9 / 42 / 18 / 102 / 143 | 10 | 1,120 | 16,704.3 |
+| SAFE Lunatic | 46 of 48 (16 / 16 / 14) | 375 | 12 / 13 / 55 / 26 / 110 / 159 | 18 | 1,342 | 13,665.3 |
+| REF Lunatic | 37 of 48 (12 / 12 / 13) | 399 | 4 / 23 / 61 / 28 / 105 / 178 | 13 | 1,367 | 12,901.9 |
+
+- **Report only:** ratio by lineage 0.893 / 0.879 / 0.939 (48700 alone 216 v 230, clears 30 v 29); pooled with M176's 96 pairs (192 pairs): 1,281 v 1,437 = 0.8914, bootstrap
+  [0.8559, 0.9272].
+- **Stage 6 lives lost by killer (laser / end-point / swept-only):** SAFE Hard 66 / 54 / 3, REF Hard 78 / 57 / 8; SAFE Lunatic 95 / 57 / 7, REF Lunatic 105 / 67 / 6.
+- **Not better everywhere:** Hard clears 47 v 48; SAFE loses more on Stage 1 (16 v 4 lives over both difficulties) and on Lunatic Stage 5 (110 v 105); the Lunatic life ratio alone is
+  375 / 399 = 0.94. All lost SAFE games end on Stage 6 (REF: one on Stage 5, ten on Stage 6, all Lunatic).
+- **Decisions: 21,184,000** (step 0 323,371 + games 20,646,751 + two replays 213,878); soft 22M and hard 24M held. Runner wall 4,699–9,016 s per shard (longest cp1-s20, 2.5 h); six CPU
+  types. Local collection: normal library 86793555…, whole-game library e6bd0f24…, game executable dd5fdc34…; torch 2.9.1; math env as preregistered.
