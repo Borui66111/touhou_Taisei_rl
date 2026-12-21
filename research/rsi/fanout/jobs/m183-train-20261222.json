@@ -1,0 +1,39 @@
+{
+ "job_id": "m183-train-20261222",
+ "entry": "research/rsi/m183_long_round.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M183 training (lane A; prereg T-20261128-624): LATE-251 continued with the long caps, indices 252..287, window 244..251 rebuilt by digest-checked replay; phase-end weights of 276..287 saved; hard stop 1,104,000 per lineage.",
+ "matrix": [
+  {
+   "name": "train-safe-48500",
+   "args": [
+    "m183-train",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-safe-48600",
+   "args": [
+    "m183-train",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-safe-48700",
+   "args": [
+    "m183-train",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1104000"
+   ]
+  }
+ ]
+}
