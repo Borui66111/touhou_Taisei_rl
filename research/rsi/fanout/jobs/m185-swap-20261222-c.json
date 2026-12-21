@@ -1,0 +1,39 @@
+{
+ "job_id": "m185-swap-20261222",
+ "entry": "research/rsi/m185_move_bomb_swap.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M185 swap (lane B; prereg T-20261128-621): HYB-M / HYB-L, policy alone, M182's CP1 seeds; shards 6-8 of 16, equal stops 519,895 (total if all stop 8,499,995 <= 8.5M).",
+ "matrix": [
+  {
+   "name": "cp2-s6",
+   "args": [
+    "m185-swap",
+    "--shard",
+    "6",
+    "--hard-stop",
+    "519895"
+   ]
+  },
+  {
+   "name": "cp2-s7",
+   "args": [
+    "m185-swap",
+    "--shard",
+    "7",
+    "--hard-stop",
+    "519895"
+   ]
+  },
+  {
+   "name": "cp2-s8",
+   "args": [
+    "m185-swap",
+    "--shard",
+    "8",
+    "--hard-stop",
+    "519895"
+   ]
+  }
+ ]
+}
