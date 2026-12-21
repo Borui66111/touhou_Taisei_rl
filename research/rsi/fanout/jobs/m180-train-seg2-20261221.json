@@ -1,0 +1,51 @@
+{
+ "job_id": "m180-train-seg2-20261221",
+ "entry": "research/rsi/m180_moving_labels.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M180 training segment 2 (lane A; prereg T-20261128-599, Amendment W1 T-20261128-606, S1 PASS T-20261128-610): SAFE-M-251 continued at index 233 (48500 / 48700 from m180-train-20261221, 48600 from m180-train-cont-20261221); FIFO 226..233 rebuilt by digest-checked replay, then 234..251; hard stop 652,416 per lineage.",
+ "matrix": [
+  {
+   "name": "train-safe-48500",
+   "args": [
+    "m180-cont",
+    "--parent",
+    "48500",
+    "--from-job",
+    "m180-train-20261221",
+    "--k",
+    "233",
+    "--hard-stop",
+    "652416"
+   ]
+  },
+  {
+   "name": "train-safe-48600",
+   "args": [
+    "m180-cont",
+    "--parent",
+    "48600",
+    "--from-job",
+    "m180-train-cont-20261221",
+    "--k",
+    "233",
+    "--hard-stop",
+    "652416"
+   ]
+  },
+  {
+   "name": "train-safe-48700",
+   "args": [
+    "m180-cont",
+    "--parent",
+    "48700",
+    "--from-job",
+    "m180-train-20261221",
+    "--k",
+    "233",
+    "--hard-stop",
+    "652416"
+   ]
+  }
+ ]
+}
