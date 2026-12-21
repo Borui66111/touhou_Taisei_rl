@@ -1,4 +1,219 @@
 {
+ "amendment_a": {
+  "event": "T-20261128-603",
+  "lineages_without_held_key_label": [
+   48600,
+   48700
+  ],
+  "pass": true,
+  "per_lineage": {
+   "48500": {
+    "cases": {
+     "244": [
+      {
+       "alive": true,
+       "decision": 24523,
+       "mask_valid": true,
+       "ok": true,
+       "record": true,
+       "request": true,
+       "requested": true,
+       "run": [
+        24512,
+        24528
+       ],
+       "run_first_masked": true,
+       "run_without_bomb": true,
+       "stock_unchanged": true
+      },
+      {
+       "alive": true,
+       "decision": 24524,
+       "mask_valid": true,
+       "ok": true,
+       "record": true,
+       "request": true,
+       "requested": true,
+       "run": [
+        24512,
+        24528
+       ],
+       "run_first_masked": true,
+       "run_without_bomb": true,
+       "stock_unchanged": true
+      },
+      {
+       "alive": true,
+       "decision": 24525,
+       "mask_valid": true,
+       "ok": true,
+       "record": true,
+       "request": true,
+       "requested": true,
+       "run": [
+        24512,
+        24528
+       ],
+       "run_first_masked": true,
+       "run_without_bomb": true,
+       "stock_unchanged": true
+      },
+      {
+       "alive": true,
+       "decision": 24526,
+       "mask_valid": true,
+       "ok": true,
+       "record": true,
+       "request": true,
+       "requested": true,
+       "run": [
+        24512,
+        24528
+       ],
+       "run_first_masked": true,
+       "run_without_bomb": true,
+       "stock_unchanged": true
+      },
+      {
+       "alive": true,
+       "decision": 24527,
+       "mask_valid": true,
+       "ok": true,
+       "record": true,
+       "request": true,
+       "requested": true,
+       "run": [
+        24512,
+        24528
+       ],
+       "run_first_masked": true,
+       "run_without_bomb": true,
+       "stock_unchanged": true
+      },
+      {
+       "alive": true,
+       "decision": 24528,
+       "mask_valid": true,
+       "ok": true,
+       "record": true,
+       "request": true,
+       "requested": true,
+       "run": [
+        24512,
+        24528
+       ],
+       "run_first_masked": true,
+       "run_without_bomb": true,
+       "stock_unchanged": true
+      }
+     ]
+    },
+    "held_key_by_phase": {
+     "244": 6
+    },
+    "held_key_labels": 6,
+    "limits": {
+     "labels": 10,
+     "phases": 2
+    },
+    "ok": true,
+    "other_conditions": {
+     "all_phases": true,
+     "audit": true,
+     "caps_ok": true,
+     "complete": true,
+     "db_ok": true,
+     "lengths_ok": true,
+     "manifest_ok": true,
+     "model_sha_ok": true,
+     "new_seeds_ok": true,
+     "own_ok": true,
+     "parent_ok": true,
+     "rows_ok": true,
+     "safe_ok": true,
+     "schedule_ok": true,
+     "seeds_ok": true,
+     "skip_ok": true,
+     "swept_ok": true,
+     "window_ok": true
+    },
+    "pass": true,
+    "phases": 36,
+    "strict_failures": [
+     244
+    ],
+    "strict_labels_ok": false
+   },
+   "48600": {
+    "cases": {},
+    "held_key_by_phase": {},
+    "held_key_labels": 0,
+    "limits": {
+     "labels": 10,
+     "phases": 2
+    },
+    "ok": true,
+    "other_conditions": {
+     "all_phases": true,
+     "audit": true,
+     "caps_ok": true,
+     "complete": true,
+     "db_ok": true,
+     "lengths_ok": true,
+     "manifest_ok": true,
+     "model_sha_ok": true,
+     "new_seeds_ok": true,
+     "own_ok": true,
+     "parent_ok": true,
+     "rows_ok": true,
+     "safe_ok": true,
+     "schedule_ok": true,
+     "seeds_ok": true,
+     "skip_ok": true,
+     "swept_ok": true,
+     "window_ok": true
+    },
+    "pass": true,
+    "phases": 36,
+    "strict_failures": [],
+    "strict_labels_ok": true
+   },
+   "48700": {
+    "cases": {},
+    "held_key_by_phase": {},
+    "held_key_labels": 0,
+    "limits": {
+     "labels": 10,
+     "phases": 2
+    },
+    "ok": true,
+    "other_conditions": {
+     "all_phases": true,
+     "audit": true,
+     "caps_ok": true,
+     "complete": true,
+     "db_ok": true,
+     "lengths_ok": true,
+     "manifest_ok": true,
+     "model_sha_ok": true,
+     "new_seeds_ok": true,
+     "own_ok": true,
+     "parent_ok": true,
+     "rows_ok": true,
+     "safe_ok": true,
+     "schedule_ok": true,
+     "seeds_ok": true,
+     "skip_ok": true,
+     "swept_ok": true,
+     "window_ok": true
+    },
+    "pass": true,
+    "phases": 36,
+    "strict_failures": [],
+    "strict_labels_ok": true
+   }
+  }
+ },
  "caps": {
   "2": 10000,
   "3": 10000,
@@ -7,8 +222,8 @@
   "6": 40000
  },
  "checkpoint0": {
-  "pass": false,
-  "rule": "integrity only: all 108 phases (M163 lineage report, own / safe / skip records), audit 3 of 3"
+  "pass": true,
+  "rule": "integrity only: all 108 phases (M163 lineage report, own / safe / skip records), audit 3 of 3; labels: strict check OR the held-key rule of T-20261128-603"
  },
  "decisions": 3311616,
  "entropy_by_12_phases": {
@@ -573,7 +788,7 @@
    }
   }
  },
- "pass": false,
+ "pass": true,
  "per_lineage": {
   "48500": {
    "amended_label_check": {
@@ -24915,6 +25130,7 @@
   "48600": 6.799332618713379,
   "48700": 7.1548967361450195
  },
+ "strict_pass": false,
  "unsafe_by_12_phases": {
   "216-227": {
    "drawn_unsafe_share": 0.047143909668269916,

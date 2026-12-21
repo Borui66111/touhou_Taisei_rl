@@ -2,7 +2,8 @@
 """M179 CP1 (final test of H179): LATE-251 v SAFE-215, policy alone, fresh seeds -- EVALUATION driver (training: m179_late_caps.py).
 
 Brief claude/taisei-rsi-worker-brief-20261221.md, lane B 4 (supervisor Cycle 139). Opens only after checkpoint 0 (an event 'M179 CP0 ...', kind measurement, status
-succeeded, metrics.cp0_unambiguous true) and the passing training report.
+succeeded, metrics.cp0_unambiguous true; or, supervisor ruling Cycle 141, a later 'M179 Amendment A' event whose parent is the first CP0 event) and the passing
+training report.
 THIN WRAPPER over lane A's pinned M174 evaluation driver (m174_cp2_eval.py effcfe76..., never edited), in the pattern of M175's; through it M169's evaluation child:
 policy argmax, native wall mask, skill head unforced under the native skill mask, no shield, no rule, swept contact test in the 18 time-to-impact inputs, read-only
 killer record, the skip loader. Rebound: names, rows, seeds, caps, models, gates, budget, criteria.
@@ -10,6 +11,8 @@ ROWS (value = cap if cleared else alive frames; D = LATE - SAFE-215 genuine clea
   S4H 182632-182647 (20,000), S5N 182648-182663 (30,000), S6E 182664-182679 (40,000): 144 pairs, 288 games. Lane A's M180 plays the same seeds later on purpose.
 CRITERIA (brief): SUPPORTED iff D >= +14 AND R >= 1.04 AND no lineage < REF - 3 clears AND every clear genuine AND the lowest-seed LATE clear of each row replays
   digest-equal. FALSIFIED iff D <= 0 or R <= 1.00. Else INDETERMINATE.
+  AMENDMENT A (Cycle 141, before any arm game; stricter): SUPPORTED also needs D > 0 over the lineages that have no held-key label (48600 + 48700, 96 pairs); if it
+  fails while the other bars hold: INDETERMINATE. Every number is also reported without 48500 (`without_held_key_lineage`).
 MECHANISM (report): hits per 1,000 decisions before / from frame 10,000 of the game, per row, LATE v SAFE-215; alive when cut.
 STEP 0 (<= 100,000 decisions; Intel): model gates; one committed M169 CP2 episode of SAFE-215 made on an Intel runner (S3H 175374) equal on every field and row; one
   S6E pipeline game of LATE-251 (187580, cap 40,000) with the independent recomputation of the 18 inputs on every call + digest-equal replay; seed scan.
@@ -33,9 +36,10 @@ for _f, _h in PIN.items():
     if hashlib.sha256((HERE / _f).read_bytes()).hexdigest() != _h:
         raise SystemExit(f'M179 CP1: the pinned {_f} differs')
 import m174_cp2_eval as c74  # noqa: E402  (pinned; binds M174's names at import, rebound below)
+import m179_held_key as hk  # noqa: E402  (Amendment A)
 
 e69, ev63, ev, ev65, fec, read_gz, _wj = c74.e69, c74.ev63, c74.ev, c74.ev65, c74.fec, c74.read_gz, c74._wj
-TASK_ID, PREREG_MARK, CP0_MARK = 'M179', 'M179 preregistration', 'M179 CP0'
+TASK_ID, PREREG_MARK, CP0_MARK, AMEND_A_MARK = 'M179', 'M179 preregistration', 'M179 CP0', 'M179 Amendment A'
 TRAIN_OUT = HERE / 'evidence' / 'm179_late_caps_20261221'
 OUT_DIR, RESULTS, PARENTS = TRAIN_OUT / 'cp1', c74.RESULTS, list(c74.PARENTS)
 ARM, REF = 'late251', 'safe215'
@@ -57,6 +61,7 @@ BUDGET, TOTAL_HARD_STOP = 15_000_000, 18_000_000
 REPLAYS = sum(CAPS[g] + 15 for g in PRIMARY)
 MIN_D, MIN_R, FALS_D, FALS_R, GUARD = 14, Fraction(104, 100), 0, Fraction(1), 3
 CAP10 = 10_000
+CLEAN = (48600, 48700)                                                          # Amendment A: lineages without a held-key label (must equal train.json's list)
 ME = [sys.executable, str(pathlib.Path(__file__).resolve())]
 _COMPUTE = c74.compute
 
@@ -72,12 +77,8 @@ def model_path(c):
 
 
 def cp0_passed(events):
-    """The first M179 CP0 event is an unambiguous success."""
-    for e in events:
-        m = e.get('metrics') or {}
-        if e.get('kind') == 'measurement' and str(e.get('intervention', '')).startswith(CP0_MARK) and m.get('checkpoint') == 'CP0':
-            return e.get('status') == 'succeeded' and m.get('cp0_unambiguous') is True
-    return False
+    """The first M179 CP0 event is an unambiguous success, or a later 'M179 Amendment A' event names it as a parent."""
+    return hk.amended_open(events, CP0_MARK, 'CP0', 'cp0_unambiguous', AMEND_A_MARK)
 
 
 def training_passed():
@@ -85,7 +86,12 @@ def training_passed():
     if not f.exists():
         return False
     t = json.loads(f.read_text())
-    return t.get('pass') is True and (t.get('checkpoint0') or {}).get('pass') is True
+    return t.get('pass') is True and (t.get('checkpoint0') or {}).get('pass') is True and clean_ok(t)
+
+
+def clean_ok(t):
+    """Pure. CLEAN is exactly the training report's list of lineages without a held-key label, and there is at least one."""
+    return bool(CLEAN) and list(CLEAN) == ((t.get('amendment_a') or {}).get('lineages_without_held_key_label'))
 
 
 # ------------------------------------------------------------------ pure rules (tested)
@@ -100,9 +106,10 @@ def base_rule(v, c, all_genuine, replays_ok):
 def with_guard(r, by_lineage):
     """Pure. r = base_rule's record; by_lineage = {lineage: {who: clears}} -> the final verdict."""
     diff = {p: x[ARM] - x[REF] for p, x in by_lineage.items()}
-    cond = dict(r['conditions'], lineage_guard=all(d >= -GUARD for d in diff.values()))
+    clean = sum(diff[str(p)] for p in CLEAN)
+    cond = dict(r['conditions'], lineage_guard=all(d >= -GUARD for d in diff.values()), clean_lineages_D=clean > 0)
     o = r['verdict'] if r['verdict'] == 'FALSIFIED' else 'SUPPORTED' if all(cond.values()) else 'INDETERMINATE'
-    return dict(r, conditions=cond, verdict=o, clears_total_by_lineage=by_lineage, lineage_difference=diff)
+    return dict(r, conditions=cond, verdict=o, clears_total_by_lineage=by_lineage, lineage_difference=diff, clean_lineages=list(CLEAN), clean_lineages_D=clean)
 
 
 def before_after(eps):
@@ -120,10 +127,28 @@ def before_after(eps):
     return out
 
 
+def numbers(eps, parents):
+    """Pure. The CP1 numbers over the given lineages (no verdict): D, R, clears, mean values, hits, paired clears, before / from frame 10,000."""
+    won = {k: bool(e['cleared'] and e['genuine']) for k, e in eps.items()}
+
+    def sub(w, g=None):
+        return [e for k, e in eps.items() if k[1] == w and g in (None, k[0])]
+    v = {g: {w: [eps[(g, w, p, s)]['value'] for p in parents for s in SEEDS[g]] for w in WHO} for g in ROWS}
+    c = {g: {w: sum(won[(g, w, p, s)] for p in parents for s in SEEDS[g]) for w in WHO} for g in ROWS}
+    m = ev65.measures(v, c, PRIMARY, ARM, REF)
+    pairs = [(won[(g, ARM, p, s)], won[(g, REF, p, s)]) for g in ROWS for p in parents for s in SEEDS[g]]
+    return {'lineages': list(parents), 'pairs': len(pairs), 'D': m['D'], 'R': m['R'], 'clears': c, 'only_late': sum(a and not b for a, b in pairs),
+            'only_ref': sum(b and not a for a, b in pairs), 'table': {w: c74.side_table(sub(w)) for w in WHO},
+            'before_after_10k': {g: {w: before_after(sub(w, g)) for w in WHO} for g in ROWS}}
+
+
 def compute(replays=None, out_dir=None):
     r, eps = _COMPUTE(replays, out_dir or c74.OUT_DIR)
     lin = {str(p): {w: sum(r['clears_by_lineage'][g][w][str(p)] for g in ROWS) for w in WHO} for p in PARENTS}
     r = with_guard(r, lin)
+    r['thresholds']['clean_lineages'] = 'D > 0 over 48600 + 48700 (Amendment A)'
+    r['without_held_key_lineage'] = numbers({k: e for k, e in eps.items() if k[2] in CLEAN}, CLEAN)
+    r['all_lineages'] = numbers(eps, PARENTS)
     r['before_after_10k'] = {g: {w: before_after([e for k, e in eps.items() if k[0] == g and k[1] == w]) for w in WHO} for g in ROWS}
     return r, eps
 
@@ -137,7 +162,7 @@ def rebind():
         if not hasattr(c74, k):
             raise SystemExit(f'm174_cp2_eval has no {k}')
         setattr(c74, k, v)
-    ev63.AMEND_A_MARK = 'M179 CP1 has no amendment'
+    ev63.AMEND_A_MARK = 'M179 CP1 has no amendment of the pinned kind'
     c74.bind()
     if (ev63.TASK_ID, ev63.ARM, ev63.REF, ev63.ME) != (TASK_ID, ARM, REF, ME) or ev.install_window_recorder is not e69.install_recorders:
         raise SystemExit('M179 CP1: unexpected wiring')

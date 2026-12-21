@@ -1,4 +1,4 @@
-# M179 — let training see the second half of the late stages (LONG, lane B, run 1 of ≤ 5)
+# M179 — let training see the second half of the late stages (LONG, lane B, runs 1–2 of ≤ 5)
 
 Brief `claude/taisei-rsi-worker-brief-20261221.md`, lane B task 4 (supervisor Cycle 139).
 
@@ -70,12 +70,28 @@ was still respawning (Bomb masked), but the request is injected as a pressed but
 never saw a new press: six labels "Bomb" without a Bomb. All 108 phases: 1,164 labels, 1,158 confirmed. M174's 108 phases had no such case (385 alive, valid requests, 0 refused;
 here 463 accepted, 6 refused).
 
-**Size of the effect on training:** six wrong skill labels in 48500's auxiliary buffer (200,000 rows) during phases 245–251. Movement labels, moves and 48600 / 48700 are not
-touched. The preregistration says an integrity failure stops the task, and Amendment A says any other label case is still a failure, so I did not relax it. **No arm result
+**Size of the effect on training (corrected, Amendment A):** six labels in 48500's auxiliary buffer during phases 245–251. As first written ("six of 200,000 rows, skill head
+only") this was too small: label-1 rows are oversampled (8 per minibatch) and the buffer held only 83–89 of them, so the six are **about 7 % of the positive skill samples of
+phases 245–251**, and that loss also reaches the shared layers. Movement labels, moves and 48600 / 48700 are not touched. The preregistration says an integrity failure stops the task, and Amendment A says any other label case is still a failure, so I did not relax it. **No arm result
 exists, so a ruling can still be made blind.**
 
 **Known mechanism:** lane B already met the held Bomb key in evaluation games on 2026-12-16 (M150, preregistration T-20261128-488: 27 of 3,964 episodes). New here is that it
 reached a training label, because the rule's request starts while the Bomb is masked and continues without a gap.
+
+## Amendment A (T-20261128-603, supervisor ruling Cycle 141) — committed before any CP1 game
+
+T-20261128-602 stays on record as not passed. The ruling accepts the case under a narrow **held-key rule** (`m179_held_key.py`). A label without a confirmed Bomb passes iff
+
+1. alive before and after the step, Bomb mask-valid, label = the rule's request, stock unchanged;
+2. it lies in an unbroken run of requests whose first decision was Bomb-masked, with no accepted Bomb in the run;
+3. every other part of the amended label check holds;
+4. at most 10 such labels and 2 such phases per lineage.
+
+Anything else is still a failure. **Result on all 108 phases** (`train/train.json`, `amendment_a`): 48500 has 6 held-key labels in 1 phase (244, one run 24,512–24,528), 48600 and
+48700 none; every other condition holds on 3 of 3 lineages → checkpoint 0 open. The strict check is kept next to it (`strict_pass` false, `labels_ok` false for 48500).
+
+**Added CP1 condition (stricter):** SUPPORTED also needs **D > 0 over 48600 + 48700** (96 pairs, the lineages without such a label); if it fails while the other bars hold →
+INDETERMINATE. Every CP1 number is reported with and without 48500. All other bars are unchanged.
 
 ### Rollout report (never a gate)
 

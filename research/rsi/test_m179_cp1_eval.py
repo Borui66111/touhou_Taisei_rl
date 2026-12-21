@@ -25,7 +25,7 @@ PRE = {'kind': 'experiment_plan', 'intervention': 'M179 preregistration ...', 'e
 CP0 = {'kind': 'measurement', 'intervention': 'M179 CP0 ...', 'status': 'succeeded', 'metrics': {'checkpoint': 'CP0', 'cp0_unambiguous': True}}
 
 
-def verdict(dc, ratio, lin=(0, 0, 0), genuine=True, replays=True):
+def verdict(dc, ratio, lin=(0, 1, 0), genuine=True, replays=True):
     v = {g: {d.REF: [100] * 48, d.ARM: [100 * ratio] * 48} for g in d.PRIMARY}
     c = {g: {d.REF: 10, d.ARM: 10 + (dc if g == 's4h' else 0)} for g in d.PRIMARY}
     by = {str(p): {d.REF: 10, d.ARM: 10 + x} for p, x in zip(d.PARENTS, lin)}
@@ -52,6 +52,59 @@ class Design(unittest.TestCase):
         self.assertEqual(verdict(14, r, genuine=False), 'INDETERMINATE')
         self.assertEqual(verdict(14, r, replays=False), 'INDETERMINATE')
         self.assertEqual(verdict(-5, r, lin=(-5, 0, 0)), 'FALSIFIED')
+
+    def test_added_condition(self):
+        r = Fraction(104, 100)
+        self.assertEqual(verdict(16, r, lin=(16, 2, -2)), 'INDETERMINATE')         # D = 0 over 48600 + 48700
+        self.assertEqual(verdict(15, r, lin=(16, 1, -2)), 'INDETERMINATE')
+        self.assertEqual(verdict(16, r, lin=(15, 2, -1)), 'SUPPORTED')
+        self.assertEqual(verdict(0, r, lin=(-3, 2, 1)), 'FALSIFIED')               # the added condition never rescues
+        self.assertEqual(d.CLEAN, (48600, 48700))
+        self.assertTrue(d.clean_ok({'amendment_a': {'lineages_without_held_key_label': [48600, 48700]}}))
+        self.assertFalse(d.clean_ok({'amendment_a': {'lineages_without_held_key_label': [48500, 48600, 48700]}}))
+        self.assertFalse(d.clean_ok({'amendment_a': {'lineages_without_held_key_label': [48700]}}))
+        self.assertFalse(d.clean_ok({}))
+
+    def test_numbers(self):
+        def e(won, v):
+            return {'cleared': won, 'genuine': won, 'value': v, 'decisions': 100, 'killers': []}
+        eps = {(g, w, p, s): e(w == d.ARM and p != 48500, 100) for g in d.ROWS for w in d.WHO for p in d.PARENTS for s in d.SEEDS[g]}
+        keep, c74.side_table = c74.side_table, lambda x: len(x)
+        try:
+            a, b = d.numbers(eps, d.PARENTS), d.numbers({k: x for k, x in eps.items() if k[2] in d.CLEAN}, d.CLEAN)
+        finally:
+            c74.side_table = keep
+        self.assertEqual((a['pairs'], a['D'], b['pairs'], b['D'], b['only_late'], b['only_ref'], b['table'][d.ARM]), (144, 96, 96, 96, 96, 0, 96))
+        self.assertEqual(a['R'], 1)
+
+    def test_raw_recount_has_the_same_rule(self):
+        import contextlib
+        import io
+        import runpy
+        import tempfile
+        f = d.TRAIN_OUT / 'recount' / 'cp1_raw_recount.py'
+        for gains, want in (({48500: 16, 48600: 0, 48700: 0}, 'INDETERMINATE'), ({48500: 8, 48600: 4, 48700: 4}, 'SUPPORTED'), ({48500: 0, 48600: 0, 48700: 0}, 'FALSIFIED')):
+            with tempfile.TemporaryDirectory() as t:
+                for g in d.ROWS:
+                    for w in d.WHO:
+                        for p in d.PARENTS:
+                            q = pathlib.Path(t) / 'cp1' / 'cp2' / g / d.cand(p, w) / 'learned'
+                            q.mkdir(parents=True)
+                            for i, s in enumerate(d.SEEDS[g]):
+                                won = w == d.ARM and g == 's4h' and i < gains[p]
+                                v = d.CAPS[g] if won else 5_000
+                                (q / f'{s}.json').write_text(json.dumps({'cleared': won, 'genuine': won, 'report': {'alive_frames': v}, 'value': v, 'cap': d.CAPS[g], 'seed': s, 'row': g,
+                                                                        'task': 'M179', 'decisions': v, 'killers': []}))
+                argv, buf = sys.argv, io.StringIO()
+                sys.argv = [str(f), t]
+                try:
+                    with contextlib.redirect_stdout(buf):
+                        x = runpy.run_path(str(f))
+                finally:
+                    sys.argv = argv
+                self.assertTrue(x['verdict'].startswith(want), (gains, x['verdict']))
+                self.assertEqual(x['clean_d'], gains[48600] + gains[48700])
+                self.assertIn('without 48500', buf.getvalue())
 
     def test_before_after(self):
         x = d.before_after([{'decisions': 12_000, 'killers': [[9_999, 'laser'], [10_000, 'body']]}, {'decisions': 500, 'killers': []}])
@@ -85,6 +138,14 @@ class Wiring(unittest.TestCase):
         self.assertFalse(c74.seed_allowed(a, 's4h', 182632, 'run', events=[PRE]))
         self.assertTrue(c74.seed_allowed(a, 's4h', 182632, 'run', events=[PRE, CP0]))
         self.assertFalse(c74.seed_allowed(a, 's4h', 182632, 'run', events=[PRE, dict(CP0, status='failed')]))
+        bad, am = dict(CP0, status='review_required', event_id='T-2', metrics={'checkpoint': 'CP0', 'cp0_unambiguous': False}), \
+            {'kind': 'experiment_plan', 'intervention': 'M179 Amendment A ...', 'event_id': 'T-3', 'parent_ids': ['T-2'], 'status': 'running'}
+        self.assertFalse(c74.seed_allowed(a, 's4h', 182632, 'run', events=[PRE, bad]))
+        self.assertTrue(c74.seed_allowed(a, 's4h', 182632, 'run', events=[PRE, bad, am]))
+        self.assertFalse(c74.seed_allowed(a, 's4h', 182632, 'run', events=[PRE, am, bad]))                                  # an amendment before the checkpoint
+        self.assertFalse(c74.seed_allowed(a, 's4h', 182632, 'run', events=[PRE, bad, dict(am, parent_ids=['T-1'])]))        # it does not name the checkpoint
+        self.assertFalse(c74.seed_allowed(a, 's4h', 182632, 'run', events=[PRE, bad, dict(am, kind='measurement')]))
+        self.assertFalse(c74.seed_allowed(a, 's4h', 182632, 'run', events=[PRE, bad, dict(am, intervention='M180 Amendment A')]))
         self.assertFalse(c74.seed_allowed(a, 's4h', 43010, 'run', events=[PRE, CP0]))
         self.assertFalse(c74.seed_allowed(a, 's4h', 182680, 'run', events=[PRE, CP0]))
 

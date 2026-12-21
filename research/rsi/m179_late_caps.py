@@ -24,6 +24,8 @@ STEP 0 (`m179-checks`, local, lineage 48600, <= 275,968 decisions):
       the labels of the rows past 10,000 are in range and equal to the steps log.
 CHECKPOINT 0 (`train-report`): integrity only (as M174: 108 phases, audit 3 of 3). Report, never a gate: share of decisions past frame 10,000 per stage, hits per
   1,000 alive decisions before / after it by 12 phases, killers, M174's hit rule.
+AMENDMENT A (supervisor ruling, Cycle 141; report side only, no phase is trained again): once the event 'M179 Amendment A' (parent = the first 'M179 CP0' event) is in
+  the ledger, `train-report` also applies the narrow held-key label rule (m179_held_key.py); train.json keeps the strict result (`strict_pass`, labels_ok) next to it.
 Modes: phase / restore (children), m179-checks, m179-train (runner), audit, train-report.
 """
 from __future__ import annotations
@@ -44,10 +46,12 @@ for _f, _h in PIN.items():
     if hashlib.sha256((HERE / _f).read_bytes()).hexdigest() != _h:
         raise SystemExit(f'M179: the pinned {_f} differs')
 import m174_second_round as d74  # noqa: E402  (pinned)
+import m179_held_key as hk  # noqa: E402  (Amendment A)
 
 m169, m168, m165, m163, m157, m153, m149, m143, m139 = (d74.m169, d74.m168, d74.m165, d74.m163, d74.m157, d74.m153, d74.m149, d74.m143, d74.m139)
 _wj, read_gz, sha256 = d74._wj, d74.read_gz, d74.sha256
 TASK_ID, EXPERIMENT, PREREG_MARK, CP1_MARK = 'M179', 'E64latecaps', 'M179 preregistration', 'M179 CP1'
+CP0_MARK, AMEND_A_MARK = 'M179 CP0', 'M179 Amendment A'
 OUT_DIR = HERE / 'evidence' / 'm179_late_caps_20261221'
 RESULTS, PARENTS, SAFE, LINEAGE = d74.RESULTS, list(d74.PARENTS), d74.SAFE, d74.LINEAGE
 START, LO, HI = d74.START, d74.LO, d74.HI                                       # 215, 216, 251
@@ -328,6 +332,23 @@ def late_report(results=RESULTS):
             'by_lineage': {str(q): pool_split([sp[k] for k in ks if k[0] == q]) for q in PARENTS}}
 
 
+def amendment_a(events):
+    """Pure. ID of the amendment that names the first M179 CP0 event as a parent, else None."""
+    cp0 = next((e['event_id'] for e in events if e.get('kind') == 'measurement' and str(e.get('intervention', '')).startswith(CP0_MARK)
+                and (e.get('metrics') or {}).get('checkpoint') == 'CP0'), None)
+    return hk.amendment_of(events, AMEND_A_MARK, cp0)
+
+
+def apply_amendment_a(t, event_id):
+    """Amendment A on the training report t: strict_pass = the result as preregistered (kept); pass = the same conditions with the held-key label rule."""
+    per = {p: hk.amend_lineage(r, chain_dir(int(p)), HI - LO + 1) for p, r in t['per_lineage'].items()}
+    t['strict_pass'] = bool(t['pass'])
+    t['amendment_a'] = {'event': event_id, 'per_lineage': per, 'lineages_without_held_key_label': [int(p) for p in per if per[p]['held_key_labels'] == 0],
+                        'pass': bool(sorted(per) == sorted(map(str, PARENTS)) and all(x['pass'] for x in per.values()))}
+    t['pass'] = t['amendment_a']['pass']
+    return t
+
+
 def train_report():
     """M174's own report under M179's names (integrity of the 108 phases + audit), then M179's report-only tables; checkpoint 0 = integrity alone."""
     rebind179(late=True)
@@ -337,7 +358,11 @@ def train_report():
     t['report_m174_hit_rule'] = dict(t.pop('cp1'), note="M174's CP1 rule on these rollouts, report only; rollouts now include harder, later frames")
     t['late'] = late_report()
     t['caps'] = {str(s): c for s, c in CAPS_LATE.items()}
-    t['checkpoint0'] = {'pass': bool(t['pass']), 'rule': 'integrity only: all 108 phases (M163 lineage report, own / safe / skip records), audit 3 of 3'}
+    am = amendment_a(m139._ledger_events())
+    if am is not None:
+        apply_amendment_a(t, am)
+    t['checkpoint0'] = {'pass': bool(t['pass']), 'rule': 'integrity only: all 108 phases (M163 lineage report, own / safe / skip records), audit 3 of 3'
+                        + ('; labels: strict check OR the held-key rule of ' + am if am else '')}
     card.update(name='M179 LATE training rollouts and labels (M174\'s recipe from SAFE-215, indices 216..251, training caps S4 20,000 / S5 30,000 / S6 40,000)', task=TASK_ID,
                 created_by='lane B worker', source='GitHub-hosted runner jobs ' + JOBS['train'],
                 train_cap_frames={str(s): c for s, c in CAPS_LATE.items()},
