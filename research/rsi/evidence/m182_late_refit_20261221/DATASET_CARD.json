@@ -1,0 +1,116 @@
+{
+ "fields": {
+  "inputs": "the 612 policy inputs are not committed (size); they are rebuilt by open-loop replay and checked by sha256 (feat.json)",
+  "late.npz": "per decision: alive, inv, move, skill, old / new = 18 first-hit frames (static / moving lasers; 0 = none), mask = packed wall mask"
+ },
+ "files": [
+  "fanout/results/m182-data-20261221/data-48500",
+  "fanout/results/m182-data-20261221/data-48600",
+  "fanout/results/m182-data-20261221/data-48700"
+ ],
+ "held_out_seeds": {
+  "48500": [
+   187613,
+   187618,
+   187622,
+   187626,
+   187631,
+   187635,
+   187639
+  ],
+  "48600": [
+   187643,
+   187648,
+   187652,
+   187656,
+   187661,
+   187665,
+   187669
+  ],
+  "48700": [
+   187673,
+   187678,
+   187682,
+   187686,
+   187691,
+   187695,
+   187699
+  ]
+ },
+ "integrity": "native digest + input sha256 checked in the fit job before use",
+ "label_noise": "hit times are predictions (constant velocity / measured laser motion), not outcomes",
+ "labels": "movement: S30F shield answer on the played move from the arm's own hit times; safe set: M168",
+ "leakage": "no dev, sealed or evaluation seed",
+ "license": "generated data; simulator upstream taisei-project (MIT / CC-BY)",
+ "model_sha256": {
+  "48500": "90c42d53da18b2c448f15aac9b8fd1ccdc5885c8eb96afd59c40760f747f30cd",
+  "48600": "badab42d1d48579aab3daf7f375078bb38a96cc41494eae84e1ef9612b8fb82b",
+  "48700": "00c0880d50e118e4ceb597a8174687129544a79fbc886ee85cdf2015bcf7cdfc"
+ },
+ "name": "m182_late_games_20261221",
+ "policy": "late251",
+ "purpose": "refit of the base policy on its own whole late-stage games (training data, never an evaluation)",
+ "rows": {
+  "s5e": {
+   "clears": 14,
+   "decisions": 242418,
+   "decisions_from_10000": 92418,
+   "games": 15,
+   "held_out": 3,
+   "hits": 59
+  },
+  "s5h": {
+   "clears": 3,
+   "decisions": 219266,
+   "decisions_from_10000": 69266,
+   "games": 15,
+   "held_out": 3,
+   "hits": 80
+  },
+  "s5n": {
+   "clears": 19,
+   "decisions": 387210,
+   "decisions_from_10000": 147210,
+   "games": 24,
+   "held_out": 6,
+   "hits": 108
+  },
+  "s6e": {
+   "clears": 0,
+   "decisions": 565158,
+   "decisions_from_10000": 325158,
+   "games": 24,
+   "held_out": 6,
+   "hits": 134
+  },
+  "s6n": {
+   "clears": 0,
+   "decisions": 275988,
+   "decisions_from_10000": 155988,
+   "games": 12,
+   "held_out": 3,
+   "hits": 54
+  }
+ },
+ "seeds": {
+  "48500": [
+   187610,
+   187639
+  ],
+  "48600": [
+   187640,
+   187669
+  ],
+  "48700": [
+   187670,
+   187699
+  ]
+ },
+ "source": "rebuilt Taisei simulator; greedy games of the base policy alone, own moves executed, no shield, no rule",
+ "split": "by game: every fourth game of a row held out (index 3, 7)",
+ "task": "M182",
+ "totals": {
+  "decisions": 1690040,
+  "games": 90
+ }
+}

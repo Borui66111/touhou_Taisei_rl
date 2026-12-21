@@ -52,3 +52,20 @@ moving-laser hit times, cuts those hits without new PPO.
 
 **Disclosed:** while M181 played, this one seed was also played with SAFE-251 as a stand-in base to test the code (uncounted). G0's measure and a short fit were tried on that single game,
 so its numbers (3 late or early hits, a base rate of 37 % of blocks from 10,000 on) were seen before this preregistration. No bar was set or changed by me from it.
+
+## Data and G0 (2026-12-21) — **G0 PASS**
+
+90 games (run 50809678195, three jobs rc 0, no cut, 1,690,040 decisions, longest job 2.3 h; `DATASET_CARD.json`): S5E 14 of 15 cleared, S5N 19 of 24, S5H 3 of 15, S6E 0 of 24, S6N 0 of 12;
+435 hits, 261 of them from decision 10,000 on (142 by lasers).
+
+| hits from 10,000 on | p_hit | p_base | corrected | bar |
+|---|---|---|---|---|
+| **moving-laser times (gate)** | **0.843** (220 of 261) | 0.283 (blocks 25,543) | **0.781** | 0.40 and 0.40 |
+| static times (report) | 0.287 (75 of 261) | 0.104 | 0.204 | — |
+
+`g0.json`; the separate raw recount gives the same counts. By lineage (corrected) 0.74 / 0.84 / 0.77; by row 0.58 (S5H) to 0.87 (S6E); by killer lasers 0.70 (111 of 142), projectiles
+0.88 (85 of 93), swept-only 0.87, body 5 of 5. Unsafe decisions per window: 11.0 before a hit, 2.1 in a block without one. Before 10,000: 0.65.
+
+**Reading (association only).** Most late hits follow several decisions in which the policy played a move that the final stack's shield would have called unsafe while a free one existed. The
+static hit times the policy was trained on see only a third of that. The new times also carry the shield's combined fork and body contact, not only moving lasers: the gap is as large for
+projectile hits as for laser hits. It does not prove that another move would have avoided the hit.
