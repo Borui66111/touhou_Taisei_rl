@@ -120,3 +120,9 @@ Asked for by the supervisor (Cycle 140). FAR = alive decisions with no life loss
 - **Size:** 2 of about 101 positive skill samples in 48500's buffer (phase 251 only), 1 of about 97 in 48600's (phases 248–251).
 - **Consequence:** the added CP1 condition, D > 0 over the lineages without such a label, rests on **48700 alone** (80 pairs).
 - **Rollouts (report):** hits per 1,000 alive by 12 phases 0.367 / 0.350 / 0.368; late laser hits 0.099 / 0.123 / 0.088. They did not fall. Rollouts sample their moves.
+
+## CP1, step 0 (2026-12-22)
+
+**PASS, 60,256 of 100,000 decisions** (local, Intel; `cp1/checks/checks.json`): M169's committed SAFE-215 game S3H / 175374 equal on every field and row; SAFE-M-251's pipeline game S6E / 175490
+(not counted, lost at 22,607 frames) with the 18 inputs recomputed independently on 22,608 of 22,608 calls, 0 mismatches, replay digest-equal; seed scan free; six model gates.
+M180 total before CP1: 5,083,590.
