@@ -26,8 +26,9 @@ PLAN = {'event_id': 'T-3', 'kind': 'experiment_plan', 'intervention': 'SEALED-5 
 
 
 def ledger_without_task():
-    """The real ledger without SEALED-5's own events (T-20261128-596 on), so that HR / AUD / PLAN below are the only records of the task."""
-    return [e for e in s5._events() if not str(e.get('intervention', '')).startswith('SEALED-5')]
+    """The real ledger without SEALED-5's own events (T-20261128-596 on) and without records of audit 34 (T-20261128-600), so that HR / AUD / PLAN below are the only
+    records of the task."""
+    return [e for e in s5._events() if not str(e.get('intervention', '')).startswith('SEALED-5') and not s5._names_audit34(e)]
 
 
 class Refusals(unittest.TestCase):
