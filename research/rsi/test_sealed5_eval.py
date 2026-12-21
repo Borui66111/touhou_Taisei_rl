@@ -1,10 +1,14 @@
 """Pure tests for the SEALED-5 driver: every refusal. No simulator, no sealed episode."""
+import contextlib
 import datetime
+import io
 import pathlib
+import shutil
 import sys
 import tempfile
 import types
 import unittest
+from unittest import mock
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -115,6 +119,56 @@ class Refusals(unittest.TestCase):
     def test_agent_is_fixed(self):
         self.assertEqual(s5.agent_sha(), s5.AGENT_SHA256)
         self.assertEqual((s5.LINEAGE, s5.dv.who()), (48600, s5.m166.ARM))
+
+    def _stub_run(self, calls, teacher_rc=0):
+        """Stands in for the child process: writes the committed files of the blocked dev checks (real records of this agent and teacher) under the prefix the parent names."""
+        src = HERE / 'evidence' / 'sealed_5_20261221' / 'checks'
+        agent = src / 'agent' / 's5l' / 'sealed5dev_laser_short143_of_48600' / 'bomb'
+
+        def run(cmd, log):
+            who, pre = cmd[cmd.index('--who') + 1], pathlib.Path(cmd[cmd.index('--out-prefix') + 1])
+            calls.append((who, pre, '--sealed' in cmd))
+            if who == 'teacher' and teacher_rc:
+                return teacher_rc, 0.0
+            pre.parent.mkdir(parents=True, exist_ok=True)
+            for f in (agent.glob('182200.*') if who == 'agent' else src.glob('teacher_42152_s3e_10k.*')):
+                shutil.copy(f, pre.parent / (pre.name + f.name[len('182200' if who == 'agent' else 'teacher_42152_s3e_10k'):]))
+            return 0, 0.0
+        return run
+
+    def test_checks_end_to_end(self):
+        """T-20261128-597, defects 1 and 2 in `checks`: counts read, folder = the child's and the loader's name, all_pass written."""
+        with tempfile.TemporaryDirectory() as t:
+            t, calls = pathlib.Path(t), []
+            (t / 'lib').write_bytes(b'x')
+            a = types.SimpleNamespace(library=str(t / 'lib'), resource_path='r', out_dir=str(t / 'sealed_5_test'), nproc=1)
+            with mock.patch.object(s5.s4, '_run', self._stub_run(calls)), contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(s5.cmd_checks(a), 0)
+            res = s5.s4.read_json(t / 'sealed_5_test' / 'checks' / 'checks.json')
+            self.assertEqual((res['all_pass'], res['agent']['decisions'], res['teacher']['decisions'], res['decisions']), (True, 16255, 2336, 18591))
+            self.assertEqual({c[1].parts[-3] for c in calls if c[0] == 'agent'}, {'sealed5_laser_short143_of_48600'})
+            self.assertFalse(any(c[2] for c in calls))
+
+    def test_run_end_to_end(self):
+        """The same two defects in `run` -> `finalize`, with the non-sealed check episode standing in for the block (no sealed seed): the played episode is charged its
+        real count and appears in the report; a played episode whose file is missing stops the report."""
+        with tempfile.TemporaryDirectory() as t:
+            t, calls = pathlib.Path(t), []
+            (t / 'lib').write_bytes(b'x')
+            out = t / 'sealed_5_test'
+            out.mkdir()
+            a = types.SimpleNamespace(library=str(t / 'lib'), resource_path='r', out_dir=str(out), nproc=1)
+            with mock.patch.object(s5.s4, '_run', self._stub_run(calls, teacher_rc=1)), mock.patch.object(s5, 'BLOCK_5', (182200,)), \
+                    mock.patch.object(s5, 'run_preconditions', lambda o, e: ('T-1', 'T-2', 'T-3')):
+                self.assertEqual(s5.cmd_run(a), 0)
+                meta, res = s5.s4.read_json(out / 'run_meta.json'), s5.s4.read_json(out / 'result.json')
+                self.assertEqual([(j['who'], j['rc'], j['decisions']) for j in meta['jobs']], [('agent', 0, 16255), ('teacher', 1, 30_015)])
+                g = res['summary']['sealed']['agent']
+                self.assertEqual((g['episodes'], g['not_run']), (1, []))
+                self.assertEqual(res['per_seed_sealed']['agent'][0]['seed'], 182200)
+                shutil.move(str(out / 'agent'), str(out / 'elsewhere'))
+                with self.assertRaises(RuntimeError):
+                    s5.finalize(out)
 
     def test_never_run(self):
         """No sealed episode of block 5 and no result on disk. evidence/sealed_5_20261221 holds the crashed dev checks only (T-20261128-597, BLOCKED)."""

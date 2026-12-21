@@ -300,6 +300,7 @@ def cmd_checks(a):
     out = pathlib.Path(a.out_dir)
     cdir = out / 'checks'
     cdir.mkdir(parents=True, exist_ok=False)
+    rebind(cdir, False)                                              # before agent_prefix: the parent names the folder the child and the loader use
     res = {'task': TASK_ID, 'library_sha256': sha256(a.library), 'agent_model_sha256': agent_sha(), 'pins': {f: sha256(HERE / f) for f in PINS}, 'driver_sha256': sha256(__file__),
            'cpu': s4._cpu(), 'math_env': s4._math_env()}
     jobs = {'agent': (AGENT_CHECK[1], agent_prefix(cdir, AGENT_CHECK[1])), 'teacher': (TEACHER_CHECK[0], cdir / 'teacher_42152_s3e_10k')}
@@ -309,7 +310,7 @@ def cmd_checks(a):
     rec = {}
     if rcs['agent'][0] == 0:
         eq = m166.compare_identity(jobs['agent'][1], HERE / AGENT_CHECK[2], m166.ARM)
-        rec['agent'] = {'rc': 0, 'identity': eq, 'decisions': s4.read_json(f"{jobs['agent'][1]}.json")['ep']['decisions'] if pathlib.Path(f"{jobs['agent'][1]}.json").exists() else None,
+        rec['agent'] = {'rc': 0, 'identity': eq, 'decisions': s4.read_json(f"{jobs['agent'][1]}.json")['decisions'] if pathlib.Path(f"{jobs['agent'][1]}.json").exists() else None,
                         'pass': bool(eq) and all(eq.values())}
     else:
         rec['agent'] = {'rc': rcs['agent'][0], 'pass': False}
@@ -329,6 +330,7 @@ def cmd_checks(a):
 def cmd_run(a):
     out = pathlib.Path(a.out_dir)
     hr, audit, plan = run_preconditions(out, _events())
+    rebind(out, True)                                                # before agent_prefix, as in finalize
     agent_sha()
     state = {'actual': 0, 'reserved': 0, 'jobs': [], 'started_utc': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime()), 'library_sha256': sha256(a.library),
              'driver_sha256': sha256(__file__), 'budget': SEALED_BUDGET, 'cpu': s4._cpu(), 'ledger': {'human_review': hr, 'audit_34': audit, 'plan': plan}, 'math_env': s4._math_env()}
@@ -348,7 +350,7 @@ def cmd_run(a):
         prefix.parent.mkdir(parents=True, exist_ok=True)
         rc, wall = s4._run(_episode_cmd(a, who, seed, prefix, out, True), f'{prefix}.stderr.txt')
         try:
-            dec = (s4.read_json(f'{prefix}.json')['ep']['decisions'] if who == 'agent' else s4.read_gz(f'{prefix}.full.report.jsonl.gz')[0]['frames']) if rc == 0 else worst
+            dec = (s4.read_json(f'{prefix}.json')['decisions'] if who == 'agent' else s4.read_gz(f'{prefix}.full.report.jsonl.gz')[0]['frames']) if rc == 0 else worst
         except (OSError, KeyError):
             dec = worst
         with lock:
@@ -370,6 +372,10 @@ def finalize(out):
     out = pathlib.Path(out)
     rebind(out, True)
     meta = s4.read_json(out / 'run_meta.json')
+    played = {(j['who'], j['seed']) for j in meta['jobs'] if j.get('rc') == 0}
+    lost = sorted((w, s) for w, s in played if not pathlib.Path(f'{agent_prefix(out, s)}.json' if w == 'agent' else out / 'teacher' / f'{ROW}_{s}.full.report.jsonl.gz').exists())
+    if lost:
+        raise RuntimeError(f'SEALED-5: played episodes without a file where the report looks: {lost}')      # never reported as "not run"
     agent = []
     for s in BLOCK_5:
         try:
