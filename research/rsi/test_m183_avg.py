@@ -8,9 +8,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / 'my_test'))
 try:
+    import numpy  # noqa: F401
     import torch
 except ImportError:
-    raise unittest.SkipTest('torch missing')
+    raise unittest.SkipTest('torch / numpy missing')
 import m183_avg as a  # noqa: E402
 
 REAL = {612: HERE / 'fanout/results/m179-train-20261221/train-safe-48600/m179_safe_of_48600/cp1_model_phase251.pt',
