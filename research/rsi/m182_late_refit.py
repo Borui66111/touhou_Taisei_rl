@@ -73,7 +73,7 @@ STEPS, STREAM, WEIGHT = 18_816, 182, 1.0
 MOVE, STATIC = 'move', 'static'
 ARMS = (MOVE, STATIC)
 OLD, NEW = slice(552, 570), slice(612, 630)
-BUDGET, TOTAL_HARD_STOP = 9_000_000, 11_000_000
+BUDGET, TOTAL_HARD_STOP = 9_000_000, 13_000_000
 ME = [sys.executable, str(pathlib.Path(__file__).resolve())]
 
 

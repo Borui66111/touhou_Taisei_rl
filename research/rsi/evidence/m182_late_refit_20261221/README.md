@@ -85,3 +85,9 @@ masked best skill (Bomb or not) in 5,343 (1.3 %), although the fit has no skill 
 
 **Reading.** The gate opens CP1 and claims nothing about play. It is an easy test for MOVE: its 18 new inputs are the hit times that define the safe set. The states are the base's own, not
 MOVE's. Earlier offline gates did not predict play (M172 / M175, M168 / M169).
+
+## Amendment B (2026-12-22, before any CP1 game) — budget only
+
+Supervisor Cycle 145, brief 20261222 item 3: **soft 11M, hard 13M** (was 9M / 11M), because the feature replays (1.69M) were not in the brief's plan. In the code only
+`TOTAL_HARD_STOP` changes (11,000,000 → 13,000,000; the soft line is not enforced by code, and the older numbers in the drivers' header texts are left as they were). Rows, seeds, bars,
+arms and models are unchanged. `m182_late_refit.py` 601d6059 → 3420495a; `m182_cp1_eval.py` 79a4b7a0 unchanged.

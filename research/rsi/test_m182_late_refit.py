@@ -178,7 +178,8 @@ class CP1(unittest.TestCase):
         self.assertEqual((len(s), len({(x[0], x[1], x[4]) for x in s})), (384, 384))
         self.assertEqual(sorted(x for i in range(12) for x in c.c74.shard_specs('cp2', i)), sorted(s))
         st = c.c74.shard_stops(3_500_000)
-        self.assertTrue(st['ok'] and st['total_if_all_stop'] <= 11_000_000)
+        self.assertTrue(st['ok'] and st['total_if_all_stop'] <= 13_000_000)
+        self.assertEqual(c.c74.TOTAL_HARD_STOP, 13_000_000)                                                        # M182 Amendment B (budget only)
 
     def test_rule(self):
         def v(dd, r=Fraction(105, 100), lin=(5, 5, 5), gen=True, rep=True):
