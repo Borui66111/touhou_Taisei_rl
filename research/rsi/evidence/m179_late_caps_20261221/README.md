@@ -99,6 +99,12 @@ INDETERMINATE. Every CP1 number is reported with and without 48500. All other ba
 preregistration (T-20261128-599), written after M179's scan, names 182632–182679 because M180 plays them later on purpose. No file holds such a seed (0 hits in 449,980 files;
 M180 has played no CP1 game). `m179_cp1_eval.seed_scan` now leaves out that one plan event, by ID, and lists it; any file or other event naming a CP1 seed still blocks.
 
+## CP1 step 0 (local, Intel) — PASS, 54,940 decisions (`cp1/checks/checks.json`)
+
+* M169's committed SAFE-215 episode S3H 175374: 15,042 decisions equal on every row and field.
+* LATE-251-48600 pipeline game S6E 187580 (not counted; lost after 19,949 decisions): 19,950 independent recomputations of the 18 inputs, 0 mismatches; replay digest-equal.
+* Six model gates hold; seed scan free (with the one named exception below).
+
 ### Rollout report (never a gate)
 
 Hits per 1,000 alive decisions (hits), all 108 phases; M174 = the same split of its committed rollouts at the old caps, other seeds (`train/m174_early_by_stage.json`):

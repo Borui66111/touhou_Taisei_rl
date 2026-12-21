@@ -1,0 +1,127 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "decisions": 54940,
+ "driver_sha256": "effcfe76f8d67369b03a3cebc217197ce5c84592018b36ec58b3dceb60988f58",
+ "errors": [],
+ "identity": {
+  "ident_safe": {
+   "cleared": true,
+   "decisions": 15042,
+   "differing_fields": [],
+   "episode": "fanout/results/m169-cp2-20261218/cp2-s1/cp2/s3h/m169_safe215_of_48600/learned/175374",
+   "hits": 2,
+   "rows_equal": true,
+   "whole_record_equal": true
+  }
+ },
+ "library_sha256": "665fccb9940dbe70ea6201eef09dd51551e67fbb46d716a42624addadffe3184",
+ "models": {
+  "m179_late251_of_48500": "90c42d53da18b2c448f15aac9b8fd1ccdc5885c8eb96afd59c40760f747f30cd",
+  "m179_late251_of_48600": "badab42d1d48579aab3daf7f375078bb38a96cc41494eae84e1ef9612b8fb82b",
+  "m179_late251_of_48700": "00c0880d50e118e4ceb597a8174687129544a79fbc886ee85cdf2015bcf7cdfc",
+  "m179_safe215_of_48500": "adf54ab459c93bd5e82e76353c49f04532208a17776a7130ef3e6a6fd1236931",
+  "m179_safe215_of_48600": "2f979091805f8115c0b32dfa3b0696eae4b6cc2f3b41766abb54ba39c3e75b4e",
+  "m179_safe215_of_48700": "86f9340bc4bfac007a12f206400c8c696a2986dbf8d78b49a6967f02555c69be"
+ },
+ "pass": true,
+ "pins": {
+  "m169_safe_eval.py": "8ebf80a9d4f51950d14fd6506653c6d279ea3c6a5f2c7a9dd0695fa5bf68f3e0",
+  "m169_safe_refit.py": "7eb0b7a28936a444fe5f81407996f167065764764bbe4877977cdd5c4733f5f1"
+ },
+ "pipeline": {
+  "cap": 40000,
+  "cleared": false,
+  "deaths": 3,
+  "decisions": 19949,
+  "independent_checked": 19950,
+  "independent_mismatches": 0,
+  "killers": [
+   [
+    925,
+    "body"
+   ],
+   [
+    1548,
+    "laser"
+   ],
+   [
+    1908,
+    "laser"
+   ],
+   [
+    2268,
+    "laser"
+   ],
+   [
+    13213,
+    "laser"
+   ],
+   [
+    19363,
+    "body"
+   ],
+   [
+    19891,
+    "projectile_swept_only"
+   ]
+  ],
+  "replay": {
+   "committed_digest": "5647423015611626983",
+   "deaths": 3,
+   "decisions": 19949,
+   "digest_equal": true,
+   "episode": "/home/claude/touhou_taisei_rl/research/rsi/evidence/m179_late_caps_20261221/cp1/checks/pipeline/s6e/187580",
+   "final_digest": "5647423015611626983",
+   "frames": 19949,
+   "pass": true,
+   "won": false
+  },
+  "row": "s6e",
+  "seed": 187580
+ },
+ "seed_scan": {
+  "blocks": {
+   "182632-182679": {
+    "block": [
+     182632,
+     182679
+    ],
+    "block_value_hits": [],
+    "files_scanned": 449980,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 210082,
+    "used_overlaps": []
+   },
+   "187580-187589": {
+    "block": [
+     187580,
+     187589
+    ],
+    "block_value_hits": [],
+    "files_scanned": 449980,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 210082,
+    "used_overlaps": []
+   }
+  },
+  "free": true,
+  "plan_events_left_out": [
+   "T-20261128-599"
+  ]
+ },
+ "task": "M179"
+}
