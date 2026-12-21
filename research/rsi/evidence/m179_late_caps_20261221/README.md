@@ -54,3 +54,38 @@ rollout block is not touched).
 | S4 Hard | 20,000 | 14,993 | 5,088 of 25,088 | 8 / 3 (0.41 / 0.60) |
 
   Labels past 10,000: in range, equal to the steps log, and valid under the wall mask on every row.
+
+## Checkpoint 0 (training, 36 phases × 3 lineages) — **NOT PASSED: one integrity condition fails on 1 of 108 phases → stopped, supervisor's ruling needed; no CP1 game played**
+
+Training run 50730264542 (spec 584d7d78; 3 jobs, all rc 0, complete to index 251; 2.50 h / 2.44 h on EPYC 9V74, 3.21 h for 48700; 3,311,616 decisions). `train/train.json`,
+`train/DATASET_CARD.json`, `train/audit/`. Models: 48500 `90c42d53…`, 48600 `badab42d…`, 48700 `00c0880d…`.
+
+**What holds:** every other condition on all 108 phases (manifest, window, parent, rows, schedule, the new caps, lengths, seeds, new seeds, model sha, death-bomb 674 of 674
+accepted, swept, own moves, safe set, skip layer, killer records); **audit 3 of 3** (48500 / 219, 48600 / 223, 48700 / 224: 0 digest mismatches, inputs equal).
+
+**What fails:** the label condition (M143 Amendment A: skill labels = confirmed Bombs) on **48500, phase 244 (S6 Easy)**: 11 labels, 5 confirmed Bombs
+(`train/label_case_48500_phase244.json`). After a life loss at decision 24,451 the M98 rule asked for a Bomb on 17 decisions in a row, 24,512–24,528. On the first 11 the player
+was still respawning (Bomb masked), but the request is injected as a pressed button anyway. The simulator passes on a key press only when the button goes down
+(`taisei_sim.c`, `buttons_seen`), and that one press was refused by the game (`respawntime`). On the six valid decisions 24,523–24,528 the button was still held, so the game
+never saw a new press: six labels "Bomb" without a Bomb. All 108 phases: 1,164 labels, 1,158 confirmed. M174's 108 phases had no such case (385 alive, valid requests, 0 refused;
+here 463 accepted, 6 refused).
+
+**Size of the effect on training:** six wrong skill labels in 48500's auxiliary buffer (200,000 rows) during phases 245–251. Movement labels, moves and 48600 / 48700 are not
+touched. The preregistration says an integrity failure stops the task, and Amendment A says any other label case is still a failure, so I did not relax it. **No arm result
+exists, so a ruling can still be made blind.**
+
+**A side effect worth knowing:** the same held button exists wherever the M98 rule plays (the final stack too): a request that begins while the Bomb is masked and
+continues without a gap is lost.
+
+### Rollout report (never a gate)
+
+Hits per 1,000 alive decisions (hits), all 108 phases; M174 = the same split of its committed rollouts at the old caps, other seeds (`train/m174_early_by_stage.json`):
+
+| Stage | share past 10,000 | before 10,000 | M174 before 10,000 | after 10,000 | after, by 12 phases | killers after 10,000 |
+|---|---|---|---|---|---|---|
+| 4 | 19.6 % | 0.435 (234) | 0.404 (271) | 0.801 (104) | 0.709 / 0.924 / 0.775 | end-point 69, body 31, laser 4 |
+| 5 | 23.4 % | 0.359 (123) | 0.335 (150) | 0.569 (59) | 0.574 / 0.595 / 0.533 | laser 38, end-point 19, swept 2 |
+| 6 | 48.9 % | 0.196 (45) | 0.160 (72) | 0.422 (92) | 0.426 / 0.437 / 0.403 | laser 44, end-point 36, body 6, swept 6 |
+
+* **The late hit rate does not fall over the 36 phases** (all stages: 0.540 / 0.613 / 0.542). Rollouts sample their moves, CP1 plays the best move, so this does not decide H179.
+* M174's hit rule on these rollouts (report only): 240–251 0.4018 v SAFE-215's 0.3822; these rollouts contain the harder late frames.
