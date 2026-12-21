@@ -35,6 +35,8 @@ safe-set loss and used the end-point contact test; M169's recipe differs in all 
   **SUPPORTED** iff D ≥ +14 of 144 AND R ≥ 1.04 AND no lineage below SAFE-215 − 3 clears AND every clear genuine AND the lowest-seed LATE clear of each row replays
   digest-equal. **FALSIFIED** iff D ≤ 0 or R ≤ 1.00. Else INDETERMINATE.
 * If SUPPORTED: SAFE-251 on the same rows (report only: caps v more phases).
+  Driver `m179_safe251_attrib.py` (wrapper over the CP1 driver; plays SAFE-251 only, 144 games, no verdict; its gate opens only on an unambiguous SUPPORTED
+  "M179 CP1" event). Written after Amendment A, before any CP1 game.
 * **CP2 (only after an unambiguous CP1 PASS):** LATE-251 alone, the whole Easy game on one credit, 48 games (182680–182775): **SHOWN** iff ≥ 5 of 48 genuine clears
   and the lowest-seed cleared game replays equal (M177: SAFE-215 0 of 48).
 * **Budget:** soft 15M, hard 18M decisions in all; step 0 ≤ 0.6M; training 3 jobs, stop 1,104,000 each.
