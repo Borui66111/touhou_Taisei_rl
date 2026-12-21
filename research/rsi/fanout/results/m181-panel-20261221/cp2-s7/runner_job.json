@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m181-panel",
+  "--shard",
+  "7",
+  "--hard-stop",
+  "927334"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": false,
+  "model_name": "AMD EPYC 7763 64-Core Processor"
+ },
+ "job_id": "m181-panel-20261221",
+ "name": "cp2-s7",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "50793641949",
+  "GITHUB_SHA": "337cd1c3e72b68b7548c828eca4853cdf74e569c",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "05e1df3aef6d382221487931ec5eff980733734638428cc58ae0866b46156349",
+ "wall_s": 2676.7
+}
