@@ -1,0 +1,120 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "decisions": 47832,
+ "driver_sha256": "effcfe76f8d67369b03a3cebc217197ce5c84592018b36ec58b3dceb60988f58",
+ "errors": [],
+ "identity": {
+  "ident_safe": {
+   "cleared": true,
+   "decisions": 15042,
+   "differing_fields": [],
+   "episode": "fanout/results/m169-cp2-20261218/cp2-s1/cp2/s3h/m169_safe215_of_48600/learned/175374",
+   "hits": 2,
+   "rows_equal": true,
+   "whole_record_equal": true
+  }
+ },
+ "library_sha256": "84e94bc799bb303ff3dafd4488a21872dd929e3b9d8cf3d745d9adc0fa7e7ac7",
+ "models": {
+  "m181_late251_of_48500": "90c42d53da18b2c448f15aac9b8fd1ccdc5885c8eb96afd59c40760f747f30cd",
+  "m181_late251_of_48600": "badab42d1d48579aab3daf7f375078bb38a96cc41494eae84e1ef9612b8fb82b",
+  "m181_late251_of_48700": "00c0880d50e118e4ceb597a8174687129544a79fbc886ee85cdf2015bcf7cdfc",
+  "m181_safe215_of_48500": "adf54ab459c93bd5e82e76353c49f04532208a17776a7130ef3e6a6fd1236931",
+  "m181_safe215_of_48600": "2f979091805f8115c0b32dfa3b0696eae4b6cc2f3b41766abb54ba39c3e75b4e",
+  "m181_safe215_of_48700": "86f9340bc4bfac007a12f206400c8c696a2986dbf8d78b49a6967f02555c69be",
+  "m181_safe251_of_48500": "5e6fa31bd8d8bb41e0ec39ba71f328a81856609b92c06abf59f46d0d782de632",
+  "m181_safe251_of_48600": "07d48dbd4264c988d3b31333859d44069a76d418974589055a6a777fe8e975f0",
+  "m181_safe251_of_48700": "c828dc6b621ed4cdde0faf911ccdfd719567a5484f291672ec75a7ea00cd217b"
+ },
+ "pass": true,
+ "pins": {
+  "m169_safe_eval.py": "8ebf80a9d4f51950d14fd6506653c6d279ea3c6a5f2c7a9dd0695fa5bf68f3e0",
+  "m169_safe_refit.py": "7eb0b7a28936a444fe5f81407996f167065764764bbe4877977cdd5c4733f5f1"
+ },
+ "pipeline": {
+  "cap": 30000,
+  "cleared": false,
+  "deaths": 3,
+  "decisions": 16395,
+  "independent_checked": 16396,
+  "independent_mismatches": 0,
+  "killers": [
+   [
+    6074,
+    "body"
+   ],
+   [
+    13173,
+    "laser"
+   ],
+   [
+    15032,
+    "projectile_swept_only"
+   ],
+   [
+    15542,
+    "projectile_swept_only"
+   ],
+   [
+    16337,
+    "laser"
+   ]
+  ],
+  "replay": {
+   "committed_digest": "15249151826318607764",
+   "deaths": 3,
+   "decisions": 16395,
+   "digest_equal": true,
+   "episode": "/home/claude/touhou_taisei_rl/research/rsi/evidence/m181_fresh_panel_20261221/games/checks/pipeline/s5n/187600",
+   "final_digest": "15249151826318607764",
+   "frames": 16395,
+   "pass": true,
+   "won": false
+  },
+  "row": "s5n",
+  "seed": 187600
+ },
+ "seed_scan": {
+  "blocks": {
+   "182776-182855": {
+    "block": [
+     182776,
+     182855
+    ],
+    "block_value_hits": [],
+    "files_scanned": 456425,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 214790,
+    "used_overlaps": []
+   },
+   "187600-187609": {
+    "block": [
+     187600,
+     187609
+    ],
+    "block_value_hits": [],
+    "files_scanned": 456425,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 214790,
+    "used_overlaps": []
+   }
+  },
+  "free": true,
+  "known_on_purpose": "S6E 182664-182679 (report row): the seeds of M179 CP1, whose committed SAFE-215 and LATE-251 games are its comparison"
+ },
+ "task": "M181"
+}
