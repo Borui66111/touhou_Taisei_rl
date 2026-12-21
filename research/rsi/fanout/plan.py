@@ -200,6 +200,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m179_safe251_attrib.py'}   # m179 (report only
 ALLOWED_MODES |= {'m179-s251', 'm179-s251rest'}
 ALLOWED_ENTRIES |= {'research/rsi/m181_fresh_panel.py'}   # m181: M181 LATE-251 / SAFE-251 v SAFE-215, policy alone, fresh five-row panel (lane B)
 ALLOWED_MODES |= {'m181-panel', 'm181-rest'}
+ALLOWED_ENTRIES |= {'research/rsi/m182_late_refit.py', 'research/rsi/m182_cp1_eval.py'}   # m182: M182 refit on whole late-stage games with moving-laser labels: data, fits, CP1 (lane B)
+ALLOWED_MODES |= {'m182-data', 'm182-fit', 'm182-cp1', 'm182-rest'}
 ALLOWED_ENTRIES |= {'research/rsi/m180_moving_labels.py', 'research/rsi/m180_cp1_eval.py'}   # m180: M180 M175's recipe with M179's caps and the safe set + shield label on moving-laser hit times, training 216..251 in two segments; CP1 SAFE-M-251 alone on M179's seeds (lane A)
 ALLOWED_MODES |= {'m180-train', 'm180-cont', 'm180-cp1', 'm180-rest'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')

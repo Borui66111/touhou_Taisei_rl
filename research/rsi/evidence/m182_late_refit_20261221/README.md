@@ -1,0 +1,54 @@
+# M182 — a cheap refit on whole late-stage games, with labels that see moving lasers (LONG, lane B, run 1 of ≤ 4)
+
+Brief `claude/taisei-rsi-worker-brief-20261221-b.md`, lane B item 3 (supervisor Cycle 142). **Base = LATE-251** (decided by M181, T-20261128-612).
+
+**H182.** The policy alone fails late in Stages 5–6 and mostly to lasers. A supervised refit on its own complete late-stage games, with the safe set taken from the
+moving-laser hit times, cuts those hits without new PPO.
+
+**Evidence for:** the same safe-set loss as an offline refit cut hits by 30 % and took clears from 42 to 85 of 144 (M169 CP1), 101 v 53 of 240 on fresh seeds (M171).
+**Evidence against:** the base has already been trained on this loss; M175's inputs alone gave −10 %; hits without any free move cannot be fixed this way.
+
+## Design
+
+* **Drivers:** `m182_late_refit.py` (data, G0, fits, G1), `m182_cp1_eval.py` (CP1, over the pinned `m174_cp2_eval.py`). No pinned file edited.
+* **Data:** greedy games of the base alone to their natural end (M169's evaluation child with a read-only recorder), 30 training seeds per lineage, 90 different seeds:
+  48500 187610–187639, 48600 187640–187669, 48700 187670–187699; in this order 5 S5E, 8 S5N, 5 S5H (cap 30,000), 8 S6E, 4 S6N (40,000). Recorded per decision: M175's 18
+  moving-laser hit times (`new`), the 18 hit times the policy reads (`old`, static lasers), wall mask, alive, invulnerable, move, skill; sha256 of the 612 inputs.
+  **Split by game:** every fourth game of a row is held out (23 fit, 7 held-out games per lineage).
+* **Safe set S (M168):** allowed by the wall mask and first predicted hit none or later than 30 frames. **Counting** decision: alive, S not empty, some allowed move not in S.
+* **The 612 inputs are not committed** (≈ 4 GB). The fit job replays the 90 games open loop from their committed actions; native digest, inputs, masks and hit times must equal
+  the committed record. These replayed decisions count against the budget.
+* **Fits** (runner, one job per lineage): M168's loop. Start = base + its Adam state, lr 1e-4, clip 0.5, 18,816 updates; loss = cross entropy to the label on 64 uniform rows +
+  1.0 × L_safe on 64 counting rows. **Label = the shield's S30F answer on the played move** (M106's rule, as in every training phase of this recipe), from the arm's own hit times.
+  * **MOVE:** S and label from `new`, + M175's zero-initialised input layer (630 inputs).
+  * **STATIC** (attribution, offline only): the same rows and label-loss draws, S and label from `old`, no new input. The 64 safe-set rows use the same random stream, but from
+    each arm's own counting rows (the two sets differ, so the rows cannot be identical).
+
+## Gates and criteria (fixed before the first data game)
+
+* **G0 (diagnosis, before any fit; rule of T-20261128-611).** The brief's first bar (≥ 40 % of late hits with an ignored free move) sat at the base rate M180 measured (38–45 % of
+  windows without a hit); the supervisor replaced it before this preregistration. *Unsafe decision* = alive, moving-laser safe set not empty, played move outside it.
+  **p_hit** = share of hits from decision 10,000 on with ≥ 1 unsafe decision among the last 30 alive decisions up to the hit. **p_base** = the same share over disjoint blocks of 30
+  consecutive alive decisions from 10,000 on with no life loss in the block or in the 30 decisions after it, per row, weighted by the rows' share of the hits.
+  **PASS iff p_hit ≥ 0.40 AND (p_hit − p_base) / (1 − p_base) ≥ 0.40**, lineages pooled; else stop, H182 FALSIFIED at G0, no fit. Report: static hit times, by killer, row and lineage,
+  unsafe decisions per window (hit v base).
+* **G1 (offline, read once, held-out games pooled):** counting decisions whose masked best move is not in the moving-laser safe set: **MOVE ≤ 0.75 × base from decision 10,000 on
+  AND ≤ 1.05 × base before.** A miss → FALSIFIED at the gate; no other weight, size or arm.
+* **CP1 (policy alone, MOVE v base, both played):** S4L 182680–182695 (20,000), S5N 182696–182711, S5H 182712–182727 (30,000), S6E 182728–182743 (40,000), 192 pairs.
+  **SUPPORTED** iff D ≥ +15 AND R ≥ 1.05 AND no lineage below base − 3 AND every clear genuine AND the lowest-seed MOVE clear of each row with a clear replays equal.
+  **FALSIFIED** iff D ≤ 0 or R ≤ 1.00. Else INDETERMINATE. Separate line: first Stage 6 clears by a policy alone **SHOWN** iff MOVE has ≥ 5 of 48 genuine S6E clears.
+* **Budget:** soft 9M, hard 11M. Data ≤ 3 × 1,020,450 (own worst case), replays = the data's own count, CP1 12 shards with an equal share of what is left.
+  My estimate is ≈ 9–9.5M, a little above the soft line, because of the replays.
+* **Seeds:** 187610–187709 free. CP1's block is M179's never-played CP2 block, released by the supervisor: M179's own events are left out of its scan (listed by ID); no file and no
+  other event names it (`checks/cp1_seed_scan.json`).
+
+## Smoke (local, 187700, S5N, 48600; not counted as data)
+
+**PASS, 32,782 decisions** (`checks/checks.json`; `validate_rebuilt_sim` PASS, torch 2.9.1, pinned math environment):
+
+* stored 612 inputs = the policy's own inputs on every decision; the stored static hit times and moves = the pinned observer's record; swept inputs recomputed independently, 0 mismatches;
+* open-loop replay: native digest, inputs (sha256), masks and hit times equal;
+* the three base models equal their state, manifest and M181's sha.
+
+**Disclosed:** while M181 played, this one seed was also played with SAFE-251 as a stand-in base to test the code (uncounted). G0's measure and a short fit were tried on that single game,
+so its numbers (3 late or early hits, a base rate of 37 % of blocks from 10,000 on) were seen before this preregistration. No bar was set or changed by me from it.
