@@ -1,0 +1,39 @@
+{
+ "job_id": "m182-cp1-20261221",
+ "entry": "research/rsi/m182_cp1_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M182 CP1 (lane B; prereg T-20261128-613, G1 PASS T-20261128-616, Amendment B T-20261128-617): MOVE v base LATE-251, policy alone, fresh seeds; shards 9-11 of 12, equal stops (total if all stop 12,999,991 <= 13M).",
+ "matrix": [
+  {
+   "name": "cp2-s9",
+   "args": [
+    "m182-cp1",
+    "--shard",
+    "9",
+    "--hard-stop",
+    "773296"
+   ]
+  },
+  {
+   "name": "cp2-s10",
+   "args": [
+    "m182-cp1",
+    "--shard",
+    "10",
+    "--hard-stop",
+    "773296"
+   ]
+  },
+  {
+   "name": "cp2-s11",
+   "args": [
+    "m182-cp1",
+    "--shard",
+    "11",
+    "--hard-stop",
+    "773296"
+   ]
+  }
+ ]
+}
