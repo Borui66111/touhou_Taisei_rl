@@ -69,3 +69,19 @@ so its numbers (3 late or early hits, a base rate of 37 % of blocks from 10,000 
 **Reading (association only).** Most late hits follow several decisions in which the policy played a move that the final stack's shield would have called unsafe while a free one existed. The
 static hit times the policy was trained on see only a third of that. The new times also carry the shield's combined fork and body contact, not only moving lasers: the gap is as large for
 projectile hits as for laser hits. It does not prove that another move would have avoided the hit.
+
+## Fits and G1 (2026-12-22, run 2) — **G1 PASS**
+
+Fit job m182-fit-20261221 (run 50839970511): three jobs rc 0, manifests OK, every open-loop replay equal (1,690,040 decisions), longest job 2.0 h. G1 was read once with the preregistered
+driver (601d6059); the separate raw recount gives the same counts.
+
+| held-out games (21), counting decisions | base | MOVE | ratio | bar | STATIC (report) |
+|---|---|---|---|---|---|
+| from decision 10,000 on (140,706) | 15,145 | 5,330 | **0.352** | ≤ 0.75 | 11,783 (0.778) |
+| before decision 10,000 (154,595) | 7,036 | 3,340 | **0.475** | ≤ 1.05 | 5,321 (0.756) |
+
+MOVE by lineage, late 0.416 / 0.328 / 0.320, early 0.490 / 0.445 / 0.484; late by row 0.27 (S5E) to 0.46 (S5N). MOVE changes the best move in 59,864 of 408,345 alive decisions (15 %) and the
+masked best skill (Bomb or not) in 5,343 (1.3 %), although the fit has no skill loss.
+
+**Reading.** The gate opens CP1 and claims nothing about play. It is an easy test for MOVE: its 18 new inputs are the hit times that define the safe set. The states are the base's own, not
+MOVE's. Earlier offline gates did not predict play (M172 / M175, M168 / M169).
