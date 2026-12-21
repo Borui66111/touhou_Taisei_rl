@@ -204,6 +204,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m182_late_refit.py', 'research/rsi/m182_cp1_ev
 ALLOWED_MODES |= {'m182-data', 'm182-fit', 'm182-cp1', 'm182-rest'}
 ALLOWED_ENTRIES |= {'research/rsi/m180_moving_labels.py', 'research/rsi/m180_cp1_eval.py'}   # m180: M180 M175's recipe with M179's caps and the safe set + shield label on moving-laser hit times, training 216..251 in two segments; CP1 SAFE-M-251 alone on M179's seeds (lane A)
 ALLOWED_MODES |= {'m180-train', 'm180-cont', 'm180-cp1', 'm180-rest'}
+ALLOWED_ENTRIES |= {'research/rsi/m183_long_round.py', 'research/rsi/m183_cp1_eval.py'}   # m183: M183 a second round with the long training caps from the best policy alone, training 252..287; CP1 LAST-287 / AVG-287 v the base, policy alone (lane A)
+ALLOWED_MODES |= {'m183-train', 'm183-cont', 'm183-cp1', 'm183-rest'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
