@@ -58,3 +58,12 @@ clears more than SAFE-215.
 
 - The side effect on M98's Bomb trigger (above). SAFE-M-251 v SAFE-215 also differs by 36 more phases; M179's LATE-251 (report) isolates labels + inputs.
 - The hit times read simulator values that are not on screen (QA-20). Policy alone = no shield, no rule.
+
+## Amendment W1 — wall stop in segment 1 (T-20261128-606; before any training number was read)
+
+- Segment 1 (run 50738761125): 48500 and 48700 reached 233 (EPYC 9V74, 14,170 s / 15,850 s); **48600 stopped at its 4.75 h wall limit after 231** (EPYC 7763, mean phase 915 s).
+- 48600's phases 232 and 233 are trained in `m180-train-cont-20261221` from the gated resume state at 231, hard stop 128 + 2 × 25,088 + 200,704 = 251,008. The continuation path runs
+  towards 251, so its stop is what ends it at 233: rc 1 is expected there.
+- S1 is read on all 3 × 18 phases before segment 2 starts; 48600's segment 2 then starts from the continuation job at 233.
+- Code after audit 37 (driver 350b359e): `amendment()` also matches the source job and takes a list of entries; `JOBS` gains the continuation job. `m180_report.py` gained the held-key
+  label rule (supervisor ruling, Cycle 141), which opens only on an event "M180 Amendment A". No training, label or record code changed.

@@ -64,7 +64,7 @@ PARENTS = m175.PARENTS
 LANE_A = (170000, 179999)
 BLOCK180, WIDTH180 = {48500: 173288, 48600: 173488, 48700: 173688}, 200
 SCAN_BLOCKS = ((173288, 173887), (175490, 175498))
-JOBS = {'checks': 'm180-step0-20261221', 'train': 'm180-train-20261221', 'seg2': 'm180-train-seg2-20261221'}
+JOBS = {'checks': 'm180-step0-20261221', 'train': 'm180-train-20261221', 'cont1': 'm180-train-cont-20261221', 'seg2': 'm180-train-seg2-20261221'}
 START0, SEG1_END, HI = 215, 233, 251
 PHASE, WINDOW = 25_088, 8 * 25_088
 CAPS180 = {2: 10_000, 3: 10_000, 4: 20_000, 5: 30_000, 6: 40_000}
@@ -527,14 +527,17 @@ def cmd_train(a):
     return d.m143.cmd_train(a)
 
 
-def amendment(events, p, k):
-    """Pure. The event that allows lineage p to continue after index k: the preregistration (planned segment 2, k = 233) or an 'M180 Amendment' for a wall stop."""
+def amendment(events, p, k, job=None):
+    """Pure. The event that allows lineage p to continue after index k: the preregistration (planned segment 2, k = 233) or an 'M180 Amendment' for a wall stop.
+    An entry is {k, hard_stop, from_job} or a list of them; with `job`, only an entry for that job (or without from_job) counts, so that a lineage whose segment 1
+    ended in a continuation job can start segment 2 from it (Amendment W1)."""
     for e in events:
         iv = str(e.get('intervention', ''))
         if e.get('kind') == 'experiment_plan' and iv.startswith((PREREG_MARK, 'M180 Amendment')):
-            x = ((e.get('metrics') or {}).get('continue') or {}).get(str(p))
-            if x and int(x['k']) == int(k):
-                return dict(x, event_id=e['event_id'])
+            x = ((e.get('metrics') or {}).get('continue') or {}).get(str(p)) or []
+            for y in x if isinstance(x, list) else [x]:
+                if int(y['k']) == int(k) and (job is None or y.get('from_job', job) == job):
+                    return dict(y, event_id=e['event_id'])
     return None
 
 
@@ -546,7 +549,7 @@ def cmd_cont(a):
     d = rebind180()
     if mc.resume_gate(job, p, k, cand(p)) is None:
         sys.exit(f'no gated resume checkpoint for {p} at {k} in {a.from_job}')
-    am = amendment(_events(), p, k)
+    am = amendment(_events(), p, k, a.from_job)
     if am is None or a.hard_stop > int(am['hard_stop']) or am.get('from_job', a.from_job) != a.from_job:
         sys.exit(f'no event allows {p} to continue at {k} from {a.from_job} with this stop')
     mc.ME = list(ME)                                                            # restore children: this driver with --chain-root

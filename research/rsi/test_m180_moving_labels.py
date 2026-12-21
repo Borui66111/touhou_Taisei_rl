@@ -98,6 +98,11 @@ class Rules(unittest.TestCase):
         self.assertIsNone(d.amendment([dict(e, intervention='M179 preregistration')], 48500, 233))
         a = dict(e, event_id='A', intervention='M180 Amendment A (wall stop)', metrics={'continue': {'48600': {'k': 226, 'hard_stop': 1}}})
         self.assertEqual(d.amendment([e, a], 48600, 226)['event_id'], 'A')
+        w = dict(e, event_id='W', intervention='M180 Amendment W1 (wall stop)', metrics={'continue': {'48500': [{'k': 231, 'hard_stop': 5, 'from_job': 'one'},
+                                                                                                             {'k': 233, 'hard_stop': 6, 'from_job': 'two'}]}})
+        e = dict(e, metrics={'continue': {'48500': {'k': 233, 'hard_stop': 652_416, 'from_job': 'one'}}})
+        got = [(d.amendment([e, w], 48500, k, j) or {}).get('event_id') for k, j in ((233, 'one'), (231, 'one'), (233, 'two'), (231, 'two'), (232, 'one'))]
+        self.assertEqual(got, ['T', 'W', 'W', None, None])
 
     def test_segment_tag(self):
         got = []
