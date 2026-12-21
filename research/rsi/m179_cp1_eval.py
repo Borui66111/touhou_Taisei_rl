@@ -28,6 +28,7 @@ import hashlib
 import json
 import pathlib
 import sys
+import tempfile
 from fractions import Fraction
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -65,7 +66,7 @@ MIN_D, MIN_R, FALS_D, FALS_R, GUARD = 14, Fraction(104, 100), 0, Fraction(1), 3
 CAP10 = 10_000
 CLEAN = (48600, 48700)                                                          # Amendment A: lineages without a held-key label (must equal train.json's list)
 ME = [sys.executable, str(pathlib.Path(__file__).resolve())]
-_COMPUTE = c74.compute
+_COMPUTE, _LOAD, _COLLECT = c74.compute, c74.load, fec.collect_outputs
 
 
 def cand(p, who):
@@ -158,6 +159,31 @@ def seed_scan():
     return {'blocks': r, 'free': all(x['free'] for x in r.values()), 'plan_events_left_out': [e['event_id'] for e in evs if shared_plan(e)]}
 
 
+def load(out_dir=OUT_DIR, rows=ROWS):
+    """The pinned loader on M179's rows (its own default argument is still M174's rows: a default is bound when the pinned module is imported)."""
+    return _LOAD(out_dir, rows)
+
+
+def collect_outputs(res_root, cp, out):
+    """The shared collector (fresh_eval_common, unchanged) takes only folders named <phase>-*; this job's are named cp1-s<i> and hold the phase folder cp2/. It is given
+    links cp2-s<i> -> cp1-s<i>; its own checks (manifest, nothing delivered twice) run on the real files. Every shard folder of the job must be there."""
+    root = pathlib.Path(res_root)
+    if cp != 'cp2':
+        return _COLLECT(root, cp, out)
+    names = [f'cp1-s{i}' for i in range(SHARDS['cp2'])]
+    if sorted(x.name for x in root.iterdir() if x.is_dir()) != sorted(names):
+        raise SystemExit(f'M179 CP1: shard folders missing or unexpected in {root}')
+    with tempfile.TemporaryDirectory() as t:
+        for n in names:
+            (pathlib.Path(t) / n.replace('cp1-', 'cp2-')).symlink_to((root / n).resolve(), target_is_directory=True)
+        r = _COLLECT(t, cp, out)
+    f = pathlib.Path(out) / 'budget.json'
+    b = json.loads(f.read_text())
+    b['runners'] = {k.replace('cp2-', 'cp1-'): v for k, v in b['runners'].items()}
+    f.write_text(json.dumps(b, indent=1, sort_keys=True) + '\n')
+    return r
+
+
 def compute(replays=None, out_dir=None):
     r, eps = _COMPUTE(replays, out_dir or c74.OUT_DIR)
     lin = {str(p): {w: sum(r['clears_by_lineage'][g][w][str(p)] for g in ROWS) for w in WHO} for p in PARENTS}
@@ -174,7 +200,7 @@ def rebind():
     for k, v in dict(TASK_ID=TASK_ID, PREREG_MARK=PREREG_MARK, CP1_MARK=CP0_MARK, TRAIN_OUT=TRAIN_OUT, OUT_DIR=OUT_DIR, ARM=ARM, REF=REF, WHO=WHO, TRAIN_JOB=TRAIN_JOB,
                      PRIMARY=PRIMARY, ROWS=ROWS, SD=SD, CAPS=CAPS, SEEDS=SEEDS, PLAYED=PLAYED, SHARDS=SHARDS, JOBS=JOBS, IDENT=IDENT, PIPE=PIPE, SCAN_BLOCKS=SCAN_BLOCKS,
                      LANE_A=LANE, USED=USED, BUDGET=BUDGET, TOTAL_HARD_STOP=TOTAL_HARD_STOP, REPLAYS=REPLAYS, MIN_D=MIN_D, MIN_R=MIN_R, FALS_D=FALS_D, FALS_R=FALS_R,
-                     ME=ME, cand=cand, model_path=model_path, training_passed=training_passed, cp1_passed=cp0_passed, final_rule=base_rule, compute=compute, seed_scan=seed_scan).items():
+                     ME=ME, cand=cand, model_path=model_path, training_passed=training_passed, cp1_passed=cp0_passed, final_rule=base_rule, compute=compute, seed_scan=seed_scan, load=load).items():
         if not hasattr(c74, k):
             raise SystemExit(f'm174_cp2_eval has no {k}')
         setattr(c74, k, v)
@@ -191,6 +217,8 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] in ('m179-cp1', 'm179-rest'):
         argv = [{'m179-cp1': 'm174-cp2', 'm179-rest': 'm174-rest'}[argv[0]]] + argv[1:]      # the pinned parser's names
+    if argv and argv[0] == 'collect':
+        fec.collect_outputs = collect_outputs                                   # this process only
     return c74.main(argv)
 
 

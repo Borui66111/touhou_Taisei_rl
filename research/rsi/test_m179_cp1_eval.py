@@ -118,6 +118,68 @@ class Design(unittest.TestCase):
         self.assertTrue(all(s['stops'][i] == c74.shard_worst('cp2', i) for i in range(12)))
 
 
+class Loader(unittest.TestCase):
+    def test_compute_reads_m179s_rows(self):
+        seen, keep = [], d._LOAD
+        d._LOAD = lambda out_dir, rows: seen.append((out_dir, rows)) or (_ for _ in ()).throw(KeyError('stop'))
+        try:
+            for f in (d.compute, c74.compute):
+                with self.assertRaises(KeyError):
+                    f()
+        finally:
+            d._LOAD = keep
+        self.assertEqual(seen, [(d.OUT_DIR, d.ROWS)] * 2)
+
+    def test_result_from_synthetic_records(self):
+        # whole path compute() -> verdict, with the pinned loader and invented records in place of the games
+        import tempfile
+        keep, side = (c74.committed_model_sha, c74.side_table, c74.ev.describe, c74.e69.rate, c74.e69.hit_ratio, c74.e69.resampled_ratio), lambda *a: {}
+        with tempfile.TemporaryDirectory() as t:
+            for g in d.ROWS:
+                for w in d.WHO:
+                    for p in d.PARENTS:
+                        q = pathlib.Path(t) / 'cp2' / g / d.cand(p, w) / 'learned'
+                        q.mkdir(parents=True)
+                        for i, s in enumerate(d.SEEDS[g]):
+                            won = w == d.ARM and i < 2
+                            v = d.CAPS[g] if won else 5_000
+                            (q / f'{s}.json').write_text(json.dumps({'cleared': won, 'genuine': won, 'report': {'alive_frames': v}, 'value': v, 'cap': d.CAPS[g], 'seed': s, 'row': g,
+                                                                    'task': 'M179', 'cand': d.cand(p, w), 'model_sha256': 'x', 'swept_inputs': {}, 'decisions': v, 'killers': []}))
+            c74.committed_model_sha = lambda c: 'x'
+            c74.side_table = c74.ev.describe = c74.e69.rate = c74.e69.hit_ratio = c74.e69.resampled_ratio = side
+            try:
+                r, eps = d.compute({g: {'pass': True} for g in d.ROWS}, pathlib.Path(t))
+            finally:
+                c74.committed_model_sha, c74.side_table, c74.ev.describe, c74.e69.rate, c74.e69.hit_ratio, c74.e69.resampled_ratio = keep
+        self.assertEqual((len(eps), r['D'], r['clean_lineages_D'], r['verdict']), (288, 18, 12, 'SUPPORTED'))
+        self.assertEqual((r['all_lineages']['D'], r['all_lineages']['R'], r['without_held_key_lineage']['pairs']), (r['D'], r['R'], 96))
+
+
+class Collect(unittest.TestCase):
+    def test_all_shard_folders_are_copied(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as t:
+            root, out = pathlib.Path(t) / 'job', pathlib.Path(t) / 'out'
+            for i in range(12):
+                q = root / f'cp1-s{i}' / 'cp2' / 's4h' / 'x' / 'learned'
+                q.mkdir(parents=True)
+                (q / f'{i}.json').write_text(str(i))
+                (root / f'cp1-s{i}' / 'cp2' / f'budget_{i}.json').write_text(json.dumps({'charged': {f'g{i}': 10}}))
+                (root / f'cp1-s{i}' / 'runner_job.json').write_text(json.dumps({'cpu': {'model_name': 'c'}, 'run': {}, 'rc': 0, 'wall_s': 1}))
+                fs = [x for x in (root / f'cp1-s{i}').rglob('*') if x.is_file()]
+                (root / f'cp1-s{i}' / 'SHA256SUMS').write_text(''.join(f'{d.fec.sha256(x)}  {x.relative_to(root / f"cp1-s{i}")}\n' for x in fs))
+            charged, _ = d.collect_outputs(root, 'cp2', out)
+            self.assertEqual((sum(charged.values()), len(list(out.rglob('learned/*.json')))), (120, 12))
+            self.assertEqual(sorted(json.loads((out / 'budget.json').read_text())['runners']), sorted(f'cp1-s{i}' for i in range(12)))
+            (root / 'cp1-s3' / 'cp2' / 's4h' / 'x' / 'learned' / '3.json').write_text('changed')
+            with self.assertRaises(SystemExit):
+                d.collect_outputs(root, 'cp2', out)                               # manifest
+            import shutil
+            shutil.rmtree(root / 'cp1-s3')
+            with self.assertRaises(SystemExit):
+                d.collect_outputs(root, 'cp2', out)                               # a shard is missing
+
+
 class SeedScan(unittest.TestCase):
     def test_only_the_shared_plan_is_left_out(self):
         plan = {'event_id': 'T-20261128-599', 'kind': 'experiment_plan', 'intervention': 'M180 preregistration (lane A ...'}

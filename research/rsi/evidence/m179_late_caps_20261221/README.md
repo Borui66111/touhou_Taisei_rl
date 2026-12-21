@@ -105,6 +105,46 @@ M180 has played no CP1 game). `m179_cp1_eval.seed_scan` now leaves out that one 
 * LATE-251-48600 pipeline game S6E 187580 (not counted; lost after 19,949 decisions): 19,950 independent recomputations of the 18 inputs, 0 mismatches; replay digest-equal.
 * Six model gates hold; seed scan free (with the one named exception below).
 
+## CP1 (T-20261128-605) — **INDETERMINATE: D +11 of 144 (bar +14), R 1.0872 (bar 1.04)**. No SAFE-251 and no CP2 launched
+
+288 fresh games, policy alone, 12 shards (runs 50773168781, 50773239054, 50773300849, 50773362697), all rc 0, no game cut, 5,179,360 decisions. `cp1/result.json`; recompute and the
+separate raw recount (`recount/cp1_raw_recount.py`) give the same numbers.
+
+| condition | value | met |
+|---|---|---|
+| D ≥ +14 of 144 | **+11** (74 v 63) | **no** |
+| R ≥ 1.04 | 1.0872 | yes |
+| no lineage below REF − 3 | +4 / +6 / +1 | yes |
+| D > 0 over 48600 + 48700 (Amendment A) | +7 of 96 | yes |
+| every clear genuine | 137 of 137 | yes |
+| lowest-seed LATE clear per row replays equal | S4H, S5N equal; S6E has no clear | yes |
+
+Not FALSIFIED (needs D ≤ 0 or R ≤ 1.00). **Without 48500:** D +7 of 96 (49 v 42), R 1.0712.
+
+| row | clears LATE v SAFE-215 (of 48) | paired: only LATE / only SAFE-215 | mean value | hits per 1,000 before 10,000 | hits per 1,000 after 10,000 |
+|---|---|---|---|---|---|
+| S4H (20k) | 46 v 45 | 3 / 2 | 19,769 v 19,609 | 0.094 v 0.121 | 0.345 v 0.371 |
+| S5N (30k) | **28 v 18** | 18 / 8 | 23,837 v 20,651 | 0.198 v 0.179 | 0.516 v 0.490 |
+| S6E (40k) | 0 v 0 | 0 / 0 | 23,098 v 21,017 | **0.188 v 0.035** | **0.244 v 0.334** |
+
+The same table without 48500: S4H 30 v 29, S5N 19 v 13, S6E 0 v 0 of 32; before 10,000: 0.088 v 0.119, 0.225 v 0.191, 0.206 v 0.038; after: 0.405 v 0.369, 0.493 v 0.449, 0.238 v 0.322.
+
+**What the report says (descriptive, looked at after the verdict; no claim):**
+
+* **The policy is not hit less.** Hits per 1,000 alive decisions, all rows: 0.2409 v 0.2305 (ratio 1.045, 95 % 0.965–1.132 over seeds). H179's mechanism (fewer hits after frame 10,000)
+  shows only on S6E, a little on S4H, and not on S5N, where the clears come from.
+* **It survives more of its hits.** LATE-251 answered every hit on which a Bomb was allowed with the learned death-bomb (293 of 293) against 216 of 235, and more of its hits came
+  with a Bomb allowed. Lives lost per 1,000 alive decisions: 0.129 v 0.144.
+* **Forgetting on Stage 6:** 90 v 17 hits before frame 10,000 (lasers 60 v 10), in the part SAFE-215 had almost solved.
+* **The rows leave little room:** S4H is at its ceiling (45 of 48 for SAFE-215) and S6E at its floor (0 of 96 for both), so nearly all of the +14 had to come from S5N. M180's CP1 uses
+  the same rows and the same SAFE-215 games. (M177 had already shown SAFE-215 clearing 0 of the 44 Stage 6 entries of its whole games.)
+* Paired over all rows 21 v 10 (two-sided sign test p 0.07, S5N alone 18 v 8, p 0.08).
+* Attribution (longer caps v 36 more phases) stays open: SAFE-251 is played only after SUPPORTED.
+
+**Two bookkeeping defects in the collection, fixed after the games and before any outcome was read** (both stopped with an error, neither touches a game or a criterion): (1) the
+pinned loader's default argument was still M174's rows; (2) the shared collector takes only folders named `cp2-*`, while this job's are named `cp1-s*`. `m179_cp1_eval.load` and
+`.collect_outputs` handle both; new tests run the whole path from records to verdict. M179 so far: **8,929,361 decisions** (soft 15M, hard 18M).
+
 ### Rollout report (never a gate)
 
 Hits per 1,000 alive decisions (hits), all 108 phases; M174 = the same split of its committed rollouts at the old caps, other seeds (`train/m174_early_by_stage.json`):
