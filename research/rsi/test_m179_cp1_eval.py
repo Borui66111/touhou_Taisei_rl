@@ -118,6 +118,21 @@ class Design(unittest.TestCase):
         self.assertTrue(all(s['stops'][i] == c74.shard_worst('cp2', i) for i in range(12)))
 
 
+class SeedScan(unittest.TestCase):
+    def test_only_the_shared_plan_is_left_out(self):
+        plan = {'event_id': 'T-20261128-599', 'kind': 'experiment_plan', 'intervention': 'M180 preregistration (lane A ...'}
+        self.assertTrue(d.shared_plan(plan))
+        for change in ({'event_id': 'T-20261128-604'}, {'kind': 'measurement'}, {'intervention': 'M180 CP1'}):
+            self.assertFalse(d.shared_plan(dict(plan, **change)))
+        seen, keep, evs = [], (d.fec.seed_scan, d.ev._events), [plan, dict(plan, event_id='T-9'), {'event_id': 'T-8', 'kind': 'measurement', 'intervention': 'x'}]
+        d.fec.seed_scan, d.ev._events = (lambda block, lane, used, task, events: seen.append([e['event_id'] for e in events]) or {'free': True}), lambda: evs
+        try:
+            r = c74.seed_scan()
+        finally:
+            d.fec.seed_scan, d.ev._events = keep
+        self.assertEqual((seen, r['plan_events_left_out'], r['free']), ([['T-9', 'T-8']] * 2, ['T-20261128-599'], True))
+
+
 class Wiring(unittest.TestCase):
     def test_names(self):
         self.assertEqual((c74.ev63.TASK_ID, c74.ev63.ARM, c74.ev63.REF, c74.ev63.ME), ('M179', 'late251', 'safe215', d.ME))

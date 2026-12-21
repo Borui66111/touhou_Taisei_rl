@@ -16,6 +16,8 @@ CRITERIA (brief): SUPPORTED iff D >= +14 AND R >= 1.04 AND no lineage < REF - 3 
 MECHANISM (report): hits per 1,000 decisions before / from frame 10,000 of the game, per row, LATE v SAFE-215; alive when cut.
 STEP 0 (<= 100,000 decisions; Intel): model gates; one committed M169 CP2 episode of SAFE-215 made on an Intel runner (S3H 175374) equal on every field and row; one
   S6E pipeline game of LATE-251 (187580, cap 40,000) with the independent recomputation of the 18 inputs on every call + digest-equal replay; seed scan.
+  Seed scan, one named exception (`SHARED`): lane A's M180 preregistration T-20261128-599 names CP1's seeds because it plays them later on purpose (brief, T-20261128-598
+  limits). That one plan event is left out of the ledger text search and listed; any file with such a seed, or any other event naming one, still blocks.
 BUDGET: M179 soft 15M, hard 18M in all. 12 shards, each stop = min(its own worst case, an equal share of what the hard stop leaves); an episode cut by a shard stop is
   played later, unchanged (`m179-rest`), inside the hard stop; if that is not possible the test is INCOMPLETE.
 Modes: episode / replay (children), step0, m179-cp1 / m179-rest (runner entries), shard-stops, seed-scan, collect, recompute.
@@ -142,6 +144,20 @@ def numbers(eps, parents):
             'before_after_10k': {g: {w: before_after(sub(w, g)) for w in WHO} for g in ROWS}}
 
 
+SHARED = ('T-20261128-599', 'M180 preregistration')
+
+
+def shared_plan(e):
+    """Pure. The one plan event that may name CP1's seeds: M180's preregistration (a plan, not a play)."""
+    return e.get('event_id') == SHARED[0] and e.get('kind') == 'experiment_plan' and str(e.get('intervention', '')).startswith(SHARED[1])
+
+
+def seed_scan():
+    evs = ev._events()
+    r = {f'{lo}-{hi}': fec.seed_scan((lo, hi), LANE, USED, TASK_ID, [e for e in evs if not shared_plan(e)]) for lo, hi in SCAN_BLOCKS}
+    return {'blocks': r, 'free': all(x['free'] for x in r.values()), 'plan_events_left_out': [e['event_id'] for e in evs if shared_plan(e)]}
+
+
 def compute(replays=None, out_dir=None):
     r, eps = _COMPUTE(replays, out_dir or c74.OUT_DIR)
     lin = {str(p): {w: sum(r['clears_by_lineage'][g][w][str(p)] for g in ROWS) for w in WHO} for p in PARENTS}
@@ -158,7 +174,7 @@ def rebind():
     for k, v in dict(TASK_ID=TASK_ID, PREREG_MARK=PREREG_MARK, CP1_MARK=CP0_MARK, TRAIN_OUT=TRAIN_OUT, OUT_DIR=OUT_DIR, ARM=ARM, REF=REF, WHO=WHO, TRAIN_JOB=TRAIN_JOB,
                      PRIMARY=PRIMARY, ROWS=ROWS, SD=SD, CAPS=CAPS, SEEDS=SEEDS, PLAYED=PLAYED, SHARDS=SHARDS, JOBS=JOBS, IDENT=IDENT, PIPE=PIPE, SCAN_BLOCKS=SCAN_BLOCKS,
                      LANE_A=LANE, USED=USED, BUDGET=BUDGET, TOTAL_HARD_STOP=TOTAL_HARD_STOP, REPLAYS=REPLAYS, MIN_D=MIN_D, MIN_R=MIN_R, FALS_D=FALS_D, FALS_R=FALS_R,
-                     ME=ME, cand=cand, model_path=model_path, training_passed=training_passed, cp1_passed=cp0_passed, final_rule=base_rule, compute=compute).items():
+                     ME=ME, cand=cand, model_path=model_path, training_passed=training_passed, cp1_passed=cp0_passed, final_rule=base_rule, compute=compute, seed_scan=seed_scan).items():
         if not hasattr(c74, k):
             raise SystemExit(f'm174_cp2_eval has no {k}')
         setattr(c74, k, v)

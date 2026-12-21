@@ -95,6 +95,10 @@ Anything else is still a failure. **Result on all 108 phases** (`train/train.jso
 **Added CP1 condition (stricter):** SUPPORTED also needs **D > 0 over 48600 + 48700** (96 pairs, the lineages without such a label); if it fails while the other bars hold →
 INDETERMINATE. Every CP1 number is reported with and without 48500. All other bars are unchanged.
 
+**Seed scan before CP1 (disclosed change, before any CP1 game).** The first start of CP1's step 0 (17:14 SGT, 0 decisions) stopped at its seed scan: lane A's M180
+preregistration (T-20261128-599), written after M179's scan, names 182632–182679 because M180 plays them later on purpose. No file holds such a seed (0 hits in 449,980 files;
+M180 has played no CP1 game). `m179_cp1_eval.seed_scan` now leaves out that one plan event, by ID, and lists it; any file or other event naming a CP1 seed still blocks.
+
 ### Rollout report (never a gate)
 
 Hits per 1,000 alive decisions (hits), all 108 phases; M174 = the same split of its committed rollouts at the old caps, other seeds (`train/m174_early_by_stage.json`):
