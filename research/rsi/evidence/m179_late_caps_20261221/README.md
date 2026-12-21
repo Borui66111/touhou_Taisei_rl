@@ -1,0 +1,56 @@
+# M179 — let training see the second half of the late stages (LONG, lane B, run 1 of ≤ 5)
+
+Brief `claude/taisei-rsi-worker-brief-20261221.md`, lane B task 4 (supervisor Cycle 139).
+
+**H179.** The policy alone fails where training never goes. Every training episode is cut at 10,000 frames on every stage; SAFE-215 alone takes 98 % of its
+Stage 6 Easy hits, 64 % of Stage 5 and 85 % of Stage 4 after that frame (M177's whole games; the supervisor's table). Raising only the training caps on
+Stages 4–6 makes a policy LATE-251 that clears more, alone, than SAFE-215.
+
+**Evidence against, known beforehand.** M143 tried longer caps: R(LONG / SHORT) 0.956, INDETERMINATE. Its rollouts executed the shield's moves, had no
+safe-set loss and used the end-point contact test; M169's recipe differs in all three.
+
+## Design
+
+* **Training driver** `m179_late_caps.py`: a thin wrapper over lane A's pinned `m174_second_round.py` (5002a6a7…, never edited). Start SAFE-215 (pinned shas) +
+  Adam, indices 216..251, window 208..215 of SAFE-215's chain (replayed at the old caps, with which those games were played), schedule, own moves, L_safe 1.0,
+  skip layer, torch seeds and audit phases (219 / 223 / 224): all M174's.
+* **The one change:** `m61.TRAIN_CAP` (the rollouts' `EnvConfig.max_frames`): **S4 10,000 → 20,000, S5 → 30,000, S6 → 40,000**; S2 and S3 stay 10,000.
+* **Limit of the change (disclosed before training):** a phase is 25,088 decisions and starts with a fresh episode, as everywhere in this chain. No training
+  episode can be longer than that, so the S5 and S6 caps mean "to the end of the phase". Stage 6 clears come at ≈ 29,500 frames, so the last ≈ 4,400 frames of a
+  Stage 6 game are still never seen in training. Phase length is the recipe's; changing it would be a second change.
+* **Not a change of the recipe:** new rollout seeds 189356–189955 (200 per lineage: 48500 from 189356, 48600 from 189556, 48700 from 189756; counter from 0), and a
+  read-only record of what hit the player (`killers179/phase<j>.json`).
+* **Paid control for later attribution:** M174's SAFE-251 (same start, recipe and phase count, old caps).
+* **CP1 driver** `m179_cp1_eval.py` (over the pinned `m174_cp2_eval.py`), **CP2 driver** `m179_cp2_whole_game.py` (over the pinned `m177_alone_whole_game.py`), raw
+  recounts `recount/cp1_raw_recount.py` and `recount/cp2_raw_recount.py`: all committed before any training number exists.
+* **Seeds** (`checks/seed_scan.json`, 2026-12-21, 432,429 files + the ledger): 189356–189955, 187580–187599, 182632–182679 and 182680–182775 are free. Lane A's M180
+  plays CP1's seeds later on purpose (shared REF).
+
+## Checkpoints
+
+* **Checkpoint 0 (integrity only):** all 108 phases as M174 (lineage reports, death-bomb / swept / own / safe / skip records), audit 3 of 3, DATASET_CARD. Reported,
+  never a gate: share of decisions past frame 10,000 per stage, hits per 1,000 before / after it by 12 phases, killers.
+* **CP1 (the test of H179; policy alone, no shield, no rule):** S4H 182632–647 (cap 20,000), S5N 182648–663 (30,000), S6E 182664–679 (40,000), 16 seeds × 3 lineages,
+  arms LATE-251 and SAFE-215, 288 games. Value = cap if cleared else alive frames; D = LATE − SAFE-215 genuine clears; R = mean over the rows of the mean-value ratio.
+  **SUPPORTED** iff D ≥ +14 of 144 AND R ≥ 1.04 AND no lineage below SAFE-215 − 3 clears AND every clear genuine AND the lowest-seed LATE clear of each row replays
+  digest-equal. **FALSIFIED** iff D ≤ 0 or R ≤ 1.00. Else INDETERMINATE.
+* If SUPPORTED: SAFE-251 on the same rows (report only: caps v more phases).
+* **CP2 (only after an unambiguous CP1 PASS):** LATE-251 alone, the whole Easy game on one credit, 48 games (182680–182775): **SHOWN** iff ≥ 5 of 48 genuine clears
+  and the lowest-seed cleared game replays equal (M177: SAFE-215 0 of 48).
+* **Budget:** soft 15M, hard 18M decisions in all; step 0 ≤ 0.6M; training 3 jobs, stop 1,104,000 each.
+
+## Step 0 (local, lineage 48600, Intel Xeon @ 2.30GHz) — PASS, 275,968 decisions (`checks/train/checks.json`)
+
+Library ce2151ff… (validate_rebuilt_sim PASS), torch 2.9.1, pinned math env, LANG=C.UTF-8. Standing smoke seeds 47900 ff., as in every step 0 of this chain (the
+rollout block is not touched).
+
+* **(a)** Window 208..215 of SAFE-215's chain: 8 × 25,088 states, 0 digest mismatches; start = SAFE-215 with its skip layer and Adam state. The wrapper at the old caps
+  played M174's plumbing phase (index 216, S3 Hard): **equal to M174's committed phase on all 14 comparisons** (steps, labels, rows, every record, all update statistics).
+* **(b)** New caps, one full phase each, all records hold on every row (own, safe, skip, death-bomb, swept with 0 independent mismatches; the shield's label rule):
+
+| phase | cap in the env | longest episode | decisions past 10,000 | hits before / after 10,000 (per 1,000 alive) |
+|---|---|---|---|---|
+| S6 Easy | 40,000 | 23,765 | 13,765 of 25,088 | 2 / 5 (0.18 / 0.37) |
+| S4 Hard | 20,000 | 14,993 | 5,088 of 25,088 | 8 / 3 (0.41 / 0.60) |
+
+  Labels past 10,000: in range, equal to the steps log, and valid under the wall mask on every row.
