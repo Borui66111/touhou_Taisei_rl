@@ -75,3 +75,37 @@ clears more than SAFE-215.
   without a held-key label AND all clears genuine AND the lowest-seed ARM clears replay equal. **FALSIFIED** iff D ≤ +2 or R < 1.00.
 - Carried into `m180_cp1_eval.py`, its tests and `recount/cp1_raw_recount.py`. The worker who did this had not read M179's CP1 result (the brief and the event were extracted for him without
   the result). `--play-ref` is gone: if M181 does not deliver SAFE-215's games, CP1 stops and the supervisor is woken.
+
+## Checkpoint S1 (after segment 1, 216..233) — **PASS, integrity only** (`train/s1.json`, `train/audit/`, `train/DATASET_CARD.json`)
+
+All 3 × 18 phases hold every condition (caps, seeds, labels by the strict check, death-bomb, swept, own, safe, skip, inputs175, m180), chain links and manifests hold, audit replays
+219 / 223 / 224 are digest-equal with equal new inputs. **No held-key label in any lineage**, so no Amendment A is needed so far. 48600's continuation (EPYC 9V45) ended at 233 by its
+decision stop, rc 1 as written in Amendment W1. Segment 1 cost 2,157,568 decisions; M180 so far 2,865,766.
+
+**Rollout report (no gate; rollouts sample their moves, and the mix of stages and frames is not M174's):**
+
+| Hits per 1,000 alive | before frame 10,000 | from 10,000 | lasers before / from 10,000 |
+|---|---|---|---|
+| S4 | 0.378 | 0.877 | 0.012 / 0 |
+| S5 | 0.269 | 0.355 | 0.054 / 0.160 |
+| S6 | 0.099 | 0.283 | 0 / 0.115 |
+| all, 216–227 | 0.345 | 0.475 | 0.019 / 0.099 |
+| all, 228–233 | 0.295 | 0.394 | 0.011 / 0.095 |
+
+M174 (old caps) at the same indices: 0.397 and 0.310 per 1,000, against 0.367 and 0.311 here over all frames. The number of late laser hits is small (15 and 7): no trend can be read.
+
+## Base rate for step-0 gate (b) (report only; `recount/base_rate.py` written after step 0, before segment 1 was committed; `train/base_rate.json`)
+
+Asked for by the supervisor (Cycle 140). FAR = alive decisions with no life loss in the next 30 steps of the episode. "Unsafe" = the played move is outside S. Data: the three audit replays.
+
+| Audit phase | FAR decisions | unsafe share, old → new | 30-decision blocks with ≥ 1 unsafe move, old → new | hits announced, old / new |
+|---|---|---|---|---|
+| S3 Lunatic (48500, 219) | 24,298 | 3.8 → 6.4 % | 26 → 38 % | 12 / 12 of 12 |
+| S5 Normal (48600, 223) | 24,432 | 3.5 → 6.9 % | 35 → 45 % | 10 / 10 of 10 |
+| S4 Lunatic (48700, 224) | 24,114 | 4.8 → 6.8 % | 38 → 44 % | 15 / 16 of 16 |
+
+- **Reading:** "at least one unsafe move in 30 decisions" also happens in 38–45 % of the blocks that no hit follows. The gate's 19 of 19 (new) is above that, but the measure is weakly
+  specific, and the new hit times raise the false-alarm share by a factor of 1.4–2.0 per decision. From frame 10,000 on S5: 3.5 → 10.1 %. The gate's result for the old times (10 of 19) is
+  not far above their own base rate.
+- **Limits:** training rollouts (sampled moves), no Stage 6, one phase per stage, few hits of any kind; the gate's hits came from argmax games on S5 / S6 Easy after frame 10,000. "Any hit" here
+  is mostly projectiles, not lasers. FAR blocks overlap harder and easier patterns alike.
