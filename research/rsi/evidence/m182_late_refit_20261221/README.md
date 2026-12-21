@@ -97,3 +97,43 @@ arms and models are unchanged. `m182_late_refit.py` 601d6059 → 3420495a; `m182
 `cp1/checks/checks.json`: the identity episode (S3H 175374, SAFE-215) equals the committed one on every field and row; the uncounted MOVE pipeline game (S5H 187701, 48600; lost at decision
 9,151) has 0 mismatches in 9,152 independent recomputations of the swept inputs and an equal open-loop replay; all six model files pass their gates; the CP1 seeds are free (M179's released
 events listed). Launch: 12 shards with equal stops, `cp1/shard_stops.json` (M182 used at most 3,600,379 before the launch; total if every shard stops below the 13M hard stop).
+
+## CP1 result (2026-12-22) — **SUPPORTED**; first Stage 6 clears by a policy alone **SHOWN** (6 of 48, bar 5). Not counted before an audit
+
+384 games on 12 shards (runs 50873975294, 50874018508, 50874062911, 50874107427; all rc 0, no cut, longest 1.5 h). `cp1/result.json`; recompute and the separate raw recount equal.
+
+| condition | value | bar | |
+|---|---|---|---|
+| D (clears, MOVE − LATE-251) | 85 − 61 = **+24** of 192 | ≥ +15 | met |
+| R (mean value ratio over rows) | **1.0670** | ≥ 1.05 | met |
+| lineages 48500 / 48600 / 48700 | +10 / +1 / +13 | none < −3 | met |
+| every clear genuine | 146 of 146 | all | met |
+| lowest-seed MOVE clear of each row replays equal | 4 of 4 | all | met |
+
+| row (of 48) | MOVE | base | only MOVE / only base | value ratio | hits per 1,000 alive, MOVE v base |
+|---|---|---|---|---|---|
+| S4L | 42 | 26 | 19 / 3 | 1.114 | 0.146 v 0.299 |
+| S5N | 33 | 30 | 14 / 11 | 1.033 | 0.161 v 0.273 |
+| S5H | 4 | 5 | 4 / 5 | 0.969 | 0.258 v 0.361 |
+| S6E | **6** | 0 | 6 / 0 | 1.152 | 0.143 v 0.230 |
+
+**The gain is uneven.** 22 of the 24 net clears come from S4L and S6E; S5N is not separated (p 0.69) and S5H does not gain. 48600 gains one clear. Without 48700, D is +11 of 128 and R 1.046. Five of the
+six Stage 6 clears are 48700's, one is 48600's; 48500 has none.
+
+**Mechanism (report): it is not shown that MOVE dodges better.** Hits fall by 40 % (919 → 571; ratio 0.604, seeds resampled 0.568–0.641; lasers 373 → 232), but lives lost only by 8 % (515 → 473; per
+1,000 alive 0.159 → 0.141). `cp1/report/bomb_split.json` (post hoc, written after the verdict) shows why:
+
+| per arm, 192 games | hits | death-bombs | Bombs cast before any hit | hits + such Bombs per 1,000 alive | Bomb in stock and allowed at the hit |
+|---|---|---|---|---|---|
+| base | 919 | 404 | 1,003 | 0.592 | 405 of 919 |
+| MOVE | 571 | 98 | 1,433 | 0.599 | 99 of 571 |
+
+MOVE casts 43 % more Bombs before a hit, and then usually has none left when it is hit. Hits and such Bombs together are as frequent as in the base (S4L lower, S5N and S5H higher, S6E equal). So the
+fewer hits may come from earlier Bombs, from better moves, or from both; these games cannot separate them. The fit had no skill loss, so the change of the Bomb head is a side effect. The early
+Stage 6 hits, which LATE-251 had learned to take, are gone (before decision 10,000: 9 v 85).
+
+**Limits.** One base, three lineages that share the 16 seeds of a row. Pooled claim only. MOVE differs from the base in the safe set, the label, the inputs and, unintended, its Bomb use. Its 18 new inputs
+come from the moving-laser hit times, which read simulator values that are not on screen (a laser's `death_time`, `timespan`, `time_shift`, `speed`; QA-20): "policy alone" = no shield and no rule, not
+"screen only". STATIC was never played.
+
+**Decisions:** CP1 6,659,689 + step 0 33,344 + replays 75,595; M182 in all at most 10,335,663 (soft 11M, hard 13M).
