@@ -48,7 +48,7 @@ TRAIN_OUT = HERE / 'evidence' / 'm180_moving_labels_20261221'
 OUT_DIR, RESULTS, PARENTS = TRAIN_OUT / 'cp1', c74.RESULTS, list(c74.PARENTS)
 ARM, REF, LATE = 'safem251', 'safe215', 'late251'
 WHO = (REF, ARM)
-TRAIN_JOBS = ('m180-train-seg2-20261221',)                                      # the chain's last job; a wall-stopped segment 2 adds its continuation here (disclosed)
+TRAIN_JOBS = ('m180-train-seg2-20261221', 'm180-train-seg2-cont-20261222')      # the chain's last job; the second = 48700's continuation after 247 (Amendment W2)
 SAFE215_SHA = dict(c74.SAFE215_SHA)
 PRIMARY = ('s3l', 's4l', 's5e', 's5n', 's5h')                                    # M181's panel: the test
 ROWS = (*PRIMARY, 's6e')                                                        # s6e: report only

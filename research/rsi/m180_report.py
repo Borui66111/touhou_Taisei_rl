@@ -28,7 +28,8 @@ import m180_moving_labels as t  # noqa: E402
 import m179_held_key as hk  # noqa: E402  (the narrow held-key label rule, lane B)
 
 RESULTS, PARENTS, OUT_DIR, PHASE = t.RESULTS, t.PARENTS, t.OUT_DIR, t.PHASE
-JOBS = [t.JOBS['train'], t.JOBS['cont1'], t.JOBS['seg2']]                       # in order; cont1 = 48600's 232..233 after the wall stop at 231 (Amendment W1)
+JOBS = [t.JOBS['train'], t.JOBS['cont1'], t.JOBS['seg2'], 'm180-train-seg2-cont-20261222']      # in order; cont1 = 48600's 232..233 after the wall stop at 231
+#                                                                                 (Amendment W1); the last = 48700's 248..251 after the wall stop at 247 (Amendment W2)
 LO = t.START0 + 1
 GOAL = {'s1': t.SEG1_END, 'cp0': t.HI}
 AMEND_A_MARK, CHECKPOINT_MARKS = 'M180 Amendment A', ('M180 S1', 'M180 CP0')
