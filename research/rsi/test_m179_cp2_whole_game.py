@@ -14,6 +14,12 @@ except ImportError:
 import m179_cp2_whole_game as d  # noqa: E402
 
 g77 = d.g77
+
+
+def setUpModule():
+    d.rebind()                                                                  # CI discovers all test_m179_* files in one process
+
+
 PRE = {'kind': 'experiment_plan', 'intervention': 'M179 preregistration ...', 'event_id': 'T-1', 'status': 'running'}
 CP1 = {'kind': 'measurement', 'intervention': 'M179 CP1 ...', 'status': 'succeeded', 'metrics': {'checkpoint': 'CP1', 'cp1_unambiguous': True, 'verdict': 'SUPPORTED'}}
 

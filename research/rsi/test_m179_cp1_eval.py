@@ -15,6 +15,12 @@ from fractions import Fraction  # noqa: E402
 import m179_cp1_eval as d  # noqa: E402
 
 c74 = d.c74
+
+
+def setUpModule():
+    d.rebind()                                                                  # CI discovers all test_m179_* files in one process
+
+
 PRE = {'kind': 'experiment_plan', 'intervention': 'M179 preregistration ...', 'event_id': 'T-1', 'status': 'running'}
 CP0 = {'kind': 'measurement', 'intervention': 'M179 CP0 ...', 'status': 'succeeded', 'metrics': {'checkpoint': 'CP0', 'cp0_unambiguous': True}}
 
