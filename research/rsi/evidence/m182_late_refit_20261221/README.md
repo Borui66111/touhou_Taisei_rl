@@ -91,3 +91,9 @@ MOVE's. Earlier offline gates did not predict play (M172 / M175, M168 / M169).
 Supervisor Cycle 145, brief 20261222 item 3: **soft 11M, hard 13M** (was 9M / 11M), because the feature replays (1.69M) were not in the brief's plan. In the code only
 `TOTAL_HARD_STOP` changes (11,000,000 → 13,000,000; the soft line is not enforced by code, and the older numbers in the drivers' header texts are left as they were). Rows, seeds, bars,
 arms and models are unchanged. `m182_late_refit.py` 601d6059 → 3420495a; `m182_cp1_eval.py` 79a4b7a0 unchanged.
+
+## CP1 step 0 (2026-12-22, Intel, local) — **PASS**, 33,344 of 150,000 decisions
+
+`cp1/checks/checks.json`: the identity episode (S3H 175374, SAFE-215) equals the committed one on every field and row; the uncounted MOVE pipeline game (S5H 187701, 48600; lost at decision
+9,151) has 0 mismatches in 9,152 independent recomputations of the swept inputs and an equal open-loop replay; all six model files pass their gates; the CP1 seeds are free (M179's released
+events listed). Launch: 12 shards with equal stops, `cp1/shard_stops.json` (M182 used at most 3,600,379 before the launch; total if every shard stops below the 13M hard stop).

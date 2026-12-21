@@ -1,0 +1,125 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "decisions": 33344,
+ "driver_sha256": "effcfe76f8d67369b03a3cebc217197ce5c84592018b36ec58b3dceb60988f58",
+ "errors": [],
+ "identity": {
+  "ident_safe": {
+   "cleared": true,
+   "decisions": 15042,
+   "differing_fields": [],
+   "episode": "fanout/results/m169-cp2-20261218/cp2-s1/cp2/s3h/m169_safe215_of_48600/learned/175374",
+   "hits": 2,
+   "rows_equal": true,
+   "whole_record_equal": true
+  }
+ },
+ "library_sha256": "cee4f8c0a7c82c288d630d7d6a68581614a0f245b28c564c4de9406dd30822c2",
+ "models": {
+  "m182_base_of_48500": "90c42d53da18b2c448f15aac9b8fd1ccdc5885c8eb96afd59c40760f747f30cd",
+  "m182_base_of_48600": "badab42d1d48579aab3daf7f375078bb38a96cc41494eae84e1ef9612b8fb82b",
+  "m182_base_of_48700": "00c0880d50e118e4ceb597a8174687129544a79fbc886ee85cdf2015bcf7cdfc",
+  "m182_move_of_48500": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+  "m182_move_of_48600": "7bcfadd6121ec6e136cd60e89789e0ee7fb04d33f7158110b9687a94b599681a",
+  "m182_move_of_48700": "89ac602cc1a513f092ec9dc15d3a1384d1b9e4d0d02543af050a5a6397d9fc43"
+ },
+ "pass": true,
+ "pins": {
+  "m169_safe_eval.py": "8ebf80a9d4f51950d14fd6506653c6d279ea3c6a5f2c7a9dd0695fa5bf68f3e0",
+  "m169_safe_refit.py": "7eb0b7a28936a444fe5f81407996f167065764764bbe4877977cdd5c4733f5f1"
+ },
+ "pipeline": {
+  "cap": 30000,
+  "cleared": false,
+  "deaths": 3,
+  "decisions": 9151,
+  "independent_checked": 9152,
+  "independent_mismatches": 0,
+  "killers": [
+   [
+    1329,
+    "projectile_end"
+   ],
+   [
+    2725,
+    "projectile_end"
+   ],
+   [
+    5521,
+    "projectile_end"
+   ],
+   [
+    5824,
+    "projectile_end"
+   ],
+   [
+    9093,
+    "projectile_end"
+   ]
+  ],
+  "replay": {
+   "committed_digest": "12744280857798346654",
+   "deaths": 3,
+   "decisions": 9151,
+   "digest_equal": true,
+   "episode": "/home/claude/touhou_taisei_rl/research/rsi/evidence/m182_late_refit_20261221/cp1/checks/pipeline/s5h/187701",
+   "final_digest": "12744280857798346654",
+   "frames": 9151,
+   "pass": true,
+   "won": false
+  },
+  "row": "s5h",
+  "seed": 187701
+ },
+ "seed_scan": {
+  "blocks": {
+   "182680-182743": {
+    "block": [
+     182680,
+     182743
+    ],
+    "block_value_hits": [],
+    "files_scanned": 468909,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 225445,
+    "used_overlaps": []
+   },
+   "187700-187709": {
+    "block": [
+     187700,
+     187709
+    ],
+    "block_value_hits": [],
+    "files_scanned": 468909,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 225445,
+    "used_overlaps": []
+   }
+  },
+  "cp1_seeds_named_there": [
+   182680
+  ],
+  "events_left_out": [
+   "T-20261128-598",
+   "T-20261128-602",
+   "T-20261128-603",
+   "T-20261128-605"
+  ],
+  "free": true
+ },
+ "task": "M182"
+}
