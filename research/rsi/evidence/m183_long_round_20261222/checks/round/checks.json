@@ -1,0 +1,1044 @@
+{
+ "audit_phases": {
+  "48500": 255,
+  "48600": 259,
+  "48700": 260
+ },
+ "base": "late251",
+ "caps": {
+  "2": 10000,
+  "3": 10000,
+  "4": 20000,
+  "5": 30000,
+  "6": 40000
+ },
+ "cpu": {
+  "math_env": {
+   "ATEN_CPU_CAPABILITY": "default",
+   "MKL_CBWR": "COMPAT",
+   "ONEDNN_MAX_CPU_ISA": "SSE41"
+  },
+  "model_name": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "vendor": "Intel"
+ },
+ "decisions": 250880,
+ "driver_sha256": "019fb7facca871da9a331196569a57ff30b3a73eab914593eafa5420e6e9d4ce",
+ "library_sha256": "c6aa98fdd5602c054d4a788a88f10964b8f38b589bfeedaf374dd983bc64ee39",
+ "lineage": 48600,
+ "m174_driver_sha256": "5002a6a78358bd49b6d00d44ac52bf63a454c58e7c8d66252813175b33f04577",
+ "m183_driver_sha256": "019fb7facca871da9a331196569a57ff30b3a73eab914593eafa5420e6e9d4ce",
+ "math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "LANG": "C.UTF-8",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41",
+  "PYTHONUTF8": null
+ },
+ "next_episode_index": 0,
+ "parent": {
+  "m139_state": {
+   "model_sha256": "badab42d1d48579aab3daf7f375078bb38a96cc41494eae84e1ef9612b8fb82b",
+   "next_episode_index": 91,
+   "phase": 251
+  },
+  "model": "research/rsi/fanout/results/m179-train-20261221/train-safe-48600/m179_safe_of_48600/cp1_model_phase251.pt",
+  "sha256": "badab42d1d48579aab3daf7f375078bb38a96cc41494eae84e1ef9612b8fb82b"
+ },
+ "parent_gates": {
+  "48500": "90c42d53da18b2c448f15aac9b8fd1ccdc5885c8eb96afd59c40760f747f30cd",
+  "48600": "badab42d1d48579aab3daf7f375078bb38a96cc41494eae84e1ef9612b8fb82b",
+  "48700": "00c0880d50e118e4ceb597a8174687129544a79fbc886ee85cdf2015bcf7cdfc"
+ },
+ "part": "round",
+ "pass": true,
+ "pins": {
+  "m174_second_round.py": "5002a6a78358bd49b6d00d44ac52bf63a454c58e7c8d66252813175b33f04577",
+  "m175_continue.py": "146a0425",
+  "m175_shield_inputs_train.py": "dcd3888fb72a2d202634cec1ba84b266dfd1d76564f68ee3e36877b7e090630f",
+  "m179_late_caps.py": "f657cde7",
+  "m180_moving_labels.py": "7dc9a148"
+ },
+ "rollout_block": [
+  190200,
+  190399
+ ],
+ "segment": 2,
+ "smoke": {
+  "s3h": {
+   "amended_label_check": {
+    "confirmed": 14,
+    "labels": 14,
+    "labels_equal_confirmed": true,
+    "not_alive_labels": [
+     1343,
+     6781,
+     13331,
+     15685,
+     16350,
+     24098
+    ],
+    "not_alive_not_accepted": [],
+    "ok": true,
+    "rows_ok": true
+   },
+   "db": {
+    "accepted": 6,
+    "labels_ok": true,
+    "logprob_checked": 6,
+    "logprob_max_abs_diff": 4.76837158203125e-07,
+    "logprob_ok": true,
+    "ok": true,
+    "refused": [],
+    "requests": 6,
+    "requests_ok": true,
+    "window_allowed": 6,
+    "window_states": 50
+   },
+   "decisions": 25088,
+   "driver_sha256": "628dbdee4d6c3fc28150f7fd75a12f456e89362740abe5635d9c23d718e794a3",
+   "episodes": [
+    [
+     47900,
+     10000
+    ],
+    [
+     47901,
+     10000
+    ],
+    [
+     47902,
+     5088
+    ]
+   ],
+   "hits": [
+    [
+     1342,
+     3,
+     true
+    ],
+    [
+     5554,
+     0,
+     false
+    ],
+    [
+     6780,
+     2,
+     true
+    ],
+    [
+     9087,
+     0,
+     false
+    ],
+    [
+     13330,
+     2,
+     true
+    ],
+    [
+     15236,
+     0,
+     false
+    ],
+    [
+     15684,
+     3,
+     true
+    ],
+    [
+     16349,
+     1,
+     true
+    ],
+    [
+     19004,
+     0,
+     false
+    ],
+    [
+     24097,
+     1,
+     true
+    ]
+   ],
+   "killers179": {
+    "hits": [
+     {
+      "killer": "projectile_end",
+      "step": 1342
+     },
+     {
+      "killer": "projectile_end",
+      "step": 5554
+     },
+     {
+      "killer": "projectile_end",
+      "step": 6780
+     },
+     {
+      "killer": "projectile_swept_only",
+      "step": 9087
+     },
+     {
+      "killer": "projectile_end",
+      "step": 13330
+     },
+     {
+      "killer": "projectile_end",
+      "step": 15236
+     },
+     {
+      "killer": "projectile_end",
+      "step": 15684
+     },
+     {
+      "killer": "projectile_end",
+      "step": 16349
+     },
+     {
+      "killer": "projectile_end",
+      "step": 19004
+     },
+     {
+      "killer": "projectile_end",
+      "step": 24097
+     }
+    ],
+    "ok": true,
+    "steps": 25088
+   },
+   "logprob": [
+    [
+     1343,
+     -0.33562421798706055,
+     -0.33562469482421875,
+     1
+    ],
+    [
+     6781,
+     -3.033313512802124,
+     -3.0333139896392822,
+     1
+    ],
+    [
+     13331,
+     -2.956624984741211,
+     -2.956624746322632,
+     1
+    ],
+    [
+     15685,
+     -0.036548614501953125,
+     -0.0365484245121479,
+     1
+    ],
+    [
+     16350,
+     -0.011272430419921875,
+     -0.011272553354501724,
+     1
+    ],
+    [
+     24098,
+     -0.06292724609375,
+     -0.06292695552110672,
+     1
+    ]
+   ],
+   "longest_episode": 10000,
+   "max_frames": 10000,
+   "overrides": 808,
+   "own": {
+    "executed_mismatches": 0,
+    "first_override": 271,
+    "label_mismatches_elsewhere": 0,
+    "label_mismatches_overridden": 0,
+    "lengths_ok": true,
+    "logprob_max_abs_diff": 1.1444091796875e-05,
+    "moves": "own",
+    "ok": true,
+    "overrides": 808,
+    "rows": 25088,
+    "shield_rows_consistent": true,
+    "skill_mismatches": 0
+   },
+   "p_bomb_window": [
+    [
+     1343,
+     0.9999985694885254
+    ],
+    [
+     6781,
+     0.9994439482688904
+    ],
+    [
+     13331,
+     0.9999940395355225
+    ],
+    [
+     15685,
+     1.0
+    ],
+    [
+     16350,
+     0.9999998807907104
+    ],
+    [
+     24098,
+     0.9999997615814209
+    ]
+   ],
+   "pass": true,
+   "rc": 0,
+   "records_ok": true,
+   "reported_difficulty": [
+    3
+   ],
+   "safe": {
+    "alive": 24798,
+    "buffer": 200000,
+    "buffer_counting": 147086,
+    "buffer_mean_safe_moves": 11.661286594237385,
+    "buffer_mismatches_with_the_shields_decoder": 0,
+    "buffer_parts": [
+     [
+      244,
+      704,
+      25088
+     ],
+     [
+      245,
+      0,
+      25088
+     ],
+     [
+      246,
+      0,
+      25088
+     ],
+     [
+      247,
+      0,
+      25088
+     ],
+     [
+      248,
+      0,
+      25088
+     ],
+     [
+      249,
+      0,
+      25088
+     ],
+     [
+      250,
+      0,
+      25088
+     ],
+     [
+      251,
+      0,
+      25088
+     ]
+    ],
+    "counting": 17221,
+    "drawn_unsafe_share": 0.03989315370768248,
+    "greedy_unsafe_share": 0.010684629231751931,
+    "loss_mean": 0.05280700510083316,
+    "minibatches": 1568,
+    "ok": true,
+    "rows": 25088,
+    "safe_n": [
+     64.0
+    ],
+    "shield_agreement": {
+     "mismatches": 0,
+     "ok": true,
+     "rows": 25088
+    },
+    "updates": 49,
+    "weight": 1.0
+   },
+   "sd": [
+    3,
+    3
+   ],
+   "skill_buffer_parts": [
+    [
+     244,
+     704,
+     25088
+    ],
+    [
+     245,
+     0,
+     25088
+    ],
+    [
+     246,
+     0,
+     25088
+    ],
+    [
+     247,
+     0,
+     25088
+    ],
+    [
+     248,
+     0,
+     25088
+    ],
+    [
+     249,
+     0,
+     25088
+    ],
+    [
+     250,
+     0,
+     25088
+    ],
+    [
+     251,
+     0,
+     25088
+    ]
+   ],
+   "skip": {
+    "adam_state": true,
+    "changed": true,
+    "diagonal_mean_after": -1.4458874464035034,
+    "finite": true,
+    "frozen": false,
+    "max_after": 1.8907625675201416,
+    "max_before": 1.8877650499343872,
+    "norm_after": 6.829101085662842,
+    "ok": true
+   },
+   "stage_ids": [
+    3
+   ],
+   "stage_rows": [
+    3
+   ],
+   "stats": {
+    "alive": 24798,
+    "decisions": 25088,
+    "episodes": 3,
+    "fallbacks": 207,
+    "hits": 10,
+    "hits_per_1000": 0.40325832728445843,
+    "overrides_alive": 808,
+    "overrides_per_1000": 32.58327284458424,
+    "past_3000": 0.6412627551020408,
+    "past_6000": 0.31887755102040816
+   },
+   "swept": {
+    "block_ms": 5.777519948470376,
+    "both_tests_rows": 25088,
+    "calls": 25091,
+    "calls_ok": true,
+    "change": {
+     "alive": 24798,
+     "decisions_changed": 6828,
+     "inputs_changed": 9302,
+     "moved_later": 0
+    },
+    "first_difference": 99,
+    "independent": true,
+    "independent_mismatches": 0,
+    "inputs_equal_frames": true,
+    "inputs_sha256": "d5ebaf3eab8053fe9751a175135afb425d541a5fa234fe4c6fd983a57e3e4d92",
+    "ok": true,
+    "rows": 25088,
+    "rule": {
+     "m98_requests": 8,
+     "m98_requests_not_on_swept": [],
+     "m98_requests_other_value_with_old_test": 2,
+     "ok": true,
+     "shield_rows_other_value_with_old_test": 67
+    },
+    "shield_mismatches": 0,
+    "shield_rows": 25088,
+    "tti_sha256": "73b35efe9f7dd35c28efd82c8d3c705e2e35f1d172dbfad2410ad3c6290ab8aa"
+   },
+   "weights": {
+    "phase": 252,
+    "source_sha256": "c5560ad97b07305ed66c884f2f9e4692abcfa1f2e72f1cc5251bbdc1671ed3dd",
+    "tensors": 12
+   },
+   "weights_are_the_model": true
+  },
+  "s6e": {
+   "amended_label_check": {
+    "confirmed": 7,
+    "labels": 7,
+    "labels_equal_confirmed": true,
+    "not_alive_labels": [
+     2330,
+     8324,
+     14799,
+     20763
+    ],
+    "not_alive_not_accepted": [],
+    "ok": true,
+    "rows_ok": true
+   },
+   "db": {
+    "accepted": 3,
+    "labels_ok": true,
+    "logprob_checked": 3,
+    "logprob_max_abs_diff": 7.152557373046875e-07,
+    "logprob_ok": true,
+    "ok": true,
+    "refused": [],
+    "requests": 3,
+    "requests_ok": true,
+    "window_allowed": 4,
+    "window_states": 37
+   },
+   "decisions": 25088,
+   "driver_sha256": "628dbdee4d6c3fc28150f7fd75a12f456e89362740abe5635d9c23d718e794a3",
+   "episodes": [
+    [
+     47900,
+     21804
+    ],
+    [
+     47901,
+     3284
+    ]
+   ],
+   "hits": [
+    [
+     2329,
+     3,
+     true
+    ],
+    [
+     8323,
+     1,
+     true
+    ],
+    [
+     14260,
+     0,
+     false
+    ],
+    [
+     14798,
+     2,
+     true
+    ],
+    [
+     18235,
+     0,
+     false
+    ],
+    [
+     20762,
+     3,
+     true
+    ],
+    [
+     21746,
+     0,
+     false
+    ]
+   ],
+   "killers179": {
+    "hits": [
+     {
+      "killer": "laser",
+      "step": 2329
+     },
+     {
+      "killer": "projectile_end",
+      "step": 8323
+     },
+     {
+      "killer": "laser",
+      "step": 14260
+     },
+     {
+      "killer": "laser",
+      "step": 14798
+     },
+     {
+      "killer": "projectile_end",
+      "step": 18235
+     },
+     {
+      "killer": "body",
+      "step": 20762
+     },
+     {
+      "killer": "projectile_end",
+      "step": 21746
+     }
+    ],
+    "ok": true,
+    "steps": 25088
+   },
+   "logprob": [
+    [
+     8324,
+     -0.021075010299682617,
+     -0.02107483148574829,
+     1
+    ],
+    [
+     14799,
+     -2.479595184326172,
+     -2.479595899581909,
+     1
+    ],
+    [
+     20763,
+     -0.5229043960571289,
+     -0.5229043960571289,
+     1
+    ]
+   ],
+   "longest_episode": 21804,
+   "max_frames": 40000,
+   "overrides": 974,
+   "own": {
+    "executed_mismatches": 0,
+    "first_override": 429,
+    "label_mismatches_elsewhere": 0,
+    "label_mismatches_overridden": 0,
+    "lengths_ok": true,
+    "logprob_max_abs_diff": 8.58306884765625e-06,
+    "moves": "own",
+    "ok": true,
+    "overrides": 974,
+    "rows": 25088,
+    "shield_rows_consistent": true,
+    "skill_mismatches": 0
+   },
+   "p_bomb_window": [
+    [
+     2330,
+     0.9999994039535522
+    ],
+    [
+     8324,
+     0.9997016787528992
+    ],
+    [
+     14799,
+     0.9999462366104126
+    ],
+    [
+     20763,
+     0.9999971389770508
+    ]
+   ],
+   "pass": true,
+   "rc": 0,
+   "records_ok": true,
+   "reported_difficulty": [
+    1
+   ],
+   "safe": {
+    "alive": 24885,
+    "buffer": 200000,
+    "buffer_counting": 147086,
+    "buffer_mean_safe_moves": 11.661286594237385,
+    "buffer_mismatches_with_the_shields_decoder": 0,
+    "buffer_parts": [
+     [
+      244,
+      704,
+      25088
+     ],
+     [
+      245,
+      0,
+      25088
+     ],
+     [
+      246,
+      0,
+      25088
+     ],
+     [
+      247,
+      0,
+      25088
+     ],
+     [
+      248,
+      0,
+      25088
+     ],
+     [
+      249,
+      0,
+      25088
+     ],
+     [
+      250,
+      0,
+      25088
+     ],
+     [
+      251,
+      0,
+      25088
+     ]
+    ],
+    "counting": 19427,
+    "drawn_unsafe_share": 0.04370206413754053,
+    "greedy_unsafe_share": 0.02079579966026664,
+    "loss_mean": 0.053010921883523625,
+    "minibatches": 1568,
+    "ok": true,
+    "rows": 25088,
+    "safe_n": [
+     64.0
+    ],
+    "shield_agreement": {
+     "mismatches": 0,
+     "ok": true,
+     "rows": 25088
+    },
+    "updates": 49,
+    "weight": 1.0
+   },
+   "sd": [
+    6,
+    1
+   ],
+   "skill_buffer_parts": [
+    [
+     244,
+     704,
+     25088
+    ],
+    [
+     245,
+     0,
+     25088
+    ],
+    [
+     246,
+     0,
+     25088
+    ],
+    [
+     247,
+     0,
+     25088
+    ],
+    [
+     248,
+     0,
+     25088
+    ],
+    [
+     249,
+     0,
+     25088
+    ],
+    [
+     250,
+     0,
+     25088
+    ],
+    [
+     251,
+     0,
+     25088
+    ]
+   ],
+   "skip": {
+    "adam_state": true,
+    "changed": true,
+    "diagonal_mean_after": -1.4488325119018555,
+    "finite": true,
+    "frozen": false,
+    "max_after": 1.8963137865066528,
+    "max_before": 1.8877650499343872,
+    "norm_after": 6.841563701629639,
+    "ok": true
+   },
+   "stage_ids": [
+    6
+   ],
+   "stage_rows": [
+    6
+   ],
+   "stats": {
+    "alive": 24885,
+    "decisions": 25088,
+    "episodes": 2,
+    "fallbacks": 99,
+    "hits": 7,
+    "hits_per_1000": 0.2812939521800281,
+    "overrides_alive": 889,
+    "overrides_per_1000": 35.72433192686357,
+    "past_3000": 0.7608418367346939,
+    "past_6000": 0.6299426020408163
+   },
+   "swept": {
+    "block_ms": 3.904915899173336,
+    "both_tests_rows": 25088,
+    "calls": 25090,
+    "calls_ok": true,
+    "change": {
+     "alive": 24885,
+     "decisions_changed": 4927,
+     "inputs_changed": 6097,
+     "moved_later": 0
+    },
+    "first_difference": 276,
+    "independent": true,
+    "independent_mismatches": 0,
+    "inputs_equal_frames": true,
+    "inputs_sha256": "3626f602453bd794d440d59bbf5844dc90ea281378f156606202fcd7438f083b",
+    "ok": true,
+    "rows": 25088,
+    "rule": {
+     "m98_requests": 3,
+     "m98_requests_not_on_swept": [],
+     "m98_requests_other_value_with_old_test": 1,
+     "ok": true,
+     "shield_rows_other_value_with_old_test": 70
+    },
+    "shield_mismatches": 0,
+    "shield_rows": 25088,
+    "tti_sha256": "eae95f519abfa3d3634e72c55bf42e62f56c9d0e956786ccb553a6f9fbdd90ff"
+   },
+   "weights": {
+    "phase": 252,
+    "source_sha256": "b63ed8c545c4c29ac23573ac28ff1f655432cab78abae90fcc4df4e69abfa851",
+    "tensors": 12
+   },
+   "weights_are_the_model": true
+  }
+ },
+ "start": {
+  "s3h": {
+   "adam_tensors": 12,
+   "sha256": "badab42d1d48579aab3daf7f375078bb38a96cc41494eae84e1ef9612b8fb82b",
+   "skip_adam_step": 112896.0,
+   "skip_in_model": true,
+   "skip_norm": 6.799332618713379
+  },
+  "s6e": {
+   "adam_tensors": 12,
+   "sha256": "badab42d1d48579aab3daf7f375078bb38a96cc41494eae84e1ef9612b8fb82b",
+   "skip_adam_step": 112896.0,
+   "skip_in_model": true,
+   "skip_norm": 6.799332618713379
+  }
+ },
+ "start_ok": true,
+ "task": "M183",
+ "window": {
+  "indices": [
+   244,
+   245,
+   246,
+   247,
+   248,
+   249,
+   250,
+   251
+  ],
+  "ok": true,
+  "summaries": {
+   "244": {
+    "bomb_steps": 7,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 2,
+    "features_sha256": "08cb607396cab58442d4c8d6bcfe185b450103021fac6511eb1ade94abc7f171",
+    "labels_npz_sha256": "ac97d34078b536e3b662609e418b936c24c11942f559a56a3a03c981d859294b",
+    "labels_sha256": "aa2240a9f902b61bbcf1c99cdfd171dc24a6db8dc69f57c1d11bcd2520dd70e0",
+    "masks_sha256": "c6417e3dbf676cc017e7c7342b0eba3ccd366a25306bf3f3da41627fc487adf5",
+    "max_frames": 40000,
+    "parent": 48600,
+    "phase": 244,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 7,
+    "skill_npz_sha256": "838e649bcf9712f6c1b68602279590a9e898177ab8d105698e67fb33644fba65",
+    "source": "fanout/results/m179-train-20261221/train-safe-48600/m179_safe_of_48600",
+    "stage": 6,
+    "states": 25088,
+    "steps_log_sha256": "c0b7857fe06b6b51dd98e4fbf9f402d771d254f98d7f9cb3134f67d3a5ea3df6",
+    "wall_s": 113.0
+   },
+   "245": {
+    "bomb_steps": 5,
+    "difficulty": 3,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "bd710d4868d76dcaa6517c21a8d06b979e9aa339bd721adccddfd9b7d4820616",
+    "labels_npz_sha256": "74bca3f4eba89928cf99ef3407c8c6a32cbeb021f035b1155656f4e2e1ab19d5",
+    "labels_sha256": "627a0e54332efa3cad7f0005ddb07c9215689b1d536ac3759af74dc1ee8ee697",
+    "masks_sha256": "70c0d5bd55e8d5453f093f9b33e471b1ab5c60c40432275e0f6aa78af49c23f3",
+    "max_frames": 10000,
+    "parent": 48600,
+    "phase": 245,
+    "reported_difficulty": [
+     3
+    ],
+    "skill_label1": 5,
+    "skill_npz_sha256": "1fdf4edd50f4933ca931f0e07a6f58e754d7c1ef928476d76c5fcab4e2865bbc",
+    "source": "fanout/results/m179-train-20261221/train-safe-48600/m179_safe_of_48600",
+    "stage": 2,
+    "states": 25088,
+    "steps_log_sha256": "bd86b17b8f3147eb2711849887fa1f789ce7f0109eca2f4fd4b59b54c123a192",
+    "wall_s": 77.7
+   },
+   "246": {
+    "bomb_steps": 17,
+    "difficulty": 3,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "add32229316f958ac670db05e402e9f278e38110d619b07c8ed72722e8fb80dd",
+    "labels_npz_sha256": "ac5f8cb3f4c50fcb3ffeecb03c6d0f670c8d827f2731875b28f33d70ee852bce",
+    "labels_sha256": "a845b308924a5f5e61c479beb2042410f4a3ded50886a4e29eb515b876e5367d",
+    "masks_sha256": "9579da873fb9252be99aa8174a192ae35db9b0ca9c20d092394dcc2f28e26b9b",
+    "max_frames": 10000,
+    "parent": 48600,
+    "phase": 246,
+    "reported_difficulty": [
+     3
+    ],
+    "skill_label1": 17,
+    "skill_npz_sha256": "0a5ebcb702d67266ff53a0ad24ef2cc7ef9040f0594c7ee336111de704b7869f",
+    "source": "fanout/results/m179-train-20261221/train-safe-48600/m179_safe_of_48600",
+    "stage": 3,
+    "states": 25088,
+    "steps_log_sha256": "5de0e20c5b36c084ccdd9a71def96aff04961bde85aad41ce79556df8de6d9df",
+    "wall_s": 151.1
+   },
+   "247": {
+    "bomb_steps": 11,
+    "difficulty": 2,
+    "digest_mismatches": 0,
+    "episodes": 2,
+    "features_sha256": "20ec32b50f95caec8f33e325e490dffb4315a13e716b55208237cfb81906e1c7",
+    "labels_npz_sha256": "ab640247d291d7a19a946eb979c38194bcdbd7818a5486c4c5f4453caf6a962d",
+    "labels_sha256": "5406ff17cd1e80cbea2b6b4dde5a75d3fe156a7e0829b44f45b5c49755936462",
+    "masks_sha256": "35ed158929c2454495c0172ee14316bbb793442406791c994cba6b174cb326b7",
+    "max_frames": 30000,
+    "parent": 48600,
+    "phase": 247,
+    "reported_difficulty": [
+     2
+    ],
+    "skill_label1": 11,
+    "skill_npz_sha256": "ad3a78ccb676cc83965615710d096efe82800cc40258b0adc1763baf9bb91f46",
+    "source": "fanout/results/m179-train-20261221/train-safe-48600/m179_safe_of_48600",
+    "stage": 5,
+    "states": 25088,
+    "steps_log_sha256": "b10c40256baeccdd7543fa18509491f32a62886026c81dbf014e3ee857370416",
+    "wall_s": 80.1
+   },
+   "248": {
+    "bomb_steps": 14,
+    "difficulty": 4,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "f8fa61ef7b7df7184bf29cc73aa59726a3d0e1d1a593376a6688e5f49bef7eb3",
+    "labels_npz_sha256": "166ab490b4909198430bca215ade89dad5e73ec9b359bc19ba28147fb41380e2",
+    "labels_sha256": "27a387c969c90e4f8d8a84f33d4a75c0568acba359636f724f64427844a72f2a",
+    "masks_sha256": "a392968697f4cf312983af67f7aa87e634a63f524753c94fd2920c0d58dec9a3",
+    "max_frames": 20000,
+    "parent": 48600,
+    "phase": 248,
+    "reported_difficulty": [
+     4
+    ],
+    "skill_label1": 14,
+    "skill_npz_sha256": "3cf5e9e46aecb40eb3c7808523bcf37ad3aaf01ccf99bab920eac34bf62fd6fa",
+    "source": "fanout/results/m179-train-20261221/train-safe-48600/m179_safe_of_48600",
+    "stage": 4,
+    "states": 25088,
+    "steps_log_sha256": "c547cf707da273c4918390bb0069b36f3336653e6535cb81b38491e74caaac1e",
+    "wall_s": 108.9
+   },
+   "249": {
+    "bomb_steps": 11,
+    "difficulty": 4,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "a49cd3641f066bd309cc92d055b6e3e6c0e9bc54d8a5516849606252fc8fe6d8",
+    "labels_npz_sha256": "949486a58918a387ceffd8f11020e0468dcfe7896d236d644378ec56a1c2d003",
+    "labels_sha256": "fea20bbb3910b93cc6738aec99eb014a3ed4c53ad0147e3d3c764a99e63b4dd4",
+    "masks_sha256": "e97554a9e26c576af8f2ecfc94172c557e15e602ea44eedc99bac7266ad1d7de",
+    "max_frames": 10000,
+    "parent": 48600,
+    "phase": 249,
+    "reported_difficulty": [
+     4
+    ],
+    "skill_label1": 11,
+    "skill_npz_sha256": "0e35617b57c2e25c4219bcb077be2571901c3da0ed42ae9c5a2631fc61596e81",
+    "source": "fanout/results/m179-train-20261221/train-safe-48600/m179_safe_of_48600",
+    "stage": 2,
+    "states": 25088,
+    "steps_log_sha256": "65ebf7d6fc67ebdfe2da7462227bb18749e65f730a0178b2a7e1e11c323e90f6",
+    "wall_s": 83.7
+   },
+   "250": {
+    "bomb_steps": 22,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 2,
+    "features_sha256": "f9ced6bfa04604b3732f99389b88fab3f20605de842397c1b619e1ab420c4861",
+    "labels_npz_sha256": "5c065b4f8859de4ae45ca518821ce743877b0bd473b065287cee3db0dd4a2006",
+    "labels_sha256": "ae2c6dedba10364615d580a4eff1f2eaedd3bf90d37af4d414b210149f5e7965",
+    "masks_sha256": "1fc992f85c39bfd1ee767d101c0c2ca48f9bbf1f1f8e9677e001dbcdf84486e4",
+    "max_frames": 40000,
+    "parent": 48600,
+    "phase": 250,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 7,
+    "skill_npz_sha256": "90bb06abbc6f2e1175eeeae7b997908d264aab1a263e1b6e5639e1947307146e",
+    "source": "fanout/results/m179-train-20261221/train-safe-48600/m179_safe_of_48600",
+    "stage": 6,
+    "states": 25088,
+    "steps_log_sha256": "e1efdba0ea60754c6a977a644124b1d37f5787c55e1e7bde13e3d16a75f317e1",
+    "wall_s": 132.1
+   },
+   "251": {
+    "bomb_steps": 10,
+    "difficulty": 3,
+    "digest_mismatches": 0,
+    "episodes": 2,
+    "features_sha256": "f8157c5cf45c223690779d305e24ea132fe3da26c6791ceb538b26d9cdb342e5",
+    "labels_npz_sha256": "10f179e91bd7e715e80827a48c2b89e411b82e250a91832ec73f3178c3ad8d24",
+    "labels_sha256": "cb11505494f8c1018ead5bb3bdb0c879024913023282803546ee64504dfd17b9",
+    "masks_sha256": "5412ed97746b18c516a0d2d4f3c6de2db2a369d9447a4e7b7a9bb90d757f8c8b",
+    "max_frames": 20000,
+    "parent": 48600,
+    "phase": 251,
+    "reported_difficulty": [
+     3
+    ],
+    "skill_label1": 10,
+    "skill_npz_sha256": "5dfaf04473dadb48e309cc1b93ed3731f29ec8db9e2705afdaef6725b4d16258",
+    "source": "fanout/results/m179-train-20261221/train-safe-48600/m179_safe_of_48600",
+    "stage": 4,
+    "states": 25088,
+    "steps_log_sha256": "3d2fc281811e0e60c44ff232e58be264248fa84110785aad0cd13f10a403fc97",
+    "wall_s": 109.9
+   }
+  }
+ },
+ "window_caps": true,
+ "window_ok": true
+}

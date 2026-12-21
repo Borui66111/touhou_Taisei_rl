@@ -1,0 +1,19 @@
+{
+ "base": "late251",
+ "rule": "X = SAFE-M-251 iff M180's CP1 is SUPPORTED and SAFE-M-251 v LATE-251 on the panel has D >= 0; else LATE-251 (needs audit 38 to have counted M181)",
+ "inputs": {
+  "m180_cp1": "SUPPORTED (T-20261128-622)",
+  "safem251_v_late251_D": -7,
+  "audit_38_counted_m181": true
+ },
+ "model_sha256": {
+  "48500": "90c42d53da18b2c448f15aac9b8fd1ccdc5885c8eb96afd59c40760f747f30cd",
+  "48600": "badab42d1d48579aab3daf7f375078bb38a96cc41494eae84e1ef9612b8fb82b",
+  "48700": "00c0880d50e118e4ceb597a8174687129544a79fbc886ee85cdf2015bcf7cdfc"
+ },
+ "models": {
+  "48500": "fanout/results/m179-train-20261221/train-safe-48500/m179_safe_of_48500/cp1_model_phase251.pt",
+  "48600": "fanout/results/m179-train-20261221/train-safe-48600/m179_safe_of_48600/cp1_model_phase251.pt",
+  "48700": "fanout/results/m179-train-20261221/train-safe-48700/m179_safe_of_48700/cp1_model_phase251.pt"
+ }
+}

@@ -3,9 +3,20 @@
 Brief `claude/taisei-rsi-worker-brief-20261222.md`, lane A 2 (supervisor Cycle 144). **H183:** 36 more phases with the long training caps, from the best policy alone (base X),
 make a policy that clears more than X.
 
-## Status
+## Base
 
-Code only. The base is not fixed, nothing is preregistered, nothing has been played.
+**X = LATE-251** (`m183_base.json`), by the brief's rule: M180's CP1 is SUPPORTED (T-20261128-622), but SAFE-M-251 v LATE-251 on the panel has D −7 < 0; audit 38 counted M181.
+
+## Step 0: PASS (476,672 decisions; local, Intel Xeon @ 2.10 GHz, lineage 48600, math env as always)
+
+| Part | Result |
+|---|---|
+| identity (`--round x`: the same child at LATE-251's own indices) | window 208..215 digest-equal; LATE-251's committed step-0 phase (index 216, S6 Easy, 40,000 cap) = **this child's on all 15 comparisons** (steps, labels, skill rows, every record incl. killers179, every update statistic); 225,792 decisions |
+| round (M183's own wiring) | window 244..251 of LATE-251's chain digest-equal, every window phase at its own cap; start = LATE-251's index-251 model (badab42d…) + Adam; index 252, S3 Hard and S6 Easy: every record holds, the S6 one runs 21,804 decisions in one episode (past frame 10,000), the saved weights are the phase-end model; 250,880 decisions |
+
+## Preregistration
+
+In the ledger (`M183 preregistration`). Training 252..287 in one job per lineage (`m183-train-20261222`, stop 1,104,000 each), CP0 integrity, CP1 as in the brief.
 
 ## Files
 
