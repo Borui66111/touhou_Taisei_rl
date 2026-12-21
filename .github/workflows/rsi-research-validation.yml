@@ -985,7 +985,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m34_tskill3.py' -v
           python -m unittest discover -s research/rsi -p 'test_e22a_v3m3_dagger.py' -v
           python -m unittest discover -s research/rsi -p 'test_e22b_v3m3_aux.py' -v
-          python -m unittest discover -s research/rsi -p 'test_e23_tskill3_aux.py' -v
+          ATEN_CPU_CAPABILITY=default MKL_CBWR=COMPAT ONEDNN_MAX_CPU_ISA=SSE41 python -m unittest discover -s research/rsi -p 'test_e23_tskill3_aux.py' -v
           python -m unittest discover -s research/rsi -p 'test_e22c_tskill3_dagger.py' -v
           python -m unittest discover -s research/rsi -p 'test_m49_teacher_v31.py' -v
           python -m unittest discover -s research/rsi -p 'test_m50_tskill3_v11.py' -v
@@ -993,7 +993,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_e21_budget_scaling.py' -v
           python -m unittest discover -s research/rsi -p 'test_m54_stage3_curriculum.py' -v
           python -m unittest discover -s research/rsi -p 'test_e25_t3_budget_scaling.py' -v
-          python -m unittest discover -s research/rsi -p 'test_m58_oracle_relabel.py' -v
+          ATEN_CPU_CAPABILITY=default MKL_CBWR=COMPAT ONEDNN_MAX_CPU_ISA=SSE41 python -m unittest discover -s research/rsi -p 'test_m58_oracle_relabel.py' -v
           python -m unittest discover -s research/rsi -p 'test_m60_stage3_relabel.py' -v
           python -m unittest discover -s research/rsi -p 'test_m61_stage3_ppo.py' -v
           python -m unittest discover -s research/rsi -p 'test_m63_e28r_replicate.py' -v
