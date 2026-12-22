@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m189-final",
+  "--shard",
+  "13",
+  "--hard-stop",
+  "300120"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": false,
+  "model_name": "AMD EPYC 7763 64-Core Processor"
+ },
+ "job_id": "m189-final-20261222",
+ "name": "final-s13",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "51051137712",
+  "GITHUB_SHA": "e826ca1f65699aed16009fb5ce6de235e36c0a63",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "d26f22a3892a08aa231e0ba930e1bdbfc3e31dd456a9e30321a02576de62d0c2",
+ "wall_s": 9066.4
+}
