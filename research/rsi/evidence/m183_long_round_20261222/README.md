@@ -41,6 +41,27 @@ identity: M181's committed LATE-251 game S3L 48600 / 182777 (Intel-made) equal o
 the 18 time-to-impact inputs recomputed independently on 15,792 of 15,792 calls with 0 mismatches, replay digest-equal; seed scan of 173888-173983 + 190600-190619 free.
 Shards: `shard-stops --used 3,910,094` (step 0 + training + audit + CP1 step 0) -> 18 stops of 882,765 (total if all stop 19,999,984, replay reserve 200,120). Job `m183-cp1-20261222`, specs a-f, 3 shards each.
 
+## CP1: PRIMARY FALSIFIED, SECONDARY INDETERMINATE (result T-20261128-634)
+
+Games: 18 shards `m183-cp1-20261222` (all rc 0 or a cut; `cp2-s2` relaunched once after an infra failure before any game, outputs of the failed run kept unchanged in
+`fanout/results/m183-cp1-20261222-failed1/cp2-s2`, outside the collector's folder) + one rest job `m183-rest-20261222` (run 51107119773, AMD EPYC 9V74, the 5 games refused by the
+shard stops: S5H 48500 / 173967 x 3 arms, S5N 48700 / 173947 base + LAST; 74,333 decisions, no cut). 864 games (240 pairs + 48 S6E report games per arm), 14,040,863 decisions.
+`m183_cp1_eval.py collect` (local Intel Xeon @ 2.30 GHz, pinned math env, torch 2.9.1, library ca5eb781…) -> `cp1/result.json`; `recompute` equal; `recount/cp1_raw_recount.py` -> `cp1/raw_recount.txt`, equal.
+
+| | LAST-287 | AVG-287 | X = LATE-251 |
+|---|---|---|---|
+| clears of 240 | 105 | 126 | 119 |
+| S3L / S4L / S5N / S5H (of 60) | 36 / 40 / 21 / 8 | 36 / 43 / 39 / 8 | 38 / 34 / 32 / 15 |
+| by lineage 48500 / 48600 / 48700 (of 80) | 29 / 28 / 48 | 46 / 30 / 50 | 43 / 38 / 38 |
+| S6E report row (of 48) | 0 | 0 | 0 |
+| hits per 1,000 alive | 0.299 | 0.261 | 0.288 |
+| lives lost per 1,000 alive | 0.177 | 0.166 | 0.170 |
+
+- **PRIMARY LAST-287 v X: FALSIFIED** (D -14, bar +18; R 0.9367 < 1.00). Lineages -14 / -10 / +10; clean lineages (48600 + 48700) D 0. 0 non-genuine clears; 4 of 4 lowest-seed LAST clears replay digest-equal.
+- **SECONDARY AVG-287 v X: INDETERMINATE** (D +7, bar +22; R 1.0033, bar 1.04; lineage 48600 -8 breaks the guard; clean lineages D +4). 0 non-genuine; 4 of 4 AVG replays equal.
+- Report: AVG v LAST D +21, R 1.0744. S6E hits before / from frame 10,000: X 114 / 148, LAST 72 / 190, AVG 98 / 167.
+- By the preregistration, further rounds of this recipe (long caps included) are retired.
+
 ## Files
 
 | File | What it does |
