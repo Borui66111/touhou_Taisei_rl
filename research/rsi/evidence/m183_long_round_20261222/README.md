@@ -18,6 +18,22 @@ make a policy that clears more than X.
 
 In the ledger (`M183 preregistration`). Training 252..287 in one job per lineage (`m183-train-20261222`, stop 1,104,000 each), CP0 integrity, CP1 as in the brief.
 
+## CP0: PASS (integrity; held-key rule preregistered in T-624)
+
+Training job `m183-train-20261222` (run 50922734977), one job per lineage, rc 0, no wall stop (48500 3.2 h on AMD EPYC 7763; 48600 / 48700 1.8 h on AMD EPYC 9V45), 1,103,872 decisions each (stop 1,104,000), 3,311,616 in all.
+`m183_report.py audit` (local Intel Xeon @ 2.10 GHz, pinned math env; library acbd4216…, torch 2.9.1): phases 255 / 259 / 260 replayed, 0 digest mismatches, inputs / frames / time-to-impact equal, 3 of 3 (75,264 decisions).
+`m183_report.py cp0` -> `train/train.json` `pass_all: true`: 108 of 108 phases hold every condition (complete, manifests, windows at their own caps, first parent = LATE-251's pinned index-251 sha, links, stops, phases, seeds once, saved weights, model sha).
+
+| Lineage | model sha (LAST-287) | AVG-287 sha | strict labels | held-key labels |
+|---|---|---|---|---|
+| 48500 | 55ad6237… | a34f7ae5… | not clean: phase 286 | 7 (phase 286 only; rule: <= 10, <= 2 phases) |
+| 48600 | dcf5c87c… | e73764c0… | clean | 0 |
+| 48700 | 9dfe7ad8… | 98fc730f… | clean | 0 |
+
+All seven 48500 labels lie in one unbroken run of requests (decisions 24232..24249 of phase 286) that began masked, the request alive and mask-valid, the Bomb stock unchanged, no Bomb in the run: the held-key case, which passes by the rule written into the preregistration. The clean-lineage condition of CP1 rests on 48600 + 48700 (as preregistered).
+Report only, rollouts (moves sampled, so this decides nothing): hits per 1,000 alive by 12 phases 0.393 / 0.384 / 0.411; late (from frame 10,000) laser hits per 1,000 0.205 / 0.155 / 0.206; before / from frame 10,000 S4 0.395 / 0.768, S5 0.334 / 0.567, S6 0.163 / 0.342.
+Files: `train/train.json`, `train/audit/<p>.json`, `train/avg/avg287_of_<p>.pt`, `train/DATASET_CARD.json`.
+
 ## Files
 
 | File | What it does |
