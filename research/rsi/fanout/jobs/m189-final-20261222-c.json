@@ -1,0 +1,39 @@
+{
+ "job_id": "m189-final-20261222",
+ "entry": "research/rsi/m189_hyb_stack.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M189 final (lane B; prereg T-20261128-631): HYB-M inside the final stack on M186's final seeds; shards 6-8 of 24, stop 300,120 each (total if all stop 7,343,614 <= 8M).",
+ "matrix": [
+  {
+   "name": "final-s6",
+   "args": [
+    "m189-final",
+    "--shard",
+    "6",
+    "--hard-stop",
+    "300120"
+   ]
+  },
+  {
+   "name": "final-s7",
+   "args": [
+    "m189-final",
+    "--shard",
+    "7",
+    "--hard-stop",
+    "300120"
+   ]
+  },
+  {
+   "name": "final-s8",
+   "args": [
+    "m189-final",
+    "--shard",
+    "8",
+    "--hard-stop",
+    "300120"
+   ]
+  }
+ ]
+}
