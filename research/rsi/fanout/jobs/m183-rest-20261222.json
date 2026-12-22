@@ -1,0 +1,19 @@
+{
+ "job_id": "m183-rest-20261222",
+ "entry": "research/rsi/m183_cp1_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M183 CP1 (lane A; prereg T-20261128-624): preregistered rest phase, 5 games refused by the cp2 shard stops (S5H 48500 / 173967 x 3, S5N 48700 / 173947 x 2; 30,000 caps), one job; stop = min(20,000,000 - used 17,876,624 - replay reserve 200,120 = 1,923,256, own worst case 5 x 30,015 = 150,075); total if all stop 18,226,819 <= hard 20M.",
+ "matrix": [
+  {
+   "name": "rest-s0",
+   "args": [
+    "m183-rest",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "150075"
+   ]
+  }
+ ]
+}
