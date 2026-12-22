@@ -1,0 +1,39 @@
+{
+ "job_id": "m191-fit-20261223",
+ "entry": "research/rsi/m191_move2_refit.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M191 fit (lane B; prereg T-20261128-635, G0 PASS T-20261128-639): open-loop replay of each lineage's 30 data games, then MOVE-2 = M182's MOVE fit from MOVE (fresh Adam); stop = the replayed games' decisions.",
+ "matrix": [
+  {
+   "name": "fit-48500",
+   "args": [
+    "m191-fit",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "580834"
+   ]
+  },
+  {
+   "name": "fit-48600",
+   "args": [
+    "m191-fit",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "544662"
+   ]
+  },
+  {
+   "name": "fit-48700",
+   "args": [
+    "m191-fit",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "579019"
+   ]
+  }
+ ]
+}
