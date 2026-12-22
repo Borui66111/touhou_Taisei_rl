@@ -1,0 +1,39 @@
+{
+ "job_id": "m188-cp1-20261222",
+ "entry": "research/rsi/m188_cp1_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M188 CP1 (lane B; prereg T-20261128-630, G0 T-20261128-632, M187 result T-20261128-636): MOVE-K alone on M187's panel, shards 3-5 of 8, stop 720,360 each (total if all stop 7,612,060 <= 8M).",
+ "matrix": [
+  {
+   "name": "cp2-s3",
+   "args": [
+    "m188-cp1",
+    "--shard",
+    "3",
+    "--hard-stop",
+    "720360"
+   ]
+  },
+  {
+   "name": "cp2-s4",
+   "args": [
+    "m188-cp1",
+    "--shard",
+    "4",
+    "--hard-stop",
+    "720360"
+   ]
+  },
+  {
+   "name": "cp2-s5",
+   "args": [
+    "m188-cp1",
+    "--shard",
+    "5",
+    "--hard-stop",
+    "720360"
+   ]
+  }
+ ]
+}
