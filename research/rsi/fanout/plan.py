@@ -210,6 +210,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m185_move_bomb_swap.py'}   # m185: M185 2 x 2 
 ALLOWED_MODES |= {'m185-swap', 'm185-rest'}
 ALLOWED_ENTRIES |= {'research/rsi/m186_move_stack.py'}   # m186: M186 MOVE inside the final stack v SAFE-215: gate on M173's seeds, fresh final (lane B)
 ALLOWED_MODES |= {'m186-gate', 'm186-final', 'm186-rest'}
+ALLOWED_ENTRIES |= {'research/rsi/m187_fresh_hybrid.py'}   # m187: M187 HYB-M v MOVE v LATE-251, policy alone, fresh seeds 190620-190683 (lane A)
+ALLOWED_MODES |= {'m187-cp1', 'm187-rest'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 

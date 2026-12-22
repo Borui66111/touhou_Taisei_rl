@@ -1,0 +1,14 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "library_sha256": "0666833592082977ad82fd68f1716750175bdfdc5eac38085aece9a71d63542a",
+ "m187_driver": "research/rsi/m187_fresh_hybrid.py",
+ "m187_driver_sha256": "2b2d8a3fb2ce5f89e4887f47950dc29b3590a895830ac0a268b2055dfb19eb70",
+ "math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "LANG": "C.UTF-8",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "note": "M185's cmd_step0 writes the sha of its own module file (m185_move_bomb_swap.py dd385c2b...) as `driver_sha256` in checks.json; this file records the M187 driver that ran it.",
+ "torch": "2.9.1 (+cu128 wheel from PyPI, CPU only)"
+}
