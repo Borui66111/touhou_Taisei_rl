@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m185-swap",
+  "--shard",
+  "14",
+  "--hard-stop",
+  "519895"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6973P-C"
+ },
+ "job_id": "m185-swap-20261222",
+ "name": "cp2-s14",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "50913299075",
+  "GITHUB_SHA": "6f005dd0de6bc03aaf3320d569fe35bcc568f455",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "86bfe9b0cad4c9fee0f7e7459489f69a87749e3a7cf6cccd9caf9165bfa78905",
+ "wall_s": 5067.6
+}
