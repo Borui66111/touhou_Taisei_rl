@@ -34,4 +34,4 @@ Soft 6.5M, hard 8M. 24 shards of 8 games (3 S6H, 3 S6L, 1 S5L, 1 S5H), job `m189
 (total if all stop ≤ 7.43M); cut games → `m189-rest` within the hard stop, else INCOMPLETE. Raw recount: `recount/raw_recount.py` (stdlib only), committed before any game.
 
 ## Status
-Step 0 running.
+Step 0 PASS (60,704 decisions): identity 28 / 28 equal; pipeline 22,260 decisions, logits = MOVE alone / LATE-251 alone bit for bit on 200 decisions, replay digest-equal; seeds free. Preregistered; 24 shards launched. No counted game read.

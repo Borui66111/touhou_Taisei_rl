@@ -255,7 +255,9 @@ def cmd_alone_logits(argv):
     import torch
     from native_rl import torch_ppo
     import m169_safe_refit as rf
+    import m61_stage3_ppo as m61
     torch.set_num_threads(1)
+    m61._install()                                                  # the recipe's input layer (as M182's load_base), then the stack's two loaders
     rf.install_skip_loader()
     m175.install_model()
     z = np.load(a.inputs)
@@ -270,6 +272,10 @@ def cmd_alone_logits(argv):
         with torch.no_grad():
             y = np.stack([model(torch.as_tensor(z['x'][i:i + 1]))[0 if key == 'move' else 1][0].numpy() for i in range(n)])
         ref = z[col][:n]
+        if key == 'move':                                           # report: MOVE's own skill logits on the same inputs (the hybrid must not be using them)
+            with torch.no_grad():
+                own = np.stack([model(torch.as_tensor(z['x'][i:i + 1]))[1][0].numpy() for i in range(n)])
+            out['move_own_skill_rows_equal_to_recorded'] = int(sum(np.array_equal(own[i], z['sk'][i]) for i in range(n)))
         out[key] = {'network': net, 'model_sha256': fec.sha256(f), 'equal': bool(np.array_equal(y, ref)), 'max_abs_difference': float(np.abs(y - ref).max()) if n else None,
                     'first_difference': next((i for i in range(n) if not np.array_equal(y[i], ref[i])), None)}
     out['equal'] = bool(n == ALONE_N and out['move']['equal'] and out['skill']['equal'])
