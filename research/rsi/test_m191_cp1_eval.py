@@ -1,4 +1,5 @@
-"""Pure tests for M191 CP1 (m191_cp1_eval.py); no simulator, no game, no torch. Runs in its own process (it rebinds the pinned M174 driver)."""
+"""Pure tests for M191 CP1 (m191_cp1_eval.py); no simulator, no game, no torch. Must run in its own process, not together with test_m191_move2_refit.py:
+both rebind the pinned M174 driver at import (CI runs them per file)."""
 import json
 import pathlib
 import re
