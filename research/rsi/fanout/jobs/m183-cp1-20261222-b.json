@@ -1,0 +1,39 @@
+{
+ "job_id": "m183-cp1-20261222",
+ "entry": "research/rsi/m183_cp1_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M183 CP1 (lane A; prereg T-20261128-624, CP0 T-20261128-627): X = LATE-251, LAST-287, AVG-287, policy alone, rows S3L/S4L/S5N/S5H 173888-173967 + S6E report row 173968-173983; shards 3-5 of 18 (total if all stop 19999984).",
+ "matrix": [
+  {
+   "name": "cp2-s3",
+   "args": [
+    "m183-cp1",
+    "--shard",
+    "3",
+    "--hard-stop",
+    "882765"
+   ]
+  },
+  {
+   "name": "cp2-s4",
+   "args": [
+    "m183-cp1",
+    "--shard",
+    "4",
+    "--hard-stop",
+    "882765"
+   ]
+  },
+  {
+   "name": "cp2-s5",
+   "args": [
+    "m183-cp1",
+    "--shard",
+    "5",
+    "--hard-stop",
+    "882765"
+   ]
+  }
+ ]
+}
