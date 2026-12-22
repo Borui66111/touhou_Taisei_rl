@@ -1,0 +1,39 @@
+{
+ "job_id": "m188-fit-20261222",
+ "entry": "research/rsi/m188_skill_kl.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M188 fits (lane B; prereg T-20261128-630): open-loop replay of M182's 30 committed games (stop = their decisions), three one-update identity fits, then MOVE-K (M182's MOVE fit + lambda 1.0 x KL to LATE-251's skill head), 18,816 updates, and the held-out moves.",
+ "matrix": [
+  {
+   "name": "fit-48500",
+   "args": [
+    "m188-fit",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "569147"
+   ]
+  },
+  {
+   "name": "fit-48600",
+   "args": [
+    "m188-fit",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "563376"
+   ]
+  },
+  {
+   "name": "fit-48700",
+   "args": [
+    "m188-fit",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "557517"
+   ]
+  }
+ ]
+}
