@@ -691,6 +691,10 @@ on:
       - "research/rsi/m187_fresh_hybrid.py"
       - "research/rsi/test_m187_fresh_hybrid.py"
       - "research/rsi/evidence/m187_fresh_hybrid_20261222/**"
+      - "research/rsi/m190_move_whole_game.py"
+      - "research/rsi/m190_m186_probe.py"
+      - "research/rsi/test_m190_move_whole_game.py"
+      - "research/rsi/evidence/m190_move_whole_game_20261223/**"
       - "research/rsi/m175_shield_inputs_train.py"
       - "research/rsi/test_m175_shield_inputs_train.py"
       - "research/rsi/m175_continue.py"
@@ -985,6 +989,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m188_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m189_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m187_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m190_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid9_whole_game_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_sealed5_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid8_whole_game_video.py' -v
@@ -1169,6 +1174,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m186_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m188_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m187_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m190_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid9_whole_game_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_sealed5_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid8_whole_game_video.py' -v
