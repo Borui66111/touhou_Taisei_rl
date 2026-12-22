@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m186-gate",
+  "--shard",
+  "7",
+  "--hard-stop",
+  "480180"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "AMD EPYC 9V74 80-Core Processor"
+ },
+ "job_id": "m186-gate-20261222",
+ "name": "gate-s7",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "50922543116",
+  "GITHUB_SHA": "574e5f739280c9f3b1028cfc5a69923ed7737a23",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "5302a0227b886f1cb7fd7e3382995ae985507a086eab64e04d07fad45d54edd4",
+ "wall_s": 10776.3
+}
