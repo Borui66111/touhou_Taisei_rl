@@ -79,6 +79,31 @@ class Queue(unittest.TestCase):
         self.assertFalse(s.rest_stop(1_000, [])['ok'])
 
 
+class Folders(unittest.TestCase):
+    def test_runner_and_evidence_folders(self):
+        """A runner writes <out>/<phase>/move/games; fec.collect_outputs copies <shard>/<phase>/* into OUT_DIR/cp1 (main) or OUT_DIR/rest (rest)."""
+        self.assertEqual(s.CP, {'main': 'main/move', 'rest': 'rest/move'})
+        self.assertEqual(s.EV, {'main': 'cp1/move', 'rest': 'rest/move'})
+        with tempfile.TemporaryDirectory() as d:
+            res = pathlib.Path(d) / 'results'
+            g = res / s.JOBS['main'] / 'main-s0' / 'main' / 'move' / 'games'
+            g.mkdir(parents=True)
+            (g / '48500_173192.json').write_text('{}')
+            (res / s.JOBS['main'] / 'main-s0' / 'main' / 'budget_main_0.json').write_text('{"charged": {"k": 7}}')
+            self.assertEqual(s.delivered('main', res), set())                       # no manifest yet
+            (res / s.JOBS['main'] / 'main-s0' / 'SHA256SUMS').write_text('')
+            self.assertEqual(s.delivered('main', res), {(48500, 173192)})
+            self.assertEqual(s.charged('main', res), 7)
+            ev = pathlib.Path(d) / 'ev'
+            (ev / 'cp1' / 'move' / 'games').mkdir(parents=True)
+            (ev / 'cp1' / 'move' / 'games' / '48500_173192.json').write_text('{}')
+            self.assertEqual(s.where(ev, 48500, 173192), 'main')
+            self.assertIsNone(s.where(ev, 48600, 173192))
+            (ev / 'rest' / 'move' / 'games').mkdir(parents=True)
+            (ev / 'rest' / 'move' / 'games' / '48500_173192.json').write_text('{}')
+            self.assertEqual(s.where(ev, 48500, 173192), 'twice')
+
+
 class Records(unittest.TestCase):
     def x(self, **k):
         x = {'ep': {'decisions': 10, 'model_sha256': 'h'}, 'swept': {'calls': 11, 'independent_mismatches': 0}, 'skip': {'skip': True, 'model_sha256': 'h'},

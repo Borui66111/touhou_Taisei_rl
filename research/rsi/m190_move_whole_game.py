@@ -78,7 +78,8 @@ SCAN_BLOCKS, LANE = ((190694, 190699),), (170000, 199999)
 USED = [(170000, 173887), (173984, 179999), (190000, 190693), (190700, 199999)]
 BUDGET, TOTAL_HARD_STOP, CHECKS_LIMIT = 6_500_000, 7_500_000, 400_000
 JOBS = {'main': 'm190-main-20261223', 'rest': 'm190-rest-20261223'}
-CP = {'main': 'cp1/move', 'rest': 'rest/move'}
+CP = {'main': 'main/move', 'rest': 'rest/move'}                            # runner side: <out>/<phase>/move (fec.collect_outputs copies <shard>/<phase>/*)
+EV = {'main': 'cp1/move', 'rest': 'rest/move'}                              # evidence side: collect copies main -> OUT_DIR/cp1, rest -> OUT_DIR/rest
 ME = [sys.executable, '-X', 'utf8', str(pathlib.Path(__file__).resolve())]    # as M167 / M176 / M178
 GAME_WORST = m176.GAME_WORST
 REPLAY_RESERVE = GAME_WORST                                                 # one replay: the lowest-seed MOVE clear
@@ -540,7 +541,7 @@ def m178_reference():
 
 
 def where(out_dir, p, first):
-    f = [ph for ph in ('main', 'rest') if (pathlib.Path(out_dir) / CP[ph] / 'games' / f'{p}_{first}.json').exists()]
+    f = [ph for ph in ('main', 'rest') if (pathlib.Path(out_dir) / EV[ph] / 'games' / f'{p}_{first}.json').exists()]
     return f[0] if len(f) == 1 else None if not f else 'twice'
 
 
@@ -581,7 +582,7 @@ def compute(out_dir):
     loc = {(p, x): where(od, p, x) for p, x in queue()}
     if any(v in (None, 'twice') for v in loc.values()):
         return {'verdict': 'INCOMPLETE', 'missing': [f'{p}_{x}' for (p, x), v in loc.items() if v is None], 'twice': [f'{p}_{x}' for (p, x), v in loc.items() if v == 'twice']}
-    move = [load_move_game(od, CP[loc[(p, x)]], p, x) for x in FIRST[DIFF] for p in PARENTS]
+    move = [load_move_game(od, EV[loc[(p, x)]], p, x) for x in FIRST[DIFF] for p in PARENTS]
     safe = m178_reference()
     rebind(MOVE)
     pairs, gen, bad = [], {}, {}
@@ -651,7 +652,7 @@ def cmd_collect(a):
             sys.exit('M190: the replay could pass the hard stop')
         first, p = x['lowest_cleared_game']
         rebind(MOVE)
-        game = od / CP[r['where'][f'{p}_{first}']] / 'games' / f'{p}_{first}'
+        game = od / EV[r['where'][f'{p}_{first}']] / 'games' / f'{p}_{first}'
         rc, _ = m93._run(ME + ['replay', '--library', a.game_library, '--resource-path', a.game_resource_path, '--game', str(game),
                                '--out-prefix', str(od / 'replay')], str(od / 'replay.log'))
         if rc != 0:

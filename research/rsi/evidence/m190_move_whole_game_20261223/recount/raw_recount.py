@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """M190 separate raw recount (stdlib only, no project import; committed before any counted game). Reads the raw game records: MOVE's from M190's runner folders
-(fanout/results/m190-main-20261223/*/cp1/move/games, m190-rest-20261223/*/rest/move/games) and SAFE-215's from M178's evidence (cp1/safe/games), Lunatic games
+(fanout/results/m190-main-20261223/*/main/move/games, m190-rest-20261223/*/rest/move/games) and SAFE-215's from M178's evidence (cp1/safe/games), Lunatic games
 173192-173287 (first seeds step 6) x lineages 48500 / 48600 / 48700. Lives lost = the game's own death counter (last stage end - first stage start).
 Prints L (MOVE / SAFE), D (one-credit clears; genuineness is the driver's), per lineage, and the paired bootstrap (10,000, random.Random(176), 97.5th / 2.5th)."""
 import glob
@@ -30,7 +30,7 @@ def deaths(g):
 
 
 def main():
-    mv = {**games('fanout/results/m190-main-20261223/*/cp1/move/games/*_*.json')}
+    mv = {**games('fanout/results/m190-main-20261223/*/main/move/games/*_*.json')}
     for k, v in games('fanout/results/m190-rest-20261223/*/rest/move/games/*_*.json').items():
         if k in mv:
             sys.exit(f'game delivered twice: {k}')
