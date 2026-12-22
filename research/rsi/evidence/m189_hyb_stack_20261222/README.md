@@ -34,4 +34,11 @@ Soft 6.5M, hard 8M. 24 shards of 8 games (3 S6H, 3 S6L, 1 S5L, 1 S5H), job `m189
 (total if all stop ≤ 7.43M); cut games → `m189-rest` within the hard stop, else INCOMPLETE. Raw recount: `recount/raw_recount.py` (stdlib only), committed before any game.
 
 ## Status
-Step 0 PASS (60,704 decisions): identity 28 / 28 equal; pipeline 22,260 decisions, logits = MOVE alone / LATE-251 alone bit for bit on 200 decisions, replay digest-equal; seeds free. Preregistered; 24 shards launched. No counted game read.
+Step 0 PASS (60,704 decisions; identity 28 / 28 equal; pipeline logits = MOVE alone / LATE-251 alone bit for bit; replay digest-equal). Preregistered T-20261128-631.
+
+## Result: **H189 FALSIFIED** (D ≤ 0)
+- HYB-STACK v MOVE-stack: **D -43 of 144** (65 v 108), R 0.8661; S6H 41 v 62, S6L 24 v 46; guard S5L + S5H 48 v 48 (D 0); lineages −14 / −21 / −8.
+- v SAFE-stack (report): D −15 (65 v 80), R 0.947; lineages −11 / −18 / +14. Without 48700: v MOVE −35, v SAFE −29 of 96.
+- Mechanism (S6H + S6L, report): learned-head Bombs per 1,000 decisions 0.167 / 0.293 / 0.204 (HYB / MOVE / SAFE), rule Bombs 0.179 / 0.087 / 0.130; hits per 1,000 alive 0.226 / 0.240 / 0.223, lives lost 0.106 / 0.113 / 0.103; games lost S6H 31 / 10 / 25, S6L 48 / 26 / 39 — LATE-251's head Bombs less, the stack's rules make up only part.
+- Every clear genuine, death-bomb records clean, 2 of 2 lowest-seed replays digest-equal; recompute reproduces `result.json`; raw recount equal. 24 shards rc 0, nothing cut; 4,723,957 decisions + replays 57,962 + step 0 60,704.
+- Use (brief): FALSIFIED → keep MOVE in the stack.
