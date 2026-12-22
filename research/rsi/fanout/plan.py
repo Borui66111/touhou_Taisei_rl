@@ -216,6 +216,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m188_skill_kl.py', 'research/rsi/m188_cp1_eval
 ALLOWED_MODES |= {'m188-fit', 'm188-cp1', 'm188-rest'}
 ALLOWED_ENTRIES |= {'research/rsi/m189_hyb_stack.py'}   # m189: M189 HYB-M (MOVE's moves, LATE-251's Bombs) inside the final stack v M186's committed MOVE / SAFE stacks (lane B)
 ALLOWED_MODES |= {'m189-final', 'm189-rest'}
+ALLOWED_ENTRIES |= {'research/rsi/m190_move_whole_game.py'}   # m190: M190 MOVE's final stack over the whole Lunatic game on one credit v M178's committed SAFE-215 games (lane A)
+ALLOWED_MODES |= {'m190-main', 'm190-rest'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
