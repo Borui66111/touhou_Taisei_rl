@@ -34,6 +34,13 @@ All seven 48500 labels lie in one unbroken run of requests (decisions 24232..242
 Report only, rollouts (moves sampled, so this decides nothing): hits per 1,000 alive by 12 phases 0.393 / 0.384 / 0.411; late (from frame 10,000) laser hits per 1,000 0.205 / 0.155 / 0.206; before / from frame 10,000 S4 0.395 / 0.768, S5 0.334 / 0.567, S6 0.163 / 0.342.
 Files: `train/train.json`, `train/audit/<p>.json`, `train/avg/avg287_of_<p>.pt`, `train/DATASET_CARD.json`.
 
+## CP1 step 0: PASS (46,542 decisions <= 100,000; local Intel Xeon @ 2.10 GHz, pinned math env, library acbd4216…)
+
+`m183_cp1_eval.py step0` -> `cp1/checks/`: nine model gates (X = LATE-251's committed index-251 files, LAST-287 = the phase-287 models, AVG-287 = the exported means, shas as in CP0);
+identity: M181's committed LATE-251 game S3L 48600 / 182777 (Intel-made) equal on every field and row (14,960 decisions, cleared); pipeline: AVG-287 on S5N 48600 / 190600 (cleared, 15,791 decisions),
+the 18 time-to-impact inputs recomputed independently on 15,792 of 15,792 calls with 0 mismatches, replay digest-equal; seed scan of 173888-173983 + 190600-190619 free.
+Shards: `shard-stops --used 3,910,094` (step 0 + training + audit + CP1 step 0) -> 18 stops of 882,765 (total if all stop 19,999,984, replay reserve 200,120). Job `m183-cp1-20261222`, specs a-f, 3 shards each.
+
 ## Files
 
 | File | What it does |
