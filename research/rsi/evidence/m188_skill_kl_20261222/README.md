@@ -38,4 +38,5 @@ Soft 7M, hard 8M in all: fit replays 1,690,040 + CP1 step 0 ≤ 100,000 + 192 ga
 - Preregistered T-20261128-630. Fits: job `m188-fit-20261222` (run 51039001182), rc 0 × 3; identity λ 1 v λ 0 and v no term (outside `skill_actor`) within 1.5e-8, first KL 0.
 - **G0 PASS** (`g0.json`): (i) alive agreement 0.9986 (407,755 / 408,345), mean |ΔP(Bomb)| 0.0017; (ii) keep 48500 0.987, 48600 0.998, 48700 0.993.
 - Post hoc (`report/bomb_rows.json`, decides nothing): rows preferring a Bomb on held-out alive rows, LATE-251 / MOVE / MOVE-K: 48500 699 / 1,629 / 742, 48600 408 / 3,058 / 378, 48700 722 / 2,007 / 759; MOVE alone already agreed 0.98–0.99 with LATE-251, so the agreement bar is weak by itself.
-- CP1: waits for M187's committed result (lane A).
+- **CP1 step 0 PASS** (`cp1/checks/checks.json`, 39,080 decisions, local Intel): identity (both roles = MOVE) = M182's committed MOVE S5H 48600 / 182712 on every committed record; MOVE-K pipeline S4L 48600 / 200600 cleared, swept 15,743 / 15,743, replay digest-equal; MOVE-K gates (`cp1/checks/m188_models.json`) pass; seeds 200600–200619 free. Shard stops at used 1,729,120: 720,360 each (own worst case; total if all stop 7,612,060 ≤ 8M).
+- CP1 shards: not launched — they wait for M187's committed result (lane A; all 24 M187 shards are in).
