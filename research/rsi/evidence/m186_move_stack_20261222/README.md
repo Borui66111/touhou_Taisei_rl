@@ -42,3 +42,19 @@ share of what is left below the hard stop; cut games → `m186-rest`.
 ## Status
 
 See the ledger events "M186 preregistration", "M186 gate" and the result event.
+
+## Gate — PASS (2026-12-22, lane B)
+
+8 shards (`gate-s0` … `gate-s7`, job `m186-gate-20261222`, runs 50922479416, 50922511046, 50922543116), all rc 0, no game cut; collected locally (`collect-gate`,
+Intel Xeon, torch 2.9.1, math env pinned) into `gate/` and `gate.json`; the separate raw recount (`recount/raw_recount.py gate`) gives the same verdict and numbers.
+
+| row (40k) | MOVE in the stack | SAFE-215 in the stack (M173, committed) | D | value ratio |
+|---|---|---|---|---|
+| S6H 182496–182511 | 40 of 48 | 35 of 48 | +5 | 1.0505 |
+| S6L 182512–182527 | 31 of 48 | 20 of 48 | +11 | 1.1578 |
+| **both** | **71 of 96** | **55 of 96** | **+16** (bar ≥ +5 ✓) | **R 1.1041** (bar ≥ 1.00 ✓) |
+
+- Every MOVE clear genuine ✓; death-bomb records ok ✓. By lineage (MOVE v SAFE, both rows): 48500 19 v 18, 48600 22 v 24 (−2), 48700 30 v 13. The gate has
+  no lineage condition; the final has one (no lineage < REF − 3 on the primary rows).
+- Decisions charged: 2,744,717 (step 0 104,796 before). The gate is never a claim by itself; it opens the fresh final (`m186-final-20261222`).
+
