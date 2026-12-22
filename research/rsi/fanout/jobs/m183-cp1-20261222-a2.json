@@ -1,0 +1,19 @@
+{
+ "job_id": "m183-cp1-20261222",
+ "entry": "research/rsi/m183_cp1_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M183 CP1 (lane A; prereg T-20261128-624): relaunch of shard cp2-s2 unchanged (same job_id, name, args, stop 882,765) after an infrastructure failure before any game (run 50978564828, validate_rebuilt_sim smoke); failed outputs kept in m183-cp1-20261222-failed1/.",
+ "matrix": [
+  {
+   "name": "cp2-s2",
+   "args": [
+    "m183-cp1",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "882765"
+   ]
+  }
+ ]
+}
