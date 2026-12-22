@@ -214,6 +214,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m187_fresh_hybrid.py'}   # m187: M187 HYB-M v 
 ALLOWED_MODES |= {'m187-cp1', 'm187-rest'}
 ALLOWED_ENTRIES |= {'research/rsi/m188_skill_kl.py', 'research/rsi/m188_cp1_eval.py'}   # m188: M188 one network MOVE-K = M182's refit + KL to LATE-251's skill head: fits, G0 offline; CP1 alone on M187's panel (lane B)
 ALLOWED_MODES |= {'m188-fit', 'm188-cp1', 'm188-rest'}
+ALLOWED_ENTRIES |= {'research/rsi/m189_hyb_stack.py'}   # m189: M189 HYB-M (MOVE's moves, LATE-251's Bombs) inside the final stack v M186's committed MOVE / SAFE stacks (lane B)
+ALLOWED_MODES |= {'m189-final', 'm189-rest'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
