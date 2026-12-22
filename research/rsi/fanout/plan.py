@@ -212,6 +212,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m186_move_stack.py'}   # m186: M186 MOVE insid
 ALLOWED_MODES |= {'m186-gate', 'm186-final', 'm186-rest'}
 ALLOWED_ENTRIES |= {'research/rsi/m187_fresh_hybrid.py'}   # m187: M187 HYB-M v MOVE v LATE-251, policy alone, fresh seeds 190620-190683 (lane A)
 ALLOWED_MODES |= {'m187-cp1', 'm187-rest'}
+ALLOWED_ENTRIES |= {'research/rsi/m188_skill_kl.py', 'research/rsi/m188_cp1_eval.py'}   # m188: M188 one network MOVE-K = M182's refit + KL to LATE-251's skill head: fits, G0 offline; CP1 alone on M187's panel (lane B)
+ALLOWED_MODES |= {'m188-fit', 'm188-cp1', 'm188-rest'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 

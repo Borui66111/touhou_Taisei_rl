@@ -47,6 +47,13 @@ class Pure(unittest.TestCase):
         self.assertEqual(s.g0_rule({**ok, 'rows': 0, 'agree_count': 0}, keep)['verdict'], 'MISS')
         self.assertEqual(s.g0_rule({**ok, 'agree_count': 97}, keep)['h188'], 'FALSIFIED (at G0)')
 
+    def test_identity_ok(self):
+        self.assertTrue(s.identity_ok({'equal': True, 'versus_m182_fit': {'equal': True}}))
+        self.assertFalse(s.identity_ok({'equal': True, 'versus_m182_fit': {'equal': False}}))
+        self.assertFalse(s.identity_ok({'equal': True}))
+        self.assertFalse(s.identity_ok({'equal': False, 'versus_m182_fit': {'equal': True}}))
+        self.assertEqual(s.SKILL_HEAD, ('skill_actor.',))
+
     def test_identity_rule(self):
         self.assertTrue(s.identity_rule(0.0, 0.0, True))
         self.assertTrue(s.identity_rule(1e-6, 1e-8, True))
@@ -69,6 +76,32 @@ class Pure(unittest.TestCase):
 
 
 class Torch(unittest.TestCase):
+    def test_identity_check_skips_only_the_skill_head(self):
+        try:
+            import torch
+        except ImportError:
+            self.skipTest('torch missing')
+        import json
+        import tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            base = {'trunk.weight': torch.zeros(3, 3), 'skill_actor.weight': torch.zeros(3, 3), 'skill_actor.bias': torch.zeros(3)}
+
+            def save(name, upd, kl):
+                f = pathlib.Path(tmp) / name
+                torch.save({'model': {k: v + upd.get(k, 0.0) for k, v in base.items()}}, f)
+                pathlib.Path(f'{f}.json').write_text(json.dumps({'log': [{'step': 1, 'kl': kl}]}))
+                return f
+            a = save('a.pt', {}, 0.0)
+            b = save('b.pt', {'skill_actor.weight': 3e-5}, float('nan'))
+            c = save('c.pt', {'trunk.weight': 2e-6}, 0.0)
+            self.assertFalse(s.identity_check(a, b)['equal'])
+            r = s.identity_check(a, b, skip=s.SKILL_HEAD)
+            self.assertTrue(r['equal'])
+            self.assertEqual(r['skipped'], ['skill_actor.bias', 'skill_actor.weight'])
+            self.assertAlmostEqual(r['skipped_max_abs_difference']['skill_actor.weight'], 3e-5, places=9)
+            self.assertFalse(s.identity_check(a, c, skip=s.SKILL_HEAD)['equal'])
+            self.assertTrue(s.identity_check(a, a)['equal'])
+
     def test_kl_factory_matches_numpy(self):
         try:
             import torch

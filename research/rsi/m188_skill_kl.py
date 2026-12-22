@@ -1,28 +1,28 @@
 #!/usr/bin/env python3
-"""M188 (lane B): one network with MOVE's moves and LATE-251's Bombs -- OFFLINE driver (fits, offline gate G0). DRAFT: NOT PREREGISTERED.
-CP1 (MOVE-K alone on M187's panel against M187's committed MOVE / HYB-M games) needs M187's driver and games; it is added before the preregistration.
+"""M188 (lane B): one network with MOVE's moves and LATE-251's Bombs -- OFFLINE driver (fits, offline gate G0). CP1: m188_cp1_eval.py.
 
-Brief claude/taisei-rsi-worker-brief-20261222-c.md, lane B 4 (supervisor Cycle 149).
-H188: M182's refit plus a distillation loss that keeps LATE-251's Bomb decisions gives one network ("MOVE-K") that clears more than MOVE alone.
+Brief claude/taisei-rsi-worker-brief-20261222-d.md, lane B 3 (supervisor Cycle 151; design = brief 20261222-c lane B 4, with the supervisor's rulings (a) and (b)).
+H188: M182's refit plus a distillation loss that keeps LATE-251's Bomb decisions gives one network ("MOVE-K") that clears more than MOVE alone (and about as many as HYB-M).
 FIT (`m188-fit`, runner, one job per lineage): M182's MOVE fit exactly (m182_late_refit.py, pinned: same base LATE-251 per lineage, same committed data games
   187610-187699 and fit / held-out split, the same open-loop replay of them, the same 18 moving-laser inputs (add_in, zero-initialised), label loss, safe-set loss,
   18,816 updates, lr, gradient clip, Adam state, random streams [p, 182, 0] / [p, 182, 1]) PLUS ONE TERM:
     LAMBDA x KL(teacher || student) of the skill head, teacher = LATE-251 of the same lineage, frozen: its skill logits on its own 612 inputs, computed once before
     the first update (the start model with add_in = 0 is LATE-251 on x[:612]; checked: add_in is all zero at the start). LAMBDA = 1.0.
-    Rows: every fit row (alive and dead, i.e. the death-bomb window included) is eligible; each update draws KL_BATCH = 64 of them uniformly without replacement
-    from a third random stream [p, 188, 2], so M182's two streams draw exactly as in M182. Unmasked 3-way skill distributions (the fit rows carry no skill mask).
-  Identity inside the job (fail closed): at the start the student equals the teacher, so the KL term and its gradient are 0 up to float rounding (the teacher's
-    logits were computed in other batches): the first update with LAMBDA and with 0 (= M182's MOVE fit) must agree within ID_TOL = 1e-6 on every parameter
-    (lr = 1e-4), and the KL logged at that update must be <= KL_TOL = 1e-8.
+    Rows (ruling (b)): every fit row (alive and dead, i.e. the death-bomb window included) is eligible; each update draws KL_BATCH = 64 of them uniformly without
+    replacement from a third random stream [p, 188, 2], so M182's two streams draw exactly as in M182. Unmasked 3-way skill distributions (the fit rows carry no skill mask).
+    Side effect of the one change, disclosed: M182's fit gives the skill head no gradient, so Adam skipped it (it stayed LATE-251's); with the term the skill head has a
+    gradient, so Adam also moves it by its restored moments (measured locally on one update with lambda 0: skill_actor max |change| 2.6e-5, every other parameter equal).
+  Identity inside the job (fail closed), three one-update fits from the same start: (1) LAMBDA, (2) lambda 0 with the term present, (3) no term (= M182's MOVE fit).
+    (1) v (2): every parameter within ID_TOL = 1e-6 (at the start the student equals the teacher, so the term's gradient is float rounding), and the KL logged at
+    the first update <= KL_TOL = 1e-8.   (1) v (3): every parameter outside the skill head (skill_actor.*) within ID_TOL; the skill head's difference is recorded.
 G0 (`g0`, offline, read once, M182's held-out games of the three lineages):
   (i) skill argmax agreement of MOVE-K with LATE-251 on held-out ALIVE rows >= 0.98 AND mean |P_K(Bomb) - P_L(Bomb)| over the same rows <= 0.02 (lineages pooled;
       unmasked softmax; dead rows and per lineage reported);
-  (ii) per lineage, M182's G1 move measure: keep = (1 - ratio_K) / (1 - ratio_MOVE) >= 0.90, ratio = unsafe(model) / unsafe(LATE-251) on counting decisions >= 10,000
-      by the new times (M182's g1_counts / g1_rule), ratio_MOVE = M182's committed G1 value (evidence/m182_late_refit_20261221/g1.json, by_lineage.<p>.ratio.from.move).
-      [Reading of the brief's "G1 move metric >= 0.90 x MOVE's committed G1 value": the metric is a ratio where lower is better, so the bar is read as keeping
-      >= 90 % of MOVE's reduction; to be confirmed by the supervisor before the preregistration.]
+  (ii) ruling (a): per lineage, M182's G1 move measure: keep = (1 - ratio_K) / (1 - ratio_MOVE) >= 0.90, ratio = unsafe(model) / unsafe(LATE-251) on counting
+      decisions >= 10,000 by the new times (M182's g1_counts / g1_rule), ratio_MOVE = M182's committed G1 value (evidence/m182_late_refit_20261221/g1.json,
+      by_lineage.<p>.ratio.from.move: 0.416 / 0.328 / 0.320); MOVE-K's ratio by the same code on the same held-out rows.
   PASS iff (i) and (ii) for all three lineages; a miss = H188 FALSIFIED at G0.
-BUDGET soft 7M, hard 8M in all (the fit jobs' replays of the data games are counted: M182's 1,690,040).
+BUDGET soft 7M, hard 8M in all (the fit jobs' replays of the data games are counted: M182's 1,690,040; CP1 in m188_cp1_eval.py).
 Seeds: pipelines 200600-200619; no new game in the fit.
 Modes: features / fit-arm / moves (children), m188-fit (runner entry), g0."""
 from __future__ import annotations
@@ -54,6 +54,7 @@ RESULTS, PARENTS = m82.RESULTS, m82.PARENTS
 JOBS = {'fit': 'm188-fit-20261222'}
 ARM, LAMBDA, KL_BATCH, KL_STREAM = 'movek', 1.0, 64, 188
 ID_TOL, KL_TOL = 1e-6, 1e-8
+SKILL_HEAD = ('skill_actor.',)
 G0_AGREE, G0_DP, G0_KEEP = Fraction(49, 50), Fraction(1, 50), Fraction(9, 10)        # exact: 0.98, 0.02, 0.90
 M182_G1 = m82.OUT_DIR / 'g1.json'
 BUDGET, TOTAL_HARD_STOP = 7_000_000, 8_000_000
@@ -129,6 +130,7 @@ def cmd_fit_arm(argv):
     ap.add_argument('--parent', type=int, required=True)
     ap.add_argument('--steps', type=int, default=m82.STEPS)
     ap.add_argument('--lam', type=float, default=LAMBDA)
+    ap.add_argument('--no-kl', action='store_true')                             # identity only: M182's MOVE fit without the term
     ap.add_argument('--results')
     a = ap.parse_args(argv[1:])
     import torch
@@ -160,8 +162,8 @@ def cmd_fit_arm(argv):
     buf.add(np.arange(len(y)), X, d['M'], y)
     fn = m168.add_losses(e17.aux_loss_factory(buf, np.random.default_rng([p, m82.STREAM, 0])),
                          m168.safe_factory(X, d['M'], S, cnt, np.random.default_rng([p, m82.STREAM, 1]), m82.WEIGHT))
-    kl = kl_factory(sk_t, X, np.random.default_rng([p, KL_STREAM, 2]), a.lam)  # M188: the one added term
-    fn = m168.add_losses(fn, kl)
+    if not a.no_kl:
+        fn = m168.add_losses(fn, kl_factory(sk_t, X, np.random.default_rng([p, KL_STREAM, 2]), a.lam))   # M188: the one added term
     log, every, acc = [], max(1, a.steps // 12), []
     for n in range(1, a.steps + 1):
         loss, st = fn(model)
@@ -185,7 +187,7 @@ def cmd_fit_arm(argv):
     again = torch_ppo.load_policy(str(a.out), 'cpu')[0]
     eq = all(np.array_equal(u, v) for u, v in zip(m82.logits(model, probe), m82.logits(again, probe)))
     pathlib.Path(f'{a.out}.json').write_text(json.dumps({
-        'task': TASK_ID, 'arm': ARM, 'lineage': p, 'base': m82.base_who(), 'start_sha256': h, 'steps': a.steps, 'weight': m82.WEIGHT, 'lambda': a.lam, 'kl_batch': KL_BATCH,
+        'task': TASK_ID, 'arm': ARM, 'lineage': p, 'base': m82.base_who(), 'start_sha256': h, 'steps': a.steps, 'weight': m82.WEIGHT, 'lambda': None if a.no_kl else a.lam, 'kl_batch': KL_BATCH,
         'lr': opt.param_groups[0]['lr'], 'adam_restored': True, 'inputs': int(X.shape[1]), 'fit_games': names, 'fit_rows': len(y), 'fit_counting': int(cnt.sum()),
         'label_changed_rows': int((y != d['move']).sum()), 'danger_rows': int(danger.sum()), 'base_argmax_equals_played': same, 'log': log,
         'logits_equal_after_reload': eq, 'model_sha256': fec.sha256(a.out), 'add_in_abs_max': float(model.add_in.weight.detach().abs().max())}, indent=1, sort_keys=True) + '\n')
@@ -249,14 +251,16 @@ def cmd_fit(a):
         rc, _ = m81._run(ME + cmd, str(out / log))
         if rc:
             raise RuntimeError(f'{log} rc {rc}')
-    # identity: one update with LAMBDA and one with 0 give the same parameters (the KL term is exactly 0 at the start)
-    errs = m81.pool_run([lambda lam=lam: child(['fit-arm', '--parent', str(p), '--steps', '1', '--lam', str(lam), '--work-dir', str(work), '--out', str(work / f'one_{lam}.pt')],
-                                               f'one_{lam}.log') for lam in (LAMBDA, 0.0)], 2)
+    # identity: one update with LAMBDA, with 0 (term present) and without the term (= M182's MOVE fit), from the same start
+    one = {'lam': ['--lam', str(LAMBDA)], 'zero': ['--lam', '0.0'], 'none': ['--no-kl']}
+    errs = m81.pool_run([lambda k=k, x=x: child(['fit-arm', '--parent', str(p), '--steps', '1', *x, '--work-dir', str(work), '--out', str(work / f'one_{k}.pt')],
+                                               f'one_{k}.log') for k, x in one.items()], 2)
     if errs:
         sys.exit(f'identity fits failed: {errs}')
-    _wj(out / 'identity.json', identity_check(work / f'one_{LAMBDA}.pt', work / 'one_0.0.pt'))
-    if not json.loads((out / 'identity.json').read_text())['equal']:
-        sys.exit('identity failed: the first update with the KL term differs from M182\'s beyond the tolerance')
+    _wj(out / 'identity.json', {**identity_check(work / 'one_lam.pt', work / 'one_zero.pt'),
+                                'versus_m182_fit': identity_check(work / 'one_lam.pt', work / 'one_none.pt', skip=SKILL_HEAD)})
+    if not identity_ok(json.loads((out / 'identity.json').read_text())):
+        sys.exit('identity failed: the first update with the KL term differs beyond the tolerance')
     child(['fit-arm', '--parent', str(p), '--work-dir', str(work), '--out', str(out / f'm188_{ARM}_of_{p}.pt')], f'fit_{ARM}.log')
     errs = m81.pool_run([lambda w=w: child(['moves', '--parent', str(p), '--work-dir', str(work), '--out', str(out / f'held_{w}.npz'),
                                             *([] if w == 'base' else ['--model', str(out / f'm188_{ARM}_of_{p}.pt')])], f'moves_{w}.log') for w in ('base', ARM)], 2)
@@ -270,15 +274,22 @@ def identity_rule(max_abs, kl_first, same_names):
     return bool(same_names and max_abs is not None and max_abs <= ID_TOL and kl_first is not None and kl_first <= KL_TOL)
 
 
-def identity_check(fa, fb):
+def identity_ok(rec):
+    """Pure. rec = identity.json: (1) v (2) on every parameter + the first KL; (1) v (3) outside the skill head."""
+    return bool(rec.get('equal') is True and (rec.get('versus_m182_fit') or {}).get('equal') is True)
+
+
+def identity_check(fa, fb, skip=()):
     import torch
     a, b = (torch.load(f, map_location='cpu', weights_only=False)['model'] for f in (fa, fb))
     same = sorted(a) == sorted(b)
     d = {k: float((a[k].double() - b[k].double()).abs().max()) for k in a if k in b and a[k].is_floating_point()} if same else {}
+    kept = {k: v for k, v in d.items() if not k.startswith(tuple(skip))}
     kl = json.loads(pathlib.Path(f'{fa}.json').read_text())['log'][0].get('kl')
-    mx = max(d.values()) if d else None
+    mx = max(kept.values()) if kept else None
     return {'equal': identity_rule(mx, kl, same), 'max_abs_difference': mx, 'bitwise_equal': same and all(torch.equal(a[k], b[k]) for k in a),
-            'kl_first_update': kl, 'tolerances': {'parameters': ID_TOL, 'kl': KL_TOL}, 'parameters': len(a)}
+            'kl_first_update': kl, 'tolerances': {'parameters': ID_TOL, 'kl': KL_TOL}, 'parameters': len(a), 'skipped': sorted(set(d) - set(kept)),
+            'skipped_max_abs_difference': {k: d[k] for k in sorted(set(d) - set(kept))}}
 
 
 def fit_dir(p, results=None):
@@ -297,7 +308,7 @@ def cmd_g0(a):
     ref, per, fits, alive_k, alive_l, dead_k, dead_l, lin = committed_g1_move(), {}, {}, [], [], [], [], {}
     for p in PARENTS:
         m82.manifest_ok(fit_dir(p).parent)
-        if not json.loads((fit_dir(p) / 'replay.json').read_text())['ok'] or not json.loads((fit_dir(p) / 'identity.json').read_text())['equal']:
+        if not json.loads((fit_dir(p) / 'replay.json').read_text())['ok'] or not identity_ok(json.loads((fit_dir(p) / 'identity.json').read_text())):
             sys.exit(f'{p}: replay or identity not ok')
         r = fits[str(p)] = json.loads((fit_dir(p) / f'm188_{ARM}_of_{p}.pt.json').read_text())
         if r['steps'] != m82.STEPS or r['lambda'] != LAMBDA or r['start_sha256'] != m82.committed_model_sha(m82.cand(p)) or r['logits_equal_after_reload'] is not True or \

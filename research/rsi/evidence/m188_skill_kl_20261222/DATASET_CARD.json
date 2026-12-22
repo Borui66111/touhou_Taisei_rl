@@ -1,0 +1,53 @@
+{
+ "integrity": "in-job: add_in = 0 at the start, S == M168's safe_set, three one-update identity fits (lambda 1 / lambda 0 / no term), logits equal after reload",
+ "label_noise": "skill targets are the base policy's own outputs (distillation), not outcomes; hit times as in M182 are predictions",
+ "labels": "movement: M182's (S30F shield answer on the played move, safe set M168), unchanged; skill: soft targets = LATE-251's own skill distribution (softmax of its 3 skill logits on its 612 inputs, lineage's own base, frozen), on every fit row (alive and dead), computed once in the job before the first update",
+ "leakage": "no dev, sealed or evaluation seed; the CP1 panel 190620-190683 (M187) is never trained on; pipelines 200600-200619 only in CP1 step 0",
+ "license": "generated data; simulator upstream taisei-project (MIT / CC-BY)",
+ "name": "m188_skill_kl_fit_20261222",
+ "new_game_data": "none: the fit re-uses M182's committed data games 187610-187699 (open-loop replay, native digest + input sha256 checked in the job before use)",
+ "purpose": "MOVE-K fit = M182's MOVE refit on M182's committed late-stage games + KL(LATE-251 || student) of the skill head (training data, never an evaluation)",
+ "reuses_dataset": {
+  "card": "evidence/m182_late_refit_20261221/DATASET_CARD.json",
+  "card_sha256": "24feec518f36a1772b8c9f64104709b8620111fb3d527170b1a4829b51787378",
+  "files": [
+   "fanout/results/m182-data-20261221/data-48500",
+   "fanout/results/m182-data-20261221/data-48600",
+   "fanout/results/m182-data-20261221/data-48700"
+  ],
+  "held_out_seeds": {
+   "48500": [
+    187613,
+    187618,
+    187622,
+    187626,
+    187631,
+    187635,
+    187639
+   ],
+   "48600": [
+    187643,
+    187648,
+    187652,
+    187656,
+    187661,
+    187665,
+    187669
+   ],
+   "48700": [
+    187673,
+    187678,
+    187682,
+    187686,
+    187691,
+    187695,
+    187699
+   ]
+  }
+ },
+ "teacher_model_sha256": {
+  "48500": "90c42d53da18b2c448f15aac9b8fd1ccdc5885c8eb96afd59c40760f747f30cd",
+  "48600": "badab42d1d48579aab3daf7f375078bb38a96cc41494eae84e1ef9612b8fb82b",
+  "48700": "00c0880d50e118e4ceb597a8174687129544a79fbc886ee85cdf2015bcf7cdfc"
+ }
+}
