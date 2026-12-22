@@ -1,0 +1,39 @@
+{
+ "job_id": "m191-data-20261223",
+ "entry": "research/rsi/m191_move2_refit.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M191 data (lane B; prereg T-20261128-635): 30 greedy late-stage games of MOVE alone per lineage, training seeds 200620-200709; stop = own worst case.",
+ "matrix": [
+  {
+   "name": "data-48500",
+   "args": [
+    "m191-data",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1020450"
+   ]
+  },
+  {
+   "name": "data-48600",
+   "args": [
+    "m191-data",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1020450"
+   ]
+  },
+  {
+   "name": "data-48700",
+   "args": [
+    "m191-data",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1020450"
+   ]
+  }
+ ]
+}
