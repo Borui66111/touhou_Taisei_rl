@@ -58,3 +58,29 @@ Intel Xeon, torch 2.9.1, math env pinned) into `gate/` and `gate.json`; the sepa
   no lineage condition; the final has one (no lineage < REF − 3 on the primary rows).
 - Decisions charged: 2,744,717 (step 0 104,796 before). The gate is never a claim by itself; it opens the fresh final (`m186-final-20261222`).
 
+## Final — H186 SUPPORTED (2026-12-22, lane B; review required)
+
+24 shards (`final-s0` … `final-s23`, job `m186-final-20261222`, runs 50971863141, 50971929491, 50971995441, 50972058363, 50972124222, 50972185438, 50972250261,
+50972311783), all rc 0, no game cut, no `rest` job (longest shard 4.4 h of its 5.5 h timeout). Both arms played, interleaved, fresh seeds. Collected and replayed locally
+(`collect`, Intel Xeon, torch 2.9.1, math env pinned); `recompute` reproduces `gate.json` and `result.json`; the separate raw recount (`recount/raw_recount.py final`)
+gives the same clears, D, R and lineages.
+
+| row | MOVE in the stack | SAFE-215 in the stack | D | value ratio | paired (only MOVE / only SAFE) |
+|---|---|---|---|---|---|
+| S6H 182856–182879 (40k) | 62 of 72 | 47 of 72 | +15 | 1.0811 | 21 / 6 |
+| S6L 182880–182903 (40k) | 46 of 72 | 33 of 72 | +13 | 1.1057 | 26 / 13 |
+| **primary** | **108 of 144** | **80 of 144** | **+28** (bar ≥ +12 ✓) | **R 1.0934** (bar ≥ 1.03 ✓) | 47 / 19 |
+| guard S5L 182904–182911 (30k) | 24 of 24 | 24 of 24 | 0 | 1.0000 | 0 / 0 |
+| guard S5H 182912–182919 (30k) | 24 of 24 | 23 of 24 | +1 | 1.0193 | 1 / 0 |
+| **guard** | 48 of 48 | 47 of 48 | **+1** (bar ≥ −3 ✓) | 1.0096 | |
+
+- Lineages on the primary rows (MOVE − SAFE): 48500 +3 (S6H −3, S6L +6), 48600 +3 (S6H +5, S6L −2), **48700 +22**; none below REF − 3 ✓. Without 48700: D +6 of 96.
+- Every clear genuine ✓; the lowest-seed MOVE clear of each primary row replays digest-equal (S6H 48500 / 182856, S6L 48500 / 182881) ✓.
+- **Mechanism (report, primary rows, per 1,000 alive frames, MOVE v SAFE):** hits 0.239 v 0.221, lasers 0.114 v 0.119, lives lost 0.112 v 0.102; Bombs cast by the
+  learned head 1,024 v 650, by the rule 358 v 525, both 179 v 168; shield overrides per 1,000 decisions 80.0 v 117.4. Inside the stack MOVE is not hit less per alive
+  frame; it clears more while casting more of its own Bombs and needing fewer shield overrides. Full tables in `result.json` (`tables`).
+- Decisions: final 9,857,727 + replays 59,084; M186 in all 104,796 + 2,744,717 + 9,857,727 + 59,084 = **12,766,324** (soft 15M, hard 17M).
+
+**Limits.** MOVE and the M186 driver are unaudited; MOVE's 18 new inputs read simulator values not on screen (QA-20); the gain rests mostly on one lineage (48700 +22 of
++28); three lineages share the seeds of a row; MOVE's own Bomb head (worse than LATE-251's alone, M185) still casts the proactive Bombs in this stack.
+
