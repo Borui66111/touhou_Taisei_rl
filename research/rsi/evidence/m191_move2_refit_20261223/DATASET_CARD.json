@@ -1,0 +1,116 @@
+{
+ "fields": {
+  "inputs": "the 612 base inputs are rebuilt by open-loop replay and checked by sha256 (feat.json); the 18 appended inputs = encoded(new), checked per decision in the game (m191.json)",
+  "late.npz": "per decision: alive, inv, move, skill, old / new = 18 first-hit frames (static / moving lasers; 0 = none), mask = packed wall mask"
+ },
+ "files": [
+  "fanout/results/m191-data-20261223/data-48500",
+  "fanout/results/m191-data-20261223/data-48600",
+  "fanout/results/m191-data-20261223/data-48700"
+ ],
+ "held_out_seeds": {
+  "48500": [
+   200623,
+   200628,
+   200632,
+   200636,
+   200641,
+   200645,
+   200649
+  ],
+  "48600": [
+   200653,
+   200658,
+   200662,
+   200666,
+   200671,
+   200675,
+   200679
+  ],
+  "48700": [
+   200683,
+   200688,
+   200692,
+   200696,
+   200701,
+   200705,
+   200709
+  ]
+ },
+ "integrity": "native digest + input sha256 checked in the fit job before use",
+ "label_noise": "hit times are predictions (constant velocity / measured laser motion), not outcomes",
+ "labels": "movement: S30F shield answer on the played move from the arm's own hit times; safe set: M168",
+ "leakage": "no dev, sealed or evaluation seed",
+ "license": "generated data; simulator upstream taisei-project (MIT / CC-BY)",
+ "model_sha256": {
+  "48500": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+  "48600": "7bcfadd6121ec6e136cd60e89789e0ee7fb04d33f7158110b9687a94b599681a",
+  "48700": "89ac602cc1a513f092ec9dc15d3a1384d1b9e4d0d02543af050a5a6397d9fc43"
+ },
+ "name": "m191_move_late_games_20261223",
+ "policy": "MOVE",
+ "purpose": "refit of MOVE (M182) on its own whole late-stage games: one more on-policy round (training data, never an evaluation)",
+ "rows": {
+  "s5e": {
+   "clears": 15,
+   "decisions": 242078,
+   "decisions_from_10000": 92078,
+   "games": 15,
+   "held_out": 3,
+   "hits": 24
+  },
+  "s5h": {
+   "clears": 1,
+   "decisions": 213433,
+   "decisions_from_10000": 63433,
+   "games": 15,
+   "held_out": 3,
+   "hits": 52
+  },
+  "s5n": {
+   "clears": 18,
+   "decisions": 383754,
+   "decisions_from_10000": 143754,
+   "games": 24,
+   "held_out": 6,
+   "hits": 64
+  },
+  "s6e": {
+   "clears": 4,
+   "decisions": 605966,
+   "decisions_from_10000": 365966,
+   "games": 24,
+   "held_out": 6,
+   "hits": 83
+  },
+  "s6n": {
+   "clears": 0,
+   "decisions": 259284,
+   "decisions_from_10000": 139284,
+   "games": 12,
+   "held_out": 3,
+   "hits": 48
+  }
+ },
+ "seeds": {
+  "48500": [
+   200620,
+   200649
+  ],
+  "48600": [
+   200650,
+   200679
+  ],
+  "48700": [
+   200680,
+   200709
+  ]
+ },
+ "source": "rebuilt Taisei simulator; greedy games of MOVE alone (630 inputs: 612 + the 18 moving-laser hit times), own moves executed, no shield, no rule",
+ "split": "by game: every fourth game of a row held out (index 3, 7)",
+ "task": "M191",
+ "totals": {
+  "decisions": 1704515,
+  "games": 90
+ }
+}
