@@ -49,4 +49,34 @@ Budget: soft 7.5M, hard 8.5M decisions in all (step 0 + shards + replays).
 
 ## Status
 
-Preregistration and step 0: see the ledger event "M185 preregistration". No counted game has been played at the time this README was written.
+Preregistration T-20261128-621 (step 0 PASS, 61,615 decisions). 16 shards played on GitHub-hosted runners (job `m185-swap-20261222`, runs 50913136430,
+50913169494, 50913201989, 50913233053, 50913268716, 50913299075), all rc 0, no game cut, no `rest` job. Collected, replayed and recomputed locally on
+2026-12-22 (lane B, Intel Xeon, torch 2.9.1, math env pinned).
+
+## Result — reading MOVES (H185 SUPPORTED; a diagnosis, not a gain)
+
+| cell | movement | Bomb / skill | clears of 192 | S4L | S5N | S5H | S6E | rate (hits + Bombs before a hit, per 1,000 alive) |
+|---|---|---|---|---|---|---|---|---|
+| LATE (committed) | LATE-251 | LATE-251 | 61 | 26 | 30 | 5 | 0 | 0.5917 |
+| MOVE (committed) | MOVE | MOVE | 85 | 42 | 33 | 4 | 6 | 0.5993 |
+| **HYB-M** | MOVE | LATE-251 | **131** | 48 | 47 | 20 | **16** | **0.4591** |
+| HYB-L | LATE-251 | MOVE | 26 | 6 | 19 | 1 | 0 | 0.7610 |
+
+- **D_M = +70** (bar ≥ +12 ✓); rate(HYB-M) / rate(LATE-251) = **0.776** (bar ≤ 0.90 ✓); every clear of both hybrid arms genuine (157 of 157, `not_genuine` = []) ✓;
+  the lowest-seed HYB-M clear of each row replays digest-equal, 4 of 4 (S4L 48500 / 182680, S5N 48500 / 182696, S5H 48600 / 182712, S6E 48600 / 182728) ✓.
+- **D_B = −35**; interaction MOVE − HYB-M − HYB-L + LATE = **−11**. BOMBS conditions not met (D_M > +5, D_B < +12).
+- By lineage (HYB-M / HYB-L / MOVE / LATE): 48500 41 / 8 / 28 / 18, 48600 49 / 8 / 24 / 23, 48700 41 / 10 / 33 / 20. D_M +23 / +26 / +21.
+- Paired against LATE-251 (clears only by one of the two): HYB-M 74 v 4, HYB-L 12 v 47, MOVE 43 v 19.
+- Per 1,000 alive (HYB-M / LATE / MOVE / HYB-L): hits 0.192 / 0.283 / 0.171 / 0.235; lives lost 0.112 / 0.159 / 0.141 / 0.192; Bombs before a hit 0.267 / 0.309 / 0.429 / 0.526;
+  death-bombs 0.080 / 0.124 / 0.029 / 0.043; hits with no Bomb left 0.109 / 0.158 / 0.141 / 0.192. Lasers 0.075 / 0.115 / 0.069 / 0.089. Full tables by killer in
+  `result.json` (`table`, `table_by_row`).
+- **Reading:** MOVE's moves are better than LATE-251's, and MOVE's Bomb head is worse: it spends Bombs early (Bombs before a hit +43 % v LATE) and then has none
+  left to save a hit (death-bombs −76 %). MOVE's own clear gain over LATE (+24) is what is left of a much larger movement gain after its Bomb head took part of
+  it back. With LATE-251's Bomb decision, MOVE's moves clear 131 of 192, 16 of 48 on Stage 6 Easy.
+- Recompute equal (`recompute_equal: true`); the separate raw recount (`recount/raw_recount.py`, stdlib only) gives the same clears, D_M, D_B, interaction and rates.
+
+**Limits.** A diagnosis: it does not count as a gain. The seeds are M182 CP1's (no longer fresh; the corners are committed games, the hybrids were played on the
+same seeds and code). HYB-M is a new policy object (two networks per decision); it has not been played on fresh seeds or in the stack. MOVE's 18 new inputs read
+simulator values not on screen (QA-20). Three lineages share the 16 seeds of a row. The driver is unaudited.
+
+**Decisions:** step 0 61,615 + 16 shards 6,639,775 + replays 77,794 = **6,779,184** (soft 7.5M, hard 8.5M).
