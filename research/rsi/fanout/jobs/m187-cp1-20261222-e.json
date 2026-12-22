@@ -1,0 +1,39 @@
+{
+ "job_id": "m187-cp1-20261222",
+ "entry": "research/rsi/m187_fresh_hybrid.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M187 CP1 (lane A; prereg T-20261128-628): HYB-M / MOVE / LATE-251, policy alone, fresh seeds 190620-190683; shards 12-14 of 24, equal stops 471,608 (total if all stop 11,499,992 <= 11.5M).",
+ "matrix": [
+  {
+   "name": "cp2-s12",
+   "args": [
+    "m187-cp1",
+    "--shard",
+    "12",
+    "--hard-stop",
+    "471608"
+   ]
+  },
+  {
+   "name": "cp2-s13",
+   "args": [
+    "m187-cp1",
+    "--shard",
+    "13",
+    "--hard-stop",
+    "471608"
+   ]
+  },
+  {
+   "name": "cp2-s14",
+   "args": [
+    "m187-cp1",
+    "--shard",
+    "14",
+    "--hard-stop",
+    "471608"
+   ]
+  }
+ ]
+}
