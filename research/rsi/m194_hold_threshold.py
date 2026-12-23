@@ -244,12 +244,15 @@ def install_threshold(prefix, who, learned):
             alive = bool(obs['skill_state'][0])
             if st.pending:
                 i, rule, head = st.decisions - 1, len(st.requests) > n, int(learned['learned'][-1]) == tsb.SKILL_BOMB
-                if not (rule or head):
-                    raise RuntimeError(f'M194 hold: a Bomb is pending at decision {i} with no known source (fail closed)')
-                src = 'both' if rule and head else 'rule' if rule else 'learned'
+                src = 'both' if rule and head else 'rule' if rule else 'learned' if head else None
                 if not alive:
-                    rec['not_alive_requests'].append([i, src])                  # never cancelled, in any arm (the death-bomb layer's business)
+                    # Never cancelled, in any arm, and not source-classified: while the player is not alive the pending Bomb is the DEATH-BOMB layer's
+                    # business, and M150's layer sits below this guard and sets `pending` itself, with neither the M98 rule nor the learned head as its
+                    # source. This is exactly the pinned layer's scope: m152's guard also inspects a pending request only while alive.
+                    rec['not_alive_requests'].append([i, src])
                 else:
+                    if src is None:
+                        raise RuntimeError(f'M194 hold: a Bomb is pending while alive at decision {i} with no known source (fail closed)')
                     row, stock = self.inner.rows[-1], tsb.obs_stock(obs)
                     rec['alive_requests'].append([i, src, stock, row[3], row[4], int(bool(row[5]))])
                     if hold_n(th, alive, stock):
@@ -330,9 +333,10 @@ def with_hold2(eps, who):
 def check_side_records(x, who):
     """Pure (tested). M186's record checks for a MOVE game (swept inputs answering every decision, the skip layer of this episode's model, the 630-input
     record with add_in) AND this task's: the switch dict of the episode has hold1 off, and the new guard's record exists for this arm's threshold."""
-    if 'm186' not in x:
-        f = pathlib.Path(f"{x['prefix']}.m186.json")
-        x['m186'] = json.loads(f.read_text()) if f.exists() else None
+    for k, s_ in (('m186', 'm186'), ('hold2', 'hold2')):
+        if k not in x:                                                  # m173's loader calls this check before with_hold2 attaches the record
+            f = pathlib.Path(f"{x['prefix']}.{s_}.json")
+            x[k] = json.loads(f.read_text()) if f.exists() else None
     bad, sw, sk, mv = [], x.get('swept'), x.get('skip'), x['m186']
     if sw is None or sw['calls'] != x['ep']['decisions'] + 1 or sw['independent_mismatches']:
         bad.append('swept inputs did not answer every decision')

@@ -180,8 +180,16 @@ class GuardBehaviour(unittest.TestCase):
     def test_both_sources_and_fail_closed(self):
         r = self.play('hold2', [(1, 1, True, True)])
         self.assertEqual(r['alive_requests'][0][1], 'both')
-        with self.assertRaises(RuntimeError):                           # pending with neither source
+        with self.assertRaises(RuntimeError):                           # pending WHILE ALIVE with neither source
             self.play('hold2', [(1, 1, False, False)], force=True)
+
+    def test_a_death_bomb_is_left_alone_and_not_classified(self):
+        """The death-bomb layer sits below this guard and sets `pending` itself with no rule / head source, while the player is not alive: the guard records it,
+        never cancels it and does not fail closed on it -- exactly the pinned layer's scope."""
+        r = self.play('dbonly', [(0, 2, False, False)], force=True)
+        self.assertEqual(r['not_alive_requests'], [[0, None]])
+        self.assertEqual((r['cancelled'], r['alive_requests']), ([], []))
+        self.assertTrue(self.pending_after)                             # left pending for the env to play as a death-bomb
 
     def test_the_guard_clears_pending(self):
         self.play('hold2', [(1, 1, True, False)])
@@ -235,6 +243,19 @@ class Records(unittest.TestCase):
         self.assertIn('header', s.check_hold2({**r, 'threshold': 3}, 'hold2', r['decisions'], {0, 5}, set(), bombs, pinned))
         r, pinned, bombs = self.rec('hold2', alive=((0, 'learned', 2), (5, 'rule', 4)))
         self.assertIn('source', s.check_hold2(r, 'hold2', r['decisions'], {0, 5}, set(), bombs, pinned))
+
+    def test_side_records_read_the_guard_record_from_disk_when_the_loader_has_not_attached_it(self):
+        """m173's loader runs check_side_records before with_hold2 attaches the record, so the check reads the file itself (as it does M186's)."""
+        with tempfile.TemporaryDirectory() as d:
+            pre = pathlib.Path(d) / 'g'
+            (pre.with_suffix('.m186.json')).write_text(json.dumps({'input_dim': s.m175.N_WIDE, 'add_in': True, 'model_sha256': 'aa'}))
+            (pre.with_suffix('.hold2.json')).write_text(json.dumps({'arm': 'hold2', 'threshold': 2, 'decisions': 5}))
+            x = {'prefix': str(pre), 'ep': {'decisions': 100, 'model_sha256': 'aa'}, 'swept': {'calls': 101, 'independent_mismatches': []},
+                 'skip': {'skip': True, 'model_sha256': 'aa'}, 'switches': s.switches()}
+            self.assertEqual(s.check_side_records(x, 'hold2'), [])
+            self.assertEqual(x['hold2']['threshold'], 2)
+            (pre.with_suffix('.hold2.json')).unlink()
+            self.assertIn('threshold record', s.check_side_records({k: v for k, v in x.items() if k not in ('hold2', 'm186')}, 'hold2'))
 
     def test_side_records(self):
         base = {'prefix': 'x', 'ep': {'decisions': 100, 'model_sha256': 'aa'}, 'swept': {'calls': 101, 'independent_mismatches': []},
