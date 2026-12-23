@@ -1,0 +1,39 @@
+{
+ "job_id": "m194-cp0-20261224",
+ "entry": "research/rsi/m194_hold_threshold.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M194 CP0 screen (lane B; prereg T-20261128-648, step 0 PASS 220,346): M186's MOVE stack with the pinned hold layer off and the new threshold guard under it -- hold2 (cancel a pending Bomb while alive at stock 1 or 2) and dbonly (cancel always) -- on M186's S6H row 182856-182879, 3 lineages, 144 games; 18 shards of 8, stop 320,120 each = the shard's OWN worst case with label_procs 1 (total if all stop 5,762,160 <= the 6.0M CP0 cap). Comparators = M186's committed MOVE / SAFE games; nothing replayed.",
+ "matrix": [
+  {
+   "name": "cp0-s15",
+   "args": [
+    "m194-cp0",
+    "--shard",
+    "15",
+    "--hard-stop",
+    "320120"
+   ]
+  },
+  {
+   "name": "cp0-s16",
+   "args": [
+    "m194-cp0",
+    "--shard",
+    "16",
+    "--hard-stop",
+    "320120"
+   ]
+  },
+  {
+   "name": "cp0-s17",
+   "args": [
+    "m194-cp0",
+    "--shard",
+    "17",
+    "--hard-stop",
+    "320120"
+   ]
+  }
+ ]
+}
