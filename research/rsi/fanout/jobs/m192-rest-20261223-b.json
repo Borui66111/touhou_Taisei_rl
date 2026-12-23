@@ -1,0 +1,39 @@
+{
+ "job_id": "m192-rest-20261223",
+ "entry": "research/rsi/m192_mix_stage_policy.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M192 rest wave (lane A; prereg T-20261128-645): one MIX whole Lunatic game per shard (MOVE's child on Stages 1-5, SAFE-215's on Stage 6), rest shards 3-5 of 9, stop 150090 each (own worst case). Games 48500/173276, 48600/173276, 48700/173276. Gate re-checked with all 39 main games in: step 0 486,533 + charged main 4,079,007 + 9 x 150,090 + replay reserve 150,090 = 6,066,440 <= 6,500,000.",
+ "matrix": [
+  {
+   "name": "rest-s3",
+   "args": [
+    "m192-rest",
+    "--shard",
+    "3",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "rest-s4",
+   "args": [
+    "m192-rest",
+    "--shard",
+    "4",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "rest-s5",
+   "args": [
+    "m192-rest",
+    "--shard",
+    "5",
+    "--hard-stop",
+    "150090"
+   ]
+  }
+ ]
+}
