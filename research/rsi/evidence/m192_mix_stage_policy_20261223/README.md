@@ -59,4 +59,52 @@ charged at its worst case (150,090, the budget rule for a failed child) and its 
 / T-538); attempt 2 ran under its own budget keys. Hence the step-0 limit is 600,000 instead of the brief's 400,000, and `main` is **39** games instead of 40 so
 that the 6.5M hard stop still holds. Charged: identity 102,860 + probe 20,015 + failed attempt 150,090 + pipeline 106,784 + its replay 106,784 = 486,533.
 
-## Result: pending
+## Result (all 48 games in; collected 2026-12-24 07:45 SGT)
+
+**The preregistered numbers (T-20261128-645), as `result.json` computes them.** 48 paired Lunatic whole games on one credit, MIX (MOVE's child on
+Stages 1-5, SAFE-215's on Stage 6) against M178's committed SAFE-215 games on the same 48 starts:
+
+| | MIX | SAFE-215 (M178, comparator) | bar |
+|---|---|---|---|
+| lives lost (the game's own death counter) | **339** | 375 | L = 339/375 = **0.904** <= 0.95 |
+| paired bootstrap 95 % of L (M176's pinned bootstrap) | **[0.8436, 0.9683]** | — | upper < 1.00 |
+| genuine one-credit clears | **48 of 48** | 46 of 48 | D = **+2** >= 0 |
+| per lineage (48500 / 48600 / 48700) | 16 / 16 / 16 | 16 / 16 / 14 | no lineage loses > 2 |
+| lowest-seed MIX clear (48500 / 173192) | replay digest-equal, the game's own `--verify-replay` passes | — | required |
+
+`chain_or_account_failures` empty, every cleared stage genuine, every counted game played by the child the switch names with that child's committed
+model sha and side records (288 of 288 stage models right). `recompute` reproduces `result.json`; the independent stdlib recount
+(`recount/raw_recount.py`, no project import) reproduces every number above: L 113/125, bootstrap [0.84359, 0.9683], D +2, the three lineage pairs and
+the 288 stage models.
+
+**One open question for the supervisor: whether the hand-over condition gates this verdict. The two committed rules disagree, and neither was changed.**
+T-645's expectation text says every counted game is additionally checked per stage "and the hand-over into Stage 6 carries deaths and Bombs used exactly
+with nothing the player holds falling".
+
+- The **driver** computes the hand-over as a step-0 / report item (its docstring: "Step 0 (d) / report"), so `final_rule` does not read it, and
+  `result.json` reads **SUPPORTED**.
+- The **independent recount**, committed before any counted game, makes `hand['clean'] == hand['reached']` one of its conditions, so it reads
+  **INDETERMINATE** ("SUPPORTED-if-genuine-and-replay" is its wording for the pass case).
+
+What the records show: in **22 of the 48** MIX games something the player holds fell at the Stage 5 -> 6 change -- `stored_power` in 16 games
+(-95 to -150) and `bomb_fragments` in 8 (two games both). **Deaths and Bombs used carried exactly in all 48 games** (`not_exact` empty everywhere),
+and M161's balance reported no failure at any stage change. The same rule applied to the **SAFE-215 comparator's own 48 games** (which have no switch
+at all: the same child plays Stage 5 and Stage 6) flags **19 of 48** -- `stored_power` in 18 (-100 to -137) and `bomb_fragments` in 1 -- so this is the
+engine's own accounting at a stage change, not something the composition introduced. Which of the two readings governs is the supervisor's ruling; no
+result event is written until it is made, and neither rule was edited after the games were seen.
+
+**Report (decides nothing).**
+
+- **Lives lost by stage, MIX v SAFE:** S1 1 v 12, S2 4 v 13, S3 53 v 55, S4 19 v 26, S5 108 v 110, S6 **154 v 159**. Stages 1-5 are MOVE's M190 numbers
+  (1 / 4 / 53 / 19 / 108) exactly; Stage 6 is 5 lives better than SAFE's own. M190's additive prediction was 344 lives, the composition lost **339**.
+- **Against M190's committed MOVE-WG arm** (same SAFE column, checked): lives 339 v 362, clears 48 v 46, ratio MIX / MOVE-WG 0.936.
+- **Games lost by stage:** MIX 0 at every stage (48 of 48 cleared); SAFE lost 2 games at Stage 6.
+- **Without 48700:** L 0.948 (32 pairs), clears 32 v 32 (D 0) -- the clear gain is 48700's, the lives gain is on all three lineages
+  (per-lineage L 0.976 / 0.919 / 0.816).
+- **Carried into Stage 6 over the 48 games:** 202 lives, 57 Bombs, 23,670 stored power. **Clears with <= 1 life in reserve:** 8 of 48
+  (reserve histogram 0:3, 1:5, 2:17, 3:7, 4:5, 5:9, 6:2). **Frames per lost life:** 14,795.6.
+- **Bombs:** MIX 1,270 used (learned / rule by stage in `bombs_by_source`); SAFE 1,342.
+
+**Decisions.** step 0 486,533 + the 48 games 5,015,718 + the replay 105,078 = **5,607,329** (soft 5.5M, hard 6,490,133; the soft limit is passed by
+107,329 and the hard stop holds). 39 main shards + 9 rest shards, nothing cut, no failed episode. Libraries rebuilt from the same pinned sources in the
+collecting session: normal `7b84b269...`, whole-game `bb1b7fbd...` (`validate_rebuilt_sim` 5/5 PASS), torch 2.9.1.
