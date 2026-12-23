@@ -32,3 +32,31 @@ with SAFE-215 (M178's SAFE arm).
 - **(d)** seed scan of 190694-190699 free; model gates (M182's MOVE, M173's SAFE-215) equal; 328,659 + 46 x 150,090 + 150,090 = 7,382,889 <= 7.5M.
 
 Decisions: identity 102,860; pipeline 102,892; its replay 102,892; probe 20,015 (charged at its worst case: the probe ends after 200 forward passes).
+
+## Result: H190 INDETERMINATE (lane A, 2026-12-23; collected locally on Intel, pinned math env, torch 2.9.1, normal library 93baa403…, whole-game library 0d815bfd…)
+
+Games: `m190-main-20261223` (46 shards, one game each, rc 0 × 46, nothing cut, longest 3.0 h; Intel / AMD runners) + `m190-rest-20261223` (rest-s0, run
+51244467615, the last 2 games 48600 / 173282 and 48700 / 173282, rc 0, nothing cut, 1.7 h, Intel). `collect` (manifests checked) → `cp1/move`, `rest/move`,
+`result.json`; `recompute` reproduces it (`result_reproduced: true`); the separate stdlib recount `recount/raw_recount.py` → `raw_recount.txt` agrees
+(362 / 375, D 0, bootstrap [0.9015, 1.0325], per lineage as below).
+
+| | MOVE-WG | SAFE-215 (M178, committed) |
+|---|---|---|
+| lives lost (48 games) | **362** | 375 |
+| one-credit clears | **46** | 46 |
+| clears by lineage 48500 / 48600 / 48700 | 14 / 16 / 16 | 16 / 16 / 14 |
+| lives lost by lineage | 137 / 121 / 104 | 126 / 124 / 125 |
+
+- **L = 362 / 375 = 0.9653** (bar ≤ 0.93: **missed**); paired bootstrap 95 % [0.9015, 1.0325] (upper < 1.00: **missed**); **D = 0** (bar ≥ 0: met);
+  lineage guard −2 / 0 / +2 (no lineage loses > 2: met); every clear of both arms genuine, no chain / account failure (met); the lowest-seed MOVE clear
+  48500 / 173192 replays equal at every stage start / end (6 stages, 104,251 steps) and passes the game's own `--verify-replay` (desyncs without instant
+  dialogue, as the control expects) (met). FALSIFIED needs L ≥ 1.00 or D ≤ −3: not met. → **INDETERMINATE**.
+- **Report only.** Lives lost by stage MOVE / SAFE: S1 1 / 12, S2 4 / 13, S3 53 / 55, S4 19 / 26, S5 108 / 110, S6 177 / 159 (MOVE's saving is in Stages
+  1–4; it loses more lives in Stage 6). Games lost: Stage 6 only, 2 / 2. Bombs used by stage MOVE / SAFE: 117 / 132, 29 / 54, 192 / 183, 103 / 137, 338 / 352,
+  552 / 484 (total 1,331 / 1,342) — MOVE keeps Bombs through the early stages and spends more in Stage 6. Learned / rule Bombs (attributed stages) by stage
+  MOVE: 105 / 7, 29 / 0, 123 / 6, 83 / 10, 155 / 84, 283 / 106; SAFE: 91 / 22, 49 / 1, 105 / 11, 84 / 17, 147 / 78, 176 / 64. Clears with ≤ 1 life in reserve
+  16 / 18. Frames per lost life 13,753 / 13,665. Per-lineage L 1.087 / 0.976 / 0.832; without 48700: L 1.032 over 32 pairs, clears 30 / 32.
+- **Reading:** M186's stage-level gain carries only partly to the whole game: MOVE loses ~3.5 % fewer lives than SAFE-215, from the early stages, but not the
+  preregistered 7 %, and the gain comes from lineage 48700 (48500 loses more lives and 2 clears). Neither SUPPORTED nor FALSIFIED.
+
+Decisions: step 0 328,659 + main 4,777,085 + rest 201,567 + replay 104,251 = **5,411,562** (soft 6.5M, hard 7.5M).
