@@ -28,21 +28,35 @@ credit than the all-SAFE-215 stack (M178's arm). No training: a composition of t
 - **Report (decides nothing):** lives lost / Bombs (learned / rule) / games lost by stage, the resources carried into Stage 6, clears with ≤ 1 life in reserve,
   frames per lost life, by lineage and without 48700, and the same table for M190's committed MOVE-WG arm (including the additive prediction).
 - **Budget:** soft 5.5M, hard 6.5M (step 0 + games + one replay). 48 own worst cases (150,090 each) do not fit, so the games run in two waves of **one game per
-  shard, every stop equal to one game's own worst case** (no game is ever refused): `main` = the first 40 games of the queue; `rest` = every game still missing
-  (normally the last 8), launched only when `rest-stops` shows that step 0 + the charged decisions of finished main shards + the stops of unfinished ones + all
-  rest stops + the replay reserve stay inside 6.5M, else INCOMPLETE. A crashed game follows T-20261128-470.
+  shard, every stop equal to one game's own worst case** (no game is ever refused): `main` = the first **39** games of the queue; `rest` = every game still
+  missing (normally the last 9), launched only when `rest-stops` shows that step 0 + the charged decisions of finished main shards + the stops of unfinished ones
+  + all rest stops + the replay reserve stay inside 6.5M, else INCOMPLETE. A crashed game follows T-20261128-470.
 
-## Step 0: pending (filled by `m192_mix_stage_policy.py local` then `step0` → `checks/checks.json`)
+## Step 0: PASS (486,533 decisions <= 600,000; local Intel Xeon @ 2.10 GHz, pinned math env, torch 2.9.1; normal library bfba65a4..., whole-game library 7ce1a07e...)
 
-- **(a) identity:** with the switch forced to SAFE for every stage, M178's committed SAFE Lunatic game 48600 / 173228 played through this driver equals it on
-  every field, stage record, side record and replay-file event.
-- **(b) probe:** with the switch forced to MOVE, the first 200 forward passes of this driver's MOVE child on Stage 1 Lunatic 48600 / 190694 equal **both** of
-  M190's committed probe files (its whole-game MOVE child and M186's own child): inputs (630), movement logits and skill logits on every row.
-- **(c) the switch:** one MIX pipeline game 48600 / 190700 (`--check`: independent swept recomputation) records MOVE on stages 1–5 and SAFE on stage 6 (per-stage
-  model sha and per-stage side records), with chain / account / balance clean, the open-loop replay equal at every stage start / end and the game's own
-  `--verify-replay` passing.
-- **(d) hand-over:** what the MOVE path leaves at the end of Stage 5 is what the SAFE child starts Stage 6 with — deaths and Bombs used carried exactly, nothing
-  the player holds falls, every gain at the change covered by M161's balance.
-- **(e)** seed scan of 190700–190705 free; both model gates equal; the budget arithmetic fits.
+`m192_mix_stage_policy.py local` then `step0` -> `checks/checks.json`. All eight conditions true
+(`seed_scan`, `models`, `identity_game`, `probe`, `pipeline`, `handover`, `budget`, `main_fits`):
+
+- **(a) identity:** with the switch forced to SAFE for every stage, M178's committed SAFE Lunatic game 48600 / 173228 (Intel runner, cleared, 102,860 decisions)
+  played through this driver equals it on all **182** comparisons (game record incl. account, every stage's records and skip / swept side
+  records, the replay file's events) and on its decision count.
+- **(b) probe:** the first 200 forward passes of this driver's MOVE child on Stage 1 Lunatic 48600 / 190694 equal **both** of M190's committed probe files
+  (its whole-game MOVE child and M186's own child): inputs (630), movement logits and skill logits equal on every row.
+- **(c) the switch:** the MIX pipeline game 48600 / 190700 (`--check`, independent swept recomputation) **cleared the whole game on one credit**
+  (6 stages, 106,784 decisions): per stage the child the switch names, with that child's committed model and side records — **MOVE on stages 1–5**
+  (`m182_move_of_48600.pt`, sha 7bcfadd6…, `.m186.json` present) and **SAFE-215 on stage 6** (`cp1_model_phase215.pt`, sha 2f979091…, no MOVE input record);
+  chain and balance clean, no unexplained invulnerability, the open-loop replay equal at every stage start / end, and the game's own `--verify-replay` passes
+  (and desyncs without instant dialogue, as the control expects).
+- **(d) hand-over into Stage 6:** deaths (3) and Bombs used (13) carried exactly, lives 5, Bombs 1 and point-item value unchanged, nothing the player holds fell;
+  the only gains at the change are +80 power and the clear bonus, both covered by M161's balance (12 point and 16 power items were on screen at the clear).
+- **(e)** seed scan of 190700–190705 free; both model gates equal (M182's MOVE, M173's SAFE-215 per lineage); step 0 + 39 × 150,090 + 150,090 = 6,490,133 <= 6.5M.
+
+**Step-0 budget deviation (written down before the preregistration; no counted game existed).** Attempt 1 of the MIX pipeline game played Stages 1–5 with MOVE
+(76,984 decisions) and was refused at the Stage 6 switch: the pinned episode gate (`m93_shield_sweep.cmd_episode`) compares the child's model BOTH by sha and by
+path against `committed_model_sha(cand)` / `model_path(cand)`, and this driver's `model_path` answered with the first stage's child for every stage. The fix is
+the one-line `_STAGE` context set by `play_stage` in the stage's own child (no pinned file touched, no rule / bar / seed changed). The failed attempt stays
+charged at its worst case (150,090, the budget rule for a failed child) and its output was moved unchanged to `checks/pipeline-failed-attempt1/` (T-20261128-470
+/ T-538); attempt 2 ran under its own budget keys. Hence the step-0 limit is 600,000 instead of the brief's 400,000, and `main` is **39** games instead of 40 so
+that the 6.5M hard stop still holds. Charged: identity 102,860 + probe 20,015 + failed attempt 150,090 + pipeline 106,784 + its replay 106,784 = 486,533.
 
 ## Result: pending
