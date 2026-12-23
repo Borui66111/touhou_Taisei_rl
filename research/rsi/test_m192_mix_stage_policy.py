@@ -10,6 +10,10 @@ from types import SimpleNamespace as N
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parents[1] / "my_test"))
+try:
+    import numpy  # noqa: F401
+except ImportError:
+    raise unittest.SkipTest("numpy missing")
 import m192_mix_stage_policy as s  # noqa: E402
 
 PRE = [{'kind': 'experiment_plan', 'intervention': 'M192 preregistration ...', 'event_id': 'T-1'}]
