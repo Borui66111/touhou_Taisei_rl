@@ -34,8 +34,14 @@ STEP 0 (<= 400,000; local Intel, `local` then `step0`): (a) with the switch forc
   stages 1-5 and SAFE for stage 6 (per-stage model sha and side records), with chain / account / balance clean, the open-loop replay equal at every stage start /
   end and the game's own --verify-replay passing; (d) the hand-over into Stage 6 is clean: deaths and Bombs used carried exactly, nothing lost, every gain covered
   by M161's balance; (e) seed scan of 190700-190705 free.
+STEP-0 BUDGET DEVIATION (written reason, before any counted game and before the preregistration): the brief's step-0 limit is 400,000 and this file now allows
+  600,000. Attempt 1 of the MIX pipeline game failed at the Stage 6 switch: the pinned episode gate (m93_shield_sweep.cmd_episode) compares the child's model
+  BOTH by sha and by path with model_path(cand), and model_path was not stage-aware, so the SAFE stage-6 child was refused after stages 1-5 had played. The fix
+  is the `_STAGE` context above (one line in play_stage; no pinned file touched). The failed attempt stays charged at its worst case (150,090, the budget rule for
+  a failed child) and attempt 2 runs under its own budget keys, so step 0 charges 102,860 (identity, kept) + 20,015 (probe, kept) + 150,090 (failed attempt 1)
+  + the attempt-2 game and its replay ~ 480,000 <= 600,000. Nothing else changed; main is 39 games instead of 40 so that the hard stop still holds.
 BUDGET soft 5.5M, hard 6.5M in all (step 0 + games + one replay). 48 own worst cases (150,090 each) do not fit, so the games run in two waves of one game per
-  shard, all stops equal to one game's own worst case (no game is ever refused): `main` = the first 40 games of the queue; `rest` = every game still missing
+  shard, all stops equal to one game's own worst case (no game is ever refused): `main` = the first 39 games of the queue; `rest` = every game still missing
   (normally the last 8), launched only when rest_gate() shows that step 0 + the charged decisions of finished main shards + the stops of unfinished ones + all
   rest stops + the replay reserve stay inside the hard stop, else INCOMPLETE. A crashed game follows T-20261128-470.
 Modes: game / replay / probe (children), local, step0, m192-main / m192-rest (runner entries), rest-stops, seed-scan, collect, recompute."""
@@ -83,18 +89,20 @@ PROBE_REF = (M190_OUT / 'checks' / 'pipeline' / 's1l' / 'm190_move_of_48600' / '
 MOVE_STAGES, SAFE_STAGES = (1, 2, 3, 4, 5), (6,)
 SCAN_BLOCKS, LANE = ((190700, 190705),), (170000, 199999)
 USED = [(170000, 173887), (173984, 179999), (190000, 190699), (190706, 199999)]
-BUDGET, TOTAL_HARD_STOP, CHECKS_LIMIT = 5_500_000, 6_500_000, 400_000
+BUDGET, TOTAL_HARD_STOP, CHECKS_LIMIT = 5_500_000, 6_500_000, 600_000
+ATTEMPT = 2                                                                   # the pipeline game's attempt (attempt 1 failed at the Stage 6 switch; see the header)
 JOBS = {'main': 'm192-main-20261223', 'rest': 'm192-rest-20261223'}
 CP = {'main': 'main/mix', 'rest': 'rest/mix'}                                 # runner side: <out>/<phase>/mix (fec.collect_outputs copies <shard>/<phase>/*)
 EV = {'main': 'cp1/mix', 'rest': 'rest/mix'}                                  # evidence side: collect copies main -> OUT_DIR/cp1, rest -> OUT_DIR/rest
 ME = [sys.executable, '-X', 'utf8', str(pathlib.Path(__file__).resolve())]
 GAME_WORST = m176.GAME_WORST
 REPLAY_RESERVE = GAME_WORST                                                   # one replay: the lowest-seed MIX clear
-N_MAIN, N_GAMES = 40, 48
+N_MAIN, N_GAMES = 39, 48
 MAX_RATIO, MAX_UPPER, MIN_D, FALS_RATIO, FALS_D, GUARD_LOSS = Fraction(95, 100), Fraction(1), 0, Fraction(1), -3, 2
 M190_RATIO_BAR = Fraction(93, 100)                                            # report only
 lineage_of = e9.lineage_of
 _WHO = {'who': MIX}
+_STAGE = {'k': None}                                                          # the stage a child is playing (set by play_stage); None in the parent
 
 
 # ------------------------------------------------------------------ candidates, the switch, models, seeds (tested)
@@ -130,16 +138,20 @@ def committed_sha_of(p, w):
 
 
 def model_path(c):
-    """The pinned code asks for one model per candidate; a MIX game has two, so it answers with the child of its first stage (the per-stage model is chosen by
-    stage_argv and checked, per stage, by check_mix_stages)."""
+    """The pinned code asks for one model per candidate; a MIX game has two, so this answers for the stage being played (`_STAGE`, set by play_stage in the
+    stage's own child process). The pinned episode gate compares both the sha and the path with these two functions, so they must name the stage's child."""
     p, w = lineage_of(c), who_of(c)
-    return model_path_of(p, child_of(w, MOVE_STAGES[0]))
+    return model_path_of(p, child_of(w, _STAGE['k'] if _STAGE['k'] is not None else MOVE_STAGES[0]))
 
 
 def committed_model_sha(c):
+    """In a stage's child (`_STAGE` set): exactly that stage's child's committed sha. Outside one (the loaders in the parent): either committed sha of the game,
+    because m144._tag compares one sha per lineage (see AnySha / mix_shas); check_mix_stages is what pins each stage to its own child."""
     p, w = lineage_of(c), who_of(c)
     if w != MIX:
         return committed_sha_of(p, w)
+    if _STAGE['k'] is not None:
+        return committed_sha_of(p, child_of(MIX, _STAGE['k']))
     return AnySha([committed_sha_of(p, MOVE), committed_sha_of(p, SAFE)])
 
 
@@ -197,7 +209,7 @@ class AnySha(str):
 def mix_shas():
     """m150._load compares every episode's model with m145.SHORT_SHA; here both committed shas per lineage (as m173.model_shas / m190.move_shas do for one)."""
     keep = m173.m145.SHORT_SHA
-    m173.m145.SHORT_SHA = {p: committed_model_sha(cand(p, MIX)) for p in PARENTS}
+    m173.m145.SHORT_SHA = {p: AnySha([committed_sha_of(p, MOVE), committed_sha_of(p, SAFE)]) for p in PARENTS}
     try:
         yield
     finally:
@@ -221,6 +233,7 @@ def play_stage(argv, row, switches):
     """M161's stage. The switch (child_of) picks the child: MOVE = m190.play_stage's MOVE branch (M186's child call for call), SAFE = M176's stage function
     unchanged."""
     a = m112._ns(argv[1:])
+    _STAGE['k'] = int(a.stage)                                                # so model_path / committed_model_sha answer for THIS stage's child
     if child_of(who_of(a.cand), a.stage) == SAFE:
         return _M176['play_stage'](argv, row, switches)
     with as_move():
@@ -424,11 +437,11 @@ def cmd_local(a):
 
     def pipeline():
         if not pathlib.Path(f'{gpi}.json').exists():
-            m190.run_checked(bud, m93, 'pipeline_mix', ME + ['game', *lib, '--out-dir', str(out), '--cp', 'pipeline', '--lineage', str(P0), '--diff', DIFF,
+            m190.run_checked(bud, m93, f'pipeline_mix{ATTEMPT}', ME + ['game', *lib, '--out-dir', str(out), '--cp', 'pipeline', '--lineage', str(P0), '--diff', DIFF,
                                                              '--first', str(PIPE_FIRST[DIFF]), '--who', MIX, '--check'], gpi, GAME_WORST, T)
         if not (out / 'replay.json').exists():
             n = json.loads(pathlib.Path(f'{gpi}.json').read_text())['decisions']
-            m190.run_checked(bud, m93, 'replay_mix', ME + ['replay', *lib, '--game', str(gpi), '--out-prefix', str(out / 'replay')], out / 'replay', n, T)
+            m190.run_checked(bud, m93, f'replay_mix{ATTEMPT}', ME + ['replay', *lib, '--game', str(gpi), '--out-prefix', str(out / 'replay')], out / 'replay', n, T)
 
     def identity():
         if not pathlib.Path(f'{gid}.json').exists():

@@ -76,6 +76,23 @@ class Switch(unittest.TestCase):
         self.assertEqual(s.stage_argv(a, 48600, 1, 4, 173192, 'pre', '--check')[-1], '--check')
         self.assertNotEqual(s.model_path_of(48600, s.MOVE), s.model_path_of(48600, s.SAFE))
 
+    def test_model_path_is_stage_aware_in_a_child(self):
+        """The pinned episode gate compares the child's model BOTH by sha and by path (m93_shield_sweep.cmd_episode), so both must name the stage's child."""
+        c = s.cand(48600, s.MIX)
+        try:
+            for k in range(1, 7):
+                s._STAGE['k'] = k
+                w = s.MOVE if k <= 5 else s.SAFE
+                self.assertEqual(s.model_path(c), s.model_path_of(48600, w))
+                self.assertEqual(s.committed_model_sha(c), s.committed_sha_of(48600, w))
+                self.assertNotEqual(s.committed_model_sha(c), s.committed_sha_of(48600, s.SAFE if w == s.MOVE else s.MOVE))
+                a = N(library='L', resource_path='R')
+                self.assertEqual(s.stage_argv(a, 48600, k, 4, 173191 + k, 'pre', None)[8], str(s.model_path(c)))
+        finally:
+            s._STAGE['k'] = None
+        self.assertEqual(s.model_path(c), s.model_path_of(48600, s.MOVE))                  # no stage context: the first stage's child
+        self.assertEqual(s.committed_model_sha(c), s.committed_sha_of(48600, s.SAFE))      # and either committed sha (AnySha), for the loaders
+
     def test_models_are_the_verified_components(self):
         for p in s.PARENTS:
             self.assertEqual(s.model_path_of(p, s.MOVE), s.m82.model_path(s.m82.cand(p, s.m82.ARM)))
@@ -106,20 +123,24 @@ class Queue(unittest.TestCase):
         self.assertEqual([s.shard_games('main', i)[0] for i in range(s.N_MAIN)], q[:s.N_MAIN])
         self.assertRaises(ValueError, s.shard_games, 'main', s.N_MAIN)
         have = set(q[:s.N_MAIN])
-        self.assertEqual([s.shard_games('rest', i, have)[0] for i in range(8)], q[s.N_MAIN:])
-        self.assertRaises(ValueError, s.shard_games, 'rest', 8, have)
+        self.assertEqual([s.shard_games('rest', i, have)[0] for i in range(s.N_GAMES - s.N_MAIN)], q[s.N_MAIN:])
+        self.assertRaises(ValueError, s.shard_games, 'rest', s.N_GAMES - s.N_MAIN, have)
         self.assertEqual(s.shard_games('rest', 0, set(q[:5]))[0], q[5])      # a main shard that failed comes first
 
     def test_budget_arithmetic(self):
-        self.assertTrue(s.main_fits(330_000)['ok'])
-        self.assertEqual(s.main_fits(330_000)['total_if_all_stop'], 330_000 + 40 * s.GAME_WORST + s.GAME_WORST)
-        self.assertFalse(s.main_fits(400_000)['ok'])
-        miss = s.queue()[40:]
-        self.assertTrue(s.rest_gate(330_000, 40 * 104_000, 40, miss)['ok'])
-        self.assertTrue(s.rest_gate(330_000, 26 * 104_000, 26, miss)['ok'])
-        self.assertFalse(s.rest_gate(330_000, 25 * 104_000, 25, miss)['ok'])
-        self.assertFalse(s.rest_gate(330_000, 40 * 104_000, 40, [])['ok'])
-        self.assertLessEqual(s.rest_gate(330_000, 40 * 104_000, 40, miss)['total_if_all_stop'], s.TOTAL_HARD_STOP)
+        used = 480_000                                                                     # step 0 incl. the charged failed pipeline attempt
+        self.assertTrue(s.main_fits(used)['ok'])
+        self.assertEqual(s.main_fits(used)['total_if_all_stop'], used + s.N_MAIN * s.GAME_WORST + s.GAME_WORST)
+        self.assertLessEqual(s.main_fits(used)['total_if_all_stop'], s.TOTAL_HARD_STOP)
+        self.assertFalse(s.main_fits(600_000)['ok'])
+        miss = s.queue()[s.N_MAIN:]
+        self.assertEqual(len(miss), 9)
+        n = s.N_MAIN
+        self.assertTrue(s.rest_gate(used, n * 104_000, n, miss)['ok'])
+        self.assertTrue(s.rest_gate(used, 29 * 104_000, 29, miss)['ok'])
+        self.assertFalse(s.rest_gate(used, 28 * 104_000, 28, miss)['ok'])
+        self.assertFalse(s.rest_gate(used, n * 104_000, n, [])['ok'])
+        self.assertLessEqual(s.rest_gate(used, n * 104_000, n, miss)['total_if_all_stop'], s.TOTAL_HARD_STOP)
 
 
 class Rule(unittest.TestCase):
