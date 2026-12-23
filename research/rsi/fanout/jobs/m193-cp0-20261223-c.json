@@ -1,0 +1,39 @@
+{
+ "job_id": "m193-cp0-20261223",
+ "entry": "research/rsi/m193_layer_switch.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M193 CP0 screen (lane B; prereg T-20261128-644, step 0 PASS 183,721): HYB-M in the final stack with DB off (nodb) / HOLD1 off (noh1) / both off (nob), M186's S6H row 182856-182879, 3 lineages, 216 games; 24 shards of 9, stop 301,510 each (total if all stop 7,499,961 <= 7.5M CP0 cap). Comparators = M186's committed MOVE / SAFE games and M189's committed HYB games; nothing replayed.",
+ "matrix": [
+  {
+   "name": "cp0-s6",
+   "args": [
+    "m193-cp0",
+    "--shard",
+    "6",
+    "--hard-stop",
+    "301510"
+   ]
+  },
+  {
+   "name": "cp0-s7",
+   "args": [
+    "m193-cp0",
+    "--shard",
+    "7",
+    "--hard-stop",
+    "301510"
+   ]
+  },
+  {
+   "name": "cp0-s8",
+   "args": [
+    "m193-cp0",
+    "--shard",
+    "8",
+    "--hard-stop",
+    "301510"
+   ]
+  }
+ ]
+}
