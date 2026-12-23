@@ -1,0 +1,1318 @@
+{
+ "all_clears_genuine": true,
+ "arm_choice_rule": "most genuine clears on S6H; tie -> larger R; exact tie -> NODB, NOH1, NOB",
+ "checkpoint": "CP0",
+ "chosen_arm": null,
+ "clears": {
+  "s6h": {
+   "hyb": 41,
+   "move": 62,
+   "nob": 18,
+   "nodb": 41,
+   "noh1": 18,
+   "safe": 47
+  }
+ },
+ "db_records_ok": true,
+ "decisions": 5576170,
+ "h193": "FALSIFIED (at CP0)",
+ "mechanism": {
+  "hyb": {
+   "bombs_by_source": {
+    "both": {
+     "confirmed": 67,
+     "dead_state": 53,
+     "steps": 71
+    },
+    "learned": {
+     "confirmed": 219,
+     "dead_state": 144,
+     "steps": 228
+    },
+    "rule": {
+     "confirmed": 343,
+     "dead_state": 1389,
+     "steps": 1732
+    }
+   },
+   "hits_by_killer": {
+    "laser": 199,
+    "projectile_end": 178,
+    "projectile_swept_only": 26
+   },
+   "hits_per_1000_alive": 0.20016798216269832,
+   "learned_bombs_per_1000_decisions": 0.1411370613585972,
+   "lives_lost_per_1000_alive": 0.0928819172814506,
+   "rule_bombs_per_1000_decisions": 0.16926577638461132,
+   "shield_overrides_per_1000_decisions": 71.85652973575293
+  },
+  "move": {
+   "bombs_by_source": {
+    "both": {
+     "confirmed": 74,
+     "dead_state": 56,
+     "steps": 83
+    },
+    "learned": {
+     "confirmed": 465,
+     "dead_state": 153,
+     "steps": 470
+    },
+    "rule": {
+     "confirmed": 178,
+     "dead_state": 1200,
+     "steps": 1378
+    }
+   },
+   "hits_by_killer": {
+    "laser": 206,
+    "projectile_end": 199,
+    "projectile_swept_only": 28
+   },
+   "hits_per_1000_alive": 0.20501185328348026,
+   "learned_bombs_per_1000_decisions": 0.2534745768291318,
+   "lives_lost_per_1000_alive": 0.0951671651500682,
+   "rule_bombs_per_1000_decisions": 0.08370774522372071,
+   "shield_overrides_per_1000_decisions": 74.86764300621789
+  },
+  "nob": {
+   "bombs_by_source": {
+    "both": {
+     "confirmed": 19,
+     "dead_state": 1,
+     "steps": 19
+    },
+    "learned": {
+     "confirmed": 157,
+     "dead_state": 4,
+     "steps": 158
+    },
+    "rule": {
+     "confirmed": 528,
+     "dead_state": 1936,
+     "steps": 2464
+    }
+   },
+   "hits_by_killer": {
+    "laser": 112,
+    "projectile_end": 91,
+    "projectile_swept_only": 23
+   },
+   "hits_per_1000_alive": 0.12842813621792779,
+   "learned_bombs_per_1000_decisions": 0.09916984695726061,
+   "lives_lost_per_1000_alive": 0.12558680577062847,
+   "rule_bombs_per_1000_decisions": 0.29750954087178183,
+   "shield_overrides_per_1000_decisions": 69.9970080006401
+  },
+  "nodb": {
+   "bombs_by_source": {
+    "both": {
+     "confirmed": 69,
+     "dead_state": 57,
+     "steps": 73
+    },
+    "learned": {
+     "confirmed": 219,
+     "dead_state": 147,
+     "steps": 228
+    },
+    "rule": {
+     "confirmed": 353,
+     "dead_state": 1510,
+     "steps": 1861
+    }
+   },
+   "hits_by_killer": {
+    "laser": 195,
+    "projectile_end": 174,
+    "projectile_swept_only": 27
+   },
+   "hits_per_1000_alive": 0.19677351070775853,
+   "learned_bombs_per_1000_decisions": 0.14216774213930858,
+   "lives_lost_per_1000_alive": 0.0944115329153387,
+   "rule_bombs_per_1000_decisions": 0.17425421171936087,
+   "shield_overrides_per_1000_decisions": 71.42744311315762
+  },
+  "noh1": {
+   "bombs_by_source": {
+    "both": {
+     "confirmed": 19,
+     "dead_state": 1,
+     "steps": 19
+    },
+    "learned": {
+     "confirmed": 157,
+     "dead_state": 4,
+     "steps": 158
+    },
+    "rule": {
+     "confirmed": 528,
+     "dead_state": 1903,
+     "steps": 2431
+    }
+   },
+   "hits_by_killer": {
+    "laser": 114,
+    "projectile_end": 91,
+    "projectile_swept_only": 23
+   },
+   "hits_per_1000_alive": 0.1294965254605504,
+   "learned_bombs_per_1000_decisions": 0.09911801858575482,
+   "lives_lost_per_1000_alive": 0.12552075494202475,
+   "rule_bombs_per_1000_decisions": 0.2973540557572645,
+   "shield_overrides_per_1000_decisions": 70.31071809314953
+  },
+  "safe": {
+   "bombs_by_source": {
+    "both": {
+     "confirmed": 79,
+     "dead_state": 72,
+     "steps": 105
+    },
+    "learned": {
+     "confirmed": 271,
+     "dead_state": 116,
+     "steps": 525
+    },
+    "rule": {
+     "confirmed": 248,
+     "dead_state": 1061,
+     "steps": 1303
+    }
+   },
+   "hits_by_killer": {
+    "laser": 202,
+    "projectile_end": 165,
+    "projectile_swept_only": 44
+   },
+   "hits_per_1000_alive": 0.19557728848030737,
+   "learned_bombs_per_1000_decisions": 0.16554513777375846,
+   "lives_lost_per_1000_alive": 0.08613014407526919,
+   "rule_bombs_per_1000_decisions": 0.11730055476540599,
+   "shield_overrides_per_1000_decisions": 114.29661999397416
+  }
+ },
+ "passed": [],
+ "per_arm": {
+  "nob": {
+   "D": -44,
+   "R": "1949518/2759801",
+   "arm_clears": 18,
+   "clears": 18,
+   "conditions": {
+    "R": false,
+    "clears": false
+   },
+   "move_clears": 62,
+   "pairs": 72,
+   "pass": false,
+   "ref_clears": 62,
+   "row_D": {
+    "s6h": -44
+   },
+   "row_ratios": {
+    "s6h": "1949518/2759801"
+   }
+  },
+  "nodb": {
+   "D": -21,
+   "R": "222270/250891",
+   "arm_clears": 41,
+   "clears": 41,
+   "conditions": {
+    "R": false,
+    "clears": false
+   },
+   "move_clears": 62,
+   "pairs": 72,
+   "pass": false,
+   "ref_clears": 62,
+   "row_D": {
+    "s6h": -21
+   },
+   "row_ratios": {
+    "s6h": "222270/250891"
+   }
+  },
+  "noh1": {
+   "D": -44,
+   "R": "1950444/2759801",
+   "arm_clears": 18,
+   "clears": 18,
+   "conditions": {
+    "R": false,
+    "clears": false
+   },
+   "move_clears": 62,
+   "pairs": 72,
+   "pass": false,
+   "ref_clears": 62,
+   "row_D": {
+    "s6h": -44
+   },
+   "row_ratios": {
+    "s6h": "1950444/2759801"
+   }
+  }
+ },
+ "per_lineage": {
+  "s6h": {
+   "hyb": {
+    "48500": 12,
+    "48600": 11,
+    "48700": 18
+   },
+   "move": {
+    "48500": 18,
+    "48600": 20,
+    "48700": 24
+   },
+   "nob": {
+    "48500": 8,
+    "48600": 4,
+    "48700": 6
+   },
+   "nodb": {
+    "48500": 11,
+    "48600": 12,
+    "48700": 18
+   },
+   "noh1": {
+    "48500": 8,
+    "48600": 4,
+    "48700": 6
+   },
+   "safe": {
+    "48500": 21,
+    "48600": 15,
+    "48700": 11
+   }
+  }
+ },
+ "phase": "cp0",
+ "report_v_hyb": {
+  "nob": {
+   "D": -23,
+   "R": "1949518/2444855",
+   "arm_clears": 18,
+   "pairs": 72,
+   "ref_clears": 41,
+   "row_D": {
+    "s6h": -23
+   },
+   "row_ratios": {
+    "s6h": "1949518/2444855"
+   }
+  },
+  "nodb": {
+   "D": 0,
+   "R": "488994/488971",
+   "arm_clears": 41,
+   "pairs": 72,
+   "ref_clears": 41,
+   "row_D": {
+    "s6h": 0
+   },
+   "row_ratios": {
+    "s6h": "488994/488971"
+   }
+  },
+  "noh1": {
+   "D": -23,
+   "R": "114732/143815",
+   "arm_clears": 18,
+   "pairs": 72,
+   "ref_clears": 41,
+   "row_D": {
+    "s6h": -23
+   },
+   "row_ratios": {
+    "s6h": "114732/143815"
+   }
+  }
+ },
+ "report_v_safe": {
+  "nob": {
+   "D": -29,
+   "R": "974759/1276392",
+   "arm_clears": 18,
+   "pairs": 72,
+   "ref_clears": 47,
+   "row_D": {
+    "s6h": -29
+   },
+   "row_ratios": {
+    "s6h": "974759/1276392"
+   }
+  },
+  "nodb": {
+   "D": -6,
+   "R": "407495/425464",
+   "arm_clears": 41,
+   "pairs": 72,
+   "ref_clears": 47,
+   "row_D": {
+    "s6h": -6
+   },
+   "row_ratios": {
+    "s6h": "407495/425464"
+   }
+  },
+  "noh1": {
+   "D": -29,
+   "R": "162537/212732",
+   "arm_clears": 18,
+   "pairs": 72,
+   "ref_clears": 47,
+   "row_D": {
+    "s6h": -29
+   },
+   "row_ratios": {
+    "s6h": "162537/212732"
+   }
+  }
+ },
+ "runners": {
+  "cp0": {
+   "cp0-s0": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "rc": 0,
+    "run": "51343003562",
+    "wall_s": 8868.0
+   },
+   "cp0-s1": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "rc": 0,
+    "run": "51343003562",
+    "wall_s": 5492.5
+   },
+   "cp0-s10": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "rc": 0,
+    "run": "51343158386",
+    "wall_s": 8052.9
+   },
+   "cp0-s11": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "rc": 0,
+    "run": "51343158386",
+    "wall_s": 5360.1
+   },
+   "cp0-s12": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 1,
+    "run": "51343202720",
+    "wall_s": 6708.3
+   },
+   "cp0-s13": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "rc": 0,
+    "run": "51343202720",
+    "wall_s": 8942.3
+   },
+   "cp0-s14": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "rc": 0,
+    "run": "51343202720",
+    "wall_s": 5501.2
+   },
+   "cp0-s15": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "rc": 0,
+    "run": "51343248687",
+    "wall_s": 9579.8
+   },
+   "cp0-s16": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "rc": 0,
+    "run": "51343248687",
+    "wall_s": 5573.2
+   },
+   "cp0-s17": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "rc": 0,
+    "run": "51343248687",
+    "wall_s": 5287.5
+   },
+   "cp0-s18": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "rc": 0,
+    "run": "51343335078",
+    "wall_s": 8422.9
+   },
+   "cp0-s19": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 0,
+    "run": "51343335078",
+    "wall_s": 6365.0
+   },
+   "cp0-s2": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 0,
+    "run": "51343003562",
+    "wall_s": 6237.6
+   },
+   "cp0-s20": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "rc": 0,
+    "run": "51343335078",
+    "wall_s": 5628.8
+   },
+   "cp0-s21": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "rc": 0,
+    "run": "51343383685",
+    "wall_s": 6841.9
+   },
+   "cp0-s22": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 0,
+    "run": "51343383685",
+    "wall_s": 7462.7
+   },
+   "cp0-s23": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "rc": 0,
+    "run": "51343383685",
+    "wall_s": 5576.4
+   },
+   "cp0-s3": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "rc": 0,
+    "run": "51343047159",
+    "wall_s": 8165.3
+   },
+   "cp0-s4": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "rc": 0,
+    "run": "51343047159",
+    "wall_s": 10004.5
+   },
+   "cp0-s5": {
+    "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "rc": 0,
+    "run": "51343047159",
+    "wall_s": 11229.1
+   },
+   "cp0-s6": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "rc": 0,
+    "run": "51343092482",
+    "wall_s": 8676.7
+   },
+   "cp0-s7": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 0,
+    "run": "51343092482",
+    "wall_s": 6220.3
+   },
+   "cp0-s8": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "rc": 0,
+    "run": "51343092482",
+    "wall_s": 6227.4
+   },
+   "cp0-s9": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "rc": 0,
+    "run": "51343158386",
+    "wall_s": 9592.2
+   }
+  },
+  "rest0": {
+   "rest0-s0": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "rc": 0,
+    "run": "51405815840",
+    "wall_s": 1642.9
+   }
+  }
+ },
+ "self_continue": false,
+ "switch_effect": {
+  "nob": {
+   "cancelled": 0,
+   "db_requests": 22,
+   "episodes": 72,
+   "hold1_cancellable": 230,
+   "suppressed": 252
+  },
+  "nodb": {
+   "cancelled": 11799,
+   "db_requests": 138,
+   "episodes": 72,
+   "hold1_cancellable": 11799,
+   "suppressed": 138
+  },
+  "noh1": {
+   "cancelled": 0,
+   "db_requests": 2,
+   "episodes": 72,
+   "hold1_cancellable": 230,
+   "suppressed": 230
+  }
+ },
+ "switches": {
+  "nob": {
+   "aim": true,
+   "contact": "ltc",
+   "db": false,
+   "hold1": false,
+   "life5": true
+  },
+  "nodb": {
+   "aim": true,
+   "contact": "ltc",
+   "db": false,
+   "hold1": true,
+   "life5": true
+  },
+  "noh1": {
+   "aim": true,
+   "contact": "ltc",
+   "db": true,
+   "hold1": false,
+   "life5": true
+  }
+ },
+ "tables": {
+  "s6h": {
+   "hyb": {
+    "alive_frames": 2013309,
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 67,
+      "dead_state": 53,
+      "steps": 71
+     },
+     "learned": {
+      "confirmed": 219,
+      "dead_state": 144,
+      "steps": 228
+     },
+     "rule": {
+      "confirmed": 343,
+      "dead_state": 1389,
+      "steps": 1732
+     }
+    },
+    "deaths": 187,
+    "endings": {
+     "alive_when_cut": 0,
+     "clear_frames": {
+      "max": 31277,
+      "median": 29773,
+      "min": 28157
+     },
+     "cleared": 41,
+     "clears_by_30000": 27,
+     "cut_episodes": [],
+     "episodes": 72,
+     "lost": 31,
+     "share_cut_above_5_percent": false
+    },
+    "hits_by_killer": {
+     "laser": 199,
+     "projectile_end": 178,
+     "projectile_swept_only": 26
+    },
+    "native_bombs_used": 648,
+    "overrides": {
+     "decisions": 2026399,
+     "fallbacks_per_1000": 50.86165162931881,
+     "overrides": 145610,
+     "per_1000": 71.85652973575293
+    }
+   },
+   "move": {
+    "alive_frames": 2112073,
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 74,
+      "dead_state": 56,
+      "steps": 83
+     },
+     "learned": {
+      "confirmed": 465,
+      "dead_state": 153,
+      "steps": 470
+     },
+     "rule": {
+      "confirmed": 178,
+      "dead_state": 1200,
+      "steps": 1378
+     }
+    },
+    "deaths": 201,
+    "endings": {
+     "alive_when_cut": 0,
+     "clear_frames": {
+      "max": 31668,
+      "median": 29609,
+      "min": 28302
+     },
+     "cleared": 62,
+     "clears_by_30000": 39,
+     "cut_episodes": [],
+     "episodes": 72,
+     "lost": 10,
+     "share_cut_above_5_percent": false
+    },
+    "hits_by_killer": {
+     "laser": 206,
+     "projectile_end": 199,
+     "projectile_swept_only": 28
+    },
+    "native_bombs_used": 740,
+    "overrides": {
+     "decisions": 2126446,
+     "fallbacks_per_1000": 51.1336756259035,
+     "overrides": 159202,
+     "per_1000": 74.86764300621789
+    }
+   },
+   "nob": {
+    "alive_frames": 1759739,
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 19,
+      "dead_state": 1,
+      "steps": 19
+     },
+     "learned": {
+      "confirmed": 157,
+      "dead_state": 4,
+      "steps": 158
+     },
+     "rule": {
+      "confirmed": 528,
+      "dead_state": 1936,
+      "steps": 2464
+     }
+    },
+    "deaths": 221,
+    "endings": {
+     "alive_when_cut": 0,
+     "clear_frames": {
+      "max": 30965,
+      "median": 29925,
+      "min": 28536
+     },
+     "cleared": 18,
+     "clears_by_30000": 13,
+     "cut_episodes": [],
+     "episodes": 72,
+     "lost": 54,
+     "share_cut_above_5_percent": false
+    },
+    "hits_by_killer": {
+     "laser": 112,
+     "projectile_end": 91,
+     "projectile_swept_only": 23
+    },
+    "native_bombs_used": 704,
+    "overrides": {
+     "decisions": 1774733,
+     "fallbacks_per_1000": 50.095986269483916,
+     "overrides": 124226,
+     "per_1000": 69.9970080006401
+    }
+   },
+   "nodb": {
+    "alive_frames": 2012466,
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 69,
+      "dead_state": 57,
+      "steps": 73
+     },
+     "learned": {
+      "confirmed": 219,
+      "dead_state": 147,
+      "steps": 228
+     },
+     "rule": {
+      "confirmed": 353,
+      "dead_state": 1510,
+      "steps": 1861
+     }
+    },
+    "deaths": 190,
+    "endings": {
+     "alive_when_cut": 0,
+     "clear_frames": {
+      "max": 31277,
+      "median": 29759,
+      "min": 28157
+     },
+     "cleared": 41,
+     "clears_by_30000": 28,
+     "cut_episodes": [],
+     "episodes": 72,
+     "lost": 31,
+     "share_cut_above_5_percent": false
+    },
+    "hits_by_killer": {
+     "laser": 195,
+     "projectile_end": 174,
+     "projectile_swept_only": 27
+    },
+    "native_bombs_used": 641,
+    "overrides": {
+     "decisions": 2025776,
+     "fallbacks_per_1000": 51.034763962057006,
+     "overrides": 144696,
+     "per_1000": 71.42744311315762
+    }
+   },
+   "noh1": {
+    "alive_frames": 1760665,
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 19,
+      "dead_state": 1,
+      "steps": 19
+     },
+     "learned": {
+      "confirmed": 157,
+      "dead_state": 4,
+      "steps": 158
+     },
+     "rule": {
+      "confirmed": 528,
+      "dead_state": 1903,
+      "steps": 2431
+     }
+    },
+    "deaths": 221,
+    "endings": {
+     "alive_when_cut": 0,
+     "clear_frames": {
+      "max": 30965,
+      "median": 29925,
+      "min": 28536
+     },
+     "cleared": 18,
+     "clears_by_30000": 13,
+     "cut_episodes": [],
+     "episodes": 72,
+     "lost": 54,
+     "share_cut_above_5_percent": false
+    },
+    "hits_by_killer": {
+     "laser": 114,
+     "projectile_end": 91,
+     "projectile_swept_only": 23
+    },
+    "native_bombs_used": 706,
+    "overrides": {
+     "decisions": 1775661,
+     "fallbacks_per_1000": 50.346884906522135,
+     "overrides": 124848,
+     "per_1000": 70.31071809314953
+    }
+   },
+   "safe": {
+    "alive_frames": 2101471,
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 79,
+      "dead_state": 72,
+      "steps": 105
+     },
+     "learned": {
+      "confirmed": 271,
+      "dead_state": 116,
+      "steps": 525
+     },
+     "rule": {
+      "confirmed": 248,
+      "dead_state": 1061,
+      "steps": 1303
+     }
+    },
+    "deaths": 181,
+    "endings": {
+     "alive_when_cut": 0,
+     "clear_frames": {
+      "max": 32440,
+      "median": 30632,
+      "min": 28685
+     },
+     "cleared": 47,
+     "clears_by_30000": 8,
+     "cut_episodes": [],
+     "episodes": 72,
+     "lost": 25,
+     "share_cut_above_5_percent": false
+    },
+    "hits_by_killer": {
+     "laser": 202,
+     "projectile_end": 165,
+     "projectile_swept_only": 44
+    },
+    "native_bombs_used": 634,
+    "overrides": {
+     "decisions": 2114227,
+     "fallbacks_per_1000": 56.35440281483493,
+     "overrides": 241649,
+     "per_1000": 114.29661999397416
+    }
+   }
+  }
+ },
+ "task": "M193",
+ "thresholds": {
+  "R": 0.98,
+  "clears_at_least": "M186 MOVE-stack on S6H"
+ },
+ "values": {
+  "s6h": {
+   "hyb": [
+    29090,
+    40000,
+    25483,
+    22865,
+    40000,
+    40000,
+    40000,
+    40000,
+    24535,
+    40000,
+    40000,
+    26660,
+    25528,
+    27930,
+    40000,
+    28475,
+    23293,
+    28178,
+    40000,
+    27317,
+    40000,
+    40000,
+    22992,
+    40000,
+    29165,
+    40000,
+    26040,
+    27328,
+    23384,
+    40000,
+    40000,
+    26958,
+    28011,
+    40000,
+    23918,
+    29201,
+    23319,
+    23140,
+    25637,
+    40000,
+    40000,
+    26544,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    23006,
+    40000,
+    40000,
+    40000,
+    26439,
+    40000,
+    40000,
+    40000,
+    28304,
+    40000,
+    21604,
+    40000,
+    26180,
+    40000,
+    26699,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    27632,
+    40000,
+    40000,
+    40000,
+    40000
+   ],
+   "move": [
+    40000,
+    40000,
+    40000,
+    40000,
+    27906,
+    28335,
+    28819,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    28639,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    29152,
+    40000,
+    28849,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    27160,
+    40000,
+    40000,
+    24633,
+    27286,
+    40000,
+    40000,
+    40000,
+    40000,
+    29022,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000
+   ],
+   "nob": [
+    24044,
+    40000,
+    40000,
+    22145,
+    40000,
+    20013,
+    26735,
+    23820,
+    21032,
+    20780,
+    29540,
+    23227,
+    40000,
+    40000,
+    40000,
+    21211,
+    24071,
+    24250,
+    19898,
+    21917,
+    40000,
+    40000,
+    22770,
+    20749,
+    19933,
+    27144,
+    19466,
+    40000,
+    40000,
+    19759,
+    22993,
+    23099,
+    19856,
+    28093,
+    24449,
+    20886,
+    17722,
+    23379,
+    21389,
+    19443,
+    21852,
+    40000,
+    26910,
+    40000,
+    25918,
+    27936,
+    22907,
+    23181,
+    22349,
+    21203,
+    28567,
+    21659,
+    40000,
+    40000,
+    21647,
+    20114,
+    23466,
+    25813,
+    22131,
+    40000,
+    23544,
+    40000,
+    22742,
+    20088,
+    40000,
+    40000,
+    21469,
+    22528,
+    27484,
+    22134,
+    20845,
+    19218
+   ],
+   "nodb": [
+    29090,
+    23176,
+    25483,
+    22865,
+    40000,
+    40000,
+    40000,
+    40000,
+    24762,
+    40000,
+    40000,
+    26660,
+    26850,
+    27930,
+    40000,
+    28475,
+    23293,
+    28178,
+    40000,
+    27317,
+    40000,
+    40000,
+    22992,
+    40000,
+    29165,
+    40000,
+    26040,
+    27328,
+    26997,
+    40000,
+    40000,
+    40000,
+    26170,
+    40000,
+    23918,
+    29201,
+    22778,
+    27602,
+    25637,
+    40000,
+    40000,
+    26544,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    23006,
+    40000,
+    28855,
+    40000,
+    21571,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    21691,
+    27065,
+    40000,
+    40000,
+    26699,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    27632,
+    40000,
+    40000,
+    40000,
+    40000
+   ],
+   "noh1": [
+    24044,
+    40000,
+    40000,
+    22145,
+    40000,
+    20013,
+    26735,
+    23820,
+    21032,
+    20780,
+    29540,
+    23227,
+    40000,
+    40000,
+    40000,
+    21211,
+    24071,
+    24250,
+    19898,
+    21917,
+    40000,
+    40000,
+    22770,
+    20749,
+    19933,
+    27144,
+    19466,
+    40000,
+    40000,
+    19759,
+    22993,
+    23099,
+    19856,
+    28093,
+    24449,
+    20886,
+    17722,
+    23379,
+    21389,
+    19903,
+    21852,
+    40000,
+    26910,
+    40000,
+    25918,
+    27936,
+    22907,
+    23181,
+    22349,
+    21203,
+    28567,
+    21659,
+    40000,
+    40000,
+    21647,
+    20114,
+    23466,
+    25813,
+    22131,
+    40000,
+    23544,
+    40000,
+    22742,
+    20554,
+    40000,
+    40000,
+    21469,
+    22528,
+    27484,
+    22134,
+    20845,
+    19218
+   ],
+   "safe": [
+    40000,
+    40000,
+    23349,
+    40000,
+    22265,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    29682,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    29770,
+    29026,
+    40000,
+    40000,
+    40000,
+    29788,
+    40000,
+    40000,
+    28686,
+    28559,
+    40000,
+    40000,
+    40000,
+    40000,
+    40000,
+    29801,
+    40000,
+    40000,
+    28958,
+    40000,
+    29515,
+    40000,
+    30010,
+    40000,
+    40000,
+    28584,
+    22620,
+    40000,
+    30574,
+    24013,
+    40000,
+    26287,
+    24547,
+    40000,
+    28005,
+    40000,
+    28341,
+    40000,
+    40000,
+    40000,
+    24395,
+    27055,
+    20446,
+    40000,
+    27274,
+    40000,
+    21234,
+    40000
+   ]
+  }
+ },
+ "verdict": "MISS"
+}
