@@ -1,5 +1,6 @@
 """Pure tests for M191 (m191_move2_refit.py); no simulator, no game, no torch. Must run in its own process, not together with test_m191_cp1_eval.py:
 both rebind the pinned M174 driver at import (CI runs them per file)."""
+import json
 import pathlib
 import sys
 import unittest
@@ -127,7 +128,11 @@ class Models(unittest.TestCase):
             self.assertEqual(s.move_sha(p), s.MOVE_SHA[p])
             self.assertEqual(s.committed_model_sha(s.cand(p)), s.MOVE_SHA[p])
         self.assertEqual(s.committed_model_sha('m182_move_of_48600'), s.MOVE_SHA[48600])
-        self.assertIsNone(s.committed_model_sha(s.cand(48600, s.ARM)))                 # no fit, no G1 yet
+        g1 = s.OUT_DIR / 'g1.json'
+        if not g1.exists():
+            self.assertIsNone(s.committed_model_sha(s.cand(48600, s.ARM)))             # no G1 yet
+        else:                                                                          # G1 read: MOVE-2 = the G1 record's fit
+            self.assertEqual(s.committed_model_sha(s.cand(48600, s.ARM)), json.loads(g1.read_text())['fits']['48600']['model_sha256'])
 
 
 if __name__ == '__main__':
