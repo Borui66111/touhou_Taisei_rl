@@ -1,0 +1,19 @@
+{
+ "job_id": "m193-rest0-20261223",
+ "entry": "research/rsi/m193_layer_switch.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M193 CP0 rest wave (lane B; prereg T-20261128-644): the one S6H game cut by shard 12's budget reservation (s6h noh1 of 48700, seed 182878 -- shard 12 settled 8 of 9 games at 220,059 and the 9th was refused because the concurrent jobs' worst-case reserves filled the 301,510 shard stop). Same arm, seed, switches and caps as the CP0 phase; stop 40,015 from rest-stops --phase cp0 --used 5,738,846 (total if it stops 5,858,891 <= the 7.5M CP0 cap).",
+ "matrix": [
+  {
+   "name": "rest0-s0",
+   "args": [
+    "m193-rest0",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "40015"
+   ]
+  }
+ ]
+}
