@@ -222,6 +222,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m191_move2_refit.py', 'research/rsi/m191_cp1_e
 ALLOWED_MODES |= {'m191-data', 'm191-fit', 'm191-cp1', 'm191-rest'}
 ALLOWED_ENTRIES |= {'research/rsi/m193_layer_switch.py'}   # m193: M193 HYB-M in the final stack with the death-bomb layer / HOLD1 switched off, CP0 screen + CP1 (lane B)
 ALLOWED_MODES |= {'m193-cp0', 'm193-cp1', 'm193-rest0', 'm193-rest1'}
+ALLOWED_ENTRIES |= {'research/rsi/m192_mix_stage_policy.py'}   # m192: M192 per-stage policy composition over the whole Lunatic game (MOVE's child on Stages 1-5, SAFE-215's on Stage 6) v M178's committed SAFE-215 games (lane A)
+ALLOWED_MODES |= {'m192-main', 'm192-rest'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
