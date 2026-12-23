@@ -25,12 +25,16 @@ CP1 (the full M186 panel, best arm only): the S6H row is the arm's own CP0 games
   FALSIFIED iff D <= 0 OR R < 1.00. Else INDETERMINATE.
   DISCLOSED in the preregistration: the arm is chosen on the S6H row, which is half of the primary comparison, so CP1's D is optimistically biased; the S6L row
   alone (48 pairs, never seen when the arm was chosen) is reported next to it.
-STEP 0 (<= 200,000; the brief's 150,000 covers M189's one identity + one pipeline + one replay, this task needs one identity + three pipeline games + three
-  replays -- written reason, G7 compute rule): pins, model gates (both networks of every arm), strict seed scan of 187750-187755;
-  (i) identity: the ID arm reproduces a committed M189 HYB-stack game (Intel runner) on every field and record;
+STEP 0 (<= 300,000; the brief's 150,000 covers M189's one identity + one pipeline + one replay, this task needs one identity + three pipeline games + three
+  replays, and Stage 6 Hard games here run to ~31,000 decisions -- written reason, G7 compute rule): pins, model gates (both networks of every arm), strict seed
+  scan of 187750-187755;
+  (i) identity: the ID arm reproduces a committed M189 HYB-stack game (Intel runner, both switched layers acting in it) on every field and record;
   (ii) one pipeline game per candidate arm (S6H 48600 / 187750-187752): chain / account / balance clean, every layer's record check, replay digest-equal;
   (iii) the switch really changed behaviour: per arm, the number of decisions at which the switched-off layer would have fired and did not
-       (DB: its logged requests, none of which became a pending Bomb; HOLD1: its logged alive requests with stock 1, none of which was cancelled).
+       (DB: its logged requests, none of which became a pending Bomb; HOLD1: its logged alive requests with stock 1, none of which was cancelled). The records
+       prove the switch per arm (layer off, nothing fired); the COUNT is reported, and at least one suppressed firing over the three pipeline games is required,
+       because the death-bomb layer fires only a handful of times in a whole panel (M189: 0-1 requests per game), so demanding one per arm in one game would
+       turn step 0 into a coin toss. The per-arm counts over all 216 CP0 games are reported with the CP0 screen.
 BUDGET: step 0 <= 0.2M, CP0 <= 7.5M, total soft 10M, hard 12M. CP0: 24 shards of 9 S6H games; CP1: 12 shards of 10 games (S6L first, then the guards);
   cut games -> `m193-rest0` / `m193-rest1` within the hard stop, else INCOMPLETE.
 Modes: episode / replay / alone-logits (children), step0, m193-cp0 / m193-cp1 / m193-rest0 / m193-rest1 (runner entries), cp0-stops, cp1-stops, rest-stops,
@@ -85,7 +89,7 @@ PIPE_SEED = {NODB: 187750, NOH1: 187751, NOB: 187752}
 SCAN_BLOCKS = ((187750, 187755),)
 SCAN_BLOCK, LANE_B = SCAN_BLOCKS[0], m189.LANE_B
 USED = [(187500, 187749), (187756, 187999), (42152, 42167), (43000, 43099)]
-CHECKS_LIMIT = 200_000
+CHECKS_LIMIT = 300_000
 CP0_SHARDS, CP1_SHARDS, REST_SHARDS = 24, 12, 3
 BUDGET, CP0_HARD_STOP, TOTAL_HARD_STOP = 10_000_000, 7_500_000, 12_000_000
 JOBS = {'cp0': 'm193-cp0-20261223', 'cp1': 'm193-cp1-20261223', 'rest0': 'm193-rest0-20261223', 'rest1': 'm193-rest1-20261223'}
@@ -656,9 +660,9 @@ def step0_pass(res):
     for w in ARMS:
         p = pipes.get(w) or {}
         ok = ok and bool(p.get('cap') == CAP40 and (p.get('swept') or {}).get('independent') and p.get('side_records_bad') == []
-                         and (p.get('genuine') is None or p['genuine'][0]) and (p.get('replay') or {}).get('pass') and (p.get('replay') or {}).get('digest_equal')
-                         and (p.get('switch_effect') or {}).get('suppressed', 0) > 0)
-    return ok
+                         and (p.get('genuine') is None or p['genuine'][0]) and (p.get('replay') or {}).get('pass') and (p.get('replay') or {}).get('digest_equal'))
+    # the records above already prove, per arm, that the switched-off layer is off and never acted; one suppressed firing over the three games is required
+    return ok and sum((pipes.get(w) or {}).get('switch_effect', {}).get('suppressed', 0) for w in ARMS) > 0
 
 
 def cmd_step0(a):
