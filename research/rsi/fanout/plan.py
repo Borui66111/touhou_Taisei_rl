@@ -220,6 +220,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m190_move_whole_game.py'}   # m190: M190 MOVE'
 ALLOWED_MODES |= {'m190-main', 'm190-rest'}
 ALLOWED_ENTRIES |= {'research/rsi/m191_move2_refit.py', 'research/rsi/m191_cp1_eval.py'}   # m191: M191 MOVE-2 = one more on-policy refit round of M182's recipe from MOVE: data, fits; CP1 MOVE-2 v MOVE alone (lane B)
 ALLOWED_MODES |= {'m191-data', 'm191-fit', 'm191-cp1', 'm191-rest'}
+ALLOWED_ENTRIES |= {'research/rsi/m193_layer_switch.py'}   # m193: M193 HYB-M in the final stack with the death-bomb layer / HOLD1 switched off, CP0 screen + CP1 (lane B)
+ALLOWED_MODES |= {'m193-cp0', 'm193-cp1', 'm193-rest0', 'm193-rest1'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
