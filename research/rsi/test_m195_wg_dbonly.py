@@ -379,6 +379,19 @@ class Comparator(unittest.TestCase):
         self.assertEqual(r['clears'][s.MIX], 48)
         self.assertEqual(sorted(int(k) for k in r['by_stage']), list(range(1, 7)))
 
+    def test_the_default_comparator_order_is_the_queue_not_the_plain_order(self):
+        """compute() zips `mine` (queue order) against the comparator, so the default order must BE queue().
+
+        M192's queue rotates the lineage order every four seed groups; the plain seed-major x parent list is the
+        same 48 starts in a different order from index 12 on, which raised 'unpaired games' at the final phase on
+        2026-12-25 (CP0 passed because it names its own subset)."""
+        plain = [(p, x) for x in s.FIRST[s.DIFF] for p in s.PARENTS]
+        self.assertEqual(sorted(plain), sorted(s.queue()))
+        self.assertNotEqual(plain, s.queue())
+        self.assertEqual(plain[:12], s.queue()[:12])
+        self.assertEqual(s.reference_order(), s.queue())
+        self.assertEqual(len(s.reference_order()), 48)
+
     def test_the_comparator_games_are_m192s_own_48_starts(self):
         res = json.loads((s.M192_OUT / 'result.json').read_text())
         self.assertEqual(sorted(res['where']), sorted(f'{p}_{x}' for x in s.FIRST['l'] for p in s.PARENTS))

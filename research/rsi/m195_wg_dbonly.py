@@ -408,7 +408,7 @@ def m192_reference(games=None):
     if man.get('result.json') != fec.sha256(M192_OUT / 'result.json'):
         raise RuntimeError('M192 manifest mismatch result.json')
     loc = {f'{p}_{x}': res['where'][f'{p}_{x}'] for x in FIRST[DIFF] for p in PARENTS}
-    want = [(p, x) for x in FIRST[DIFF] for p in PARENTS] if games is None else list(games)
+    want = list(reference_order()) if games is None else list(games)
     out = []
     with as_m192():
         for p, x in want:
@@ -434,6 +434,17 @@ def m192_result():
 # ------------------------------------------------------------------ queue, phases, shards, stops (pure)
 def queue():
     return m192.queue()
+
+
+def reference_order():
+    """The order m192_reference() uses when no subset is named: exactly queue().
+
+    M192's own queue is seed-group-major with the lineage order rotating every four groups, so the plain
+    [(p, x) for x in FIRST[DIFF] for p in PARENTS] list holds the same 48 starts in a DIFFERENT order from
+    index 12 on. compute() pairs `mine` against the comparator with zip() and raises 'unpaired games' on the
+    first mismatch, which is exactly what the final phase hit on 2026-12-25 (CP0 passed only because it names
+    its own subset). Pairing is by (lineage, first seed) identity either way: no bar, panel or arm changes."""
+    return queue()
 
 
 def phase_games(phase):
