@@ -1,0 +1,171 @@
+{
+ "games": 48,
+ "difficulty": "h",
+ "lives_lost": {
+  "mix": 248,
+  "safe": 269
+ },
+ "L": "248/269",
+ "L_float": 0.921933,
+ "bootstrap95": [
+  0.845018,
+  1.007782
+ ],
+ "clears": {
+  "mix": 48,
+  "safe": 47
+ },
+ "D": 1,
+ "per_lineage_clears": {
+  "48500": {
+   "mix": 16,
+   "safe": 15
+  },
+  "48600": {
+   "mix": 16,
+   "safe": 16
+  },
+  "48700": {
+   "mix": 16,
+   "safe": 16
+  }
+ },
+ "per_lineage_lives_lost": {
+  "48500": [
+   89,
+   91
+  ],
+  "48600": [
+   81,
+   87
+  ],
+  "48700": [
+   78,
+   91
+  ]
+ },
+ "guard_ok": true,
+ "switch_stage_models": {
+  "right": 288,
+  "wrong": []
+ },
+ "handover_gate": {
+  "reached": 48,
+  "gate_pass": 48,
+  "gate_violations": [],
+  "reported_falls_by_quantity": {
+   "stored_power": 13
+  },
+  "games_with_reported_falls": 13
+ },
+ "handover_gate_ok": true,
+ "by_stage_lives_bombs_gameslost": {
+  "1": {
+   "mix": [
+    0,
+    102,
+    0
+   ],
+   "safe": [
+    4,
+    109,
+    0
+   ]
+  },
+  "2": {
+   "mix": [
+    4,
+    18,
+    0
+   ],
+   "safe": [
+    1,
+    15,
+    0
+   ]
+  },
+  "3": {
+   "mix": [
+    36,
+    159,
+    0
+   ],
+   "safe": [
+    36,
+    134,
+    0
+   ]
+  },
+  "4": {
+   "mix": [
+    7,
+    58,
+    0
+   ],
+   "safe": [
+    14,
+    98,
+    0
+   ]
+  },
+  "5": {
+   "mix": [
+    93,
+    290,
+    0
+   ],
+   "safe": [
+    91,
+    303,
+    0
+   ]
+  },
+  "6": {
+   "mix": [
+    108,
+    344,
+    0
+   ],
+   "safe": [
+    123,
+    363,
+    1
+   ]
+  }
+ },
+ "also_meets_m190_bar_0.93": true,
+ "without_48700_L": 0.955056,
+ "decisions_mix": 5050978,
+ "report_only_strict_rule_on_the_switch_free_comparator": {
+  "h": {
+   "games": 48,
+   "flagged_by_the_strict_rule": 18,
+   "kinds": {
+    "bomb_fragments": 1,
+    "stored_power": 17
+   }
+  },
+  "l": {
+   "games": 48,
+   "flagged_by_the_strict_rule": 19,
+   "kinds": {
+    "stored_power": 18,
+    "bomb_fragments": 1
+   }
+  }
+ },
+ "gated_here": [
+  "L <= 0.95",
+  "bootstrap 95 % upper < 1.00",
+  "D >= 0",
+  "no lineage loses > 2 clears",
+  "per-stage switch",
+  "hand-over gate"
+ ],
+ "deferred_to_the_driver": [
+  "genuineness of every clear",
+  "the lowest-seed clear replay",
+  "M161 stage-change balance"
+ ],
+ "verdict_by_numbers": "INDETERMINATE"
+}

@@ -73,3 +73,29 @@ lives ratio carries the test and the clears bar is a guard.
 - `result.json` — the verdict under the bars above, with `gating_checks`, `reporting_checks`, `handover_gate` and the report.
 - `recount/raw_recount.py` — the independent stdlib recount (no project import) of L, D, the bootstrap, the per-stage switch and the hand-over **gate**.
 - `SHA256SUMS` — manifest over every file in this folder.
+
+## Result — INDETERMINATE (ledger T-20261128-659)
+
+Every gating condition of T-20261128-653 is met **except the paired bootstrap**, so the preregistered verdict is **INDETERMINATE**; FALSIFIED is excluded.
+
+| | MIX | SAFE-215 | bar | met |
+|---|---|---|---|---|
+| lives lost (48 paired Hard games) | **248** | 269 | L ≤ 0.95 | **L = 248/269 = 0.9219** ✓ (also ≤ 0.93) |
+| paired bootstrap 95 % interval of L | [0.84502, **1.00778**] | | upper < 1.00 | **✗ — 1.0078** |
+| genuine one-credit clears | **48** of 48 | 47 of 48 | D ≥ 0 | **D = +1** ✓ |
+| per-lineage clears | 16 / 16 / 16 | 15 / 16 / 16 | no lineage loses > 2 | ✓ |
+| per-stage model = the child the switch names | **288 of 288** | — | all | ✓ |
+| hand-over GATE | **48 of 48 clean** | — | every counted game | ✓ |
+| lowest-seed clear 48500 / 173096 | digest-equal + `--verify-replay` | — | — | ✓ |
+
+`recompute` → `result_reproduced true`. The independent stdlib recount (committed before any counted game, asserting exactly the driver's gating set) agrees on
+every number: L 248/269, bootstrap [0.845018, 1.007782], D +1, per-lineage 16/16/16 v 15/16/16, 288 stage models, hand-over gate 48/48.
+
+**Reading.** The point estimate carries over from Lunatic almost unchanged (L 0.922 v 0.904; D +1 v +2) and the per-stage pattern is the same — lives lost MIX v
+SAFE by stage **S1 0 v 4, S2 4 v 1, S3 36 v 36, S4 7 v 14, S5 93 v 91, S6 108 v 123** — but on Hard the paired variance is larger and 48 pairs do not put the
+95 % upper bound below 1.00. The result is consistent with M192 and does not establish it on Hard; nothing here weakens M192, which is verified on its own panel.
+Report only: without 48700 L is 0.955 (per-lineage L 0.978 / 0.931 / 0.857), and the strict "nothing the player holds falls" rule flags 13 of 48 MIX games
+(`stored_power` only) against 18 of 48 on the switch-free SAFE-215 Hard comparator — the defective check the supervisor ruled on in Cycle 163.
+
+**Decisions:** 5,467,375 in all (step 0 312,727 + 48 games 5,050,978 + the replay 103,670), inside the 6,500,000 hard stop. The 39 main shards and the 9-game rest
+wave all succeeded; nothing was cut and no episode failed.
