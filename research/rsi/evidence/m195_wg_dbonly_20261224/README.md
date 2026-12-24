@@ -111,4 +111,27 @@ whose charged total would pass its cap is **INCOMPLETE** rather than cut (M192's
 
 ## Result
 
-Pending: step 0 → preregistration → CP0 → CP1.
+### CP0 (24 of the 48 pairs, the first 8 starts of each lineage): **PASS** — every gating condition met
+
+| gating condition (T-20261128-655, unchanged) | bar | measured | |
+|---|---|---|---|
+| L(24) = lives lost WGDB / M192's MIX on the same 24 starts | ≤ 0.97 | **135 / 174 = 45/58 = 0.7759** | PASS |
+| genuine one-credit clears | 24 of 24 | **24 of 24** (comparator also 24, D 0; per lineage 8/8/8 both) | PASS |
+| integrity clean on all 24 games | no violation | chain / account failures **none**, M161 balance clean, every cleared stage genuine, per-stage child `move ×5 + safe` on all 24 and equal to M192's own per-stage models, hand-over GATE **0 violations**, guard records clean | PASS |
+| CP0 chooses nothing | one arm | one arm; these 24 games are **re-used in CP1, not replayed** | PASS |
+
+**The guard did exactly what the arm says**, on all 144 counted stages: **55,462 alive Bomb requests, all 55,462 cancelled, 0 Bombs cast while alive**, nothing cancelled while not alive, and the pinned hold layer `ref` with nothing cancelled in its own record. Cancellations by stage 2,721 / 2,672 / 4,123 / 4,001 / 24,509 / 17,436 and by stock 1: 29,446, 2: 2,712, 3: 20,860, 4: 1,673, 5: 566, 6: 205 — with nothing spent while alive the stock climbs past 3, which the shipped stack never does.
+
+**Lives lost by stage, WGDB v M192's MIX on these 24 starts** (`cp0.json: by_stage`, where `mix` is this task's WGDB arm and `comparator` is M192's committed MIX — the driver keeps M192's own key names): **0 v 1, 1 v 2, 15 v 29, 3 v 14, 45 v 52, 71 v 76** → **135 v 174**, the comparator column being the 24-start half of M192's committed 339. **The 39 lives are not won where the lives are:** Stage 3 gives 14 and Stage 4 gives 11 of them (−48 % and −79 % of their own counts) while Stages 5 and 6, which hold 116 of the comparator's 174 lives, give only 7 and 5 (−13 % and −7 %). Bombs cast fall from **647 to 349** — all 349 of them death-bombs, since no Bomb is ever cast while alive.
+
+**Against M197's ex ante ceiling (report only; T-20261128-656 was committed and CI-green before the first CP0 output existed).** M197 counted, from M192's own committed games, the fatal hits at which a Bomb had been cast proactively earlier in the same life and stage — a hold-everything rule could at most have had one in hand there. Restricted to exactly these 24 games that ceiling is **119 of the comparator's 174 lives (68.4 %)**; the realised gain is **39**, a third of it. Per stage, ceiling → realised: S1 1 → 1, S2 **0 → 1**, S3 14 → 14, S4 **7 → 11**, S5 35 → 7, S6 62 → 5. **Two of those exceed the stage ceiling, and that is not a contradiction:** the bound is a whole-arm aggregate, not a per-hit or per-stage conservation law. Cancelling every alive Bomb changes the trajectory from the first divergence, so these are *different games*, not the comparator's games with Bombs withheld; lives can move to stages the bound assigned nothing to, and M197's own primary window closes at the stage start even when the life began earlier. What the comparison does say is the thing worth carrying: **the win is concentrated where the ceiling is smallest.** Stages 3 and 4 hold 24 % of the ceiling and deliver 64 % of the gain, while Stages 5 and 6 hold 82 % of the ceiling, 116 of the comparator's 174 lives, and deliver 12 lives between them. In the two stages that decide the metric, a Bomb in reserve is *not* what was missing.
+
+**Report only, not a gating condition:** the strict hand-over rule (the one Cycle 163 ruled a defective check) flags **12 of 24** games, every one of them `stored_power` and nothing else — the same engine stage-change accounting as M192's and the switch-free comparator's own games. `replay.ok` is **false in `cp0.json` by design**: the driver skips the replay at CP0 (`collect` runs it only when `--phase != cp0`), and no CP0 gating condition mentions it; the lowest-seed clear is replayed and `--verify-replay`-checked at the final phase.
+
+**Independent stdlib recount (`recount/cp0_raw_recount.json`, `python3 -I`, no project import) asserts exactly the gating set and agrees on every number:** L 135/174, clears 24/24, D 0, per-lineage 8/8/8, the guard totals above, hand-over 24 clean, and every stage's model sha equal to M192's own committed game — `driver.agrees` true on clears, lives and the gate. It also reports the paired bootstrap already at CP0 (95 % [0.6927, 0.8634], a CP1 bar, report-only here) and defers genuineness, M161's balance and the replay to the driver, as the preregistration says.
+
+**Decisions:** CP0 charged **2,543,428** of its 2,700,000 cap (24 games, 101,014–110,451, mean 105,976; nothing cut, no failed episode, rc 0 on all 24 shards, `validate_rebuilt_sim` pass on every runner). M195 total so far **3,014,468** (step 0 471,040 + CP0) of soft 7,000,000 / hard 8,000,000.
+
+### CP1 and the final verdict
+
+Pending: the other 24 pairs, then `collect --phase final` → the single "M195 result" event over all 48 games under T-20261128-655's own bars (L ≤ 0.93 AND bootstrap 95 % upper < 1.00 AND D ≥ 0 AND every clear genuine AND no lineage loses more than 1 clear AND the lowest-seed clear replays digest-equal AND the hand-over and guard gates in every counted game).
