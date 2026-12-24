@@ -1,0 +1,39 @@
+{
+ "job_id": "m202-cp0-20261225",
+ "entry": "research/rsi/m202_wg_dbonly_hard.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M202 CP0 (lane B; prereg T-20261128-664, step 0 PASS): DBONLY over the whole HARD game on one credit -- M192b's MIX Hard composition (MOVE's stack child on Stages 1-5, SAFE-215's on Stage 6) with M194's threshold guard at threshold None (every alive Bomb request cancelled; the death-bomb layer still fires while not alive), on the first 8 starts of each lineage of M192b's Hard panel 173096-173191. 24 shards of ONE whole game, stop 150090 each = the game's OWN worst case with label_procs 1 (M194's sizing: no game can be refused). Comparator = M192b's own 48 committed MIX Hard games (T-20261128-659), paired, manifest-checked, never replayed. Spec d: shards 9-11 = games 48500/173114, 48600/173114, 48700/173114.",
+ "matrix": [
+  {
+   "name": "cp0-s9",
+   "args": [
+    "m202-cp0",
+    "--shard",
+    "9",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "cp0-s10",
+   "args": [
+    "m202-cp0",
+    "--shard",
+    "10",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "cp0-s11",
+   "args": [
+    "m202-cp0",
+    "--shard",
+    "11",
+    "--hard-stop",
+    "150090"
+   ]
+  }
+ ]
+}
