@@ -128,6 +128,61 @@ paragraph naming the two or three phases M199 should attack; M199 itself is the 
 | `recount/raw_recount.py` | the independent stdlib recount (`python3 -I`, imports no project module), asserting exactly the driver's gating set |
 | `SHA256SUMS` | the manifest over every file here |
 
-## Result
+## Result — **SUPPORTED** (ledger T-20261128-663), and not close
 
-*(written by `collect` once all twelve replays are committed)*
+**The top 3 `(stage, role, attack_index)` cells hold 25 of the 50 Stage 5 + Stage 6 boss-side fatal hits — a share of exactly 1/2 = 50.0 % against the 25 %
+bar.** All 12 replays are digest-equal to their committed games, every fatal hit is attributed to exactly one cell, M161's balance is clean and the decision
+counts match the committed games exactly (1,255,354 over the twelve, every shard charging precisely its own game's count). `recompute` reproduces
+`result.json`; the independent stdlib recount asserts exactly the driver's gating set and agrees on the verdict, the share, the total and every top cell
+(`driver_agrees.all` true).
+
+| | fatal hits |
+|---|---|
+| over the 12 games | **85** (= M192's own committed per-stage death counts restricted to these games, stage by stage: 1 / 1 / 14 / 6 / 26 / 37) |
+| saved hits beside them | 105 |
+| free closing-tail hits | 1 (a cleared Stage 3, exactly where M196 measured them) |
+| with a boss **actually active** | **65 of 85 = 76.5 %** |
+| on a **spell card** | **62 of those 65** (51 spellcard + 11 survival spell; only 3 on a normal attack) |
+| in Stage 5 + Stage 6, boss-side | **50** |
+
+### The cells M199 should attack
+
+| rank | cell | attack | spell_id | fatal | saved | frames over 12 games | fatal per 10k frames |
+|---|---|---|---|---|---|---|---|
+| 1 | `s6:midboss:a4` | spellcard | 7 | **11** | 7 | 15,009 | **7.33** |
+| 2 | `s5:boss:a3` | spellcard | 7 | **8** | 4 | 16,205 | **4.94** |
+| 3 | `s6:midboss:a11` | spellcard | 19 | **6** | 4 | 15,940 | 3.76 |
+| 4 | `s6:midboss:a16` | survival spell | 23 | 6 | 7 | 52,572 | 1.14 |
+| 5 | `s6:midboss:a9` | spellcard | 15 | 6 | 7 | 18,457 | 3.25 |
+| 6 | `s5:midboss:a0` | survival spell | 19 | 5 | 5 | 12,492 | 4.00 |
+
+**The concentration is not an artefact of exposure.** `exposure.json` (report only, built by `analyze/m200_exposure.py` from the committed observer records)
+divides each cell's hits by the frames the arm actually spent in it: the same two cells lead on rate as on count, and the one long cell in the table
+(`s6:midboss:a16`, 52,572 frames — a survival spell that cannot be ended early) is sixth on rate rather than first.
+
+### Three things worth reporting beside the verdict
+
+1. **A refinement of M196's boss share, not a contradiction of it.** Under M196's own rule — a hit counts as "boss" once the stage's *first* boss-active frame
+   has passed — this panel gives **80 of 85 = 94.12 %**, which reproduces M196's reported 319 of 339 = 94.10 % on all 48 games almost exactly. Under the rule
+   M200 can now apply — a boss was *actually active at the hit* — it is **65 of 85 = 76.5 %**. The gap is Stage 5: 24 of its 26 fatal hits fall after the
+   midboss has appeared, but only **14** happen while a boss is on screen, so **12 of Stage 5's 26 deaths are in the non-boss stretches** (`s5:none:a-1` is the
+   single largest cell over all stages). Stage 6 is the opposite: 36 of 37 boss-side.
+2. **Stage 6 has a single boss object covering all 17 attacks.** `global.boss` never goes NULL between its midboss and its boss, so Stage 6's one run carries
+   the positional label `midboss` in every one of the 12 games; Stages 1–5 have exactly 2 runs each in every game (`segments_per_stage`). Read `s6:midboss:aN`
+   as "Stage 6's one boss object, attack N". T-20261128-661's `limits` fixed this reading before the games were read, the cell keys stay unique per attack, and
+   no gating quantity depends on the label (the top-3 share is invariant to relabelling).
+3. **The lever the instrument points at is spell cards, not boss presence.** 62 of the 65 boss-side fatal hits and 25 of the 50 late boss-side hits sit on six
+   named spells. Spell frames are 540,629 of the 874,587 boss-side frames, so spells are over-represented in deaths relative to exposure but not enormously —
+   which is why the per-cell rate table matters more than the share for aiming anything.
+
+### What this does and does not establish
+
+It establishes **where** the fatal hits of the two deciding stages happen, precisely enough to aim at: three cells hold half of them and six hold three
+quarters. It does **not** establish that a phase-targeted policy can avoid them, that a successor would pay for itself, or that the concentration is anything
+but the natural shape of a stage. M200 is the instrument; M199 is the supervisor's to shape from it.
+
+### Cost
+
+**1,360,432 decisions** — step 0 105,078 (one clean attempt) + CP1 1,255,354 (twelve replays, each exactly its committed game's count) — against soft 1,750,000
+and hard 2,100,000. No new game was played, no new evaluation seed was used, no model was loaded for training, no checkpoint was promoted and no pinned file was
+edited.
