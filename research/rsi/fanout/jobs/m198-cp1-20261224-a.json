@@ -1,0 +1,39 @@
+{
+ "job_id": "m198-cp1-20261224",
+ "entry": "research/rsi/m198_bomb_supply.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M198 CP1 (lane A; prereg T-20261128-657, step 0 PASS): the Bomb-supply floor -- a READ-ONLY item observer (the pinned pickup_meter.make_meter_env over native_rl.env.TaiseiEnv, M156's track_life_items pattern) attached to the OPEN-LOOP REPLAY of M192's own committed MIX games (T-20261128-650). No new game is played and no model is loaded: each shard replays ONE committed whole Lunatic game and records which bomb items (type 9), Bomb fragments (type 7) and voltage items (type 6, report only) spawned, were collected, were lost and were left on screen. Digest equality of the replay to the committed game is a GATE. 12 shards of ONE replay, stop 150090 each = the game's OWN worst case with label_procs 1 (no replay can be refused); a replay costs about 4 minutes and 105,000 decisions. Spec a: shards 0-2 = games 48500/173192, 48600/173192, 48700/173192.",
+ "matrix": [
+  {
+   "name": "cp1-s0",
+   "args": [
+    "m198-cp1",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "cp1-s1",
+   "args": [
+    "m198-cp1",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "cp1-s2",
+   "args": [
+    "m198-cp1",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "150090"
+   ]
+  }
+ ]
+}
