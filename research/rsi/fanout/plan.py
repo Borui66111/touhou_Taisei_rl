@@ -230,6 +230,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m192b_mix_hard.py'}   # m192b: M192's per-stag
 ALLOWED_MODES |= {'m192b-main', 'm192b-rest'}
 ALLOWED_ENTRIES |= {'research/rsi/m195_wg_dbonly.py'}   # m195: M195 DBONLY (M194's threshold guard at None) on M192's composition over the whole Lunatic game v M192's own committed MIX games, CP0 + CP1 (lane B)
 ALLOWED_MODES |= {'m195-cp0', 'm195-cp1', 'm195-rest0', 'm195-rest1'}
+ALLOWED_ENTRIES |= {'research/rsi/m198_bomb_supply.py'}   # m198: the Bomb-supply floor -- a read-only item observer on the open-loop REPLAY of M192's own committed MIX games (lane A)
+ALLOWED_MODES |= {'m198-cp1'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
