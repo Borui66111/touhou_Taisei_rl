@@ -60,4 +60,47 @@ and refused that shard's last game. Cut games → `m194-rest0` / `m194-rest1` wi
 
 ## Result
 
-(to be written when the checkpoints are in)
+**H194 FALSIFIED at CP0** (`T-20261128-652`; CP0 measurement `T-20261128-651`, preregistration `T-20261128-648`). **CP1 was never played.** The whole task cost
+**4,491,500** decisions — step 0 220,346 + CP0 4,271,154 — of the 6.0M CP0 cap and the 12M hard stop.
+
+**Step 0 PASS** (220,346 ≤ 300,000; local Intel Xeon @ 2.10 GHz, pinned math env, torch 2.9.1 from PyPI, library `2aa28829…` built this session,
+`validate_rebuilt_sim` 5/5 PASS):
+
+- **Identity.** The `id` arm (threshold 1) reproduced the committed M186 MOVE-stack game **S5L 48500 / 182906** — the Intel-runner game with the most HOLD1
+  cancellations — on **35 / 35** comparisons and on its decision count (**19,496 = the committed count**). The hold record is compared by the derived
+  equivalence: **2,656 alive requests and 2,650 cancellations, both equal to the committed HOLD1 record's**, the pinned REF record holding exactly the
+  survivors and cancelling nothing. Byte equality of that one record is expected false and is reported as such.
+- **Pipelines** (S6H 48600 / 187756–187757, independent swept recomputation, both replays digest-equal): `hold2` 30,000 decisions, cleared, 3 deaths, 551 alive
+  requests, **542 cancelled all at stock 2** (only 9 requests reached the pinned layer); `dbonly` 30,410, cleared, 2 deaths, 591 alive requests, all cancelled
+  (stock 3: 361, stock 1: 230). No request while the player was not alive was cancelled in either arm.
+- **Two driver changes**, both before the preregistration and before any counted game, both disclosed in `T-20261128-648`'s own limits: the guard fails closed
+  on a sourceless pending Bomb **only while alive** (M150's death-bomb layer sits below it and sets `pending` itself while the player is not alive — the first
+  version raised on that at the end of both pipeline games; that attempt stays charged at its worst case, 2 × 40,015, and its outputs are in
+  `checks/pipeline-failed-attempt1/` per T-20261128-538), and `check_side_records` reads the guard's record from disk when M173's loader calls it before
+  `with_hold2` has attached it. The identity game was not replayed: neither change touches the alive path or any record it writes.
+
+**CP0** (144 counted games, 18 of 18 shards success, nothing cut, every clear genuine, death-bomb records clean, 4,271,154 decisions):
+
+| arm | threshold | genuine clears of 72 | D v MOVE-stack | R | deaths | PASS? |
+|---|---|---|---|---|---|---|
+| `hold2` | stock ≤ 2 | **54** | −8 | 0.9598 | 229 | no (bar 66 and R ≥ 1.01) |
+| `dbonly` | cancel always | **61** | −1 | 0.9939 | 151 | no |
+| MOVE-stack (comparator) | stock 1, shipped | 62 | — | — | 201 | — |
+| SAFE-stack (comparator) | stock 1, shipped | 47 | — | — | — | — |
+
+Per lineage: `hold2` 16 / 19 / 19, `dbonly` 20 / 22 / 19, MOVE-stack 18 / 20 / 24. `recompute` and the independent stdlib recount from the raw records agree
+with every count.
+
+**The curve on this row is now complete, and it is not monotonic:** cancel nothing **18** (M193's `noh1`, `T-20261128-646`) → **stock 1, the shipped HOLD1, 62**
+→ stock ≤ 2, **54** → cancel always, **61**. The shipped threshold is the best of the four points measured.
+
+**Mechanism (report, decides nothing).** `hold2` cancelled 26,601 of 26,904 alive requests, **26,202 of them at stock 2 and only 399 at stock 1** — holding at
+stock 2 means the stack hardly ever reaches stock 1, so what was a last-life safety rule becomes a near-permanent ban on proactive Bombs: it hoards them (538
+native Bombs used against MOVE-stack's 740), is hit more often per 1,000 alive frames (0.2325 v 0.2050; lasers 0.1165 v 0.0975), and loses more lives per 1,000
+alive (0.1089 v 0.0952), ending with 229 deaths against 201. `dbonly` cancelled all 35,698 of its alive requests and spends almost nothing proactively (rule
+Bombs 0.0005 per 1,000 decisions v 0.0837), which makes it the **best survivor of all four arms** — the fewest deaths (151) and the lowest lives lost per 1,000
+alive (0.0705 v 0.0952) — and still one clear short, because it is hit the most (0.2462 per 1,000 alive) and its clears run slightly longer (median 30,177
+frames v 29,609). So what the shipped stock-1 hold buys is not survival but the right to spend a Bomb while there is still a life left to protect.
+
+**Use.** HOLD1 (cancel a pending Bomb while alive at stock 1) stays the final stack's Bomb rule; the hold threshold is not a free tunable, and the question M193
+opened is closed. Nothing was promoted and nothing was trained.
