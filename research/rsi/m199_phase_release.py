@@ -546,7 +546,7 @@ def play_stage(argv, row, sw):
     if _TARGETS['t'] is None:
         sys.exit('M199: no target set was fixed for this child (fail closed)')
     install_hold_wrapper(tuple(_TARGETS['t']), int(a.stage))
-    return _M195_PLAY(argv, row, sw)
+    return _M192_PLAY(argv, row, sw)                                          # M192's own stage, NOT M195's: see the defect note below
 
 
 def seed_allowed(a, events=None):
@@ -570,7 +570,16 @@ def seed_allowed(a, events=None):
     return m112.prereg_id(evs) is not None and cells_event(evs) is not None and (p, first) in set(heldout())
 
 
+# M192's OWN play_stage, as M195 captured it at its import, and M195's own rebind.
+# THE ONE DEFECT THIS TASK FOUND IN ITSELF, before any counted game: play_stage first called M195's play_stage, which installs M194's threshold guard
+# (ARM_OF[MIX] = DBONLY) on the same pinned m152.install_hold call this file wraps. The two wrappers nest, M194's guard ends up BELOW this one in the chain,
+# and it cancels EVERY alive request before this guard can look at `st.pending` -- so no release can ever fire and the arm plays as pure DBONLY. Step 0
+# Part B caught it exactly where it should: conditions b4 (a release fired in a selected cell) and b5 (the mechanism gate) failed while every other condition
+# passed, and the committed records show it to the request: the pipeline game's `.hold2.json` reads arm dbonly, threshold None, 927 alive requests all
+# cancelled in Stage 6, against this file's `.hold3.json` with 0 alive requests and the same 52 not-alive ones. The fix is to call M192's stage directly, so
+# this file's guard is the only one on that call.
 _M195_PLAY, _M195_REBIND = m195.play_stage, m195.rebind
+_M192_PLAY = m195._M192_PLAY
 _M195_OWN = {k: vars(m192)[k] for k in ('TASK_ID', 'PREREG_MARK', 'OUT_DIR', 'PREFIX', 'DIFF', 'DIFFS', 'FIRST', 'P0', 'PIPE_FIRST', 'ID_GAME', 'PROBE',
                                         'PROBE_REF', 'SCAN_BLOCKS', 'USED', 'BUDGET', 'TOTAL_HARD_STOP', 'CHECKS_LIMIT', 'JOBS', 'CP', 'EV', 'ME', 'N_MAIN',
                                         'N_GAMES', 'child_of', 'play_stage', 'rebind', 'seed_allowed', 'seed_scan', 'committed_model_sha', 'NAMES')}

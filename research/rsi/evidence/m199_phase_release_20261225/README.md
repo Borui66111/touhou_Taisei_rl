@@ -128,6 +128,48 @@ kills this arm not at all. That is exactly what the brief's "CP1 re-derives the 
 `s5:none:a-1` — Stage 5's non-boss stretches — holds **14 of the 69** fatal hits, more than any boss cell, exactly as M200 found on the MIX arm. **20 of the 69
 (29 %) are in non-boss stretches** and no boss-phase release can touch them; the frozen rule excludes `none` cells by construction.
 
+## Step 0 Part B — **FAILED, and it caught a real defect in this task's own layer** (attempt 2, the run that matters)
+
+The pipeline game itself is clean: 48600 / 190724 **cleared all six stages on one credit**, 105,010 decisions, chain / account / M161 balance clean, every
+cleared stage genuine, the hand-over gate clean, both children reached on all six stages, the box assertions holding on **every** decision of every stage, and
+its open-loop replay digest-equal (105,010 steps). Eight of Part B's ten conditions pass.
+
+**Two fail, and they are the two that matter: `b4` (a release fired in a selected cell at stock ≥ 2) and `b5` (the mechanism gate).** No release fired
+anywhere, in any stage, because **no alive Bomb request ever reached this file's guard**:
+
+* this file's `play_stage` first called **M195's** `play_stage`, which installs **M194's threshold guard** (`ARM_OF[MIX]` = DBONLY) on the very same pinned
+  `m152.install_hold` call this file wraps;
+* the two wrappers nest, so M194's guard ends up **below** this one in the chain and cancels **every** alive request before the release rule can look at
+  `st.pending`. The arm played as pure DBONLY and a release was impossible.
+
+The committed records show it to the request. In Stage 6 of that game, `190729.hold2.json` (M194's record) reads **arm `dbonly`, threshold `None`, 927 alive
+requests, all 927 cancelled**, 52 not-alive; `190729.hold3.json` (this file's record) reads **0 alive requests** and the same 52 not-alive ones. The stage's own
+`bomb.json` logged **543 rule requests** and its `learned.json` **539** learned-head requests, and its `shield.jsonl.gz` has **721 rule-eligible rows**, so the
+requests were certainly there to be seen.
+
+**Fix (one line plus two regression tests, 74/74 pure tests):** `play_stage` now calls **M192's** stage directly — `_M192_PLAY`, the function M195 itself
+captured at its import — so this file's guard is the only one on that pinned call. The new tests assert that `play_stage` calls `_M192_PLAY` and not
+`_M195_PLAY`, and that after the wrapper and the pinned `full_stack.install` the Bomb-guard chain carries `ReleaseGuard` and **not** M194's `ThresholdGuard`.
+
+**Part B must therefore be re-run on the fixed driver before CP2 may start, and that is a supervisor decision, not this run's**, because of the budget below.
+
+### Budget, in plain sight
+
+| | decisions |
+|---|---|
+| Part A (one clean replay) | 105,974 |
+| Part B attempt 0 (crash before any frame) | 0 |
+| Part B attempt 1 (charged failure, my sparse-checkout mistake) | 150,090 |
+| Part B attempt 2 (game 105,010 + its replay 105,010) | 210,020 |
+| **step 0 so far** | **466,084** against the brief's 450,000 (**+3.6 %**) |
+| CP1 (the exact ex ante charge) | 1,277,000 of the 1,450,000 cap |
+| a Part B re-run on the fixed driver would add | ≈ 210,020 → step 0 ≈ **676,104** |
+
+The task's own budget still has room at the expected spend — 676,104 + 1,277,000 + 36 × ~107,000 + ~107,000 ≈ **5.9M** against the **6.5M** soft budget — but the
+**worst case no longer fits**: 676,104 + 1,277,000 + 36 × 150,090 + 150,090 = **7,506,434**, which is 6,434 over the **7,500,000** hard stop. Nothing here is
+relaxed on this run's own authority: the step-0 limits in the driver are unchanged, `checks_b.json` records a **failing** gate, and `cmd_runner` therefore
+refuses every counted CP2 game.
+
 ## Result
 
-_Pending: CP2's 36 held-out pairs are not yet collected._
+_Pending: step 0 Part B must pass on the fixed driver, and CP2's 36 held-out pairs are not yet played._

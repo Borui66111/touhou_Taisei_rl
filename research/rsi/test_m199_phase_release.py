@@ -441,6 +441,32 @@ class Wiring(unittest.TestCase):
         self.assertEqual(body.count('g61.game_library(a)'), 2)                 # CP1's replays and CP2's games (M198's pinned lesson)
         self.assertNotIn('--library\', a.library', body)
 
+    def test_play_stage_calls_m192s_stage_and_not_m195s(self):
+        """The one defect this task found in itself: M195's play_stage installs M194's DBONLY guard on the same pinned call, it nests BELOW this file's
+        guard and cancels every alive request before the release rule can look at it."""
+        src = (HERE / 'm199_phase_release.py').read_text()
+        body = src.split('def play_stage', 1)[1].split('\ndef seed_allowed', 1)[0]
+        self.assertIn('_M192_PLAY(argv, row, sw)', body)
+        self.assertNotIn('_M195_PLAY(argv, row, sw)', body)
+        self.assertIs(m199._M192_PLAY, m195._M192_PLAY)
+        self.assertIsNot(m199._M192_PLAY, m199._M195_PLAY)
+
+    def test_only_this_files_guard_is_installed_on_the_pinned_call(self):
+        """After this file's wrapper and the pinned full_stack.install, the Bomb-guard chain carries ReleaseGuard and NOT M194's ThresholdGuard."""
+        import tempfile
+        import m93_shield_sweep  # noqa: F401  (install_comb looks it up in sys.modules, as the real stage child has it imported)
+        m199.m112.apply(m199.g61.ROWS[0], 'cp1')
+        pre = str(pathlib.Path(tempfile.mkdtemp()) / 'pre')
+        m199.install_hold_wrapper(('s6:midboss:a4',), 6)
+        m199.g61.full.install(6, pre, **m199.switches())
+        names = [c.__name__ for c in m199.tsb.BombGuard.__mro__]
+        self.assertIn('ReleaseGuard', names)
+        self.assertNotIn('ThresholdGuard', names)
+        cls = m199.tsb.make_bomb_env(m199.m195.m192.m190.m82.torch_ppo.TaiseiEnv if False else __import__('native_rl.torch_ppo', fromlist=['x']).TaiseiEnv,
+                                     m199.tsb.BombState(enabled=True), pre + '.bomb.json')
+        self.assertIn('ReleaseRecordEnv', [c.__name__ for c in cls.__mro__])
+        self.assertEqual(next(c.__name__ for c in cls.__mro__ if '_observe' in c.__dict__), 'ReleaseRecordEnv')
+
     def test_the_gating_and_reporting_lists_are_explicit(self):
         self.assertEqual(len(m199.GATING), 9)
         self.assertEqual(len(m199.CP1_GATING), 6)
