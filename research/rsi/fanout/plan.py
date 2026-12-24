@@ -234,6 +234,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m198_bomb_supply.py'}   # m198: the Bomb-suppl
 ALLOWED_MODES |= {'m198-cp1'}
 ALLOWED_ENTRIES |= {'research/rsi/m200_boss_phase.py'}   # m200: the boss-phase / spell-card hit instrument -- a read-only BOSS observer on the open-loop REPLAY of M192's own committed MIX games (lane A)
 ALLOWED_MODES |= {'m200-cp1'}
+ALLOWED_ENTRIES |= {'research/rsi/m202_wg_dbonly_hard.py'}   # m202: M202 DBONLY (M194's threshold guard at None) on M192b's composition over the whole HARD game v M192b's own committed MIX Hard games, CP0 + CP1 (lane B)
+ALLOWED_MODES |= {'m202-cp0', 'm202-cp1', 'm202-rest0', 'm202-rest1'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
