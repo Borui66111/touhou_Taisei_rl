@@ -83,7 +83,8 @@ STEP 0, in TWO PARTS, each committed before the phase it gates (a written refine
     > 0 in every stage, the timeline partitioning [0, decisions] exactly once, the observed first boss-active logical frame EQUAL to the committed
     `m97obs.boss_first_active_frame` in every stage, every fatal hit attributed to exactly one cell, the strict seed scan of 190724-190729, the model gate and
     M195's own SHA256SUMS over all 12 fitting games, and the fitting set equal to M200's committed `per_game`.
-  PART B (gates CP2, <= 200,000) -- one local `wgdbt` PIPELINE whole game 48600 / 190724 with a PLUMBING target set, proving the release fires in a selected
+  PART B (gates CP2, <= 320,000; 200,000 -> 320,000 after attempt 1's charged failure, with the brief's step-0 total of 450,000 unchanged -- see the
+    written deviation below) -- one local `wgdbt` PIPELINE whole game 48600 / 190724 with a PLUMBING target set, proving the release fires in a selected
     cell and nowhere else: the guard reaches BOTH children on all six stages, Stages 1-4 (which hold no target cell) cancel EVERY alive request exactly as
     M195 does, at least one request is RELEASED inside a selected cell at stock >= 2 and is confirmed executed while alive, no request outside the selected
     cells is ever released, the box assertions hold on every decision of every stage, the chain / account / M161 balance are clean, the hand-over GATE is
@@ -92,13 +93,23 @@ STEP 0, in TWO PARTS, each committed before the phase it gates (a written refine
   committed exposure.json -- `s6:midboss:a4`, `s5:boss:a3`, `s5:midboss:a0` (7.33 / 4.94 / 4.00 fatal per 10k frames on M192's MIX panel). They are a PLUMBING
   set on a PIPELINE seed and are never used in a counted game; the counted arm uses only the cells CP1 derives on M195's own games, and `cmd_runner` refuses a
   counted game whose target set is not exactly those.
-BUDGET: soft 6,500,000, hard 7,500,000. Step 0 <= 450,000 (Part A <= 250,000 + Part B <= 200,000), CP1 <= 1,450,000 (its charge is known exactly ex ante: the
+BUDGET: soft 6,500,000, hard 7,500,000. Step 0 <= 450,000 (Part A <= 250,000 + Part B <= 320,000; the brief's total is unchanged), CP1 <= 1,450,000 (its charge is known exactly ex ante: the
   twelve committed games' own decision counts), CP2 <= 4,600,000, one replay <= 150,090. Every shard runs ONE game or ONE replay with a stop equal to that
   game's own worst case (150,090) and `label_procs` 1 (standing rule 2), so no game can be refused mid-flight. CP2's 36 games go out as THREE WAVES OF 12
   (standing rule 5), never while the other lane has a wave queued. A phase whose CHARGED total would pass its cap is INCOMPLETE rather than cut.
 SEEDS: no new evaluation block. CP1 replays M195's committed WGDB games and CP2 plays the SAME committed Lunatic starts 173192-173287 as a paired evaluation
   (evaluation only, re-used on purpose, same caps, Stage 6 at 40,000); pipelines 190724-190729 are this lane's own (strict scan first). No dev seed
   42152-42167, no sealed seed 43000-43099, no training.
+WRITTEN DEVIATION, before any counted game and before the cells were known (also in the preregistration's limits and in the CP1 event): ATTEMPT 1 of step 0
+  Part B played Stages 1 and 2 of the pipeline game and then died at the Stage 3 model gate with `FileNotFoundError ... m182-fit-20261221/fit-48600/fit/
+  m182_move_of_48600.pt` -- because I narrowed this container's `git sparse-checkout` patterns WHILE THAT GAME WAS LIVE and the reapply removed the committed
+  model files from the working tree under it. That is the same class of mistake as M198's `git stash --include-untracked` (standing rule 4) and it is mine. The
+  attempt REACHED the simulator and played frames, so it is charged its own worst case 150,090 by the pinned rule (T-20261128-538), not zero; its budget file
+  and its two stage records are kept unchanged under `checks/failed-attempt1/`, attempt 2 runs in its own budget file (`--budget-tag 2`, and step 0 sums every
+  `checks/budget_localb*.json` and refuses a key charged twice), and Part B's own limit goes 200,000 -> 320,000 for that charge. THE BRIEF'S STEP-0 TOTAL OF
+  450,000 IS UNCHANGED: 105,974 (Part A) + 150,090 (the failed attempt) + <= 110,000 (attempt 2) = <= 366,064. No rule, bar, seed, panel, threshold or budget of
+  the experiment changed, nothing had been preregistered beyond T-20261128-664 and no counted game was played or read. STANDING RULE 4 NOW READS, FOR WHOEVER
+  COMES NEXT: never `git stash --include-untracked` AND NEVER NARROW A SPARSE-CHECKOUT while a game or a replay is live.
 M198's TWO PINNED LESSONS ARE HONOURED: every runner entry that plays or replays a whole game builds the WHOLE-GAME library with `g61.game_library(a)`, and no
   `git stash --include-untracked` is run at any time.
 M199 BUILDS NOTHING ELSE: no trained phase-targeted policy, no reward term, no pickup layer, no stage-scoped DBONLY and no second release threshold.
@@ -149,7 +160,7 @@ PROBE, PROBE_REF = (-1, -1, -1), ()
 SCAN_BLOCKS, LANE = ((190724, 190729),), (170000, 199999)
 USED = [(170000, 173887), (173984, 179999), (190000, 190723), (190730, 199999), (42152, 42167), (43000, 43099)]
 BUDGET, TOTAL_HARD_STOP = 6_500_000, 7_500_000
-CHECKS_A_LIMIT, CHECKS_B_LIMIT, CHECKS_LIMIT = 250_000, 200_000, 450_000
+CHECKS_A_LIMIT, CHECKS_B_LIMIT, CHECKS_LIMIT = 250_000, 320_000, 450_000   # B: 200,000 -> 320,000 after attempt 1's charged failure; the brief's step-0 total of 450,000 is UNCHANGED (A 105,974 + B <= 260,090 = 366,064)
 PHASE_CAP = {'cp1': 1_450_000, 'cp2': 4_600_000}
 REPLAY_RESERVE = GAME_WORST
 JOBS = {'cp1': 'm199-cp1-20261225', 'cp2': 'm199-cp2-20261225', 'rest2': 'm199-rest2-20261225'}
