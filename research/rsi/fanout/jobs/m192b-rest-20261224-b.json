@@ -1,0 +1,39 @@
+{
+ "job_id": "m192b-rest-20261224",
+ "entry": "research/rsi/m192b_mix_hard.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M192b rest wave (lane A; prereg T-20261128-653): one MIX whole HARD game per shard (MOVE's child on Stages 1-5, SAFE-215's on Stage 6), rest shards 3-5 of 9, stop 150090 each (own worst case). Games 48500/173180, 48600/173180, 48700/173180. Gate re-checked with all 39 main games in: step 0 312,727 + charged main 4,095,167 + 0 unfinished x 150,090 + 9 missing x 150,090 + replay reserve 150,090 = 5,908,794 <= 6,500,000 (room 1,942,016).",
+ "matrix": [
+  {
+   "name": "rest-s3",
+   "args": [
+    "m192b-rest",
+    "--shard",
+    "3",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "rest-s4",
+   "args": [
+    "m192b-rest",
+    "--shard",
+    "4",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "rest-s5",
+   "args": [
+    "m192b-rest",
+    "--shard",
+    "5",
+    "--hard-stop",
+    "150090"
+   ]
+  }
+ ]
+}
