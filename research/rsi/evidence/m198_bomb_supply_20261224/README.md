@@ -98,7 +98,42 @@ python3 m198_bomb_supply.py recompute
 python3 -I evidence/m198_bomb_supply_20261224/recount/raw_recount.py cp1
 ```
 
-## Result
+## Result — SUPPORTED (ledger T-20261128-660)
 
-Pending: CP1 is launched only after lane A's M192b rest wave has landed and freed its runner slots (brief § A3, rule 4: ≤ 12 one-game shards per wave, never
-launched while the other lane's wave is queued).
+**Mean missed = 26/15 = 1.7333 full-Bomb equivalents per game** (bar ≥ 1.0), with the read-only GATE clean on all 12 games.
+
+| | over the 12 games | per game |
+|---|---|---|
+| Bomb fragments (type 7, 100 units) spawned / collected / **lost** / stranded | 218 / 85 / **89** / 44 | 18.2 / 7.1 / **7.4** / 3.7 |
+| Bomb items (type 9, 500 units) spawned / collected / **lost** | 7 / 4 / **3** | — (all seven spawn in Stage 4) |
+| **missed (lost) currency** | 10,400 units = **20.8 Bombs** | **1.7333 Bombs** (2.167 under the brief's 400-unit convention) |
+| stranded at a stage end | 4,400 units = 8.8 Bombs | 0.7333 Bombs |
+| collected | 10,500 units | 875 units |
+| bomb voltage (type 6, 1 unit — **report only**) spawned / collected / lost | 21,871 / 20,853 / 1,018 | 0.17 Bombs lost |
+
+**61 % of the fragment currency that spawns is never collected** (89 lost + 44 stranded of 218), and 3 of the panel's 7 bomb items are lost. Per game the missed
+figure runs 1.0 to 2.8 and **every one of the 12 games is at or above 1.0**.
+
+**Read-only GATE, clean:** 72 of 72 stages digest-equal to the committed game at start and end, every replay exactly the committed decision count, M161's balance
+clean, and `initial + spawned = collected + lost + stranded` exact for every type in every stage. `recompute` → `result_reproduced true`; the independent stdlib
+recount (asserting exactly the driver's gating set) agrees on every number and on the verdict.
+
+**Where it is lost (report only).** Fragments lost by stage: S1 13, S2 14, S3 15, S4 20, S5 15, S6 12. By stage quartile the losses sit mid-stage rather than at
+the boss (Q1 6, Q2 36, Q3 26, Q4 24). Voltage is collected almost perfectly, so the leak is in fragments and bomb items.
+
+**What this does and does not show.** It does not show that a pickup layer could reach the missed currency, that reaching it would be safe, or that an extra
+Bomb in stock converts into a life at the 1:1 rate M196 measured for Bombs already held — M154's own pickup gate failed on three of four single-stage rows. It
+turns the question from "is there anything to collect?" (yes, one to two Bombs a game) into "can a layer reach it without taking more hits?".
+
+**One reporting check did not hold in one stage.** The pinned Account's `items_gone_at_a_gain` is an upper bound, not an exact count: it credits every item of a
+type that vanished in a frame where Bomb units rose, including one that fell off screen in that frame. It equals the observer in 71 of 72 stages; in Stage 4 of
+48600 / 173204 it says 3 fragment items against the observer's 2, and that stage's own unit arithmetic settles it for the observer (1,000 → 793 units with 3
+Bombs used = +1,293 gained, of which 1,093 are voltage items → exactly 200 = two fragment items). This is a REPORTING item at CP1; the step-0 game passes it in
+all six stages.
+
+**CP1 run 1 crashed and is charged zero.** All 12 shards of job `m198-cp1-20261224` failed in 0.3 s with `undefined symbol: taisei_sim_next_stage` because the
+runner entry handed the child the workflow's normal library instead of building the whole-game one; no episode was initialised and no frame was played, so it is
+charged zero with its budget files and logs left committed under `fanout/results/m198-cp1-20261224/` (M195's attempt-0 treatment, Cycle 166). Run 2 is job
+`m198-cp1b-20261224`.
+
+**Decisions:** 1,615,600 in all (step 0 360,246 + 12 replays 1,255,354), inside the 2,000,000 soft and 2,400,000 hard budget.
