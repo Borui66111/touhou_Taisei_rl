@@ -77,21 +77,37 @@ model sha and side records (288 of 288 stage models right). `recompute` reproduc
 (`recount/raw_recount.py`, no project import) reproduces every number above: L 113/125, bootstrap [0.84359, 0.9683], D +2, the three lineage pairs and
 the 288 stage models.
 
-**One open question for the supervisor: whether the hand-over condition gates this verdict. The two committed rules disagree, and neither was changed.**
-T-645's expectation text says every counted game is additionally checked per stage "and the hand-over into Stage 6 carries deaths and Bombs used exactly
-with nothing the player holds falling".
+**Verdict: SUPPORTED** — every bar in T-20261128-645 is met. Written as ledger event **T-20261128-650** after the supervisor's ruling below (2026-12-24
+08:45 SGT, Cycle 163); the preregistration T-20261128-645 and the measurement event T-20261128-649, which held the verdict open, were **not edited**.
 
-- The **driver** computes the hand-over as a step-0 / report item (its docstring: "Step 0 (d) / report"), so `final_rule` does not read it, and
-  `result.json` reads **SUPPORTED**.
-- The **independent recount**, committed before any counted game, makes `hand['clean'] == hand['reached']` one of its conditions, so it reads
-  **INDETERMINATE** ("SUPPORTED-if-genuine-and-replay" is its wording for the pass case).
+**The hand-over condition is a DEFECTIVE CHECK, not a failing condition (supervisor ruling).** T-645's expectation text says every counted game is
+additionally checked per stage "and the hand-over into Stage 6 carries deaths and Bombs used exactly with nothing the player holds falling". Two artefacts
+committed *before* any counted game encode that sentence differently: the **driver** computes the hand-over as a step-0 / report item (its docstring:
+"Step 0 (d) / report"), so `final_rule` does not read it and `result.json` reads **SUPPORTED**; the **independent recount** makes
+`hand['clean'] == hand['reached']` one of its conditions and reads **INDETERMINATE**. Neither was edited after the games were seen, so neither reading is
+post-hoc, and the supervisor ruled which governs, for these reasons:
 
-What the records show: in **22 of the 48** MIX games something the player holds fell at the Stage 5 -> 6 change -- `stored_power` in 16 games
-(-95 to -150) and `bomb_fragments` in 8 (two games both). **Deaths and Bombs used carried exactly in all 48 games** (`not_exact` empty everywhere),
-and M161's balance reported no failure at any stage change. The same rule applied to the **SAFE-215 comparator's own 48 games** (which have no switch
-at all: the same child plays Stage 5 and Stage 6) flags **19 of 48** -- `stored_power` in 18 (-100 to -137) and `bomb_fragments` in 1 -- so this is the
-engine's own accounting at a stage change, not something the composition introduced. Which of the two readings governs is the supervisor's ruling; no
-result event is written until it is made, and neither rule was edited after the games were seen.
+1. The clause sits in T-645's *additional per-stage check* sentence, not in its "SUPPORTED iff" clause.
+2. As written, its "nothing the player holds falling" half **does not discriminate composition from no composition**. Applied to the **switch-free SAFE-215
+   comparator**, in which the same child plays Stage 5 and Stage 6, it flags **19 of that arm's own 48 games** (`stored_power` 18, −137…−100;
+   `bomb_fragments` 1) against MIX's **22 of 48** (`stored_power` 16, −150…−95; `bomb_fragments` 8): MIX has *fewer* stored-power falls than the arm with no
+   switch at all. Recounted here with stdlib only (`python3 -I`, no project import) straight from M178's committed comparator games: 19 of 48, 18 / 1, the
+   same spans — and the same rule flags 18 of 48 on M178's committed **Hard** comparator games, which M192b will use
+   (`recount/handover_defect.py`, output `checks/handover_defect.json`; committed with this result).
+3. Every `bomb_fragments` "fall" is a **gain the check misreads as a loss**: all 8 MIX falls and the comparator's 1 are exactly **−400 fragments with the
+   Bomb count +1** — 400 fragments converting into one Bomb (`every_bomb_fragment_fall_is_one_bomb_gained` true in `checks/handover_defect.json`).
+4. The half of the clause that *is* about composition integrity passes everywhere: deaths and Bombs used carried **exactly in all 48 MIX games and all 48
+   comparator games** (`not_exact` empty in every game of both arms), lives never fell, M161's balance reported no failure at any stage change
+   (`balance_failures` empty in all 22 flagged games), step 0 (d) showed a clean hand-over on the pipeline game, and step 0 (a) reproduced M178's whole game
+   on all 182 comparisons with the switch forced to SAFE.
+
+So the defect is in the check, not in the games. FALSIFIED was excluded under both readings (L 0.904 < 1.00, D +2 > −3).
+
+**Standing rule this produced, for every future preregistration (supervisor, Cycle 163):** state explicitly which checks **GATE** the verdict and which only
+**REPORT**, and have the independent recount assert the driver's own gating set, so a disagreement surfaces in step 0 and never at collect. It is applied in
+M192b's preregistration.
+
+**M192 is SUPPORTED-unverified** until the supervisor's audit 42 reports: nothing here is a verified best.
 
 **Report (decides nothing).**
 
