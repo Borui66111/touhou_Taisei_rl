@@ -70,6 +70,29 @@ class Switch(unittest.TestCase):
             self.assertEqual([s.child_of(w, k) for k in sorted(s.CAPS)], [s.MOVE] * 5 + [s.SAFE])
         self.assertEqual(s.child_of(s.SAFE, 1), s.SAFE)
 
+    def test_committed_sha_answers_for_the_stage_being_played_for_both_arms(self):
+        """M192's own version returns committed_sha_of(p, who) for any arm that is not MIX, which made the pinned episode gate refuse the identity game at the
+        Stage 6 switch (it compares the model's path AND its committed sha, both for the stage being played)."""
+        keep = s.m192._STAGE['k']
+        try:
+            for w in (s.MIX, s.IDWG):
+                c = s.cand(48500, w)
+                for k in sorted(s.CAPS):
+                    s.m192._STAGE['k'] = k
+                    want = s.committed_sha_of(48500, s.MOVE if k <= 5 else s.SAFE)
+                    self.assertEqual(s.committed_model_sha(c), want)
+                    self.assertEqual(pathlib.Path(s.m192.model_path(c)), s.model_path_of(48500, s.MOVE if k <= 5 else s.SAFE))
+                s.m192._STAGE['k'] = None                                      # the parent's loaders: either committed sha of the lineage
+                self.assertEqual(s.committed_model_sha(c), s.committed_sha_of(48500, s.SAFE))
+                self.assertEqual(s.committed_model_sha(c), s.committed_sha_of(48500, s.MOVE))
+        finally:
+            s.m192._STAGE['k'] = keep
+
+    def test_the_rebound_name_is_the_one_the_pinned_gate_reads(self):
+        import m112_b89_combo as m112
+        self.assertIs(m112.committed_model_sha, s.committed_model_sha)
+        self.assertIs(s.m176.committed_model_sha, s.committed_model_sha)
+
     def test_models_per_stage(self):
         for k in sorted(s.CAPS):
             want = s.model_path_of(48500, s.MOVE if k <= 5 else s.SAFE)

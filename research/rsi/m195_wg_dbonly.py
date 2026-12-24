@@ -50,7 +50,7 @@ WHICH CHECKS GATE AND WHICH ONLY REPORT (the standing rule of Cycle 163; recount
 MECHANISM (report, decides nothing): per 1,000 alive and per stage, WGDB v M192's MIX -- hits (lasers separately), lives lost, Bombs cast by source
   (rule / learned / death-bomb), death-bombs per hit, alive frames; the guard's cancellations by stock and by stage; Bombs held at each stage change and at the
   end of the game; and whether the lives saved sit on the stages where the extra cancellations happened.
-STEP 0 (<= 450,000; local, `local` then `step0`; a whole Lunatic game is ~ 105,000 decisions and ~ 2.5 h on 2 cores, so the identity and the pipeline game run
+STEP 0 (<= 600,000, raised from 450,000; see the second written deviation below; local, `local` then `step0`; a whole Lunatic game is ~ 105,000 decisions and ~ 2.5 h on 2 cores, so the identity and the pipeline game run
   in parallel): (a) REACHABILITY + IDENTITY in one game, the decisive check -- the guard at threshold 1 (= HOLD1) replays M192's committed MIX game
   48500 / 173192 (105,078 decisions, cleared, the lowest-seed clear M192 itself replayed) on every field, stage record, side record and replay-file event and on
   its decision count, with the hold layer compared by M194's derived equivalence identity_hold_equal (byte equality of that one record is expected false: the
@@ -66,9 +66,21 @@ WRITTEN DOWN BEFORE THE PREREGISTRATION AND BEFORE ANY COUNTED GAME (disclosed i
   M192's and M194's attempt 1 were; the pinned run_checked charges worst case for any non-zero rc, which is why attempt 0's own budget file reads 2 x 150,090
   and is kept beside the logs rather than carried into step 0's own budget. One line of this file changed between attempt 0 and attempt 1 (`THRESHOLD` ->
   `ARM_OF`, the rename itself); no rule, bar, seed, threshold or budget changed, and nothing had been preregistered or played.
-BUDGET: step 0 <= 450,000 + CP0 <= 2,700,000 charged + CP1 <= 2,700,000 charged + one replay <= 150,090; soft 7,000,000, hard 8,000,000. Every shard plays ONE
+SECOND WRITTEN DEVIATION, also before the preregistration and before any counted game (disclosed in the preregistration's limits): ATTEMPT 1 OF THE IDENTITY
+  GAME played Stages 1-5 with MOVE's child (76,189 decisions over five stage records) and was REFUSED at the Stage 6 switch with "model / arm mismatch (M75
+  index-107 committed models only)" -- exactly M192's own attempt-1 failure (T-20261128-645): the pinned episode gate compares the model's PATH and its
+  COMMITTED SHA, both for the stage being played, and M192's committed_model_sha answers `committed_sha_of(p, who)` for any arm that is not MIX, so for the new
+  identity arm `idwg` it returned MOVE's sha on Stage 6 while model_path returned SAFE-215's path. FIX, one function: this file's committed_model_sha answers
+  for the stage being played for BOTH of its arms (M192's `_STAGE`, its AnySha in the parent's loaders, its check_mix_stages still the strict per-stage gate).
+  The failed attempt is charged its own worst case 150,090 (T-20261128-538, the budget rule for a failed child) and its five stage records are kept unchanged
+  under checks/identity-failed-attempt1/; attempt 2 runs in its own budget file (`--budget-tag`, since the pipeline game was still playing in the first
+  process, and step 0 sums every checks/budget_local*.json and refuses a key charged twice). For that charge the step-0 limit goes 450,000 -> 600,000, exactly
+  as M192's went 400,000 -> 600,000 for the same failure; expected total ~ 465,000 and the hard stop still holds (600,000 + 48 x 150,090 + 150,090 = 7,954,410
+  <= 8,000,000, and at the expected spend 7,819,410). No pinned file was edited, no rule, bar, seed, threshold or panel changed, nothing was preregistered and
+  no counted game was played or read.
+BUDGET: step 0 <= 600,000 + CP0 <= 2,700,000 charged + CP1 <= 2,700,000 charged + one replay <= 150,090; soft 7,000,000, hard 8,000,000. Every shard plays ONE
   whole game with a stop equal to that game's OWN worst case (150,090) and label_procs 1 -- M194's sizing lesson, now the default: with stop = n x own worst a
-  game can never be refused by the fan-out budget's worst-case reserve, so there is no rest wave. 450,000 + 48 x 150,090 + 150,090 = 7,804,410 <= 8,000,000.
+  game can never be refused by the fan-out budget's worst-case reserve, so there is no rest wave. 600,000 + 48 x 150,090 + 150,090 = 7,954,410 <= 8,000,000.
   A phase whose CHARGED total would pass its cap is INCOMPLETE rather than cut (M192's games ran 99,028-110,735 decisions, so 24 games charge ~ 2.52M).
 Modes: game / replay (children, M192's), local, step0, m195-cp0 / m195-cp1 (runner entries), stops, rest-stops, seed-scan, collect, recompute.
 NOTE FOR TESTS AND CI: importing this module imports M194 (which rebinds M186's and M173's names) and restores M192's wiring afterwards; test_m195_wg_dbonly.py
@@ -153,7 +165,7 @@ ID_GAME = ('l', 48500, 173192)                                               # M
 PROBE, PROBE_REF = (-1, -1, -1), ()                                          # no probe game: this file's MOVE branch IS M192's, pinned by sha here
 SCAN_BLOCKS, LANE = ((187762, 187767),), m194.LANE_B
 USED = [(187500, 187761), (187768, 187999), (42152, 42167), (43000, 43099)]
-BUDGET, TOTAL_HARD_STOP, CHECKS_LIMIT = 7_000_000, 8_000_000, 450_000
+BUDGET, TOTAL_HARD_STOP, CHECKS_LIMIT = 7_000_000, 8_000_000, 600_000     # 450,000 -> 600,000: see the written deviation in the header
 PHASE_CAP = {'cp0': 2_700_000, 'cp1': 2_700_000}
 REPLAY_RESERVE = GAME_WORST
 JOBS = {'cp0': 'm195-cp0-20261224', 'cp1': 'm195-cp1-20261224', 'rest0': 'm195-rest0-20261224', 'rest1': 'm195-rest1-20261224'}
@@ -199,6 +211,21 @@ def child_of(who, stage):
     if who in (MIX, IDWG):
         return MOVE if int(stage) in MOVE_STAGES else SAFE
     return who
+
+
+def committed_model_sha(c):
+    """M192's per-stage answer, with the identity arm added. M192's own version returns `committed_sha_of(p, who)` for any arm that is not MIX, and
+    `committed_sha_of(p, 'idwg')` is MOVE's sha for every stage, so the pinned episode gate (which compares the model's PATH and its committed sha, both for the
+    stage being played -- M192's own step-0 lesson, T-20261128-645) refused the identity game at the Stage 6 switch. The identity arm plays the same two
+    children as the counted arm, so it answers the same way: the stage's child inside a stage child (`_STAGE` set by M192's play_stage), either committed sha in
+    the parent's loaders (m144._tag compares one sha per lineage; check_mix_stages is the strict per-stage gate)."""
+    p, w = lineage_of(c), who_of(c)
+    if w not in (MIX, IDWG):
+        return committed_sha_of(p, w)
+    k = m192._STAGE['k']
+    if k is not None:
+        return committed_sha_of(p, child_of(w, k))
+    return m192.AnySha([committed_sha_of(p, MOVE), committed_sha_of(p, SAFE)])
 
 
 def switches(stage=None):
@@ -252,7 +279,7 @@ def seed_scan():
 _M192_PLAY, _M192_REBIND = m192.play_stage, m192.rebind
 _M192_OWN = {k: vars(m192)[k] for k in ('TASK_ID', 'PREREG_MARK', 'OUT_DIR', 'PREFIX', 'DIFF', 'DIFFS', 'FIRST', 'P0', 'PIPE_FIRST', 'ID_GAME', 'PROBE',
                                         'PROBE_REF', 'SCAN_BLOCKS', 'USED', 'BUDGET', 'TOTAL_HARD_STOP', 'CHECKS_LIMIT', 'JOBS', 'CP', 'EV', 'ME', 'N_MAIN',
-                                        'N_GAMES', 'child_of', 'play_stage', 'rebind', 'seed_allowed', 'seed_scan', 'NAMES')}
+                                        'N_GAMES', 'child_of', 'play_stage', 'rebind', 'seed_allowed', 'seed_scan', 'committed_model_sha', 'NAMES')}
 
 
 def rebind(who=MIX):
@@ -266,11 +293,11 @@ def rebind(who=MIX):
 OVER = dict(TASK_ID=TASK_ID, PREREG_MARK=PREREG_MARK, OUT_DIR=OUT_DIR, PREFIX=PREFIX, DIFF=DIFF, DIFFS=DIFFS, FIRST=FIRST, P0=P0, PIPE_FIRST=PIPE_FIRST,
             ID_GAME=ID_GAME, PROBE=PROBE, PROBE_REF=PROBE_REF, SCAN_BLOCKS=SCAN_BLOCKS, USED=USED, BUDGET=BUDGET, TOTAL_HARD_STOP=TOTAL_HARD_STOP,
             CHECKS_LIMIT=CHECKS_LIMIT, JOBS=JOBS, CP=CP, EV=EV, ME=ME, N_MAIN=N_CP0, N_GAMES=N_GAMES, child_of=child_of, play_stage=play_stage,
-            rebind=rebind, seed_allowed=seed_allowed, seed_scan=seed_scan)
+            rebind=rebind, seed_allowed=seed_allowed, seed_scan=seed_scan, committed_model_sha=committed_model_sha)
 vars(m192).update(OVER)
 m192.NAMES = dict(m192.NAMES, TASK_ID=TASK_ID, PREREG_MARK=PREREG_MARK, OUT_DIR=OUT_DIR, DIFFS=DIFFS, FIRST=FIRST, PIPE_FIRST=PIPE_FIRST,
                   SCAN_BLOCKS=SCAN_BLOCKS, USED=USED, BUDGET=BUDGET, TOTAL_HARD_STOP=TOTAL_HARD_STOP, CHECKS_LIMIT=CHECKS_LIMIT, JOBS=JOBS, PREFIX=PREFIX,
-                  ME=ME, seed_allowed=seed_allowed, seed_scan=seed_scan, play_stage=play_stage)
+                  ME=ME, seed_allowed=seed_allowed, seed_scan=seed_scan, play_stage=play_stage, committed_model_sha=committed_model_sha)
 rebind(MIX)
 
 cand, who_of = m192.cand, m192.who_of
@@ -658,10 +685,11 @@ def cmd_game(a):
 
 
 def cmd_local(a):
-    """(a) the identity game (threshold 1) and (b) the WGDB pipeline game + its open-loop replay, in parallel."""
+    """(a) the identity game (threshold 1) and (b) the WGDB pipeline game + its open-loop replay, in parallel. `--only` and `--budget-tag` let one of the two be
+    re-played in its own budget file while the other is still playing in another process (step0 sums every checks/budget_local*.json)."""
     m93, out = m112.apply(g61.ROWS[0], 'cp1'), pathlib.Path(a.out_dir) / 'checks'
     out.mkdir(parents=True, exist_ok=True)
-    bud = m93.Budget(out / 'budget_local.json', CHECKS_LIMIT)
+    bud = m93.Budget(out / f'budget_local{a.budget_tag}.json', CHECKS_LIMIT)
     d, p, first = ID_GAME
     gid = out / 'identity' / 'games' / f'{p}_{first}'
     gpi = out / 'pipeline' / 'games' / f"{P0}_{PIPE_FIRST[DIFF]}"
@@ -680,7 +708,8 @@ def cmd_local(a):
         if not pathlib.Path(f'{gid}.json').exists():
             m190.run_checked(bud, m93, 'identity_game', ME + ['game', *lib, '--out-dir', str(out), '--cp', 'identity', '--lineage', str(p), '--diff', d,
                                                               '--first', str(first), '--who', IDWG, '--identity'], gid, GAME_WORST, T)
-    errs = m93.pool_run([pipeline, identity], a.nproc)
+    jobs = {'identity': identity, 'pipeline': pipeline}
+    errs = m93.pool_run([jobs[k] for k in (('identity', 'pipeline') if a.only == 'both' else (a.only,))], a.nproc)
     if errs:
         sys.exit(f'M195 local checks failed: {errs}')
     return 0
@@ -750,7 +779,12 @@ def cmd_step0(a):
                        'verify_replay_by_the_game': g61.verify_tsr(a.taisei_exe, f'{f}.tsr', a.game_resource_path, od / 'storage.tmp')}
     pl = res['pipeline']
     res['comparator'] = {'games': len(m192_reference()), 'result': m192_result(), 'replayed': False}
-    res['decisions'] = dict(json.loads((out / 'budget_local.json').read_text())['charged'])
+    res['decisions'] = {}
+    for f in sorted(out.glob('budget_local*.json')):                          # one file per `local` process (an attempt replayed beside a running game)
+        for k, v in json.loads(f.read_text())['charged'].items():
+            if k in res['decisions']:
+                sys.exit(f'M195: the budget key {k} is charged twice')
+            res['decisions'][f'{k}@{f.stem}'] = v
     res['total_decisions'] = sum(res['decisions'].values())
     stack = switches()
     ok_pipe = (not pl['chain'] and not pl['balance']['failures'] and all(q[0] for q in pl['genuine_clears']) and pl['replay']['pass']
@@ -915,6 +949,8 @@ def main(argv=None):
     for n in ('step0', 'collect'):
         s[n].add_argument('--taisei-exe', required=True)
     s['local'].add_argument('--nproc', type=int, default=2)
+    s['local'].add_argument('--only', default='both', choices=('both', 'identity', 'pipeline'))
+    s['local'].add_argument('--budget-tag', default='')
     for n in ('game', 'local', 'step0', 'collect', 'recompute', 'stops', 'rest-stops'):
         s[n].add_argument('--out-dir', default=str(OUT_DIR))
     for n in ('collect', 'stops', 'rest-stops'):
