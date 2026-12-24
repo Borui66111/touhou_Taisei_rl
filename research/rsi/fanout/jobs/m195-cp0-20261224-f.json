@@ -1,0 +1,39 @@
+{
+ "job_id": "m195-cp0-20261224",
+ "entry": "research/rsi/m195_wg_dbonly.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M195 CP0 (lane B; prereg T-20261128-655, step 0 PASS): DBONLY over the whole LUNATIC game on one credit -- M192's verified MIX composition (MOVE's stack child on Stages 1-5, SAFE-215's on Stage 6) with M194's threshold guard at threshold None (every alive Bomb request cancelled; the death-bomb layer still fires while not alive), on the first 8 starts of each lineage of the shared panel 173192-173287. 24 shards of ONE whole game, stop 150090 each = the game's OWN worst case with label_procs 1 (M194's sizing: no game can be refused). Comparator = M192's own 48 committed MIX games (T-20261128-650), paired, manifest-checked, never replayed. Spec f: shards 15-17 = games 48500/173222, 48600/173222, 48700/173222.",
+ "matrix": [
+  {
+   "name": "cp0-s15",
+   "args": [
+    "m195-cp0",
+    "--shard",
+    "15",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "cp0-s16",
+   "args": [
+    "m195-cp0",
+    "--shard",
+    "16",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "cp0-s17",
+   "args": [
+    "m195-cp0",
+    "--shard",
+    "17",
+    "--hard-stop",
+    "150090"
+   ]
+  }
+ ]
+}
