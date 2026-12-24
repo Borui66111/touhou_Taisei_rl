@@ -236,6 +236,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m200_boss_phase.py'}   # m200: the boss-phase 
 ALLOWED_MODES |= {'m200-cp1'}
 ALLOWED_ENTRIES |= {'research/rsi/m202_wg_dbonly_hard.py'}   # m202: M202 DBONLY (M194's threshold guard at None) on M192b's composition over the whole HARD game v M192b's own committed MIX Hard games, CP0 + CP1 (lane B)
 ALLOWED_MODES |= {'m202-cp0', 'm202-cp1', 'm202-rest0', 'm202-rest1'}
+ALLOWED_ENTRIES |= {'research/rsi/m199_phase_release.py'}   # m199: the phase-targeted Bomb release over M195's DBONLY guard -- CP1 re-derives the killer cells on M195's own committed WGDB games (pure replay, M200's read-only observer), CP2 plays the arm on the 36 held-out starts against M195's own committed games (lane A)
+ALLOWED_MODES |= {'m199-cp1', 'm199-cp2', 'm199-rest2'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 
