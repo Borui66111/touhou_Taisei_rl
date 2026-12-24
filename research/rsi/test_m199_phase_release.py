@@ -475,7 +475,16 @@ class Wiring(unittest.TestCase):
     def test_the_seed_scan_claims_only_this_lanes_pipelines(self):
         self.assertEqual(m199.SCAN_BLOCKS, ((190724, 190729),))
         r = m199.seed_scan()
-        self.assertTrue(r['free'], r)
+        b = r['blocks']['190724-190729']
+        # NOBODY HAS PLAYED THESE SEEDS: no evidence or results file carries one as a seed value, no ledger event carries one under a seed key, and the block
+        # does not overlap a used range. The aggregate `free` additionally goes false on a ledger TEXT hit, and since lane B's M202 preregistration
+        # (T-20261128-667) quotes "lane A holds 190724-190729" the aggregate now flags that reservation note -- which is a mention, not a use. The driver's
+        # own step-0 gate still reads the aggregate and is deliberately left untouched here.
+        self.assertEqual(b['n_block_value_hits'], 0, b)
+        self.assertEqual(b['ledger_seed_key_hits'], [], b)
+        self.assertEqual(b['used_overlaps'], [], b)
+        self.assertTrue(b['in_lane_block'], b)
+        self.assertTrue(all(int(e[1]) in range(190724, 190730) for e in b['ledger_text_hits']), b)
         self.assertEqual(len(r['fitting']), 12)
         self.assertEqual(len(r['heldout']), 36)
 
