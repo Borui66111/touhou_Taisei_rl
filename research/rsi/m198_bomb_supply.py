@@ -63,6 +63,14 @@ BUDGET: step 0 <= 400,000 (see above) + CP1 <= 1,810,000; soft 2,000,000, hard 2
   library loads is charged zero with its logs committed (M195's attempt 0 is the pattern).
 SEEDS: replays of M192's committed Lunatic starts 173192-173287 (evaluation only, re-used on purpose, no new block; the replay plays each game's own six seeds)
   + pipelines 190712-190717, scanned strictly and claimed for this task although a replay-only task plays no new seed. No dev seed, no sealed seed, no training.
+CP1 RUN 1 FAILED AND IS CHARGED ZERO (written down before the relaunch and before any counted replay was read): all 12 shards of job m198-cp1-20261224 crashed
+  in 0.3 s each with `AttributeError: undefined symbol: taisei_sim_next_stage` while CONSTRUCTING whole_game.GameNative -- the runner entry handed the child the
+  workflow's NORMAL rebuilt library instead of building the WHOLE-GAME library with g61.game_library(a), which every other whole-game driver's runner does
+  (M192 / M192b / M195). No episode was initialised, no frame was played, no game file was written and no observer record exists; the pinned run_checked charges
+  worst case for any non-zero rc, so those budget files read 12 x 150,090, and they are kept with their logs as the evidence rather than carried into this task's
+  budget -- exactly the treatment the supervisor accepted for M195's attempt 0 (Cycle 166: "charged zero; it never reached the simulator"). The fix is one line in
+  cmd_runner; the observer, the rules, the panel, the stops and the replay path are untouched, the job id becomes m198-cp1b-20261224 so no job key can be
+  delivered twice, and run 1's outputs stay committed under fanout/results/m198-cp1-20261224/.
 Modes: replay (child), local, step0, m198-cp1 (runner entry), stops, seed-scan, collect, recompute."""
 from __future__ import annotations
 
@@ -109,7 +117,7 @@ USED = [(170000, 173887), (173984, 179999), (190000, 190711), (190718, 199999)]
 BUDGET, TOTAL_HARD_STOP, CHECKS_LIMIT, CP1_LIMIT = 2_000_000, 2_400_000, 400_000, 1_810_000   # step-0 limit raised 250,000 -> 400,000, see the header
 GAME_WORST = m192.GAME_WORST                                                  # 150,090: one game's own worst case, so a one-game shard can never be refused
 N_GAMES = 12
-JOB = 'm198-cp1-20261224'
+JOB = 'm198-cp1b-20261224'                                                    # run 2 of CP1; run 1 (m198-cp1-20261224) crashed in 0.3 s per shard, see the header
 CPDIR = 'cp1/supply'                                                          # runner side and evidence side: <out>/cp1/supply
 ME = [sys.executable, '-X', 'utf8', str(pathlib.Path(__file__).resolve())]
 MIN_MEAN, FALS_MEAN = Fraction(1), Fraction(1, 2)
@@ -491,13 +499,15 @@ def cmd_runner(a):
         if not manifest_ok(p, first)['pass']:
             sys.exit(f'M198: the committed game {p}_{first} does not verify against M192 SHA256SUMS')
     out = pathlib.Path(a.out_dir) / 'cp1'
+    lib, res = g61.game_library(a)                                            # the WHOLE-GAME library (patch 0003 / taisei_sim_next_stage), as M192's runner does
     bud = m93.Budget(out / f'budget_cp1_{a.shard}.json', int(a.hard_stop))
-    t0, errs = time.time(), m93.pool_run([lambda s=s: replay_one(bud, m93, f'replay_{s[0]}_{s[1]}', s[0], s[1], out, a.library, a.resource_path,
+    t0, errs = time.time(), m93.pool_run([lambda s=s: replay_one(bud, m93, f'replay_{s[0]}_{s[1]}', s[0], s[1], out, lib, res,
                                                                  g61.GAME_TIMEOUT_S) for s in games], a.nproc)
     (pathlib.Path(a.out_dir) / 'cp1_summary.json').write_text(json.dumps(
         {'shard': int(a.shard), 'games': [list(s) for s in games], 'errors': errs, 'cpu': m93.m85_cpu(), 'hard_stop': int(a.hard_stop)}, default=str) + '\n')
-    print(json.dumps({'shard': int(a.shard), 'games': [list(s) for s in games], 'errors': errs, 'wall_s': round(time.time() - t0, 1),
-                      'charged': sum(json.loads((out / f'budget_cp1_{a.shard}.json').read_text())['charged'].values())}))
+    bf = out / f'budget_cp1_{a.shard}.json'
+    print(json.dumps({'shard': int(a.shard), 'games': [list(s) for s in games], 'errors': errs, 'wall_s': round(time.time() - t0, 1), 'library': lib,
+                      'charged': sum(json.loads(bf.read_text())['charged'].values()) if bf.exists() else None}))
     if errs:
         sys.exit(f'M198 shard {a.shard}: {errs}')
     return 0

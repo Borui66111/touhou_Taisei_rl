@@ -428,5 +428,62 @@ class Gates(unittest.TestCase):
             self.assertEqual(r['gating_checks'], list(m.GATING))
 
 
+class RunnerEntry(unittest.TestCase):
+    """The regression that cost CP1 run 1: the runner child must get the WHOLE-GAME library, not the workflow's normal one."""
+
+    def test_the_runner_hands_the_child_the_whole_game_library(self):
+        calls, done = [], []
+
+        class Bud:
+            def reserve(self, *a_):
+                return True
+
+            def settle(self, *a_, **k):
+                done.append(a_)
+
+        class M93:
+            Budget = staticmethod(lambda path, limit: Bud())
+
+            @staticmethod
+            def pool_run(jobs, n):
+                for j in jobs:
+                    j()
+                return []
+
+            @staticmethod
+            def _run(cmd, log, timeout=None):
+                calls.append(cmd)
+                return 0, 1.0
+
+            @staticmethod
+            def m85_cpu():
+                return 'cpu'
+        with tempfile.TemporaryDirectory() as d:
+            saved = (m.m112.apply, m.m112.prereg_id, m.g61.game_library, m.checks_passed, m.manifest_ok, m.replay_one)
+            try:
+                m.m112.apply = lambda *a_, **k: M93
+                m.m112.prereg_id = lambda *a_: 'T-20261128-657'
+                m.g61.game_library = lambda a: ('WHOLE_GAME_LIB', 'WHOLE_GAME_RES')
+                m.checks_passed = lambda *a_, **k: True
+                m.manifest_ok = lambda *a_, **k: {'pass': True}
+
+                def fake_replay_one(bud, m93, key, p, first, out, library, resource_path, timeout):
+                    calls.append(['replay_one', key, library, resource_path])
+                m.replay_one = fake_replay_one
+                args = types.SimpleNamespace(shard=0, hard_stop=m.GAME_WORST, out_dir=d, nproc=1,
+                                            library='NORMAL_LIB', resource_path='NORMAL_RES', work_dir=d)
+                self.assertEqual(m.cmd_runner(args), 0)
+            finally:
+                (m.m112.apply, m.m112.prereg_id, m.g61.game_library, m.checks_passed, m.manifest_ok, m.replay_one) = saved
+        row = [c for c in calls if c and c[0] == 'replay_one']
+        self.assertEqual(len(row), 1)
+        self.assertEqual(row[0][2:], ['WHOLE_GAME_LIB', 'WHOLE_GAME_RES'])
+        self.assertNotIn('NORMAL_LIB', row[0])
+
+    def test_the_job_id_of_the_relaunch(self):
+        self.assertEqual(m.JOB, 'm198-cp1b-20261224')
+        self.assertTrue(m.CPDIR.startswith('cp1/'))
+
+
 if __name__ == '__main__':
     unittest.main()
