@@ -729,14 +729,15 @@ def game_cells(phase, game, bombs):
         if int(s['decisions']) != int(r['decisions']):
             problems.append(f"stage {k}: observer {s['decisions']} decisions != committed {r['decisions']}")
         spans = m200.cells_of_stage(s['runs'], k)
+        for a0, b0, c0 in spans:                                              # exposure in frames for EVERY cell of the stage, the `none` stretches included
+            c = out.setdefault(c0['key'], {'stage': k, 'role': c0['role'], 'attack_index': int(c0['attack_index']), 'fatal': 0, 'saved': 0, 'frames': 0,
+                                           'spell_active_frames': 0, 'phase_type': int(c0['phase_type']), 'phase_type_name': c0['phase_type_name'],
+                                           'spell_id': int(c0['spell_id']), 'spell': bool(c0['spell'])})
+            c['frames'] += int(b0) - int(a0) + 1
         for seg in s['segments']:
             for a in seg['attacks']:
                 key = m200.cell_key(k, seg['role'], int(a['attack_index']))
-                c = out.setdefault(key, {'stage': k, 'role': seg['role'], 'attack_index': int(a['attack_index']), 'fatal': 0, 'saved': 0, 'frames': 0,
-                                        'spell_active_frames': 0, 'phase_type': int(a['phase_type']), 'phase_type_name': a['phase_type_name'],
-                                        'spell_id': int(a['spell_id']), 'spell': bool(a['spell'])})
-                c['frames'] += int(a['frames'])
-                c['spell_active_frames'] += int(a['spell_active_frames'])
+                out[key]['spell_active_frames'] += int(a['spell_active_frames'])
         h = m200.stage_hits(r, bombs[k])
         problems.extend(h['problems'])
         fatal += len(h['fatal'])

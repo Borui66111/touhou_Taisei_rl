@@ -96,6 +96,38 @@ recount/cp2_raw_recount.json   its CP2 output
 SHA256SUMS
 ```
 
+## CP1 — the fitting segment: **PASS**, and the selection is not close (T-20261128-665)
+
+Twelve open-loop replays of M195's own committed WGDB games, all **digest-equal at every stage start and end**, each at exactly its committed decision count
+(**1,277,000** over the twelve — the figure T-664 fixed ex ante, inside the 1,450,000 cap), M161's balance clean, `unexplained` empty, the timeline partitioning
+`[0, decisions]` once per stage, and the observed first boss-active logical frame equal to the committed `m97obs.boss_first_active_frame` in every stage of
+every game. **69 fatal hits, 178 saved, 0 free-tail**; every fatal hit attributed to exactly one cell, 0 unattributed. **49 of 69 had a boss actually active
+(71.0 %) and 43 were on a spell card.** Fatal hits by stage **0 / 0 / 8 / 2 / 23 / 36**, boss-side **0 / 0 / 8 / 0 / 9 / 32**.
+
+Five cells qualify under the frozen rule; the **top three are the targets**, and all three are spell cards:
+
+| rank | cell | attack | spell_id | fatal | saved | exposure frames | fatal per 10k | M200's MIX arm |
+|---|---|---|---|---|---|---|---|---|
+| **1** | `s6:midboss:a4` | spellcard | 7 | **9** | 14 | 15,181 | **5.93** | 11 hits, 7.33 — also its first |
+| **2** | `s6:midboss:a11` | spellcard | 19 | **7** | 11 | 18,323 | **3.82** | 6 hits, 3.76 — its fourth |
+| **3** | `s5:boss:a3` | spellcard | 7 | **6** | 12 | 16,748 | **3.58** | 8 hits, 4.94 — also its second |
+| 4 | `s6:midboss:a9` | spellcard | 15 | 7 | 13 | 21,372 | 3.28 | 6 hits, 3.25 |
+| 5 | `s6:midboss:a10` | normal | — | 4 | 7 | 20,144 | 1.99 | 3 hits, 1.56 |
+
+Third place is clear of fourth by 0.31 per 10k, so **no tie-break was needed**. `recompute` reproduces `cp1.json`; the independent stdlib recount asserts exactly
+the driver's gating set and agrees **cell for cell** on every fatal count, every exposure figure, the ranked table and the selection (`driver_agrees.all` true).
+
+### Why the re-derivation was necessary — one cell settles it
+
+**M200's third MIX cell `s5:midboss:a0` has ZERO fatal hits on this arm**, over the same twelve starts and the same 12,492 frames of exposure. Two of M200's
+three cells survive and `s6:midboss:a11` takes the third place instead. A target set copied from M200 would have aimed a third of the arm at an attack that
+kills this arm not at all. That is exactly what the brief's "CP1 re-derives the cells on M195's OWN committed WGDB games" was for.
+
+### What the arm cannot reach
+
+`s5:none:a-1` — Stage 5's non-boss stretches — holds **14 of the 69** fatal hits, more than any boss cell, exactly as M200 found on the MIX arm. **20 of the 69
+(29 %) are in non-boss stretches** and no boss-phase release can touch them; the frozen rule excludes `none` cells by construction.
+
 ## Result
 
-_Pending: CP1 and CP2 are not yet collected._
+_Pending: CP2's 36 held-out pairs are not yet collected._
