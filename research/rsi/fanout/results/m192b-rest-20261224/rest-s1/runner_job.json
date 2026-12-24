@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m192b-rest",
+  "--shard",
+  "1",
+  "--hard-stop",
+  "150090"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": false,
+  "model_name": "AMD EPYC 7763 64-Core Processor"
+ },
+ "job_id": "m192b-rest-20261224",
+ "name": "rest-s1",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "51540411164",
+  "GITHUB_SHA": "a780be18504d2b34af17e325f0cb8897cf11bd45",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "9c0d147f4677abc9dd04e249026bacdfe775d1aa1c637688912c7132fcbd2cf4",
+ "wall_s": 6807.6
+}
