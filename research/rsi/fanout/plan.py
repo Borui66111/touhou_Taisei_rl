@@ -226,6 +226,8 @@ ALLOWED_ENTRIES |= {'research/rsi/m194_hold_threshold.py'}   # m194: M194 the st
 ALLOWED_MODES |= {'m194-cp0', 'm194-cp1', 'm194-rest0', 'm194-rest1'}
 ALLOWED_ENTRIES |= {'research/rsi/m192_mix_stage_policy.py'}   # m192: M192 per-stage policy composition over the whole Lunatic game (MOVE's child on Stages 1-5, SAFE-215's on Stage 6) v M178's committed SAFE-215 games (lane A)
 ALLOWED_MODES |= {'m192-main', 'm192-rest'}
+ALLOWED_ENTRIES |= {'research/rsi/m192b_mix_hard.py'}   # m192b: M192's per-stage composition on the whole HARD game v M178's committed SAFE-215 Hard games (lane A)
+ALLOWED_MODES |= {'m192b-main', 'm192b-rest'}
 ID_RE, NAME_RE, ARG_RE = re.compile(r'^[a-z0-9-]{3,60}$'), re.compile(r'^[a-z0-9-]{1,40}$'), re.compile(r'^[A-Za-z0-9_.=-]{1,80}$')
 
 

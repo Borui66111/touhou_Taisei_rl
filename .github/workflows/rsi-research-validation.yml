@@ -705,6 +705,9 @@ on:
       - "research/rsi/m192_mix_stage_policy.py"
       - "research/rsi/test_m192_mix_stage_policy.py"
       - "research/rsi/evidence/m192_mix_stage_policy_20261223/**"
+      - "research/rsi/m192b_mix_hard.py"
+      - "research/rsi/test_m192b_mix_hard.py"
+      - "research/rsi/evidence/m192b_mix_hard_20261224/**"
       - "research/rsi/m190_move_whole_game.py"
       - "research/rsi/m190_m186_probe.py"
       - "research/rsi/test_m190_move_whole_game.py"
@@ -1008,6 +1011,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m190_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m193_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m192_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m192b_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m194_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid9_whole_game_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_sealed5_eval.py' -v
@@ -1198,6 +1202,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m190_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m193_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m192_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m192b_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m194_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid9_whole_game_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_sealed5_eval.py' -v
