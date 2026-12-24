@@ -1,0 +1,39 @@
+{
+ "job_id": "m192b-main-20261224",
+ "entry": "research/rsi/m192b_mix_hard.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M192b main (lane A; prereg T-20261128-653): one MIX whole HARD game per shard (MOVE's child on Stages 1-5, SAFE-215's on Stage 6), shards 27-29 of 39, stop 150090 each (own worst case). Total if all main stop 6,166,237 (step 0 312,727 + 39 x 150090); with the replay reserve 6,316,327 <= 6,500,000.",
+ "matrix": [
+  {
+   "name": "main-s27",
+   "args": [
+    "m192b-main",
+    "--shard",
+    "27",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "main-s28",
+   "args": [
+    "m192b-main",
+    "--shard",
+    "28",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "main-s29",
+   "args": [
+    "m192b-main",
+    "--shard",
+    "29",
+    "--hard-stop",
+    "150090"
+   ]
+  }
+ ]
+}
