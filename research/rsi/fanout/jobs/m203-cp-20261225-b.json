@@ -1,0 +1,39 @@
+{
+ "job_id": "m203-cp-20261225",
+ "entry": "research/rsi/m203_cells_oos.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M203 wave 1 (lane A; prereg T-20261128-669, step 0 PASS on all twelve conditions): is M199's cell selection a 12-GAME ARTEFACT? Each shard attaches M200's COMMITTED read-only boss observer -- unchanged, no new observer code -- to the OPEN-LOOP REPLAY of ONE of M195's own committed WGDB games (T-20261128-662, verified and counted by audit 43), from the 36 HELD-OUT starts the cells were NOT fitted on. Stop 150090 = that game's OWN worst case with label_procs 1; an open-loop replay's decision count is fixed by the committed game, so the whole phase's charge is known ex ante (3,837,728 over the 36, inside the 4,000,000 cap) and equality with those committed counts is a gating comparison. DIGEST-EQUALITY of the replay to the committed game at every stage start and end is a GATE. The runner builds the WHOLE-GAME library with g61.game_library(a) (M198's pinned lesson) and refuses a game that is not a held-out panel game or does not verify against M195's own SHA256SUMS. No new game, no new seed, no model, no training, no counted play. Spec b: shards 3-5 = games 48600/173222, 48700/173222, 48500/173222.",
+ "matrix": [
+  {
+   "name": "cp-s3",
+   "args": [
+    "m203-cp",
+    "--shard",
+    "3",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "cp-s4",
+   "args": [
+    "m203-cp",
+    "--shard",
+    "4",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "cp-s5",
+   "args": [
+    "m203-cp",
+    "--shard",
+    "5",
+    "--hard-stop",
+    "150090"
+   ]
+  }
+ ]
+}
