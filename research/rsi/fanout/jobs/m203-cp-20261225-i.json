@@ -1,0 +1,39 @@
+{
+ "job_id": "m203-cp-20261225",
+ "entry": "research/rsi/m203_cells_oos.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M203 wave 3 (lane A; prereg T-20261128-669, step 0 PASS, waves 1 complete and clean): M200's COMMITTED read-only boss observer attached to the OPEN-LOOP REPLAY of ONE of M195's own committed WGDB games per shard, from the 36 HELD-OUT starts M199's three target cells were NOT fitted on. Stop 150090 = that game's OWN worst case with label_procs 1; the phase's charge is known ex ante (3,837,728 over the 36, inside the 4,000,000 cap) and equality with the committed counts is a gating comparison. DIGEST-EQUALITY to the committed game at every stage start and end is a GATE. The runner builds the WHOLE-GAME library with g61.game_library(a) and refuses any game that is not a held-out panel game or does not verify against M195's own SHA256SUMS. Launched only once the previous wave was EMPTY and no fan-out wave of either lane was queued (standing rule 5). Spec i: shards 24-26 = games 48500/173264, 48600/173264, 48700/173264.",
+ "matrix": [
+  {
+   "name": "cp-s24",
+   "args": [
+    "m203-cp",
+    "--shard",
+    "24",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "cp-s25",
+   "args": [
+    "m203-cp",
+    "--shard",
+    "25",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "cp-s26",
+   "args": [
+    "m203-cp",
+    "--shard",
+    "26",
+    "--hard-stop",
+    "150090"
+   ]
+  }
+ ]
+}
