@@ -723,6 +723,9 @@ on:
       - "research/rsi/m199_phase_release.py"
       - "research/rsi/test_m199_phase_release.py"
       - "research/rsi/evidence/m199_phase_release_20261225/**"
+      - "research/rsi/m203_cells_oos.py"
+      - "research/rsi/test_m203_cells_oos.py"
+      - "research/rsi/evidence/m203_cells_oos_20261225/**"
       - "research/rsi/m190_move_whole_game.py"
       - "research/rsi/m190_m186_probe.py"
       - "research/rsi/test_m190_move_whole_game.py"
@@ -1033,6 +1036,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m200_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m202_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m199_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m203_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid9_whole_game_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_sealed5_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid8_whole_game_video.py' -v
@@ -1229,6 +1233,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m200_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m202_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_m199_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m203_*.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid9_whole_game_video.py' -v
           python -m unittest discover -s research/rsi -p 'test_sealed5_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_vid8_whole_game_video.py' -v
