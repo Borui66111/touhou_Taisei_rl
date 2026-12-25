@@ -160,7 +160,10 @@ PROBE, PROBE_REF = (-1, -1, -1), ()
 SCAN_BLOCKS, LANE = ((190724, 190729),), (170000, 199999)
 USED = [(170000, 173887), (173984, 179999), (190000, 190723), (190730, 199999), (42152, 42167), (43000, 43099)]
 BUDGET, TOTAL_HARD_STOP = 6_500_000, 7_500_000
-CHECKS_A_LIMIT, CHECKS_B_LIMIT, CHECKS_LIMIT = 250_000, 320_000, 450_000   # B: 200,000 -> 320,000 after attempt 1's charged failure; the brief's step-0 total of 450,000 is UNCHANGED (A 105,974 + B <= 260,090 = 366,064)
+CHECKS_A_LIMIT, CHECKS_B_LIMIT, CHECKS_LIMIT = 250_000, 600_000, 700_000   # supervisor RULING 1 (brief 20261225-c, quoted in T-20261128-668): B 320,000 -> 600,000 and
+#                                                                          # the step-0 total 450,000 -> 700,000, i.e. M195's own 600,000 allowance for the same
+#                                                                          # pipeline-game-plus-pipeline-replay pair plus the one charged failure. A stays 250,000
+#                                                                          # (Part A passed at 105,974). The 7,500,000 hard stop is NOT raised: the PHASE CAPS gate.
 PHASE_CAP = {'cp1': 1_450_000, 'cp2': 4_600_000}
 REPLAY_RESERVE = GAME_WORST
 JOBS = {'cp1': 'm199-cp1-20261225', 'cp2': 'm199-cp2-20261225', 'rest2': 'm199-rest2-20261225'}
@@ -246,9 +249,26 @@ def phase_games(phase):
     return fitting() if phase == 'cp1' else heldout()
 
 
+def block_no_use(x):
+    """Supervisor RULING 2 (brief 20261225-c, quoted in T-20261128-668): the five NO-USE conditions, i.e. 'no other task
+    PLAYED or CLAIMED a seed in this lane's block'. A seed value in any committed evidence or fan-out result file, an
+    integer under a seed-named key in any foreign event, an overlap with a used range and a block outside this lane's
+    range ALL still gate here; only one class of hit is excluded -- an integer of this lane's OWN block appearing in
+    another task's ledger PROSE (lane B's T-20261128-667 `limits` reserves this very block TO lane A). The shared
+    fec.seed_scan is deliberately NOT changed: it is near-core and both lanes depend on it mid-flight."""
+    lo, hi = int(x['block'][0]), int(x['block'][1])
+    return bool(int(x['n_block_value_hits']) == 0 and not x['ledger_seed_key_hits'] and not x['used_overlaps']
+                and x['in_lane_block'] and all(lo <= int(v) <= hi for _, v in x['ledger_text_hits']))
+
+
 def seed_scan():
     r = {f'{lo}-{hi}': fec.seed_scan((lo, hi), LANE, USED, TASK_ID, m112._events(), {}) for lo, hi in SCAN_BLOCKS}
-    return {'blocks': r, 'free': all(x['free'] for x in r.values()),
+    nu = {k: block_no_use(x) for k, x in r.items()}
+    return {'blocks': r, 'free': all(x['free'] for x in r.values()), 'no_use': all(nu.values()), 'no_use_by_block': nu,
+            'free_is_report_only': 'a8_seed_scan gates on no_use (supervisor RULING 2, T-20261128-668) and REPORTS the aggregate `free` beside it. `free` is '
+                                   'false here for exactly two integers of THIS lane\'s own block quoted in lane B\'s T-20261128-667 prose, a mention and not a '
+                                   'use: n_block_value_hits 0, ledger_seed_key_hits [], used_overlaps [], in_lane_block true. Standing rule 6, adopted this '
+                                   'cycle, stops the artefact at source for every future task.',
             'counted_seeds_are_the_shared_panel': [FIRST[DIFF][0], FIRST[DIFF][-1] + 5],
             'shared_evaluation_panel': 'M178 / M190 / M192 / M195 played 173192-173287; CP1 only REPLAYS M195 own committed games and CP2 plays the 36 '
                                        'held-out starts of the same panel as a paired evaluation (no new evaluation block)',
@@ -1132,6 +1152,9 @@ def cmd_step0_a(a):
     res['cp1_exact'] = cp1_exact_committed()
     res['charged'] = local_charged(a.out_dir, 'a')
     res['total_decisions'] = sum(res['charged'].values())
+    res['phase_caps'] = {'step0': {'ok': res['total_decisions'] <= CHECKS_A_LIMIT, 'charged': res['total_decisions'], 'cap': CHECKS_A_LIMIT},
+                         'cp1': phase_fits('cp1', CP1_EXACT), 'cp2': phase_fits('cp2', 0)}      # RULING 1: the phase caps are what bind
+    res['phase_caps']['ok'] = all(v['ok'] for k, v in res['phase_caps'].items() if k != 'ok')
     per_stage_steps = all(int(s['decisions']) == int(r['decisions']) for s, r in
                           zip(sorted(phase['stages'], key=lambda z: int(z['stage'])), sorted(game['stages'], key=lambda z: int(z['stage']))))
     per_stage_deaths = all(int(m200.stage_hits(r, bombs[int(r['stage'])])['deaths']) == int(r['end']['deaths']) - int(r['start']['deaths'])
@@ -1147,12 +1170,14 @@ def cmd_step0_a(a):
         'a5_every_fatal_hit_attributed': bool(c['every_fatal_hit_attributed']) and not c['problems'],
         'a6_timeline_partitions_the_stage': all(bool(s.get('cover_ok')) and bool(s.get('frame_offset_ok', True)) for s in phase['stages']),
         'a7_m97obs_first_boss_frame_equal': bool(first_frame),
-        'a8_seed_scan': res['seed_scan']['free'],
+        'a8_seed_scan': res['seed_scan']['no_use'],                  # RULING 2 (T-20261128-668): the NO-USE conditions gate, `free` is reported beside them
         'a9_models_and_fitting_manifest': bool(res['models']['pass']) and all(v['pass'] for v in res['manifest'].values()),
         'a10_fitting_set_is_m200s': bool(res['fitting_matches_m200']['equal']),
         'a11_cp1_exact_matches_committed': bool(res['cp1_exact']['equal'] and res['cp1_exact']['inside_cp1_cap']),
-        'a12_budget': res['total_decisions'] <= CHECKS_A_LIMIT and fits(res['total_decisions'])['ok']}
-    res['fits'] = fits(res['total_decisions'])
+        'a12_budget': res['total_decisions'] <= CHECKS_A_LIMIT and res['phase_caps']['ok']}
+    res['fits'] = {**fits(res['total_decisions']), 'gating': False,
+                   'why_report_only': 'RULING 1 (T-20261128-668): the PHASE CAPS gate and a phase whose charged total would pass its cap is INCOMPLETE rather '
+                                      'than cut, so the all-36-stopped hypothetical is reported, not gating.'}
     res['pass'] = all(res['conditions'].values())
     (out / 'checks_a.json').write_text(json.dumps(res, indent=1, sort_keys=True, default=str) + '\n')
     print(json.dumps({'pass': res['pass'], 'conditions': res['conditions'], 'decisions': res['total_decisions'],
@@ -1185,6 +1210,8 @@ def cmd_step0_b(a):
     res['mechanism'] = mechanism_gate([g], PLUMB_TARGETS)
     res['charged'] = local_charged(a.out_dir, 'b')
     res['total_decisions'] = sum(res['charged'].values())
+    res['step0_total_a_and_b'] = {'charged': sum(local_charged(a.out_dir, 'a').values()) + res['total_decisions'], 'limit': CHECKS_LIMIT, 'gating': False,
+                                  'note': "RULING 1 (T-20261128-668) raised the step-0 total to 700,000; reported here beside b10_budget's own 600,000 limit."}
     stack = switches()
     early = [r for r in pl['per_stage_release'] if int(r['stage']) not in LATE_STAGES]
     late = [r for r in pl['per_stage_release'] if int(r['stage']) in LATE_STAGES]
@@ -1433,7 +1460,7 @@ def main(argv=None):
     if a.mode == 'seed-scan':
         r = seed_scan()
         print(json.dumps(r, default=str, indent=1))
-        return 0 if r['free'] else 1
+        return 0 if r['no_use'] else 1                                        # RULING 2 (T-20261128-668): the no-use conditions; `free` is printed beside them
     if a.mode == 'replay':
         return cmd_replay(a)
     return {'game': cmd_game, 'local-a': cmd_local_a, 'local-b': cmd_local_b, 'step0-a': cmd_step0_a, 'step0-b': cmd_step0_b, 'collect': cmd_collect,

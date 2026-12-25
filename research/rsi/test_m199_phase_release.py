@@ -316,10 +316,19 @@ class Budget(unittest.TestCase):
         self.assertTrue(m199.phase_fits('cp1', 1_277_000)['ok'])
 
     def test_the_budget_constants_are_the_briefs(self):
+        # Supervisor RULING 1 (brief 20261225-c, quoted verbatim in the amendment event T-20261128-668): the step-0 allowance is corrected to 700,000 (Part B's
+        # own limit 320,000 -> 600,000) because Part B charges its pipeline game AND its pipeline replay, which is why M195's own step-0 allowance was 600,000
+        # for the same two pieces of work; 700,000 is that precedent plus the one charged failure. The HARD STOP IS NOT RAISED and the PHASE CAPS gate.
         self.assertEqual((m199.BUDGET, m199.TOTAL_HARD_STOP), (6_500_000, 7_500_000))
-        self.assertLessEqual(m199.CHECKS_A_LIMIT + m199.CHECKS_B_LIMIT, 570_000)
-        self.assertEqual(m199.CHECKS_LIMIT, 450_000)   # the brief's step-0 total, unchanged
+        self.assertEqual((m199.CHECKS_A_LIMIT, m199.CHECKS_B_LIMIT, m199.CHECKS_LIMIT), (250_000, 600_000, 700_000))
+        self.assertLessEqual(m199.CHECKS_A_LIMIT + m199.CHECKS_B_LIMIT, m199.CHECKS_LIMIT + 150_000)
         self.assertEqual(m199.PHASE_CAP, {'cp1': 1_450_000, 'cp2': 4_600_000})
+
+    def test_the_phase_caps_bound_the_realistic_maximum_inside_the_hard_stop(self):
+        # 676,104 (step 0 after the Part B re-run) + 1,277,000 (CP1, charged) + 4,600,000 (the CP2 cap) + 150,090 (the replay reserve) = 6,703,194.
+        self.assertLessEqual(676_104 + m199.CP1_EXACT + m199.PHASE_CAP['cp2'] + m199.REPLAY_RESERVE, m199.TOTAL_HARD_STOP)
+        self.assertFalse(m199.fits(676_104)['ok'])            # the all-36-stopped hypothetical does NOT fit, and is REPORT-only under RULING 1
+        self.assertTrue(m199.phase_fits('cp2', m199.PHASE_CAP['cp2'])['ok'])
 
     def test_cp1s_exact_charge_is_the_committed_games_own_counts(self):
         r = m199.cp1_exact_committed()
@@ -478,8 +487,9 @@ class Wiring(unittest.TestCase):
         b = r['blocks']['190724-190729']
         # NOBODY HAS PLAYED THESE SEEDS: no evidence or results file carries one as a seed value, no ledger event carries one under a seed key, and the block
         # does not overlap a used range. The aggregate `free` additionally goes false on a ledger TEXT hit, and since lane B's M202 preregistration
-        # (T-20261128-667) quotes "lane A holds 190724-190729" the aggregate now flags that reservation note -- which is a mention, not a use. The driver's
-        # own step-0 gate still reads the aggregate and is deliberately left untouched here.
+        # (T-20261128-667) quotes "lane A holds 190724-190729" the aggregate now flags that reservation note -- which is a mention, not a use. Under supervisor
+        # RULING 2 (brief 20261225-c, quoted in T-20261128-668) a8_seed_scan gates on these NO-USE conditions and REPORTS the aggregate beside them; the shared
+        # fec.seed_scan is deliberately NOT changed.
         self.assertEqual(b['n_block_value_hits'], 0, b)
         self.assertEqual(b['ledger_seed_key_hits'], [], b)
         self.assertEqual(b['used_overlaps'], [], b)
@@ -487,6 +497,16 @@ class Wiring(unittest.TestCase):
         self.assertTrue(all(int(e[1]) in range(190724, 190730) for e in b['ledger_text_hits']), b)
         self.assertEqual(len(r['fitting']), 12)
         self.assertEqual(len(r['heldout']), 36)
+        self.assertTrue(r['no_use'], r['no_use_by_block'])
+        self.assertIn('free_is_report_only', r)
+
+    def test_block_no_use_is_the_five_conditions_and_nothing_weaker(self):
+        ok = {'block': [190724, 190729], 'n_block_value_hits': 0, 'ledger_seed_key_hits': [], 'used_overlaps': [], 'in_lane_block': True,
+              'ledger_text_hits': [['T-20261128-667', 190724], ['T-20261128-667', 190729]]}
+        self.assertTrue(m199.block_no_use(ok))                                  # a foreign event's PROSE mention of this lane's own block: excused
+        for bad in ({'n_block_value_hits': 1}, {'ledger_seed_key_hits': [['T-x', 190725]]}, {'used_overlaps': [[190724, 190729]]}, {'in_lane_block': False},
+                    {'ledger_text_hits': [['T-x', 190730]]}):
+            self.assertFalse(m199.block_no_use({**ok, **bad}), bad)             # a PLAYED or CLAIMED seed, an overlap or a foreign block still gates
 
 
 if __name__ == '__main__':
