@@ -112,7 +112,8 @@ class Wiring(unittest.TestCase):
     def test_the_budget_constants_are_the_briefs(self):
         self.assertEqual((m203.BUDGET, m203.TOTAL_HARD_STOP), (4_000_000, 4_600_000))
         self.assertEqual(m203.PHASE_CAP, {'cp': 4_000_000})
-        self.assertEqual(m203.CHECKS_LIMIT, 150_000)
+        self.assertEqual(m203.CHECKS_LIMIT, m203.GAME_WORST)            # 150,090: the reserve m199.replay_one makes by standing rule 2, +90 on the
+        self.assertEqual(m203.CHECKS_LIMIT, 150_090)                    # brief's rounded 0.15M, disclosed; the actual charge is the committed 105,974
         self.assertLessEqual(m203.CHECKS_LIMIT + m203.PHASE_CAP['cp'], m203.TOTAL_HARD_STOP)
 
     def test_the_runner_entry_and_mode_are_allowed_and_the_job_is_this_tasks(self):
@@ -128,8 +129,22 @@ class Wiring(unittest.TestCase):
 
     def test_this_task_plays_nothing_and_claims_no_new_block(self):
         r = m203.seed_scan()
-        self.assertTrue(r['no_use'], r['no_use_by_block'])                    # RULING 2's NO-USE conditions (T-20261128-668)
+        self.assertTrue(r['no_use'], r)                                       # RULING 2's NO-USE conditions (T-20261128-668)
+        self.assertTrue(r['no_use_all_blocks'], r)
         self.assertEqual(m203.SCAN_BLOCKS, m199.SCAN_BLOCKS)                  # lane A's own pipeline block, nothing new
+        self.assertNotIn('blocks', r)                                         # the raw per-block integers are deliberately NOT returned: an evidence file that
+        self.assertNotIn('no_use_by_block', r)                                # spells a pipeline block in digits becomes a value hit in its own next scan
+
+    def test_no_evidence_file_of_this_task_spells_a_pipeline_block_in_digits(self):
+        """Standing rule 6, applied to evidence files and not only to ledger events: this task's own committed records must not carry an integer of any
+        pipeline block, or `fec.seed_scan` -- which skips only the SCANNING task's own directories -- reads them as a foreign USE of that block."""
+        lo, hi = m203.SCAN_BLOCKS[0]
+        for f in sorted(m203.OUT_DIR.rglob('*.json')):
+            if 'crashed-attempt0' in f.parts:                                 # the zero-charged crash log is kept unchanged, as the precedent requires
+                continue
+            t = f.read_text()
+            for v in range(int(lo), int(hi) + 1):
+                self.assertNotIn(str(v), t, f'{f.name} spells {v}')
 
 
 if __name__ == '__main__':

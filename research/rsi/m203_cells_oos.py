@@ -61,7 +61,11 @@ PANEL = tuple(m199.heldout())                                                 # 
 N_PANEL = 36
 BUDGET, TOTAL_HARD_STOP = 4_000_000, 4_600_000
 PHASE_CAP = {'cp': 4_000_000}
-CHECKS_LIMIT = 150_000
+CHECKS_LIMIT = GAME_WORST            # = 150,090, the step-0 replay's own worst case. DISCLOSED DEVIATION, +90 (0.06 %) on the brief's rounded 0.15M and
+#                                    # not a number I chose: m199.replay_one reserves GAME_WORST before it runs, by standing rule 2 (the stop stays the
+#                                    # game's own worst case so a replay can never be refused mid-flight), so 150,000 refuses the reserve outright. The
+#                                    # ACTUAL charge is the committed game's own count, 105,974. T-20261128-669's reading, panel, bars, phase cap and
+#                                    # 4,600,000 hard stop are all untouched; the deviation is reported in the result event and in the README.
 ID_GAME = m199.ID_GAME                                                        # 48500 / 173192: M195's own lowest-seed clear, a FITTING game, so no panel game
 #                                                                             # is charged twice by the local step-0 replay
 SCAN_BLOCKS, LANE, USED = m199.SCAN_BLOCKS, m199.LANE, m199.USED
@@ -83,6 +87,20 @@ REPORTING = ('the full cells table with exposure beside every count, and the ran
              'the fitting set own 12-game numbers from M199 committed cp1.json, for comparison only, never pooled')
 
 
+def assert_whole_game_library(path):
+    """FAIL FAST, before a single decision is reserved: a whole-game REPLAY child builds whole_game.GameNative, which needs
+    `taisei_sim_next_stage` -- patch 0003's call, present only in the WHOLE-GAME library. M198's CP1 run 1 lost a whole wave
+    to handing a replay child the workflow's normal library, and attempt 0 of this task's own step 0 lost 1.0 s to the same
+    mistake locally (charged ZERO: it died in the constructor, before an episode was initialised and before a frame)."""
+    import ctypes
+    try:
+        ctypes.CDLL(str(path)).taisei_sim_next_stage
+    except AttributeError:
+        raise SystemExit(f'M203: {path} has no taisei_sim_next_stage -- this is the NORMAL rebuilt library; a whole-game replay needs the WHOLE-GAME one '
+                         '(build_whole_game_sim.sh), exactly as g61.game_library(a) gives the runner')
+    return True
+
+
 def target_cells():
     """The three cells to test, read FAIL-CLOSED from M199's own committed ledger event and its committed cp1.json."""
     t, why = m199.counted_targets()
@@ -91,10 +109,21 @@ def target_cells():
 
 def seed_scan():
     """This lane's own pipeline block, read under RULING 2's NO-USE conditions (T-20261128-668). M203 claims no new
-    evaluation block at all: every counted game is a REPLAY of M195's own committed games."""
+    evaluation block at all: every counted game is a REPLAY of M195's own committed games and no pipeline seed is played.
+
+    The booleans are returned WITHOUT the raw per-block integers, and that is deliberate. `fec.seed_scan` skips only the
+    SCANNING task's own evidence directories, so when this task embedded M195's scan output verbatim its own checks.json
+    became four value hits in its own next scan -- the evidence-file twin of the ledger-prose artefact that cost lane A a
+    red CI and produced standing rule 6. Fixing it at source (never write a pipeline block as DIGITS into an evidence file
+    either) is cheaper and safer than excusing it in a gate, so nothing here is relaxed: every NO-USE condition still
+    gates, computed over the full scan."""
     r = m199.seed_scan()
-    return {**r, 'note': 'M203 plays no new game and claims no new evaluation block; the counted starts are M195 own committed held-out games and the only '
-                         'local pipeline use is the step-0 replay of a FITTING game. The NO-USE conditions gate here exactly as RULING 2 sets them out.'}
+    return {'no_use': r['no_use'], 'free': r['free'], 'no_use_all_blocks': all(r['no_use_by_block'].values()),
+            'blocks_scanned': len(r['no_use_by_block']), 'free_is_report_only': r['free_is_report_only'],
+            'note': "M203 plays no new game and claims no new evaluation block: every counted start is one of M195's own committed held-out games and the "
+                    "only local use is the step-0 replay of a FITTING game, which consumes no pipeline seed. The block scanned is lane A's own pipeline block "
+                    "this cycle and is NOT written here in digits, so this task's own evidence cannot become a value hit in anybody's later scan (standing "
+                    "rule 6, applied to evidence files and not only to ledger events). The NO-USE conditions gate exactly as RULING 2 sets them out."}
 
 
 # ------------------------------------------------------------------ the measurement (pure where it can be)
@@ -226,9 +255,10 @@ def cmd_local(a):
     m93, out = m112.apply(g61.ROWS[0], 'cp1'), pathlib.Path(a.out_dir) / 'checks'
     out.mkdir(parents=True, exist_ok=True)
     tag = f'_{a.budget_tag}' if a.budget_tag else ''
+    assert_whole_game_library(a.game_library)
     bud = m93.Budget(out / f'budget_local{tag}.json', CHECKS_LIMIT)
     _, p, first = ID_GAME
-    m199.replay_one(bud, m93, f'step0_replay_{p}_{first}{tag}', p, first, out / 'replay', a.library, a.resource_path, g61.GAME_TIMEOUT_S)
+    m199.replay_one(bud, m93, f'step0_replay_{p}_{first}{tag}', p, first, out / 'replay', a.game_library, a.game_resource_path, g61.GAME_TIMEOUT_S)
     return 0
 
 
@@ -240,7 +270,7 @@ def cmd_step0(a):
     pre = out / 'replay' / f'{p}_{first}'
     res = {'task': TASK_ID, 'driver': {'m203_cells_oos.py': fec.sha256(__file__), 'm199_phase_release.py': fec.sha256(str(HERE / 'm199_phase_release.py')),
                                        'm200_boss_phase.py': fec.sha256(str(HERE / 'm200_boss_phase.py'))},
-           'library_sha256': fec.sha256(a.library), 'step0_game': [p, first],
+           'game_library_sha256': fec.sha256(a.game_library), 'step0_game': [p, first],
            'step0_game_is_a_fitting_game': (p, first) not in set(PANEL)}
     phase = json.loads(pathlib.Path(f'{pre}.phase.json').read_text())
     replay = json.loads(pathlib.Path(f'{pre}.json').read_text())
@@ -371,9 +401,9 @@ def main(argv=None):
     sub = ap.add_subparsers(dest='mode', required=True)
     m150.add_runner_args(sub.add_parser('m203-cp'))
     s = {n: sub.add_parser(n) for n in ('local', 'step0', 'collect', 'recompute', 'seed-scan', 'charge')}
-    for n in ('local', 'step0'):
-        s[n].add_argument('--library', required=True)
-        s[n].add_argument('--resource-path', required=True)
+    for n in ('local', 'step0'):                                              # the WHOLE-GAME library: a whole-game replay child needs patch 0003's
+        s[n].add_argument('--game-library', required=True)                    # taisei_sim_next_stage, which the workflow's normal library does not export
+        s[n].add_argument('--game-resource-path', required=True)
     s['local'].add_argument('--nproc', type=int, default=1)
     s['local'].add_argument('--budget-tag', default='')
     for n in ('local', 'step0', 'collect', 'recompute', 'charge'):
