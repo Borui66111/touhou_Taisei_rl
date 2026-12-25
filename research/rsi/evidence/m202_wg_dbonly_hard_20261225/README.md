@@ -81,6 +81,40 @@ result.json    the verdict over all 48 pairs
 SHA256SUMS     the manifest over everything in this folder
 ```
 
+## CP0 (24 of 48 pairs) — PASS
+
+*(ledger `M202 CP0`; the gate is T-20261128-667's, unchanged and not re-derived. CP0 chooses nothing and its 24 games are re-used in the verdict, not replayed.)*
+
+| gating condition | bar | observed | |
+|---|---|---|---|
+| L(24) = lives lost `wgdbh` / M192b's MIX Hard | ≤ 0.97 | **116 / 130 = 58/65 = 0.892308** | PASS |
+| genuine one-credit clears | 24 of 24 | **24 of 24 on both arms** (D 0, per lineage 8/8/8) | PASS |
+| integrity clean on all 24 | — | `chain_or_account_failures` empty, M161 balance clean, every cleared stage genuine, `per_stage_child` = M192b's own committed models sha by sha, hand-over GATE 0 violations, guard records clean | PASS |
+| 24 pairs | 24 | 24 | PASS |
+
+**The guard did what the arm says on all 144 counted stages:** 55,610 alive Bomb requests, **all 55,610 cancelled, 0 Bombs cast while alive**, nothing cancelled
+while not alive, the pinned M152 layer REF with nothing cancelled. Cancellations by stock 1: 27,780, 2: 1,742, 3: 23,542, 4: 1,467, 5: 544, 6: 302, 7: 233 —
+**2,546 cancelled at stock 4–7**, a state the shipped Hard stack never reaches. Bombs cast **288 v 503**, and **every one of the 288 is a death-bomb**
+(`proactive_bombs` 0 against the comparator's 326).
+
+**The mechanism is the same one M195 found on Lunatic, and it is worth stating plainly: the arm takes MORE hits and converts more of them.** Hits **414 v 314**;
+hits saved by a death-bomb **288 v 177**; death-bombs per hit **0.6957 v 0.5637**; frames per lost life **22,122 v 19,456**. Holding every Bomb does not make the
+arm safer frame by frame — it turns hits into survivable hits.
+
+**Lives by stage, `wgdbh` v comparator: 0 v 0, 0 v 3, 9 v 18, 2 v 4, 44 v 47, 61 v 58.** Stage 3 alone gives 9 of the 14 lives won and Stage 2 three more;
+**Stage 6 is 3 lives WORSE** and Stage 5 almost flat (−3). Stages 5 and 6 hold **105 of this arm's own 116 lost lives (90.5 %)**.
+
+**REPORT ONLY, and the number the verdict will turn on.** The independent recount computes M176's pinned paired bootstrap already at CP0 — a CP1 bar, reported
+here because the preregistration said to watch it: 95 % **[0.78519, 1.00820]**, **upper 1.0082 > 1.00**. On 24 pairs that is not a failed condition (no CP0
+condition mentions it) but it is **exactly the shape that closed M192b as INDETERMINATE**, and the supervisor's ruling of 2026-12-25 08:55 SGT, given before
+these numbers, fixes the reading in advance: L ≤ 0.93 and D ≥ 0 and every other gate clean with the bootstrap upper **not** below 1.00 → **INDETERMINATE**, a
+real finding about Hard rather than a failed session. Nothing is softened and no bar moves.
+
+`cp0.json`'s `replay.ok` is **false BY DESIGN** at CP0 (`cmd_collect` runs the replay only when the phase is not `cp0`); no CP0 gating condition mentions it.
+
+**Budget:** CP0 charged **2,566,175** of its 2,700,000 cap (24 games, 104,008–110,558, mean 106,924; wave 1 1,284,138 + wave 2 1,282,037), nothing cut, rc 0 on
+all 24, `validate_rebuilt_sim` pass on every runner. M202 total **2,886,763** of soft 6,000,000 / hard 7,000,000.
+
 ## Result
 
 *(written at the verdict; the ledger events are `M202 preregistration`, `M202 CP0` and `M202 result`)*
