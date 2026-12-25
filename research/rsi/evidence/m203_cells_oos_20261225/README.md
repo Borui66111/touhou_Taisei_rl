@@ -67,3 +67,53 @@ charged total would pass its cap is **INCOMPLETE rather than cut**. Soft 4,000,0
 - `cp/phase/` — the 36 observed replays, one per committed game (filled by the runner waves).
 - `result.json` — the measurement, the cells table with exposure beside every count, and the verdict.
 - `recount/` — the independent stdlib recount (`python3 -I`, imports no project module).
+
+## Result — **SUPPORTED**, and not close (ledger **T-20261128-671**)
+
+**The three T-20261128-666 cells hold 61 of the 143 Stage 5 + Stage 6 boss-side fatal hits of the 36
+held-out games: 61/143 = 42.66 %, against the 25 % bar.** All twelve gating conditions true: 36 of 36
+replays digest-equal at every stage start and end; every replay at exactly its committed decision count
+(**3,837,728** over the 36, the figure T-669 fixed ex ante, and equality with the committed counts is
+itself a gating comparison); every per-stage death and step count equal; M161's balance clean and every
+committed stage Account's `unexplained` empty; **all 212 fatal hits attributed to exactly one cell** (0
+unattributed, no problems); the per-stage boss timeline partitioning `[0, decisions]` once; the observed
+first boss-active logical frame equal to the committed `m97obs.boss_first_active_frame` in every stage of
+every game; 36 of 36 games complete and all 36 one-credit clears; the panel exactly M195's held-out
+starts; and the T-666 cells agreeing with the committed `cp1.json`.
+
+| cell | attack | spell_id | fatal | saved | frames / 36 games | fatal per 10k | in the target set |
+|---|---|---|---|---|---|---|---|
+| `s6:midboss:a4` | spellcard | 7 | **29** | 43 | 48,729 | **5.95** | yes |
+| `s6:midboss:a11` | spellcard | 19 | **18** | 42 | 54,116 | **3.33** | yes |
+| `s6:midboss:a9` | spellcard | 15 | 16 | 38 | 57,961 | 2.76 | no |
+| `s5:boss:a3` | spellcard | 7 | **14** | 35 | 50,445 | 2.78 | yes |
+| `s6:midboss:a10` | normal | — | 14 | 25 | 60,799 | 2.30 | no |
+| `s6:midboss:a16` | survival spell | 23 | 14 | 25 | 157,716 | 0.89 | no |
+| `s5:midboss:a0` | survival spell | 19 | 11 | 26 | 37,476 | 2.94 | no |
+
+Over the 36 games: **212 fatal hits, 528 saved, 7 free closing-tail**; boss-side fatal by stage
+**0 / 1 / 20 / 2 / 39 / 104**, non-boss fatal by stage **0 / 0 / 2 / 4 / 33 / 7**.
+
+**Report only, and the sharpest thing here.** Applied to *these* 36 games, M199's own frozen selection
+rule would pick `s6:midboss:a4` (5.95), `s6:midboss:a11` (3.33) and **`s5:midboss:a0`** (2.94), with
+`s5:boss:a3` **fourth on rate** at 2.78 though second on raw count at 14. So **the top two cells are
+confirmed out of sample on both measures**, and the third slot flips to the very cell M199's CP1 found
+**dead** on the fitting twelve (`s5:midboss:a0`: 0 fatal hits there, 11 here). The ranking below the top
+two is unstable in both directions — which is exactly what M200's own session warned about an ordering
+taken from 12 games. **This task re-aims nothing**: M199's arm is frozen by T-666 and its driver reads
+that event, not this one.
+
+**Read the share for what it is.** It is a share of **boss-side** late hits, by the preregistered
+definition. On *all* late deaths it is 61 of 183 = **33.3 %**, because Stage 5 is still half a non-boss
+problem (33 of its 72 fatal hits are outside any boss phase; Stage 6: 7 of 111). And it is **lower out of
+sample than in it** (42.66 % against the fitting twelve's 22/41 = 53.66 %), which is the expected
+direction for a fitted selection and is reported, not explained away.
+
+**Verification.** `recompute` → `result_reproduced true`. The independent stdlib recount — which imports
+no project module and reads the three cells out of the committed ledger itself — reproduces the share,
+both totals, every cell's fatal count and frame exposure, the whole gate, the out-of-sample ranking and
+the verdict (`driver_agrees.all` true, `problems` empty).
+
+**Decisions: 3,943,702** — step 0 105,974 local + CP 3,837,728 on the runners — of soft 4,000,000 / hard
+4,600,000, with the CP phase at 3,837,728 of its 4,000,000 cap. 36 shards, rc 0 on every one, nothing
+cut, no failed episode.
