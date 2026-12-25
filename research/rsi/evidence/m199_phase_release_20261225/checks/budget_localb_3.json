@@ -1,0 +1,20 @@
+{
+ "charged": {
+  "pipeline_wgdbt_3": 150090
+ },
+ "jobs": [
+  {
+   "boot_utc": "2026-12-25T00:40:26Z",
+   "job": "pipeline_wgdbt_3",
+   "note": "The container this session runs in RESTARTED (system boot 2026-12-25 00:40:26 UTC = 08:40:26 SGT, `uptime -s`) and SIGKILLed the live whole-game child mid-Stage-2, so m190.run_checked never reached bud.settle and no budget file was written by the driver. THIS FILE IS WRITTEN BY HAND for that reason and for no other. The attempt REACHED THE SIMULATOR and played frames (Stage 1 complete at 12,356 decisions, Stage 2 started), so the pinned rule T-538 charges it its own worst case 150,090, exactly as step-0 Part B attempt 1 was charged -- NOT zero, which is reserved for a crash before a single frame (M195 attempt 0, M198 CP1 run 1, this task's own attempt 0).",
+   "rc": null,
+   "reason": "parent killed by a container restart before settle",
+   "reconstructed_by_hand": true,
+   "rule": "T-538: a failed attempt that reached the simulator is charged its worst case",
+   "stage1_decisions": 12356,
+   "stages_completed": 1,
+   "wall_s": 548.0
+  }
+ ],
+ "limit": 600000
+}
