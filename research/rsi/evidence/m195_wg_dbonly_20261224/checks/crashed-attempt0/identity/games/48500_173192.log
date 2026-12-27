@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/claude/rsi/research/rsi/m195_wg_dbonly.py", line 942, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/claude/rsi/research/rsi/m195_wg_dbonly.py", line 936, in main
+    return {'game': cmd_game, 'local': cmd_local, 'step0': cmd_step0, 'collect': cmd_collect, 'recompute': cmd_recompute, 'stops': cmd_stops,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            'rest-stops': cmd_rest_stops, 'm195-cp0': lambda x: cmd_runner(x, 'cp0'), 'm195-cp1': lambda x: cmd_runner(x, 'cp1'),
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            'm195-rest0': lambda x: cmd_runner(x, 'rest0'), 'm195-rest1': lambda x: cmd_runner(x, 'rest1')}[a.mode](a)
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/claude/rsi/research/rsi/m195_wg_dbonly.py", line 642, in cmd_game
+    if a.who not in THRESHOLD:
+                    ^^^^^^^^^
+NameError: name 'THRESHOLD' is not defined

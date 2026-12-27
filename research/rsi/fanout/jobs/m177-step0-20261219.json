@@ -1,0 +1,19 @@
+{
+ "job_id": "m177-step0-20261219",
+ "entry": "research/rsi/m177_alone_whole_game.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M177 step 0 (a) (lane A, brief 20261219): one SAFE-215-alone Easy pipeline game (48600, 175470-175475) + its open-loop replay. Plumbing, not counted; no preregistration needed.",
+ "matrix": [
+  {
+   "name": "step0-alone",
+   "args": [
+    "m177-step0",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "300180"
+   ]
+  }
+ ]
+}

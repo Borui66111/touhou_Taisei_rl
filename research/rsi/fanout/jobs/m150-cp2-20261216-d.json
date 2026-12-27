@@ -1,0 +1,39 @@
+{
+ "job_id": "m150-cp2-20261216",
+ "entry": "research/rsi/m150_death_bomb.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M150 CP2 = final (lane B; prereg T-20261128-488, CP1 T-20261128-492): death-bomb rule vs the same SHORT-143 stack without it, ten rows, shards 9,10,11 of 18 (38-39 episodes each); stop = min(own worst case, equal budget share)",
+ "matrix": [
+  {
+   "name": "cp2-s9",
+   "args": [
+    "m150-cp2",
+    "--shard",
+    "9",
+    "--hard-stop",
+    "925559"
+   ]
+  },
+  {
+   "name": "cp2-s10",
+   "args": [
+    "m150-cp2",
+    "--shard",
+    "10",
+    "--hard-stop",
+    "925559"
+   ]
+  },
+  {
+   "name": "cp2-s11",
+   "args": [
+    "m150-cp2",
+    "--shard",
+    "11",
+    "--hard-stop",
+    "925559"
+   ]
+  }
+ ]
+}

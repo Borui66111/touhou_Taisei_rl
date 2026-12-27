@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m145-cp1",
+  "--shard",
+  "9",
+  "--hard-stop",
+  "640480"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+ },
+ "job_id": "m145-cp1-20261216",
+ "name": "cp1-s9",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "49636662035",
+  "GITHUB_SHA": "7c20fe4e915b7eb1d2b30a50ce8f3d810540e5a1",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "b7e90254b836842de4b6bde0137364f6ecbb3f7d1e2ceedd41b1dcaa2b948e6a",
+ "wall_s": 7868.5
+}

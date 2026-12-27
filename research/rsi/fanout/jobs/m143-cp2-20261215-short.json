@@ -1,0 +1,45 @@
+{
+ "job_id": "m143-cp2-20261215",
+ "entry": "research/rsi/m143_long_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M143 CP2 dev, arm SHORT (preregistration T-20261128-460, Amendment A2 T-20261128-471; lane A): S4H / S5E / S6E / S3H on dev 42152-42167 in the M121 ARM stack; 64 eps per lineage job, per-job hard stop 1,600,960 (= worst); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp2-short-48500",
+   "args": [
+    "m143-cp2",
+    "--who",
+    "short",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1600960"
+   ]
+  },
+  {
+   "name": "cp2-short-48600",
+   "args": [
+    "m143-cp2",
+    "--who",
+    "short",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1600960"
+   ]
+  },
+  {
+   "name": "cp2-short-48700",
+   "args": [
+    "m143-cp2",
+    "--who",
+    "short",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1600960"
+   ]
+  }
+ ]
+}

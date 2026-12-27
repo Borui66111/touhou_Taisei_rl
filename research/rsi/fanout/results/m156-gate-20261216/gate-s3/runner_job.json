@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m156-gate",
+  "--shard",
+  "3",
+  "--hard-stop",
+  "105960"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6975P-C"
+ },
+ "job_id": "m156-gate-20261216",
+ "name": "gate-s3",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "49792437718",
+  "GITHUB_SHA": "ab00f7aceda7f3a1b019eed7c38e1d51c978bf95",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "6cc94bd802ec505a4c357d93cfcb87af873dfb35e2818ee7b459415ffe32d258",
+ "wall_s": 566.4
+}

@@ -1,0 +1,564 @@
+{
+ "cpu": {
+  "math_env": {
+   "ATEN_CPU_CAPABILITY": "default",
+   "MKL_CBWR": "COMPAT",
+   "ONEDNN_MAX_CPU_ISA": "SSE41"
+  },
+  "model_name": "Intel(R) Xeon(R) 6975P-C",
+  "vendor": "Intel"
+ },
+ "decisions": 250880,
+ "driver_sha256": "5eb020d0c6e64acf7dfb812e4bb7b4aadf0333f8c4f96112810f1aef4d4673a5",
+ "identity_train": {
+  "108": {
+   "bomb_record_identical": false,
+   "difficulty": 3,
+   "labels_identical": false,
+   "model_sha256": "216f0a3d4304cc4f8ccb6b8d00e503079327b0b22e11c5c2309db8d43e107201",
+   "phase_record_equal": {
+    "aux_buffer": [
+     {
+      "parts": [
+       {
+        "part": "phase100",
+        "source": "m61",
+        "start": 704,
+        "stop": 25088
+       },
+       {
+        "part": "phase101",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase102",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase103",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase104",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase105",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase106",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase107",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       }
+      ],
+      "size_at_start": 200000
+     },
+     {
+      "parts": [
+       {
+        "part": "phase100",
+        "source": "m61",
+        "start": 704,
+        "stop": 25088
+       },
+       {
+        "part": "phase101",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase102",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase103",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase104",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase105",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase106",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase107",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       }
+      ],
+      "size_at_start": 200000
+     }
+    ],
+    "decisions": [
+     25088,
+     25088
+    ],
+    "episode_index_start": [
+     0,
+     0
+    ],
+    "game_seeds": [
+     [
+      159200,
+      159201,
+      159202,
+      159203
+     ],
+     [
+      159200,
+      159201,
+      159202,
+      159203,
+      159204
+     ]
+    ],
+    "labels_mask_invalid": [
+     145,
+     184
+    ],
+    "torch_seed": [
+     4860108,
+     4860108
+    ]
+   },
+   "rc": 0,
+   "rule_bombs": 4,
+   "skill_rows_identical": false,
+   "skill_summary_diff": {
+    "confirmed": [
+     4,
+     3
+    ],
+    "fallbacks": [
+     104,
+     148
+    ],
+    "overrides": [
+     2360,
+     2390
+    ],
+    "requests": [
+     4,
+     3
+    ],
+    "rule_bomb_labels": [
+     4,
+     3
+    ]
+   },
+   "skill_summary_identical": false,
+   "stage": 3,
+   "steps": 25088,
+   "steps_identical": false
+  },
+  "109": {
+   "bomb_record_identical": false,
+   "difficulty": 1,
+   "labels_identical": false,
+   "model_sha256": "6d27d6f2feb442c3963975731914e36a54f3f4bdfd4c17513de6bcf55a127dbb",
+   "phase_record_equal": {
+    "aux_buffer": [
+     {
+      "parts": [
+       {
+        "part": "phase101",
+        "source": "m61",
+        "start": 704,
+        "stop": 25088
+       },
+       {
+        "part": "phase102",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase103",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase104",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase105",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase106",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase107",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase108",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       }
+      ],
+      "size_at_start": 200000
+     },
+     {
+      "parts": [
+       {
+        "part": "phase101",
+        "source": "m61",
+        "start": 704,
+        "stop": 25088
+       },
+       {
+        "part": "phase102",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase103",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase104",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase105",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase106",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase107",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       },
+       {
+        "part": "phase108",
+        "source": "m61",
+        "start": 0,
+        "stop": 25088
+       }
+      ],
+      "size_at_start": 200000
+     }
+    ],
+    "decisions": [
+     25088,
+     25088
+    ],
+    "episode_index_start": [
+     4,
+     5
+    ],
+    "game_seeds": [
+     [
+      159204,
+      159205,
+      159206
+     ],
+     [
+      159205,
+      159206,
+      159207
+     ]
+    ],
+    "labels_mask_invalid": [
+     14,
+     37
+    ],
+    "torch_seed": [
+     4860109,
+     4860109
+    ]
+   },
+   "rc": 0,
+   "rule_bombs": 3,
+   "skill_rows_identical": false,
+   "skill_summary_diff": {
+    "confirmed": [
+     3,
+     2
+    ],
+    "fallbacks": [
+     52,
+     27
+    ],
+    "overrides": [
+     1505,
+     1639
+    ],
+    "requests": [
+     3,
+     2
+    ],
+    "rule_bomb_labels": [
+     3,
+     2
+    ],
+    "skill_buffer_pos": [
+     14,
+     13
+    ]
+   },
+   "skill_summary_identical": false,
+   "stage": 5,
+   "steps": 25088,
+   "steps_identical": false
+  }
+ },
+ "lateh_gates": {
+  "48500": "0fadac91a48be434e7c835817fbb96c8eaa1b7399002eb200e121128965227cc",
+  "48600": "0ef4aed2e4fae08668dfda3b08546e8d438e1c8019a4ec7f66cfb4b7585174b0",
+  "48700": "42e9fd94829b7e8a2750bdce9d4431274b3bcb7b8c8c61017095d1abd31465fe"
+ },
+ "math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "part": "identity",
+ "pass": false,
+ "pins": {
+  "m106_learned_bomb.py": "2e6ad936b57a602e35009a0909b329dcf4099f0a8b20a2f007bde04bdf6d785c",
+  "m109_stage_exposure.py": "c3e08e47cffcb288d099d44f98c8f1243ac4b7ad3fb4a40a30d88ea4d913f13d",
+  "m111_late_exposure.py": "f180d4f7628447a1c9b187f8cff41998c510de62832a77a344156932ad8cfa98",
+  "m114_mix_curriculum.py": "3f34fcd67d4421c6b227a91b410c062b804c7817d43b4472e451d4f29a09e540",
+  "m139_hard_exposure.py": "e995749bf4e630c5f8892c3ae9b280a629a4ee7878690659ff141b9fdc0f6a9e",
+  "m143_long_caps.py": "c87b36724364e1e425a74ba3a06721b69b2cdbf62d0218110359d30d71a87ab0",
+  "m61_stage3_ppo.py": "2cadecdeec48659cdcd467a8d1674dc467f5f88e4ae43f1413ab17cbd1fc36f9",
+  "m67_v4_demo_ppo.py": "1929dd1bb1b339220831f76d77ac138180881a11af8ffb7e59803d911e0540f8",
+  "m75_scale_ppo.py": "934813a30c94c715c949ab7ea65b317cc44a805ef41ce26081f55eb9be54fa72",
+  "m87_shield_distill.py": "285a086b6bbf1143a6ddc4e00d0c3337b3972a8ee484d927c3d890f2df1affac",
+  "m90_scale_distill.py": "9ec04264a3d7f3863bd82bf6712e40367e3b7bdda57c90c2b87f0eaa6e2c2610",
+  "m98_shield_bomb.py": "f40ef9069de5dfd080107e66b19f8fa14f929f2c8efc747872f3d2d7f781b797",
+  "tti_shield_bomb.py": "c3c14a5b65377eda32ec18bdd0e3cb61cb44deb88661d5091b0548898b93ac1e",
+  "tti_shield_ext.py": "4690b0129d02af1f6cce4ee45f5e4e71bb39df3a1f2a46b9c301cc256938f2ab"
+ },
+ "task": "M146",
+ "window_at_107": {
+  "indices": [
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107
+  ],
+  "ok": true,
+  "summaries": {
+   "100": {
+    "bomb_steps": 3,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 4,
+    "features_sha256": "d511d570a545d03b9689350ff9f4f94266fbc8d1d86895cd2c220985f51cf5c2",
+    "labels_npz_sha256": "841f60cd911fa1b14ecf9b448d6f0a2142ff3cb5584e8f2d506d49cff94e6836",
+    "labels_sha256": "7d840585745e34e9eb3c0d0679a046997af635bb9c5a9bcf44935aaa1e176dae",
+    "masks_sha256": "ff39c6b00b54e05357df31e9f8fd3f8a2343a51d54d40a91278f8bbefbc15877",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 3,
+    "skill_npz_sha256": "6698d39ceb634b63649f40fd731f13b16e85180b9a63aa48706434d0bb0e4771",
+    "stage": 6,
+    "states": 25088,
+    "steps_log_sha256": "375d2322ba474ded5e5b85900bc34a45d124432f8e13e04ef3fe9cb72ea179b5"
+   },
+   "101": {
+    "bomb_steps": 2,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "21eceddde455cefb4f9e1564609fd19f2c56ea3df55c87152275ad7c3afa468e",
+    "labels_npz_sha256": "87fd3ea243cb0cc2e9e64482a2bfb2549e133e3bad2bbc52db1fad9727952851",
+    "labels_sha256": "60013d475c9304cbf9e1ab3ab264e70a7b26f4cd5fc10c61b1bcbc90c7abbca3",
+    "masks_sha256": "0a3d8dd44b765a73ffd03351734b582d79a3b024f86bb2ac2bf0a6ad02eb24db",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 2,
+    "skill_npz_sha256": "188a14ed79388ce5a698783bf474a9966a595f5083e6d6ae0ae8c3aba64e5b29",
+    "stage": 3,
+    "states": 25088,
+    "steps_log_sha256": "8acc32bae0c994e7be3dc2fe8691f816c95f61f4f3c1c836654e448be19a8bf3"
+   },
+   "102": {
+    "bomb_steps": 1,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "b50b732b8e7340285c7b480b36939c34129b78e7a2276f82286a92a2cc7e27fa",
+    "labels_npz_sha256": "34459857c2904128545c96873b342323834a34eb3e9c1dbd04cde7b0035c1007",
+    "labels_sha256": "bbf573b3a82830075dd0ce4b6ba201b637f773b306eed43beace223e8b43ff74",
+    "masks_sha256": "cbcf7f9ec410a61666859e89ab19be764e3650c649f0d1093f6a044d688b754d",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 1,
+    "skill_npz_sha256": "f2bf00bd109a78b4ed798c15e699ac82d32ff952af6e541e70a575c392802c22",
+    "stage": 3,
+    "states": 25088,
+    "steps_log_sha256": "1fa9d111dc3d7230895284a7759ab816efafa20bb6f138e87f4945e72bb6a234"
+   },
+   "103": {
+    "bomb_steps": 3,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 4,
+    "features_sha256": "2cb08b1f4990e4c908f3f0868b4679d83bcaf48070985e2abde9be52d9348cf5",
+    "labels_npz_sha256": "3a995fbeb59420c98c8196a73ea2d75791022f9797e73062ac4b3eb3c3e3b5b9",
+    "labels_sha256": "a6414826513142341dc96376ca2df8ac0ae4a980b67d0e8b0c96d3ae8a34deb4",
+    "masks_sha256": "e5c8172fac521f629cbc15af2b0b30d01e84f47a8afe103e803b22ecf0053f77",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 3,
+    "skill_npz_sha256": "b5731e5865a132d4b7db94c9ad653216b384c23f2591b34384b2625a752441c1",
+    "stage": 5,
+    "states": 25088,
+    "steps_log_sha256": "831478c7a4a52cec9e993c6350e23d4ec8f81d39fd9b39bd456398a5eecc6c50"
+   },
+   "104": {
+    "bomb_steps": 0,
+    "difficulty": 2,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "7f25b37c769fe49e2d5eafd1edf207f63659603aca9fd7cb6ad9fbe986dfef4a",
+    "labels_npz_sha256": "4745f7ccf23eb7d7d60f7148cd6fbf255fc638bef30f9644dae00215465beba8",
+    "labels_sha256": "980c3d0e06ac4594286e80e3461f9a8e6c9541ffaa6f6772797fcefc0e6e6e8a",
+    "masks_sha256": "b5acd780690540df719617b072b0eaa7468043cd832fee4dc75d9a6dbcbf1e74",
+    "max_frames": 20000,
+    "reported_difficulty": [
+     2
+    ],
+    "skill_label1": 0,
+    "skill_npz_sha256": "1190e91e30832a5bc869a6a4ddbf8b16dce5f4f68c63dad5ba210d4fefcb0f32",
+    "stage": 1,
+    "states": 25088,
+    "steps_log_sha256": "483e8dafc6037dede82997cbf95b5a8c22e42d1d3acc4925b08ac9cc59c9cf56"
+   },
+   "105": {
+    "bomb_steps": 3,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "f113ae2ffa79d5414a65493a6e41f3d0f0074075e09e6c31912bdfdc0da59971",
+    "labels_npz_sha256": "93d7ed19be3d70d14ae52db3eec00839450599e890b221abe1584832c1ad0032",
+    "labels_sha256": "9e0b635efd33611e68e43aae4d28e01d20d4afed21029ba315426cd7d268a61b",
+    "masks_sha256": "12c2659f116ce0f6a0bae6c5c28f26505fb164a787daff2ae2bde7e565fd5636",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 3,
+    "skill_npz_sha256": "89b85330d5300166bc924403f0c7af93d2d3c2ffadbd39d31bc6d1281f046204",
+    "stage": 3,
+    "states": 25088,
+    "steps_log_sha256": "c5c2fc878d702d9f8f2b518c66862385d8fa3218a54c120947fc76f1a4276d18"
+   },
+   "106": {
+    "bomb_steps": 0,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "1e9e3a4001f51c4195013e3b2ac9b454fb1302771d9419b2047045404a0f7752",
+    "labels_npz_sha256": "bdc9185f789008f89ae78fe778942e9b048492b5ed43771d28a87ed3d764e2af",
+    "labels_sha256": "60853febcd645ac0e1b74026c8632540e52446c287f0e39938a24901d313bc22",
+    "masks_sha256": "b081496b6bc1a6b164d16194a69ab74d0087ce2a65350c0a3483002b4f28dcb6",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 0,
+    "skill_npz_sha256": "093cf17edc1c866405ccefeef7222cfbaa3a07e6c92b227297bbce5c6f8c35a4",
+    "stage": 6,
+    "states": 25088,
+    "steps_log_sha256": "1e9974bf64964647d8dfc043fbf2cd0aba99a7a68ad7e50fecc1e62714dd8dbd"
+   },
+   "107": {
+    "bomb_steps": 1,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "7c6f5bc945e444e97577ff09798f2667cab83d8fa95577dd1047da2c112a36fe",
+    "labels_npz_sha256": "9598e6c8fb77086d450e6be73887ec40be9f7a90b3757e298ee0b11c3445fa09",
+    "labels_sha256": "7da7cc080f760b0436a4735020230b6dccdedd0e9b987f6b41e266929997332e",
+    "masks_sha256": "09f4ac3f6ce89354225fbd986ff2b85b0ed5d78cd6eeeb50a6bd8023419f7384",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 1,
+    "skill_npz_sha256": "a0fa445c36f433d3e7c9e779d397b3f96809fe826967bbd0479944cb72bfe870",
+    "stage": 3,
+    "states": 25088,
+    "steps_log_sha256": "896c29965b9ee477a908254995e51c5e67999cbdf5d2e628c0a860a72de7e68a"
+   }
+  }
+ }
+}

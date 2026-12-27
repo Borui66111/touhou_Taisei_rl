@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m187-cp1",
+  "--shard",
+  "3",
+  "--hard-stop",
+  "471608"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "AMD EPYC 9V45 96-Core Processor"
+ },
+ "job_id": "m187-cp1-20261222",
+ "name": "cp2-s3",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 1,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "51008586828",
+  "GITHUB_SHA": "d565ff6beca6bf5ba5bb124f54385507fdee5ee6",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "e06a7a2384ae342e37f80a4918d6962d8a430d57306fe1c2f24f7ff0bc94c79d",
+ "wall_s": 4111.6
+}

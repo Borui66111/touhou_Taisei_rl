@@ -1,0 +1,39 @@
+{
+ "job_id": "m148-cp1-20261216",
+ "entry": "research/rsi/m148_fork_switch.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M148 CP1 = final, spec f of a-f (lane A; prereg T-20261128-483): shards 15-17 of 18, 45-46 episodes each, SHORT-143 NOFORK on all seven rows + COMB on the three new-seed rows; stop 765,816 each (equal share of the hard budget).",
+ "matrix": [
+  {
+   "name": "cp1-s15",
+   "args": [
+    "m148-cp1",
+    "--shard",
+    "15",
+    "--hard-stop",
+    "765816"
+   ]
+  },
+  {
+   "name": "cp1-s16",
+   "args": [
+    "m148-cp1",
+    "--shard",
+    "16",
+    "--hard-stop",
+    "765816"
+   ]
+  },
+  {
+   "name": "cp1-s17",
+   "args": [
+    "m148-cp1",
+    "--shard",
+    "17",
+    "--hard-stop",
+    "765816"
+   ]
+  }
+ ]
+}

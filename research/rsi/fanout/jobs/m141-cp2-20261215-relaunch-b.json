@@ -1,0 +1,39 @@
+{
+ "job_id": "m141-cp2-20261215",
+ "entry": "research/rsi/m141_lineage_ensemble.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M141 CP2 relaunch of shards [5, 6, 7] of 9 (names cp2-r<shard>): the first launch passed the largest shard's stop (923,837) to 46-episode shards, whose own worst case is 920,690, and the runner refused the argument after 0.2 s with 0 episodes played. Same shards, seeds, arms and driver; hard stop 920,690 = the preregistered min(shard worst, budget share).",
+ "matrix": [
+  {
+   "name": "cp2-r5",
+   "args": [
+    "m141-cp2",
+    "--shard",
+    "5",
+    "--hard-stop",
+    "920690"
+   ]
+  },
+  {
+   "name": "cp2-r6",
+   "args": [
+    "m141-cp2",
+    "--shard",
+    "6",
+    "--hard-stop",
+    "920690"
+   ]
+  },
+  {
+   "name": "cp2-r7",
+   "args": [
+    "m141-cp2",
+    "--shard",
+    "7",
+    "--hard-stop",
+    "920690"
+   ]
+  }
+ ]
+}

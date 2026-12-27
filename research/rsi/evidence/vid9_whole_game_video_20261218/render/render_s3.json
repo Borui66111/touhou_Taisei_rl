@@ -1,0 +1,80 @@
+{
+ "bit_rate": 120834,
+ "command": "xvfb-run -a -s '-screen 0 1280x960x24' /home/runner/work/_temp/taisei-sim-rebuild/build/src/taisei --replay /home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/fanout/results/vid9-render-20261218/render-s3/render/stage_3.tsr --width 800 --height 600",
+ "ended": "game exited",
+ "ffmpeg_rcs": [
+  0,
+  0,
+  0
+ ],
+ "film": {
+  "fps": 30,
+  "size": [
+   384,
+   288
+  ]
+ },
+ "first_seed": 42152,
+ "highlight": null,
+ "last_frame": 16708,
+ "part": {
+  "bytes": 4281751,
+  "sha256": "f412291c51637f86282f973cd40a944929b70fd4598eb5d439b6a4f665fd2806"
+ },
+ "probe_so_sha256": "9a9e622c41542c696ddd3aabf9bf178605e10d7bb682c14a804068996cd38b59",
+ "sha256_over_all_captured_frames": "a2b2d9b3fd724c4bcb6ed6e6217cf6b0a5b24a587dc31ce9f8050485bc0d5f19",
+ "stage": 3,
+ "stage_tsr_sha256": "f242014e6ce3607beac3f81627dad9cf018802661fb00dce4b312d6b5968b4ad",
+ "stills": [
+  {
+   "frame": 7763,
+   "label": "boss",
+   "png": "still_s3_f007763_boss.png",
+   "sha256": "ae5ba3e6f7556a47a8270b30f6c752a529c68d34ba6ffefbca93ccfef7843123"
+  },
+  {
+   "frame": 12709,
+   "label": "first_life_lost",
+   "png": "still_s3_f012709_first_life_lost.png",
+   "sha256": "be3984bc262048bfc8214234990bbe1bdf1a92bd466fe94869497472eea6fd63"
+  },
+  {
+   "frame": 16467,
+   "label": "before_defeat",
+   "png": "still_s3_f016467_before_defeat.png",
+   "sha256": "a311815d935845b654d5f7123b330ae14ece4f63f7d969325ec6633ec5ba3d55"
+  },
+  {
+   "frame": 16477,
+   "label": "defeat",
+   "png": "still_s3_f016477_defeat.png",
+   "sha256": "88d4ed90f498809bbf409936e3d4d1bcc54f9a65a8170e49e9eb52040d845da0"
+  }
+ ],
+ "swaps_fed": 16722,
+ "swaps_of_other_screens": 0,
+ "taisei_exe_sha256": "e38094047924fd2ddc1724006d85621bbd54cfbf680c68a70db727b9398cbb53",
+ "tsr_sha256": "366c621c98f682ade0b8ae87ca40d3a5d6710a74d54d7b0fa763eda3148d0221",
+ "verify_replay_of_the_stage": {
+  "control_without_instant_dialogue": {
+   "desync": [
+    "W: replay/state>replay_state_check_desync: Frame 7800: replay desync detected! 0xa197 != 0x9db3"
+   ],
+   "returncode": 1,
+   "stages_entered": [
+    3
+   ]
+  },
+  "desync": [],
+  "pass": true,
+  "returncode": 0,
+  "stages_entered": [
+   3
+  ]
+ },
+ "wall_s": 1409.3,
+ "window": [
+  800,
+  600
+ ]
+}

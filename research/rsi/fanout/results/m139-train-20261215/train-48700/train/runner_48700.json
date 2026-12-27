@@ -1,0 +1,538 @@
+{
+ "block": [
+  159400,
+  159599
+ ],
+ "chain": {
+  "checkpoint": "cp1_model_phase125.pt",
+  "complete": true,
+  "last_completed_index": 125
+ },
+ "cpu": {
+  "math_env": {
+   "ATEN_CPU_CAPABILITY": "default",
+   "MKL_CBWR": "COMPAT",
+   "ONEDNN_MAX_CPU_ISA": "SSE41"
+  },
+  "model_name": "Intel(R) Xeon(R) 6975P-C",
+  "vendor": "Intel"
+ },
+ "decisions": 746619,
+ "finished_utc": "2026-12-15T07:28:12Z",
+ "forgetting_s3e_learned_only": {
+  "mix": {
+   "159800": {
+    "action_change_share": 0.14648249277224543,
+    "alive_frames": 15424,
+    "bombs_used": 3,
+    "cap": 20000,
+    "cleared": true,
+    "death_decisions": [
+     14208,
+     15307
+    ],
+    "deaths": 1,
+    "deaths_by_class": [
+     "bullet_only",
+     "laser_proximate"
+    ],
+    "difficulty": [
+     1
+    ],
+    "digest": "15116927198811207271",
+    "fallback_decisions": 1,
+    "frames": 15566,
+    "requests_within_30_before_death": 0,
+    "skill_requests": 3,
+    "stage_ids": [
+     3
+    ],
+    "stay_share": 0.7696903507644867,
+    "value": 20000
+   },
+   "159801": {
+    "action_change_share": 0.1705026556847048,
+    "alive_frames": 12791,
+    "bombs_used": 2,
+    "cap": 20000,
+    "cleared": false,
+    "death_decisions": [
+     1114,
+     9159,
+     9826,
+     12934
+    ],
+    "deaths": 3,
+    "deaths_by_class": [
+     "bullet_only",
+     "both",
+     "both",
+     "bullet_only"
+    ],
+    "difficulty": [
+     1
+    ],
+    "digest": "10163934550157011049",
+    "fallback_decisions": 44,
+    "frames": 12992,
+    "requests_within_30_before_death": 0,
+    "skill_requests": 2,
+    "stage_ids": [
+     3
+    ],
+    "stay_share": 0.7245227832512315,
+    "value": 12791
+   },
+   "159802": {
+    "action_change_share": 0.13843933615091228,
+    "alive_frames": 9502,
+    "bombs_used": 1,
+    "cap": 20000,
+    "cleared": false,
+    "death_decisions": [
+     4442,
+     5442,
+     9644
+    ],
+    "deaths": 3,
+    "deaths_by_class": [
+     "bullet_only",
+     "bullet_only",
+     "bullet_only"
+    ],
+    "difficulty": [
+     1
+    ],
+    "digest": "8431767348139470413",
+    "fallback_decisions": 7,
+    "frames": 9702,
+    "requests_within_30_before_death": 0,
+    "skill_requests": 1,
+    "stage_ids": [
+     3
+    ],
+    "stay_share": 0.774788703360132,
+    "value": 9502
+   },
+   "159803": {
+    "action_change_share": 0.15199834334230689,
+    "alive_frames": 9459,
+    "bombs_used": 2,
+    "cap": 20000,
+    "cleared": false,
+    "death_decisions": [
+     3457,
+     9170,
+     9601
+    ],
+    "deaths": 3,
+    "deaths_by_class": [
+     "bullet_only",
+     "both",
+     "neither"
+    ],
+    "difficulty": [
+     1
+    ],
+    "digest": "11083112597436394659",
+    "fallback_decisions": 3,
+    "frames": 9659,
+    "requests_within_30_before_death": 0,
+    "skill_requests": 2,
+    "stage_ids": [
+     3
+    ],
+    "stay_share": 0.7480070400662594,
+    "value": 9459
+   }
+  },
+  "ref": {
+   "159800": {
+    "action_change_share": 0.1264527320034692,
+    "alive_frames": 5566,
+    "bombs_used": 0,
+    "cap": 20000,
+    "cleared": false,
+    "death_decisions": [
+     3460,
+     4190,
+     5708
+    ],
+    "deaths": 3,
+    "deaths_by_class": [
+     "bullet_only",
+     "bullet_only",
+     "bullet_only"
+    ],
+    "difficulty": [
+     1
+    ],
+    "digest": "283442302857165158",
+    "fallback_decisions": 0,
+    "frames": 5766,
+    "requests_within_30_before_death": 0,
+    "skill_requests": 0,
+    "stage_ids": [
+     3
+    ],
+    "stay_share": 0.8088796392646549,
+    "value": 5566
+   },
+   "159801": {
+    "action_change_share": 0.17661237309181213,
+    "alive_frames": 13492,
+    "bombs_used": 3,
+    "cap": 20000,
+    "cleared": false,
+    "death_decisions": [
+     9193,
+     12283,
+     13634
+    ],
+    "deaths": 3,
+    "deaths_by_class": [
+     "laser_proximate",
+     "bullet_only",
+     "bullet_only"
+    ],
+    "difficulty": [
+     1
+    ],
+    "digest": "10745734988703159374",
+    "fallback_decisions": 1,
+    "frames": 13692,
+    "requests_within_30_before_death": 0,
+    "skill_requests": 3,
+    "stage_ids": [
+     3
+    ],
+    "stay_share": 0.6863862109260882,
+    "value": 13492
+   },
+   "159802": {
+    "action_change_share": 0.15741350906095553,
+    "alive_frames": 11941,
+    "bombs_used": 2,
+    "cap": 20000,
+    "cleared": false,
+    "death_decisions": [
+     9152,
+     9828,
+     12083
+    ],
+    "deaths": 3,
+    "deaths_by_class": [
+     "both",
+     "both",
+     "bullet_only"
+    ],
+    "difficulty": [
+     1
+    ],
+    "digest": "17158083970833776786",
+    "fallback_decisions": 13,
+    "frames": 12141,
+    "requests_within_30_before_death": 0,
+    "skill_requests": 2,
+    "stage_ids": [
+     3
+    ],
+    "stay_share": 0.6937649287538094,
+    "value": 11941
+   },
+   "159803": {
+    "action_change_share": 0.16142317040237644,
+    "alive_frames": 14613,
+    "bombs_used": 3,
+    "cap": 20000,
+    "cleared": false,
+    "death_decisions": [
+     7608,
+     9152,
+     14755
+    ],
+    "deaths": 3,
+    "deaths_by_class": [
+     "bullet_only",
+     "both",
+     "bullet_only"
+    ],
+    "difficulty": [
+     1
+    ],
+    "digest": "7952135599834071733",
+    "fallback_decisions": 69,
+    "frames": 14813,
+    "requests_within_30_before_death": 0,
+    "skill_requests": 3,
+    "stage_ids": [
+     3
+    ],
+    "stay_share": 0.7273340984270573,
+    "value": 14613
+   }
+  }
+ },
+ "parent": {
+  "m110_state": {
+   "model_sha256": "c3298e4a6ad21c7211be3ee3ab946e032c1c386ee414a71b2db5495b7896ca13",
+   "next_episode_index": 57,
+   "phase": 107
+  },
+  "model": "research/rsi/fanout/results/m111-cp1-20261212/cp1-48700/m111_late_of_48700/cp2_model_phase107.pt",
+  "sha256": "c3298e4a6ad21c7211be3ee3ab946e032c1c386ee414a71b2db5495b7896ca13"
+ },
+ "parent_lineage": 48700,
+ "pins": {
+  "m106": "2e6ad936b57a602e35009a0909b329dcf4099f0a8b20a2f007bde04bdf6d785c",
+  "m109": "c3e08e47cffcb288d099d44f98c8f1243ac4b7ad3fb4a40a30d88ea4d913f13d",
+  "m111": "f180d4f7628447a1c9b187f8cff41998c510de62832a77a344156932ad8cfa98",
+  "m114": "3f34fcd67d4421c6b227a91b410c062b804c7817d43b4472e451d4f29a09e540"
+ },
+ "prereg": "T-20261128-447",
+ "schedule": {
+  "108": [
+   3,
+   3
+  ],
+  "109": [
+   5,
+   1
+  ],
+  "110": [
+   3,
+   1
+  ],
+  "111": [
+   4,
+   3
+  ],
+  "112": [
+   3,
+   3
+  ],
+  "113": [
+   6,
+   1
+  ],
+  "114": [
+   3,
+   3
+  ],
+  "115": [
+   5,
+   1
+  ],
+  "116": [
+   3,
+   1
+  ],
+  "117": [
+   4,
+   3
+  ],
+  "118": [
+   3,
+   3
+  ],
+  "119": [
+   6,
+   1
+  ],
+  "120": [
+   3,
+   3
+  ],
+  "121": [
+   5,
+   1
+  ],
+  "122": [
+   3,
+   1
+  ],
+  "123": [
+   4,
+   3
+  ],
+  "124": [
+   3,
+   3
+  ],
+  "125": [
+   6,
+   1
+  ]
+ },
+ "starts_utc": "2026-12-15T05:35:38Z",
+ "task": "M139",
+ "train_wall_s": 6306.6,
+ "wall_s": 6754.2,
+ "window": {
+  "indices": [
+   100,
+   101,
+   102,
+   103,
+   104,
+   105,
+   106,
+   107
+  ],
+  "ok": true,
+  "summaries": {
+   "100": {
+    "bomb_steps": 2,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "364173aeb5837f2af056c2508f181d9197bc62ec44b8cc3cb349731cc858662e",
+    "labels_npz_sha256": "50094546842db5c4adbcbc788ba57eaf112ff90fc4ccbc9bcaf92b014ae6c9b2",
+    "labels_sha256": "51a735886b39f7ec1217756674a6375d8707382cdf7b858f6eb67451795a404d",
+    "masks_sha256": "4e68750a05ff0f29c27c32996e0b2f80ba667e5102e4315150543552536a71ff",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 2,
+    "skill_npz_sha256": "a99f29963eff0d60b453147819e4d516e1c0e2c08a4ca76979e0e19cefc2e241",
+    "stage": 6,
+    "states": 25088,
+    "steps_log_sha256": "f537c6fb2c59d0da88ce78ace2b95d973d6fcb596d22a955343a681bd6c1ff08"
+   },
+   "101": {
+    "bomb_steps": 1,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "cce3e7cb6b8c0c8d11ad37b7552b21dc092f385c2fe50083faeab29ee7f72521",
+    "labels_npz_sha256": "57920ff3d222fc4fbadd4da5b6904081cdb90bf2f67d16ea5d9812f8df5a9e77",
+    "labels_sha256": "07fdb4be12f401d51e74a879c13ad5691b7cb1944871c73675ab5df73224379d",
+    "masks_sha256": "847ea3e1ef4f14e2e52c780d6a5ce18cc544664b33e9e1cb966c9a6f5cecd3ca",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 1,
+    "skill_npz_sha256": "6c588ac56c9049f76b5f35bbe9f38e6ff70b6de14a384e0da9acab88ee7c4e77",
+    "stage": 3,
+    "states": 25088,
+    "steps_log_sha256": "6eff045baab6143e39a29bd73f9c11a0588a6f88f8e41b263c6b54327dccf0cf"
+   },
+   "102": {
+    "bomb_steps": 2,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "b01d733056d7f0d1f86ecf85055b6bd2d143dcf62714460cf2228463789c8331",
+    "labels_npz_sha256": "0ee5e0818cbdee7e2962de945400867e3b13786f78dc8cc337ae8d5b95ab91e2",
+    "labels_sha256": "fca522ce3e845044175dd99e094859fa9828ece6214d6d4cda12013896955427",
+    "masks_sha256": "da215445724997e5568e7d5182c74086e9d04477d972deb87e683cffe53d3c19",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 2,
+    "skill_npz_sha256": "d02c934100d83e6a6bcfb11191676de0c785aae320ed129105c40bfaf691bb5a",
+    "stage": 3,
+    "states": 25088,
+    "steps_log_sha256": "0b3f6ab99685a5d10ff4f034ef00b92b0e7699408dbf8543ac0a473de88e0fa4"
+   },
+   "103": {
+    "bomb_steps": 2,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "557fdbcd67a23b399fd4952d78affadcb5f2256cfba958f78f44bae71fbbc1b3",
+    "labels_npz_sha256": "d38227aaa28520066ca7b0d10a9cf8b670a908c4d77fdf0406e7615bf9850095",
+    "labels_sha256": "675cf70f854dab636c61ff88d35a3ab835e9eb05a3e93db1be509510afaeaf5f",
+    "masks_sha256": "82e6f30f6e2bf790088c86449492ba9092da7153465b3f0240b4f19eb358d53a",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 2,
+    "skill_npz_sha256": "25087a74840d14aea5337befeb1a40de9eec957e027b9305ed301c93713135ee",
+    "stage": 5,
+    "states": 25088,
+    "steps_log_sha256": "f3a87db550387b637689d22ba62c29a0f2c1a655117c36317a092c80c7a58937"
+   },
+   "104": {
+    "bomb_steps": 0,
+    "difficulty": 2,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "6f63af9e0f527de9ee0d98c7a43f7afce87d71218a9a189f2dd9896dcde4e0ec",
+    "labels_npz_sha256": "0b19e4ed2593c3445ff4a3b922ee062311c0e7e42fd41f8b3ab4adfbb9ccd9f2",
+    "labels_sha256": "fe70175484e83ba8e7b00dcb49ab44d7487b659f62acb93c77b290eaa7d46bcb",
+    "masks_sha256": "87df54e3011415014d9db7bd6cc4021fc6eea4b0d268a849198286caf4aac22d",
+    "max_frames": 20000,
+    "reported_difficulty": [
+     2
+    ],
+    "skill_label1": 0,
+    "skill_npz_sha256": "9859df63de381eb5f765161cfa51cf7c716f57ac6dc703aa7eee87cc033510cd",
+    "stage": 1,
+    "states": 25088,
+    "steps_log_sha256": "218a2ab7e1fd875f5aa402a99c27a830d6b9a5e0f59d8e2a3965487062bb0333"
+   },
+   "105": {
+    "bomb_steps": 3,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "973568237d5b76f47cf6ab043af5548924cb953d82c01d5acbc3ee550ea7c566",
+    "labels_npz_sha256": "c9d9e8ab6a41fa6a01aa3df0b6d6ddecba06ff2c6aba92cb321e547086945ba8",
+    "labels_sha256": "8d3a1aec14faba7e37f0bb8a42984ee5bc80558b06b5a7e7a7058456eec73db0",
+    "masks_sha256": "832b62b3203408975ec54fa0256410adb193d60d569c40e8b82cc93b3d0e86c6",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 3,
+    "skill_npz_sha256": "00a91a0c513ba0c0e050463ea323a07a7f194af3615c4d507a4375ff911e0ca5",
+    "stage": 3,
+    "states": 25088,
+    "steps_log_sha256": "fe22f37a154a7b94c9d0f76f9850d09298f015509607889413999715829407c0"
+   },
+   "106": {
+    "bomb_steps": 3,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "cc8c4d0336e666c6b52bc87203d63e2d182233f6607982ffd8c3510075b42e43",
+    "labels_npz_sha256": "8c7e0be9e4b96d43e7ffed361814ac5dcca5986f791eb151bdfcd6acf358e108",
+    "labels_sha256": "b6f9cf8d3454b5db9798d65cfc553b39ba7546e39d44611a4b1c789e82c87a41",
+    "masks_sha256": "ba3d259bb4c0e096038da994b68b19bbdd292a90c4758d511b57e5ec18fe465a",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 3,
+    "skill_npz_sha256": "bd094372ffa8286f72494fee6fd166127d57f525f13a203ab70bc4046e7ef081",
+    "stage": 6,
+    "states": 25088,
+    "steps_log_sha256": "7ad80608462878ba6a936b592a9534a5b9220952c7059976a0ebae3783652454"
+   },
+   "107": {
+    "bomb_steps": 1,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "b16c45d5083fe73cf59d8d7b10abfc27192c7d5c42479d9ea31835b8f0adddd4",
+    "labels_npz_sha256": "7faa9a8cef6974e098819e9305c40aa8ebc9504e8019b8c251c29bf54860674a",
+    "labels_sha256": "e1f6a9c5253d9f54ae059cd07ffed2d2d3439872b950d7f26fd04e6fddcb88e2",
+    "masks_sha256": "104d38c01b26154a769f4d43d8d3d89e07ddd65b9560981d078b4b04b82cc945",
+    "max_frames": 10000,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 1,
+    "skill_npz_sha256": "ac096a3fc4f929e9a6c35822236c0872d804dbc554c0db8e85a46622a504e5b0",
+    "stage": 3,
+    "states": 25088,
+    "steps_log_sha256": "cec08c66ff35188d44f1406dc6e3526c74c131eb5df53d6f1eecdfd575bfa260"
+   }
+  }
+ }
+}

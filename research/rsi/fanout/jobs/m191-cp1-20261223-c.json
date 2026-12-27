@@ -1,0 +1,39 @@
+{
+ "job_id": "m191-cp1-20261223",
+ "entry": "research/rsi/m191_cp1_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M191 CP1 (lane B; prereg T-20261128-635, G0 T-20261128-639, G1 T-20261128-641, step 0 PASS): MOVE-2 v MOVE alone, both played, 192 pairs; shards 6-8 of 12, stop 699,901 each (total if all stop 11,999,994 <= 12M).",
+ "matrix": [
+  {
+   "name": "cp2-s6",
+   "args": [
+    "m191-cp1",
+    "--shard",
+    "6",
+    "--hard-stop",
+    "699901"
+   ]
+  },
+  {
+   "name": "cp2-s7",
+   "args": [
+    "m191-cp1",
+    "--shard",
+    "7",
+    "--hard-stop",
+    "699901"
+   ]
+  },
+  {
+   "name": "cp2-s8",
+   "args": [
+    "m191-cp1",
+    "--shard",
+    "8",
+    "--hard-stop",
+    "699901"
+   ]
+  }
+ ]
+}

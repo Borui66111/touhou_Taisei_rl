@@ -1,0 +1,25 @@
+{
+ "job_id": "m143-step0-20261215",
+ "entry": "research/rsi/m143_long_caps.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M143 step 0 (before the preregistration; lane A). train: LATEH-125 gates, window restore of 48600 at 107 (100..107) and at 125 (118..125) digest-checked, identity of the training child (M139's own child, indices 108 / 109 of 48600 == its committed phases), LONG smoke phases S6 Easy (cap 30,000) and S4 Hard (cap 20,000) at index 126, 14,336 decisions each on the standing smoke seeds 47900+; hard stop 482,000. eval: seed scans 171000-171599 / 174000-174999, REF stack identity vs committed M139 CP1 ARM episodes S4H 159650 and S6E 159750 (48600), pipelines S4H 174990 / S6E 174991 and their open-loop replays; hard stop 170,000. Nothing here is counted.",
+ "matrix": [
+  {
+   "name": "train",
+   "args": [
+    "m143-checks",
+    "--hard-stop",
+    "482000"
+   ]
+  },
+  {
+   "name": "eval",
+   "args": [
+    "m143-eval-checks",
+    "--hard-stop",
+    "170000"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,940 @@
+{
+ "acceptance": {
+  "budget": true,
+  "film_frames": true,
+  "frame_exact_every_stage": true,
+  "full_le_30000000_bytes": true,
+  "genuine_one_credit_clear": true,
+  "highlight_60_90s_incl_defeat": true,
+  "identity": true,
+  "renderers_rc0": true,
+  "replay": true,
+  "verify_replay": true
+ },
+ "agent": {
+  "lineage": 48600,
+  "model_sha256": "bb66f088a85faed751b900f15518f1c68f3e17562f56a8b09b31da50486d3247",
+  "stack": "M161: SHORT-143 + M121 ARM stack + DB + HOLD1 + LIFE5 + SWEPT+BODY"
+ },
+ "difficulty": "Normal",
+ "files": {
+  "short143_48600_whole_game_normal_full.mp4": {
+   "bytes": 29220163,
+   "probe": {
+    "format": {
+     "duration": "1731.166667",
+     "size": "29220163"
+    },
+    "programs": [],
+    "streams": [
+     {
+      "codec_name": "h264",
+      "height": 288,
+      "nb_read_frames": "51935",
+      "r_frame_rate": "30/1",
+      "width": 384
+     }
+    ]
+   },
+   "sha256": "48a8684f970a33fcd513c270bb9d1a8a34b86d892a8e553c38529cf33f98470a"
+  },
+  "short143_48600_whole_game_normal_last_boss_highlight.mp4": {
+   "bytes": 30320498,
+   "probe": {
+    "format": {
+     "duration": "90.000000",
+     "size": "30320498"
+    },
+    "programs": [],
+    "streams": [
+     {
+      "codec_name": "h264",
+      "height": 480,
+      "nb_read_frames": "5400",
+      "r_frame_rate": "60/1",
+      "width": 640
+     }
+    ]
+   },
+   "sha256": "40c04000e26a767ac1cb2e0b59604f845861a6a10cafa05dafa448475d402d69"
+  }
+ },
+ "film_times": [
+  {
+   "last_boss_down_s": 193.3,
+   "last_boss_from_s": 124.0,
+   "stage": 1,
+   "starts_at_s": 0.0
+  },
+  {
+   "last_boss_down_s": 419.7,
+   "last_boss_from_s": 293.4,
+   "stage": 2,
+   "starts_at_s": 197.4
+  },
+  {
+   "last_boss_down_s": 686.2,
+   "last_boss_from_s": 555.1,
+   "stage": 3,
+   "starts_at_s": 423.8
+  },
+  {
+   "last_boss_down_s": 956.2,
+   "last_boss_from_s": 836.8,
+   "stage": 4,
+   "starts_at_s": 690.3
+  },
+  {
+   "last_boss_down_s": 1241.0,
+   "last_boss_from_s": 1094.2,
+   "stage": 5,
+   "starts_at_s": 960.3
+  },
+  {
+   "last_boss_down_s": 1728.1,
+   "last_boss_from_s": 1312.0,
+   "stage": 6,
+   "starts_at_s": 1245.0
+  }
+ ],
+ "first_seed": 42152,
+ "frame_checks": {
+  "1": {
+   "first_not_shown": [],
+   "frames_compared": 11722,
+   "laser_count_mismatches": 0,
+   "offset": 0,
+   "pass": true,
+   "position_mismatches": 0,
+   "projectile_mismatches": 0,
+   "sim_frames": 11722,
+   "sim_frames_not_shown": 0,
+   "swaps_after_the_last_observed_frame": 120,
+   "swaps_fed": 11842,
+   "swaps_shown": 11842
+  },
+  "2": {
+   "first_not_shown": [],
+   "frames_compared": 13465,
+   "laser_count_mismatches": 0,
+   "offset": 0,
+   "pass": true,
+   "position_mismatches": 0,
+   "projectile_mismatches": 0,
+   "sim_frames": 13465,
+   "sim_frames_not_shown": 0,
+   "swaps_after_the_last_observed_frame": 120,
+   "swaps_fed": 13585,
+   "swaps_shown": 13585
+  },
+  "3": {
+   "first_not_shown": [],
+   "frames_compared": 15870,
+   "laser_count_mismatches": 0,
+   "offset": 0,
+   "pass": true,
+   "position_mismatches": 0,
+   "projectile_mismatches": 0,
+   "sim_frames": 15870,
+   "sim_frames_not_shown": 0,
+   "swaps_after_the_last_observed_frame": 120,
+   "swaps_fed": 15990,
+   "swaps_shown": 15990
+  },
+  "4": {
+   "first_not_shown": [],
+   "frames_compared": 16080,
+   "laser_count_mismatches": 0,
+   "offset": 0,
+   "pass": true,
+   "position_mismatches": 0,
+   "projectile_mismatches": 0,
+   "sim_frames": 16080,
+   "sim_frames_not_shown": 0,
+   "swaps_after_the_last_observed_frame": 120,
+   "swaps_fed": 16200,
+   "swaps_shown": 16200
+  },
+  "5": {
+   "first_not_shown": [],
+   "frames_compared": 16965,
+   "laser_count_mismatches": 0,
+   "offset": 0,
+   "pass": true,
+   "position_mismatches": 0,
+   "projectile_mismatches": 0,
+   "sim_frames": 16965,
+   "sim_frames_not_shown": 0,
+   "swaps_after_the_last_observed_frame": 120,
+   "swaps_fed": 17085,
+   "swaps_shown": 17085
+  },
+  "6": {
+   "first_not_shown": [
+    29152,
+    29153,
+    29154
+   ],
+   "frames_compared": 29151,
+   "laser_count_mismatches": 0,
+   "offset": 0,
+   "pass": true,
+   "position_mismatches": 0,
+   "projectile_mismatches": 0,
+   "sim_frames": 29166,
+   "sim_frames_not_shown": 15,
+   "swaps_after_the_last_observed_frame": 0,
+   "swaps_fed": 29165,
+   "swaps_shown": 29165
+  }
+ },
+ "pass": true,
+ "renders": {
+  "1": {
+   "bit_rate": 132935,
+   "command": "xvfb-run -a -s '-screen 0 1280x960x24' /home/runner/work/_temp/taisei-sim-rebuild/build/src/taisei --replay /home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/fanout/results/vid8-render-20261218/render-s1/render/stage_1.tsr --width 800 --height 600",
+   "ended": "game exited",
+   "ffmpeg_rcs": [
+    0,
+    0,
+    0
+   ],
+   "film": {
+    "fps": 30,
+    "size": [
+     384,
+     288
+    ]
+   },
+   "first_seed": 42152,
+   "highlight": null,
+   "last_frame": 11828,
+   "part": {
+    "bytes": 3345480,
+    "sha256": "2536226331dea97a74940f6b86cf43eebf258fcef9ecff097f218482e40c35fd"
+   },
+   "probe_so_sha256": "9a9e622c41542c696ddd3aabf9bf178605e10d7bb682c14a804068996cd38b59",
+   "sha256_over_all_captured_frames": "f3785271d9ba19e751b8acdc5e1f04fda1eaffa9eea016fc7bb966ee6df4d2a1",
+   "stage": 1,
+   "stage_tsr_sha256": "4c8a7b80aad607c5f1869a54a3d73026fc69d7c2e1bb01ea9161457870996bf5",
+   "stills": [
+    {
+     "frame": 7501,
+     "label": "boss",
+     "png": "still_s1_f007501_boss.png",
+     "sha256": "bd0a6f24b08794c6c3b5f33c806dd1b9e1abada11684548b5b1f8b1bdcf5d98e"
+    },
+    {
+     "frame": 11587,
+     "label": "before_defeat",
+     "png": "still_s1_f011587_before_defeat.png",
+     "sha256": "9a8dc4d876c0a6e7ce9503970824c602cb984556bc64dc99d6e6d53b6937bc06"
+    },
+    {
+     "frame": 11597,
+     "label": "defeat",
+     "png": "still_s1_f011597_defeat.png",
+     "sha256": "bc919e2a8f35e9e0576dcc4da5c190773d47c2085570d06ea2b0841b1dbdbe5a"
+    }
+   ],
+   "swaps_fed": 11842,
+   "swaps_of_other_screens": 0,
+   "taisei_exe_sha256": "40b085209f414dd86076f37d7848d364b71849c4bae30937c08f2c2188935142",
+   "tsr_sha256": "901b13a66115667cadd4f743916d44e6e08d95e20c82c92591e3f2c44f4dc084",
+   "verify_replay_of_the_stage": {
+    "control_without_instant_dialogue": {
+     "desync": [
+      "W: replay/state>replay_state_check_desync: Frame 7500: replay desync detected! 0x3ae4 != 0x6db9"
+     ],
+     "returncode": 1,
+     "stages_entered": [
+      1
+     ]
+    },
+    "desync": [],
+    "pass": true,
+    "returncode": 0,
+    "stages_entered": [
+     1
+    ]
+   },
+   "wall_s": 287.3,
+   "window": [
+    800,
+    600
+   ]
+  },
+  "2": {
+   "bit_rate": 132935,
+   "command": "xvfb-run -a -s '-screen 0 1280x960x24' /home/runner/work/_temp/taisei-sim-rebuild/build/src/taisei --replay /home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/fanout/results/vid8-render-20261218/render-s2/render/stage_2.tsr --width 800 --height 600",
+   "ended": "game exited",
+   "ffmpeg_rcs": [
+    0,
+    0,
+    0
+   ],
+   "film": {
+    "fps": 30,
+    "size": [
+     384,
+     288
+    ]
+   },
+   "first_seed": 42152,
+   "highlight": null,
+   "last_frame": 13571,
+   "part": {
+    "bytes": 3828738,
+    "sha256": "8e50e526cca91ceb3bd8a969128ddd6215c023ac88231092e29254cbaad21578"
+   },
+   "probe_so_sha256": "9a9e622c41542c696ddd3aabf9bf178605e10d7bb682c14a804068996cd38b59",
+   "sha256_over_all_captured_frames": "ec4b450cc38b8827c8eb243361ded15757ba16e7153fa8145b6e5f0d4f998ed1",
+   "stage": 2,
+   "stage_tsr_sha256": "f6cb085c1104a7366fe1aa47e26252c4df1d54fa08f7591b187ee5c9e88b7eca",
+   "stills": [
+    {
+     "frame": 5821,
+     "label": "boss",
+     "png": "still_s2_f005821_boss.png",
+     "sha256": "8a0756dc9c871d1c861b3afbda189cb186c4b5aecc1556c0a191923aeb9c09a4"
+    },
+    {
+     "frame": 13330,
+     "label": "before_defeat",
+     "png": "still_s2_f013330_before_defeat.png",
+     "sha256": "b3154d12b2fc221370d7002b1627ba01503a4b5b62df0de1aad979294a50f755"
+    },
+    {
+     "frame": 13340,
+     "label": "defeat",
+     "png": "still_s2_f013340_defeat.png",
+     "sha256": "b9efa9f0a5c0e2baf7766abb7c2887dab98b0f78664b3b935c5e7fbf756d6466"
+    }
+   ],
+   "swaps_fed": 13585,
+   "swaps_of_other_screens": 0,
+   "taisei_exe_sha256": "b9e43327b65506de191ec805ad21d45df43c94e911d68a7a99ab477aefe91f6b",
+   "tsr_sha256": "901b13a66115667cadd4f743916d44e6e08d95e20c82c92591e3f2c44f4dc084",
+   "verify_replay_of_the_stage": {
+    "control_without_instant_dialogue": {
+     "desync": [
+      "W: replay/state>replay_state_check_desync: Frame 6000: replay desync detected! 0xcae7 != 0x9f5f"
+     ],
+     "returncode": 1,
+     "stages_entered": [
+      2
+     ]
+    },
+    "desync": [],
+    "pass": true,
+    "returncode": 0,
+    "stages_entered": [
+     2
+    ]
+   },
+   "wall_s": 837.8,
+   "window": [
+    800,
+    600
+   ]
+  },
+  "3": {
+   "bit_rate": 132935,
+   "command": "xvfb-run -a -s '-screen 0 1280x960x24' /home/runner/work/_temp/taisei-sim-rebuild/build/src/taisei --replay /home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/fanout/results/vid8-render-20261218/render-s3/render/stage_3.tsr --width 800 --height 600",
+   "ended": "game exited",
+   "ffmpeg_rcs": [
+    0,
+    0,
+    0
+   ],
+   "film": {
+    "fps": 30,
+    "size": [
+     384,
+     288
+    ]
+   },
+   "first_seed": 42152,
+   "highlight": null,
+   "last_frame": 15976,
+   "part": {
+    "bytes": 4489644,
+    "sha256": "f46145c13c79e7c45c53de9d42bbcad3ebc172db26559436b7a109ad75d36b37"
+   },
+   "probe_so_sha256": "9a9e622c41542c696ddd3aabf9bf178605e10d7bb682c14a804068996cd38b59",
+   "sha256_over_all_captured_frames": "1857f9370ead855943938e2908a9cfd68afe8fbd6b51fc24ac812b87a6288d85",
+   "stage": 3,
+   "stage_tsr_sha256": "b954fd9f73da7072904a49f58ea0dfe84210d462b1875b95ca04348a49cb19cd",
+   "stills": [
+    {
+     "frame": 7938,
+     "label": "boss",
+     "png": "still_s3_f007938_boss.png",
+     "sha256": "eebffe1d36cd2e4f8205d08a379d01cfb62d1d7a19d69709d51a0eee0d8ae48b"
+    },
+    {
+     "frame": 12857,
+     "label": "first_life_lost",
+     "png": "still_s3_f012857_first_life_lost.png",
+     "sha256": "0c2b3e8fa2d84dabc6eb5370300ba442bcf1335d5564ffb4ffc7c6cb73d32ae6"
+    },
+    {
+     "frame": 15735,
+     "label": "before_defeat",
+     "png": "still_s3_f015735_before_defeat.png",
+     "sha256": "eae137a09de1d4c52200996cdf426e1003a0cd7be6db8920cb04abf812f8f1e4"
+    },
+    {
+     "frame": 15745,
+     "label": "defeat",
+     "png": "still_s3_f015745_defeat.png",
+     "sha256": "0e31ec3d22d1db985d5e757328b8842ab1ebf22a23a9b4a79b8dd39b0849a75b"
+    }
+   ],
+   "swaps_fed": 15990,
+   "swaps_of_other_screens": 0,
+   "taisei_exe_sha256": "3e379fdf5b565e417afc4639450993050aa36ebdb465ad1d6fd71eec29420dba",
+   "tsr_sha256": "901b13a66115667cadd4f743916d44e6e08d95e20c82c92591e3f2c44f4dc084",
+   "verify_replay_of_the_stage": {
+    "control_without_instant_dialogue": {
+     "desync": [
+      "W: replay/state>replay_state_check_desync: Frame 8100: replay desync detected! 0x8248 != 0x7510"
+     ],
+     "returncode": 1,
+     "stages_entered": [
+      3
+     ]
+    },
+    "desync": [],
+    "pass": true,
+    "returncode": 0,
+    "stages_entered": [
+     3
+    ]
+   },
+   "wall_s": 921.4,
+   "window": [
+    800,
+    600
+   ]
+  },
+  "4": {
+   "bit_rate": 132935,
+   "command": "xvfb-run -a -s '-screen 0 1280x960x24' /home/runner/work/_temp/taisei-sim-rebuild/build/src/taisei --replay /home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/fanout/results/vid8-render-20261218/render-s4/render/stage_4.tsr --width 800 --height 600",
+   "ended": "game exited",
+   "ffmpeg_rcs": [
+    0,
+    0,
+    0
+   ],
+   "film": {
+    "fps": 30,
+    "size": [
+     384,
+     288
+    ]
+   },
+   "first_seed": 42152,
+   "highlight": null,
+   "last_frame": 16186,
+   "part": {
+    "bytes": 4551871,
+    "sha256": "88f684a06bc94f017a2c73bfabaaa5d17f9409f1aa7632fcd3416925b254a342"
+   },
+   "probe_so_sha256": "9a9e622c41542c696ddd3aabf9bf178605e10d7bb682c14a804068996cd38b59",
+   "sha256_over_all_captured_frames": "66e028280226e17f0c57e0dff92a584849c1cfdbc89968ca0edd55a6e63a7092",
+   "stage": 4,
+   "stage_tsr_sha256": "ca258f0001cb0e0d94ce849ea3bba1fb6ccbfe23e6f4ca0a7859801755ed8b79",
+   "stills": [
+    {
+     "frame": 8852,
+     "label": "boss",
+     "png": "still_s4_f008852_boss.png",
+     "sha256": "8713d85ed2957c4e1d38c77fa460bf178f11a6a1a0b77d610ec324d3ce6dae5b"
+    },
+    {
+     "frame": 15945,
+     "label": "before_defeat",
+     "png": "still_s4_f015945_before_defeat.png",
+     "sha256": "652611ef8e3667b5dda4ade31cd65773c2e296a6ca78b9db4a04df19f492f9ed"
+    },
+    {
+     "frame": 15955,
+     "label": "defeat",
+     "png": "still_s4_f015955_defeat.png",
+     "sha256": "672bd3573d21bfebfc7d27366f388dc97851581616d9335524b5e4c4ee6e16c8"
+    }
+   ],
+   "swaps_fed": 16200,
+   "swaps_of_other_screens": 0,
+   "taisei_exe_sha256": "1b3b7752cdeceaf83a60e149053c76503dbd732e677b8785f46c02d9bcabd708",
+   "tsr_sha256": "901b13a66115667cadd4f743916d44e6e08d95e20c82c92591e3f2c44f4dc084",
+   "verify_replay_of_the_stage": {
+    "control_without_instant_dialogue": {
+     "desync": [
+      "W: replay/state>replay_state_check_desync: Frame 8700: replay desync detected! 0x540e != 0x12f8"
+     ],
+     "returncode": 1,
+     "stages_entered": [
+      4
+     ]
+    },
+    "desync": [],
+    "pass": true,
+    "returncode": 0,
+    "stages_entered": [
+     4
+    ]
+   },
+   "wall_s": 1148.1,
+   "window": [
+    800,
+    600
+   ]
+  },
+  "5": {
+   "bit_rate": 132935,
+   "command": "xvfb-run -a -s '-screen 0 1280x960x24' /home/runner/work/_temp/taisei-sim-rebuild/build/src/taisei --replay /home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/fanout/results/vid8-render-20261218/render-s5/render/stage_5.tsr --width 800 --height 600",
+   "ended": "game exited",
+   "ffmpeg_rcs": [
+    0,
+    0,
+    0
+   ],
+   "film": {
+    "fps": 30,
+    "size": [
+     384,
+     288
+    ]
+   },
+   "first_seed": 42152,
+   "highlight": null,
+   "last_frame": 17071,
+   "part": {
+    "bytes": 4804549,
+    "sha256": "bb03c4d1ddef423fc420af33ac6dd540e86df27500dd2791c1d9568f6a0df5d2"
+   },
+   "probe_so_sha256": "9a9e622c41542c696ddd3aabf9bf178605e10d7bb682c14a804068996cd38b59",
+   "sha256_over_all_captured_frames": "e139ecaf9a6941de79a7e4fb3aad5a63638639159c8f1fd46a7e48b703b57d21",
+   "stage": 5,
+   "stage_tsr_sha256": "cae81becc376f707ab18883ecb12b49226ad7ab6573dc48577bc6750e27bf857",
+   "stills": [
+    {
+     "frame": 5558,
+     "label": "first_life_lost",
+     "png": "still_s5_f005558_first_life_lost.png",
+     "sha256": "ba8e1c6f4d5eced2696e03a708691804fd257e9b0618a4d66cee052aa6a87fa4"
+    },
+    {
+     "frame": 8092,
+     "label": "boss",
+     "png": "still_s5_f008092_boss.png",
+     "sha256": "dcbe7eaaaa525466e81ec09c95ff8a29c3d581f264fa4da5459be26be219f189"
+    },
+    {
+     "frame": 16830,
+     "label": "before_defeat",
+     "png": "still_s5_f016830_before_defeat.png",
+     "sha256": "814fbc309bc7a1cef9e433ebae06e59835e9b40e82f48467c03663d691df6e04"
+    },
+    {
+     "frame": 16840,
+     "label": "defeat",
+     "png": "still_s5_f016840_defeat.png",
+     "sha256": "b9b6310598fc6782fa4326485832f1c9b673303bd204d53786fb6b1e41e2b508"
+    }
+   ],
+   "swaps_fed": 17085,
+   "swaps_of_other_screens": 0,
+   "taisei_exe_sha256": "bfd17c587b033975207e084d872eb80b6f4c8d2bc05f9fafabc2386cdcc0565c",
+   "tsr_sha256": "901b13a66115667cadd4f743916d44e6e08d95e20c82c92591e3f2c44f4dc084",
+   "verify_replay_of_the_stage": {
+    "control_without_instant_dialogue": {
+     "desync": [
+      "W: replay/state>replay_state_check_desync: Frame 8100: replay desync detected! 0xbc36 != 0x0a36"
+     ],
+     "returncode": 1,
+     "stages_entered": [
+      5
+     ]
+    },
+    "desync": [],
+    "pass": true,
+    "returncode": 0,
+    "stages_entered": [
+     5
+    ]
+   },
+   "wall_s": 971.6,
+   "window": [
+    800,
+    600
+   ]
+  },
+  "6": {
+   "bit_rate": 132935,
+   "command": "xvfb-run -a -s '-screen 0 1280x960x24' /tmp/claude-0/-home-claude-touhou-taisei-rl/26402bca-2267-58ac-9b08-0d1073b51f95/scratchpad/sim/game/build/src/taisei --replay /tmp/claude-0/-home-claude-touhou-taisei-rl/26402bca-2267-58ac-9b08-0d1073b51f95/scratchpad/parts/stage_6.tsr --width 800 --height 600",
+   "ended": "game exited",
+   "ffmpeg_rcs": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "film": {
+    "fps": 30,
+    "size": [
+     384,
+     288
+    ]
+   },
+   "first_seed": 42152,
+   "highlight": {
+    "bytes": 58133379,
+    "sha256": "e05bce9042d0997d4fa6b47bddb329422748b71965a68bb1fdd4c4a247598f78"
+   },
+   "last_frame": 29151,
+   "part": {
+    "bytes": 8197073,
+    "sha256": "f2206f249fc5bf14927c371b35a52ad85989a4494cc5ccbf417b4fd349aead61"
+   },
+   "probe_so_sha256": "8b153589fe6040d171c2cbf5eb48ec2e9439b813a31a61d878001f010315b819",
+   "sha256_over_all_captured_frames": "b39754156aa271ae4ab47433f0206cd3c9453cf93bc568149e54ffe6cda86a02",
+   "stage": 6,
+   "stage_tsr_sha256": "572bce6506e2be351761f5ab708ad16b0df817174b7c735a120d5054faebcb10",
+   "stills": [
+    {
+     "frame": 4079,
+     "label": "boss",
+     "png": "still_s6_f004079_boss.png",
+     "sha256": "d435f806ae5f6460e75751b6bac90401eb5da1b8d22f47699c102b4f52a73841"
+    },
+    {
+     "frame": 20142,
+     "label": "first_life_lost",
+     "png": "still_s6_f020142_first_life_lost.png",
+     "sha256": "21d14706b4037309c8b703df79c6da1c6d45f3012e7eb4f30d975c22fe2be26d"
+    },
+    {
+     "frame": 28972,
+     "label": "before_defeat",
+     "png": "still_s6_f028972_before_defeat.png",
+     "sha256": "b51504e061a3261af412b560212ea652254505bf4417d373d0b698ebcc12f9f4"
+    },
+    {
+     "frame": 28982,
+     "label": "defeat",
+     "png": "still_s6_f028982_defeat.png",
+     "sha256": "575a50b1290425be685400a45b7e167218b9111ab944e60e1a4be9baa02ae83f"
+    }
+   ],
+   "swaps_fed": 29165,
+   "swaps_of_other_screens": 0,
+   "taisei_exe_sha256": "f050ceb9ad1fac8b99ca060eb30c3d4ec4e9478999a1a8559f277886cb9a10a7",
+   "tsr_sha256": "901b13a66115667cadd4f743916d44e6e08d95e20c82c92591e3f2c44f4dc084",
+   "verify_replay_of_the_stage": {
+    "control_without_instant_dialogue": {
+     "desync": [
+      "W: replay/state>replay_state_check_desync: Frame 3900: replay desync detected! 0x4705 != 0xac2d"
+     ],
+     "returncode": 1,
+     "stages_entered": [
+      6
+     ]
+    },
+    "desync": [],
+    "pass": true,
+    "returncode": 0,
+    "stages_entered": [
+     6
+    ]
+   },
+   "wall_s": 1702.9,
+   "window": [
+    800,
+    600
+   ]
+  }
+ },
+ "stages": [
+  {
+   "bombs_start": 3,
+   "bombs_used": 0,
+   "cleared": true,
+   "decisions": 11721,
+   "events": {
+    "B": 7441,
+    "C": 11722,
+    "C_source": "stage_clear_or_won",
+    "D": 11597,
+    "boss_segments": [
+     [
+      2700,
+      4463
+     ],
+     [
+      7440,
+      11596
+     ]
+    ],
+    "last_observed_frame": 11722,
+    "stage_boss_attacks": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "stage_boss_segment": [
+     7440,
+     11596
+    ]
+   },
+   "frames": 11722,
+   "hits": 0,
+   "lives_end": 2,
+   "lives_lost_at": [],
+   "lives_start": 2,
+   "power_start": 100,
+   "score_end": 926622,
+   "seed": 42152,
+   "stage": 1
+  },
+  {
+   "bombs_start": 3,
+   "bombs_used": 2,
+   "cleared": true,
+   "decisions": 13464,
+   "events": {
+    "B": 5761,
+    "C": 13465,
+    "C_source": "stage_clear_or_won",
+    "D": 13340,
+    "boss_segments": [
+     [
+      2701,
+      4473
+     ],
+     [
+      5760,
+      13339
+     ]
+    ],
+    "last_observed_frame": 13465,
+    "stage_boss_attacks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "stage_boss_segment": [
+     5760,
+     13339
+    ]
+   },
+   "frames": 13465,
+   "hits": 0,
+   "lives_end": 2,
+   "lives_lost_at": [],
+   "lives_start": 2,
+   "power_start": 410,
+   "score_end": 4427668,
+   "seed": 42153,
+   "stage": 2
+  },
+  {
+   "bombs_start": 2,
+   "bombs_used": 2,
+   "cleared": true,
+   "decisions": 15869,
+   "events": {
+    "B": 7878,
+    "C": 15870,
+    "C_source": "stage_clear_or_won",
+    "D": 15745,
+    "boss_segments": [
+     [
+      2700,
+      4727
+     ],
+     [
+      7877,
+      15744
+     ]
+    ],
+    "last_observed_frame": 15870,
+    "stage_boss_attacks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "stage_boss_segment": [
+     7877,
+     15744
+    ]
+   },
+   "frames": 15870,
+   "hits": 2,
+   "lives_end": 2,
+   "lives_lost_at": [
+    12858
+   ],
+   "lives_start": 3,
+   "power_start": 535,
+   "score_end": 9010816,
+   "seed": 42154,
+   "stage": 3
+  },
+  {
+   "bombs_start": 3,
+   "bombs_used": 3,
+   "cleared": true,
+   "decisions": 16079,
+   "events": {
+    "B": 8792,
+    "C": 16080,
+    "C_source": "stage_clear_or_won",
+    "D": 15955,
+    "boss_segments": [
+     [
+      3200,
+      6330
+     ],
+     [
+      8490,
+      15954
+     ]
+    ],
+    "last_observed_frame": 16080,
+    "stage_boss_attacks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "stage_boss_segment": [
+     8490,
+     15954
+    ]
+   },
+   "frames": 16080,
+   "hits": 1,
+   "lives_end": 4,
+   "lives_lost_at": [],
+   "lives_start": 3,
+   "power_start": 564,
+   "score_end": 20991372,
+   "seed": 42155,
+   "stage": 4
+  },
+  {
+   "bombs_start": 1,
+   "bombs_used": 6,
+   "cleared": true,
+   "decisions": 16964,
+   "events": {
+    "B": 8032,
+    "C": 16965,
+    "C_source": "stage_clear_or_won",
+    "D": 16840,
+    "boss_segments": [
+     [
+      2900,
+      4242
+     ],
+     [
+      8031,
+      16839
+     ]
+    ],
+    "last_observed_frame": 16965,
+    "stage_boss_attacks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "stage_boss_segment": [
+     8031,
+     16839
+    ]
+   },
+   "frames": 16965,
+   "hits": 4,
+   "lives_end": 3,
+   "lives_lost_at": [
+    5559,
+    13311
+   ],
+   "lives_start": 4,
+   "power_start": 540,
+   "score_end": 30184176,
+   "seed": 42156,
+   "stage": 5
+  },
+  {
+   "bombs_start": 1,
+   "bombs_used": 6,
+   "cleared": true,
+   "decisions": 29165,
+   "events": {
+    "B": 4019,
+    "C": 29166,
+    "C_source": "stage_clear_or_won",
+    "D": 28982,
+    "boss_segments": [
+     [
+      3800,
+      28981
+     ]
+    ],
+    "last_observed_frame": 29166,
+    "stage_boss_attacks": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     13,
+     14,
+     15,
+     16
+    ],
+    "stage_boss_segment": [
+     3800,
+     28981
+    ]
+   },
+   "frames": 29166,
+   "hits": 5,
+   "lives_end": 3,
+   "lives_lost_at": [
+    20143,
+    26242
+   ],
+   "lives_start": 4,
+   "power_start": 475,
+   "score_end": 50122722,
+   "seed": 42157,
+   "stage": 6
+  }
+ ],
+ "task": "VID-8"
+}

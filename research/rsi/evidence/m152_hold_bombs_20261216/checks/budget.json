@@ -1,0 +1,45 @@
+{
+ "charged": {
+  "diag_logits_to_8955": 8956,
+  "diag_m150_child_180205": 15632,
+  "diag_m152_child_numpy_without_avx512_180205": 15632,
+  "identity_attempt1_180205": 15632,
+  "identity_ref_s3l": 15494,
+  "pipeline_dbonly_s5n": 13779,
+  "pipeline_hold1_s3l": 15557,
+  "replay_s3l": 15557,
+  "replay_s5n": 13779
+ },
+ "jobs": [
+  {
+   "job": "identity_ref_s3l",
+   "rc": 0,
+   "wall_s": 709.7
+  },
+  {
+   "job": "pipeline_hold1_s3l",
+   "rc": 0,
+   "wall_s": 732.5
+  },
+  {
+   "job": "pipeline_dbonly_s5n",
+   "rc": 0,
+   "wall_s": 249.0
+  },
+  {
+   "job": "replay_s5n",
+   "rc": 0,
+   "wall_s": 15.7
+  },
+  {
+   "job": "replay_s3l",
+   "rc": 0,
+   "wall_s": 25.2
+  },
+  {
+   "job": "identity_ref_s3l",
+   "rc": 0,
+   "wall_s": 616.7
+  }
+ ]
+}

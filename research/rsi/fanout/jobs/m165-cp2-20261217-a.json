@@ -1,0 +1,45 @@
+{
+ "job_id": "m165-cp2-20261217",
+ "entry": "research/rsi/m165_own_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M165 CP2 (lane B; prereg T-20261128-533, Amendment A T-20261128-553): OWN-215 alone, shards [0, 1, 2]; controls = M163 CP2.",
+ "matrix": [
+  {
+   "name": "cp2-s0",
+   "args": [
+    "m165-cp2",
+    "--who",
+    "own",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "890600"
+   ]
+  },
+  {
+   "name": "cp2-s1",
+   "args": [
+    "m165-cp2",
+    "--who",
+    "own",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "870600"
+   ]
+  },
+  {
+   "name": "cp2-s2",
+   "args": [
+    "m165-cp2",
+    "--who",
+    "own",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "860600"
+   ]
+  }
+ ]
+}

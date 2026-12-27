@@ -1,0 +1,370 @@
+{
+ "arm": "safe",
+ "block": [
+  189056,
+  189355
+ ],
+ "caps": {
+  "2": 10000,
+  "3": 10000,
+  "4": 10000,
+  "5": 10000,
+  "6": 10000
+ },
+ "chain": {
+  "checkpoint": "resume_model_phase248.pt",
+  "complete": false,
+  "last_completed_index": 248
+ },
+ "continuation": {
+  "amendment_mark": "M175 Amendment A",
+  "copied_files": 293,
+  "driver_sha256": "146a0425028af048f1faf9947ff5808f771966e7fe4ebc5e6a92abec857c6bf0",
+  "from_job": "research/rsi/fanout/results/m175-train-20261219/train-safe-48700",
+  "k": 232,
+  "next_episode_index": 51,
+  "resume_model_sha256": "651f8a47dbdee73c0967d518687fba509b476320e3c086fb02df7da2babe17fa",
+  "window": [
+   [
+    225,
+    "chain"
+   ],
+   [
+    226,
+    "chain"
+   ],
+   [
+    227,
+    "chain"
+   ],
+   [
+    228,
+    "chain"
+   ],
+   [
+    229,
+    "chain"
+   ],
+   [
+    230,
+    "chain"
+   ],
+   [
+    231,
+    "chain"
+   ],
+   [
+    232,
+    "chain"
+   ]
+  ]
+ },
+ "cpu": {
+  "math_env": {
+   "ATEN_CPU_CAPABILITY": "default",
+   "MKL_CBWR": "COMPAT",
+   "ONEDNN_MAX_CPU_ISA": "SSE41"
+  },
+  "model_name": "AMD EPYC 7763 64-Core Processor",
+  "vendor": "AMD"
+ },
+ "decisions": 602112,
+ "finished_utc": "2026-12-19T04:44:23Z",
+ "parent": {
+  "m139_state": {
+   "model_sha256": "651f8a47dbdee73c0967d518687fba509b476320e3c086fb02df7da2babe17fa",
+   "next_episode_index": 51,
+   "phase": 232
+  },
+  "model": "research/rsi/fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/resume_model_phase232.pt",
+  "sha256": "651f8a47dbdee73c0967d518687fba509b476320e3c086fb02df7da2babe17fa"
+ },
+ "parent_lineage": 48700,
+ "pins": {
+  "m106": "2e6ad936b57a602e35009a0909b329dcf4099f0a8b20a2f007bde04bdf6d785c",
+  "m111": "f180d4f7628447a1c9b187f8cff41998c510de62832a77a344156932ad8cfa98",
+  "m114": "3f34fcd67d4421c6b227a91b410c062b804c7817d43b4472e451d4f29a09e540",
+  "m139": "e995749bf4e630c5f8892c3ae9b280a629a4ee7878690659ff141b9fdc0f6a9e"
+ },
+ "prereg": "T-20261128-584",
+ "schedule": {
+  "233": [
+   2,
+   3
+  ],
+  "234": [
+   3,
+   3
+  ],
+  "235": [
+   5,
+   2
+  ],
+  "236": [
+   4,
+   4
+  ],
+  "237": [
+   2,
+   4
+  ],
+  "238": [
+   6,
+   1
+  ],
+  "239": [
+   4,
+   3
+  ],
+  "240": [
+   3,
+   3
+  ],
+  "241": [
+   5,
+   1
+  ],
+  "242": [
+   4,
+   3
+  ],
+  "243": [
+   3,
+   4
+  ],
+  "244": [
+   6,
+   1
+  ],
+  "245": [
+   2,
+   3
+  ],
+  "246": [
+   3,
+   3
+  ],
+  "247": [
+   5,
+   2
+  ],
+  "248": [
+   4,
+   4
+  ],
+  "249": [
+   2,
+   4
+  ],
+  "250": [
+   6,
+   1
+  ],
+  "251": [
+   4,
+   3
+  ]
+ },
+ "starts_utc": "2026-12-18T23:46:30Z",
+ "task": "M175",
+ "wall_s": 17873.3,
+ "window": {
+  "indices": [
+   225,
+   226,
+   227,
+   228,
+   229,
+   230,
+   231,
+   232
+  ],
+  "ok": true,
+  "summaries": {
+   "225": {
+    "bomb_steps": 9,
+    "difficulty": 4,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "b8fe9c3c3b1fa098015ce5fe68ef9ccd1bd1b26342628669f77cd343f30f0bfb",
+    "labels_npz_sha256": "026cff0ecf52c298c54806bc2be748c367d404b78b4ef1347cc5d969616ca191",
+    "labels_sha256": "3ad977809632a8ba8e4906033231482f57edd545f3812d3cf7e104b089623682",
+    "masks_sha256": "652fa99e8da5e5093e10a2e5eae8d3ff144a34e8410ccfb1690d33d6ebe41e15",
+    "max_frames": 10000,
+    "parent": 48700,
+    "phase": 225,
+    "reported_difficulty": [
+     4
+    ],
+    "skill_label1": 9,
+    "skill_npz_sha256": "18fe8a0a4dc2f5861043f08cb434b1b2e7581d0c5a7be4bdfd148e809cbe60c4",
+    "source": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700",
+    "stage": 2,
+    "states": 25088,
+    "steps_log_sha256": "35bd3b7caf1aab86f6de14dc544c9fbdb6c7d3b55ef7e876ff7e7f8fc2999072",
+    "wall_s": 1849.6
+   },
+   "226": {
+    "bomb_steps": 3,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "eb2c9b7ab76781b3329ab8a01749b035db61a2b6d6721b00da20c07cab457fef",
+    "labels_npz_sha256": "a5daf80d59e7aed2271c8a5f7efa63387b24be56beb6de1738053dd41729a8ed",
+    "labels_sha256": "67586da0b27ffadab4fabc5c15878b30d041b8c3db522e8ec9c98651f839fc30",
+    "masks_sha256": "7715f9b4cb9c92c8f202b13e845bedff27a06c6213fb29e81a8f82adc655564d",
+    "max_frames": 10000,
+    "parent": 48700,
+    "phase": 226,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 3,
+    "skill_npz_sha256": "4f418facbecfdcf586dca4994e508f001a9983bf50b331074356e6f3164b470a",
+    "source": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700",
+    "stage": 6,
+    "states": 25088,
+    "steps_log_sha256": "ece04e30e10031fd67ae36f329de25e87cb3f6bf0489a69835eb99359acc838b",
+    "wall_s": 2277.7
+   },
+   "227": {
+    "bomb_steps": 8,
+    "difficulty": 3,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "3a911280b8e847cacbea918f778020a398064553731824615add95179d385b46",
+    "labels_npz_sha256": "0b9133ed4bd2a1d5a9822c24c072fadc62eebb445773ebe2489f8c61cccf9543",
+    "labels_sha256": "de9c287ca3f80bb60492bcfdd0a704588fa38118c8baa21eb0b458460dc49361",
+    "masks_sha256": "bba483c5f4d6f629de37b19305881bc812c8be6b8596bbbe621bb3be02400fd3",
+    "max_frames": 10000,
+    "parent": 48700,
+    "phase": 227,
+    "reported_difficulty": [
+     3
+    ],
+    "skill_label1": 8,
+    "skill_npz_sha256": "2331b87dc0b84b981edb1e555a3bf57c4e0ef7e2cb752fed1d6886095d0cb588",
+    "source": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700",
+    "stage": 4,
+    "states": 25088,
+    "steps_log_sha256": "587ab0be89a2e62c8c8da60cbdc5ba048424008bc2ac579061d1e7719a8d469a",
+    "wall_s": 2302.2
+   },
+   "228": {
+    "bomb_steps": 16,
+    "difficulty": 3,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "782bb44c4579079e7c84c87fcd28fe1cf9ed14c921df762750d65238d63d758c",
+    "labels_npz_sha256": "294aa5075d4abc7d568a789b89f1228b82c9fc7490d683664ecbd3156bc72d9f",
+    "labels_sha256": "1a2be42025b179b28ee150a8f08c0b9a6946f0daae269c523c13d63e18fb6693",
+    "masks_sha256": "00ef5d1fe8cd9917935856b4a83781d07cd30f27b9b77a15b445ea4310697960",
+    "max_frames": 10000,
+    "parent": 48700,
+    "phase": 228,
+    "reported_difficulty": [
+     3
+    ],
+    "skill_label1": 16,
+    "skill_npz_sha256": "e973d5418f483c2368823585123a806d8e4e5b633fe3e524b56804cfb5c218fb",
+    "source": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700",
+    "stage": 3,
+    "states": 25088,
+    "steps_log_sha256": "472b3dd29bf872159ccf0268e60d9ea6b0f5ba5c641d2ad9f278e9e45368c2ba",
+    "wall_s": 3068.3
+   },
+   "229": {
+    "bomb_steps": 9,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "c3b2e2fc8a8952d347ca5bb497577629c7c57ca99297e52dc3b73767298fb100",
+    "labels_npz_sha256": "4ac9278dee6920f04774349f5c8385ab8ea02bfe0d1a14f5444ec60112ba5bc5",
+    "labels_sha256": "998457ae0a2fa615e8dee01a25be81b92e080a708e6b0dc117d27b4e322697f3",
+    "masks_sha256": "e0cb6325037c5e7239b32997e6a380b16d18b5fe28f74d2ca110ca6cb47b9beb",
+    "max_frames": 10000,
+    "parent": 48700,
+    "phase": 229,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 9,
+    "skill_npz_sha256": "733af2cc4ec6af80740bd561869cf2fdf271d9d31aa843b44a659e0a497ad249",
+    "source": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700",
+    "stage": 5,
+    "states": 25088,
+    "steps_log_sha256": "69a390351196b73f4e20d3c1f5a5e4c10080cb54e99e0a9762f572248a007bd7",
+    "wall_s": 942.7
+   },
+   "230": {
+    "bomb_steps": 10,
+    "difficulty": 3,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "2f6afec3ea4a381acac743fb33332d2fdb5c5ce11cdd4e324be7f39307931286",
+    "labels_npz_sha256": "e0cdb6f75b92c18f62f03ec0cc01bcc18a7767f3d3ce3facaac33899bd19037b",
+    "labels_sha256": "1787d49f474ad8e2c1337c2fec8e57b4bcf846df5610d992ad5f581b338c1aaf",
+    "masks_sha256": "9e4b030a07c1139972534b7df5de11eadbcf282b87512c0aee7754b3e869d209",
+    "max_frames": 10000,
+    "parent": 48700,
+    "phase": 230,
+    "reported_difficulty": [
+     3
+    ],
+    "skill_label1": 10,
+    "skill_npz_sha256": "0178546176acf14e4ace1f09dee0eb19b4606da353f7d4a59f4820d6a63b252e",
+    "source": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700",
+    "stage": 4,
+    "states": 25088,
+    "steps_log_sha256": "3d099dde80474e298ba1d87c70f839d44b1b3d751f8edc7ec39233bcf28f8bfd",
+    "wall_s": 1887.5
+   },
+   "231": {
+    "bomb_steps": 15,
+    "difficulty": 4,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "5028ab198446ae365f9a194663332354727df5ea9db51268659501f7cdad49df",
+    "labels_npz_sha256": "32cd1c3f6fe73c73a7e094f8deb7207b342bc57e15b7d89a9f9a78e01f85401a",
+    "labels_sha256": "d2a5e9e7686150d0b6e61e0b8e0878c27b4914bc49b8a651a6551cd3930ff3a4",
+    "masks_sha256": "403629b2944559946cd63399f06872441a71c52ebcbb40d57a7ac321fab4d892",
+    "max_frames": 10000,
+    "parent": 48700,
+    "phase": 231,
+    "reported_difficulty": [
+     4
+    ],
+    "skill_label1": 15,
+    "skill_npz_sha256": "214adb60a06e740a56420c2a34377a9897483d1a17d56537b504db4d3aa7df07",
+    "source": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700",
+    "stage": 3,
+    "states": 25088,
+    "steps_log_sha256": "7d7bf83ac6c85963770068d508f6f25ab0bf0b42fdc04f4adfb451b0d104cf9b",
+    "wall_s": 2469.7
+   },
+   "232": {
+    "bomb_steps": 5,
+    "difficulty": 1,
+    "digest_mismatches": 0,
+    "episodes": 3,
+    "features_sha256": "f0573a6441f763af31a3434753cd6594faa12228ced8143e00c5c14e9a8369e4",
+    "labels_npz_sha256": "625826b43b072ce327534db66c8b88f578d95dcce70deea4436a8e444ad985dc",
+    "labels_sha256": "8d4b5433147ccfe580c65175fb7bd50223f2717a9cd870075fd037240f3d79df",
+    "masks_sha256": "c8b1ab3c540ae39c757e5f0c0c7357fc0e82705a4ee556015650e67583412031",
+    "max_frames": 10000,
+    "parent": 48700,
+    "phase": 232,
+    "reported_difficulty": [
+     1
+    ],
+    "skill_label1": 5,
+    "skill_npz_sha256": "c7dd5109269473067067cc265e15f7183c60b044ec7782387ed95a59d7728160",
+    "source": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700",
+    "stage": 6,
+    "states": 25088,
+    "steps_log_sha256": "9b8915ec89f5b6c1120eb69367abf1019371460098ba03cf528773f0eb540ddf",
+    "wall_s": 1692.5
+   }
+  }
+ }
+}

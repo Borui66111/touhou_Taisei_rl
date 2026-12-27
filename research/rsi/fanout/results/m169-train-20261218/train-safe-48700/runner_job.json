@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m169-train",
+  "--parent",
+  "48700",
+  "--hard-stop",
+  "1104000"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "AMD EPYC 9V74 80-Core Processor"
+ },
+ "job_id": "m169-train-20261218",
+ "name": "train-safe-48700",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "50161623207",
+  "GITHUB_SHA": "26bf1b27eae4bb1b401bd8f61a932f6d1cc42a73",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "b8b1daa4e6dd248c1d5c98a336e5705102fe3d3516ce7f357e934425e7cc7df1",
+ "wall_s": 8993.7
+}

@@ -1,0 +1,131 @@
+{
+  "full": {
+    "bytes": 28958419,
+    "command": "ffmpeg -loglevel error -y -i /tmp/claude-0/-home-claude-touhou-taisei-rl/50060c8b-93ec-5100-be86-02cc27f38027/scratchpad/vid/master_crf16.mp4 -vf scale=480:360:flags=lanczos -c:v libx264 -preset veryfast -crf 30 -pix_fmt yuv420p -movflags +faststart research/rsi/evidence/videos/G2-5_lateh125_48500_s3h/lateh125_48500_s3h_42152_full.mp4",
+    "file": "lateh125_48500_s3h_42152_full.mp4",
+    "probe": {
+      "format": {
+        "duration": "264.750000",
+        "size": "28958419"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "height": 360,
+          "nb_frames": "15885",
+          "r_frame_rate": "60/1",
+          "width": 480
+        }
+      ]
+    },
+    "sha256": "c92c3fb061c10a14e36c23c52b27ae7bc039b026cf8c8cd2594fb3ec0f9d5df9"
+  },
+  "highlight": {
+    "bytes": 39967823,
+    "command": "ffmpeg -loglevel error -y -i /tmp/claude-0/-home-claude-touhou-taisei-rl/50060c8b-93ec-5100-be86-02cc27f38027/scratchpad/vid/master_crf16.mp4 -vf 'select=between(n\\,9607\\,15007),setpts=N/60/TB,scale=640:480:flags=lanczos' -an -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -movflags +faststart research/rsi/evidence/videos/G2-5_lateh125_48500_s3h/lateh125_48500_s3h_42152_boss_highlight.mp4",
+    "file": "lateh125_48500_s3h_42152_boss_highlight.mp4",
+    "master_frame_index": [
+      9607,
+      15007
+    ],
+    "probe": {
+      "format": {
+        "duration": "90.016667",
+        "size": "39967823"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "height": 480,
+          "nb_frames": "5401",
+          "r_frame_rate": "60/1",
+          "width": 640
+        }
+      ]
+    },
+    "rc": 0,
+    "sha256": "1482718c74a7e735664642e6a6ee1d2e6698dd4c02ad4565270a5b2ea147c973",
+    "sim_frames": [
+      9608,
+      15008
+    ],
+    "swaps": [
+      9609,
+      15009
+    ]
+  },
+  "master": {
+    "format": {
+      "duration": "264.750000",
+      "size": "439866376"
+    },
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "height": 600,
+        "nb_frames": "15885",
+        "r_frame_rate": "60/1",
+        "width": 800
+      }
+    ]
+  },
+  "stills": [
+    {
+      "frames": 7935,
+      "label": "boss_appearance",
+      "mean_pixel": 64.56,
+      "png": "still_f007935_boss_appearance.png",
+      "png_sha256": "68c9dfbef316249ee4078bc5115108ba564702280918885bbd605d2be1797628",
+      "ppm_sha256": "7801432a8953bf59ea9ed9cfb70541d298fb0ee61ec63578e97cc7211c99e013",
+      "swap": 7936
+    },
+    {
+      "frames": 7995,
+      "label": "boss_appearance_plus60",
+      "mean_pixel": 64.93,
+      "png": "still_f007995_boss_appearance_plus60.png",
+      "png_sha256": "e8ffb6e173217f94898c2dc7151db8fa119aafabdd0c3166456affe4463140ab",
+      "ppm_sha256": "960a5db34881cbba1f2ac4ed6adde5da99e43a178c7f2b16edffc812ad8133e5",
+      "swap": 7996
+    },
+    {
+      "frames": 9667,
+      "label": "first_death_last_alive",
+      "mean_pixel": 79.5,
+      "png": "still_f009667_first_death_last_alive.png",
+      "png_sha256": "82ba243fa72c653003e7680ce818513e49d946f38382e825ccc66c14c1bb8b1e",
+      "ppm_sha256": "1640bf5012732b621b692491f5575f34c76bb934b3f6037244a083b84d051800",
+      "swap": 9668
+    },
+    {
+      "frames": 9698,
+      "label": "first_death_plus30",
+      "mean_pixel": 70.0,
+      "png": "still_f009698_first_death_plus30.png",
+      "png_sha256": "1399d758878066720832bd314be3b0cfeff8332cec2aa7d89275318b9a3edae1",
+      "ppm_sha256": "fd6e3218a169b4925f0fb8648e9f536ec189994a84ac12ec071e1b9338fb4776",
+      "swap": 9699
+    },
+    {
+      "frames": 15751,
+      "label": "defeat_minus10",
+      "mean_pixel": 91.96,
+      "png": "still_f015751_defeat_minus10.png",
+      "png_sha256": "38b41387a2478ce065483b4444ef5237e5c1c1e1fb29aa2827d9139b2fff4ab7",
+      "ppm_sha256": "4bcae9ab27e87eeaf051beb5ef7c0782cffd689ff2220d768925c36884da1302",
+      "swap": 15752
+    },
+    {
+      "frames": 15761,
+      "label": "defeat",
+      "mean_pixel": 85.09,
+      "png": "still_f015761_defeat.png",
+      "png_sha256": "8e4a195d0907d142549b6b1c94bff735809609c555629bfff5706ff36502f9b5",
+      "ppm_sha256": "b78e1ab5d31d6390332639841f5e2421cdbf1b96da7f911294afbcbb5bbf768f",
+      "swap": 15762
+    }
+  ]
+}

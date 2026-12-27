@@ -1,0 +1,131 @@
+{
+  "full": {
+    "bytes": 25365410,
+    "command": "ffmpeg -loglevel error -y -i /home/claude/work/vid/master_crf16.mp4 -vf scale=480:360:flags=lanczos -c:v libx264 -preset veryfast -crf 34 -pix_fmt yuv420p -movflags +faststart research/rsi/evidence/videos/G2-6_short143_db_48600_s6e/short143_db_48600_s6e_42155_full.mp4",
+    "file": "short143_db_48600_s6e_42155_full.mp4",
+    "probe": {
+      "format": {
+        "duration": "483.350000",
+        "size": "25365410"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "height": 360,
+          "nb_frames": "29001",
+          "r_frame_rate": "60/1",
+          "width": 480
+        }
+      ]
+    },
+    "sha256": "5b67a472ea8a1e2920027e8619fd67215740badff9e246a4fcb90e1ea2e12ede"
+  },
+  "highlight": {
+    "bytes": 36155822,
+    "command": "ffmpeg -loglevel error -y -i /home/claude/work/vid/master_crf16.mp4 -vf 'select=between(n\\,23477\\,28877),setpts=N/60/TB,scale=640:480:flags=lanczos' -an -c:v libx264 -preset veryfast -crf 23 -pix_fmt yuv420p -movflags +faststart research/rsi/evidence/videos/G2-6_short143_db_48600_s6e/short143_db_48600_s6e_42155_boss_highlight.mp4",
+    "file": "short143_db_48600_s6e_42155_boss_highlight.mp4",
+    "master_frame_index": [
+      23477,
+      28877
+    ],
+    "probe": {
+      "format": {
+        "duration": "90.016667",
+        "size": "36155822"
+      },
+      "programs": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "height": 480,
+          "nb_frames": "5401",
+          "r_frame_rate": "60/1",
+          "width": 640
+        }
+      ]
+    },
+    "rc": 0,
+    "sha256": "e7da41ab0dd82e67aa98b3e126a4164269d8945fbf5d56f7e82465f3446f5cb9",
+    "sim_frames": [
+      23478,
+      28878
+    ],
+    "swaps": [
+      23479,
+      28879
+    ]
+  },
+  "master": {
+    "format": {
+      "duration": "483.350000",
+      "size": "773055265"
+    },
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "height": 600,
+        "nb_frames": "29001",
+        "r_frame_rate": "60/1",
+        "width": 800
+      }
+    ]
+  },
+  "stills": [
+    {
+      "frames": 924,
+      "label": "first_death_last_alive",
+      "mean_pixel": 87.21,
+      "png": "still_f000924_first_death_last_alive.png",
+      "png_sha256": "8a6c7b641fd18b97bdd5c151fa4ebe1f6e7a9e1106437eef9ba3990540610d0e",
+      "ppm_sha256": "d849397a917ef345d09d5274d774e936cf7d722025cba517da2b9bdb628b3334",
+      "swap": 925
+    },
+    {
+      "frames": 955,
+      "label": "first_death_plus30",
+      "mean_pixel": 95.7,
+      "png": "still_f000955_first_death_plus30.png",
+      "png_sha256": "205d9f576bf18eba02c4bdc3331af57fbadead1969a67eac635be8518b808600",
+      "ppm_sha256": "8edb91369c8b495a09264fc067a2fcc4df675bec1e9c4653acec50d3f8013fa0",
+      "swap": 956
+    },
+    {
+      "frames": 4019,
+      "label": "boss_appearance",
+      "mean_pixel": 87.1,
+      "png": "still_f004019_boss_appearance.png",
+      "png_sha256": "592ac63c737dd231fa9446bf007a2c9fd6a34e7ca1b278b6fc038c1998333bc6",
+      "ppm_sha256": "f5f4a9a6d1ab09c853b637b2cc55d575635fa4f4cc7db660c58186ed56a31a1c",
+      "swap": 4020
+    },
+    {
+      "frames": 4079,
+      "label": "boss_appearance_plus60",
+      "mean_pixel": 86.74,
+      "png": "still_f004079_boss_appearance_plus60.png",
+      "png_sha256": "0c2d50492c3bd67a119d5c460e360ec5734e8b747e671641741dba662222c764",
+      "ppm_sha256": "b8757078fd89beb79f2e2969a573de28370e5b6525f9485c8e45f8463a59eeed",
+      "swap": 4080
+    },
+    {
+      "frames": 28808,
+      "label": "defeat_minus10",
+      "mean_pixel": 93.98,
+      "png": "still_f028808_defeat_minus10.png",
+      "png_sha256": "d55b0be9938b8375e2ec525c70138df12175edc452e3283917f35f82564aaaff",
+      "ppm_sha256": "9bef06102826031112928d2f57ec0ba61f6b2d364d063dd537cab7856f44d445",
+      "swap": 28809
+    },
+    {
+      "frames": 28818,
+      "label": "defeat",
+      "mean_pixel": 89.95,
+      "png": "still_f028818_defeat.png",
+      "png_sha256": "e08c990b9cd6ceda9568a3e015d0ef9c3f10c49c0ce837317857910d3c494eb8",
+      "ppm_sha256": "c9dd1a0645975efcd3a03488a6bd9e07d4c5d9d2b947b4edbb56d3ede77c40e0",
+      "swap": 28819
+    }
+  ]
+}

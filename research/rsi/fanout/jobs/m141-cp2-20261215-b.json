@@ -1,0 +1,39 @@
+{
+ "job_id": "m141-cp2-20261215",
+ "entry": "research/rsi/m141_lineage_ensemble.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M141 CP2 (prereg T-20261128-454, CP1 T-20261128-457 OPEN, chosen arm ENS3), shards [3, 4, 5] of 9: ENS3 + REF x 3 lineages on S3H 169200-169247 and S4H 169300-169347, then ENS3 on dev 42152-42167 (report only), 416 episodes in total; per-shard hard stop 923,837 (cp2-launch rule); three specs share one job_id",
+ "matrix": [
+  {
+   "name": "cp2-s3",
+   "args": [
+    "m141-cp2",
+    "--shard",
+    "3",
+    "--hard-stop",
+    "923837"
+   ]
+  },
+  {
+   "name": "cp2-s4",
+   "args": [
+    "m141-cp2",
+    "--shard",
+    "4",
+    "--hard-stop",
+    "923837"
+   ]
+  },
+  {
+   "name": "cp2-s5",
+   "args": [
+    "m141-cp2",
+    "--shard",
+    "5",
+    "--hard-stop",
+    "923837"
+   ]
+  }
+ ]
+}

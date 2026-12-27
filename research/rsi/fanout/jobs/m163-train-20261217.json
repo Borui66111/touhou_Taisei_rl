@@ -1,0 +1,39 @@
+{
+ "job_id": "m163-train-20261217",
+ "entry": "research/rsi/m163_teach_both.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M163 training (lane A; prereg T-20261128-529): DBT-179 -> indices 180..215 = M149 segment 2's recipe with the death-bomb rule and the swept inputs both on; window 172..179 restored first; hard stop 1,104,000 per lineage.",
+ "matrix": [
+  {
+   "name": "train-dbs-48500",
+   "args": [
+    "m163-train",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-dbs-48600",
+   "args": [
+    "m163-train",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-dbs-48700",
+   "args": [
+    "m163-train",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1104000"
+   ]
+  }
+ ]
+}

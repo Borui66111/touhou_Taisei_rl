@@ -1,0 +1,39 @@
+{
+ "job_id": "m186-gate-20261222",
+ "entry": "research/rsi/m186_move_stack.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M186 gate (lane B; prereg T-20261128-623): MOVE inside the final stack on M173's S6H / S6L seeds; shards 0-2 of 8, stop = own worst case 480,180.",
+ "matrix": [
+  {
+   "name": "gate-s0",
+   "args": [
+    "m186-gate",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "480180"
+   ]
+  },
+  {
+   "name": "gate-s1",
+   "args": [
+    "m186-gate",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "480180"
+   ]
+  },
+  {
+   "name": "gate-s2",
+   "args": [
+    "m186-gate",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "480180"
+   ]
+  }
+ ]
+}

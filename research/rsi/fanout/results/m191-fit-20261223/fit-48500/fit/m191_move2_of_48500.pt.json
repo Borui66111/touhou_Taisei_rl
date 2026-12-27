@@ -1,0 +1,217 @@
+{
+ "adam": "fresh",
+ "adam_restored": false,
+ "add_in_abs_max": 0.825493574142456,
+ "arm": "move2",
+ "base": "MOVE",
+ "base_argmax_equals_played": 1.0,
+ "danger_rows": 30507,
+ "fit_counting": 317281,
+ "fit_games": [
+  [
+   "s5e",
+   200620
+  ],
+  [
+   "s5e",
+   200621
+  ],
+  [
+   "s5e",
+   200622
+  ],
+  [
+   "s5e",
+   200624
+  ],
+  [
+   "s5n",
+   200625
+  ],
+  [
+   "s5n",
+   200626
+  ],
+  [
+   "s5n",
+   200627
+  ],
+  [
+   "s5n",
+   200629
+  ],
+  [
+   "s5n",
+   200630
+  ],
+  [
+   "s5n",
+   200631
+  ],
+  [
+   "s5h",
+   200633
+  ],
+  [
+   "s5h",
+   200634
+  ],
+  [
+   "s5h",
+   200635
+  ],
+  [
+   "s5h",
+   200637
+  ],
+  [
+   "s6e",
+   200638
+  ],
+  [
+   "s6e",
+   200639
+  ],
+  [
+   "s6e",
+   200640
+  ],
+  [
+   "s6e",
+   200642
+  ],
+  [
+   "s6e",
+   200643
+  ],
+  [
+   "s6e",
+   200644
+  ],
+  [
+   "s6n",
+   200646
+  ],
+  [
+   "s6n",
+   200647
+  ],
+  [
+   "s6n",
+   200648
+  ]
+ ],
+ "fit_rows": 438912,
+ "inputs": 630,
+ "label_changed_rows": 21754,
+ "lineage": 48500,
+ "log": [
+  {
+   "grad_norm_preclip": 2.831437597089276,
+   "label_loss": 0.2847061758262238,
+   "safe_loss": 0.07414607881278522,
+   "safe_unsafe_share": 0.02854950573979592,
+   "step": 1568
+  },
+  {
+   "grad_norm_preclip": 2.770336548360635,
+   "label_loss": 0.2618453826812305,
+   "safe_loss": 0.06285343540247948,
+   "safe_unsafe_share": 0.02459343112244898,
+   "step": 3136
+  },
+  {
+   "grad_norm_preclip": 2.80854772460856,
+   "label_loss": 0.2543702966495588,
+   "safe_loss": 0.05922041881748722,
+   "safe_unsafe_share": 0.022969148596938774,
+   "step": 4704
+  },
+  {
+   "grad_norm_preclip": 2.753421176453026,
+   "label_loss": 0.24586828714426684,
+   "safe_loss": 0.05573750394681583,
+   "safe_unsafe_share": 0.021484375,
+   "step": 6272
+  },
+  {
+   "grad_norm_preclip": 2.7709415385461584,
+   "label_loss": 0.23731596328137555,
+   "safe_loss": 0.05154302683171854,
+   "safe_unsafe_share": 0.020039461096938774,
+   "step": 7840
+  },
+  {
+   "grad_norm_preclip": 2.7736487113775645,
+   "label_loss": 0.23292269245056169,
+   "safe_loss": 0.04881892119871681,
+   "safe_unsafe_share": 0.018843670280612245,
+   "step": 9408
+  },
+  {
+   "grad_norm_preclip": 2.76120410129732,
+   "label_loss": 0.22902356357817366,
+   "safe_loss": 0.04846537992244168,
+   "safe_unsafe_share": 0.01833545918367347,
+   "step": 10976
+  },
+  {
+   "grad_norm_preclip": 2.7776331456796246,
+   "label_loss": 0.22685710960828073,
+   "safe_loss": 0.04454008784924387,
+   "safe_unsafe_share": 0.017438616071428572,
+   "step": 12544
+  },
+  {
+   "grad_norm_preclip": 2.799879588528859,
+   "label_loss": 0.2240720322529063,
+   "safe_loss": 0.04375901946688679,
+   "safe_unsafe_share": 0.017249282525510203,
+   "step": 14112
+  },
+  {
+   "grad_norm_preclip": 2.8221914688391343,
+   "label_loss": 0.22163147895539903,
+   "safe_loss": 0.04270862233623083,
+   "safe_unsafe_share": 0.016442123724489797,
+   "step": 15680
+  },
+  {
+   "grad_norm_preclip": 2.792956244846692,
+   "label_loss": 0.21913274160671828,
+   "safe_loss": 0.04066480279778967,
+   "safe_unsafe_share": 0.015296157525510204,
+   "step": 17248
+  },
+  {
+   "grad_norm_preclip": 2.8201715826836167,
+   "label_loss": 0.2181921132854471,
+   "safe_loss": 0.038912594829191814,
+   "safe_unsafe_share": 0.01482780612244898,
+   "step": 18816
+  }
+ ],
+ "logits_equal_after_reload": true,
+ "lr": 0.0001,
+ "max_abs_change": {
+  "actor.bias": 0.014136731624603271,
+  "actor.weight": 0.2612234354019165,
+  "add_in.weight": 0.24548792839050293,
+  "base.0.old.bias": 0.01771041750907898,
+  "base.0.old.weight": 0.17306995391845703,
+  "base.0.w_new": 0.1730729416012764,
+  "base.2.bias": 0.033995628356933594,
+  "base.2.weight": 0.14028069376945496,
+  "critic.bias": 0.0,
+  "critic.weight": 0.0,
+  "skill_actor.bias": 0.0,
+  "skill_actor.weight": 0.0,
+  "skip.weight": 0.2514376640319824
+ },
+ "model_sha256": "83f3a495bd756f42c9ec902b27ffff446aa7ce962c187251c897eba5d374e394",
+ "skill_head_max_abs_change": 0.0,
+ "start_sha256": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+ "steps": 18816,
+ "task": "M191",
+ "weight": 1.0
+}

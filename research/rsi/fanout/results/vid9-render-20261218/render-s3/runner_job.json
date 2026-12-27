@@ -1,0 +1,33 @@
+{
+ "args": [
+  "vid9-render",
+  "--shard",
+  "2",
+  "--hard-stop",
+  "1"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": false,
+  "model_name": "AMD EPYC 7763 64-Core Processor"
+ },
+ "job_id": "vid9-render-20261218",
+ "name": "render-s3",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "50206444363",
+  "GITHUB_SHA": "8aece8e62545966793de46380a8070a59e3c0e9e",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "4e17c96b7047f81a90f66098cc6656017bf8aa381b44173991e70f1ac40bccad",
+ "wall_s": 1549.2
+}

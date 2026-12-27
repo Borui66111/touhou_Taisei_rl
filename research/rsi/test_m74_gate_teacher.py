@@ -20,6 +20,16 @@ except ImportError:          # the first CI test step has no numpy; the torch st
     HAVE_NUMPY = False
 
 
+def same_kernels():
+    """As test_m73_poc_teacher.py (T-20261128-482): M73's fixture was recorded on an AVX-512 CPU and numpy's exp / cos / hypot kernels
+    differ in the last bit without it, so bit identity with the recording can only hold on an AVX-512 host (x86-64-v4)."""
+    try:
+        from numpy._core._multiarray_umath import __cpu_features__ as f
+    except ImportError:
+        from numpy.core._multiarray_umath import __cpu_features__ as f
+    return bool(f.get('X86_V4') or f.get('AVX512_SKX'))
+
+
 class Pins(unittest.TestCase):
     def test_m73_pinned(self):
         self.assertTrue(m.m73_file_ok())
@@ -113,8 +123,25 @@ class Fixture(unittest.TestCase):
         self.assertGreaterEqual(self.r['gate1_true'], 200)
 
     def test_gate1_false_bit_identical_to_v3m3(self):
-        self.assertEqual(self.r['gate1_false_v3m3_recomputed_bit_identical'], self.r['gate1_false'])
+        # variants == v3-m3 is computed on one host, so it is exact everywhere
         self.assertEqual(self.r['gate1_false_variants_bit_identical_to_v3m3'], self.r['gate1_false'])
+        if same_kernels():
+            self.assertEqual(self.r['gate1_false_v3m3_recomputed_bit_identical'], self.r['gate1_false'])
+
+    def test_gate1_false_recomputed_within_rounding(self):
+        """Every host: each recomputed score within 1e-12 of the recording, and the label unchanged."""
+        from risk_aware_teacher import risk_aware_scores_geom
+        import m58_oracle_relabel as m58
+        n = 0
+        for r in m73.fixture_rows(m.M73_FIXTURES):
+            if m.gate1(bool(r['obs']['boss'][0]), r['item_dys']):
+                continue
+            s3 = [float(x) for x in risk_aware_scores_geom(r['obs'], r['raw_bullets'], m58.MARGIN)]
+            self.assertEqual(len(s3), len(r['v3m3_scores']))
+            self.assertLessEqual(max(abs(x - y) for x, y in zip(s3, r['v3m3_scores'])), 1e-12)
+            self.assertEqual(m.first_max(s3), r['v3m3_label'])
+            n += 1
+        self.assertEqual(n, self.r['gate1_false'])
 
     def test_gate1_true_equals_frozen(self):
         for t in m.VARIANTS:
@@ -124,7 +151,8 @@ class Fixture(unittest.TestCase):
 
     def test_gate_obs_equals_features(self):
         self.assertEqual(self.r['gate_obs_equals_gate_features'], self.r['states'])
-        self.assertTrue(self.r['pass'])
+        if same_kernels():                      # 'pass' includes the bit identity with the recording
+            self.assertTrue(self.r['pass'])
 
 
 class Rules(unittest.TestCase):

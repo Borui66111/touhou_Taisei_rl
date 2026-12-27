@@ -1,0 +1,37 @@
+Traceback (most recent call last):
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m139_hard_exposure.py", line 591, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m139_hard_exposure.py", line 553, in main
+    return cmd_phase(argv)
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m139_hard_exposure.py", line 311, in cmd_phase
+    return m87.cmd_phase(argv + ['--arm', 'ctrl'])      # M87's own S30 shield is NOT installed ('ctrl' path), as M111
+           ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m87_shield_distill.py", line 298, in cmd_phase
+    return m75.cmd_phase_child(argv)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m75_scale_ppo.py", line 326, in cmd_phase_child
+    return m67.cmd_phase_child(argv + ['--arm', 'ctrl'])
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m67_v4_demo_ppo.py", line 755, in cmd_phase_child
+    return m61.main(argv)
+           ~~~~~~~~^^^^^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m61_stage3_ppo.py", line 1590, in main
+    return {'checks': cmd_checks, 'run': cmd_run, 'rate': cmd_rate, 'report-mech': cmd_report_mech, 'resume-report': cmd_resume_report, 'rebuild': cmd_rebuild, 'phase': cmd_phase,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            'episode': cmd_episode, 'maskoff': cmd_maskoff, 'mech': cmd_mech, 'card-label': cmd_card_label,
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            'finalize': lambda x: finalize(x.evidence_dir), 'recompute': cmd_recompute}[a.mode](a)
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m61_stage3_ppo.py", line 554, in cmd_phase
+    torch_ppo.train(_cfg(a, stage, TRAIN_CAP[stage]), **kw)
+    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m67_v4_demo_ppo.py", line 692, in train
+    return orig(cfg, **dict(kw, seed=s))
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m87_shield_distill.py", line 278, in train
+    return orig(cfg, **kw)
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m106_learned_bomb.py", line 523, in train
+    return orig_train(cfg, **kw)
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/my_test/native_rl/torch_ppo.py", line 597, in train
+    raise ValueError('game_seed_base must be a training seed 47000-47999 (no resume)')
+ValueError: game_seed_base must be a training seed 47000-47999 (no resume)

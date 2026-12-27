@@ -1,0 +1,800 @@
+{
+ "charged": {
+  "step0_replay_48500_173192": 105078
+ },
+ "conditions": {
+  "cp1_exact_matches_committed": true,
+  "cp1_fits": true,
+  "g10_models_and_panel_manifest": true,
+  "g1_decisions_and_per_stage_equal": true,
+  "g2_unexplained_empty_and_balance_clean": true,
+  "g3_boss_active_frames_every_stage": true,
+  "g4_two_distinct_attack_indices_in_stage6": true,
+  "g5_every_fatal_hit_attributed": true,
+  "g6_budget": true,
+  "g7_m97obs_first_boss_frame_equal": true,
+  "g8_timeline_partitions_the_stage": true,
+  "g9_seed_scan": true,
+  "read_only_digest_equal": true
+ },
+ "cp1_exact": {
+  "constant": 1255354,
+  "equal": true,
+  "max_game": 109885,
+  "max_game_constant_ok": true,
+  "per_game": {
+   "48500_173192": 105078,
+   "48500_173198": 109885,
+   "48500_173204": 107846,
+   "48500_173210": 101484,
+   "48600_173192": 103578,
+   "48600_173198": 102861,
+   "48600_173204": 109491,
+   "48600_173210": 103870,
+   "48700_173192": 101992,
+   "48700_173198": 101753,
+   "48700_173204": 103044,
+   "48700_173210": 104472
+  },
+  "total": 1255354
+ },
+ "driver": {
+  "m200_boss_phase.py": "b761223b07e253b5e55f1276fccb6fba85cd54b5c1d97ac94117ba69b66d2a9e"
+ },
+ "fatal_rows": [
+  {
+   "attack_index": 3,
+   "bomb_active_before": false,
+   "bomb_stock": 0,
+   "boss_side": true,
+   "frac": 0.7871,
+   "key": "s3:boss:a3",
+   "phase_type": 3,
+   "phase_type_name": "spellcard",
+   "role": "boss",
+   "seed": 173194,
+   "spell": true,
+   "spell_active": true,
+   "spell_id": 21,
+   "stage": 3,
+   "stage_decisions": 15853,
+   "step": 12478
+  },
+  {
+   "attack_index": -1,
+   "bomb_active_before": false,
+   "bomb_stock": 0,
+   "boss_side": false,
+   "frac": 0.0419,
+   "key": "s5:none:a-1",
+   "phase_type": 0,
+   "phase_type_name": "none",
+   "role": "none",
+   "seed": 173196,
+   "spell": false,
+   "spell_active": false,
+   "spell_id": -1,
+   "stage": 5,
+   "stage_decisions": 18367,
+   "step": 769
+  },
+  {
+   "attack_index": -1,
+   "bomb_active_before": false,
+   "bomb_stock": 0,
+   "boss_side": false,
+   "frac": 0.2997,
+   "key": "s5:none:a-1",
+   "phase_type": 0,
+   "phase_type_name": "none",
+   "role": "none",
+   "seed": 173196,
+   "spell": false,
+   "spell_active": false,
+   "spell_id": -1,
+   "stage": 5,
+   "stage_decisions": 18367,
+   "step": 5505
+  },
+  {
+   "attack_index": 3,
+   "bomb_active_before": false,
+   "bomb_stock": 0,
+   "boss_side": true,
+   "frac": 0.7561,
+   "key": "s5:boss:a3",
+   "phase_type": 3,
+   "phase_type_name": "spellcard",
+   "role": "boss",
+   "seed": 173196,
+   "spell": true,
+   "spell_active": true,
+   "spell_id": 7,
+   "stage": 5,
+   "stage_decisions": 18367,
+   "step": 13888
+  },
+  {
+   "attack_index": 4,
+   "bomb_active_before": false,
+   "bomb_stock": 0,
+   "boss_side": true,
+   "frac": 0.4148,
+   "key": "s6:midboss:a4",
+   "phase_type": 3,
+   "phase_type_name": "spellcard",
+   "role": "midboss",
+   "seed": 173197,
+   "spell": true,
+   "spell_active": true,
+   "spell_id": 7,
+   "stage": 6,
+   "stage_decisions": 28889,
+   "step": 11984
+  },
+  {
+   "attack_index": 9,
+   "bomb_active_before": false,
+   "bomb_stock": 0,
+   "boss_side": true,
+   "frac": 0.6777,
+   "key": "s6:midboss:a9",
+   "phase_type": 3,
+   "phase_type_name": "spellcard",
+   "role": "midboss",
+   "seed": 173197,
+   "spell": true,
+   "spell_active": true,
+   "spell_id": 15,
+   "stage": 6,
+   "stage_decisions": 28889,
+   "step": 19579
+  },
+  {
+   "attack_index": 11,
+   "bomb_active_before": false,
+   "bomb_stock": 0,
+   "boss_side": true,
+   "frac": 0.7746,
+   "key": "s6:midboss:a11",
+   "phase_type": 3,
+   "phase_type_name": "spellcard",
+   "role": "midboss",
+   "seed": 173197,
+   "spell": true,
+   "spell_active": true,
+   "spell_id": 19,
+   "stage": 6,
+   "stage_decisions": 28889,
+   "step": 22376
+  }
+ ],
+ "fits": {
+  "cp1_exact": 1255354,
+  "cp1_limit": 1450000,
+  "failed_replays_inside_hard_stop": 18,
+  "hard_stop": 2100000,
+  "ok": true,
+  "soft_budget": 1750000,
+  "stop_each": 150090,
+  "total_if_all_stop": 1906158,
+  "total_if_all_succeed": 1360432
+ },
+ "library_sha256": "8b013d82123aa21e738a6829635ee16f2b77e0fba2596b11d2b417efc2f7fafa",
+ "manifest": {
+  "48500_173192": {
+   "files": {
+    "cp1/mix/games/48500_173192.json": true,
+    "cp1/mix/games/48500_173192.replay.json.gz": true,
+    "cp1/mix/games/48500_173192.tsr": true
+   },
+   "pass": true
+  },
+  "48500_173198": {
+   "files": {
+    "cp1/mix/games/48500_173198.json": true,
+    "cp1/mix/games/48500_173198.replay.json.gz": true,
+    "cp1/mix/games/48500_173198.tsr": true
+   },
+   "pass": true
+  },
+  "48500_173204": {
+   "files": {
+    "cp1/mix/games/48500_173204.json": true,
+    "cp1/mix/games/48500_173204.replay.json.gz": true,
+    "cp1/mix/games/48500_173204.tsr": true
+   },
+   "pass": true
+  },
+  "48500_173210": {
+   "files": {
+    "cp1/mix/games/48500_173210.json": true,
+    "cp1/mix/games/48500_173210.replay.json.gz": true,
+    "cp1/mix/games/48500_173210.tsr": true
+   },
+   "pass": true
+  },
+  "48600_173192": {
+   "files": {
+    "cp1/mix/games/48600_173192.json": true,
+    "cp1/mix/games/48600_173192.replay.json.gz": true,
+    "cp1/mix/games/48600_173192.tsr": true
+   },
+   "pass": true
+  },
+  "48600_173198": {
+   "files": {
+    "cp1/mix/games/48600_173198.json": true,
+    "cp1/mix/games/48600_173198.replay.json.gz": true,
+    "cp1/mix/games/48600_173198.tsr": true
+   },
+   "pass": true
+  },
+  "48600_173204": {
+   "files": {
+    "cp1/mix/games/48600_173204.json": true,
+    "cp1/mix/games/48600_173204.replay.json.gz": true,
+    "cp1/mix/games/48600_173204.tsr": true
+   },
+   "pass": true
+  },
+  "48600_173210": {
+   "files": {
+    "cp1/mix/games/48600_173210.json": true,
+    "cp1/mix/games/48600_173210.replay.json.gz": true,
+    "cp1/mix/games/48600_173210.tsr": true
+   },
+   "pass": true
+  },
+  "48700_173192": {
+   "files": {
+    "cp1/mix/games/48700_173192.json": true,
+    "cp1/mix/games/48700_173192.replay.json.gz": true,
+    "cp1/mix/games/48700_173192.tsr": true
+   },
+   "pass": true
+  },
+  "48700_173198": {
+   "files": {
+    "cp1/mix/games/48700_173198.json": true,
+    "cp1/mix/games/48700_173198.replay.json.gz": true,
+    "cp1/mix/games/48700_173198.tsr": true
+   },
+   "pass": true
+  },
+  "48700_173204": {
+   "files": {
+    "cp1/mix/games/48700_173204.json": true,
+    "cp1/mix/games/48700_173204.replay.json.gz": true,
+    "cp1/mix/games/48700_173204.tsr": true
+   },
+   "pass": true
+  },
+  "48700_173210": {
+   "files": {
+    "cp1/mix/games/48700_173210.json": true,
+    "cp1/mix/games/48700_173210.replay.json.gz": true,
+    "cp1/mix/games/48700_173210.tsr": true
+   },
+   "pass": true
+  }
+ },
+ "measure": {
+  "all_cells": {
+   "s3:boss:a3": 1,
+   "s5:boss:a3": 1,
+   "s5:none:a-1": 2,
+   "s6:midboss:a11": 1,
+   "s6:midboss:a4": 1,
+   "s6:midboss:a9": 1
+  },
+  "attributed": 7,
+  "by_stage": {
+   "1": {
+    "boss_active_frames": 7490,
+    "deaths": 0,
+    "decisions": 12737,
+    "distinct_attack_indices": [
+     -1,
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "fatal": 0,
+    "fatal_boss_side": 0,
+    "fatal_spell": 0,
+    "first_boss_active_logical_frame": 2700,
+    "free_tail": 0,
+    "hits": 0,
+    "m97obs_boss_first_active_frame": 2700,
+    "saved": 0,
+    "segments": 2
+   },
+   "2": {
+    "boss_active_frames": 9768,
+    "deaths": 0,
+    "decisions": 13963,
+    "distinct_attack_indices": [
+     -1,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "fatal": 0,
+    "fatal_boss_side": 0,
+    "fatal_spell": 0,
+    "first_boss_active_logical_frame": 2701,
+    "free_tail": 0,
+    "hits": 0,
+    "m97obs_boss_first_active_frame": 2701,
+    "saved": 0,
+    "segments": 2
+   },
+   "3": {
+    "boss_active_frames": 9880,
+    "deaths": 1,
+    "decisions": 15853,
+    "distinct_attack_indices": [
+     -1,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "fatal": 1,
+    "fatal_boss_side": 1,
+    "fatal_spell": 1,
+    "first_boss_active_logical_frame": 2700,
+    "free_tail": 0,
+    "hits": 2,
+    "m97obs_boss_first_active_frame": 2700,
+    "saved": 1,
+    "segments": 2
+   },
+   "4": {
+    "boss_active_frames": 9786,
+    "deaths": 0,
+    "decisions": 15269,
+    "distinct_attack_indices": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "fatal": 0,
+    "fatal_boss_side": 0,
+    "fatal_spell": 0,
+    "first_boss_active_logical_frame": 3200,
+    "free_tail": 0,
+    "hits": 1,
+    "m97obs_boss_first_active_frame": 3200,
+    "saved": 1,
+    "segments": 2
+   },
+   "5": {
+    "boss_active_frames": 11555,
+    "deaths": 3,
+    "decisions": 18367,
+    "distinct_attack_indices": [
+     -1,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "fatal": 3,
+    "fatal_boss_side": 1,
+    "fatal_spell": 1,
+    "first_boss_active_logical_frame": 2900,
+    "free_tail": 0,
+    "hits": 6,
+    "m97obs_boss_first_active_frame": 2900,
+    "saved": 3,
+    "segments": 2
+   },
+   "6": {
+    "boss_active_frames": 24906,
+    "deaths": 3,
+    "decisions": 28889,
+    "distinct_attack_indices": [
+     -1,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     13,
+     14,
+     15,
+     16
+    ],
+    "fatal": 3,
+    "fatal_boss_side": 3,
+    "fatal_spell": 3,
+    "first_boss_active_logical_frame": 3800,
+    "free_tail": 0,
+    "hits": 6,
+    "m97obs_boss_first_active_frame": 3800,
+    "saved": 3,
+    "segments": 1
+   }
+  },
+  "cell_spell_consistent": true,
+  "cleared": true,
+  "cover_ok": true,
+  "decisions": 105078,
+  "every_fatal_hit_attributed": true,
+  "fatal_boss_side": 5,
+  "fatal_hits": 7,
+  "first_seed": 173192,
+  "frame_offset_ok": true,
+  "free_tail_hits": 0,
+  "late_boss_side_cells": {
+   "s5:boss:a3": 1,
+   "s6:midboss:a11": 1,
+   "s6:midboss:a4": 1,
+   "s6:midboss:a9": 1
+  },
+  "late_boss_side_fatal_hits": 4,
+  "lineage": 48500,
+  "m97obs_first_frame_equal": true,
+  "problems": [],
+  "saved_cells": {
+   "s3:boss:a1": 1,
+   "s4:boss:a1": 1,
+   "s5:boss:a6": 1,
+   "s5:midboss:a0": 1,
+   "s5:none:a-1": 1,
+   "s6:midboss:a1": 1,
+   "s6:midboss:a10": 1,
+   "s6:midboss:a8": 1
+  },
+  "saved_hits": 8,
+  "stages": [
+   {
+    "boss_active_frames": 7490,
+    "deaths": 0,
+    "decisions": 12737,
+    "distinct_attack_indices": [
+     -1,
+     0,
+     1,
+     2,
+     3,
+     4
+    ],
+    "fatal": 0,
+    "fatal_boss_side": 0,
+    "fatal_spell": 0,
+    "first_boss_active_logical_frame": 2700,
+    "free_tail": 0,
+    "hits": 0,
+    "m97obs_boss_first_active_frame": 2700,
+    "saved": 0,
+    "segments": 2,
+    "stage": 1
+   },
+   {
+    "boss_active_frames": 9768,
+    "deaths": 0,
+    "decisions": 13963,
+    "distinct_attack_indices": [
+     -1,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "fatal": 0,
+    "fatal_boss_side": 0,
+    "fatal_spell": 0,
+    "first_boss_active_logical_frame": 2701,
+    "free_tail": 0,
+    "hits": 0,
+    "m97obs_boss_first_active_frame": 2701,
+    "saved": 0,
+    "segments": 2,
+    "stage": 2
+   },
+   {
+    "boss_active_frames": 9880,
+    "deaths": 1,
+    "decisions": 15853,
+    "distinct_attack_indices": [
+     -1,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "fatal": 1,
+    "fatal_boss_side": 1,
+    "fatal_spell": 1,
+    "first_boss_active_logical_frame": 2700,
+    "free_tail": 0,
+    "hits": 2,
+    "m97obs_boss_first_active_frame": 2700,
+    "saved": 1,
+    "segments": 2,
+    "stage": 3
+   },
+   {
+    "boss_active_frames": 9786,
+    "deaths": 0,
+    "decisions": 15269,
+    "distinct_attack_indices": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "fatal": 0,
+    "fatal_boss_side": 0,
+    "fatal_spell": 0,
+    "first_boss_active_logical_frame": 3200,
+    "free_tail": 0,
+    "hits": 1,
+    "m97obs_boss_first_active_frame": 3200,
+    "saved": 1,
+    "segments": 2,
+    "stage": 4
+   },
+   {
+    "boss_active_frames": 11555,
+    "deaths": 3,
+    "decisions": 18367,
+    "distinct_attack_indices": [
+     -1,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "fatal": 3,
+    "fatal_boss_side": 1,
+    "fatal_spell": 1,
+    "first_boss_active_logical_frame": 2900,
+    "free_tail": 0,
+    "hits": 6,
+    "m97obs_boss_first_active_frame": 2900,
+    "saved": 3,
+    "segments": 2,
+    "stage": 5
+   },
+   {
+    "boss_active_frames": 24906,
+    "deaths": 3,
+    "decisions": 28889,
+    "distinct_attack_indices": [
+     -1,
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     13,
+     14,
+     15,
+     16
+    ],
+    "fatal": 3,
+    "fatal_boss_side": 3,
+    "fatal_spell": 3,
+    "first_boss_active_logical_frame": 3800,
+    "free_tail": 0,
+    "hits": 6,
+    "m97obs_boss_first_active_frame": 3800,
+    "saved": 3,
+    "segments": 1,
+    "stage": 6
+   }
+  ],
+  "top3_share_this_game": "3/4",
+  "top_cells_this_game": [
+   [
+    "s5:boss:a3",
+    1
+   ],
+   [
+    "s6:midboss:a11",
+    1
+   ],
+   [
+    "s6:midboss:a4",
+    1
+   ]
+  ],
+  "unattributed": 0
+ },
+ "models": {
+  "pass": true,
+  "stages": [
+   {
+    "child": "move",
+    "committed": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+    "equal": true,
+    "model_sha256": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+    "stage": 1
+   },
+   {
+    "child": "move",
+    "committed": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+    "equal": true,
+    "model_sha256": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+    "stage": 2
+   },
+   {
+    "child": "move",
+    "committed": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+    "equal": true,
+    "model_sha256": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+    "stage": 3
+   },
+   {
+    "child": "move",
+    "committed": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+    "equal": true,
+    "model_sha256": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+    "stage": 4
+   },
+   {
+    "child": "move",
+    "committed": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+    "equal": true,
+    "model_sha256": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+    "stage": 5
+   },
+   {
+    "child": "safe",
+    "committed": "adf54ab459c93bd5e82e76353c49f04532208a17776a7130ef3e6a6fd1236931",
+    "equal": true,
+    "model_sha256": "adf54ab459c93bd5e82e76353c49f04532208a17776a7130ef3e6a6fd1236931",
+    "stage": 6
+   }
+  ]
+ },
+ "pass": true,
+ "pins": {
+  "m161_one_credit.py": "0df24aa7e321267566bc07dcf3644b1cd1d487706cd59c692d2227cf6918ca40",
+  "m169_safe_refit.py": "7eb0b7a28936a444fe5f81407996f167065764764bbe4877977cdd5c4733f5f1",
+  "m175_shield_inputs_train.py": "dcd3888fb72a2d202634cec1ba84b266dfd1d76564f68ee3e36877b7e090630f",
+  "m176_safe_whole_game.py": "750e496f24ecd7bfadb37a918decdef39a04ad7ac808accbc1e92540989cedee",
+  "m178_safe_base_fresh.py": "b1501300d6cde91265b5431ca99b042f4e9c21a09c72a97a9f2869c783fd7d4d",
+  "m182_cp1_eval.py": "79a4b7a08bc24409601e840eb2251cbfb7e523847b63167d89b77b876be6acd4",
+  "m186_move_stack.py": "9167612cc86b2c9cc14caf03c9c9fe51f66698660bef66a4104e684c2ed3107b",
+  "m190_m186_probe.py": "f82ebaf7f4b38dd3ccc15e04682afdfe7c5c0b62e67798959708ccee12400559",
+  "m190_move_whole_game.py": "4b0012536df8472580a36e870a6b03689ecf0bd1430caca21689934b2ebce834",
+  "m192_mix_stage_policy.py": "ecd735343ee9e35d8c79fa4b811a902f7e8f3ae26eb6da661645fb6e5caf2428",
+  "pickup_meter.py": "dfb37ae84a161aa71659dd1542ab6da8b10be9a9c8bbaf81b76cd8899d635b07",
+  "whole_game.py": "7f9f08579156653211e68cbdb776146eb4d0590b2e104d41974847e15689d785"
+ },
+ "replay_gate": {
+  "balance_clean": true,
+  "decisions_equal": true,
+  "digest_equal": true,
+  "stages": 6
+ },
+ "seed_scan": {
+  "blocks": {
+   "190718-190723": {
+    "block": [
+     190718,
+     190723
+    ],
+    "block_value_hits": [],
+    "files_scanned": 16353,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 11015,
+    "used_overlaps": []
+   }
+  },
+  "free": true,
+  "note": "replay only: no new seed is played; the pipeline block is claimed so the other lane cannot take it",
+  "replayed_starts": [
+   [
+    48500,
+    173192
+   ],
+   [
+    48600,
+    173192
+   ],
+   [
+    48700,
+    173192
+   ],
+   [
+    48500,
+    173198
+   ],
+   [
+    48600,
+    173198
+   ],
+   [
+    48700,
+    173198
+   ],
+   [
+    48500,
+    173204
+   ],
+   [
+    48600,
+    173204
+   ],
+   [
+    48700,
+    173204
+   ],
+   [
+    48500,
+    173210
+   ],
+   [
+    48600,
+    173210
+   ],
+   [
+    48700,
+    173210
+   ]
+  ]
+ },
+ "step0_game": [
+  48500,
+  173192
+ ],
+ "stopping_condition": {
+  "answer": "yes",
+  "heuristic_from_bullet_patterns": false,
+  "how": "native_rl.taisei_ffi.BossState (ABI v1, patch 0001 snapshot_boss) already carries active, phase_index, phase_type, attack_id, spell_id, spell_active, phase_start/end/timeout frames, spell_failed, spell_captured, hp and max_hp; native_rl.env.TaiseiEnv keeps the snapshot in self.prev; the pinned pickup_meter.make_meter_env subclasses the env class and feeds every (pre, post) pair to a meter after super().step() returns; m161.cmd_replay imports TaiseiEnv from the module at call time, so rebinding the module attribute is enough. The pinned M97 observer reads phase_index and spell_captured from the same struct and is the precedent.",
+  "pinned_file_edited": false,
+  "question": "is boss / attack / spell-card state reachable from the FFI snapshot without editing a pinned file (taisei_ffi.py, the sim patch, the workflow pinned library)?"
+ },
+ "task": "M200",
+ "total_decisions": 105078,
+ "unexplained": []
+}

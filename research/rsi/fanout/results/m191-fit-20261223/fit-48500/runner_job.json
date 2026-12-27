@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m191-fit",
+  "--parent",
+  "48500",
+  "--hard-stop",
+  "580834"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6975P-C"
+ },
+ "job_id": "m191-fit-20261223",
+ "name": "fit-48500",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "51175887608",
+  "GITHUB_SHA": "b2708248a8eced9ab051922f0356a1bb254196f6",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "d96aa45b0e3d73d3a6713e69f6678674c783d76c88167bf133e7d6ab72cda5a7",
+ "wall_s": 5736.7
+}

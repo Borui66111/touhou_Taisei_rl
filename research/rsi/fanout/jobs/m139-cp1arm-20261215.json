@@ -1,0 +1,33 @@
+{
+ "job_id": "m139-cp1arm-20261215",
+ "entry": "research/rsi/m139_hard_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M139 CP1 val, one arm (preregistration in the ledger; lane A): ARM = the same stack with LATEH-125 (committed m139-train-20261215 models) on S3 Hard 159600-159611, S4 Hard 159650-159661 (20k), S5 Easy 159700-159707, S6 Easy 159750-159757 (30k), Bombs allowed; 40 eps per lineage job, seed-major queue, per-job hard stop 961,000 (worst 960,600); CPU recorded -- lineages 48500 and 48700 (their chains finished first); 48600 follows in a separate spec file with the same job_id, args and stop",
+ "matrix": [
+  {
+   "name": "cp1-48500",
+   "args": [
+    "m139-cp1",
+    "--who",
+    "arm",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "961000"
+   ]
+  },
+  {
+   "name": "cp1-48700",
+   "args": [
+    "m139-cp1",
+    "--who",
+    "arm",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "961000"
+   ]
+  }
+ ]
+}

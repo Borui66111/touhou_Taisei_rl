@@ -1,0 +1,77 @@
+{
+ "agent": {
+  "decisions": 16255,
+  "identity": {
+   "aim_record": true,
+   "bomb_record": true,
+   "cap": true,
+   "comb_record": true,
+   "contact_record": true,
+   "db_record": true,
+   "decisions": true,
+   "difficulty": true,
+   "difficulty_values": true,
+   "fallbacks": true,
+   "guard_rows": true,
+   "hold_record": true,
+   "learned_record": true,
+   "life5_record": true,
+   "m97obs_record": true,
+   "mechanism": true,
+   "model_sha256": true,
+   "moving_record": true,
+   "overrides": true,
+   "report": true,
+   "seed": true,
+   "shield": true,
+   "stage": true,
+   "stage_record": true,
+   "trace": true,
+   "value20": true
+  },
+  "pass": true,
+  "rc": 0
+ },
+ "agent_model_sha256": "bb66f088a85faed751b900f15518f1c68f3e17562f56a8b09b31da50486d3247",
+ "all_pass": true,
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "decisions": 18591,
+ "driver_sha256": "f8461b82a6dab0e0bb3bc08ff65e787f0df87c2ae8418bf8e6f553c7692a47d3",
+ "library_sha256": "ad79f1f7d18d9a6d91d2866c762da232cfb75e7a281b28f9d8ba896841c1cfdf",
+ "math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "pins": {
+  "m167_hard_one_credit.py": "77df65104964fcbaecbb86eabe8cf9f32a79f3d9489cb38c3e693e5f5b315ca4",
+  "sealed4_eval.py": "72dff5001d737aa23a0bdc9153f61e6df9aacd1d6973b86b2fd6b16ae7ee9749",
+  "sealed5_dev.py": "37da1366435e01e4fc9d9c3705d43e8365b570fc73d30f7af1f26439c50a0250"
+ },
+ "task": "SEALED-5",
+ "teacher": {
+  "decisions": 2336,
+  "identity": {
+   "lasercount": {
+    "first_difference": null,
+    "identical": true,
+    "ref_rows": 2337,
+    "rows": 2337
+   },
+   "report": {
+    "first_difference": null,
+    "identical": true,
+    "ref_rows": 1,
+    "rows": 1
+   },
+   "trace": {
+    "first_difference": null,
+    "identical": true,
+    "ref_rows": 2336,
+    "rows": 2336
+   }
+  },
+  "pass": true,
+  "rc": 0
+ }
+}

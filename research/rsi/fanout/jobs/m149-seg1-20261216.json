@@ -1,0 +1,12 @@
+{
+ "job_id": "m149-seg1-20261216",
+ "entry": "research/rsi/m149_long_scale.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M149 training segment 1 (lane A; prereg in the ledger): SHORT-143 -> indices 144..179, 25,088 decisions per phase, cap 10,000, schedule j mod 12 = S3H, S5E, S4H, S3L, S6E, S2H, S3H, S5N, S4L, S2L, S6E, S4H; window 136..143 restored first; hard stop 1,104,000 per lineage.",
+ "matrix": [
+  {"name": "train-scale-48500", "args": ["m149-train", "--segment", "1", "--parent", "48500", "--hard-stop", "1104000"]},
+  {"name": "train-scale-48600", "args": ["m149-train", "--segment", "1", "--parent", "48600", "--hard-stop", "1104000"]},
+  {"name": "train-scale-48700", "args": ["m149-train", "--segment", "1", "--parent", "48700", "--hard-stop", "1104000"]}
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "decisions": 61640,
+ "driver": {
+  "m162_aim_stage6.py": "f80327c3a53fda0a3351f63fb4414cfa355453347ae86faecf2324b34fa5eb0e"
+ },
+ "identity": {
+  "equal": {
+   "aim_record": true,
+   "bomb_record": true,
+   "cap": true,
+   "comb_record": true,
+   "db_record": true,
+   "decisions": true,
+   "difficulty": true,
+   "difficulty_values": true,
+   "fallbacks": true,
+   "guard_rows": true,
+   "hold_record": true,
+   "learned_record": true,
+   "life5_record": true,
+   "m97obs_record": true,
+   "mechanism": true,
+   "model_sha256": true,
+   "overrides": true,
+   "report": true,
+   "seed": true,
+   "shield": true,
+   "stage": true,
+   "stage_record": true,
+   "trace": true,
+   "value20": true
+  },
+  "pass": true,
+  "ref": "evidence/m159_stage6_life_20261217/checks/gate/s6n/m159_aim_short143_of_48700/bomb/188312"
+ },
+ "library_sha256": "47371158983bf8ec0af90c205a95c61ad7c8837f535afe902fcd14bb7d95c130",
+ "map_outputs_in_this_checkout": false,
+ "math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "models": {
+  "m162_aim_short143_of_48500": {
+   "committed": "130a2459d541f04322b915b3db9866bfbc91fd28617680248eff5b0a1d383c8a",
+   "sha256": "130a2459d541f04322b915b3db9866bfbc91fd28617680248eff5b0a1d383c8a"
+  },
+  "m162_aim_short143_of_48600": {
+   "committed": "bb66f088a85faed751b900f15518f1c68f3e17562f56a8b09b31da50486d3247",
+   "sha256": "bb66f088a85faed751b900f15518f1c68f3e17562f56a8b09b31da50486d3247"
+  },
+  "m162_aim_short143_of_48700": {
+   "committed": "3b504f8dc4dd221bf0497f88a96f69d1a867d2dd9a86c638edd5394d9d2c56dc",
+   "sha256": "3b504f8dc4dd221bf0497f88a96f69d1a867d2dd9a86c638edd5394d9d2c56dc"
+  }
+ },
+ "pass": true,
+ "pins": {
+  "aim_layer.py": "0d5c9e8e2fcd25eec545839526d4b75c1e5e3da41b960a347586d3fec5c0a389",
+  "cap40.py": "32aa6e78062f4b4211468a72e758ca330401a56de9e7503eaf2462e509c085e5",
+  "life5_layer.py": "bb49346d25c1c7b27dc66967af9edff812fe7976ac18c090d1ce9f969e78b796",
+  "m150_death_bomb.py": "3cf500432de11b6ae1fe5b895ef8094563ebd3373b2018c698e989972347bd6f",
+  "m152_hold_bombs.py": "5565ecfb83377282e320d162d6755b30541185531876a593657521917d1ecd90",
+  "m156_life5.py": "ccea45983b79ae944cae5484d201bf1c0762f3c221bae3cbe4c656f1150f16ef",
+  "m159_stage6_life.py": "ce69d6a4be5c30b8a95e6b078c1f3e7739718cc5333b0eeb3d97b66890725e4c",
+  "std_stack.py": "fe281b1cd0f1ede5f9204ec0eb0e91ca5575adbc2b0b62c973808361d07281e3"
+ },
+ "pipeline": {
+  "cap": 40000,
+  "cleared": true,
+  "deaths": 3,
+  "decisions": 30070,
+  "difficulty_ok": true,
+  "genuine": [
+   true,
+   []
+  ],
+  "mechanism": {
+   "aim_bombs": 0,
+   "alive_at_cap": 0,
+   "changed_actions": 101,
+   "clears_after_3_or_more_lost_lives": 1,
+   "clears_by_30000": 0,
+   "drop_steps": [
+    750
+   ],
+   "episodes": 1,
+   "first_enemy": {
+    "damage_by_dx": {
+     "15": 28000.0
+    },
+    "frames_by_dx": {
+     "15": 518
+    },
+    "mean_damage_share": 1.0,
+    "seen": 1
+   },
+   "frames_active": 513,
+   "hits_while_active": 1,
+   "life_collected": 1,
+   "life_dropped": 1,
+   "reasons": {
+    "not alive": 217,
+    "shield acts": 4
+   }
+  },
+  "replay": {
+   "deaths": 3,
+   "digest_equal": true,
+   "pass": true,
+   "steps": 30070,
+   "won": true
+  },
+  "seed": 187513,
+  "stage_ok": true
+ },
+ "seed_owners": {
+  "excused_tasks": [
+   "M159",
+   "M162"
+  ],
+  "hits_by_task": {
+   "M159": 6
+  },
+  "ok": true
+ }
+}

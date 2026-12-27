@@ -1,0 +1,167 @@
+{
+ "LANG": "C.UTF-8",
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "decisions": 100268,
+ "driver_sha256": "c548aab505b8283b660efb0a8bf25fcd3312a483046ce4981d284b88addb9cdf",
+ "identity": {
+  "acted": {
+   "aim": 174,
+   "compare": 923,
+   "contact": 923,
+   "life5": 22
+  },
+  "decisions": 22881,
+  "equal": {
+   "aim_record": true,
+   "bomb_record": true,
+   "cap": true,
+   "comb_record": true,
+   "compare_record": true,
+   "contact_record": true,
+   "db_record": true,
+   "decisions": true,
+   "difficulty": true,
+   "difficulty_values": true,
+   "fallbacks": true,
+   "guard_rows": true,
+   "hold_record": true,
+   "learned_record": true,
+   "life5_record": true,
+   "m97obs_record": true,
+   "mechanism": true,
+   "model_sha256": true,
+   "moving_record": true,
+   "overrides": true,
+   "report": true,
+   "seed": true,
+   "shield": true,
+   "stage": true,
+   "stage_record": true,
+   "trace": true,
+   "value20": true
+  },
+  "pass": true,
+  "ref": "evidence/m166_full_lasers_20261217/cp1/s6h/m166_laser_short143_of_48500/bomb/182123"
+ },
+ "library_sha256": "98919e380030d783381d169c3a2fb1cc5130662c23a41577dfbcc8c1a1fb3345",
+ "math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "models": {
+  "m170_own_own215_of_48500": {
+   "committed": "0329c883d4fd3032f9400b6eff738de79b8feb7da5518e35fa5509e670fff67d",
+   "sha256": "0329c883d4fd3032f9400b6eff738de79b8feb7da5518e35fa5509e670fff67d"
+  },
+  "m170_own_own215_of_48600": {
+   "committed": "58bfc49d1ec2e40b7dbaec462656615e490056da32f0c69b7067b8badeeb3216",
+   "sha256": "58bfc49d1ec2e40b7dbaec462656615e490056da32f0c69b7067b8badeeb3216"
+  },
+  "m170_own_own215_of_48700": {
+   "committed": "f526a2669f5d5095232a8a055e8b33cf0a95ba9a628dbe5b7bd08e0d9d6de9ce",
+   "sha256": "f526a2669f5d5095232a8a055e8b33cf0a95ba9a628dbe5b7bd08e0d9d6de9ce"
+  },
+  "m170_ref_short143_of_48500": {
+   "committed": "130a2459d541f04322b915b3db9866bfbc91fd28617680248eff5b0a1d383c8a",
+   "sha256": "130a2459d541f04322b915b3db9866bfbc91fd28617680248eff5b0a1d383c8a"
+  },
+  "m170_ref_short143_of_48600": {
+   "committed": "bb66f088a85faed751b900f15518f1c68f3e17562f56a8b09b31da50486d3247",
+   "sha256": "bb66f088a85faed751b900f15518f1c68f3e17562f56a8b09b31da50486d3247"
+  },
+  "m170_ref_short143_of_48700": {
+   "committed": "3b504f8dc4dd221bf0497f88a96f69d1a867d2dd9a86c638edd5394d9d2c56dc",
+   "sha256": "3b504f8dc4dd221bf0497f88a96f69d1a867d2dd9a86c638edd5394d9d2c56dc"
+  }
+ },
+ "pass": true,
+ "pins": {
+  "aim_layer.py": "0d5c9e8e2fcd25eec545839526d4b75c1e5e3da41b960a347586d3fec5c0a389",
+  "cap40.py": "32aa6e78062f4b4211468a72e758ca330401a56de9e7503eaf2462e509c085e5",
+  "full_stack.py": "f8cc323c580acdaeebdf63c56375559347723d5e01cd9f62f8f882102dd193e9",
+  "m157_swept_inputs.py": "74ac9b78549b4bbaac4abe164126bf0517ad39b64d2878bfe65bc26adf53c3f0",
+  "m159_stage6_life.py": "ce69d6a4be5c30b8a95e6b078c1f3e7739718cc5333b0eeb3d97b66890725e4c",
+  "m160_moving_lasers.py": "dd7b86fa9d718c83155c53430ad5df35a6c13663eecd7bf6fd396c2773cb8c67",
+  "m165_own_eval.py": "ff1905d9b1cac00465b68fb964b43305701b2ed44c479e4035ff6565b27c3976",
+  "m166_full_lasers.py": "3bc68facd2d78847afae055078b7548de92740e084a558202845dda06678a7de",
+  "tti_fork_moving_laser.py": "4cf06be00f2eb6852c30c5040417ec4f4442adcdbf30a164c8f8dead9b078817"
+ },
+ "pipeline": {
+  "alone_decisions": 15425,
+  "cap": 40000,
+  "cleared": true,
+  "deaths": 3,
+  "decisions": 30981,
+  "endings": {
+   "alive_when_cut": 0,
+   "clear_frames": {
+    "max": 30981,
+    "median": 30981,
+    "min": 30981
+   },
+   "cleared": 1,
+   "clears_by_30000": 0,
+   "cut_episodes": [],
+   "episodes": 1,
+   "lost": 0,
+   "share_cut_above_5_percent": false
+  },
+  "first_shield_override": 198,
+  "frames": 30981,
+  "genuine": [
+   true,
+   []
+  ],
+  "inputs_v_alone": {
+   "compared": 199,
+   "equal": true,
+   "first_acting_decision": 198,
+   "first_input_difference": 199
+  },
+  "overrides": {
+   "decisions": 30981,
+   "fallbacks_per_1000": 55.67928730512249,
+   "overrides": 4038,
+   "per_1000": 130.3379490655563
+  },
+  "replay": {
+   "deaths": 3,
+   "digest_equal": true,
+   "pass": true,
+   "steps": 30981,
+   "won": true
+  },
+  "seed": 187552,
+  "swept": {
+   "calls": 30982,
+   "independent": true,
+   "independent_mismatches": 0
+  }
+ },
+ "seconds_per_1000_decisions": {
+  "alone": 7.0,
+  "episode_identity": 36.4,
+  "episode_pipeline": 52.8,
+  "replay": 1.4
+ },
+ "seed_scan": {
+  "block": [
+   187552,
+   187553
+  ],
+  "block_value_hits": [],
+  "files_scanned": 326972,
+  "free": true,
+  "in_lane_block": true,
+  "ledger_digits_inside_sha_digests": [],
+  "ledger_seed_key_hits": [],
+  "ledger_text_hits": [],
+  "ledger_text_not_seed": [],
+  "n_block_value_hits": 0,
+  "reservation_mentions_next_action": [],
+  "seed_integers_scanned": 162367,
+  "used_overlaps": []
+ },
+ "task": "M170"
+}

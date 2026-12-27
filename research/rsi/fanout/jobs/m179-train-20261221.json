@@ -1,0 +1,39 @@
+{
+ "job_id": "m179-train-20261221",
+ "entry": "research/rsi/m179_late_caps.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M179 training (lane B; prereg cited in the ledger): LATE-251 = SAFE-215 -> indices 216..251, M174's recipe unchanged except the training caps S4 20,000 / S5 30,000 / S6 40,000; window 208..215 of SAFE-215's chain restored first at the old caps; new rollout block 189356-189955; hard stop 1,104,000 per lineage.",
+ "matrix": [
+  {
+   "name": "train-safe-48500",
+   "args": [
+    "m179-train",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-safe-48600",
+   "args": [
+    "m179-train",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-safe-48700",
+   "args": [
+    "m179-train",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1104000"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "job_id": "m190-main-20261223",
+ "entry": "research/rsi/m190_move_whole_game.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M190 main (lane A; prereg T-20261128-637, Amendment A T-20261128-638): one MOVE whole Lunatic game per shard, shards 9-11 of 46, stop 150,090 each (own worst case; total if all main stop 7,382,889 <= 7.5M).",
+ "matrix": [
+  {
+   "name": "main-s9",
+   "args": [
+    "m190-main",
+    "--shard",
+    "9",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "main-s10",
+   "args": [
+    "m190-main",
+    "--shard",
+    "10",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "main-s11",
+   "args": [
+    "m190-main",
+    "--shard",
+    "11",
+    "--hard-stop",
+    "150090"
+   ]
+  }
+ ]
+}

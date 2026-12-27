@@ -1,0 +1,138 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "decisions": 32399,
+ "driver": {
+  "std_stack.py": "fe281b1cd0f1ede5f9204ec0eb0e91ca5575adbc2b0b62c973808361d07281e3"
+ },
+ "found": {
+  "db": "m150-cp2-20261216/cp2-s0/cp2/s3h/m150_db_short143_of_48700/bomb/169221",
+  "hold1": "m152-cp1-20261216/cp1-s4/cp1/s5n/m152_hold1_short143_of_48700/bomb/185106",
+  "life5": "m156-cp1-20261216/cp1-s4/cp1/s5l/m156_life5_short143_of_48700/bomb/186207"
+ },
+ "identities_are_the_shortest": true,
+ "identity": {
+  "db": {
+   "actions_changed_by_life5": 0,
+   "cancelled_requests": 0,
+   "death_bomb_requests": 2,
+   "decisions": 9329,
+   "equal": {
+    "bomb_record": true,
+    "cap": true,
+    "comb_record": true,
+    "db_record": true,
+    "decisions": true,
+    "difficulty": true,
+    "difficulty_values": true,
+    "fallbacks": true,
+    "guard_rows": true,
+    "learned_record": true,
+    "m97obs_record": true,
+    "mechanism": true,
+    "model_sha256": true,
+    "overrides": true,
+    "report": true,
+    "seed": true,
+    "shield": true,
+    "stage": true,
+    "stage_record": true,
+    "trace": true,
+    "value20": true
+   },
+   "pass": true,
+   "ref": "m150-cp2-20261216/cp2-s0/cp2/s3h/m150_db_short143_of_48700/bomb/169221",
+   "switches": {
+    "db": true,
+    "hold1": false,
+    "life5": false
+   }
+  },
+  "hold1": {
+   "actions_changed_by_life5": 371,
+   "cancelled_requests": 3,
+   "death_bomb_requests": 4,
+   "decisions": 11510,
+   "equal": {
+    "bomb_record": true,
+    "cap": true,
+    "comb_record": true,
+    "db_record": true,
+    "decisions": true,
+    "difficulty": true,
+    "difficulty_values": true,
+    "fallbacks": true,
+    "guard_rows": true,
+    "hold_record": true,
+    "learned_record": true,
+    "m97obs_record": true,
+    "mechanism": true,
+    "model_sha256": true,
+    "overrides": true,
+    "report": true,
+    "seed": true,
+    "shield": true,
+    "stage": true,
+    "stage_record": true,
+    "trace": true,
+    "value20": true
+   },
+   "pass": true,
+   "ref": "m152-cp1-20261216/cp1-s4/cp1/s5n/m152_hold1_short143_of_48700/bomb/185106",
+   "switches": {
+    "db": true,
+    "hold1": true,
+    "life5": false
+   }
+  },
+  "life5": {
+   "actions_changed_by_life5": 245,
+   "cancelled_requests": 0,
+   "death_bomb_requests": 3,
+   "decisions": 11560,
+   "equal": {
+    "bomb_record": true,
+    "cap": true,
+    "comb_record": true,
+    "db_record": true,
+    "decisions": true,
+    "difficulty": true,
+    "difficulty_values": true,
+    "fallbacks": true,
+    "guard_rows": true,
+    "learned_record": true,
+    "life5_record": true,
+    "m97obs_record": true,
+    "mechanism": true,
+    "model_sha256": true,
+    "overrides": true,
+    "report": true,
+    "seed": true,
+    "shield": true,
+    "stage": true,
+    "stage_record": true,
+    "trace": true,
+    "value20": true
+   },
+   "pass": true,
+   "ref": "m156-cp1-20261216/cp1-s4/cp1/s5l/m156_life5_short143_of_48700/bomb/186207",
+   "switches": {
+    "db": true,
+    "hold1": false,
+    "life5": true
+   }
+  }
+ },
+ "library_sha256": "73f38c8e4b174252fd546144d463eed63a7ebc9291a713ff82fcb312221e84db",
+ "math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "pass": true,
+ "pins": {
+  "life5_layer.py": "bb49346d25c1c7b27dc66967af9edff812fe7976ac18c090d1ce9f969e78b796",
+  "m150_death_bomb.py": "3cf500432de11b6ae1fe5b895ef8094563ebd3373b2018c698e989972347bd6f",
+  "m152_hold_bombs.py": "5565ecfb83377282e320d162d6755b30541185531876a593657521917d1ecd90",
+  "m156_life5.py": "ccea45983b79ae944cae5484d201bf1c0762f3c221bae3cbe4c656f1150f16ef"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "job_id": "m139-step0-20261215",
+ "entry": "research/rsi/m139_hard_exposure.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M139 step 0, training part (before the preregistration; lane A): LATE-98 / LATE-107 gates, window restore of 48600 at 107 (100..107) and at 98 (91..98) digest-checked, identity of the training child (M111's own child, indices 99 / 100 of 48600 == M111's committed phases), smoke phases S3 Hard / S4 Hard at index 108 (12,288 decisions each, seeds 159990-159996), one learned-only S3 Easy pipeline episode (159997); hard stop 520,000; nothing here is counted. eval: REF dev recount (12 / 7 / 22 / 2), seed scan 159000-159999, REF stack identity vs committed M137 CP2 S3H and M136 CP2 S4H 48600 / 42152, pipelines S3H 159998 / S4H 159999 and their open-loop replays; hard stop 280,000",
+ "matrix": [
+  {
+   "name": "train",
+   "args": [
+    "m139-checks",
+    "--hard-stop",
+    "520000"
+   ]
+  },
+  {
+   "name": "eval",
+   "args": [
+    "m139-eval-checks",
+    "--hard-stop",
+    "280000"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+ "bit_rate": 132935,
+ "command": "xvfb-run -a -s '-screen 0 1280x960x24' /home/runner/work/_temp/taisei-sim-rebuild/build/src/taisei --replay /home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/fanout/results/vid8-render-20261218/render-s1/render/stage_1.tsr --width 800 --height 600",
+ "ended": "game exited",
+ "ffmpeg_rcs": [
+  0,
+  0,
+  0
+ ],
+ "film": {
+  "fps": 30,
+  "size": [
+   384,
+   288
+  ]
+ },
+ "first_seed": 42152,
+ "highlight": null,
+ "last_frame": 11828,
+ "part": {
+  "bytes": 3345480,
+  "sha256": "2536226331dea97a74940f6b86cf43eebf258fcef9ecff097f218482e40c35fd"
+ },
+ "probe_so_sha256": "9a9e622c41542c696ddd3aabf9bf178605e10d7bb682c14a804068996cd38b59",
+ "sha256_over_all_captured_frames": "f3785271d9ba19e751b8acdc5e1f04fda1eaffa9eea016fc7bb966ee6df4d2a1",
+ "stage": 1,
+ "stage_tsr_sha256": "4c8a7b80aad607c5f1869a54a3d73026fc69d7c2e1bb01ea9161457870996bf5",
+ "stills": [
+  {
+   "frame": 7501,
+   "label": "boss",
+   "png": "still_s1_f007501_boss.png",
+   "sha256": "bd0a6f24b08794c6c3b5f33c806dd1b9e1abada11684548b5b1f8b1bdcf5d98e"
+  },
+  {
+   "frame": 11587,
+   "label": "before_defeat",
+   "png": "still_s1_f011587_before_defeat.png",
+   "sha256": "9a8dc4d876c0a6e7ce9503970824c602cb984556bc64dc99d6e6d53b6937bc06"
+  },
+  {
+   "frame": 11597,
+   "label": "defeat",
+   "png": "still_s1_f011597_defeat.png",
+   "sha256": "bc919e2a8f35e9e0576dcc4da5c190773d47c2085570d06ea2b0841b1dbdbe5a"
+  }
+ ],
+ "swaps_fed": 11842,
+ "swaps_of_other_screens": 0,
+ "taisei_exe_sha256": "40b085209f414dd86076f37d7848d364b71849c4bae30937c08f2c2188935142",
+ "tsr_sha256": "901b13a66115667cadd4f743916d44e6e08d95e20c82c92591e3f2c44f4dc084",
+ "verify_replay_of_the_stage": {
+  "control_without_instant_dialogue": {
+   "desync": [
+    "W: replay/state>replay_state_check_desync: Frame 7500: replay desync detected! 0x3ae4 != 0x6db9"
+   ],
+   "returncode": 1,
+   "stages_entered": [
+    1
+   ]
+  },
+  "desync": [],
+  "pass": true,
+  "returncode": 0,
+  "stages_entered": [
+   1
+  ]
+ },
+ "wall_s": 287.3,
+ "window": [
+  800,
+  600
+ ]
+}

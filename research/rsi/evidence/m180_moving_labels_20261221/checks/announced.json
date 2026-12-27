@@ -1,0 +1,130 @@
+{
+ "all_late_laser_hits_in_m177": {
+  "5": 75,
+  "6": 55
+ },
+ "announced": {
+  "moving_laser_only": {
+   "any": 11,
+   "timed": 11
+  },
+  "new": {
+   "any": 19,
+   "timed": 18
+  },
+  "old": {
+   "any": 10,
+   "timed": 10
+  }
+ },
+ "bar": 0.5,
+ "by_stage": {
+  "5": {
+   "announced": {
+    "moving_laser_only": {
+     "any": 4,
+     "timed": 4
+    },
+    "new": {
+     "any": 11,
+     "timed": 10
+    },
+    "old": {
+     "any": 2,
+     "timed": 2
+    }
+   },
+   "bar": 0.5,
+   "hits": 11,
+   "pass": true,
+   "share": {
+    "moving_laser_only": {
+     "any": 0.36363636363636365,
+     "timed": 0.36363636363636365
+    },
+    "new": {
+     "any": 1.0,
+     "timed": 0.9090909090909091
+    },
+    "old": {
+     "any": 0.18181818181818182,
+     "timed": 0.18181818181818182
+    }
+   }
+  },
+  "6": {
+   "announced": {
+    "moving_laser_only": {
+     "any": 7,
+     "timed": 7
+    },
+    "new": {
+     "any": 8,
+     "timed": 8
+    },
+    "old": {
+     "any": 8,
+     "timed": 8
+    }
+   },
+   "bar": 0.5,
+   "hits": 8,
+   "pass": true,
+   "share": {
+    "moving_laser_only": {
+     "any": 0.875,
+     "timed": 0.875
+    },
+    "new": {
+     "any": 1.0,
+     "timed": 1.0
+    },
+    "old": {
+     "any": 1.0,
+     "timed": 1.0
+    }
+   }
+  }
+ },
+ "decisions": 356966,
+ "driver_sha256": "350b359ef4c464bd40565dc831298f5ba01b424fab642063aefa6e2b48818ae3",
+ "errors": [],
+ "games": [
+  [
+   48500,
+   173090
+  ],
+  [
+   48600,
+   173024
+  ],
+  [
+   48700,
+   173048
+  ],
+  [
+   48500,
+   173042
+  ]
+ ],
+ "games_ok": true,
+ "hits": 19,
+ "measure": "Pure. A hit in step k; frames[j] = the 18 first-hit frames of the observation before step j (0 = none), moves[j] = the played move. Over the last `last`\ndecisions j = k - last + 1 .. k with the player alive: `any` = the played move was unsafe (1 <= frame <= h, exactly \"not in S\") at least once; `timed` = at least\nonce the predicted frame is the true one (k - j + 1) within 3 frames; `n` = how many of them were unsafe; `first` = the largest warning in decisions.",
+ "pass": true,
+ "rule": "Pure. From the committed killer records only: per lineage the game with the most late laser hits (ties: fewer decisions to replay, then lower first seed),\nthen the best remaining game overall, up to n.",
+ "share": {
+  "moving_laser_only": {
+   "any": 0.5789473684210527,
+   "timed": 0.5789473684210527
+  },
+  "new": {
+   "any": 1.0,
+   "timed": 0.9473684210526315
+  },
+  "old": {
+   "any": 0.5263157894736842,
+   "timed": 0.5263157894736842
+  }
+ },
+ "task": "M180"
+}

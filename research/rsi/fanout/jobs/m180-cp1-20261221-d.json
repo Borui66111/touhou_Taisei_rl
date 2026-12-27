@@ -1,0 +1,39 @@
+{
+ "job_id": "m180-cp1-20261221",
+ "entry": "research/rsi/m180_cp1_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M180 CP1 (lane A; prereg T-20261128-599, amendment B T-20261128-608, Amendment A T-20261128-619): SAFE-M-251 alone on M181's panel + S6E report row; shards 9-11 of 12 (total if all stop 13377985).",
+ "matrix": [
+  {
+   "name": "cp2-s9",
+   "args": [
+    "m180-cp1",
+    "--shard",
+    "9",
+    "--hard-stop",
+    "670360"
+   ]
+  },
+  {
+   "name": "cp2-s10",
+   "args": [
+    "m180-cp1",
+    "--shard",
+    "10",
+    "--hard-stop",
+    "690360"
+   ]
+  },
+  {
+   "name": "cp2-s11",
+   "args": [
+    "m180-cp1",
+    "--shard",
+    "11",
+    "--hard-stop",
+    "660360"
+   ]
+  }
+ ]
+}

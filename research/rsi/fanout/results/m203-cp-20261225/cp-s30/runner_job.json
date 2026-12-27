@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m203-cp",
+  "--shard",
+  "30",
+  "--hard-stop",
+  "150090"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": false,
+  "model_name": "AMD EPYC 7763 64-Core Processor"
+ },
+ "job_id": "m203-cp-20261225",
+ "name": "cp-s30",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "51717441075",
+  "GITHUB_SHA": "3cba5cf85df34277c4ce2c0a4a4d43135952d6ae",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "e7c9e255033caa89193f5107d33c4a5ede71e820c888c8159255d4dad2dd7342",
+ "wall_s": 343.9
+}

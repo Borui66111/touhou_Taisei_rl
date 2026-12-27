@@ -1,0 +1,39 @@
+{
+ "job_id": "m167-cp1-20261218",
+ "entry": "research/rsi/m167_hard_one_credit.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M167 (lane A; prereg T-20261128-559): the whole game on one credit, Hard, shards 3-5 of 24 (4 games each), FULL + LASER, stop 600,360 each.",
+ "matrix": [
+  {
+   "name": "cp1-s3",
+   "args": [
+    "m167-cp1",
+    "--shard",
+    "3",
+    "--hard-stop",
+    "600360"
+   ]
+  },
+  {
+   "name": "cp1-s4",
+   "args": [
+    "m167-cp1",
+    "--shard",
+    "4",
+    "--hard-stop",
+    "600360"
+   ]
+  },
+  {
+   "name": "cp1-s5",
+   "args": [
+    "m167-cp1",
+    "--shard",
+    "5",
+    "--hard-stop",
+    "600360"
+   ]
+  }
+ ]
+}

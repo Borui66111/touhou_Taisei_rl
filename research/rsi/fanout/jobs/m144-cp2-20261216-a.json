@@ -1,0 +1,39 @@
+{
+ "job_id": "m144-cp2-20261216",
+ "entry": "research/rsi/m144_frontier_map.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M144 CP2 (lane B), shards [0, 1, 2] of 12: LATEH-125 in the M121 ARM stack on S4L 180100-180131, S2L 180000-180031, S2H 181000-181031 (+ REF B89-COMBO on S2H) and S5N 181100-181115 (30k probe) x 3 lineages, 432 episodes in total; each shard's stop = its own worst case or budget share; four specs share one job_id",
+ "matrix": [
+  {
+   "name": "cp2-s0",
+   "args": [
+    "m144-cp2",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "760540"
+   ]
+  },
+  {
+   "name": "cp2-s1",
+   "args": [
+    "m144-cp2",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "760540"
+   ]
+  },
+  {
+   "name": "cp2-s2",
+   "args": [
+    "m144-cp2",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "760540"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m171-side",
+  "--shard",
+  "2",
+  "--hard-stop",
+  "900000"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6975P-C"
+ },
+ "job_id": "m171-side-20261218",
+ "name": "side-s2",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "50183450923",
+  "GITHUB_SHA": "70ce6f175b3f37c7dc06d37a7a1c2715d55624d7",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "f09a00f9c073f5e7b1e18c9c600930bbc8644c90929bdc61ba868e4c491c3be1",
+ "wall_s": 1484.0
+}

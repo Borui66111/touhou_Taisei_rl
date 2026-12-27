@@ -1,0 +1,39 @@
+{
+ "job_id": "m170-main-20261218",
+ "entry": "research/rsi/m170_own_stack.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M170 (lane B; preregistered): OWN-215 v SHORT-143 under FULL + LASER, S6L first, then S6H, 168 games, 9 shards.",
+ "matrix": [
+  {
+   "name": "main-s6",
+   "args": [
+    "m170-main",
+    "--shard",
+    "6",
+    "--hard-stop",
+    "642187"
+   ]
+  },
+  {
+   "name": "main-s7",
+   "args": [
+    "m170-main",
+    "--shard",
+    "7",
+    "--hard-stop",
+    "642187"
+   ]
+  },
+  {
+   "name": "main-s8",
+   "args": [
+    "m170-main",
+    "--shard",
+    "8",
+    "--hard-stop",
+    "642187"
+   ]
+  }
+ ]
+}

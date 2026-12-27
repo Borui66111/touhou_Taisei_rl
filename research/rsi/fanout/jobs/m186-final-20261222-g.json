@@ -1,0 +1,39 @@
+{
+ "job_id": "m186-final-20261222",
+ "entry": "research/rsi/m186_move_stack.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M186 final (lane B; prereg T-20261128-623, gate PASS T-20261128-626): MOVE v SAFE-215 inside the final stack, fresh seeds 182856-182919; shards 18-20 of 24, stop 586,269 each (total if all stop 16,999,999 <= 17M).",
+ "matrix": [
+  {
+   "name": "final-s18",
+   "args": [
+    "m186-final",
+    "--shard",
+    "18",
+    "--hard-stop",
+    "586269"
+   ]
+  },
+  {
+   "name": "final-s19",
+   "args": [
+    "m186-final",
+    "--shard",
+    "19",
+    "--hard-stop",
+    "586269"
+   ]
+  },
+  {
+   "name": "final-s20",
+   "args": [
+    "m186-final",
+    "--shard",
+    "20",
+    "--hard-stop",
+    "586269"
+   ]
+  }
+ ]
+}

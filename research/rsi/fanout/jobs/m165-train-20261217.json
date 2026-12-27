@@ -1,0 +1,39 @@
+{
+ "job_id": "m165-train-20261217",
+ "entry": "research/rsi/m165_own_moves.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M165 training (lane B; prereg T-20261128-533): DBT-179 -> indices 180..215 = M163's recipe with the policy's own sampled move executed, the shield only labels; window 172..179 restored first; hard stop 1,104,000 per lineage.",
+ "matrix": [
+  {
+   "name": "train-own-48500",
+   "args": [
+    "m165-train",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-own-48600",
+   "args": [
+    "m165-train",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-own-48700",
+   "args": [
+    "m165-train",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1104000"
+   ]
+  }
+ ]
+}

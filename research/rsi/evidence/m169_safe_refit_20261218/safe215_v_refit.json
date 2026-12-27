@@ -1,0 +1,303 @@
+{
+ "D": 41,
+ "R": 1.1589997119639082,
+ "arm": "safe215",
+ "clears": {
+  "ce": {
+   "all": 42,
+   "s3h": 21,
+   "s4h": 9,
+   "s5e": 12
+  },
+  "own215": {
+   "all": 45,
+   "s3h": 15,
+   "s4h": 18,
+   "s5e": 12
+  },
+  "safe215": {
+   "all": 126,
+   "s3h": 42,
+   "s4h": 44,
+   "s5e": 40
+  },
+  "safe_skip": {
+   "all": 85,
+   "s3h": 36,
+   "s4h": 27,
+   "s5e": 22
+  }
+ },
+ "clears_by_lineage": {
+  "ce": {
+   "48500": 16,
+   "48600": 13,
+   "48700": 13
+  },
+  "own215": {
+   "48500": 14,
+   "48600": 7,
+   "48700": 24
+  },
+  "safe215": {
+   "48500": 38,
+   "48600": 43,
+   "48700": 45
+  },
+  "safe_skip": {
+   "48500": 24,
+   "48600": 22,
+   "48700": 39
+  }
+ },
+ "games_per_arm": 144,
+ "hit_ratio": 0.9656148424823062,
+ "hit_ratio_by_lineage": {
+  "48500": 1.0120999755638431,
+  "48600": 1.0080815977301196,
+  "48700": 0.882068876665777
+ },
+ "hit_ratio_by_row": {
+  "s3h": 1.0382814444860642,
+  "s4h": 0.9610794277581265,
+  "s5e": 0.9234735402352634
+ },
+ "hit_ratio_seeds_resampled": {
+  "high_97_5": 1.0535045727622063,
+  "low_2_5": 0.8842845409529589,
+  "median": 0.966492790372759,
+  "n": 10000,
+  "seed": 169
+ },
+ "not_genuine": [],
+ "paired_safe215_only_refit_only_both": {
+  "s3h": [
+   10,
+   4,
+   32
+  ],
+  "s4h": [
+   20,
+   3,
+   24
+  ],
+  "s5e": [
+   22,
+   4,
+   18
+  ]
+ },
+ "per_row": {
+  "s3h": {
+   "D": 6,
+   "clears": {
+    "safe215": 42,
+    "safe_skip": 36
+   },
+   "mean_value": {
+    "safe215": 19116.3125,
+    "safe_skip": 17947.604166666668
+   },
+   "pairs": 48,
+   "ratio": 1.0651177907914822
+  },
+  "s4h": {
+   "D": 17,
+   "clears": {
+    "safe215": 44,
+    "safe_skip": 27
+   },
+   "mean_value": {
+    "safe215": 19592.3125,
+    "safe_skip": 17163.3125
+   },
+   "pairs": 48,
+   "ratio": 1.1415227975368973
+  },
+  "s5e": {
+   "D": 18,
+   "clears": {
+    "safe215": 40,
+    "safe_skip": 22
+   },
+   "mean_value": {
+    "safe215": 27500.854166666668,
+    "safe_skip": 21648.104166666668
+   },
+   "pairs": 48,
+   "ratio": 1.2703585475633452
+  }
+ },
+ "ref": "safe_skip",
+ "report_only": true,
+ "table": {
+  "ce": {
+   "alarms": {
+    "alarm_at_the_hit": 301,
+    "alarm_in_last_30": 526,
+    "alive": 2029615,
+    "decisions": 2056737,
+    "hits": 648,
+    "no_alarm_in_30": 52,
+    "override_decisions": 63550,
+    "overrides_per_1000_alive": 31.311357080037347,
+    "share_alarm_in_last_30": 0.8117283950617284
+   },
+   "by_killer": {
+    "body": {
+     "hits": 25,
+     "per_1000": 0.012317607033846321
+    },
+    "laser": {
+     "hits": 142,
+     "per_1000": 0.0699640079522471
+    },
+    "projectile_end": {
+     "hits": 458,
+     "per_1000": 0.22565856086006458
+    },
+    "projectile_swept_only": {
+     "hits": 23,
+     "per_1000": 0.011332198471138614
+    }
+   },
+   "clears": 42,
+   "games": 144,
+   "hits_per_1000": 0.3192723743172966,
+   "mean_value": 16267.805555555555,
+   "recall": {
+    "hits": 648,
+    "hits_bomb_allowed": 284,
+    "recall": 0.8838028169014085,
+    "saved": 251
+   },
+   "unsafe_in_play": 0.03131135708003735
+  },
+  "own215": {
+   "alarms": {
+    "alarm_at_the_hit": 311,
+    "alarm_in_last_30": 576,
+    "alive": 2057057,
+    "decisions": 2084042,
+    "hits": 750,
+    "no_alarm_in_30": 76,
+    "override_decisions": 72078,
+    "overrides_per_1000_alive": 35.03937907408497,
+    "share_alarm_in_last_30": 0.768
+   },
+   "by_killer": {
+    "body": {
+     "hits": 41,
+     "per_1000": 0.01993138741415527
+    },
+    "laser": {
+     "hits": 158,
+     "per_1000": 0.07680876125454958
+    },
+    "projectile_end": {
+     "hits": 509,
+     "per_1000": 0.2474408827757325
+    },
+    "projectile_swept_only": {
+     "hits": 42,
+     "per_1000": 0.02041751881450052
+    }
+   },
+   "clears": 45,
+   "games": 144,
+   "hits_per_1000": 0.3645985502589379,
+   "mean_value": 16526.4375,
+   "recall": {
+    "hits": 750,
+    "hits_bomb_allowed": 394,
+    "recall": 0.9060913705583756,
+    "saved": 357
+   },
+   "unsafe_in_play": 0.03503937907408497
+  },
+  "safe215": {
+   "alarms": {
+    "alarm_at_the_hit": 121,
+    "alarm_in_last_30": 278,
+    "alive": 2228451,
+    "decisions": 2248320,
+    "hits": 484,
+    "no_alarm_in_30": 98,
+    "override_decisions": 39544,
+    "overrides_per_1000_alive": 17.745061479924846,
+    "share_alarm_in_last_30": 0.5743801652892562
+   },
+   "by_killer": {
+    "body": {
+     "hits": 39,
+     "per_1000": 0.017500945724182402
+    },
+    "laser": {
+     "hits": 151,
+     "per_1000": 0.06776007190644982
+    },
+    "projectile_end": {
+     "hits": 281,
+     "per_1000": 0.1260965576537245
+    },
+    "projectile_swept_only": {
+     "hits": 13,
+     "per_1000": 0.005833648574727467
+    }
+   },
+   "clears": 126,
+   "games": 144,
+   "hits_per_1000": 0.21719122385908418,
+   "mean_value": 22069.82638888889,
+   "recall": {
+    "hits": 484,
+    "hits_bomb_allowed": 212,
+    "recall": 0.9622641509433962,
+    "saved": 204
+   },
+   "unsafe_in_play": 0.017745061479924846
+  },
+  "safe_skip": {
+   "alarms": {
+    "alarm_at_the_hit": 119,
+    "alarm_in_last_30": 303,
+    "alive": 2116258,
+    "decisions": 2139776,
+    "hits": 476,
+    "no_alarm_in_30": 89,
+    "override_decisions": 34181,
+    "overrides_per_1000_alive": 16.151622344723563,
+    "share_alarm_in_last_30": 0.6365546218487395
+   },
+   "by_killer": {
+    "body": {
+     "hits": 39,
+     "per_1000": 0.01842875490606533
+    },
+    "laser": {
+     "hits": 142,
+     "per_1000": 0.06709956914516094
+    },
+    "projectile_end": {
+     "hits": 280,
+     "per_1000": 0.13230900958200748
+    },
+    "projectile_swept_only": {
+     "hits": 15,
+     "per_1000": 0.007087982656178973
+    }
+   },
+   "clears": 85,
+   "games": 144,
+   "hits_per_1000": 0.22492531628941273,
+   "mean_value": 18919.67361111111,
+   "recall": {
+    "hits": 476,
+    "hits_bomb_allowed": 161,
+    "recall": 0.84472049689441,
+    "saved": 136
+   },
+   "unsafe_in_play": 0.016151622344723563
+  }
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "job_id": "m142-cp1-20261215",
+ "entry": "research/rsi/m142_lunatic_fresh.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M142 CP1 = final (M142 preregistration, lane B), shards [0, 1, 2] of 6: S2L 180000-180031 + S4L 180100-180131 with B89-COMBO, S3L 180200-180231 with the M121 ARM, x 3 lineages (20k, Bombs), 288 episodes in total; per-shard hard stop 675,000; two specs share one job_id",
+ "matrix": [
+  {
+   "name": "cp1-s0",
+   "args": [
+    "m142-cp1",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "675000"
+   ]
+  },
+  {
+   "name": "cp1-s1",
+   "args": [
+    "m142-cp1",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "675000"
+   ]
+  },
+  {
+   "name": "cp1-s2",
+   "args": [
+    "m142-cp1",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "675000"
+   ]
+  }
+ ]
+}

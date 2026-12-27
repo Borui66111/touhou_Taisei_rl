@@ -1,0 +1,399 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "decisions": 220346,
+ "driver_sha256": "48d1b3e97cc06d080412929b3766bfe213160001755e44ff9e92d889b2a37368",
+ "identity": {
+  "decisions": 19496,
+  "decisions_equal": true,
+  "equal": {
+   "aim_record": true,
+   "bomb_record": true,
+   "cap": true,
+   "comb_record": true,
+   "compare_record": true,
+   "contact_record": true,
+   "db_record": true,
+   "decisions": true,
+   "difficulty": true,
+   "difficulty_values": true,
+   "fallbacks": true,
+   "guard_rows": true,
+   "hold_alive_requests_equal": true,
+   "hold_alive_requests_equal_full": true,
+   "hold_cancelled_equal": true,
+   "hold_decisions": true,
+   "hold_my_pinned_arm_is_ref": true,
+   "hold_my_pinned_cancelled_nothing": true,
+   "hold_pinned_record_holds_the_survivors": true,
+   "hold_ref_arm_is_hold1": true,
+   "learned_record": true,
+   "life5_record": true,
+   "m97obs_record": true,
+   "mechanism": true,
+   "model_sha256": true,
+   "moving_record": true,
+   "overrides": true,
+   "report": true,
+   "seed": true,
+   "shield": true,
+   "stage": true,
+   "stage_record": true,
+   "swept_record": true,
+   "trace": true,
+   "value20": true
+  },
+  "hold": {
+   "alive_requests_equal": true,
+   "alive_requests_equal_full": true,
+   "cancelled_count": 2650,
+   "cancelled_equal": true,
+   "decisions": true,
+   "hold_record_byte_equal_expected_false": false,
+   "my_pinned_arm_is_ref": true,
+   "my_pinned_cancelled_nothing": true,
+   "pinned_record_holds_the_survivors": true,
+   "ref_arm_is_hold1": true
+  },
+  "mechanism": {
+   "alive_requests": 2656,
+   "bomb_within_window": 283,
+   "by_seed": {
+    "48500/182906": 2650
+   },
+   "by_source": {
+    "both": 126,
+    "learned": 220,
+    "rule": 2304
+   },
+   "by_stock": {
+    "1": 2650
+   },
+   "cancelled": 2650,
+   "cancelled_per_episode": 2650.0,
+   "decisions": 19496,
+   "episodes": 1,
+   "hit_within_window": 282,
+   "neither": 2367,
+   "not_alive_requests": 22,
+   "window": 600
+  },
+  "pass": true,
+  "ref": "evidence/m186_move_stack_20261222/final/s5l/m186_move_move_of_48500/bomb/182906",
+  "ref_decisions": 19496,
+  "side_records_bad": []
+ },
+ "identity_ref": [
+  "s5l",
+  48500,
+  182906,
+  "evidence/m186_move_stack_20261222/final/s5l/m186_move_move_of_48500/bomb/182906"
+ ],
+ "library_sha256": "2aa28829a95968e59d4e1b37cebec38e787582ec3844f7089de4986ca8ba9d87",
+ "models": {
+  "m194_dbonly_move_of_48500": {
+   "committed": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+   "sha256": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43"
+  },
+  "m194_dbonly_move_of_48600": {
+   "committed": "7bcfadd6121ec6e136cd60e89789e0ee7fb04d33f7158110b9687a94b599681a",
+   "sha256": "7bcfadd6121ec6e136cd60e89789e0ee7fb04d33f7158110b9687a94b599681a"
+  },
+  "m194_dbonly_move_of_48700": {
+   "committed": "89ac602cc1a513f092ec9dc15d3a1384d1b9e4d0d02543af050a5a6397d9fc43",
+   "sha256": "89ac602cc1a513f092ec9dc15d3a1384d1b9e4d0d02543af050a5a6397d9fc43"
+  },
+  "m194_hold2_move_of_48500": {
+   "committed": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+   "sha256": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43"
+  },
+  "m194_hold2_move_of_48600": {
+   "committed": "7bcfadd6121ec6e136cd60e89789e0ee7fb04d33f7158110b9687a94b599681a",
+   "sha256": "7bcfadd6121ec6e136cd60e89789e0ee7fb04d33f7158110b9687a94b599681a"
+  },
+  "m194_hold2_move_of_48700": {
+   "committed": "89ac602cc1a513f092ec9dc15d3a1384d1b9e4d0d02543af050a5a6397d9fc43",
+   "sha256": "89ac602cc1a513f092ec9dc15d3a1384d1b9e4d0d02543af050a5a6397d9fc43"
+  },
+  "m194_id_move_of_48500": {
+   "committed": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+   "sha256": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43"
+  },
+  "m194_id_move_of_48600": {
+   "committed": "7bcfadd6121ec6e136cd60e89789e0ee7fb04d33f7158110b9687a94b599681a",
+   "sha256": "7bcfadd6121ec6e136cd60e89789e0ee7fb04d33f7158110b9687a94b599681a"
+  },
+  "m194_id_move_of_48700": {
+   "committed": "89ac602cc1a513f092ec9dc15d3a1384d1b9e4d0d02543af050a5a6397d9fc43",
+   "sha256": "89ac602cc1a513f092ec9dc15d3a1384d1b9e4d0d02543af050a5a6397d9fc43"
+  }
+ },
+ "pass": true,
+ "pins": {
+  "m173_stack_base.py": "ef21601369b355148e711a2f87b48d7bb0743de19084cc9856303bbcbed6dfcd",
+  "m175_shield_inputs_train.py": "dcd3888fb72a2d202634cec1ba84b266dfd1d76564f68ee3e36877b7e090630f",
+  "m182_cp1_eval.py": "79a4b7a08bc24409601e840eb2251cbfb7e523847b63167d89b77b876be6acd4",
+  "m182_late_refit.py": "3420495a994b1da6a3c3b3203029eeae5d90280490d5ab340e3d14f0fa19cd87",
+  "m186_move_stack.py": "9167612cc86b2c9cc14caf03c9c9fe51f66698660bef66a4104e684c2ed3107b"
+ },
+ "pipeline": {
+  "dbonly": {
+   "alive_requests": 591,
+   "cancelled": 591,
+   "cancelled_by_source": {
+    "both": 83,
+    "learned": 387,
+    "rule": 121
+   },
+   "cancelled_by_stock": {
+    "1": 230,
+    "3": 361
+   },
+   "cancelled_while_not_alive": false,
+   "cap": 40000,
+   "cleared": true,
+   "deaths": 2,
+   "decisions": 30410,
+   "endings": {
+    "alive_when_cut": 0,
+    "clear_frames": {
+     "max": 30410,
+     "median": 30410,
+     "min": 30410
+    },
+    "cleared": 1,
+    "clears_by_30000": 0,
+    "cut_episodes": [],
+    "episodes": 1,
+    "lost": 0,
+    "share_cut_above_5_percent": false
+   },
+   "frames": 30410,
+   "genuine": [
+    true,
+    []
+   ],
+   "hold2": {
+    "arm": "dbonly",
+    "decisions": 30410,
+    "threshold": null
+   },
+   "m186": {
+    "add_in": true,
+    "class": "WithSkip",
+    "input_dim": 630,
+    "model_sha256": "7bcfadd6121ec6e136cd60e89789e0ee7fb04d33f7158110b9687a94b599681a"
+   },
+   "mechanism": {
+    "alive_requests": 591,
+    "bomb_within_window": 245,
+    "by_seed": {
+     "48600/187757": 591
+    },
+    "by_source": {
+     "both": 83,
+     "learned": 387,
+     "rule": 121
+    },
+    "by_stock": {
+     "1": 230,
+     "3": 361
+    },
+    "cancelled": 591,
+    "cancelled_per_episode": 591.0,
+    "decisions": 30410,
+    "episodes": 1,
+    "hit_within_window": 241,
+    "neither": 346,
+    "not_alive_requests": 28,
+    "window": 600
+   },
+   "not_alive_requests": 28,
+   "overrides": {
+    "decisions": 30410,
+    "fallbacks_per_1000": 45.64288063137126,
+    "overrides": 2067,
+    "per_1000": 67.97106215060835
+   },
+   "pinned_alive_requests": 0,
+   "pinned_cancelled": 0,
+   "pinned_hold": {
+    "arm": "ref",
+    "decisions": 30410
+   },
+   "replay": {
+    "deaths": 2,
+    "digest_equal": true,
+    "pass": true,
+    "steps": 30410,
+    "won": true
+   },
+   "seed": 187757,
+   "side_records_bad": [],
+   "skip": {
+    "class": "WithSkip",
+    "model_sha256": "7bcfadd6121ec6e136cd60e89789e0ee7fb04d33f7158110b9687a94b599681a",
+    "skip": true,
+    "skip_weight_sha256": "c4152dc0fcfef3a763f5506c1cea6bdc314261f706a6cbe9e89def3c207f206a"
+   },
+   "swept": {
+    "calls": 30411,
+    "independent": true,
+    "independent_mismatches": 0
+   },
+   "threshold": null
+  },
+  "hold2": {
+   "alive_requests": 551,
+   "cancelled": 542,
+   "cancelled_by_source": {
+    "both": 48,
+    "learned": 398,
+    "rule": 96
+   },
+   "cancelled_by_stock": {
+    "2": 542
+   },
+   "cancelled_while_not_alive": false,
+   "cap": 40000,
+   "cleared": true,
+   "deaths": 3,
+   "decisions": 30000,
+   "endings": {
+    "alive_when_cut": 0,
+    "clear_frames": {
+     "max": 30000,
+     "median": 30000,
+     "min": 30000
+    },
+    "cleared": 1,
+    "clears_by_30000": 0,
+    "cut_episodes": [],
+    "episodes": 1,
+    "lost": 0,
+    "share_cut_above_5_percent": false
+   },
+   "frames": 30000,
+   "genuine": [
+    true,
+    []
+   ],
+   "hold2": {
+    "arm": "hold2",
+    "decisions": 30000,
+    "threshold": 2
+   },
+   "m186": {
+    "add_in": true,
+    "class": "WithSkip",
+    "input_dim": 630,
+    "model_sha256": "7bcfadd6121ec6e136cd60e89789e0ee7fb04d33f7158110b9687a94b599681a"
+   },
+   "mechanism": {
+    "alive_requests": 551,
+    "bomb_within_window": 198,
+    "by_seed": {
+     "48600/187756": 542
+    },
+    "by_source": {
+     "both": 48,
+     "learned": 398,
+     "rule": 96
+    },
+    "by_stock": {
+     "2": 542
+    },
+    "cancelled": 542,
+    "cancelled_per_episode": 542.0,
+    "decisions": 30000,
+    "episodes": 1,
+    "hit_within_window": 196,
+    "neither": 344,
+    "not_alive_requests": 55,
+    "window": 600
+   },
+   "not_alive_requests": 55,
+   "overrides": {
+    "decisions": 30000,
+    "fallbacks_per_1000": 75.83333333333333,
+    "overrides": 2748,
+    "per_1000": 91.6
+   },
+   "pinned_alive_requests": 9,
+   "pinned_cancelled": 0,
+   "pinned_hold": {
+    "arm": "ref",
+    "decisions": 30000
+   },
+   "replay": {
+    "deaths": 3,
+    "digest_equal": true,
+    "pass": true,
+    "steps": 30000,
+    "won": true
+   },
+   "seed": 187756,
+   "side_records_bad": [],
+   "skip": {
+    "class": "WithSkip",
+    "model_sha256": "7bcfadd6121ec6e136cd60e89789e0ee7fb04d33f7158110b9687a94b599681a",
+    "skip": true,
+    "skip_weight_sha256": "c4152dc0fcfef3a763f5506c1cea6bdc314261f706a6cbe9e89def3c207f206a"
+   },
+   "swept": {
+    "calls": 30001,
+    "independent": true,
+    "independent_mismatches": 0
+   },
+   "threshold": 2
+  }
+ },
+ "seconds_per_1000_decisions": {
+  "episode_identity_id": 95.0,
+  "pipeline_dbonly": 86.2,
+  "pipeline_dbonly_attempt1": 45.2,
+  "pipeline_hold2": 87.8,
+  "pipeline_hold2_attempt1": 37.2,
+  "replay_dbonly": 1.5,
+  "replay_hold2": 1.5
+ },
+ "seed_scan": {
+  "blocks": {
+   "187756-187761": {
+    "block": [
+     187756,
+     187761
+    ],
+    "block_value_hits": [],
+    "files_scanned": 564150,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 271739,
+    "used_overlaps": []
+   }
+  },
+  "free": true,
+  "panel_seeds_reused_on_purpose": [
+   182856,
+   182919
+  ]
+ },
+ "switches": {
+  "aim": true,
+  "contact": "ltc",
+  "db": true,
+  "hold1": false,
+  "life5": true
+ },
+ "task": "M194",
+ "thresholds": {
+  "dbonly": null,
+  "hold2": 2,
+  "id": 1
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "job_id": "m157-cp1-zero179-20261216",
+ "entry": "research/rsi/m157_swept_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M157 CP1 ZERO (lane B; prereg T-20261128-510; report only): SCALE-179 with swept inputs, learned-only, M153's CP1 seeds; 3 shards of 40 episodes, stop = own worst case.",
+ "matrix": [
+  {
+   "name": "cp1-zero-s0",
+   "args": [
+    "m157-cp1",
+    "--who",
+    "zero179",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "800600"
+   ]
+  },
+  {
+   "name": "cp1-zero-s1",
+   "args": [
+    "m157-cp1",
+    "--who",
+    "zero179",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "800600"
+   ]
+  },
+  {
+   "name": "cp1-zero-s2",
+   "args": [
+    "m157-cp1",
+    "--who",
+    "zero179",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "800600"
+   ]
+  }
+ ]
+}

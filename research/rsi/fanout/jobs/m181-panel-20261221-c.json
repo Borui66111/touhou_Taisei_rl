@@ -1,0 +1,39 @@
+{
+ "job_id": "m181-panel-20261221",
+ "entry": "research/rsi/m181_fresh_panel.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M181 (lane B; prereg T-20261128-609): LATE-251 / SAFE-251 / SAFE-215 alone, fresh five-row panel; shards 6-8 of 18 (total if all stop 16,999,994 <= 17M).",
+ "matrix": [
+  {
+   "name": "cp2-s6",
+   "args": [
+    "m181-panel",
+    "--shard",
+    "6",
+    "--hard-stop",
+    "927334"
+   ]
+  },
+  {
+   "name": "cp2-s7",
+   "args": [
+    "m181-panel",
+    "--shard",
+    "7",
+    "--hard-stop",
+    "927334"
+   ]
+  },
+  {
+   "name": "cp2-s8",
+   "args": [
+    "m181-panel",
+    "--shard",
+    "8",
+    "--hard-stop",
+    "927334"
+   ]
+  }
+ ]
+}

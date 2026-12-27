@@ -1,0 +1,30 @@
+W: video>video_update_mode_lists: No available fullscreen modes
+W: video>video_update_mode_lists: No available fullscreen modes
+E: i18n>i18n_set_locale: SDL_GetPreferredLocales() failed: 
+E: progress>progress_open_file_read: VFS error: Can't open 'storage/progress.zst': SDL error: Couldn't open /tmp/taisei-sim-u7RlLi/progress.zst: No such file or directory; trying legacy path
+E: progress>progress_open_file_read: VFS error: Can't open 'storage/progress.dat': SDL error: Couldn't open /tmp/taisei-sim-u7RlLi/progress.dat: No such file or directory
+E: util/kvparser>parse_keyvalue_file_cb: VFS error: Node 'res/shader/global.pp' does not exist
+E: resource>load_resource_finish: Failed to load postprocessing pipeline 'global' from 'res/shader/global.pp'
+Traceback (most recent call last):
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m198_bomb_supply.py", line 621, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m198_bomb_supply.py", line 616, in main
+    return {'replay': cmd_replay, 'local': cmd_local, 'step0': cmd_step0, 'm198-cp1': cmd_runner, 'collect': cmd_collect,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            'recompute': cmd_recompute, 'stops': cmd_stops}[a.mode](a)
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m198_bomb_supply.py", line 387, in cmd_replay
+    return g61.cmd_replay(a)
+           ~~~~~~~~~~~~~~^^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m161_one_credit.py", line 215, in cmd_replay
+    game, eq, n, tail = wg.GameNative(a.library, a.resource_path), [], 0, []
+                        ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/whole_game.py", line 106, in __init__
+    f = self.real.lib.taisei_sim_next_stage
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/ctypes/__init__.py", line 414, in __getattr__
+    func = self.__getitem__(name)
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/ctypes/__init__.py", line 419, in __getitem__
+    func = self._FuncPtr((name_or_ordinal, self))
+AttributeError: /home/runner/work/_temp/taisei-sim-rebuild/install/usr/local/lib/x86_64-linux-gnu/libtaisei_sim.so: undefined symbol: taisei_sim_next_stage. Did you mean: 'taisei_sim_get_state'?

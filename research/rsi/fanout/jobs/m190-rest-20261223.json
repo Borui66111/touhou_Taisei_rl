@@ -1,0 +1,19 @@
+{
+ "job_id": "m190-rest-20261223",
+ "entry": "research/rsi/m190_move_whole_game.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M190 rest (lane A; prereg T-20261128-637, Amendment A T-20261128-638): the last 2 MOVE whole Lunatic games (48600 / 173282, 48700 / 173282) after all 46 main shards were committed (rc 0); stop 300,180 = their own worst case (rest-stops: used 5,105,744, room 2,244,166; total if all stop 5,556,014 <= hard 7.5M).",
+ "matrix": [
+  {
+   "name": "rest-s0",
+   "args": [
+    "m190-rest",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "300180"
+   ]
+  }
+ ]
+}

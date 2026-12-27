@@ -1,0 +1,39 @@
+{
+ "job_id": "m156-cp1-20261216",
+ "entry": "research/rsi/m156_life5.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M156 CP1 = final (lane A; prereg T-20261128-506): rule LIFE5 on the DB stack, S5E / S5N / S5H / S5L; shards 0,1,2 of 6, 32 episodes each, stops 738134, 738134, 738134",
+ "matrix": [
+  {
+   "name": "cp1-s0",
+   "args": [
+    "m156-cp1",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "738134"
+   ]
+  },
+  {
+   "name": "cp1-s1",
+   "args": [
+    "m156-cp1",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "738134"
+   ]
+  },
+  {
+   "name": "cp1-s2",
+   "args": [
+    "m156-cp1",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "738134"
+   ]
+  }
+ ]
+}

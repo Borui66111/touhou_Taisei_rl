@@ -1,0 +1,23 @@
+{
+ "job_id": "m180-train-cont-20261221",
+ "entry": "research/rsi/m180_moving_labels.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M180 Amendment W1 (lane A): 48600's segment 1 continued after its wall stop at 231, indices 232..233; the hard stop 251,008 ends the job at 233 (expected rc 1).",
+ "matrix": [
+  {
+   "name": "train-safe-48600",
+   "args": [
+    "m180-cont",
+    "--parent",
+    "48600",
+    "--from-job",
+    "m180-train-20261221",
+    "--k",
+    "231",
+    "--hard-stop",
+    "251008"
+   ]
+  }
+ ]
+}

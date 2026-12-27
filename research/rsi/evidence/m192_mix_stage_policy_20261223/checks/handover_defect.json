@@ -1,0 +1,177 @@
+{
+ "every_bomb_fragment_fall_is_one_bomb_gained": true,
+ "mix": {
+  "balance_failure_games": 0,
+  "bomb_fragment_rows": [
+   {
+    "bombs_after": 2,
+    "bombs_before": 1,
+    "fragments": [
+     447,
+     47
+    ],
+    "fragments_delta": -400
+   },
+   {
+    "bombs_after": 2,
+    "bombs_before": 1,
+    "fragments": [
+     492,
+     92
+    ],
+    "fragments_delta": -400
+   },
+   {
+    "bombs_after": 1,
+    "bombs_before": 0,
+    "fragments": [
+     435,
+     35
+    ],
+    "fragments_delta": -400
+   },
+   {
+    "bombs_after": 1,
+    "bombs_before": 0,
+    "fragments": [
+     423,
+     23
+    ],
+    "fragments_delta": -400
+   },
+   {
+    "bombs_after": 2,
+    "bombs_before": 1,
+    "fragments": [
+     455,
+     55
+    ],
+    "fragments_delta": -400
+   },
+   {
+    "bombs_after": 1,
+    "bombs_before": 0,
+    "fragments": [
+     460,
+     60
+    ],
+    "fragments_delta": -400
+   },
+   {
+    "bombs_after": 1,
+    "bombs_before": 0,
+    "fragments": [
+     439,
+     39
+    ],
+    "fragments_delta": -400
+   },
+   {
+    "bombs_after": 1,
+    "bombs_before": 0,
+    "fragments": [
+     437,
+     37
+    ],
+    "fragments_delta": -400
+   }
+  ],
+  "flagged": 22,
+  "games_reaching_stage_6": 48,
+  "kinds": {
+   "bomb_fragments": 8,
+   "stored_power": 16
+  },
+  "not_exact_games": 0,
+  "stored_power_spans": [
+   -150,
+   -143,
+   -142,
+   -140,
+   -135,
+   -130,
+   -128,
+   -125,
+   -120,
+   -116,
+   -110,
+   -105,
+   -95
+  ]
+ },
+ "rule": "driver handover(): a game is flagged iff any of ('lives', 'bombs', 'life_fragments', 'bomb_fragments', 'stored_power', 'point_item_value', 'score', 'graze', 'deaths', 'bombs_used') is smaller at the start of Stage 6 than at the end of Stage 5",
+ "safe215_comparator_hard_no_switch": {
+  "balance_failure_games": null,
+  "bomb_fragment_rows": [
+   {
+    "bombs_after": 1,
+    "bombs_before": 0,
+    "fragments": [
+     460,
+     60
+    ],
+    "fragments_delta": -400
+   }
+  ],
+  "flagged": 18,
+  "games_reaching_stage_6": 48,
+  "kinds": {
+   "bomb_fragments": 1,
+   "stored_power": 17
+  },
+  "not_exact_games": 0,
+  "stored_power_spans": [
+   -139,
+   -138,
+   -135,
+   -127,
+   -124,
+   -121,
+   -120,
+   -115,
+   -113,
+   -108,
+   -105,
+   -100,
+   -95
+  ]
+ },
+ "safe215_comparator_lunatic_no_switch": {
+  "balance_failure_games": null,
+  "bomb_fragment_rows": [
+   {
+    "bombs_after": 1,
+    "bombs_before": 0,
+    "fragments": [
+     417,
+     17
+    ],
+    "fragments_delta": -400
+   }
+  ],
+  "flagged": 19,
+  "games_reaching_stage_6": 48,
+  "kinds": {
+   "bomb_fragments": 1,
+   "stored_power": 18
+  },
+  "not_exact_games": 0,
+  "stored_power_spans": [
+   -137,
+   -133,
+   -130,
+   -129,
+   -127,
+   -125,
+   -115,
+   -110,
+   -105,
+   -100
+  ]
+ },
+ "source": {
+  "comparator_games": "evidence/m178_safe_base_fresh_20261219/cp1/safe/games",
+  "mix_result": "result.json"
+ },
+ "the_check_does_not_discriminate_the_composition": true
+}

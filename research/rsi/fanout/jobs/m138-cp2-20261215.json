@@ -1,0 +1,39 @@
+{
+ "job_id": "m138-cp2-20261215",
+ "entry": "research/rsi/m138_lunatic_rows.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M138 CP2 (prereg T-20261128-445; CP1 T-20261128-448, lane B): chosen stack only on dev 42152-42167 (20k): S2 Lunatic K1 B89-COMBO, S4 Lunatic K1 B89-COMBO, S3 Lunatic K2 M121 ARM; 48 eps per job; per-job hard stop 960,720 (= worst; cp2-launch ok); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp2-48500",
+   "args": [
+    "m138-cp2",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "960720"
+   ]
+  },
+  {
+   "name": "cp2-48600",
+   "args": [
+    "m138-cp2",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "960720"
+   ]
+  },
+  {
+   "name": "cp2-48700",
+   "args": [
+    "m138-cp2",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "960720"
+   ]
+  }
+ ]
+}

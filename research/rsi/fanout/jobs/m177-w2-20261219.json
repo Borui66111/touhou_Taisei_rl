@@ -1,0 +1,39 @@
+{
+ "job_id": "m177-w2-20261219",
+ "entry": "research/rsi/m177_alone_whole_game.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M177 (lane A; prereg T-20261128-586): shards 9-11 of 12, launched after launch-gate passed (shards 0-8 committed; step 0 + charged + 3 new stops + replay reserve = 5,374,861 <= 6,000,000). Stop 600,360 each.",
+ "matrix": [
+  {
+   "name": "cp1-s9",
+   "args": [
+    "m177-w2",
+    "--shard",
+    "9",
+    "--hard-stop",
+    "600360"
+   ]
+  },
+  {
+   "name": "cp1-s10",
+   "args": [
+    "m177-w2",
+    "--shard",
+    "10",
+    "--hard-stop",
+    "600360"
+   ]
+  },
+  {
+   "name": "cp1-s11",
+   "args": [
+    "m177-w2",
+    "--shard",
+    "11",
+    "--hard-stop",
+    "600360"
+   ]
+  }
+ ]
+}

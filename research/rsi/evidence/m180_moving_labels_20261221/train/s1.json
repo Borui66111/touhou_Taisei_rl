@@ -1,0 +1,428 @@
+{
+ "audit": {
+  "new_inputs_equal": {
+   "48500": true,
+   "48600": true,
+   "48700": true
+  },
+  "pass": true,
+  "per_lineage": {
+   "48500": true,
+   "48600": true,
+   "48700": true
+  }
+ },
+ "checkpoint": "S1",
+ "decisions": 2157568,
+ "indices": [
+  216,
+  233
+ ],
+ "lineages_without_held_key_label": [
+  48500,
+  48600,
+  48700
+ ],
+ "pass_all": true,
+ "per_lineage": {
+  "48500": {
+   "amendment_a": null,
+   "chain_dir": "fanout/results/m180-train-20261221/train-safe-48500/m180_safe_of_48500",
+   "conditions": {
+    "complete": true,
+    "first_parent": true,
+    "links": true,
+    "manifests": true,
+    "model_sha": true,
+    "phases": true,
+    "seeds_once": true,
+    "stops": true,
+    "window_caps": true,
+    "windows": true
+   },
+   "cpu": [
+    "AMD EPYC 9V74 80-Core Processor"
+   ],
+   "decisions": 652288,
+   "episodes": 44,
+   "failed_phases": {},
+   "held_key": {
+    "cases": {},
+    "held_key_by_phase": {},
+    "held_key_labels": 0,
+    "limits": {
+     "labels": 10,
+     "phases": 2
+    },
+    "ok": true,
+    "phases": 18,
+    "strict_failures": []
+   },
+   "jobs": [
+    "m180-train-20261221"
+   ],
+   "last_completed_index": 233,
+   "links": [],
+   "model_sha256": "ba78cf866edfa725d700e8563c19c0a05f5909bac0384f0187d50794d5ed0eee",
+   "pass": true,
+   "rc": [
+    0
+   ],
+   "runs": [
+    "50738761125"
+   ],
+   "seeds": [
+    173288,
+    173331
+   ],
+   "strict_labels_ok": true,
+   "wall_s": [
+    14169.1
+   ]
+  },
+  "48600": {
+   "amendment_a": null,
+   "chain_dir": "fanout/results/m180-train-cont-20261221/train-safe-48600/m180_safe_of_48600",
+   "conditions": {
+    "complete": true,
+    "first_parent": true,
+    "links": true,
+    "manifests": true,
+    "model_sha": true,
+    "phases": true,
+    "seeds_once": true,
+    "stops": true,
+    "window_caps": true,
+    "windows": true
+   },
+   "cpu": [
+    "AMD EPYC 7763 64-Core Processor",
+    "AMD EPYC 9V45 96-Core Processor"
+   ],
+   "decisions": 852992,
+   "episodes": 45,
+   "failed_phases": {},
+   "held_key": {
+    "cases": {},
+    "held_key_by_phase": {},
+    "held_key_labels": 0,
+    "limits": {
+     "labels": 10,
+     "phases": 2
+    },
+    "ok": true,
+    "phases": 18,
+    "strict_failures": []
+   },
+   "jobs": [
+    "m180-train-20261221",
+    "m180-train-cont-20261221"
+   ],
+   "last_completed_index": 233,
+   "links": [
+    {
+     "from": "m180-train-20261221",
+     "k": 231,
+     "ok": true,
+     "resume_sha256": "5ec6fb101c64f607663dc8d9befb3fa5d8cc2f4f5c46990235d463a978a51953",
+     "to": "m180-train-cont-20261221"
+    }
+   ],
+   "model_sha256": "4b1e78f69f486d8b627c6eaefff27250542dfd5d33dd2b3989b28f917f5548fa",
+   "pass": true,
+   "rc": [
+    1,
+    1
+   ],
+   "runs": [
+    "50738761125",
+    "50786418492"
+   ],
+   "seeds": [
+    173488,
+    173532
+   ],
+   "strict_labels_ok": true,
+   "wall_s": [
+    17404.9,
+    3112.4
+   ]
+  },
+  "48700": {
+   "amendment_a": null,
+   "chain_dir": "fanout/results/m180-train-20261221/train-safe-48700/m180_safe_of_48700",
+   "conditions": {
+    "complete": true,
+    "first_parent": true,
+    "links": true,
+    "manifests": true,
+    "model_sha": true,
+    "phases": true,
+    "seeds_once": true,
+    "stops": true,
+    "window_caps": true,
+    "windows": true
+   },
+   "cpu": [
+    "AMD EPYC 9V74 80-Core Processor"
+   ],
+   "decisions": 652288,
+   "episodes": 46,
+   "failed_phases": {},
+   "held_key": {
+    "cases": {},
+    "held_key_by_phase": {},
+    "held_key_labels": 0,
+    "limits": {
+     "labels": 10,
+     "phases": 2
+    },
+    "ok": true,
+    "phases": 18,
+    "strict_failures": []
+   },
+   "jobs": [
+    "m180-train-20261221"
+   ],
+   "last_completed_index": 233,
+   "links": [],
+   "model_sha256": "1bcb7963182ee5414245414276911c9c596fc146cc936b501516a3e2d157405a",
+   "pass": true,
+   "rc": [
+    0
+   ],
+   "runs": [
+    "50738761125"
+   ],
+   "seeds": [
+    173688,
+    173733
+   ],
+   "strict_labels_ok": true,
+   "wall_s": [
+    15849.4
+   ]
+  }
+ },
+ "report_only": {
+  "add_in_norm": {
+   "48500": 3.3439290523529053,
+   "48600": 3.0515668392181396,
+   "48700": 3.264150857925415
+  },
+  "by_12_phases": {
+   "216-227": {
+    "alive": 892993,
+    "early": {
+     "alive": 741458,
+     "hits": 256,
+     "hits_per_1000": 0.3452656792427892,
+     "killers": {
+      "body": 16,
+      "laser": 14,
+      "projectile_end": 207,
+      "projectile_swept_only": 19
+     },
+     "laser_per_1000": 0.018881716833590034,
+     "rows": 749008
+    },
+    "hits": 328,
+    "hits_per_1000": 0.36730411100646926,
+    "late": {
+     "alive": 151535,
+     "hits": 72,
+     "hits_per_1000": 0.47513775695383903,
+     "killers": {
+      "body": 11,
+      "laser": 15,
+      "projectile_end": 42,
+      "projectile_swept_only": 4
+     },
+     "laser_per_1000": 0.09898703269871646,
+     "rows": 154160
+    },
+    "phases": 36,
+    "unsafe_drawn": 0.0753196058576817,
+    "unsafe_greedy": 0.04757301452795614
+   },
+   "228-233": {
+    "alive": 446895,
+    "early": {
+     "alive": 373204,
+     "hits": 110,
+     "hits_per_1000": 0.2947449652200941,
+     "killers": {
+      "body": 6,
+      "laser": 4,
+      "projectile_end": 94,
+      "projectile_swept_only": 6
+     },
+     "laser_per_1000": 0.010717998735276148,
+     "rows": 376856
+    },
+    "hits": 139,
+    "hits_per_1000": 0.31103503060002907,
+    "late": {
+     "alive": 73691,
+     "hits": 29,
+     "hits_per_1000": 0.39353516711674424,
+     "killers": {
+      "body": 2,
+      "laser": 7,
+      "projectile_end": 20
+     },
+     "laser_per_1000": 0.0949912472350762,
+     "rows": 74728
+    },
+    "phases": 18,
+    "unsafe_drawn": 0.06424406845644524,
+    "unsafe_greedy": 0.03652450021746205
+   }
+  },
+  "by_stage": {
+   "S2": {
+    "early": {
+     "alive": 224758,
+     "hits": 54,
+     "hits_per_1000": 0.24025841126900935,
+     "killers": {
+      "body": 13,
+      "projectile_end": 39,
+      "projectile_swept_only": 2
+     },
+     "laser_per_1000": 0.0,
+     "rows": 225792
+    },
+    "late": {
+     "alive": 0,
+     "hits": 0,
+     "hits_per_1000": null,
+     "killers": {},
+     "laser_per_1000": null,
+     "rows": 0
+    }
+   },
+   "S3": {
+    "early": {
+     "alive": 370779,
+     "hits": 165,
+     "hits_per_1000": 0.4450090215465277,
+     "killers": {
+      "body": 3,
+      "laser": 6,
+      "projectile_end": 138,
+      "projectile_swept_only": 18
+     },
+     "laser_per_1000": 0.016182146238055552,
+     "rows": 376320
+    },
+    "late": {
+     "alive": 0,
+     "hits": 0,
+     "hits_per_1000": null,
+     "killers": {},
+     "laser_per_1000": null,
+     "rows": 0
+    }
+   },
+   "S4": {
+    "early": {
+     "alive": 240868,
+     "hits": 91,
+     "hits_per_1000": 0.3778002889549463,
+     "killers": {
+      "body": 3,
+      "laser": 3,
+      "projectile_end": 82,
+      "projectile_swept_only": 3
+     },
+     "laser_per_1000": 0.012454954580932294,
+     "rows": 243549
+    },
+    "late": {
+     "alive": 55899,
+     "hits": 49,
+     "hits_per_1000": 0.8765809764038712,
+     "killers": {
+      "body": 10,
+      "projectile_end": 37,
+      "projectile_swept_only": 2
+     },
+     "laser_per_1000": 0.0,
+     "rows": 57507
+    }
+   },
+   "S5": {
+    "early": {
+     "alive": 167198,
+     "hits": 45,
+     "hits_per_1000": 0.26914197538248064,
+     "killers": {
+      "body": 1,
+      "laser": 9,
+      "projectile_end": 33,
+      "projectile_swept_only": 2
+     },
+     "laser_per_1000": 0.05382839507649613,
+     "rows": 168573
+    },
+    "late": {
+     "alive": 56345,
+     "hits": 20,
+     "hits_per_1000": 0.3549560741858195,
+     "killers": {
+      "laser": 9,
+      "projectile_end": 10,
+      "projectile_swept_only": 1
+     },
+     "laser_per_1000": 0.15973023338361877,
+     "rows": 57219
+    }
+   },
+   "S6": {
+    "early": {
+     "alive": 111059,
+     "hits": 11,
+     "hits_per_1000": 0.0990464527863568,
+     "killers": {
+      "body": 2,
+      "projectile_end": 9
+     },
+     "laser_per_1000": 0.0,
+     "rows": 111630
+    },
+    "late": {
+     "alive": 112982,
+     "hits": 32,
+     "hits_per_1000": 0.2832309571436158,
+     "killers": {
+      "body": 3,
+      "laser": 13,
+      "projectile_end": 15,
+      "projectile_swept_only": 1
+     },
+     "laser_per_1000": 0.11506257633959392,
+     "rows": 114162
+    }
+   }
+  },
+  "m174_same_indices": {
+   "216-227": {
+    "alive": 894375,
+    "hits": 355,
+    "hits_per_1000": 0.3969252271139064
+   },
+   "228-233": {
+    "alive": 448168,
+    "hits": 139,
+    "hits_per_1000": 0.31015155031149033
+   }
+  },
+  "skip_norm": {
+   "48500": 5.987823009490967,
+   "48600": 5.91755485534668,
+   "48700": 6.11306095123291
+  }
+ },
+ "task": "M180"
+}

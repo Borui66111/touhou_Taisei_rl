@@ -1,0 +1,39 @@
+{
+ "job_id": "m164-cp1-20261217",
+ "entry": "research/rsi/m164_plan_shield.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M164 (lane B; prereg T-20261128-528): one-turn plans on top of SWEPT+BODY, ARM only, 6 shards of 24 episodes; shards 0,1,2, stops 640360 each",
+ "matrix": [
+  {
+   "name": "cp1-s0",
+   "args": [
+    "m164-cp1",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "640360"
+   ]
+  },
+  {
+   "name": "cp1-s1",
+   "args": [
+    "m164-cp1",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "640360"
+   ]
+  },
+  {
+   "name": "cp1-s2",
+   "args": [
+    "m164-cp1",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "640360"
+   ]
+  }
+ ]
+}

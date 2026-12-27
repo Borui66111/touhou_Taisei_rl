@@ -1,0 +1,39 @@
+{
+ "job_id": "vid9-render-20261218",
+ "entry": "research/rsi/vid9_whole_game_video.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "VID-9 (lane A, governance G4): the genuine renderer films stages 1-3 of the one committed Lunatic replay file. No simulator decision is played.",
+ "matrix": [
+  {
+   "name": "render-s1",
+   "args": [
+    "vid9-render",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "1"
+   ]
+  },
+  {
+   "name": "render-s2",
+   "args": [
+    "vid9-render",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "1"
+   ]
+  },
+  {
+   "name": "render-s3",
+   "args": [
+    "vid9-render",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,39 @@
+{
+ "job_id": "m153-cp2-20261216",
+ "entry": "research/rsi/m153_learned_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M153 CP2 primary (lane B; prereg T-20261128-504, CP1 PASS T-20261128-516): DBT-179 v SCALE-179 learned-only on new seeds, 480 episodes in 12 shards; spec d = shards 9,10,11",
+ "matrix": [
+  {
+   "name": "cp2-s9",
+   "args": [
+    "m153-cp2",
+    "--shard",
+    "9",
+    "--hard-stop",
+    "800600"
+   ]
+  },
+  {
+   "name": "cp2-s10",
+   "args": [
+    "m153-cp2",
+    "--shard",
+    "10",
+    "--hard-stop",
+    "800600"
+   ]
+  },
+  {
+   "name": "cp2-s11",
+   "args": [
+    "m153-cp2",
+    "--shard",
+    "11",
+    "--hard-stop",
+    "800600"
+   ]
+  }
+ ]
+}

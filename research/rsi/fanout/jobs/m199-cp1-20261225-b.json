@@ -1,0 +1,39 @@
+{
+ "job_id": "m199-cp1-20261225",
+ "entry": "research/rsi/m199_phase_release.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M199 CP1 (lane A; prereg T-20261128-664, step 0 Part A PASS): the FITTING segment -- M200's committed read-only boss observer, unchanged, attached to the OPEN-LOOP REPLAY of M195's own committed WGDB games (T-20261128-662), so the games cannot change. Each shard replays ONE committed whole Lunatic game, stop 150090 = the game's OWN worst case with label_procs 1, about 106,000 decisions per replay; the twelve committed games' own counts sum to exactly 1,277,000, inside the 1,450,000 cap. Digest equality of the replay to the committed game is a GATE. The runner builds the WHOLE-GAME library with g61.game_library(a) (M198's pinned lesson). The killer cells are then derived from these twelve games by the rule frozen in the preregistration, and the 36 held-out starts of CP2 are never touched here. Spec b: shards 3-5 = games 48500/173198, 48600/173198, 48700/173198.",
+ "matrix": [
+  {
+   "name": "cp1-s3",
+   "args": [
+    "m199-cp1",
+    "--shard",
+    "3",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "cp1-s4",
+   "args": [
+    "m199-cp1",
+    "--shard",
+    "4",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "cp1-s5",
+   "args": [
+    "m199-cp1",
+    "--shard",
+    "5",
+    "--hard-stop",
+    "150090"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "decisions": 61340,
+ "driver_sha256": "dd385c2b631433bb9c3eb456116faf745edeae72a0a88bcd58a8d75cd18d912e",
+ "errors": [],
+ "identity": {
+  "hybm": {
+   "bombs": 7,
+   "cleared": true,
+   "death_bombs": 1,
+   "decisions": 14765,
+   "files": {
+    "difficulty.json": true,
+    "fatal.json": true,
+    "m97obs.json": true,
+    "record": true,
+    "record_differing_fields": [],
+    "report.jsonl.gz": true,
+    "skill.json": true,
+    "stage.json": true,
+    "tti.jsonl.gz": true,
+    "win.json": true
+   },
+   "hits": 3,
+   "reference": "fanout/results/m185-swap-20261222/cp2-s5/cp2/s4l/m185_hybm_of_48700/learned/182685",
+   "reference_cpu": {
+    "avx2": true,
+    "avx512f": true,
+    "model_name": "Intel(R) Xeon(R) 6975P-C"
+   },
+   "roles_ok": true
+  },
+  "late": {
+   "bombs": 4,
+   "cleared": false,
+   "death_bombs": 3,
+   "decisions": 8707,
+   "files": {
+    "difficulty.json": true,
+    "fatal.json": true,
+    "m97obs.json": true,
+    "record": true,
+    "record_differing_fields": [],
+    "report.jsonl.gz": true,
+    "skill.json": true,
+    "stage.json": true,
+    "tti.jsonl.gz": true,
+    "win.json": true
+   },
+   "hits": 6,
+   "reference": "fanout/results/m182-cp1-20261221/cp2-s6/cp2/s5h/m182_base_of_48600/learned/182712",
+   "reference_cpu": {
+    "avx2": true,
+    "avx512f": true,
+    "model_name": "Intel(R) Xeon(R) 6975P-C"
+   },
+   "roles_ok": true
+  },
+  "move": {
+   "bombs": 8,
+   "cleared": false,
+   "death_bombs": 1,
+   "decisions": 7596,
+   "files": {
+    "difficulty.json": true,
+    "fatal.json": true,
+    "m97obs.json": true,
+    "record": true,
+    "record_differing_fields": [],
+    "report.jsonl.gz": true,
+    "skill.json": true,
+    "stage.json": true,
+    "tti.jsonl.gz": true,
+    "win.json": true
+   },
+   "hits": 4,
+   "reference": "fanout/results/m182-cp1-20261221/cp2-s6/cp2/s5h/m182_move_of_48600/learned/182712",
+   "reference_cpu": {
+    "avx2": true,
+    "avx512f": true,
+    "model_name": "Intel(R) Xeon(R) 6975P-C"
+   },
+   "roles_ok": true
+  }
+ },
+ "library_sha256": "0666833592082977ad82fd68f1716750175bdfdc5eac38085aece9a71d63542a",
+ "models": {
+  "m182_base_of_48500": "90c42d53da18b2c448f15aac9b8fd1ccdc5885c8eb96afd59c40760f747f30cd",
+  "m182_base_of_48600": "badab42d1d48579aab3daf7f375078bb38a96cc41494eae84e1ef9612b8fb82b",
+  "m182_base_of_48700": "00c0880d50e118e4ceb597a8174687129544a79fbc886ee85cdf2015bcf7cdfc",
+  "m182_move_of_48500": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+  "m182_move_of_48600": "7bcfadd6121ec6e136cd60e89789e0ee7fb04d33f7158110b9687a94b599681a",
+  "m182_move_of_48700": "89ac602cc1a513f092ec9dc15d3a1384d1b9e4d0d02543af050a5a6397d9fc43"
+ },
+ "pass": true,
+ "pins": {
+  "m174_cp2_eval.py": "effcfe76f8d67369b03a3cebc217197ce5c84592018b36ec58b3dceb60988f58",
+  "m175_shield_inputs_train.py": "dcd3888fb72a2d202634cec1ba84b266dfd1d76564f68ee3e36877b7e090630f",
+  "m182_cp1_eval.py": "79a4b7a08bc24409601e840eb2251cbfb7e523847b63167d89b77b876be6acd4",
+  "m182_late_refit.py": "3420495a994b1da6a3c3b3203029eeae5d90280490d5ab340e3d14f0fa19cd87"
+ },
+ "pipeline": {
+  "bombs": 7,
+  "cand": "m187_hybm_of_48600",
+  "cap": 20000,
+  "cleared": true,
+  "death_bombs": 1,
+  "deaths": 2,
+  "decisions": 15136,
+  "independent_checked": 15137,
+  "independent_mismatches": 0,
+  "killers": [
+   [
+    7229,
+    "projectile_end"
+   ],
+   [
+    10777,
+    "body"
+   ],
+   [
+    11597,
+    "projectile_swept_only"
+   ]
+  ],
+  "replay": {
+   "committed_digest": "5572189401339449699",
+   "deaths": 2,
+   "decisions": 15136,
+   "digest_equal": true,
+   "episode": "/tmp/claude-0/-home-claude-touhou-taisei-rl/7dc175b6-5eee-58cb-9f40-f65aa9efbada/scratchpad/rsi/research/rsi/evidence/m187_fresh_hybrid_20261222/checks/pipeline/s4l/190684",
+   "final_digest": "5572189401339449699",
+   "frames": 15136,
+   "pass": true,
+   "won": true
+  },
+  "roles_ok": true,
+  "row": "s4l",
+  "seed": 190684
+ },
+ "seed_scan": {
+  "blocks": {
+   "190620-190683": {
+    "block": [
+     190620,
+     190683
+    ],
+    "block_value_hits": [],
+    "files_scanned": 493006,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 239939,
+    "used_overlaps": []
+   },
+   "190684-190693": {
+    "block": [
+     190684,
+     190693
+    ],
+    "block_value_hits": [],
+    "files_scanned": 493006,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 239939,
+    "used_overlaps": []
+   }
+  },
+  "free": true
+ },
+ "task": "M187"
+}

@@ -1,0 +1,39 @@
+{
+ "all_equal": true,
+ "decisions": 75264,
+ "machine": "Claude cloud session, Intel Xeon @ 2.10GHz, 2 vCPU; libtaisei_sim e58b3b3a64467acd9d8f115a7eb47b19871306408e8a653864a93846ad4e6ea4; torch 2.9.1; math env LANG=C.UTF-8 ATEN_CPU_CAPABILITY=default MKL_CBWR=COMPAT ONEDNN_MAX_CPU_ISA=SSE41",
+ "per_lineage": {
+  "48500": {
+   "committed_file": "fanout/results/m175-train-20261219/train-safe-48500/m175_safe_of_48500/inputs175/phase219.json",
+   "committed_inputs_sha256": "a66269c566744cbeeced8c052465033b48277b7b80213b0e0c0e3335075468b0",
+   "equal": true,
+   "phase": 219,
+   "replay_inputs_sha256": "a66269c566744cbeeced8c052465033b48277b7b80213b0e0c0e3335075468b0",
+   "replay_ok": true,
+   "replay_resets_ok": true,
+   "replay_x_cols": 630
+  },
+  "48600": {
+   "committed_file": "fanout/results/m175-train-20261219/train-safe-48600/m175_safe_of_48600/inputs175/phase223.json",
+   "committed_inputs_sha256": "6832bc31ca1e63be4414fb48ac2682b023ddb62574423442df002c21744ae71d",
+   "equal": true,
+   "phase": 223,
+   "replay_inputs_sha256": "6832bc31ca1e63be4414fb48ac2682b023ddb62574423442df002c21744ae71d",
+   "replay_ok": true,
+   "replay_resets_ok": true,
+   "replay_x_cols": 630
+  },
+  "48700": {
+   "committed_file": "fanout/results/m175-train-20261219/train-safe-48700/m175_safe_of_48700/inputs175/phase224.json",
+   "committed_inputs_sha256": "dad9aa5d7b51310b27efa592fc475f85d30de40fce50fcdfd4e2a22e36737485",
+   "equal": true,
+   "phase": 224,
+   "replay_inputs_sha256": "dad9aa5d7b51310b27efa592fc475f85d30de40fce50fcdfd4e2a22e36737485",
+   "replay_ok": true,
+   "replay_resets_ok": true,
+   "replay_x_cols": 630
+  }
+ },
+ "task": "M175",
+ "what": "audit replays' 18 new inputs (x[612:630]) v the training process's committed inputs175 record (first training job; the continuation chains hold sha-equal copies)"
+}

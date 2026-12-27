@@ -1,0 +1,113 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "decisions": 35400,
+ "driver_sha256": "effcfe76f8d67369b03a3cebc217197ce5c84592018b36ec58b3dceb60988f58",
+ "errors": [],
+ "identity": {
+  "ident_move": {
+   "cleared": false,
+   "decisions": 7596,
+   "differing_fields": [],
+   "episode": "evidence/m182_late_refit_20261221/cp1/cp2/s5h/m182_move_of_48600/learned/182712",
+   "hits": 4,
+   "rows_equal": true,
+   "whole_record_equal": true
+  }
+ },
+ "library_sha256": "16d37c0ca055fb1e3029e04127d6fded189e4da1f434734695e36639ca34bd25",
+ "models": {
+  "m191_move2_of_48500": "83f3a495bd756f42c9ec902b27ffff446aa7ce962c187251c897eba5d374e394",
+  "m191_move2_of_48600": "5def94a98365c92945c7b05a6fef15d0ed8abe20f9af42295510ce19f23e288c",
+  "m191_move2_of_48700": "440a1c2cc8dc61a23a4b1f0acfb1d0219127bf930404bfb6d37e2af95f3f0b86",
+  "m191_move_of_48500": "4e40d0b1bd37f4b8ee90198255d70e05923544ea7fb88a85befad6897ac5bd43",
+  "m191_move_of_48600": "7bcfadd6121ec6e136cd60e89789e0ee7fb04d33f7158110b9687a94b599681a",
+  "m191_move_of_48700": "89ac602cc1a513f092ec9dc15d3a1384d1b9e4d0d02543af050a5a6397d9fc43"
+ },
+ "pass": true,
+ "pins": {
+  "m169_safe_eval.py": "8ebf80a9d4f51950d14fd6506653c6d279ea3c6a5f2c7a9dd0695fa5bf68f3e0",
+  "m169_safe_refit.py": "7eb0b7a28936a444fe5f81407996f167065764764bbe4877977cdd5c4733f5f1"
+ },
+ "pipeline": {
+  "cap": 30000,
+  "cleared": false,
+  "deaths": 3,
+  "decisions": 13902,
+  "independent_checked": 13903,
+  "independent_mismatches": 0,
+  "killers": [
+   [
+    3532,
+    "laser"
+   ],
+   [
+    12120,
+    "laser"
+   ],
+   [
+    13844,
+    "body"
+   ]
+  ],
+  "replay": {
+   "committed_digest": "15446219156116272579",
+   "deaths": 3,
+   "decisions": 13902,
+   "digest_equal": true,
+   "episode": "/home/claude/rsi/research/rsi/evidence/m191_move2_refit_20261223/cp1/checks/pipeline/s5h/187741",
+   "final_digest": "15446219156116272579",
+   "frames": 13902,
+   "pass": true,
+   "won": false
+  },
+  "row": "s5h",
+  "seed": 187741
+ },
+ "seed_scan": {
+  "blocks": {
+   "187741-187741": {
+    "block": [
+     187741,
+     187741
+    ],
+    "block_value_hits": [],
+    "files_scanned": 540306,
+    "free": true,
+    "free_strict": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_excused": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 263885,
+    "used_overlaps": []
+   },
+   "200710-200773": {
+    "block": [
+     200710,
+     200773
+    ],
+    "block_value_hits": [],
+    "files_scanned": 540306,
+    "free": true,
+    "free_strict": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_excused": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 263885,
+    "used_overlaps": []
+   }
+  },
+  "free": true,
+  "free_strict": true
+ },
+ "task": "M191"
+}

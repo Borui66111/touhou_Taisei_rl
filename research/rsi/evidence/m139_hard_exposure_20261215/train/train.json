@@ -1,0 +1,2650 @@
+{
+ "decisions": 2281897,
+ "pass": true,
+ "per_lineage": {
+  "48500": {
+   "chain": {
+    "checkpoint": "cp1_model_phase125.pt",
+    "complete": true,
+    "last_completed_index": 125
+   },
+   "cpu": {
+    "math_env": {
+     "ATEN_CPU_CAPABILITY": "default",
+     "MKL_CBWR": "COMPAT",
+     "ONEDNN_MAX_CPU_ISA": "SSE41"
+    },
+    "model_name": "AMD EPYC 9V45 96-Core Processor",
+    "vendor": "AMD"
+   },
+   "decisions": 770872,
+   "episodes_per_phase": {
+    "108": [
+     159000,
+     159001,
+     159002,
+     159003
+    ],
+    "109": [
+     159004,
+     159005,
+     159006
+    ],
+    "110": [
+     159007,
+     159008,
+     159009
+    ],
+    "111": [
+     159010,
+     159011,
+     159012
+    ],
+    "112": [
+     159013,
+     159014,
+     159015,
+     159016
+    ],
+    "113": [
+     159017,
+     159018,
+     159019
+    ],
+    "114": [
+     159020,
+     159021,
+     159022,
+     159023
+    ],
+    "115": [
+     159024,
+     159025,
+     159026
+    ],
+    "116": [
+     159027,
+     159028,
+     159029
+    ],
+    "117": [
+     159030,
+     159031,
+     159032
+    ],
+    "118": [
+     159033,
+     159034,
+     159035,
+     159036
+    ],
+    "119": [
+     159037,
+     159038,
+     159039
+    ],
+    "120": [
+     159040,
+     159041,
+     159042,
+     159043
+    ],
+    "121": [
+     159044,
+     159045,
+     159046
+    ],
+    "122": [
+     159047,
+     159048,
+     159049
+    ],
+    "123": [
+     159050,
+     159051,
+     159052
+    ],
+    "124": [
+     159053,
+     159054,
+     159055,
+     159056
+    ],
+    "125": [
+     159057,
+     159058,
+     159059,
+     159060
+    ]
+   },
+   "forgetting_s3e_learned_only": {
+    "mix": {
+     "159800": {
+      "action_change_share": 0.16775563541326363,
+      "alive_frames": 18225,
+      "bombs_used": 4,
+      "cap": 20000,
+      "cleared": true,
+      "death_decisions": [
+       9190,
+       12125
+      ],
+      "deaths": 2,
+      "deaths_by_class": [
+       "bullet_only",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "3742267473385727689",
+      "fallback_decisions": 9,
+      "frames": 18367,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 4,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.7279904175967769,
+      "value": 20000
+     },
+     "159801": {
+      "action_change_share": 0.14953611060578498,
+      "alive_frames": 16350,
+      "bombs_used": 2,
+      "cap": 20000,
+      "cleared": true,
+      "death_decisions": [
+       4122,
+       7275
+      ],
+      "deaths": 2,
+      "deaths_by_class": [
+       "neither",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "17548429687230594157",
+      "fallback_decisions": 132,
+      "frames": 16492,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 2,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.7675842832888673,
+      "value": 20000
+     },
+     "159802": {
+      "action_change_share": 0.16889307361854883,
+      "alive_frames": 16852,
+      "bombs_used": 4,
+      "cap": 20000,
+      "cleared": true,
+      "death_decisions": [
+       4143,
+       13060
+      ],
+      "deaths": 2,
+      "deaths_by_class": [
+       "bullet_only",
+       "neither"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "2181181176616953914",
+      "fallback_decisions": 38,
+      "frames": 16994,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 4,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.7402024243850771,
+      "value": 20000
+     },
+     "159803": {
+      "action_change_share": 0.17095961148337124,
+      "alive_frames": 16068,
+      "bombs_used": 1,
+      "cap": 20000,
+      "cleared": false,
+      "death_decisions": [
+       9177,
+       10162,
+       16210
+      ],
+      "deaths": 3,
+      "deaths_by_class": [
+       "bullet_only",
+       "bullet_only",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "7384484973371192468",
+      "fallback_decisions": 8,
+      "frames": 16268,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 1,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.7113351364642242,
+      "value": 16068
+     }
+    },
+    "ref": {
+     "159800": {
+      "action_change_share": 0.1898659305993691,
+      "alive_frames": 9945,
+      "bombs_used": 2,
+      "cap": 20000,
+      "cleared": false,
+      "death_decisions": [
+       4028,
+       7633,
+       10087
+      ],
+      "deaths": 3,
+      "deaths_by_class": [
+       "bullet_only",
+       "bullet_only",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "15619497524160627889",
+      "fallback_decisions": 86,
+      "frames": 10145,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 2,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.6716609167077378,
+      "value": 9945
+     },
+     "159801": {
+      "action_change_share": 0.18520753704821297,
+      "alive_frames": 14713,
+      "bombs_used": 3,
+      "cap": 20000,
+      "cleared": false,
+      "death_decisions": [
+       7656,
+       13705,
+       14484,
+       14856
+      ],
+      "deaths": 3,
+      "deaths_by_class": [
+       "bullet_only",
+       "neither",
+       "bullet_only",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "10154147937350336437",
+      "fallback_decisions": 110,
+      "frames": 14914,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 3,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.6573018640203835,
+      "value": 14713
+     },
+     "159802": {
+      "action_change_share": 0.17993079584775087,
+      "alive_frames": 16043,
+      "bombs_used": 5,
+      "cap": 20000,
+      "cleared": true,
+      "death_decisions": [
+       5577,
+       9612
+      ],
+      "deaths": 2,
+      "deaths_by_class": [
+       "bullet_only",
+       "both"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "2046499489562117634",
+      "fallback_decisions": 17,
+      "frames": 16185,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 5,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.7000308928019772,
+      "value": 20000
+     },
+     "159803": {
+      "action_change_share": 0.16728140594489044,
+      "alive_frames": 9019,
+      "bombs_used": 0,
+      "cap": 20000,
+      "cleared": false,
+      "death_decisions": [
+       4314,
+       5287,
+       9161
+      ],
+      "deaths": 3,
+      "deaths_by_class": [
+       "bullet_only",
+       "bullet_only",
+       "both"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "12591476158443259653",
+      "fallback_decisions": 6,
+      "frames": 9219,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 0,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.6958455363922335,
+      "value": 9019
+     }
+    }
+   },
+   "labels_ok": true,
+   "lateh_sha": "0fadac91a48be434e7c835817fbb96c8eaa1b7399002eb200e121128965227cc",
+   "lateh_sha_ok": true,
+   "manifest_ok": true,
+   "mechanism": {
+    "108": {
+     "alive_decisions": 24420,
+     "confirmed": 7,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 367,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 7,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 7,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.10151515151515152,
+     "overrides": 2480,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 7,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 7,
+     "skill_buffer_pos": 11,
+     "stage": 3
+    },
+    "109": {
+     "alive_decisions": 24804,
+     "confirmed": 5,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 73,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 5,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 5,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.054467021448153526,
+     "overrides": 1355,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 5,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 5,
+     "skill_buffer_pos": 17,
+     "stage": 5
+    },
+    "110": {
+     "alive_decisions": 24946,
+     "confirmed": 0,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 0,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 0,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 0,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.023049787541088752,
+     "overrides": 575,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 0,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 0,
+     "skill_buffer_pos": 19,
+     "stage": 3
+    },
+    "111": {
+     "alive_decisions": 24818,
+     "confirmed": 2,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 111,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 2,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 2,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.10810701909904102,
+     "overrides": 2683,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 2,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 2,
+     "skill_buffer_pos": 17,
+     "stage": 4
+    },
+    "112": {
+     "alive_decisions": 24420,
+     "confirmed": 4,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 178,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 4,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 4,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.07891072891072891,
+     "overrides": 1927,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 4,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 4,
+     "skill_buffer_pos": 16,
+     "stage": 3
+    },
+    "113": {
+     "alive_decisions": 25017,
+     "confirmed": 2,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 60,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 2,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 2,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.04436982851660871,
+     "overrides": 1110,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 2,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 2,
+     "skill_buffer_pos": 20,
+     "stage": 6
+    },
+    "114": {
+     "alive_decisions": 24420,
+     "confirmed": 3,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 216,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 3,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 3,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.09058149058149058,
+     "overrides": 2214,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 3,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 3,
+     "skill_buffer_pos": 21,
+     "stage": 3
+    },
+    "115": {
+     "alive_decisions": 24818,
+     "confirmed": 8,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 99,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 8,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 8,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.05919090982351519,
+     "overrides": 1483,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 8,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 8,
+     "skill_buffer_pos": 23,
+     "stage": 5
+    },
+    "116": {
+     "alive_decisions": 24946,
+     "confirmed": 0,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 15,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 0,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 0,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.028942515834201876,
+     "overrides": 722,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 0,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 0,
+     "skill_buffer_pos": 31,
+     "stage": 3
+    },
+    "117": {
+     "alive_decisions": 24694,
+     "confirmed": 2,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 129,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 2,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 2,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.10504576010366891,
+     "overrides": 2594,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 2,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 2,
+     "skill_buffer_pos": 24,
+     "stage": 4
+    },
+    "118": {
+     "alive_decisions": 24548,
+     "confirmed": 5,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 162,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 5,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 5,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.08717614469610559,
+     "overrides": 2140,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 5,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 5,
+     "skill_buffer_pos": 21,
+     "stage": 3
+    },
+    "119": {
+     "alive_decisions": 24875,
+     "confirmed": 0,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 46,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 0,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 0,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.05049246231155779,
+     "overrides": 1258,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 0,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 0,
+     "skill_buffer_pos": 26,
+     "stage": 6
+    },
+    "120": {
+     "alive_decisions": 24477,
+     "confirmed": 6,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 256,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 6,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 6,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.0826898721248519,
+     "overrides": 2032,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 6,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 6,
+     "skill_buffer_pos": 24,
+     "stage": 3
+    },
+    "121": {
+     "alive_decisions": 24875,
+     "confirmed": 2,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 27,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 2,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 2,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.05390954773869347,
+     "overrides": 1344,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 2,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 2,
+     "skill_buffer_pos": 26,
+     "stage": 5
+    },
+    "122": {
+     "alive_decisions": 25088,
+     "confirmed": 1,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 14,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 1,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 1,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.03384088010204082,
+     "overrides": 849,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 1,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 1,
+     "skill_buffer_pos": 26,
+     "stage": 3
+    },
+    "123": {
+     "alive_decisions": 24733,
+     "confirmed": 3,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 142,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 3,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 3,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.08256175959244734,
+     "overrides": 2043,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 3,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 3,
+     "skill_buffer_pos": 24,
+     "stage": 4
+    },
+    "124": {
+     "alive_decisions": 24349,
+     "confirmed": 6,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 289,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 6,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 6,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.07762125754651115,
+     "overrides": 1893,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 6,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 6,
+     "skill_buffer_pos": 19,
+     "stage": 3
+    },
+    "125": {
+     "alive_decisions": 24747,
+     "confirmed": 0,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 33,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 0,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 0,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.048248272517880955,
+     "overrides": 1194,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 0,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 0,
+     "skill_buffer_pos": 25,
+     "stage": 6
+    }
+   },
+   "pass": true,
+   "rows_ok": true,
+   "schedule_ok": true,
+   "seeds_ok": true,
+   "wall_s": 5909.4,
+   "window_ok": true
+  },
+  "48600": {
+   "chain": {
+    "checkpoint": "cp1_model_phase125.pt",
+    "complete": true,
+    "last_completed_index": 125
+   },
+   "cpu": {
+    "math_env": {
+     "ATEN_CPU_CAPABILITY": "default",
+     "MKL_CBWR": "COMPAT",
+     "ONEDNN_MAX_CPU_ISA": "SSE41"
+    },
+    "model_name": "AMD EPYC 7763 64-Core Processor",
+    "vendor": "AMD"
+   },
+   "decisions": 764406,
+   "episodes_per_phase": {
+    "108": [
+     159200,
+     159201,
+     159202,
+     159203,
+     159204
+    ],
+    "109": [
+     159205,
+     159206,
+     159207
+    ],
+    "110": [
+     159208,
+     159209,
+     159210
+    ],
+    "111": [
+     159211,
+     159212,
+     159213,
+     159214
+    ],
+    "112": [
+     159215,
+     159216,
+     159217
+    ],
+    "113": [
+     159218,
+     159219,
+     159220
+    ],
+    "114": [
+     159221,
+     159222,
+     159223
+    ],
+    "115": [
+     159224,
+     159225,
+     159226
+    ],
+    "116": [
+     159227,
+     159228,
+     159229
+    ],
+    "117": [
+     159230,
+     159231,
+     159232
+    ],
+    "118": [
+     159233,
+     159234,
+     159235
+    ],
+    "119": [
+     159236,
+     159237,
+     159238
+    ],
+    "120": [
+     159239,
+     159240,
+     159241
+    ],
+    "121": [
+     159242,
+     159243,
+     159244
+    ],
+    "122": [
+     159245,
+     159246,
+     159247
+    ],
+    "123": [
+     159248,
+     159249,
+     159250,
+     159251
+    ],
+    "124": [
+     159252,
+     159253,
+     159254,
+     159255
+    ],
+    "125": [
+     159256,
+     159257,
+     159258
+    ]
+   },
+   "forgetting_s3e_learned_only": {
+    "mix": {
+     "159800": {
+      "action_change_share": 0.16557921950018467,
+      "alive_frames": 16105,
+      "bombs_used": 4,
+      "cap": 20000,
+      "cleared": true,
+      "death_decisions": [
+       4302,
+       12352
+      ],
+      "deaths": 2,
+      "deaths_by_class": [
+       "bullet_only",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "9699243554081854293",
+      "fallback_decisions": 241,
+      "frames": 16247,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 4,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.7310888163968733,
+      "value": 20000
+     },
+     "159801": {
+      "action_change_share": 0.14653490275067665,
+      "alive_frames": 15746,
+      "bombs_used": 3,
+      "cap": 20000,
+      "cleared": true,
+      "death_decisions": [
+       2653,
+       9160
+      ],
+      "deaths": 2,
+      "deaths_by_class": [
+       "bullet_only",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "16777630736269552767",
+      "fallback_decisions": 271,
+      "frames": 15888,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 3,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.7530211480362538,
+      "value": 20000
+     },
+     "159802": {
+      "action_change_share": 0.15873215521036413,
+      "alive_frames": 15760,
+      "bombs_used": 3,
+      "cap": 20000,
+      "cleared": true,
+      "death_decisions": [
+       4004,
+       15086
+      ],
+      "deaths": 2,
+      "deaths_by_class": [
+       "bullet_only",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "9621459552426686449",
+      "fallback_decisions": 31,
+      "frames": 15902,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 3,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.7377688341089171,
+      "value": 20000
+     },
+     "159803": {
+      "action_change_share": 0.178325868920709,
+      "alive_frames": 15654,
+      "bombs_used": 5,
+      "cap": 20000,
+      "cleared": false,
+      "death_decisions": [
+       4154,
+       12657,
+       15796
+      ],
+      "deaths": 3,
+      "deaths_by_class": [
+       "bullet_only",
+       "bullet_only",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "7955308993827588826",
+      "fallback_decisions": 100,
+      "frames": 15854,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 5,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.7061309448719566,
+      "value": 15654
+     }
+    },
+    "ref": {
+     "159800": {
+      "action_change_share": 0.18269826517967783,
+      "alive_frames": 12713,
+      "bombs_used": 3,
+      "cap": 20000,
+      "cleared": false,
+      "death_decisions": [
+       2091,
+       8360,
+       12855
+      ],
+      "deaths": 3,
+      "deaths_by_class": [
+       "bullet_only",
+       "bullet_only",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "2274981548338848923",
+      "fallback_decisions": 88,
+      "frames": 12913,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 3,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.7281809029660032,
+      "value": 12713
+     },
+     "159801": {
+      "action_change_share": 0.1917160780269829,
+      "alive_frames": 11438,
+      "bombs_used": 2,
+      "cap": 20000,
+      "cleared": false,
+      "death_decisions": [
+       10734,
+       11083,
+       11580
+      ],
+      "deaths": 3,
+      "deaths_by_class": [
+       "bullet_only",
+       "bullet_only",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "16410556742122923971",
+      "fallback_decisions": 12,
+      "frames": 11638,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 2,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.6941914418284929,
+      "value": 11438
+     },
+     "159802": {
+      "action_change_share": 0.18723377599599098,
+      "alive_frames": 15823,
+      "bombs_used": 5,
+      "cap": 20000,
+      "cleared": true,
+      "death_decisions": [
+       9832,
+       14862
+      ],
+      "deaths": 2,
+      "deaths_by_class": [
+       "bullet_only",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "14193522915960712287",
+      "fallback_decisions": 48,
+      "frames": 15965,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 5,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.7198246163482618,
+      "value": 20000
+     },
+     "159803": {
+      "action_change_share": 0.13424124513618677,
+      "alive_frames": 7511,
+      "bombs_used": 1,
+      "cap": 20000,
+      "cleared": false,
+      "death_decisions": [
+       2644,
+       5473,
+       7653
+      ],
+      "deaths": 3,
+      "deaths_by_class": [
+       "bullet_only",
+       "bullet_only",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "13737916951370265964",
+      "fallback_decisions": 22,
+      "frames": 7711,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 1,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.7896511477110622,
+      "value": 7511
+     }
+    }
+   },
+   "labels_ok": true,
+   "lateh_sha": "0ef4aed2e4fae08668dfda3b08546e8d438e1c8019a4ec7f66cfb4b7585174b0",
+   "lateh_sha_ok": true,
+   "manifest_ok": true,
+   "mechanism": {
+    "108": {
+     "alive_decisions": 24150,
+     "confirmed": 3,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 148,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 3,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 3,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.09879917184265011,
+     "overrides": 2390,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 3,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 3,
+     "skill_buffer_pos": 13,
+     "stage": 3
+    },
+    "109": {
+     "alive_decisions": 24804,
+     "confirmed": 2,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 27,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 2,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 2,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.06591678761490083,
+     "overrides": 1639,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 2,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 2,
+     "skill_buffer_pos": 13,
+     "stage": 5
+    },
+    "110": {
+     "alive_decisions": 25017,
+     "confirmed": 0,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 2,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 0,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 0,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.03121877123555982,
+     "overrides": 781,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 0,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 0,
+     "skill_buffer_pos": 13,
+     "stage": 3
+    },
+    "111": {
+     "alive_decisions": 24619,
+     "confirmed": 5,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 164,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 5,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 5,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.10443153661805922,
+     "overrides": 2578,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 5,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 5,
+     "skill_buffer_pos": 12,
+     "stage": 4
+    },
+    "112": {
+     "alive_decisions": 24875,
+     "confirmed": 6,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 340,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 6,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 6,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.10239195979899497,
+     "overrides": 2549,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 6,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 6,
+     "skill_buffer_pos": 14,
+     "stage": 3
+    },
+    "113": {
+     "alive_decisions": 24946,
+     "confirmed": 1,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 86,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 1,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 1,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.05183195702717871,
+     "overrides": 1293,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 1,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 1,
+     "skill_buffer_pos": 20,
+     "stage": 6
+    },
+    "114": {
+     "alive_decisions": 24619,
+     "confirmed": 7,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 239,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 7,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 7,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.08473130508956497,
+     "overrides": 2090,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 7,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 7,
+     "skill_buffer_pos": 18,
+     "stage": 3
+    },
+    "115": {
+     "alive_decisions": 25017,
+     "confirmed": 5,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 95,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 5,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 5,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.06039892872846465,
+     "overrides": 1513,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 5,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 5,
+     "skill_buffer_pos": 25,
+     "stage": 5
+    },
+    "116": {
+     "alive_decisions": 25088,
+     "confirmed": 2,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 11,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 2,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 2,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.027782206632653062,
+     "overrides": 697,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 2,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 2,
+     "skill_buffer_pos": 29,
+     "stage": 3
+    },
+    "117": {
+     "alive_decisions": 24747,
+     "confirmed": 6,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 178,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 6,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 6,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.08974825231341173,
+     "overrides": 2239,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 6,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 6,
+     "skill_buffer_pos": 28,
+     "stage": 4
+    },
+    "118": {
+     "alive_decisions": 24690,
+     "confirmed": 5,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 310,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 5,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 5,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.10170109356014581,
+     "overrides": 2514,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 5,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 5,
+     "skill_buffer_pos": 32,
+     "stage": 3
+    },
+    "119": {
+     "alive_decisions": 24875,
+     "confirmed": 2,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 131,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 2,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 2,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.05033165829145728,
+     "overrides": 1254,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 2,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 2,
+     "skill_buffer_pos": 37,
+     "stage": 6
+    },
+    "120": {
+     "alive_decisions": 24548,
+     "confirmed": 3,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 264,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 3,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 3,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.0902313834120906,
+     "overrides": 2216,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 3,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 3,
+     "skill_buffer_pos": 34,
+     "stage": 3
+    },
+    "121": {
+     "alive_decisions": 24946,
+     "confirmed": 3,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 42,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 3,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 3,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.05560009620780887,
+     "overrides": 1389,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 3,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 3,
+     "skill_buffer_pos": 31,
+     "stage": 5
+    },
+    "122": {
+     "alive_decisions": 25088,
+     "confirmed": 3,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 17,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 3,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 3,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.024553571428571428,
+     "overrides": 616,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 3,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 3,
+     "skill_buffer_pos": 33,
+     "stage": 3
+    },
+    "123": {
+     "alive_decisions": 24406,
+     "confirmed": 2,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 75,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 2,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 2,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.09387035974760305,
+     "overrides": 2298,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 2,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 2,
+     "skill_buffer_pos": 29,
+     "stage": 4
+    },
+    "124": {
+     "alive_decisions": 24420,
+     "confirmed": 6,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 256,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 6,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 6,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.07948402948402948,
+     "overrides": 1941,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 6,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 6,
+     "skill_buffer_pos": 26,
+     "stage": 3
+    },
+    "125": {
+     "alive_decisions": 24875,
+     "confirmed": 0,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 62,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 0,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 0,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.051899497487437184,
+     "overrides": 1291,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 0,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 0,
+     "skill_buffer_pos": 30,
+     "stage": 6
+    }
+   },
+   "pass": true,
+   "rows_ok": true,
+   "schedule_ok": true,
+   "seeds_ok": true,
+   "wall_s": 9198.6,
+   "window_ok": true
+  },
+  "48700": {
+   "chain": {
+    "checkpoint": "cp1_model_phase125.pt",
+    "complete": true,
+    "last_completed_index": 125
+   },
+   "cpu": {
+    "math_env": {
+     "ATEN_CPU_CAPABILITY": "default",
+     "MKL_CBWR": "COMPAT",
+     "ONEDNN_MAX_CPU_ISA": "SSE41"
+    },
+    "model_name": "Intel(R) Xeon(R) 6975P-C",
+    "vendor": "Intel"
+   },
+   "decisions": 746619,
+   "episodes_per_phase": {
+    "108": [
+     159400,
+     159401,
+     159402,
+     159403
+    ],
+    "109": [
+     159404,
+     159405,
+     159406
+    ],
+    "110": [
+     159407,
+     159408,
+     159409
+    ],
+    "111": [
+     159410,
+     159411,
+     159412,
+     159413
+    ],
+    "112": [
+     159414,
+     159415,
+     159416,
+     159417
+    ],
+    "113": [
+     159418,
+     159419,
+     159420
+    ],
+    "114": [
+     159421,
+     159422,
+     159423
+    ],
+    "115": [
+     159424,
+     159425,
+     159426,
+     159427
+    ],
+    "116": [
+     159428,
+     159429,
+     159430
+    ],
+    "117": [
+     159431,
+     159432,
+     159433,
+     159434
+    ],
+    "118": [
+     159435,
+     159436,
+     159437,
+     159438,
+     159439,
+     159440
+    ],
+    "119": [
+     159441,
+     159442,
+     159443
+    ],
+    "120": [
+     159444,
+     159445,
+     159446
+    ],
+    "121": [
+     159447,
+     159448,
+     159449
+    ],
+    "122": [
+     159450,
+     159451,
+     159452
+    ],
+    "123": [
+     159453,
+     159454,
+     159455
+    ],
+    "124": [
+     159456,
+     159457,
+     159458,
+     159459
+    ],
+    "125": [
+     159460,
+     159461,
+     159462
+    ]
+   },
+   "forgetting_s3e_learned_only": {
+    "mix": {
+     "159800": {
+      "action_change_share": 0.14648249277224543,
+      "alive_frames": 15424,
+      "bombs_used": 3,
+      "cap": 20000,
+      "cleared": true,
+      "death_decisions": [
+       14208,
+       15307
+      ],
+      "deaths": 1,
+      "deaths_by_class": [
+       "bullet_only",
+       "laser_proximate"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "15116927198811207271",
+      "fallback_decisions": 1,
+      "frames": 15566,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 3,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.7696903507644867,
+      "value": 20000
+     },
+     "159801": {
+      "action_change_share": 0.1705026556847048,
+      "alive_frames": 12791,
+      "bombs_used": 2,
+      "cap": 20000,
+      "cleared": false,
+      "death_decisions": [
+       1114,
+       9159,
+       9826,
+       12934
+      ],
+      "deaths": 3,
+      "deaths_by_class": [
+       "bullet_only",
+       "both",
+       "both",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "10163934550157011049",
+      "fallback_decisions": 44,
+      "frames": 12992,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 2,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.7245227832512315,
+      "value": 12791
+     },
+     "159802": {
+      "action_change_share": 0.13843933615091228,
+      "alive_frames": 9502,
+      "bombs_used": 1,
+      "cap": 20000,
+      "cleared": false,
+      "death_decisions": [
+       4442,
+       5442,
+       9644
+      ],
+      "deaths": 3,
+      "deaths_by_class": [
+       "bullet_only",
+       "bullet_only",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "8431767348139470413",
+      "fallback_decisions": 7,
+      "frames": 9702,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 1,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.774788703360132,
+      "value": 9502
+     },
+     "159803": {
+      "action_change_share": 0.15199834334230689,
+      "alive_frames": 9459,
+      "bombs_used": 2,
+      "cap": 20000,
+      "cleared": false,
+      "death_decisions": [
+       3457,
+       9170,
+       9601
+      ],
+      "deaths": 3,
+      "deaths_by_class": [
+       "bullet_only",
+       "both",
+       "neither"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "11083112597436394659",
+      "fallback_decisions": 3,
+      "frames": 9659,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 2,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.7480070400662594,
+      "value": 9459
+     }
+    },
+    "ref": {
+     "159800": {
+      "action_change_share": 0.1264527320034692,
+      "alive_frames": 5566,
+      "bombs_used": 0,
+      "cap": 20000,
+      "cleared": false,
+      "death_decisions": [
+       3460,
+       4190,
+       5708
+      ],
+      "deaths": 3,
+      "deaths_by_class": [
+       "bullet_only",
+       "bullet_only",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "283442302857165158",
+      "fallback_decisions": 0,
+      "frames": 5766,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 0,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.8088796392646549,
+      "value": 5566
+     },
+     "159801": {
+      "action_change_share": 0.17661237309181213,
+      "alive_frames": 13492,
+      "bombs_used": 3,
+      "cap": 20000,
+      "cleared": false,
+      "death_decisions": [
+       9193,
+       12283,
+       13634
+      ],
+      "deaths": 3,
+      "deaths_by_class": [
+       "laser_proximate",
+       "bullet_only",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "10745734988703159374",
+      "fallback_decisions": 1,
+      "frames": 13692,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 3,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.6863862109260882,
+      "value": 13492
+     },
+     "159802": {
+      "action_change_share": 0.15741350906095553,
+      "alive_frames": 11941,
+      "bombs_used": 2,
+      "cap": 20000,
+      "cleared": false,
+      "death_decisions": [
+       9152,
+       9828,
+       12083
+      ],
+      "deaths": 3,
+      "deaths_by_class": [
+       "both",
+       "both",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "17158083970833776786",
+      "fallback_decisions": 13,
+      "frames": 12141,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 2,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.6937649287538094,
+      "value": 11941
+     },
+     "159803": {
+      "action_change_share": 0.16142317040237644,
+      "alive_frames": 14613,
+      "bombs_used": 3,
+      "cap": 20000,
+      "cleared": false,
+      "death_decisions": [
+       7608,
+       9152,
+       14755
+      ],
+      "deaths": 3,
+      "deaths_by_class": [
+       "bullet_only",
+       "both",
+       "bullet_only"
+      ],
+      "difficulty": [
+       1
+      ],
+      "digest": "7952135599834071733",
+      "fallback_decisions": 69,
+      "frames": 14813,
+      "requests_within_30_before_death": 0,
+      "skill_requests": 3,
+      "stage_ids": [
+       3
+      ],
+      "stay_share": 0.7273340984270573,
+      "value": 14613
+     }
+    }
+   },
+   "labels_ok": true,
+   "lateh_sha": "42e9fd94829b7e8a2750bdce9d4431274b3bcb7b8c8c61017095d1abd31465fe",
+   "lateh_sha_ok": true,
+   "manifest_ok": true,
+   "mechanism": {
+    "108": {
+     "alive_decisions": 24491,
+     "confirmed": 5,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 168,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 5,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 5,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.0818259768894696,
+     "overrides": 2006,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 5,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 5,
+     "skill_buffer_pos": 14,
+     "stage": 3
+    },
+    "109": {
+     "alive_decisions": 24875,
+     "confirmed": 3,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 25,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 3,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 3,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.06440201005025126,
+     "overrides": 1602,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 3,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 3,
+     "skill_buffer_pos": 17,
+     "stage": 5
+    },
+    "110": {
+     "alive_decisions": 24946,
+     "confirmed": 0,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 4,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 0,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 0,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.031708490339132527,
+     "overrides": 792,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 0,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 0,
+     "skill_buffer_pos": 19,
+     "stage": 3
+    },
+    "111": {
+     "alive_decisions": 24477,
+     "confirmed": 7,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 147,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 7,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 7,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.08648935735588512,
+     "overrides": 2117,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 7,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 7,
+     "skill_buffer_pos": 17,
+     "stage": 4
+    },
+    "112": {
+     "alive_decisions": 24349,
+     "confirmed": 3,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 312,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 3,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 3,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.08871000862458417,
+     "overrides": 2163,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 3,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 3,
+     "skill_buffer_pos": 22,
+     "stage": 3
+    },
+    "113": {
+     "alive_decisions": 24946,
+     "confirmed": 0,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 41,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 0,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 0,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.04513749699350597,
+     "overrides": 1126,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 0,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 0,
+     "skill_buffer_pos": 25,
+     "stage": 6
+    },
+    "114": {
+     "alive_decisions": 24676,
+     "confirmed": 7,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 366,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 7,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 7,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.09442373156103095,
+     "overrides": 2330,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 7,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 7,
+     "skill_buffer_pos": 22,
+     "stage": 3
+    },
+    "115": {
+     "alive_decisions": 24605,
+     "confirmed": 3,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 59,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 3,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 3,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.06710018288965658,
+     "overrides": 1654,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 3,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 3,
+     "skill_buffer_pos": 26,
+     "stage": 5
+    },
+    "116": {
+     "alive_decisions": 25017,
+     "confirmed": 2,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 44,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 2,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 2,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.026901706839349244,
+     "overrides": 673,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 2,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 2,
+     "skill_buffer_pos": 28,
+     "stage": 3
+    },
+    "117": {
+     "alive_decisions": 24491,
+     "confirmed": 2,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 148,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 2,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 2,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.0884814829937528,
+     "overrides": 2176,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 2,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 2,
+     "skill_buffer_pos": 25,
+     "stage": 4
+    },
+    "118": {
+     "alive_decisions": 24150,
+     "confirmed": 4,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 139,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 4,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 4,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.08666666666666667,
+     "overrides": 2093,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 4,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 4,
+     "skill_buffer_pos": 24,
+     "stage": 3
+    },
+    "119": {
+     "alive_decisions": 24804,
+     "confirmed": 0,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 26,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 0,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 0,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.046282857603612323,
+     "overrides": 1148,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 0,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 0,
+     "skill_buffer_pos": 28,
+     "stage": 6
+    },
+    "120": {
+     "alive_decisions": 24747,
+     "confirmed": 4,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 291,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 4,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 4,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.08869761991352487,
+     "overrides": 2195,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 4,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 4,
+     "skill_buffer_pos": 21,
+     "stage": 3
+    },
+    "121": {
+     "alive_decisions": 24676,
+     "confirmed": 5,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 44,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 5,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 7,
+      "label1": 5,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.0514264872750851,
+     "overrides": 1282,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 12,
+     "requests_bomb_masked": 7,
+     "rule_bomb_labels": 5,
+     "skill_buffer_pos": 22,
+     "stage": 5
+    },
+    "122": {
+     "alive_decisions": 25017,
+     "confirmed": 1,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 12,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 1,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 1,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.03401686852940001,
+     "overrides": 851,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 1,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 1,
+     "skill_buffer_pos": 27,
+     "stage": 3
+    },
+    "123": {
+     "alive_decisions": 24946,
+     "confirmed": 5,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 90,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 5,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 5,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.0905556000962078,
+     "overrides": 2259,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 5,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 5,
+     "skill_buffer_pos": 21,
+     "stage": 4
+    },
+    "124": {
+     "alive_decisions": 24349,
+     "confirmed": 5,
+     "decisions": 25088,
+     "difficulty": 3,
+     "fallbacks": 216,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 5,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 5,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.07721056306213808,
+     "overrides": 1882,
+     "reported_difficulty": [
+      3
+     ],
+     "requests": 5,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 5,
+     "skill_buffer_pos": 23,
+     "stage": 3
+    },
+    "125": {
+     "alive_decisions": 25017,
+     "confirmed": 0,
+     "decisions": 25088,
+     "difficulty": 1,
+     "fallbacks": 8,
+     "force_skill_none": false,
+     "label_check": {
+      "confirmed": 0,
+      "dead_state_labelled": 0,
+      "dead_state_requests": 0,
+      "label1": 0,
+      "labels_equal_confirmed": true,
+      "ok": true
+     },
+     "max_frames": 10000,
+     "ok": true,
+     "override_rate_alive": 0.04097213894551705,
+     "overrides": 1026,
+     "reported_difficulty": [
+      1
+     ],
+     "requests": 0,
+     "requests_bomb_masked": 0,
+     "rule_bomb_labels": 0,
+     "skill_buffer_pos": 26,
+     "stage": 6
+    }
+   },
+   "pass": true,
+   "rows_ok": true,
+   "schedule_ok": true,
+   "seeds_ok": true,
+   "wall_s": 6754.2,
+   "window_ok": true
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "agent_check_decisions": 16255,
+ "agent_check_identity": {
+  "aim_record": true,
+  "bomb_record": true,
+  "cap": true,
+  "comb_record": true,
+  "contact_record": true,
+  "db_record": true,
+  "decisions": true,
+  "difficulty": true,
+  "difficulty_values": true,
+  "fallbacks": true,
+  "guard_rows": true,
+  "hold_record": true,
+  "learned_record": true,
+  "life5_record": true,
+  "m97obs_record": true,
+  "mechanism": true,
+  "model_sha256": true,
+  "moving_record": true,
+  "overrides": true,
+  "report": true,
+  "seed": true,
+  "shield": true,
+  "stage": true,
+  "stage_record": true,
+  "trace": true,
+  "value20": true
+ },
+ "agent_check_identity_pass": true,
+ "defect_1": {
+  "effect_in_checks": "crash before checks.json is written, so `run` refuses",
+  "effect_in_run": "the KeyError is caught and each agent episode is charged its worst case 30,015: 16 x 30,015 = 480,240 of 500,000, so the budget guard would cut the teacher reference",
+  "error": "KeyError 'ep': read_json(<agent prefix>.json)['ep']['decisions'], but the record of M166's child has `decisions` at the top level",
+  "lines": [
+   312,
+   351
+  ]
+ },
+ "defect_2": {
+  "effect_in_run": "finalize finds no agent file, treats all 16 agent episodes as not run and reports 0 agent episodes, after the block was spent (the files would still be on disk)",
+  "error": "`checks` and `run` compute the agent folder in the parent process, which never calls rebind(): files are written under the DEV name; `finalize` calls rebind() first and looks under the SEALED-5 name",
+  "lines": [
+   347,
+   376
+  ],
+  "looked_for": "evidence/sealed_5_20261221/checks/agent/s5l/sealed5_laser_short143_of_48600/bomb/182200",
+  "written": "evidence/sealed_5_20261221/checks/agent/s5l/sealed5dev_laser_short143_of_48600/bomb/182200"
+ },
+ "driver_sha256": "d2b233c90bc94ffce626a934bceed0b11d1ff8e82912150768094dbf6010f1fb",
+ "library_sha256": "8679355547c196e5b44871f41c7a96b66109a4f4c92642f85f5b9568ccee4547",
+ "proposed_fix_not_applied": [
+  "lines 312 and 351: ['ep']['decisions'] -> ['decisions']",
+  "cmd_checks: rebind(cdir, False) before the first agent_prefix; cmd_run: rebind(out, True) before the first agent_prefix",
+  "a test that builds one agent record in the folder the parent names and runs finalize on it"
+ ],
+ "sealed_episodes_played": 0,
+ "status": "BLOCKED: no sealed episode of block 5 played, no preregistration written",
+ "task": "SEALED-5",
+ "teacher_check_decisions": 2336,
+ "teacher_check_identity_pass": true,
+ "what": "the driver's `checks` crashed after both dev / non-sealed check episodes had finished; nothing was replayed: the comparisons below are the driver's own functions on the files it had written"
+}

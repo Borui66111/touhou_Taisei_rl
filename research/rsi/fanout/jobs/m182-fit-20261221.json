@@ -1,0 +1,39 @@
+{
+ "job_id": "m182-fit-20261221",
+ "entry": "research/rsi/m182_late_refit.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M182 fits (lane B; prereg T-20261128-613, G0 PASS): open-loop replay of the 30 committed games (stop = their decisions), then MOVE and STATIC, 18,816 updates each, and the held-out moves.",
+ "matrix": [
+  {
+   "name": "fit-48500",
+   "args": [
+    "m182-fit",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "569147"
+   ]
+  },
+  {
+   "name": "fit-48600",
+   "args": [
+    "m182-fit",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "563376"
+   ]
+  },
+  {
+   "name": "fit-48700",
+   "args": [
+    "m182-fit",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "557517"
+   ]
+  }
+ ]
+}

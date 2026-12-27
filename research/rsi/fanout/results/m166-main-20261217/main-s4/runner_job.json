@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m166-main",
+  "--shard",
+  "4",
+  "--hard-stop",
+  "740288"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "INTEL(R) XEON(R) PLATINUM 8573C"
+ },
+ "job_id": "m166-main-20261217",
+ "name": "main-s4",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "49979914780",
+  "GITHUB_SHA": "234436dffe7f8c477f9e7adae1db228b85ae16f6",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "0617b0423ecffb7ec689e524fb2315742def642cd1f19e20fdbb18e2d9816907",
+ "wall_s": 14546.0
+}

@@ -1,0 +1,19 @@
+{
+ "job_id": "m146-step0b-20261216",
+ "entry": "research/rsi/m146_broad_exposure.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M146 step 0, identity part, second attempt (before the preregistration; lane B; nothing counted). The first attempt (run 49643790465) compared an Intel runner with the AMD-made phase 108 of 48600 and diverged at decision 12,348: PPO updates differ by ~1e-6 between the vendors. Now like for like: M139's own phase child on index 108 of the lineage whose committed phases were made on this runner's CPU vendor (AMD 48600, Intel 48700), rollouts and all 49 updates' statistics exactly equal; hard stop 225,800.",
+ "matrix": [
+  {
+   "name": "identity",
+   "args": [
+    "m146-checks",
+    "--part",
+    "identity",
+    "--hard-stop",
+    "225800"
+   ]
+  }
+ ]
+}

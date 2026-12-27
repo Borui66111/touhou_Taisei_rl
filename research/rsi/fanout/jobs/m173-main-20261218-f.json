@@ -1,0 +1,39 @@
+{
+ "job_id": "m173-main-20261218",
+ "entry": "research/rsi/m173_stack_base.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M173 (lane B; prereg T-20261128-578): SHORT-143 v OWN-215 v SAFE-215 under FULL + LASER, fresh seeds 182496-182551, 504 games, 24 shards of 21 (primary rows first).",
+ "matrix": [
+  {
+   "name": "main-s15",
+   "args": [
+    "m173-main",
+    "--shard",
+    "15",
+    "--hard-stop",
+    "571457"
+   ]
+  },
+  {
+   "name": "main-s16",
+   "args": [
+    "m173-main",
+    "--shard",
+    "16",
+    "--hard-stop",
+    "571457"
+   ]
+  },
+  {
+   "name": "main-s17",
+   "args": [
+    "m173-main",
+    "--shard",
+    "17",
+    "--hard-stop",
+    "571457"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,511 @@
+{
+ "conditions": {
+  "differ_from_ce": true,
+  "unsafe_ratio": true
+ },
+ "cpu": {
+  "math_env": {
+   "ATEN_CPU_CAPABILITY": "default",
+   "MKL_CBWR": "COMPAT",
+   "ONEDNN_MAX_CPU_ISA": "SSE41"
+  },
+  "model_name": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "vendor": "Intel"
+ },
+ "differ_from_ce": 0.0556120182019683,
+ "driver_sha256": "7eb0b7a28936a444fe5f81407996f167065764764bbe4877977cdd5c4733f5f1",
+ "fit": [
+  204,
+  205,
+  206,
+  207,
+  208,
+  209
+ ],
+ "hold_out": [
+  210,
+  211,
+  212,
+  213,
+  214,
+  215
+ ],
+ "m168_safe_set_sha256": "a6dc023378f983a9571effed5cbad2c8453788ea26dc05a6729bda5117fab71a",
+ "per_lineage": {
+  "48500": {
+   "arms": {
+    "ce": {
+     "changed_alive_not_counting": 0.09856905158069884,
+     "changed_all_alive": 0.14698878087283865,
+     "counting": 103154,
+     "drift": 0.15971748710068084,
+     "drift_stay_merged": 0.15971748710068084,
+     "entropy_counting": 0.9491180777549744,
+     "fit_log": [
+      {
+       "grad_norm_preclip": 2.828267069191349,
+       "label_loss": 0.7608735579807235,
+       "safe_loss": null,
+       "step": 1568
+      },
+      {
+       "grad_norm_preclip": 2.8010974659451415,
+       "label_loss": 0.7427917851363214,
+       "safe_loss": null,
+       "step": 3136
+      },
+      {
+       "grad_norm_preclip": 2.767780574076638,
+       "label_loss": 0.7203429422094202,
+       "safe_loss": null,
+       "step": 4704
+      },
+      {
+       "grad_norm_preclip": 2.789579436487081,
+       "label_loss": 0.7093210533755471,
+       "safe_loss": null,
+       "step": 6272
+      },
+      {
+       "grad_norm_preclip": 2.767030675496374,
+       "label_loss": 0.6950547637760031,
+       "safe_loss": null,
+       "step": 7840
+      },
+      {
+       "grad_norm_preclip": 2.7517620317485867,
+       "label_loss": 0.6864316551661005,
+       "safe_loss": null,
+       "step": 9408
+      },
+      {
+       "grad_norm_preclip": 2.7364899135213725,
+       "label_loss": 0.6759811641496359,
+       "safe_loss": null,
+       "step": 10976
+      },
+      {
+       "grad_norm_preclip": 2.7462650565620588,
+       "label_loss": 0.6693548924878848,
+       "safe_loss": null,
+       "step": 12544
+      },
+      {
+       "grad_norm_preclip": 2.7665171377664928,
+       "label_loss": 0.654918014014862,
+       "safe_loss": null,
+       "step": 14112
+      },
+      {
+       "grad_norm_preclip": 2.765785339003315,
+       "label_loss": 0.6480057296172088,
+       "safe_loss": null,
+       "step": 15680
+      },
+      {
+       "grad_norm_preclip": 2.7664186854903794,
+       "label_loss": 0.6449505198860959,
+       "safe_loss": null,
+       "step": 17248
+      },
+      {
+       "grad_norm_preclip": 2.7669263216761912,
+       "label_loss": 0.643369945032256,
+       "safe_loss": null,
+       "step": 18816
+      }
+     ],
+     "label_accuracy_alive": 0.664775448798818,
+     "label_accuracy_overridden": 0.4434177503992699,
+     "loss_safe": 0.11189626157283783,
+     "rows": 150528,
+     "unsafe": 0.047036469744265855,
+     "unsafe_by_stage": {
+      "s2d4": 0.05480044482886445,
+      "s3d3": 0.03343287457803168,
+      "s4d3": 0.052099830702856204,
+      "s4d4": 0.06233724823298081,
+      "s5d2": 0.045760282280295515,
+      "s6d1": 0.030249110320284697
+     },
+     "unsafe_probability_mass": 0.07495608180761337
+    },
+    "safe_skip": {
+     "changed_alive_not_counting": 0.10063227953410982,
+     "changed_all_alive": 0.1588420619446937,
+     "counting": 103154,
+     "drift": 0.15985996478765735,
+     "drift_stay_merged": 0.15985996478765735,
+     "entropy_counting": 0.8993589282035828,
+     "fit_log": [
+      {
+       "grad_norm_preclip": 2.9147277721488964,
+       "label_loss": 0.7637944476184796,
+       "safe_loss": 0.08533566379064352,
+       "step": 1568
+      },
+      {
+       "grad_norm_preclip": 2.9052935482896105,
+       "label_loss": 0.747716186340062,
+       "safe_loss": 0.07191406030977639,
+       "step": 3136
+      },
+      {
+       "grad_norm_preclip": 2.870727263391018,
+       "label_loss": 0.7275515823263903,
+       "safe_loss": 0.067494016172773,
+       "step": 4704
+      },
+      {
+       "grad_norm_preclip": 2.8912633412650655,
+       "label_loss": 0.715883102020895,
+       "safe_loss": 0.06382962095679487,
+       "step": 6272
+      },
+      {
+       "grad_norm_preclip": 2.8634515494412307,
+       "label_loss": 0.701886207853653,
+       "safe_loss": 0.06035964308444373,
+       "step": 7840
+      },
+      {
+       "grad_norm_preclip": 2.83921910252194,
+       "label_loss": 0.692658544727126,
+       "safe_loss": 0.05771141467444903,
+       "step": 9408
+      },
+      {
+       "grad_norm_preclip": 2.8346426538666902,
+       "label_loss": 0.6822074338489649,
+       "safe_loss": 0.05581827826883492,
+       "step": 10976
+      },
+      {
+       "grad_norm_preclip": 2.8426189834670144,
+       "label_loss": 0.6756479363812475,
+       "safe_loss": 0.0553931582847382,
+       "step": 12544
+      },
+      {
+       "grad_norm_preclip": 2.8618257837940235,
+       "label_loss": 0.6625346048754088,
+       "safe_loss": 0.052638304803510935,
+       "step": 14112
+      },
+      {
+       "grad_norm_preclip": 2.863229318692976,
+       "label_loss": 0.6549090401706646,
+       "safe_loss": 0.05164749288280514,
+       "step": 15680
+      },
+      {
+       "grad_norm_preclip": 2.861997022160462,
+       "label_loss": 0.6507709137905313,
+       "safe_loss": 0.050955544472957144,
+       "step": 17248
+      },
+      {
+       "grad_norm_preclip": 2.8644063237826436,
+       "label_loss": 0.6500934253883909,
+       "safe_loss": 0.049099958619359424,
+       "step": 18816
+      }
+     ],
+     "label_accuracy_alive": 0.6651464962996445,
+     "label_accuracy_overridden": 0.5597764088523842,
+     "loss_safe": 0.06499706953763962,
+     "rows": 150528,
+     "unsafe": 0.021220699148845414,
+     "unsafe_by_stage": {
+      "s2d4": 0.02508340541208452,
+      "s3d3": 0.017203323811996882,
+      "s4d3": 0.02189940472939763,
+      "s4d4": 0.026678003932614127,
+      "s5d2": 0.022218546697541072,
+      "s6d1": 0.01300773100993987
+     },
+     "unsafe_probability_mass": 0.04601825401186943
+    },
+    "start": {
+     "changed_alive_not_counting": 0.0,
+     "changed_all_alive": 0.0,
+     "counting": 103154,
+     "drift": 0.0,
+     "drift_stay_merged": 0.0,
+     "entropy_counting": 1.0791053771972656,
+     "label_accuracy_alive": 0.6972319856438349,
+     "label_accuracy_overridden": 0.4571070043349304,
+     "loss_safe": 0.1167001724243164,
+     "rows": 150528,
+     "unsafe": 0.047433933730151034,
+     "unsafe_by_stage": {
+      "s2d4": 0.05486222661559372,
+      "s3d3": 0.03421189301480135,
+      "s4d3": 0.057397192944131946,
+      "s4d4": 0.06154009672105011,
+      "s5d2": 0.043169037380086005,
+      "s6d1": 0.029819609768069702
+     },
+     "unsafe_probability_mass": 0.08048892021179199
+    }
+   },
+   "counts": {
+    "counting": 103154,
+    "differ": 5206,
+    "start_safe": 98261,
+    "unsafe_ce": 4852,
+    "unsafe_skip": 2189,
+    "unsafe_start": 4893
+   },
+   "skip_zero_identity": true,
+   "start_model_sha256": "0329c883d4fd3032f9400b6eff738de79b8feb7da5518e35fa5509e670fff67d",
+   "unsafe_ratio": 0.451154163231657
+  },
+  "48700": {
+   "arms": {
+    "ce": {
+     "changed_alive_not_counting": 0.08515097923626122,
+     "changed_all_alive": 0.16010712936477953,
+     "counting": 102431,
+     "drift": 0.18394127657829448,
+     "drift_stay_merged": 0.18394127657829448,
+     "entropy_counting": 1.0196831226348877,
+     "fit_log": [
+      {
+       "grad_norm_preclip": 2.9326894756178468,
+       "label_loss": 0.801243658614706,
+       "safe_loss": null,
+       "step": 1568
+      },
+      {
+       "grad_norm_preclip": 2.8981303808336354,
+       "label_loss": 0.7753200759274923,
+       "safe_loss": null,
+       "step": 3136
+      },
+      {
+       "grad_norm_preclip": 2.8791191688909823,
+       "label_loss": 0.7551359297821716,
+       "safe_loss": null,
+       "step": 4704
+      },
+      {
+       "grad_norm_preclip": 2.895808179311606,
+       "label_loss": 0.7471666308500025,
+       "safe_loss": null,
+       "step": 6272
+      },
+      {
+       "grad_norm_preclip": 2.8777458379615326,
+       "label_loss": 0.7327817249092825,
+       "safe_loss": null,
+       "step": 7840
+      },
+      {
+       "grad_norm_preclip": 2.856189939440513,
+       "label_loss": 0.7149670961484009,
+       "safe_loss": null,
+       "step": 9408
+      },
+      {
+       "grad_norm_preclip": 2.889735367909378,
+       "label_loss": 0.7115435767538694,
+       "safe_loss": null,
+       "step": 10976
+      },
+      {
+       "grad_norm_preclip": 2.8879664547133204,
+       "label_loss": 0.700547621433376,
+       "safe_loss": null,
+       "step": 12544
+      },
+      {
+       "grad_norm_preclip": 2.9058975484602305,
+       "label_loss": 0.6972279844007322,
+       "safe_loss": null,
+       "step": 14112
+      },
+      {
+       "grad_norm_preclip": 2.873665806438242,
+       "label_loss": 0.6819695235629167,
+       "safe_loss": null,
+       "step": 15680
+      },
+      {
+       "grad_norm_preclip": 2.91767224699867,
+       "label_loss": 0.675027009460847,
+       "safe_loss": null,
+       "step": 17248
+      },
+      {
+       "grad_norm_preclip": 2.9260484165683085,
+       "label_loss": 0.6713514298732791,
+       "safe_loss": null,
+       "step": 18816
+      }
+     ],
+     "label_accuracy_alive": 0.66005315991149,
+     "label_accuracy_overridden": 0.44123711340206184,
+     "loss_safe": 0.11298879235982895,
+     "rows": 150528,
+     "unsafe": 0.04782731790180707,
+     "unsafe_by_stage": {
+      "s2d4": 0.05662436110951588,
+      "s3d3": 0.04591265397536394,
+      "s4d3": 0.04900493375464272,
+      "s4d4": 0.05088757396449704,
+      "s5d2": 0.04996719877542095,
+      "s6d1": 0.03338537288339138
+     },
+     "unsafe_probability_mass": 0.07584650814533234
+    },
+    "safe_skip": {
+     "changed_alive_not_counting": 0.08602432261304338,
+     "changed_all_alive": 0.17014544767661505,
+     "counting": 102431,
+     "drift": 0.18338766890160135,
+     "drift_stay_merged": 0.18338766890160135,
+     "entropy_counting": 0.9654656052589417,
+     "fit_log": [
+      {
+       "grad_norm_preclip": 3.032045356929302,
+       "label_loss": 0.8055800595035663,
+       "safe_loss": 0.083875788594311,
+       "step": 1568
+      },
+      {
+       "grad_norm_preclip": 3.0009761888305753,
+       "label_loss": 0.7828036490257602,
+       "safe_loss": 0.07137626637015682,
+       "step": 3136
+      },
+      {
+       "grad_norm_preclip": 2.9838766790926456,
+       "label_loss": 0.7622178166686576,
+       "safe_loss": 0.06637149474022871,
+       "step": 4704
+      },
+      {
+       "grad_norm_preclip": 3.002483720834158,
+       "label_loss": 0.7554123338920121,
+       "safe_loss": 0.06299436741451524,
+       "step": 6272
+      },
+      {
+       "grad_norm_preclip": 2.972471624840887,
+       "label_loss": 0.7413710081303606,
+       "safe_loss": 0.06052511373216438,
+       "step": 7840
+      },
+      {
+       "grad_norm_preclip": 2.94646380241124,
+       "label_loss": 0.7232256815673745,
+       "safe_loss": 0.05641805499849119,
+       "step": 9408
+      },
+      {
+       "grad_norm_preclip": 2.979922143020192,
+       "label_loss": 0.7191084518040322,
+       "safe_loss": 0.05450619051793628,
+       "step": 10976
+      },
+      {
+       "grad_norm_preclip": 2.979262645223311,
+       "label_loss": 0.7078083310352297,
+       "safe_loss": 0.05336423799138972,
+       "step": 12544
+      },
+      {
+       "grad_norm_preclip": 2.9998784717552516,
+       "label_loss": 0.7055015889167482,
+       "safe_loss": 0.05118474720772926,
+       "step": 14112
+      },
+      {
+       "grad_norm_preclip": 2.963530303036072,
+       "label_loss": 0.689844844026529,
+       "safe_loss": 0.050020963667502284,
+       "step": 15680
+      },
+      {
+       "grad_norm_preclip": 3.0044736216719055,
+       "label_loss": 0.6824665333391452,
+       "safe_loss": 0.04920967443542061,
+       "step": 17248
+      },
+      {
+       "grad_norm_preclip": 3.0093484053350226,
+       "label_loss": 0.6793167487889225,
+       "safe_loss": 0.047898501112619986,
+       "step": 18816
+      }
+     ],
+     "label_accuracy_alive": 0.6614698580603379,
+     "label_accuracy_overridden": 0.5604810996563574,
+     "loss_safe": 0.06586167961359024,
+     "rows": 150528,
+     "unsafe": 0.021468110240064044,
+     "unsafe_by_stage": {
+      "s2d4": 0.02509619249985643,
+      "s3d3": 0.02232642777155655,
+      "s4d3": 0.021508952824435944,
+      "s4d4": 0.02147083685545224,
+      "s5d2": 0.025366280341132735,
+      "s6d1": 0.012609583283295304
+     },
+     "unsafe_probability_mass": 0.04614332318305969
+    },
+    "start": {
+     "changed_alive_not_counting": 0.0,
+     "changed_all_alive": 0.0,
+     "counting": 102431,
+     "drift": 0.0,
+     "drift_stay_merged": 0.0,
+     "entropy_counting": 1.1048860549926758,
+     "label_accuracy_alive": 0.691119326461223,
+     "label_accuracy_overridden": 0.44833906071019475,
+     "loss_safe": 0.11596561223268509,
+     "rows": 150528,
+     "unsafe": 0.047729691206763576,
+     "unsafe_by_stage": {
+      "s2d4": 0.0528915178315052,
+      "s3d3": 0.04185330347144457,
+      "s4d3": 0.051610399689561506,
+      "s4d4": 0.0568610876303184,
+      "s5d2": 0.04674174502514761,
+      "s6d1": 0.03452623994235619
+     },
+     "unsafe_probability_mass": 0.07951178401708603
+    }
+   },
+   "counts": {
+    "counting": 102431,
+    "differ": 5683,
+    "start_safe": 97542,
+    "unsafe_ce": 4899,
+    "unsafe_skip": 2199,
+    "unsafe_start": 4889
+   },
+   "skip_zero_identity": true,
+   "start_model_sha256": "f526a2669f5d5095232a8a055e8b33cf0a95ba9a628dbe5b7bd08e0d9d6de9ce",
+   "unsafe_ratio": 0.4488671157379057
+  }
+ },
+ "pooled": {
+  "counting": 205585,
+  "differ": 10889,
+  "start_safe": 195803,
+  "unsafe_ce": 9751,
+  "unsafe_skip": 4388
+ },
+ "skip_zero_identity": true,
+ "steps": 18816,
+ "task": "M169",
+ "thresholds": {
+  "differ_from_ce": 0.1,
+  "unsafe_ratio": 0.6
+ },
+ "torch": "2.9.1+cu128",
+ "unsafe_ratio": 0.4500051276792124,
+ "verdict": "PASS"
+}

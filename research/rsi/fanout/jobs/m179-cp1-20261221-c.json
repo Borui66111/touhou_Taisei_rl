@@ -1,0 +1,39 @@
+{
+ "job_id": "m179-cp1-20261221",
+ "entry": "research/rsi/m179_cp1_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M179 CP1 (lane B; prereg T-20261128-598, Amendment A T-20261128-603): LATE-251 v SAFE-215, policy alone, fresh seeds; shards 6-8 of 12, stop = each shard's own worst case (total if all stop 12,452,153 <= 18M).",
+ "matrix": [
+  {
+   "name": "cp1-s6",
+   "args": [
+    "m179-cp1",
+    "--shard",
+    "6",
+    "--hard-stop",
+    "700360"
+   ]
+  },
+  {
+   "name": "cp1-s7",
+   "args": [
+    "m179-cp1",
+    "--shard",
+    "7",
+    "--hard-stop",
+    "700360"
+   ]
+  },
+  {
+   "name": "cp1-s8",
+   "args": [
+    "m179-cp1",
+    "--shard",
+    "8",
+    "--hard-stop",
+    "730360"
+   ]
+  }
+ ]
+}

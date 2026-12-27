@@ -1,0 +1,39 @@
+{
+ "job_id": "m145-cp1-20261216",
+ "entry": "research/rsi/m145_short_fresh.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M145 CP1 = final (preregistration in the ledger; lane A): SHORT-143 in the M121 ARM stack on the committed M144 CP1 seeds (S3H, S4H, S4N, S3L); shards 3-5 of 12, 32 eps each, stop 640,480 = the own worst case; CPU recorded",
+ "matrix": [
+  {
+   "name": "cp1-s3",
+   "args": [
+    "m145-cp1",
+    "--shard",
+    "3",
+    "--hard-stop",
+    "640480"
+   ]
+  },
+  {
+   "name": "cp1-s4",
+   "args": [
+    "m145-cp1",
+    "--shard",
+    "4",
+    "--hard-stop",
+    "640480"
+   ]
+  },
+  {
+   "name": "cp1-s5",
+   "args": [
+    "m145-cp1",
+    "--shard",
+    "5",
+    "--hard-stop",
+    "640480"
+   ]
+  }
+ ]
+}

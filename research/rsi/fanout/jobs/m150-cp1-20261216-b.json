@@ -1,0 +1,39 @@
+{
+ "job_id": "m150-cp1-20261216",
+ "entry": "research/rsi/m150_death_bomb.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M150 CP1 (lane B; prereg T-20261128-488): death-bomb rule on SHORT-143 in the M121 ARM stack on S3H / S4H / S4N / S3L; shards 3,4,5 of 12, 16 episodes each, stop 320,240 = the own worst case",
+ "matrix": [
+  {
+   "name": "cp1-s3",
+   "args": [
+    "m150-cp1",
+    "--shard",
+    "3",
+    "--hard-stop",
+    "320240"
+   ]
+  },
+  {
+   "name": "cp1-s4",
+   "args": [
+    "m150-cp1",
+    "--shard",
+    "4",
+    "--hard-stop",
+    "320240"
+   ]
+  },
+  {
+   "name": "cp1-s5",
+   "args": [
+    "m150-cp1",
+    "--shard",
+    "5",
+    "--hard-stop",
+    "320240"
+   ]
+  }
+ ]
+}

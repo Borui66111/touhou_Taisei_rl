@@ -1,0 +1,622 @@
+{
+ "decisions": 99804,
+ "driver": {
+  "m158_hold_life5.py": "2fe9b9e06ea5e4b2e64bd95e5e7c096d8c0f17f12267e670e83db4c52545d0ec"
+ },
+ "library_sha256": "73f38c8e4b174252fd546144d463eed63a7ebc9291a713ff82fcb312221e84db",
+ "math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "models": {
+  "m158_hold1life5_short143_of_48500": {
+   "committed": "130a2459d541f04322b915b3db9866bfbc91fd28617680248eff5b0a1d383c8a",
+   "sha256": "130a2459d541f04322b915b3db9866bfbc91fd28617680248eff5b0a1d383c8a"
+  },
+  "m158_hold1life5_short143_of_48600": {
+   "committed": "bb66f088a85faed751b900f15518f1c68f3e17562f56a8b09b31da50486d3247",
+   "sha256": "bb66f088a85faed751b900f15518f1c68f3e17562f56a8b09b31da50486d3247"
+  },
+  "m158_hold1life5_short143_of_48700": {
+   "committed": "3b504f8dc4dd221bf0497f88a96f69d1a867d2dd9a86c638edd5394d9d2c56dc",
+   "sha256": "3b504f8dc4dd221bf0497f88a96f69d1a867d2dd9a86c638edd5394d9d2c56dc"
+  },
+  "m158_life5_short143_of_48500": {
+   "committed": "130a2459d541f04322b915b3db9866bfbc91fd28617680248eff5b0a1d383c8a",
+   "sha256": "130a2459d541f04322b915b3db9866bfbc91fd28617680248eff5b0a1d383c8a"
+  },
+  "m158_life5_short143_of_48600": {
+   "committed": "bb66f088a85faed751b900f15518f1c68f3e17562f56a8b09b31da50486d3247",
+   "sha256": "bb66f088a85faed751b900f15518f1c68f3e17562f56a8b09b31da50486d3247"
+  },
+  "m158_life5_short143_of_48700": {
+   "committed": "3b504f8dc4dd221bf0497f88a96f69d1a867d2dd9a86c638edd5394d9d2c56dc",
+   "sha256": "3b504f8dc4dd221bf0497f88a96f69d1a867d2dd9a86c638edd5394d9d2c56dc"
+  }
+ },
+ "pass": true,
+ "pins": {
+  "fresh_eval_common.py": "bd8d40e5fffc5a6bb581a540c0f9b7f94b041be19064ddce519b53635929ff92",
+  "life5_layer.py": "bb49346d25c1c7b27dc66967af9edff812fe7976ac18c090d1ce9f969e78b796",
+  "m112_b89_combo.py": "4f580ac7a5ccdc1da50b246ae9357ec3b7bbaa364559a56e326c7ad76e0505a9",
+  "m115_late_combo.py": "6ac5d535944b2bdec41a9f130e66684beb6c16e58b4d39251d526ac2fd3cd20f",
+  "m121_combined_fork.py": "4c46d14c87d8407984aa821f900fffe9858f284f86affa6a48c60a9801f3b695",
+  "m136_new_rows.py": "7da7ab5961d4fcfe783ce8882a826aefb450896199d46c917afd21eacad9fef0",
+  "m137_frontier_b89_rows.py": "0312b2150b16759e114ced052c5accde6e886f024ce51cb1b530c65315b3bac7",
+  "m139_hard_eval.py": "3d64f190fb03ae6c928ca7c215f35c7551dc9681f8ec21717d0924f164cf8a34",
+  "m143_long_caps.py": "c87b36724364e1e425a74ba3a06721b69b2cdbf62d0218110359d30d71a87ab0",
+  "m144_frontier_map.py": "8c1314b13c1843e844b6043caa179fd47c35cd3f531d29095feaae68497c515f",
+  "m145_short_fresh.py": "2319189039a563304fcbeeedea40980a01400a6c14820413220bf08a5db57247",
+  "m150_death_bomb.py": "3cf500432de11b6ae1fe5b895ef8094563ebd3373b2018c698e989972347bd6f",
+  "m152_hold_bombs.py": "5565ecfb83377282e320d162d6755b30541185531876a593657521917d1ecd90",
+  "m156_life5.py": "ccea45983b79ae944cae5484d201bf1c0762f3c221bae3cbe4c656f1150f16ef",
+  "m98_shield_bomb.py": "f40ef9069de5dfd080107e66b19f8fa14f929f2c8efc747872f3d2d7f781b797",
+  "oracle_lookahead.py": "558d2791420e9a142030deb225fafcd25cbb16a812f91d1c08f97164b3abd73f",
+  "std_stack.py": "fe281b1cd0f1ede5f9204ec0eb0e91ca5575adbc2b0b62c973808361d07281e3",
+  "tti_fork2.py": "3e2597d1986a0f2e95c25d615ed34ac25948229321bcb77672843ede0ff420f9",
+  "tti_fork_comb.py": "6711c4e340bf6a3aa1b9b9cd05df2ff610b42ea9df8c155282c3cf8c6f737896",
+  "tti_fork_tele.py": "93599bb2b29c3b9fe9daff5bdf6c8818a82cfad19b72fe202a6ae5420c6faa6b",
+  "tti_shield_bomb.py": "c3c14a5b65377eda32ec18bdd0e3cb61cb44deb88661d5091b0548898b93ac1e",
+  "tti_shield_ext.py": "4690b0129d02af1f6cce4ee45f5e4e71bb39df3a1f2a46b9c301cc256938f2ab"
+ },
+ "pipeline": {
+  "s5h": {
+   "anatomy": {
+    "confirmed_bombs": {
+     "both": 1,
+     "db": 5,
+     "learned": 0,
+     "rule": 2
+    },
+    "db_accepted": 5,
+    "db_bad": [],
+    "db_refused": [],
+    "db_requests": 5,
+    "deaths_counter": 3,
+    "episodes": 1,
+    "frames_to_next_hit_median": {
+     "after_real_loss": 1500,
+     "after_saved": 1306.5
+    },
+    "hits": 8,
+    "max_db_in_one_episode": 5,
+    "real_losses": 3,
+    "real_losses_per_episode": 3.0,
+    "real_losses_with_stock": 0,
+    "real_losses_with_stock_share": 0.0,
+    "saved": 5,
+    "saved_then_hit_within_150": [],
+    "stock_cost": {
+     "1->0": 2,
+     "2->0": 1,
+     "3->1": 2
+    },
+    "window_bomb_not_allowed": 0
+   },
+   "arm": "hold1life5",
+   "cancelled": 12,
+   "cap": 30000,
+   "cleared": true,
+   "decisions": 16948,
+   "difficulty_ok": true,
+   "genuine": [
+    true,
+    []
+   ],
+   "life5_changed": 249,
+   "life_collected": true,
+   "mechanism_hold": {
+    "bursts_with_hit_within_400": 2,
+    "bursts_with_hit_within_60": 1,
+    "cancelled_bursts": 6,
+    "cancelled_by_source": {
+     "learned": 2,
+     "rule": 10
+    },
+    "cancelled_by_stock": {
+     "1": 12
+    },
+    "cancelled_no_hit_predicted_in_30": 2,
+    "cancelled_requests": 12,
+    "dead_state_confirmed": 5,
+    "decisions": 16948,
+    "episodes": 1,
+    "frames_per_finished_boss_attack": {
+     "-1": {
+      "episodes": 1,
+      "mean_frames": 1.0
+     },
+     "0": {
+      "episodes": 1,
+      "mean_frames": 2016.0
+     },
+     "1": {
+      "episodes": 1,
+      "mean_frames": 2537.0
+     },
+     "2": {
+      "episodes": 1,
+      "mean_frames": 884.0
+     },
+     "3": {
+      "episodes": 1,
+      "mean_frames": 1203.0
+     },
+     "4": {
+      "episodes": 1,
+      "mean_frames": 771.0
+     },
+     "5": {
+      "episodes": 1,
+      "mean_frames": 1678.0
+     },
+     "6": {
+      "episodes": 1,
+      "mean_frames": 1046.0
+     }
+    },
+    "hits": 8,
+    "per_episode": {
+     "cancelled_bursts": 6.0,
+     "death_bombs": 5.0,
+     "hits": 8.0,
+     "proactive": 3.0,
+     "real_losses": 3.0
+    },
+    "proactive_confirmed": {
+     "both": 1,
+     "rule": 2
+    },
+    "proactive_stock_before": {
+     "2": 1,
+     "3": 2
+    },
+    "real_losses": 3,
+    "stock_at_hit": {
+     "0": 3,
+     "1": 2,
+     "2": 1,
+     "3": 2
+    }
+   },
+   "mechanism_life": {
+    "alive_at_cap": 0,
+    "death_bombs": 5,
+    "episodes": 1,
+    "hits": 8,
+    "life": {
+     "appeared": 1,
+     "appeared_with_player_alive": 1,
+     "changed_actions": 249,
+     "collected": 1,
+     "episodes": 1,
+     "first_seen": {
+      "3936@160,170": 1
+     },
+     "hits_while_seeking": 0,
+     "seek_decisions": 249
+    },
+    "per_episode": {
+     "death_bombs": 5.0,
+     "hits": 8.0,
+     "proactive_confirmed": 3.0,
+     "real_losses": 3.0
+    },
+    "proactive_confirmed": 3,
+    "real_losses": 3
+   },
+   "seed": 175960,
+   "stage_ok": true
+  },
+  "s5l": {
+   "anatomy": {
+    "confirmed_bombs": {
+     "both": 1,
+     "db": 6,
+     "learned": 1,
+     "rule": 2
+    },
+    "db_accepted": 6,
+    "db_bad": [],
+    "db_refused": [],
+    "db_requests": 6,
+    "deaths_counter": 4,
+    "episodes": 1,
+    "frames_to_next_hit_median": {
+     "after_real_loss": 1284.5,
+     "after_saved": 1464
+    },
+    "hits": 10,
+    "max_db_in_one_episode": 6,
+    "real_losses": 4,
+    "real_losses_per_episode": 4.0,
+    "real_losses_with_stock": 0,
+    "real_losses_with_stock_share": 0.0,
+    "saved": 6,
+    "saved_then_hit_within_150": [],
+    "stock_cost": {
+     "1->0": 2,
+     "2->0": 2,
+     "3->1": 2
+    },
+    "window_bomb_not_allowed": 0
+   },
+   "arm": "hold1life5",
+   "cancelled": 8,
+   "cap": 30000,
+   "cleared": true,
+   "decisions": 17174,
+   "difficulty_ok": true,
+   "genuine": [
+    true,
+    []
+   ],
+   "life5_changed": 281,
+   "life_collected": true,
+   "mechanism_hold": {
+    "bursts_with_hit_within_400": 1,
+    "bursts_with_hit_within_60": 1,
+    "cancelled_bursts": 1,
+    "cancelled_by_source": {
+     "rule": 8
+    },
+    "cancelled_by_stock": {
+     "1": 8
+    },
+    "cancelled_no_hit_predicted_in_30": 0,
+    "cancelled_requests": 8,
+    "dead_state_confirmed": 6,
+    "decisions": 17174,
+    "episodes": 1,
+    "frames_per_finished_boss_attack": {
+     "-1": {
+      "episodes": 1,
+      "mean_frames": 1.0
+     },
+     "0": {
+      "episodes": 1,
+      "mean_frames": 1988.0
+     },
+     "1": {
+      "episodes": 1,
+      "mean_frames": 2239.0
+     },
+     "2": {
+      "episodes": 1,
+      "mean_frames": 1056.0
+     },
+     "3": {
+      "episodes": 1,
+      "mean_frames": 1661.0
+     },
+     "4": {
+      "episodes": 1,
+      "mean_frames": 1245.0
+     },
+     "5": {
+      "episodes": 1,
+      "mean_frames": 1229.0
+     },
+     "6": {
+      "episodes": 1,
+      "mean_frames": 943.0
+     }
+    },
+    "hits": 10,
+    "per_episode": {
+     "cancelled_bursts": 1.0,
+     "death_bombs": 6.0,
+     "hits": 10.0,
+     "proactive": 4.0,
+     "real_losses": 4.0
+    },
+    "proactive_confirmed": {
+     "both": 1,
+     "learned": 1,
+     "rule": 2
+    },
+    "proactive_stock_before": {
+     "2": 1,
+     "3": 3
+    },
+    "real_losses": 4,
+    "stock_at_hit": {
+     "0": 4,
+     "1": 2,
+     "2": 2,
+     "3": 2
+    }
+   },
+   "mechanism_life": {
+    "alive_at_cap": 0,
+    "death_bombs": 6,
+    "episodes": 1,
+    "hits": 10,
+    "life": {
+     "appeared": 1,
+     "appeared_with_player_alive": 1,
+     "changed_actions": 281,
+     "collected": 1,
+     "episodes": 1,
+     "first_seen": {
+      "3936@160,170": 1
+     },
+     "hits_while_seeking": 0,
+     "seek_decisions": 281
+    },
+    "per_episode": {
+     "death_bombs": 6.0,
+     "hits": 10.0,
+     "proactive_confirmed": 4.0,
+     "real_losses": 4.0
+    },
+    "proactive_confirmed": 4,
+    "real_losses": 4
+   },
+   "seed": 175961,
+   "stage_ok": true
+  },
+  "s5n": {
+   "anatomy": {
+    "confirmed_bombs": {
+     "both": 0,
+     "db": 4,
+     "learned": 3,
+     "rule": 3
+    },
+    "db_accepted": 4,
+    "db_bad": [],
+    "db_refused": [],
+    "db_requests": 4,
+    "deaths_counter": 3,
+    "episodes": 1,
+    "frames_to_next_hit_median": {
+     "after_real_loss": 2176,
+     "after_saved": 1958
+    },
+    "hits": 7,
+    "max_db_in_one_episode": 4,
+    "real_losses": 3,
+    "real_losses_per_episode": 3.0,
+    "real_losses_with_stock": 0,
+    "real_losses_with_stock_share": 0.0,
+    "saved": 4,
+    "saved_then_hit_within_150": [],
+    "stock_cost": {
+     "1->0": 3,
+     "3->1": 1
+    },
+    "window_bomb_not_allowed": 0
+   },
+   "arm": "hold1life5",
+   "cancelled": 21,
+   "cap": 30000,
+   "cleared": true,
+   "decisions": 15780,
+   "difficulty_ok": true,
+   "genuine": [
+    true,
+    []
+   ],
+   "life5_changed": 305,
+   "life_collected": true,
+   "mechanism_hold": {
+    "bursts_with_hit_within_400": 1,
+    "bursts_with_hit_within_60": 1,
+    "cancelled_bursts": 1,
+    "cancelled_by_source": {
+     "rule": 21
+    },
+    "cancelled_by_stock": {
+     "1": 21
+    },
+    "cancelled_no_hit_predicted_in_30": 0,
+    "cancelled_requests": 21,
+    "dead_state_confirmed": 4,
+    "decisions": 15780,
+    "episodes": 1,
+    "frames_per_finished_boss_attack": {
+     "-1": {
+      "episodes": 1,
+      "mean_frames": 1.0
+     },
+     "0": {
+      "episodes": 1,
+      "mean_frames": 1694.0
+     },
+     "1": {
+      "episodes": 1,
+      "mean_frames": 1905.0
+     },
+     "2": {
+      "episodes": 1,
+      "mean_frames": 935.0
+     },
+     "3": {
+      "episodes": 1,
+      "mean_frames": 1308.0
+     },
+     "4": {
+      "episodes": 1,
+      "mean_frames": 1196.0
+     },
+     "5": {
+      "episodes": 1,
+      "mean_frames": 919.0
+     },
+     "6": {
+      "episodes": 1,
+      "mean_frames": 1010.0
+     }
+    },
+    "hits": 7,
+    "per_episode": {
+     "cancelled_bursts": 1.0,
+     "death_bombs": 4.0,
+     "hits": 7.0,
+     "proactive": 6.0,
+     "real_losses": 3.0
+    },
+    "proactive_confirmed": {
+     "learned": 3,
+     "rule": 3
+    },
+    "proactive_stock_before": {
+     "2": 3,
+     "3": 3
+    },
+    "real_losses": 3,
+    "stock_at_hit": {
+     "0": 3,
+     "1": 3,
+     "3": 1
+    }
+   },
+   "mechanism_life": {
+    "alive_at_cap": 0,
+    "death_bombs": 4,
+    "episodes": 1,
+    "hits": 7,
+    "life": {
+     "appeared": 1,
+     "appeared_with_player_alive": 1,
+     "changed_actions": 305,
+     "collected": 1,
+     "episodes": 1,
+     "first_seen": {
+      "3936@160,170": 1
+     },
+     "hits_while_seeking": 0,
+     "seek_decisions": 305
+    },
+    "per_episode": {
+     "death_bombs": 4.0,
+     "hits": 7.0,
+     "proactive_confirmed": 6.0,
+     "real_losses": 3.0
+    },
+    "proactive_confirmed": 6,
+    "real_losses": 3
+   },
+   "seed": 175962,
+   "stage_ok": true
+  }
+ },
+ "replay": {
+  "s5h": {
+   "bombs_used": 8,
+   "deaths": 3,
+   "digest_equal": true,
+   "frames": 16948,
+   "pass": true,
+   "steps": 16948,
+   "won": true
+  },
+  "s5l": {
+   "bombs_used": 10,
+   "deaths": 4,
+   "digest_equal": true,
+   "frames": 17174,
+   "pass": true,
+   "steps": 17174,
+   "won": true
+  },
+  "s5n": {
+   "bombs_used": 10,
+   "deaths": 3,
+   "digest_equal": true,
+   "frames": 15780,
+   "pass": true,
+   "steps": 15780,
+   "won": true
+  }
+ },
+ "seed_scan": {
+  "blocks": {
+   "175960-175969": {
+    "block": [
+     175960,
+     175969
+    ],
+    "block_value_hits": [],
+    "files_scanned": 227598,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 120159,
+    "used_overlaps": []
+   },
+   "178620-178643": {
+    "block": [
+     178620,
+     178643
+    ],
+    "block_value_hits": [],
+    "files_scanned": 226162,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 119385,
+    "used_overlaps": []
+   },
+   "178650-178673": {
+    "block": [
+     178650,
+     178673
+    ],
+    "block_value_hits": [],
+    "files_scanned": 227598,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 120159,
+    "used_overlaps": []
+   },
+   "178680-178695": {
+    "block": [
+     178680,
+     178695
+    ],
+    "block_value_hits": [],
+    "files_scanned": 227598,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 120159,
+    "used_overlaps": []
+   }
+  },
+  "free": true
+ },
+ "static": {
+  "models": true,
+  "seed_block_free": true,
+  "std_stack_identity": true
+ },
+ "std_stack_identity": {
+  "db": true,
+  "hold1": true,
+  "life5": true
+ }
+}

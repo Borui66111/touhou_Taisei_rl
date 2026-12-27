@@ -1,0 +1,130 @@
+diff --git a/src/sim/taisei_sim.c b/src/sim/taisei_sim.c
+index 0b94effb..ecb4e286 100644
+--- a/src/sim/taisei_sim.c
++++ b/src/sim/taisei_sim.c
+@@ -1066,6 +1066,106 @@ TAISEI_SIM_API int32_t taisei_sim_reset(TaiseiSim *sim, const TaiseiSimEpisodeCo
+ 	return TAISEI_SIM_OK;
+ }
+ 
++// Runs the rest of a cleared stage: GAMEOVER_SCORE_DELAY frames until the clear bonus, the fire
++// key as soon as the game accepts it (GAMEOVER_SCORE_DELAY * 2), and the fade-out. No other input.
++static int32_t sim_finish_cleared_stage(TaiseiSim *sim) {
++	const int limit = GAMEOVER_SCORE_DELAY * 2 + 120;
++	sim->buttons_requested = 0;
++
++	for(int i = 0; i < limit && sim->stage_running; ++i) {
++		bool may_continue = global.gameover == GAMEOVER_SCORESCREEN &&
++			global.frames - global.gameover_time > GAMEOVER_SCORE_DELAY * 2;
++		sim->buttons_requested = may_continue ? TAISEI_SIM_BUTTON_SHOT : 0;
++
++		if(!sim_run_frame(sim)) {
++			break;
++		}
++	}
++
++	sim->buttons_requested = 0;
++
++	if(sim->stage_running || sim->final_gameover != GAMEOVER_WIN || global.gameover != GAMEOVER_WIN) {
++		sim->status = TAISEI_SIM_STATUS_ERROR;
++		return sim_fail(sim, TAISEI_SIM_E_INTERNAL, "the cleared stage did not end with a win");
++	}
++
++	return TAISEI_SIM_OK;
++}
++
++TAISEI_SIM_API int32_t taisei_sim_next_stage(TaiseiSim *sim, uint64_t rng_seed) {
++	if(!sim || sim != simg.sim) {
++		return sim_fail(NULL, TAISEI_SIM_E_INVALID_ARGUMENT, "invalid handle");
++	}
++
++	sim->error[0] = 0;
++
++	if(
++		sim->status != TAISEI_SIM_STATUS_WON || !sim->stage_running || sim->abort_requested ||
++		sim->gameover_hook_fired || global.gameover != GAMEOVER_SCORESCREEN ||
++		global.is_practice_mode || sim->stage->type != STAGE_STORY
++	) {
++		return sim_fail(sim, TAISEI_SIM_E_INVALID_ARGUMENT, "next_stage needs a story stage that was just cleared");
++	}
++
++	int32_t r = sim_finish_cleared_stage(sim);
++
++	if(r != TAISEI_SIM_OK) {
++		return r;
++	}
++
++	// as start_game_do_leave_stage
++	StageInfo *next = stageinfo_get_by_id(sim->stage->id + 1);
++
++	if(!next || next->type != STAGE_STORY) {
++		return sim_fail(sim, TAISEI_SIM_E_UNKNOWN_STAGE, "stage 0x%x was the last story stage", sim->stage->id);
++	}
++
++	// per-stage state only; the player, the statistics and the replay are the game's own
++	sim->episode = (TaiseiSimEpisodeConfig) {
++		.struct_size = sizeof(sim->episode),
++		.stage_id = next->id,
++		.difficulty = sim->episode.difficulty,
++		.player_character = sim->episode.player_character,
++		.shot_mode = sim->episode.shot_mode,
++		.rng_seed = rng_seed,
++		.start_time = sim->episode.start_time,
++		.initial_lives = TAISEI_SIM_DEFAULT_I32,
++		.initial_bombs = TAISEI_SIM_DEFAULT_I32,
++		.initial_life_fragments = TAISEI_SIM_DEFAULT_I32,
++		.initial_bomb_fragments = TAISEI_SIM_DEFAULT_I32,
++		.initial_power = TAISEI_SIM_DEFAULT_I32,
++		.initial_point_item_value = TAISEI_SIM_DEFAULT_I32,
++	};
++	sim->stage = next;
++	sim->gameover_freeze_left = 0;
++	sim->final_gameover = 0;
++	sim->gameover_frame = -1;
++	sim->logical_frame = 0;
++	sim->boss_recent_damage = 0;
++	sim->snap_frozen = false;
++	taisei_sim_hooks.seed = rng_seed;
++
++	sim->stage_running = true;
++	sim->status = TAISEI_SIM_STATUS_RUNNING;
++	stage_enter(next, &simg.rg, CALLCHAIN(sim_stage_finished, sim));  // as enter_stage_now
++
++	if(evloop.stack_ptr == NULL) {
++		sim->stage_running = false;
++		sim->status = TAISEI_SIM_STATUS_ERROR;
++		return sim_fail(sim, TAISEI_SIM_E_INTERNAL, "stage_enter did not start the stage loop");
++	}
++
++	// the stage's input-free first frame, as in taisei_sim_reset()
++	if(!sim_run_frame(sim) || sim->status != TAISEI_SIM_STATUS_RUNNING) {
++		return sim_fail(sim, TAISEI_SIM_E_INTERNAL, "stage ended during its first frame");
++	}
++
++	assert(sim->logical_frame == 1);
++	sim->boss_recent_damage = 0;
++	sim->prev_player_pos = global.plr.pos;
++	return TAISEI_SIM_OK;
++}
++
+ TAISEI_SIM_API int32_t taisei_sim_step(TaiseiSim *sim, const TaiseiSimAction *action, uint32_t frames) {
+ 	if(!sim || sim != simg.sim) {
+ 		return sim_fail(NULL, TAISEI_SIM_E_INVALID_ARGUMENT, "invalid handle");
+diff --git a/src/sim/taisei_sim.h b/src/sim/taisei_sim.h
+index 10e5e38d..125a3de0 100644
+--- a/src/sim/taisei_sim.h
++++ b/src/sim/taisei_sim.h
+@@ -249,6 +249,14 @@ TAISEI_SIM_API int32_t taisei_sim_create(const TaiseiSimConfig *config, TaiseiSi
+ TAISEI_SIM_API int32_t taisei_sim_destroy(TaiseiSim *sim);
+ 
+ TAISEI_SIM_API int32_t taisei_sim_reset(TaiseiSim *sim, const TaiseiSimEpisodeConfig *episode);
++// WHOLE GAME (patch 0003). Only valid when the episode status is WON on a story stage that was
++// not started in practice mode. Finishes the cleared stage the way the game does (the score
++// screen's clear bonus, then the fire key, then the fade-out) and enters the next story stage
++// with the player as the game hands it over, under a new RNG seed. Nothing is given and nothing
++// of the episode config's initial_* fields is applied. The replay keeps recording: one replay
++// holds every stage. Returns TAISEI_SIM_E_UNKNOWN_STAGE after the last story stage (the stage is
++// then finished, not left running).
++TAISEI_SIM_API int32_t taisei_sim_next_stage(TaiseiSim *sim, uint64_t rng_seed);
+ TAISEI_SIM_API int32_t taisei_sim_step(TaiseiSim *sim, const TaiseiSimAction *action, uint32_t frames);
+ TAISEI_SIM_API int32_t taisei_sim_get_state(TaiseiSim *sim, TaiseiSimState *state, TaiseiSimStateBuffers *buffers);
+ TAISEI_SIM_API int32_t taisei_sim_save_replay(TaiseiSim *sim, const char *path);

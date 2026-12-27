@@ -1,0 +1,39 @@
+{
+ "job_id": "m153-cp1-20261216",
+ "entry": "research/rsi/m153_learned_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M153 CP1 (lane B; prereg T-20261128-504): DBT-179 v SCALE-179 learned-only, 240 episodes in 6 shards, stop = own worst case; spec b = shards 3,4,5.",
+ "matrix": [
+  {
+   "name": "cp1-s3",
+   "args": [
+    "m153-cp1",
+    "--shard",
+    "3",
+    "--hard-stop",
+    "800600"
+   ]
+  },
+  {
+   "name": "cp1-s4",
+   "args": [
+    "m153-cp1",
+    "--shard",
+    "4",
+    "--hard-stop",
+    "800600"
+   ]
+  },
+  {
+   "name": "cp1-s5",
+   "args": [
+    "m153-cp1",
+    "--shard",
+    "5",
+    "--hard-stop",
+    "800600"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,3260 @@
+{
+ "bombs_by_source": {
+  "mix": {
+   "1": {
+    "both": 2,
+    "learned": 80,
+    "rule": 20,
+    "unattributed_stages": 0
+   },
+   "2": {
+    "both": 0,
+    "learned": 18,
+    "rule": 0,
+    "unattributed_stages": 0
+   },
+   "3": {
+    "both": 17,
+    "learned": 91,
+    "rule": 7,
+    "unattributed_stages": 12
+   },
+   "4": {
+    "both": 2,
+    "learned": 42,
+    "rule": 11,
+    "unattributed_stages": 1
+   },
+   "5": {
+    "both": 43,
+    "learned": 96,
+    "rule": 79,
+    "unattributed_stages": 13
+   },
+   "6": {
+    "both": 27,
+    "learned": 66,
+    "rule": 41,
+    "unattributed_stages": 28
+   }
+  },
+  "safe": {
+   "1": {
+    "both": 7,
+    "learned": 75,
+    "rule": 27,
+    "unattributed_stages": 0
+   },
+   "2": {
+    "both": 0,
+    "learned": 12,
+    "rule": 2,
+    "unattributed_stages": 1
+   },
+   "3": {
+    "both": 17,
+    "learned": 76,
+    "rule": 10,
+    "unattributed_stages": 12
+   },
+   "4": {
+    "both": 5,
+    "learned": 62,
+    "rule": 18,
+    "unattributed_stages": 5
+   },
+   "5": {
+    "both": 30,
+    "learned": 115,
+    "rule": 87,
+    "unattributed_stages": 11
+   },
+   "6": {
+    "both": 24,
+    "learned": 98,
+    "rule": 64,
+    "unattributed_stages": 22
+   }
+  }
+ },
+ "by_stage": {
+  "mix": {
+   "1": {
+    "bombs_used": 102,
+    "games_entered": 48,
+    "games_lost": 0,
+    "lives_lost": 0
+   },
+   "2": {
+    "bombs_used": 18,
+    "games_entered": 48,
+    "games_lost": 0,
+    "lives_lost": 4
+   },
+   "3": {
+    "bombs_used": 159,
+    "games_entered": 48,
+    "games_lost": 0,
+    "lives_lost": 36
+   },
+   "4": {
+    "bombs_used": 58,
+    "games_entered": 48,
+    "games_lost": 0,
+    "lives_lost": 7
+   },
+   "5": {
+    "bombs_used": 290,
+    "games_entered": 48,
+    "games_lost": 0,
+    "lives_lost": 93
+   },
+   "6": {
+    "bombs_used": 344,
+    "games_entered": 48,
+    "games_lost": 0,
+    "lives_lost": 108
+   }
+  },
+  "safe": {
+   "1": {
+    "bombs_used": 109,
+    "games_entered": 48,
+    "games_lost": 0,
+    "lives_lost": 4
+   },
+   "2": {
+    "bombs_used": 15,
+    "games_entered": 48,
+    "games_lost": 0,
+    "lives_lost": 1
+   },
+   "3": {
+    "bombs_used": 134,
+    "games_entered": 48,
+    "games_lost": 0,
+    "lives_lost": 36
+   },
+   "4": {
+    "bombs_used": 98,
+    "games_entered": 48,
+    "games_lost": 0,
+    "lives_lost": 14
+   },
+   "5": {
+    "bombs_used": 303,
+    "games_entered": 48,
+    "games_lost": 0,
+    "lives_lost": 91
+   },
+   "6": {
+    "bombs_used": 363,
+    "games_entered": 48,
+    "games_lost": 1,
+    "lives_lost": 123
+   }
+  }
+ },
+ "chain_or_account_failures": {},
+ "decisions": {
+  "mix": 5050978,
+  "safe_m178": 5129274
+ },
+ "gating_checks": [
+  "L <= 0.95",
+  "paired bootstrap 95 % upper bound of L < 1.00",
+  "D >= 0 genuine one-credit clears",
+  "every clear of both arms genuine",
+  "no lineage loses more than 2 clears",
+  "the lowest-seed MIX clear replays digest-equal and passes --verify-replay",
+  "handover_gate in every counted game: deaths and Bombs used carry exactly; lives, Bombs and life fragments never fall; every bomb_fragments fall is exactly -400 fragments with the Bomb count +1; M161 balance reports no failure at the stage change"
+ ],
+ "genuine": {
+  "mix/48500/173096": [
+   true,
+   []
+  ],
+  "mix/48500/173102": [
+   true,
+   []
+  ],
+  "mix/48500/173108": [
+   true,
+   []
+  ],
+  "mix/48500/173114": [
+   true,
+   []
+  ],
+  "mix/48500/173120": [
+   true,
+   []
+  ],
+  "mix/48500/173126": [
+   true,
+   []
+  ],
+  "mix/48500/173132": [
+   true,
+   []
+  ],
+  "mix/48500/173138": [
+   true,
+   []
+  ],
+  "mix/48500/173144": [
+   true,
+   []
+  ],
+  "mix/48500/173150": [
+   true,
+   []
+  ],
+  "mix/48500/173156": [
+   true,
+   []
+  ],
+  "mix/48500/173162": [
+   true,
+   []
+  ],
+  "mix/48500/173168": [
+   true,
+   []
+  ],
+  "mix/48500/173174": [
+   true,
+   []
+  ],
+  "mix/48500/173180": [
+   true,
+   []
+  ],
+  "mix/48500/173186": [
+   true,
+   []
+  ],
+  "mix/48600/173096": [
+   true,
+   []
+  ],
+  "mix/48600/173102": [
+   true,
+   []
+  ],
+  "mix/48600/173108": [
+   true,
+   []
+  ],
+  "mix/48600/173114": [
+   true,
+   []
+  ],
+  "mix/48600/173120": [
+   true,
+   []
+  ],
+  "mix/48600/173126": [
+   true,
+   []
+  ],
+  "mix/48600/173132": [
+   true,
+   []
+  ],
+  "mix/48600/173138": [
+   true,
+   []
+  ],
+  "mix/48600/173144": [
+   true,
+   []
+  ],
+  "mix/48600/173150": [
+   true,
+   []
+  ],
+  "mix/48600/173156": [
+   true,
+   []
+  ],
+  "mix/48600/173162": [
+   true,
+   []
+  ],
+  "mix/48600/173168": [
+   true,
+   []
+  ],
+  "mix/48600/173174": [
+   true,
+   []
+  ],
+  "mix/48600/173180": [
+   true,
+   []
+  ],
+  "mix/48600/173186": [
+   true,
+   []
+  ],
+  "mix/48700/173096": [
+   true,
+   []
+  ],
+  "mix/48700/173102": [
+   true,
+   []
+  ],
+  "mix/48700/173108": [
+   true,
+   []
+  ],
+  "mix/48700/173114": [
+   true,
+   []
+  ],
+  "mix/48700/173120": [
+   true,
+   []
+  ],
+  "mix/48700/173126": [
+   true,
+   []
+  ],
+  "mix/48700/173132": [
+   true,
+   []
+  ],
+  "mix/48700/173138": [
+   true,
+   []
+  ],
+  "mix/48700/173144": [
+   true,
+   []
+  ],
+  "mix/48700/173150": [
+   true,
+   []
+  ],
+  "mix/48700/173156": [
+   true,
+   []
+  ],
+  "mix/48700/173162": [
+   true,
+   []
+  ],
+  "mix/48700/173168": [
+   true,
+   []
+  ],
+  "mix/48700/173174": [
+   true,
+   []
+  ],
+  "mix/48700/173180": [
+   true,
+   []
+  ],
+  "mix/48700/173186": [
+   true,
+   []
+  ],
+  "safe/48500/173096": [
+   true,
+   []
+  ],
+  "safe/48500/173102": [
+   true,
+   []
+  ],
+  "safe/48500/173108": [
+   true,
+   []
+  ],
+  "safe/48500/173120": [
+   true,
+   []
+  ],
+  "safe/48500/173126": [
+   true,
+   []
+  ],
+  "safe/48500/173132": [
+   true,
+   []
+  ],
+  "safe/48500/173138": [
+   true,
+   []
+  ],
+  "safe/48500/173144": [
+   true,
+   []
+  ],
+  "safe/48500/173150": [
+   true,
+   []
+  ],
+  "safe/48500/173156": [
+   true,
+   []
+  ],
+  "safe/48500/173162": [
+   true,
+   []
+  ],
+  "safe/48500/173168": [
+   true,
+   []
+  ],
+  "safe/48500/173174": [
+   true,
+   []
+  ],
+  "safe/48500/173180": [
+   true,
+   []
+  ],
+  "safe/48500/173186": [
+   true,
+   []
+  ],
+  "safe/48600/173096": [
+   true,
+   []
+  ],
+  "safe/48600/173102": [
+   true,
+   []
+  ],
+  "safe/48600/173108": [
+   true,
+   []
+  ],
+  "safe/48600/173114": [
+   true,
+   []
+  ],
+  "safe/48600/173120": [
+   true,
+   []
+  ],
+  "safe/48600/173126": [
+   true,
+   []
+  ],
+  "safe/48600/173132": [
+   true,
+   []
+  ],
+  "safe/48600/173138": [
+   true,
+   []
+  ],
+  "safe/48600/173144": [
+   true,
+   []
+  ],
+  "safe/48600/173150": [
+   true,
+   []
+  ],
+  "safe/48600/173156": [
+   true,
+   []
+  ],
+  "safe/48600/173162": [
+   true,
+   []
+  ],
+  "safe/48600/173168": [
+   true,
+   []
+  ],
+  "safe/48600/173174": [
+   true,
+   []
+  ],
+  "safe/48600/173180": [
+   true,
+   []
+  ],
+  "safe/48600/173186": [
+   true,
+   []
+  ],
+  "safe/48700/173096": [
+   true,
+   []
+  ],
+  "safe/48700/173102": [
+   true,
+   []
+  ],
+  "safe/48700/173108": [
+   true,
+   []
+  ],
+  "safe/48700/173114": [
+   true,
+   []
+  ],
+  "safe/48700/173120": [
+   true,
+   []
+  ],
+  "safe/48700/173126": [
+   true,
+   []
+  ],
+  "safe/48700/173132": [
+   true,
+   []
+  ],
+  "safe/48700/173138": [
+   true,
+   []
+  ],
+  "safe/48700/173144": [
+   true,
+   []
+  ],
+  "safe/48700/173150": [
+   true,
+   []
+  ],
+  "safe/48700/173156": [
+   true,
+   []
+  ],
+  "safe/48700/173162": [
+   true,
+   []
+  ],
+  "safe/48700/173168": [
+   true,
+   []
+  ],
+  "safe/48700/173174": [
+   true,
+   []
+  ],
+  "safe/48700/173180": [
+   true,
+   []
+  ],
+  "safe/48700/173186": [
+   true,
+   []
+  ]
+ },
+ "handover": {
+  "all_clean": false,
+  "carried_into_stage_6": {
+   "bombs": 48,
+   "lives": 216,
+   "stored_power": 23753
+  },
+  "failures": [
+   {
+    "at": 5,
+    "balance_at_the_change": [
+     {
+      "bomb_fragments": 0,
+      "bombs": 0,
+      "from": 5,
+      "items_on_screen_at_the_clear": {
+       "2": 12,
+       "4": 22
+      },
+      "life_fragments": 0,
+      "lives": 1,
+      "point_item_value": 0,
+      "power": -96,
+      "score_beyond_bonus_and_items": 0,
+      "score_beyond_clear_bonus": 731491,
+      "score_lives": 1
+     }
+    ],
+    "balance_failures": [],
+    "carried_into_stage_6": {
+     "bomb_fragments": 0,
+     "bombs": 2,
+     "bombs_used": 10,
+     "deaths": 2,
+     "graze": 11952,
+     "life_fragments": 0,
+     "lives": 6,
+     "point_item_value": 62795,
+     "score": 57965812,
+     "stored_power": 440
+    },
+    "fell": {
+     "stored_power": [
+      536,
+      440
+     ]
+    },
+    "game": "48600_173102",
+    "gate": {
+     "pass": true,
+     "violations": []
+    },
+    "left_by_stage_5": {
+     "bomb_fragments": 0,
+     "bombs": 2,
+     "bombs_used": 10,
+     "deaths": 2,
+     "graze": 11952,
+     "life_fragments": 0,
+     "lives": 5,
+     "point_item_value": 62795,
+     "score": 50641847,
+     "stored_power": 536
+    },
+    "not_exact": {},
+    "pass": false,
+    "reached": true,
+    "reported_falls": {
+     "stored_power": [
+      536,
+      440
+     ]
+    }
+   },
+   {
+    "at": 5,
+    "balance_at_the_change": [
+     {
+      "bomb_fragments": 0,
+      "bombs": 0,
+      "from": 5,
+      "items_on_screen_at_the_clear": {
+       "2": 12,
+       "4": 20
+      },
+      "life_fragments": 0,
+      "lives": 1,
+      "point_item_value": 0,
+      "power": -100,
+      "score_beyond_bonus_and_items": 35088,
+      "score_beyond_clear_bonus": 844484,
+      "score_lives": 1
+     }
+    ],
+    "balance_failures": [],
+    "carried_into_stage_6": {
+     "bomb_fragments": 112,
+     "bombs": 0,
+     "bombs_used": 14,
+     "deaths": 3,
+     "graze": 10139,
+     "life_fragments": 0,
+     "lives": 5,
+     "point_item_value": 67408,
+     "score": 62328915,
+     "stored_power": 445
+    },
+    "fell": {
+     "stored_power": [
+      545,
+      445
+     ]
+    },
+    "game": "48700_173102",
+    "gate": {
+     "pass": true,
+     "violations": []
+    },
+    "left_by_stage_5": {
+     "bomb_fragments": 112,
+     "bombs": 0,
+     "bombs_used": 14,
+     "deaths": 3,
+     "graze": 10139,
+     "life_fragments": 0,
+     "lives": 4,
+     "point_item_value": 67408,
+     "score": 54834319,
+     "stored_power": 545
+    },
+    "not_exact": {},
+    "pass": false,
+    "reached": true,
+    "reported_falls": {
+     "stored_power": [
+      545,
+      445
+     ]
+    }
+   },
+   {
+    "at": 5,
+    "balance_at_the_change": [
+     {
+      "bomb_fragments": 0,
+      "bombs": 0,
+      "from": 5,
+      "items_on_screen_at_the_clear": {
+       "2": 12,
+       "4": 21
+      },
+      "life_fragments": 0,
+      "lives": 1,
+      "point_item_value": 0,
+      "power": -100,
+      "score_beyond_bonus_and_items": 0,
+      "score_beyond_clear_bonus": 831863,
+      "score_lives": 1
+     }
+    ],
+    "balance_failures": [],
+    "carried_into_stage_6": {
+     "bomb_fragments": 0,
+     "bombs": 0,
+     "bombs_used": 13,
+     "deaths": 2,
+     "graze": 11399,
+     "life_fragments": 0,
+     "lives": 6,
+     "point_item_value": 69743,
+     "score": 56118829,
+     "stored_power": 440
+    },
+    "fell": {
+     "stored_power": [
+      540,
+      440
+     ]
+    },
+    "game": "48600_173108",
+    "gate": {
+     "pass": true,
+     "violations": []
+    },
+    "left_by_stage_5": {
+     "bomb_fragments": 0,
+     "bombs": 0,
+     "bombs_used": 13,
+     "deaths": 2,
+     "graze": 11399,
+     "life_fragments": 0,
+     "lives": 5,
+     "point_item_value": 69743,
+     "score": 48537813,
+     "stored_power": 540
+    },
+    "not_exact": {},
+    "pass": false,
+    "reached": true,
+    "reported_falls": {
+     "stored_power": [
+      540,
+      440
+     ]
+    }
+   },
+   {
+    "at": 5,
+    "balance_at_the_change": [
+     {
+      "bomb_fragments": 0,
+      "bombs": 0,
+      "from": 5,
+      "items_on_screen_at_the_clear": {
+       "2": 12,
+       "4": 17
+      },
+      "life_fragments": 0,
+      "lives": 0,
+      "point_item_value": 0,
+      "power": -115,
+      "score_beyond_bonus_and_items": 0,
+      "score_beyond_clear_bonus": -688621,
+      "score_lives": 0
+     }
+    ],
+    "balance_failures": [],
+    "carried_into_stage_6": {
+     "bomb_fragments": 56,
+     "bombs": 0,
+     "bombs_used": 10,
+     "deaths": 1,
+     "graze": 12593,
+     "life_fragments": 0,
+     "lives": 6,
+     "point_item_value": 70025,
+     "score": 53644361,
+     "stored_power": 415
+    },
+    "fell": {
+     "stored_power": [
+      530,
+      415
+     ]
+    },
+    "game": "48700_173108",
+    "gate": {
+     "pass": true,
+     "violations": []
+    },
+    "left_by_stage_5": {
+     "bomb_fragments": 56,
+     "bombs": 0,
+     "bombs_used": 10,
+     "deaths": 1,
+     "graze": 12593,
+     "life_fragments": 0,
+     "lives": 6,
+     "point_item_value": 70025,
+     "score": 45702886,
+     "stored_power": 530
+    },
+    "not_exact": {},
+    "pass": false,
+    "reached": true,
+    "reported_falls": {
+     "stored_power": [
+      530,
+      415
+     ]
+    }
+   },
+   {
+    "at": 5,
+    "balance_at_the_change": [
+     {
+      "bomb_fragments": -400,
+      "bombs": 1,
+      "from": 5,
+      "items_on_screen_at_the_clear": {
+       "2": 12,
+       "4": 16,
+       "7": 1
+      },
+      "life_fragments": 0,
+      "lives": 0,
+      "point_item_value": 0,
+      "power": -120,
+      "score_beyond_bonus_and_items": 0,
+      "score_beyond_clear_bonus": -48498,
+      "score_lives": 0
+     }
+    ],
+    "balance_failures": [],
+    "carried_into_stage_6": {
+     "bomb_fragments": 17,
+     "bombs": 1,
+     "bombs_used": 15,
+     "deaths": 4,
+     "graze": 11553,
+     "life_fragments": 0,
+     "lives": 3,
+     "point_item_value": 64457,
+     "score": 51531285,
+     "stored_power": 475
+    },
+    "fell": {
+     "bomb_fragments": [
+      417,
+      17
+     ],
+     "stored_power": [
+      595,
+      475
+     ]
+    },
+    "game": "48700_173120",
+    "gate": {
+     "pass": true,
+     "violations": []
+    },
+    "left_by_stage_5": {
+     "bomb_fragments": 417,
+     "bombs": 0,
+     "bombs_used": 15,
+     "deaths": 4,
+     "graze": 11553,
+     "life_fragments": 0,
+     "lives": 3,
+     "point_item_value": 64457,
+     "score": 44790546,
+     "stored_power": 595
+    },
+    "not_exact": {},
+    "pass": false,
+    "reached": true,
+    "reported_falls": {
+     "stored_power": [
+      595,
+      475
+     ]
+    }
+   },
+   {
+    "at": 5,
+    "balance_at_the_change": [
+     {
+      "bomb_fragments": 0,
+      "bombs": 0,
+      "from": 5,
+      "items_on_screen_at_the_clear": {
+       "2": 12,
+       "4": 19
+      },
+      "life_fragments": 0,
+      "lives": 0,
+      "point_item_value": 0,
+      "power": -105,
+      "score_beyond_bonus_and_items": 0,
+      "score_beyond_clear_bonus": 372815,
+      "score_lives": 0
+     }
+    ],
+    "balance_failures": [],
+    "carried_into_stage_6": {
+     "bomb_fragments": 264,
+     "bombs": 0,
+     "bombs_used": 15,
+     "deaths": 3,
+     "graze": 11394,
+     "life_fragments": 0,
+     "lives": 4,
+     "point_item_value": 68434,
+     "score": 49207427,
+     "stored_power": 400
+    },
+    "fell": {
+     "stored_power": [
+      505,
+      400
+     ]
+    },
+    "game": "48600_173126",
+    "gate": {
+     "pass": true,
+     "violations": []
+    },
+    "left_by_stage_5": {
+     "bomb_fragments": 264,
+     "bombs": 0,
+     "bombs_used": 15,
+     "deaths": 3,
+     "graze": 11394,
+     "life_fragments": 0,
+     "lives": 4,
+     "point_item_value": 68434,
+     "score": 42017064,
+     "stored_power": 505
+    },
+    "not_exact": {},
+    "pass": false,
+    "reached": true,
+    "reported_falls": {
+     "stored_power": [
+      505,
+      400
+     ]
+    }
+   },
+   {
+    "at": 5,
+    "balance_at_the_change": [
+     {
+      "bomb_fragments": 0,
+      "bombs": 0,
+      "from": 5,
+      "items_on_screen_at_the_clear": {
+       "2": 12,
+       "4": 16
+      },
+      "life_fragments": 0,
+      "lives": 1,
+      "point_item_value": 0,
+      "power": -120,
+      "score_beyond_bonus_and_items": 0,
+      "score_beyond_clear_bonus": -588725,
+      "score_lives": 1
+     }
+    ],
+    "balance_failures": [],
+    "carried_into_stage_6": {
+     "bomb_fragments": 7,
+     "bombs": 0,
+     "bombs_used": 12,
+     "deaths": 2,
+     "graze": 12024,
+     "life_fragments": 0,
+     "lives": 6,
+     "point_item_value": 71192,
+     "score": 57424706,
+     "stored_power": 400
+    },
+    "fell": {
+     "stored_power": [
+      520,
+      400
+     ]
+    },
+    "game": "48600_173132",
+    "gate": {
+     "pass": true,
+     "violations": []
+    },
+    "left_by_stage_5": {
+     "bomb_fragments": 7,
+     "bombs": 0,
+     "bombs_used": 12,
+     "deaths": 2,
+     "graze": 12024,
+     "life_fragments": 0,
+     "lives": 5,
+     "point_item_value": 71192,
+     "score": 49790202,
+     "stored_power": 520
+    },
+    "not_exact": {},
+    "pass": false,
+    "reached": true,
+    "reported_falls": {
+     "stored_power": [
+      520,
+      400
+     ]
+    }
+   },
+   {
+    "at": 5,
+    "balance_at_the_change": [
+     {
+      "bomb_fragments": 0,
+      "bombs": 0,
+      "from": 5,
+      "items_on_screen_at_the_clear": {
+       "2": 12,
+       "4": 17
+      },
+      "life_fragments": 0,
+      "lives": 0,
+      "point_item_value": 0,
+      "power": -115,
+      "score_beyond_bonus_and_items": 0,
+      "score_beyond_clear_bonus": 539457,
+      "score_lives": 0
+     }
+    ],
+    "balance_failures": [],
+    "carried_into_stage_6": {
+     "bomb_fragments": 86,
+     "bombs": 0,
+     "bombs_used": 16,
+     "deaths": 4,
+     "graze": 10998,
+     "life_fragments": 0,
+     "lives": 3,
+     "point_item_value": 62965,
+     "score": 52387058,
+     "stored_power": 410
+    },
+    "fell": {
+     "stored_power": [
+      525,
+      410
+     ]
+    },
+    "game": "48500_173138",
+    "gate": {
+     "pass": true,
+     "violations": []
+    },
+    "left_by_stage_5": {
+     "bomb_fragments": 86,
+     "bombs": 0,
+     "bombs_used": 16,
+     "deaths": 4,
+     "graze": 10998,
+     "life_fragments": 0,
+     "lives": 3,
+     "point_item_value": 62965,
+     "score": 45686578,
+     "stored_power": 525
+    },
+    "not_exact": {},
+    "pass": false,
+    "reached": true,
+    "reported_falls": {
+     "stored_power": [
+      525,
+      410
+     ]
+    }
+   },
+   {
+    "at": 5,
+    "balance_at_the_change": [
+     {
+      "bomb_fragments": 0,
+      "bombs": 0,
+      "from": 5,
+      "items_on_screen_at_the_clear": {
+       "2": 12,
+       "4": 24
+      },
+      "life_fragments": 0,
+      "lives": 0,
+      "point_item_value": 0,
+      "power": -80,
+      "score_beyond_bonus_and_items": 0,
+      "score_beyond_clear_bonus": -681258,
+      "score_lives": 0
+     }
+    ],
+    "balance_failures": [],
+    "carried_into_stage_6": {
+     "bomb_fragments": 58,
+     "bombs": 0,
+     "bombs_used": 13,
+     "deaths": 3,
+     "graze": 10845,
+     "life_fragments": 0,
+     "lives": 4,
+     "point_item_value": 66078,
+     "score": 48077184,
+     "stored_power": 465
+    },
+    "fell": {
+     "stored_power": [
+      545,
+      465
+     ]
+    },
+    "game": "48500_173150",
+    "gate": {
+     "pass": true,
+     "violations": []
+    },
+    "left_by_stage_5": {
+     "bomb_fragments": 58,
+     "bombs": 0,
+     "bombs_used": 13,
+     "deaths": 3,
+     "graze": 10845,
+     "life_fragments": 0,
+     "lives": 4,
+     "point_item_value": 66078,
+     "score": 40962088,
+     "stored_power": 545
+    },
+    "not_exact": {},
+    "pass": false,
+    "reached": true,
+    "reported_falls": {
+     "stored_power": [
+      545,
+      465
+     ]
+    }
+   },
+   {
+    "at": 5,
+    "balance_at_the_change": [
+     {
+      "bomb_fragments": 0,
+      "bombs": 0,
+      "from": 5,
+      "items_on_screen_at_the_clear": {
+       "2": 12,
+       "4": 15
+      },
+      "life_fragments": 0,
+      "lives": 0,
+      "point_item_value": 0,
+      "power": -130,
+      "score_beyond_bonus_and_items": 0,
+      "score_beyond_clear_bonus": 756231,
+      "score_lives": 0
+     }
+    ],
+    "balance_failures": [],
+    "carried_into_stage_6": {
+     "bomb_fragments": 0,
+     "bombs": 0,
+     "bombs_used": 20,
+     "deaths": 6,
+     "graze": 9879,
+     "life_fragments": 0,
+     "lives": 1,
+     "point_item_value": 62988,
+     "score": 47813678,
+     "stored_power": 440
+    },
+    "fell": {
+     "stored_power": [
+      570,
+      440
+     ]
+    },
+    "game": "48600_173162",
+    "gate": {
+     "pass": true,
+     "violations": []
+    },
+    "left_by_stage_5": {
+     "bomb_fragments": 0,
+     "bombs": 0,
+     "bombs_used": 20,
+     "deaths": 6,
+     "graze": 9879,
+     "life_fragments": 0,
+     "lives": 1,
+     "point_item_value": 62988,
+     "score": 41742507,
+     "stored_power": 570
+    },
+    "not_exact": {},
+    "pass": false,
+    "reached": true,
+    "reported_falls": {
+     "stored_power": [
+      570,
+      440
+     ]
+    }
+   },
+   {
+    "at": 5,
+    "balance_at_the_change": [
+     {
+      "bomb_fragments": 100,
+      "bombs": 0,
+      "from": 5,
+      "items_on_screen_at_the_clear": {
+       "2": 12,
+       "4": 14,
+       "7": 1
+      },
+      "life_fragments": 0,
+      "lives": 0,
+      "point_item_value": 0,
+      "power": -135,
+      "score_beyond_bonus_and_items": 0,
+      "score_beyond_clear_bonus": -287688,
+      "score_lives": 0
+     }
+    ],
+    "balance_failures": [],
+    "carried_into_stage_6": {
+     "bomb_fragments": 498,
+     "bombs": 1,
+     "bombs_used": 15,
+     "deaths": 4,
+     "graze": 14491,
+     "life_fragments": 0,
+     "lives": 3,
+     "point_item_value": 73540,
+     "score": 52614796,
+     "stored_power": 405
+    },
+    "fell": {
+     "stored_power": [
+      540,
+      405
+     ]
+    },
+    "game": "48500_173174",
+    "gate": {
+     "pass": true,
+     "violations": []
+    },
+    "left_by_stage_5": {
+     "bomb_fragments": 398,
+     "bombs": 1,
+     "bombs_used": 15,
+     "deaths": 4,
+     "graze": 14491,
+     "life_fragments": 0,
+     "lives": 3,
+     "point_item_value": 73540,
+     "score": 45628866,
+     "stored_power": 540
+    },
+    "not_exact": {},
+    "pass": false,
+    "reached": true,
+    "reported_falls": {
+     "stored_power": [
+      540,
+      405
+     ]
+    }
+   },
+   {
+    "at": 5,
+    "balance_at_the_change": [
+     {
+      "bomb_fragments": 0,
+      "bombs": 0,
+      "from": 5,
+      "items_on_screen_at_the_clear": {
+       "2": 11,
+       "4": 14
+      },
+      "life_fragments": 0,
+      "lives": 0,
+      "point_item_value": 0,
+      "power": -130,
+      "score_beyond_bonus_and_items": 0,
+      "score_beyond_clear_bonus": 683461,
+      "score_lives": 0
+     }
+    ],
+    "balance_failures": [],
+    "carried_into_stage_6": {
+     "bomb_fragments": 0,
+     "bombs": 0,
+     "bombs_used": 16,
+     "deaths": 4,
+     "graze": 10117,
+     "life_fragments": 0,
+     "lives": 3,
+     "point_item_value": 62101,
+     "score": 46848520,
+     "stored_power": 410
+    },
+    "fell": {
+     "stored_power": [
+      540,
+      410
+     ]
+    },
+    "game": "48500_173186",
+    "gate": {
+     "pass": true,
+     "violations": []
+    },
+    "left_by_stage_5": {
+     "bomb_fragments": 0,
+     "bombs": 0,
+     "bombs_used": 16,
+     "deaths": 4,
+     "graze": 10117,
+     "life_fragments": 0,
+     "lives": 3,
+     "point_item_value": 62101,
+     "score": 40233544,
+     "stored_power": 540
+    },
+    "not_exact": {},
+    "pass": false,
+    "reached": true,
+    "reported_falls": {
+     "stored_power": [
+      540,
+      410
+     ]
+    }
+   },
+   {
+    "at": 5,
+    "balance_at_the_change": [
+     {
+      "bomb_fragments": 0,
+      "bombs": 0,
+      "from": 5,
+      "items_on_screen_at_the_clear": {
+       "2": 12,
+       "4": 22
+      },
+      "life_fragments": 0,
+      "lives": 0,
+      "point_item_value": 0,
+      "power": -95,
+      "score_beyond_bonus_and_items": 0,
+      "score_beyond_clear_bonus": -331390,
+      "score_lives": 0
+     }
+    ],
+    "balance_failures": [],
+    "carried_into_stage_6": {
+     "bomb_fragments": 12,
+     "bombs": 0,
+     "bombs_used": 11,
+     "deaths": 2,
+     "graze": 12723,
+     "life_fragments": 0,
+     "lives": 5,
+     "point_item_value": 68062,
+     "score": 52088846,
+     "stored_power": 410
+    },
+    "fell": {
+     "stored_power": [
+      505,
+      410
+     ]
+    },
+    "game": "48600_173186",
+    "gate": {
+     "pass": true,
+     "violations": []
+    },
+    "left_by_stage_5": {
+     "bomb_fragments": 12,
+     "bombs": 0,
+     "bombs_used": 11,
+     "deaths": 2,
+     "graze": 12723,
+     "life_fragments": 0,
+     "lives": 5,
+     "point_item_value": 68062,
+     "score": 44570002,
+     "stored_power": 505
+    },
+    "not_exact": {},
+    "pass": false,
+    "reached": true,
+    "reported_falls": {
+     "stored_power": [
+      505,
+      410
+     ]
+    }
+   }
+  ],
+  "games_reaching_stage_6": 48
+ },
+ "handover_gate": {
+  "flagged_by_the_strict_rule_report_only": 13,
+  "games_reaching_stage_6": 48,
+  "note": "the strict rule (\"nothing the player holds falls\") is REPORT ONLY here: the supervisor ruled it a defective check in Cycle 163 (it fires on the switch-free comparator at a similar rate and misreads fragment-to-Bomb conversions as losses). See report_only.handover_rule_on_the_switch_free_comparator.",
+  "pass": true,
+  "reported_falls_by_quantity": {
+   "stored_power": 13
+  },
+  "rule": "handover_gate in every counted game: deaths and Bombs used carry exactly; lives, Bombs and life fragments never fall; every bomb_fragments fall is exactly -400 fragments with the Bomb count +1; M161 balance reports no failure at the stage change",
+  "violations": []
+ },
+ "pairs": [
+  [
+   7,
+   4
+  ],
+  [
+   5,
+   5
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   5,
+   2
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   6,
+   8
+  ],
+  [
+   8,
+   6
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   3,
+   7
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   5
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   6,
+   4
+  ],
+  [
+   7,
+   4
+  ],
+  [
+   7,
+   6
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   5,
+   5
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   5,
+   5
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   3,
+   4
+  ],
+  [
+   6,
+   6
+  ],
+  [
+   5,
+   4
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   8,
+   4
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   4,
+   4
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   4,
+   6
+  ],
+  [
+   6,
+   7
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   6,
+   5
+  ],
+  [
+   4,
+   5
+  ],
+  [
+   6,
+   5
+  ]
+ ],
+ "per_lineage_clears": {
+  "48500": {
+   "mix": 16,
+   "safe": 15
+  },
+  "48600": {
+   "mix": 16,
+   "safe": 16
+  },
+  "48700": {
+   "mix": 16,
+   "safe": 16
+  }
+ },
+ "per_stage_child": {
+  "48500_173096": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48500_173102": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48500_173108": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48500_173114": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48500_173120": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48500_173126": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48500_173132": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48500_173138": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48500_173144": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48500_173150": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48500_173156": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48500_173162": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48500_173168": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48500_173174": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48500_173180": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48500_173186": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48600_173096": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48600_173102": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48600_173108": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48600_173114": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48600_173120": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48600_173126": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48600_173132": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48600_173138": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48600_173144": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48600_173150": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48600_173156": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48600_173162": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48600_173168": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48600_173174": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48600_173180": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48600_173186": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48700_173096": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48700_173102": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48700_173108": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48700_173114": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48700_173120": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48700_173126": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48700_173132": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48700_173138": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48700_173144": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48700_173150": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48700_173156": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48700_173162": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48700_173168": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48700_173174": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48700_173180": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ],
+  "48700_173186": [
+   "move",
+   "move",
+   "move",
+   "move",
+   "move",
+   "safe"
+  ]
+ },
+ "replay": {
+  "lowest_cleared_game": [
+   173096,
+   48500
+  ],
+  "ok": true,
+  "replay": {
+   "accounts": [
+    {
+     "deaths": 0,
+     "items_at_end": {
+      "2": 12,
+      "4": 18,
+      "5": 18,
+      "7": 1
+     },
+     "items_gone_at_a_gain": {
+      "bomb_fragment": 1
+     },
+     "score_lives": 0,
+     "steps": 12729,
+     "unexplained": []
+    },
+    {
+     "deaths": 0,
+     "items_at_end": {
+      "2": 10,
+      "4": 13,
+      "7": 1
+     },
+     "items_gone_at_a_gain": {
+      "bomb_fragment": 1,
+      "bomb_voltage": 84
+     },
+     "score_lives": 1,
+     "steps": 13731,
+     "unexplained": []
+    },
+    {
+     "deaths": 1,
+     "items_at_end": {
+      "1": 66,
+      "2": 10,
+      "4": 12
+     },
+     "items_gone_at_a_gain": {
+      "bomb_fragment": 1,
+      "bomb_voltage": 1311
+     },
+     "score_lives": 1,
+     "steps": 15675,
+     "unexplained": []
+    },
+    {
+     "deaths": 0,
+     "items_at_end": {
+      "2": 12,
+      "4": 16,
+      "5": 16,
+      "7": 1
+     },
+     "items_gone_at_a_gain": {
+      "bomb_fragment": 2,
+      "bomb_voltage": 6
+     },
+     "score_lives": 1,
+     "steps": 15705,
+     "unexplained": []
+    },
+    {
+     "deaths": 3,
+     "items_at_end": {
+      "2": 12,
+      "4": 14
+     },
+     "items_gone_at_a_gain": {
+      "bomb_voltage": 44,
+      "life": 1
+     },
+     "score_lives": 0,
+     "steps": 17365,
+     "unexplained": []
+    },
+    {
+     "deaths": 3,
+     "items_at_end": {
+      "2": 3,
+      "4": 7
+     },
+     "items_gone_at_a_gain": {
+      "bomb_fragment": 2,
+      "bomb_voltage": 308,
+      "life": 1
+     },
+     "score_lives": 1,
+     "steps": 28465,
+     "unexplained": []
+    }
+   ],
+   "balance": {
+    "failures": [],
+    "stage_changes": [
+     {
+      "bomb_fragments": 100,
+      "bombs": 0,
+      "from": 1,
+      "items_on_screen_at_the_clear": {
+       "2": 12,
+       "4": 18,
+       "5": 18,
+       "7": 1
+      },
+      "life_fragments": 0,
+      "lives": 0,
+      "point_item_value": 18,
+      "power": 90,
+      "score_beyond_bonus_and_items": 0,
+      "score_beyond_clear_bonus": 149826,
+      "score_lives": 0
+     },
+     {
+      "bomb_fragments": 100,
+      "bombs": 0,
+      "from": 2,
+      "items_on_screen_at_the_clear": {
+       "2": 10,
+       "4": 13,
+       "7": 1
+      },
+      "life_fragments": 0,
+      "lives": 0,
+      "point_item_value": 0,
+      "power": 65,
+      "score_beyond_bonus_and_items": 0,
+      "score_beyond_clear_bonus": 125549,
+      "score_lives": 0
+     },
+     {
+      "bomb_fragments": 0,
+      "bombs": 0,
+      "from": 3,
+      "items_on_screen_at_the_clear": {
+       "1": 66,
+       "2": 10,
+       "4": 12
+      },
+      "life_fragments": 0,
+      "lives": 0,
+      "point_item_value": 66,
+      "power": 60,
+      "score_beyond_bonus_and_items": 0,
+      "score_beyond_clear_bonus": -85385,
+      "score_lives": 0
+     },
+     {
+      "bomb_fragments": 100,
+      "bombs": 0,
+      "from": 4,
+      "items_on_screen_at_the_clear": {
+       "2": 12,
+       "4": 16,
+       "5": 16,
+       "7": 1
+      },
+      "life_fragments": 0,
+      "lives": 1,
+      "point_item_value": 16,
+      "power": -120,
+      "score_beyond_bonus_and_items": 269519,
+      "score_beyond_clear_bonus": 951259,
+      "score_lives": 1
+     },
+     {
+      "bomb_fragments": 0,
+      "bombs": 0,
+      "from": 5,
+      "items_on_screen_at_the_clear": {
+       "2": 12,
+       "4": 14
+      },
+      "life_fragments": 0,
+      "lives": 1,
+      "point_item_value": 0,
+      "power": 70,
+      "score_beyond_bonus_and_items": 0,
+      "score_beyond_clear_bonus": 765581,
+      "score_lives": 1
+     }
+    ]
+   },
+   "decisions": 103670,
+   "equal": [
+    [
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true
+    ],
+    [
+     true,
+     true,
+     true
+    ]
+   ],
+   "game": "48500_173096",
+   "library_sha256": "668ff10dc8b7161f5f73732ac2b8184d5df4822a9c8ff438c8091edad3c156e9",
+   "pass": true,
+   "stages": 6,
+   "steps": 103670,
+   "verify_replay_by_the_game": {
+    "control_without_instant_dialogue": {
+     "desync": [
+      "W: replay/state>replay_state_check_desync: Frame 7500: replay desync detected! 0x94f1 != 0x1c48"
+     ],
+     "returncode": 1,
+     "stages_entered": [
+      1
+     ]
+    },
+    "desync": [],
+    "pass": true,
+    "returncode": 0,
+    "stages_entered": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ]
+   }
+  }
+ },
+ "replay_decisions": 103670,
+ "report": {
+  "mix": {
+   "bombs_used": 971,
+   "clears_with_at_most_one_life_in_reserve": 2,
+   "frames": 5050978,
+   "frames_per_lost_life": 20366.8,
+   "games": 48,
+   "lives_in_reserve_at_clears": {
+    "1": 2,
+    "2": 2,
+    "3": 9,
+    "4": 19,
+    "5": 11,
+    "6": 3,
+    "7": 1,
+    "8": 1
+   },
+   "lives_lost": 248,
+   "lives_lost_by_stage": {
+    "1": 0,
+    "2": 4,
+    "3": 36,
+    "4": 7,
+    "5": 93,
+    "6": 108
+   },
+   "lives_report": {
+    "alive_after_stage": {
+     "1": 48,
+     "2": 48,
+     "3": 48,
+     "4": 48,
+     "5": 48,
+     "6": 48
+    },
+    "games_ended_at": {},
+    "lives_in_reserve_at_the_end_of_cleared_games": {
+     "1": 2,
+     "2": 2,
+     "3": 9,
+     "4": 19,
+     "5": 11,
+     "6": 3,
+     "7": 1,
+     "8": 1
+    },
+    "per_stage": {
+     "1": {
+      "lives_lost": 0,
+      "unsaved_hits_that_cost_no_life": 0
+     },
+     "2": {
+      "lives_lost": 4,
+      "unsaved_hits_that_cost_no_life": 0
+     },
+     "3": {
+      "lives_lost": 36,
+      "unsaved_hits_that_cost_no_life": 13
+     },
+     "4": {
+      "lives_lost": 7,
+      "unsaved_hits_that_cost_no_life": 0
+     },
+     "5": {
+      "lives_lost": 93,
+      "unsaved_hits_that_cost_no_life": 0
+     },
+     "6": {
+      "lives_lost": 108,
+      "unsaved_hits_that_cost_no_life": 0
+     }
+    }
+   },
+   "map": {
+    "games": 48,
+    "mean_stages_cleared": 6.0,
+    "stages": {
+     "1": {
+      "cleared": 48,
+      "ended_by_cap": 0,
+      "ended_lost": 0,
+      "entered": 48,
+      "hits": 6,
+      "hits_by_killer": {
+       "laser": 4,
+       "projectile_end": 2
+      },
+      "mean_start_bombs": 3.0,
+      "mean_start_lives": 2.0,
+      "mean_start_stored_power": 100.0,
+      "proactive_bombs": 96,
+      "real_losses": 0,
+      "real_losses_by_killer": {},
+      "saved_by_death_bomb": 6,
+      "share_of_games_cleared_up_to_here": 1.0
+     },
+     "2": {
+      "cleared": 48,
+      "ended_by_cap": 0,
+      "ended_lost": 0,
+      "entered": 48,
+      "hits": 11,
+      "hits_by_killer": {
+       "projectile_end": 9,
+       "projectile_swept_only": 2
+      },
+      "mean_start_bombs": 0.875,
+      "mean_start_lives": 2.0,
+      "mean_start_stored_power": 492.708,
+      "proactive_bombs": 11,
+      "real_losses": 4,
+      "real_losses_by_killer": {
+       "projectile_end": 4
+      },
+      "saved_by_death_bomb": 7,
+      "share_of_games_cleared_up_to_here": 1.0
+     },
+     "3": {
+      "cleared": 48,
+      "ended_by_cap": 0,
+      "ended_lost": 0,
+      "entered": 48,
+      "hits": 113,
+      "hits_by_killer": {
+       "laser": 22,
+       "projectile_end": 71,
+       "projectile_swept_only": 20
+      },
+      "mean_start_bombs": 1.312,
+      "mean_start_lives": 3.0,
+      "mean_start_stored_power": 486.458,
+      "proactive_bombs": 95,
+      "real_losses": 49,
+      "real_losses_by_killer": {
+       "laser": 14,
+       "projectile_end": 27,
+       "projectile_swept_only": 8
+      },
+      "saved_by_death_bomb": 64,
+      "share_of_games_cleared_up_to_here": 1.0
+     },
+     "4": {
+      "cleared": 48,
+      "ended_by_cap": 0,
+      "ended_lost": 0,
+      "entered": 48,
+      "hits": 23,
+      "hits_by_killer": {
+       "body": 1,
+       "laser": 3,
+       "projectile_end": 16,
+       "projectile_swept_only": 3
+      },
+      "mean_start_bombs": 0.938,
+      "mean_start_lives": 3.229,
+      "mean_start_stored_power": 493.604,
+      "proactive_bombs": 42,
+      "real_losses": 7,
+      "real_losses_by_killer": {
+       "projectile_end": 6,
+       "projectile_swept_only": 1
+      },
+      "saved_by_death_bomb": 16,
+      "share_of_games_cleared_up_to_here": 1.0
+     },
+     "5": {
+      "cleared": 48,
+      "ended_by_cap": 0,
+      "ended_lost": 0,
+      "entered": 48,
+      "hits": 211,
+      "hits_by_killer": {
+       "laser": 111,
+       "projectile_end": 94,
+       "projectile_swept_only": 6
+      },
+      "mean_start_bombs": 1.083,
+      "mean_start_lives": 4.479,
+      "mean_start_stored_power": 489.167,
+      "proactive_bombs": 172,
+      "real_losses": 93,
+      "real_losses_by_killer": {
+       "laser": 37,
+       "projectile_end": 54,
+       "projectile_swept_only": 2
+      },
+      "saved_by_death_bomb": 118,
+      "share_of_games_cleared_up_to_here": 1.0
+     },
+     "6": {
+      "cleared": 48,
+      "ended_by_cap": 0,
+      "ended_lost": 0,
+      "entered": 48,
+      "hits": 236,
+      "hits_by_killer": {
+       "laser": 142,
+       "projectile_end": 86,
+       "projectile_swept_only": 8
+      },
+      "mean_start_bombs": 1.0,
+      "mean_start_lives": 4.5,
+      "mean_start_stored_power": 494.854,
+      "proactive_bombs": 216,
+      "real_losses": 108,
+      "real_losses_by_killer": {
+       "laser": 66,
+       "projectile_end": 39,
+       "projectile_swept_only": 3
+      },
+      "saved_by_death_bomb": 128,
+      "share_of_games_cleared_up_to_here": 1.0
+     }
+    },
+    "stages_cleared_histogram": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 0,
+     "6": 48
+    }
+   },
+   "one_credit_clears": 48,
+   "per_lineage": {
+    "48500": 16,
+    "48600": 16,
+    "48700": 16
+   },
+   "stage6_hits_by_killer": {
+    "laser": 142,
+    "projectile_end": 86,
+    "projectile_swept_only": 8
+   },
+   "stage6_real_losses_by_killer": {
+    "laser": 66,
+    "projectile_end": 39,
+    "projectile_swept_only": 3
+   }
+  },
+  "safe": {
+   "bombs_used": 1022,
+   "clears_with_at_most_one_life_in_reserve": 2,
+   "frames": 5129274,
+   "frames_per_lost_life": 19067.9,
+   "games": 48,
+   "lives_in_reserve_at_clears": {
+    "1": 2,
+    "2": 9,
+    "3": 13,
+    "4": 10,
+    "5": 7,
+    "6": 5,
+    "7": 1
+   },
+   "lives_lost": 269,
+   "lives_lost_by_stage": {
+    "1": 4,
+    "2": 1,
+    "3": 36,
+    "4": 14,
+    "5": 91,
+    "6": 123
+   },
+   "lives_report": {
+    "alive_after_stage": {
+     "1": 48,
+     "2": 48,
+     "3": 48,
+     "4": 48,
+     "5": 48,
+     "6": 47
+    },
+    "games_ended_at": {
+     "stage 6 lost": 1
+    },
+    "lives_in_reserve_at_the_end_of_cleared_games": {
+     "1": 2,
+     "2": 9,
+     "3": 13,
+     "4": 10,
+     "5": 7,
+     "6": 5,
+     "7": 1
+    },
+    "per_stage": {
+     "1": {
+      "lives_lost": 4,
+      "unsaved_hits_that_cost_no_life": 0
+     },
+     "2": {
+      "lives_lost": 1,
+      "unsaved_hits_that_cost_no_life": 0
+     },
+     "3": {
+      "lives_lost": 36,
+      "unsaved_hits_that_cost_no_life": 12
+     },
+     "4": {
+      "lives_lost": 14,
+      "unsaved_hits_that_cost_no_life": 0
+     },
+     "5": {
+      "lives_lost": 91,
+      "unsaved_hits_that_cost_no_life": 0
+     },
+     "6": {
+      "lives_lost": 123,
+      "unsaved_hits_that_cost_no_life": 0
+     }
+    }
+   },
+   "map": {
+    "games": 48,
+    "mean_stages_cleared": 5.979,
+    "stages": {
+     "1": {
+      "cleared": 48,
+      "ended_by_cap": 0,
+      "ended_lost": 0,
+      "entered": 48,
+      "hits": 16,
+      "hits_by_killer": {
+       "laser": 13,
+       "projectile_end": 2,
+       "projectile_swept_only": 1
+      },
+      "mean_start_bombs": 3.0,
+      "mean_start_lives": 2.0,
+      "mean_start_stored_power": 100.0,
+      "proactive_bombs": 97,
+      "real_losses": 4,
+      "real_losses_by_killer": {
+       "laser": 2,
+       "projectile_end": 1,
+       "projectile_swept_only": 1
+      },
+      "saved_by_death_bomb": 12,
+      "share_of_games_cleared_up_to_here": 1.0
+     },
+     "2": {
+      "cleared": 48,
+      "ended_by_cap": 0,
+      "ended_lost": 0,
+      "entered": 48,
+      "hits": 7,
+      "hits_by_killer": {
+       "projectile_end": 6,
+       "projectile_swept_only": 1
+      },
+      "mean_start_bombs": 0.979,
+      "mean_start_lives": 1.917,
+      "mean_start_stored_power": 492.271,
+      "proactive_bombs": 9,
+      "real_losses": 1,
+      "real_losses_by_killer": {
+       "projectile_end": 1
+      },
+      "saved_by_death_bomb": 6,
+      "share_of_games_cleared_up_to_here": 1.0
+     },
+     "3": {
+      "cleared": 48,
+      "ended_by_cap": 0,
+      "ended_lost": 0,
+      "entered": 48,
+      "hits": 108,
+      "hits_by_killer": {
+       "laser": 21,
+       "projectile_end": 76,
+       "projectile_swept_only": 11
+      },
+      "mean_start_bombs": 0.958,
+      "mean_start_lives": 2.938,
+      "mean_start_stored_power": 493.854,
+      "proactive_bombs": 74,
+      "real_losses": 48,
+      "real_losses_by_killer": {
+       "laser": 16,
+       "projectile_end": 31,
+       "projectile_swept_only": 1
+      },
+      "saved_by_death_bomb": 60,
+      "share_of_games_cleared_up_to_here": 1.0
+     },
+     "4": {
+      "cleared": 48,
+      "ended_by_cap": 0,
+      "ended_lost": 0,
+      "entered": 48,
+      "hits": 48,
+      "hits_by_killer": {
+       "laser": 5,
+       "projectile_end": 31,
+       "projectile_swept_only": 11,
+       "unknown": 1
+      },
+      "mean_start_bombs": 1.354,
+      "mean_start_lives": 3.188,
+      "mean_start_stored_power": 502.708,
+      "proactive_bombs": 64,
+      "real_losses": 14,
+      "real_losses_by_killer": {
+       "laser": 1,
+       "projectile_end": 10,
+       "projectile_swept_only": 2,
+       "unknown": 1
+      },
+      "saved_by_death_bomb": 34,
+      "share_of_games_cleared_up_to_here": 1.0
+     },
+     "5": {
+      "cleared": 48,
+      "ended_by_cap": 0,
+      "ended_lost": 0,
+      "entered": 48,
+      "hits": 211,
+      "hits_by_killer": {
+       "laser": 98,
+       "projectile_end": 103,
+       "projectile_swept_only": 10
+      },
+      "mean_start_bombs": 1.042,
+      "mean_start_lives": 4.229,
+      "mean_start_stored_power": 499.854,
+      "proactive_bombs": 183,
+      "real_losses": 91,
+      "real_losses_by_killer": {
+       "laser": 33,
+       "projectile_end": 56,
+       "projectile_swept_only": 2
+      },
+      "saved_by_death_bomb": 120,
+      "share_of_games_cleared_up_to_here": 1.0
+     },
+     "6": {
+      "cleared": 47,
+      "ended_by_cap": 0,
+      "ended_lost": 1,
+      "entered": 48,
+      "hits": 244,
+      "hits_by_killer": {
+       "laser": 120,
+       "projectile_end": 113,
+       "projectile_swept_only": 11
+      },
+      "mean_start_bombs": 0.646,
+      "mean_start_lives": 4.208,
+      "mean_start_stored_power": 502.042,
+      "proactive_bombs": 242,
+      "real_losses": 123,
+      "real_losses_by_killer": {
+       "laser": 66,
+       "projectile_end": 54,
+       "projectile_swept_only": 3
+      },
+      "saved_by_death_bomb": 121,
+      "share_of_games_cleared_up_to_here": 0.9792
+     }
+    },
+    "stages_cleared_histogram": {
+     "0": 0,
+     "1": 0,
+     "2": 0,
+     "3": 0,
+     "4": 0,
+     "5": 1,
+     "6": 47
+    }
+   },
+   "one_credit_clears": 47,
+   "per_lineage": {
+    "48500": 15,
+    "48600": 16,
+    "48700": 16
+   },
+   "stage6_hits_by_killer": {
+    "laser": 120,
+    "projectile_end": 113,
+    "projectile_swept_only": 11
+   },
+   "stage6_real_losses_by_killer": {
+    "laser": 66,
+    "projectile_end": 54,
+    "projectile_swept_only": 3
+   }
+  }
+ },
+ "report_only": {
+  "handover_rule_on_the_switch_free_comparator": {
+   "h": {
+    "arm": "M178 committed SAFE-215 (no switch: one child plays Stages 5 and 6)",
+    "bomb_fragment_rows": [
+     {
+      "bombs": [
+       0,
+       1
+      ],
+      "fragments": [
+       460,
+       60
+      ]
+     }
+    ],
+    "difficulty": "h",
+    "flagged_by_the_strict_rule": 18,
+    "games_reaching_stage_6": 48,
+    "kinds": {
+     "bomb_fragments": 1,
+     "stored_power": 17
+    },
+    "stored_power_spans": [
+     -139,
+     -138,
+     -135,
+     -127,
+     -124,
+     -121,
+     -120,
+     -115,
+     -113,
+     -108,
+     -105,
+     -100,
+     -95
+    ]
+   },
+   "l": {
+    "arm": "M178 committed SAFE-215 (no switch: one child plays Stages 5 and 6)",
+    "bomb_fragment_rows": [
+     {
+      "bombs": [
+       0,
+       1
+      ],
+      "fragments": [
+       417,
+       17
+      ]
+     }
+    ],
+    "difficulty": "l",
+    "flagged_by_the_strict_rule": 19,
+    "games_reaching_stage_6": 48,
+    "kinds": {
+     "bomb_fragments": 1,
+     "stored_power": 18
+    },
+    "stored_power_spans": [
+     -137,
+     -133,
+     -130,
+     -129,
+     -127,
+     -125,
+     -115,
+     -110,
+     -105,
+     -100
+    ]
+   }
+  },
+  "m190_move_wg": "not applicable: M190 (MOVE whole game) has no Hard arm, so this panel has no whole-game MOVE comparator and no additive prediction. M192 measured the Lunatic panel (T-20261128-650).",
+  "per_lineage_ratio": {
+   "48500": 0.978021978021978,
+   "48600": 0.9310344827586207,
+   "48700": 0.8571428571428571
+  },
+  "v_m190_move_wg": "not applicable: M190 (MOVE whole game) has no Hard arm, so this panel has no whole-game MOVE comparator and no additive prediction. M192 measured the Lunatic panel (T-20261128-650).",
+  "without_48700": {
+   "clears": {
+    "mix": 32,
+    "safe": 31
+   },
+   "pairs": 32,
+   "ratio": 0.9550561797752809
+  }
+ },
+ "reporting_checks": [
+  "L <= 0.93 (M190 bar)",
+  "stored_power / point_item_value / score / graze falling at the stage change (the engine own stage-change accounting; it fires on the switch-free SAFE-215 comparator in 18 of its own 48 Hard games, recomputed here)",
+  "lives lost / Bombs / games lost by stage, resources carried into Stage 6, clears with <= 1 life in reserve, frames per lost life, by lineage and without 48700",
+  "no MOVE-WG Hard arm exists (M190 is Lunatic only): no whole-game MOVE comparator and no additive prediction on this panel"
+ ],
+ "rule": {
+  "D": 1,
+  "also_meets_m190_bar_0.93": true,
+  "bootstrap95": [
+   0.8450184501845018,
+   1.0077821011673151
+  ],
+  "clears": {
+   "mix": 48,
+   "safe": 47
+  },
+  "conditions": {
+   "D": true,
+   "all_clears_genuine": true,
+   "bootstrap_upper": false,
+   "handover_gate": true,
+   "lowest_clear_replays": true,
+   "ratio": true
+  },
+  "guard_lineage_D": {
+   "48500": 1,
+   "48600": 0,
+   "48700": 0
+  },
+  "guard_ok": true,
+  "lives_lost": {
+   "mix": 248,
+   "safe": 269
+  },
+  "ratio": "248/269",
+  "ratio_float": 0.9219330855018587,
+  "thresholds": {
+   "D": 0,
+   "bootstrap_upper": "< 1",
+   "falsified": "ratio >= 1 or D <= -3",
+   "guard": "no lineage loses > 2 clears",
+   "handover_gate": "handover_gate in every counted game: deaths and Bombs used carry exactly; lives, Bombs and life fragments never fall; every bomb_fragments fall is exactly -400 fragments with the Bomb count +1; M161 balance reports no failure at the stage change",
+   "ratio": "19/20"
+  },
+  "verdict": "INDETERMINATE"
+ },
+ "runners": {
+  "main": {
+   "main-s0": {
+    "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "rc": 0,
+    "run": "51502084631",
+    "wall_s": 6537.7
+   },
+   "main-s1": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "rc": 0,
+    "run": "51502084631",
+    "wall_s": 3839.6
+   },
+   "main-s10": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "rc": 0,
+    "run": "51502143943",
+    "wall_s": 4361.7
+   },
+   "main-s11": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 0,
+    "run": "51502143943",
+    "wall_s": 5863.1
+   },
+   "main-s12": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "rc": 0,
+    "run": "51502164522",
+    "wall_s": 6149.8
+   },
+   "main-s13": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "rc": 0,
+    "run": "51502164522",
+    "wall_s": 4567.7
+   },
+   "main-s14": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "rc": 0,
+    "run": "51502164522",
+    "wall_s": 4756.2
+   },
+   "main-s15": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "rc": 0,
+    "run": "51502183633",
+    "wall_s": 6531.2
+   },
+   "main-s16": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "rc": 0,
+    "run": "51502183633",
+    "wall_s": 3423.8
+   },
+   "main-s17": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "rc": 0,
+    "run": "51502183633",
+    "wall_s": 6201.3
+   },
+   "main-s18": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 0,
+    "run": "51502204555",
+    "wall_s": 4641.2
+   },
+   "main-s19": {
+    "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "rc": 0,
+    "run": "51502204555",
+    "wall_s": 7785.1
+   },
+   "main-s2": {
+    "cpu": "Intel(R) Xeon(R) 6973P-C",
+    "rc": 0,
+    "run": "51502084631",
+    "wall_s": 5740.0
+   },
+   "main-s20": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "rc": 0,
+    "run": "51502204555",
+    "wall_s": 7120.2
+   },
+   "main-s21": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 0,
+    "run": "51502223790",
+    "wall_s": 4933.4
+   },
+   "main-s22": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "rc": 0,
+    "run": "51502223790",
+    "wall_s": 5036.0
+   },
+   "main-s23": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 0,
+    "run": "51502223790",
+    "wall_s": 4723.4
+   },
+   "main-s24": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "rc": 0,
+    "run": "51502245458",
+    "wall_s": 6145.0
+   },
+   "main-s25": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "rc": 0,
+    "run": "51502245458",
+    "wall_s": 4757.1
+   },
+   "main-s26": {
+    "cpu": "Intel(R) Xeon(R) 6973P-C",
+    "rc": 0,
+    "run": "51502245458",
+    "wall_s": 5211.2
+   },
+   "main-s27": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 0,
+    "run": "51502265806",
+    "wall_s": 4149.2
+   },
+   "main-s28": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "rc": 0,
+    "run": "51502265806",
+    "wall_s": 4275.2
+   },
+   "main-s29": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 0,
+    "run": "51502265806",
+    "wall_s": 4749.5
+   },
+   "main-s3": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "rc": 0,
+    "run": "51502104866",
+    "wall_s": 4588.3
+   },
+   "main-s30": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "rc": 0,
+    "run": "51502287709",
+    "wall_s": 6007.9
+   },
+   "main-s31": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 0,
+    "run": "51502287709",
+    "wall_s": 4877.8
+   },
+   "main-s32": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 0,
+    "run": "51502287709",
+    "wall_s": 5506.1
+   },
+   "main-s33": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 0,
+    "run": "51502307927",
+    "wall_s": 5221.1
+   },
+   "main-s34": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "rc": 0,
+    "run": "51502307927",
+    "wall_s": 4559.8
+   },
+   "main-s35": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "rc": 0,
+    "run": "51502307927",
+    "wall_s": 4842.4
+   },
+   "main-s36": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "rc": 0,
+    "run": "51502328353",
+    "wall_s": 4271.6
+   },
+   "main-s37": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 0,
+    "run": "51502328353",
+    "wall_s": 4307.1
+   },
+   "main-s38": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "rc": 0,
+    "run": "51502328353",
+    "wall_s": 3940.3
+   },
+   "main-s4": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 0,
+    "run": "51502104866",
+    "wall_s": 4867.2
+   },
+   "main-s5": {
+    "cpu": "AMD EPYC 9V45 96-Core Processor",
+    "rc": 0,
+    "run": "51502104866",
+    "wall_s": 3002.9
+   },
+   "main-s6": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "rc": 0,
+    "run": "51502124916",
+    "wall_s": 5256.9
+   },
+   "main-s7": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "rc": 0,
+    "run": "51502124916",
+    "wall_s": 4640.5
+   },
+   "main-s8": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 0,
+    "run": "51502124916",
+    "wall_s": 5047.7
+   },
+   "main-s9": {
+    "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "rc": 0,
+    "run": "51502143943",
+    "wall_s": 7477.1
+   }
+  },
+  "rest": {
+   "rest-s0": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "rc": 0,
+    "run": "51540411164",
+    "wall_s": 5714.1
+   },
+   "rest-s1": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "rc": 0,
+    "run": "51540411164",
+    "wall_s": 6807.6
+   },
+   "rest-s2": {
+    "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "rc": 0,
+    "run": "51540411164",
+    "wall_s": 6005.4
+   },
+   "rest-s3": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "rc": 0,
+    "run": "51540422178",
+    "wall_s": 5242.5
+   },
+   "rest-s4": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "rc": 0,
+    "run": "51540422178",
+    "wall_s": 4949.6
+   },
+   "rest-s5": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "rc": 0,
+    "run": "51540422178",
+    "wall_s": 6228.0
+   },
+   "rest-s6": {
+    "cpu": "Intel(R) Xeon(R) 6975P-C",
+    "rc": 0,
+    "run": "51540434801",
+    "wall_s": 4586.4
+   },
+   "rest-s7": {
+    "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+    "rc": 0,
+    "run": "51540434801",
+    "wall_s": 7057.9
+   },
+   "rest-s8": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "rc": 0,
+    "run": "51540434801",
+    "wall_s": 6565.1
+   }
+  }
+ },
+ "task": "M192b",
+ "total_decisions": 5467375,
+ "verdict": "INDETERMINATE",
+ "where": {
+  "48500_173096": "main",
+  "48500_173102": "main",
+  "48500_173108": "main",
+  "48500_173114": "main",
+  "48500_173120": "main",
+  "48500_173126": "main",
+  "48500_173132": "main",
+  "48500_173138": "main",
+  "48500_173144": "main",
+  "48500_173150": "main",
+  "48500_173156": "main",
+  "48500_173162": "main",
+  "48500_173168": "main",
+  "48500_173174": "rest",
+  "48500_173180": "rest",
+  "48500_173186": "rest",
+  "48600_173096": "main",
+  "48600_173102": "main",
+  "48600_173108": "main",
+  "48600_173114": "main",
+  "48600_173120": "main",
+  "48600_173126": "main",
+  "48600_173132": "main",
+  "48600_173138": "main",
+  "48600_173144": "main",
+  "48600_173150": "main",
+  "48600_173156": "main",
+  "48600_173162": "main",
+  "48600_173168": "main",
+  "48600_173174": "rest",
+  "48600_173180": "rest",
+  "48600_173186": "rest",
+  "48700_173096": "main",
+  "48700_173102": "main",
+  "48700_173108": "main",
+  "48700_173114": "main",
+  "48700_173120": "main",
+  "48700_173126": "main",
+  "48700_173132": "main",
+  "48700_173138": "main",
+  "48700_173144": "main",
+  "48700_173150": "main",
+  "48700_173156": "main",
+  "48700_173162": "main",
+  "48700_173168": "main",
+  "48700_173174": "rest",
+  "48700_173180": "rest",
+  "48700_173186": "rest"
+ }
+}

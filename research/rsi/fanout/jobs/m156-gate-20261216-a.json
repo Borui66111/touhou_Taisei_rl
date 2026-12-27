@@ -1,0 +1,39 @@
+{
+ "job_id": "m156-gate-20261216",
+ "entry": "research/rsi/m156_life5.py",
+ "timeout_minutes": 120,
+ "label_procs": 1,
+ "note": "M156 step 0 (lane A): mechanism gate, 96 short episodes (cap 4,400) on check seeds 175300-175333, rule LIFE5 on and off; before the preregistration, nothing counted",
+ "matrix": [
+  {
+   "name": "gate-s0",
+   "args": [
+    "m156-gate",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "105960"
+   ]
+  },
+  {
+   "name": "gate-s1",
+   "args": [
+    "m156-gate",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "105960"
+   ]
+  },
+  {
+   "name": "gate-s2",
+   "args": [
+    "m156-gate",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "105960"
+   ]
+  }
+ ]
+}

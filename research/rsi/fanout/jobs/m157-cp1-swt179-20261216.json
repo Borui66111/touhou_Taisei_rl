@@ -1,0 +1,45 @@
+{
+ "job_id": "m157-cp1-swt179-20261216",
+ "entry": "research/rsi/m157_swept_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M157 CP1 ARM (lane B; prereg T-20261128-510): SWT-179 learned-only with swept inputs, 120 episodes in 3 shards, stop = own worst case",
+ "matrix": [
+  {
+   "name": "cp1-swt-s0",
+   "args": [
+    "m157-cp1",
+    "--who",
+    "swt179",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "800600"
+   ]
+  },
+  {
+   "name": "cp1-swt-s1",
+   "args": [
+    "m157-cp1",
+    "--who",
+    "swt179",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "800600"
+   ]
+  },
+  {
+   "name": "cp1-swt-s2",
+   "args": [
+    "m157-cp1",
+    "--who",
+    "swt179",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "800600"
+   ]
+  }
+ ]
+}

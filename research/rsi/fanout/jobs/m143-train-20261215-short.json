@@ -1,0 +1,45 @@
+{
+ "job_id": "m143-train-20261215",
+ "entry": "research/rsi/m143_long_caps.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M143 training, arm SHORT (preregistration in the ledger; lane A): per lineage, from M139's committed LATEH-125 (model + Adam; FIFO window 118-125 replayed digest-checked), indices 126-143 on the M139 recipe, shared schedule j mod 6: S3H, S5E, S4H, S3H, S6E, S4H; training caps 10,000 on every stage (as M139); rollout blocks 171000-171199 / 171200-171399 / 171400-171599 (the same for both arms); per-job hard stop 653,000; CPU recorded",
+ "matrix": [
+  {
+   "name": "train-short-48500",
+   "args": [
+    "m143-train",
+    "--arm",
+    "short",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "653000"
+   ]
+  },
+  {
+   "name": "train-short-48600",
+   "args": [
+    "m143-train",
+    "--arm",
+    "short",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "653000"
+   ]
+  },
+  {
+   "name": "train-short-48700",
+   "args": [
+    "m143-train",
+    "--arm",
+    "short",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "653000"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,85 @@
+{
+  "command": "xvfb-run -a -s '-screen 0 1280x960x24' /home/claude/work/rt/taisei-sim-rebuild/build/src/taisei --replay /home/claude/touhou_taisei_rl/research/rsi/evidence/vid6_milestone_video_20261216/resim/42155.tsr --width 800 --height 600",
+  "events": {
+    "B": 4019,
+    "C": 29002,
+    "C_source": "stage_clear_or_won",
+    "D": 28818,
+    "boss_segments": [
+      [
+        3800,
+        28817
+      ]
+    ],
+    "last_observed_frame": 29002,
+    "stage_boss_attacks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16
+    ],
+    "stage_boss_segment": [
+      3800,
+      28817
+    ]
+  },
+  "ffmpeg_rc": 0,
+  "global_symbol_offset": "0x00000000002e9260",
+  "keep_frames": [
+    924,
+    955,
+    4019,
+    4079,
+    28808,
+    28818
+  ],
+  "kept_swaps": [
+    [
+      925,
+      924
+    ],
+    [
+      956,
+      955
+    ],
+    [
+      4020,
+      4019
+    ],
+    [
+      4080,
+      4079
+    ],
+    [
+      28809,
+      28808
+    ],
+    [
+      28819,
+      28818
+    ]
+  ],
+  "master_ffmpeg": "ffmpeg -loglevel error -y -f image2pipe -framerate 60 -c:v ppm -i - -c:v libx264 -preset veryfast -crf 16 -pix_fmt yuv420p /home/claude/work/vid/master_crf16.mp4",
+  "master_sha256_not_committed": "3f22593933e9e98fa2bf3202c282f102dbb156444bf3a0bd31a122b44b0facd5",
+  "ppm_fed_to_master": 29001,
+  "probe_so_sha256": "e54ca08151082eda9d9bbf31d38863e81c9a9e074e57ccfe868802e8253884bb",
+  "returncode": 0,
+  "sdl_x11_libdir": "/home/claude/work/rt/sdl3-x11/lib",
+  "swap_max": 40000,
+  "swap_tail": 180,
+  "taisei_exe_sha256": "642d04af5b43a6eb72923a39c07e138db54ea3a0a368d5e055cbb82a882b68ba",
+  "tsr_sha256": "c6013813256829a1da2da36c15feef4317bd1e1b2df1837ad38014c4ba0bff1d",
+  "wall_s": 2335.4
+}

@@ -1,0 +1,588 @@
+{
+ "audit": {
+  "new_inputs_equal": {
+   "48500": true,
+   "48600": true,
+   "48700": true
+  },
+  "pass": true,
+  "per_lineage": {
+   "48500": true,
+   "48600": true,
+   "48700": true
+  }
+ },
+ "checkpoint": "CP0",
+ "decisions": 4315136,
+ "indices": [
+  216,
+  251
+ ],
+ "lineages_without_held_key_label": [
+  48700
+ ],
+ "pass_all": false,
+ "per_lineage": {
+  "48500": {
+   "amendment_a": null,
+   "chain_dir": "fanout/results/m180-train-seg2-20261221/train-safe-48500/m180_safe_of_48500",
+   "conditions": {
+    "complete": true,
+    "first_parent": true,
+    "links": true,
+    "manifests": true,
+    "model_sha": true,
+    "phases": false,
+    "seeds_once": true,
+    "stops": true,
+    "window_caps": true,
+    "windows": true
+   },
+   "cpu": [
+    "AMD EPYC 9V74 80-Core Processor",
+    "AMD EPYC 9V45 96-Core Processor"
+   ],
+   "decisions": 1304576,
+   "episodes": 88,
+   "failed_phases": {
+    "250": [
+     "labels"
+    ]
+   },
+   "held_key": {
+    "cases": {
+     "250": [
+      {
+       "alive": true,
+       "decision": 2238,
+       "mask_valid": true,
+       "ok": true,
+       "record": true,
+       "request": true,
+       "requested": true,
+       "run": [
+        2210,
+        2239
+       ],
+       "run_first_masked": true,
+       "run_without_bomb": true,
+       "stock_unchanged": true
+      },
+      {
+       "alive": true,
+       "decision": 2239,
+       "mask_valid": true,
+       "ok": true,
+       "record": true,
+       "request": true,
+       "requested": true,
+       "run": [
+        2210,
+        2239
+       ],
+       "run_first_masked": true,
+       "run_without_bomb": true,
+       "stock_unchanged": true
+      }
+     ]
+    },
+    "held_key_by_phase": {
+     "250": 2
+    },
+    "held_key_labels": 2,
+    "limits": {
+     "labels": 10,
+     "phases": 2
+    },
+    "ok": true,
+    "phases": 36,
+    "strict_failures": [
+     250
+    ]
+   },
+   "jobs": [
+    "m180-train-20261221",
+    "m180-train-seg2-20261221"
+   ],
+   "last_completed_index": 251,
+   "links": [
+    {
+     "from": "m180-train-20261221",
+     "k": 233,
+     "ok": true,
+     "resume_sha256": "ba78cf866edfa725d700e8563c19c0a05f5909bac0384f0187d50794d5ed0eee",
+     "to": "m180-train-seg2-20261221"
+    }
+   ],
+   "model_sha256": "56b4980e60f1171aaa94155667cd47456c6de71a217b1f64fc7cc93f9a7a9376",
+   "pass": false,
+   "rc": [
+    0,
+    0
+   ],
+   "runs": [
+    "50738761125",
+    "50797995403"
+   ],
+   "seeds": [
+    173288,
+    173375
+   ],
+   "strict_labels_ok": false,
+   "wall_s": [
+    14169.1,
+    11980.1
+   ]
+  },
+  "48600": {
+   "amendment_a": null,
+   "chain_dir": "fanout/results/m180-train-seg2-20261221/train-safe-48600/m180_safe_of_48600",
+   "conditions": {
+    "complete": true,
+    "first_parent": true,
+    "links": true,
+    "manifests": true,
+    "model_sha": true,
+    "phases": false,
+    "seeds_once": true,
+    "stops": true,
+    "window_caps": true,
+    "windows": true
+   },
+   "cpu": [
+    "AMD EPYC 7763 64-Core Processor",
+    "AMD EPYC 9V45 96-Core Processor",
+    "Intel(R) Xeon(R) 6975P-C"
+   ],
+   "decisions": 1505280,
+   "episodes": 90,
+   "failed_phases": {
+    "247": [
+     "labels"
+    ]
+   },
+   "held_key": {
+    "cases": {
+     "247": [
+      {
+       "alive": true,
+       "decision": 3761,
+       "mask_valid": true,
+       "ok": true,
+       "record": true,
+       "request": true,
+       "requested": true,
+       "run": [
+        3753,
+        3761
+       ],
+       "run_first_masked": true,
+       "run_without_bomb": true,
+       "stock_unchanged": true
+      }
+     ]
+    },
+    "held_key_by_phase": {
+     "247": 1
+    },
+    "held_key_labels": 1,
+    "limits": {
+     "labels": 10,
+     "phases": 2
+    },
+    "ok": true,
+    "phases": 36,
+    "strict_failures": [
+     247
+    ]
+   },
+   "jobs": [
+    "m180-train-20261221",
+    "m180-train-cont-20261221",
+    "m180-train-seg2-20261221"
+   ],
+   "last_completed_index": 251,
+   "links": [
+    {
+     "from": "m180-train-20261221",
+     "k": 231,
+     "ok": true,
+     "resume_sha256": "5ec6fb101c64f607663dc8d9befb3fa5d8cc2f4f5c46990235d463a978a51953",
+     "to": "m180-train-cont-20261221"
+    },
+    {
+     "from": "m180-train-cont-20261221",
+     "k": 233,
+     "ok": true,
+     "resume_sha256": "4b1e78f69f486d8b627c6eaefff27250542dfd5d33dd2b3989b28f917f5548fa",
+     "to": "m180-train-seg2-20261221"
+    }
+   ],
+   "model_sha256": "546b934cd7b3adeb7db2e16a543a47c05b6e0edceb123a6912031dd2a3ae51ef",
+   "pass": false,
+   "rc": [
+    1,
+    1,
+    0
+   ],
+   "runs": [
+    "50738761125",
+    "50786418492",
+    "50797995403"
+   ],
+   "seeds": [
+    173488,
+    173577
+   ],
+   "strict_labels_ok": false,
+   "wall_s": [
+    17404.9,
+    3112.4,
+    15486.1
+   ]
+  },
+  "48700": {
+   "amendment_a": null,
+   "chain_dir": "fanout/results/m180-train-seg2-cont-20261222/train-safe-48700/m180_safe_of_48700",
+   "conditions": {
+    "complete": true,
+    "first_parent": true,
+    "links": true,
+    "manifests": true,
+    "model_sha": true,
+    "phases": true,
+    "seeds_once": true,
+    "stops": true,
+    "window_caps": true,
+    "windows": true
+   },
+   "cpu": [
+    "AMD EPYC 9V74 80-Core Processor",
+    "INTEL(R) XEON(R) PLATINUM 8573C",
+    "Intel(R) Xeon(R) 6975P-C"
+   ],
+   "decisions": 1505280,
+   "episodes": 91,
+   "failed_phases": {},
+   "held_key": {
+    "cases": {},
+    "held_key_by_phase": {},
+    "held_key_labels": 0,
+    "limits": {
+     "labels": 10,
+     "phases": 2
+    },
+    "ok": true,
+    "phases": 36,
+    "strict_failures": []
+   },
+   "jobs": [
+    "m180-train-20261221",
+    "m180-train-seg2-20261221",
+    "m180-train-seg2-cont-20261222"
+   ],
+   "last_completed_index": 251,
+   "links": [
+    {
+     "from": "m180-train-20261221",
+     "k": 233,
+     "ok": true,
+     "resume_sha256": "1bcb7963182ee5414245414276911c9c596fc146cc936b501516a3e2d157405a",
+     "to": "m180-train-seg2-20261221"
+    },
+    {
+     "from": "m180-train-seg2-20261221",
+     "k": 247,
+     "ok": true,
+     "resume_sha256": "31ee3af105fcfc37c37da25ec49ec6e97588da7acd4e88fcae0828ba4128e516",
+     "to": "m180-train-seg2-cont-20261222"
+    }
+   ],
+   "model_sha256": "11590d8c8e454a9a9163ea7b6840609bff0a3357f56b4ac192c3ff2c4862d840",
+   "pass": true,
+   "rc": [
+    0,
+    1,
+    0
+   ],
+   "runs": [
+    "50738761125",
+    "50797995403",
+    "50860384350"
+   ],
+   "seeds": [
+    173688,
+    173778
+   ],
+   "strict_labels_ok": true,
+   "wall_s": [
+    15849.4,
+    17818.3,
+    5489.9
+   ]
+  }
+ },
+ "report_only": {
+  "add_in_norm": {
+   "48500": 4.305763244628906,
+   "48600": 4.1219916343688965,
+   "48700": 4.396180629730225
+  },
+  "by_12_phases": {
+   "216-227": {
+    "alive": 892993,
+    "early": {
+     "alive": 741458,
+     "hits": 256,
+     "hits_per_1000": 0.3452656792427892,
+     "killers": {
+      "body": 16,
+      "laser": 14,
+      "projectile_end": 207,
+      "projectile_swept_only": 19
+     },
+     "laser_per_1000": 0.018881716833590034,
+     "rows": 749008
+    },
+    "hits": 328,
+    "hits_per_1000": 0.36730411100646926,
+    "late": {
+     "alive": 151535,
+     "hits": 72,
+     "hits_per_1000": 0.47513775695383903,
+     "killers": {
+      "body": 11,
+      "laser": 15,
+      "projectile_end": 42,
+      "projectile_swept_only": 4
+     },
+     "laser_per_1000": 0.09898703269871646,
+     "rows": 154160
+    },
+    "phases": 36,
+    "unsafe_drawn": 0.0753196058576817,
+    "unsafe_greedy": 0.04757301452795614
+   },
+   "228-239": {
+    "alive": 893111,
+    "early": {
+     "alive": 738987,
+     "hits": 244,
+     "hits_per_1000": 0.3301817217352944,
+     "killers": {
+      "body": 15,
+      "laser": 8,
+      "projectile_end": 209,
+      "projectile_swept_only": 12
+     },
+     "laser_per_1000": 0.010825630220829325,
+     "rows": 746609
+    },
+    "hits": 313,
+    "hits_per_1000": 0.3504603571112661,
+    "late": {
+     "alive": 154124,
+     "hits": 69,
+     "hits_per_1000": 0.44769146920661285,
+     "killers": {
+      "body": 11,
+      "laser": 19,
+      "projectile_end": 37,
+      "projectile_swept_only": 2
+     },
+     "laser_per_1000": 0.1232773610858789,
+     "rows": 156559
+    },
+    "phases": 36,
+    "unsafe_drawn": 0.06614763082330136,
+    "unsafe_greedy": 0.037534232512356915
+   },
+   "240-251": {
+    "alive": 893164,
+    "early": {
+     "alive": 733875,
+     "hits": 261,
+     "hits_per_1000": 0.35564639754726624,
+     "killers": {
+      "body": 13,
+      "laser": 12,
+      "projectile_end": 206,
+      "projectile_swept_only": 30
+     },
+     "laser_per_1000": 0.016351558507920288,
+     "rows": 741291
+    },
+    "hits": 329,
+    "hits_per_1000": 0.36835340430200947,
+    "late": {
+     "alive": 159289,
+     "hits": 68,
+     "hits_per_1000": 0.4268970236488395,
+     "killers": {
+      "body": 7,
+      "laser": 14,
+      "projectile_end": 44,
+      "projectile_swept_only": 3
+     },
+     "laser_per_1000": 0.08789056369240814,
+     "rows": 161877
+    },
+    "phases": 36,
+    "unsafe_drawn": 0.06376766105265382,
+    "unsafe_greedy": 0.03576198114645376
+   }
+  },
+  "by_stage": {
+   "S2": {
+    "early": {
+     "alive": 448910,
+     "hits": 139,
+     "hits_per_1000": 0.3096389031208928,
+     "killers": {
+      "body": 30,
+      "projectile_end": 95,
+      "projectile_swept_only": 14
+     },
+     "laser_per_1000": 0.0,
+     "rows": 451584
+    },
+    "late": {
+     "alive": 0,
+     "hits": 0,
+     "hits_per_1000": null,
+     "killers": {},
+     "laser_per_1000": null,
+     "rows": 0
+    }
+   },
+   "S3": {
+    "early": {
+     "alive": 667542,
+     "hits": 300,
+     "hits_per_1000": 0.4494099247687786,
+     "killers": {
+      "body": 5,
+      "laser": 15,
+      "projectile_end": 250,
+      "projectile_swept_only": 30
+     },
+     "laser_per_1000": 0.02247049623843893,
+     "rows": 677376
+    },
+    "late": {
+     "alive": 0,
+     "hits": 0,
+     "hits_per_1000": null,
+     "killers": {},
+     "laser_per_1000": null,
+     "rows": 0
+    }
+   },
+   "S4": {
+    "early": {
+     "alive": 543689,
+     "hits": 207,
+     "hits_per_1000": 0.3807323672172878,
+     "killers": {
+      "body": 4,
+      "laser": 4,
+      "projectile_end": 185,
+      "projectile_swept_only": 14
+     },
+     "laser_per_1000": 0.007357147192604596,
+     "rows": 550014
+    },
+    "late": {
+     "alive": 124249,
+     "hits": 98,
+     "hits_per_1000": 0.7887387423641237,
+     "killers": {
+      "body": 23,
+      "laser": 1,
+      "projectile_end": 70,
+      "projectile_swept_only": 4
+     },
+     "laser_per_1000": 0.00804835451391963,
+     "rows": 127362
+    }
+   },
+   "S5": {
+    "early": {
+     "alive": 340133,
+     "hits": 92,
+     "hits_per_1000": 0.2704824289322118,
+     "killers": {
+      "body": 2,
+      "laser": 15,
+      "projectile_end": 73,
+      "projectile_swept_only": 2
+     },
+     "laser_per_1000": 0.04410039602155627,
+     "rows": 342885
+    },
+    "late": {
+     "alive": 106807,
+     "hits": 44,
+     "hits_per_1000": 0.4119580177329201,
+     "killers": {
+      "laser": 22,
+      "projectile_end": 21,
+      "projectile_swept_only": 1
+     },
+     "laser_per_1000": 0.20597900886646006,
+     "rows": 108699
+    }
+   },
+   "S6": {
+    "early": {
+     "alive": 214046,
+     "hits": 23,
+     "hits_per_1000": 0.10745353802453678,
+     "killers": {
+      "body": 3,
+      "projectile_end": 19,
+      "projectile_swept_only": 1
+     },
+     "laser_per_1000": 0.0,
+     "rows": 215049
+    },
+    "late": {
+     "alive": 233892,
+     "hits": 67,
+     "hits_per_1000": 0.28645699724659246,
+     "killers": {
+      "body": 6,
+      "laser": 25,
+      "projectile_end": 32,
+      "projectile_swept_only": 4
+     },
+     "laser_per_1000": 0.10688693927111659,
+     "rows": 236535
+    }
+   }
+  },
+  "m174_same_indices": {
+   "216-227": {
+    "alive": 894375,
+    "hits": 355,
+    "hits_per_1000": 0.3969252271139064
+   },
+   "228-239": {
+    "alive": 895735,
+    "hits": 306,
+    "hits_per_1000": 0.3416188939809207
+   },
+   "240-251": {
+    "alive": 895344,
+    "hits": 342,
+    "hits_per_1000": 0.3819760896370557
+   }
+  },
+  "skip_norm": {
+   "48500": 6.903064727783203,
+   "48600": 6.788924694061279,
+   "48700": 7.019568920135498
+  }
+ },
+ "task": "M180"
+}

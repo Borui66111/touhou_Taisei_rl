@@ -1,0 +1,42 @@
+W: video>video_update_mode_lists: No available fullscreen modes
+W: video>video_update_mode_lists: No available fullscreen modes
+Traceback (most recent call last):
+E: i18n>i18n_set_locale: SDL_GetPreferredLocales() failed: 
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m161_one_credit.py", line 601, in <module>
+    sys.exit(main())
+             ~~~~^^
+E: progress>progress_open_file_read: VFS error: Can't open 'storage/progress.zst': SDL error: Couldn't open /tmp/taisei-sim-iipBWX/progress.zst: No such file or directory; trying legacy path
+E: progress>progress_open_file_read: VFS error: Can't open 'storage/progress.dat': SDL error: Couldn't open /tmp/taisei-sim-iipBWX/progress.dat: No such file or directory
+E: util/kvparser>parse_keyvalue_file_cb: VFS error: Node 'res/shader/global.pp' does not exist
+E: resource>load_resource_finish: Failed to load postprocessing pipeline 'global' from 'res/shader/global.pp'
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m161_one_credit.py", line 597, in main
+    return {'game': cmd_game, 'identity': cmd_identity, 'replay': cmd_replay, 'step0': cmd_step0, 'collect': cmd_collect, 'm161-cp1': cmd_runner}[a.mode](a)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m161_one_credit.py", line 172, in cmd_game
+    wg.run_child(lambda argv: play_stage(argv, row, switches(k)), stage_argv(a, a.lineage, k, d, seed, pre, '--check' if a.check else None))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/whole_game.py", line 201, in run_child
+    fn(argv)
+    ~~^^^^^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m161_one_credit.py", line 172, in <lambda>
+    wg.run_child(lambda argv: play_stage(argv, row, switches(k)), stage_argv(a, a.lineage, k, d, seed, pre, '--check' if a.check else None))
+                              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m161_one_credit.py", line 152, in play_stage
+    if not m112.seed_allowed(a):
+           ~~~~~~~~~~~~~~~~~^^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m161_one_credit.py", line 113, in seed_allowed
+    evs = m112._events() if events is None else events
+          ~~~~~~~~~~~~^^
+  File "/home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/m112_b89_combo.py", line 245, in _events
+    return [json.loads(l) for l in LEDGER.read_text().splitlines() if l.strip()] if LEDGER.exists() else []
+                                   ~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/pathlib/_local.py", line 546, in read_text
+    return PathBase.read_text(self, encoding, errors, newline)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/pathlib/_abc.py", line 633, in read_text
+    return f.read()
+           ~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/encodings/ascii.py", line 26, in decode
+    return codecs.ascii_decode(input, self.errors)[0]
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'ascii' codec can't decode byte 0xe2 in position 36930: ordinal not in range(128)

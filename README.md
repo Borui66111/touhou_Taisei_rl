@@ -6,6 +6,15 @@
 
 > **Branch roles:** Use `main` for the Windows demo. Research, experiments, and scheduled jobs remain on `research/rsi-automation-v1`.
 
+## Current best (research results synced into `main` on 2026-12-27)
+
+Synced from `research/rsi-automation-v1` @ `691eaae`. Every number below is from a committed, audited evidence folder on that branch.
+
+- **Best whole game: M195, "hold every Bomb for the hit".** Whole Lunatic game on one credit, 48 starts, paired against the previous best (M192) on the same starts: **48/48 cleared on both, 281 lives lost against 339** (ratio 0.829, paired bootstrap 95 % upper bound 0.894). On the 24 games not used at the mid-way checkpoint the ratio is 0.885 (upper bound 0.981), so treat that as the out-of-sample figure. The agent is the full stack: policy MOVE on Stages 1–5, SAFE-215 on Stage 6, fixed rules and a look-ahead shield, with every Bomb kept for a death-bomb. Evidence: [`research/rsi/evidence/m195_wg_dbonly_20261224/`](research/rsi/evidence/m195_wg_dbonly_20261224/), ledger `T-20261128-662`.
+- **Runs on the rebuilt simulator, not as a live controller.** The shield looks ahead by forking the simulator, and MOVE reads simulator values that are not on screen (predicted laser hit times). The live demos on this branch therefore still use HN-107 (policy alone).
+- **Where the remaining deaths are:** 242 of M195's 281 lost lives are in Stages 5–6, and almost all late boss-side deaths happen during spell cards. A few specific spell cards hold a large share, and that holds on games the selection never saw (M200 and M203: [`m200_boss_phase_20261225/`](research/rsi/evidence/m200_boss_phase_20261225/), [`m203_cells_oos_20261225/`](research/rsi/evidence/m203_cells_oos_20261225/)).
+- **In progress:** M202 (the same Bomb rule over the whole Hard game, [`m202_wg_dbonly_hard_20261225/`](research/rsi/evidence/m202_wg_dbonly_hard_20261225/)) and M199 (releasing a held Bomb only in those spell cards, [`m199_phase_release_20261225/`](research/rsi/evidence/m199_phase_release_20261225/)).
+
 ## Historical Windows workbench (Phase 2)
 
 **Historical status:** native game NOT built in this assistant environment, so real-game RL training has not occurred. See [EVIDENCE.md](EVIDENCE.md) and [STATE.md](STATE.md).

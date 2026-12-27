@@ -1,0 +1,35 @@
+{
+ "args": [
+  "m165-cp2",
+  "--who",
+  "own",
+  "--shard",
+  "3",
+  "--hard-stop",
+  "870600"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "INTEL(R) XEON(R) PLATINUM 8573C"
+ },
+ "job_id": "m165-cp2-20261217",
+ "name": "cp2-s3",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "50096877436",
+  "GITHUB_SHA": "e02c4854b8758711e7dcbbe4becc87716b4702f8",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "c9f84bdf1c32cafa6d5de93e09fe57b1c3a7d638f45026c6b0d5a1ebe7401b7f",
+ "wall_s": 2322.3
+}

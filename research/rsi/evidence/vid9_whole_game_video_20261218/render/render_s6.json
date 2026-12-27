@@ -1,0 +1,84 @@
+{
+ "bit_rate": 120834,
+ "command": "xvfb-run -a -s '-screen 0 1280x960x24' /home/runner/work/_temp/taisei-sim-rebuild/build/src/taisei --replay /home/runner/work/touhou_Taisei_rl/touhou_Taisei_rl/research/rsi/fanout/results/vid9-render-20261218/render-s6/render/stage_6.tsr --width 800 --height 600",
+ "ended": "game exited",
+ "ffmpeg_rcs": [
+  0,
+  0,
+  0,
+  0
+ ],
+ "film": {
+  "fps": 30,
+  "size": [
+   384,
+   288
+  ]
+ },
+ "first_seed": 42152,
+ "highlight": {
+  "bytes": 41289881,
+  "sha256": "79afe3972119502f84c87f82a99d64c3e620633473c281a652cd44329d14c831"
+ },
+ "last_frame": 29910,
+ "part": {
+  "bytes": 7665505,
+  "sha256": "0d394bb93fbf9c5571661fb83e87d121d36980d4361f46be53ffa6fafdb9639c"
+ },
+ "probe_so_sha256": "9a9e622c41542c696ddd3aabf9bf178605e10d7bb682c14a804068996cd38b59",
+ "sha256_over_all_captured_frames": "79378f450675fa20efefeb5379bb40f3d89cc286166fb1bc7c861394573499a1",
+ "stage": 6,
+ "stage_tsr_sha256": "79e9fc1bf4f67b0259d3420b68eeb4950cb269fd08c227d8763f9b0d80c58868",
+ "stills": [
+  {
+   "frame": 4079,
+   "label": "boss",
+   "png": "still_s6_f004079_boss.png",
+   "sha256": "c01453510ce1ef5640571209e0b4885045567054bf6993a1cdd01a6e9a5a81b8"
+  },
+  {
+   "frame": 13035,
+   "label": "first_life_lost",
+   "png": "still_s6_f013035_first_life_lost.png",
+   "sha256": "eb9e6a199620bd39b32263d2dd53d13d33d5ba64e6a048c517172c7172b1a7d2"
+  },
+  {
+   "frame": 29731,
+   "label": "before_defeat",
+   "png": "still_s6_f029731_before_defeat.png",
+   "sha256": "5c606719a8f842aefe507a85e7faaff2b50cab3c1eaa920c28b74d9d88c7adcf"
+  },
+  {
+   "frame": 29741,
+   "label": "defeat",
+   "png": "still_s6_f029741_defeat.png",
+   "sha256": "2a8240e9430d5aab6f3a27f4bd7dd13afef648ff853b2da7eb97a164375aa706"
+  }
+ ],
+ "swaps_fed": 29924,
+ "swaps_of_other_screens": 0,
+ "taisei_exe_sha256": "aa7cbb602da047aa0c8a667b17535773d22e95659ea4b0a2fb392404d72c9577",
+ "tsr_sha256": "366c621c98f682ade0b8ae87ca40d3a5d6710a74d54d7b0fa763eda3148d0221",
+ "verify_replay_of_the_stage": {
+  "control_without_instant_dialogue": {
+   "desync": [
+    "W: replay/state>replay_state_check_desync: Frame 3900: replay desync detected! 0xb256 != 0x4b7c"
+   ],
+   "returncode": 1,
+   "stages_entered": [
+    6
+   ]
+  },
+  "desync": [],
+  "pass": true,
+  "returncode": 0,
+  "stages_entered": [
+   6
+  ]
+ },
+ "wall_s": 1274.5,
+ "window": [
+  800,
+  600
+ ]
+}

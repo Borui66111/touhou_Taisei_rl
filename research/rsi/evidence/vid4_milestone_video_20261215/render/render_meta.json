@@ -1,0 +1,79 @@
+{
+  "command": "xvfb-run -a -s '-screen 0 1280x960x24' /tmp/claude-0/-home-claude-touhou-taisei-rl/741a247b-a1d0-54e2-bc19-fdaf09b08aba/scratchpad/build/taisei-sim-rebuild/build/src/taisei --replay /home/claude/touhou_taisei_rl/research/rsi/evidence/vid4_milestone_video_20261215/resim/42153.tsr --width 800 --height 600",
+  "events": {
+    "B": 5761,
+    "C": 14983,
+    "C_source": "stage_clear_or_won",
+    "D": 14858,
+    "boss_segments": [
+      [
+        2701,
+        4168
+      ],
+      [
+        5760,
+        14857
+      ]
+    ],
+    "last_observed_frame": 14983,
+    "stage_boss_attacks": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "stage_boss_segment": [
+      5760,
+      14857
+    ]
+  },
+  "ffmpeg_rc": 0,
+  "global_symbol_offset": "0x00000000002e9260",
+  "keep_frames": [
+    5761,
+    5821,
+    12842,
+    12873,
+    14848,
+    14858
+  ],
+  "kept_swaps": [
+    [
+      5762,
+      5761
+    ],
+    [
+      5822,
+      5821
+    ],
+    [
+      12843,
+      12842
+    ],
+    [
+      12874,
+      12873
+    ],
+    [
+      14849,
+      14848
+    ],
+    [
+      14859,
+      14858
+    ]
+  ],
+  "master_ffmpeg": "ffmpeg -loglevel error -y -f image2pipe -framerate 60 -c:v ppm -i - -c:v libx264 -preset veryfast -crf 16 -pix_fmt yuv420p /home/claude/touhou_taisei_rl/research/rsi/evidence/vid4_milestone_video_20261215/master_crf16.mp4",
+  "master_sha256_not_committed": "4fc8dfa5660fe0147d2e3f9b05d5ec4ccbc8b70dd93e0506054167d984723d30",
+  "ppm_fed_to_master": 14982,
+  "probe_so_sha256": "ee4eb030f86b4baf0ddbea6ffeb155b50aedc453d3df149814444f06c62d5e68",
+  "returncode": 0,
+  "sdl_x11_libdir": "/tmp/claude-0/-home-claude-touhou-taisei-rl/741a247b-a1d0-54e2-bc19-fdaf09b08aba/scratchpad/build/sdl3-x11/lib",
+  "swap_max": 40000,
+  "swap_tail": 180,
+  "taisei_exe_sha256": "a139630e7364586bc59bacf537428ebc29549fb76fdb4efd0b6235d5aa425a71",
+  "tsr_sha256": "4bff67decd862552e0a3285219434885db5e045f6bb3c41319c0750b748c0d64",
+  "wall_s": 1718.3
+}

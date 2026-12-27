@@ -1,0 +1,39 @@
+{
+ "job_id": "m180-train-20261221",
+ "entry": "research/rsi/m180_moving_labels.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M180 training segment 1 (lane A; prereg T-20261128-599): SAFE-M-251 = SAFE-215 + M175's appended inputs, M179's caps, safe set + shield label on moving-laser hit times; window 208..215, then indices 216..233; rollout block 173288-173887; hard stop 652,416 per lineage.",
+ "matrix": [
+  {
+   "name": "train-safe-48500",
+   "args": [
+    "m180-train",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "652416"
+   ]
+  },
+  {
+   "name": "train-safe-48600",
+   "args": [
+    "m180-train",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "652416"
+   ]
+  },
+  {
+   "name": "train-safe-48700",
+   "args": [
+    "m180-train",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "652416"
+   ]
+  }
+ ]
+}

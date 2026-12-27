@@ -1,0 +1,144 @@
+{
+ "agent_42152_s2h": {
+  "alive": 8386,
+  "cap": 20000,
+  "cleared": false,
+  "deaths": 3,
+  "difficulty": 3,
+  "frames": 8586,
+  "genuine_clear": null,
+  "genuine_failed": [],
+  "guard": {
+   "difficulty_at_reset": 3,
+   "stage_at_reset": 2,
+   "steps_checked": 8586
+  },
+  "identity": {
+   "bomb_record": true,
+   "cap": true,
+   "decisions": true,
+   "difficulty": true,
+   "difficulty_values": true,
+   "fallbacks": true,
+   "guard_rows": true,
+   "learned_record": true,
+   "m97obs_record": true,
+   "mechanism": true,
+   "model_sha256": true,
+   "no_fork_records": true,
+   "overrides": true,
+   "report": true,
+   "seed": true,
+   "shield": true,
+   "stage": true,
+   "stage_record": true,
+   "trace": true,
+   "value20": true
+  },
+  "pass": true,
+  "rc": 0,
+  "seed": 42152,
+  "stage": 2,
+  "wall_s": 61.3
+ },
+ "agent_42153_s2h": {
+  "alive": 14840,
+  "cap": 20000,
+  "cleared": true,
+  "deaths": 2,
+  "difficulty": 3,
+  "frames": 14982,
+  "genuine_clear": true,
+  "genuine_failed": [],
+  "guard": {
+   "difficulty_at_reset": 3,
+   "stage_at_reset": 2,
+   "steps_checked": 14982
+  },
+  "identity": {
+   "bomb_record": true,
+   "cap": true,
+   "decisions": true,
+   "difficulty": true,
+   "difficulty_values": true,
+   "fallbacks": true,
+   "guard_rows": true,
+   "learned_record": true,
+   "m97obs_record": true,
+   "mechanism": true,
+   "model_sha256": true,
+   "no_fork_records": true,
+   "overrides": true,
+   "report": true,
+   "seed": true,
+   "shield": true,
+   "stage": true,
+   "stage_record": true,
+   "trace": true,
+   "value20": true
+  },
+  "pass": true,
+  "rc": 0,
+  "seed": 42153,
+  "stage": 2,
+  "wall_s": 112.8
+ },
+ "agent_model_sha256": "49891ff2a5fede53699e4c7460ffffd5b6ef0eb2b917c29a266a03ae5b9f148a",
+ "all_pass": true,
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "decisions": {
+  "agent_42152_s2h": 8586,
+  "agent_42153_s2h": 14982,
+  "teacher_42152_s3e_10k": 2336,
+  "total": 25904
+ },
+ "driver_sha256": "72dff5001d737aa23a0bdc9153f61e6df9aacd1d6973b86b2fd6b16ae7ee9749",
+ "library_sha256": "0a1eba2142eda94ba435c12089fc03879aa857a770207dd72dc10a9daf36cc9b",
+ "math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "pins": {
+  "m136_new_rows.py": "7da7ab5961d4fcfe783ce8882a826aefb450896199d46c917afd21eacad9fef0"
+ },
+ "task": "SEALED-4",
+ "teacher_42152_s3e_10k": {
+  "alive": 2136,
+  "cap": 10000,
+  "cleared": false,
+  "deaths": 3,
+  "difficulty": 1,
+  "frames": 2336,
+  "guard": {
+   "difficulty_at_reset": 1,
+   "stage_at_reset": 3,
+   "steps_checked": 2336
+  },
+  "identity": {
+   "lasercount": {
+    "first_difference": null,
+    "identical": true,
+    "ref_rows": 2337,
+    "rows": 2337
+   },
+   "report": {
+    "first_difference": null,
+    "identical": true,
+    "ref_rows": 1,
+    "rows": 1
+   },
+   "trace": {
+    "first_difference": null,
+    "identical": true,
+    "ref_rows": 2336,
+    "rows": 2336
+   }
+  },
+  "pass": true,
+  "rc": 0,
+  "seed": 42152,
+  "stage": 3,
+  "wall_s": 8.2
+ }
+}

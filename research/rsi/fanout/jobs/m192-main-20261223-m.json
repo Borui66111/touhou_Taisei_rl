@@ -1,0 +1,39 @@
+{
+ "job_id": "m192-main-20261223",
+ "entry": "research/rsi/m192_mix_stage_policy.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M192 main (lane A; prereg T-20261128-645): one MIX whole Lunatic game per shard (MOVE's child on Stages 1-5, SAFE-215's on Stage 6), shards 36-38 of 39, stop 150090 each (own worst case). Total if all main stop 6,340,043 (step 0 486,533 + 39 x 150,090); with the replay reserve 6,490,133 <= 6.5M.",
+ "matrix": [
+  {
+   "name": "main-s36",
+   "args": [
+    "m192-main",
+    "--shard",
+    "36",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "main-s37",
+   "args": [
+    "m192-main",
+    "--shard",
+    "37",
+    "--hard-stop",
+    "150090"
+   ]
+  },
+  {
+   "name": "main-s38",
+   "args": [
+    "m192-main",
+    "--shard",
+    "38",
+    "--hard-stop",
+    "150090"
+   ]
+  }
+ ]
+}

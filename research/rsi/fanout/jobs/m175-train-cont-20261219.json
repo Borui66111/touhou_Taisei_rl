@@ -1,0 +1,39 @@
+{
+ "job_id": "m175-train-cont-20261219",
+ "entry": "research/rsi/m175_continue.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M175 Amendment A (lane B; T-20261128-589): continue each stopped M175 training chain from its committed resume state (48500 after 239, 48600 / 48700 after 232) to index 251; window k-7..k rebuilt by digest-checked replay; counter continued; per-lineage stop 1,104,000 - charged + 200,704 (supervisor Cycle 134).",
+ "matrix": [
+  {
+   "name": "train-safe-48500",
+   "args": [
+    "m175-cont",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "501888"
+   ]
+  },
+  {
+   "name": "train-safe-48600",
+   "args": [
+    "m175-cont",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "677504"
+   ]
+  },
+  {
+   "name": "train-safe-48700",
+   "args": [
+    "m175-cont",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "677504"
+   ]
+  }
+ ]
+}

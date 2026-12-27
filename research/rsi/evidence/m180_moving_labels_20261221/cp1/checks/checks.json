@@ -1,0 +1,90 @@
+{
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+ "decisions": 60256,
+ "driver_sha256": "effcfe76f8d67369b03a3cebc217197ce5c84592018b36ec58b3dceb60988f58",
+ "errors": [],
+ "identity": {
+  "ident_safe": {
+   "cleared": true,
+   "decisions": 15042,
+   "differing_fields": [],
+   "episode": "fanout/results/m169-cp2-20261218/cp2-s1/cp2/s3h/m169_safe215_of_48600/learned/175374",
+   "hits": 2,
+   "rows_equal": true,
+   "whole_record_equal": true
+  }
+ },
+ "library_sha256": "c6aa98fdd5602c054d4a788a88f10964b8f38b589bfeedaf374dd983bc64ee39",
+ "models": {
+  "m180_safe215_of_48500": "adf54ab459c93bd5e82e76353c49f04532208a17776a7130ef3e6a6fd1236931",
+  "m180_safe215_of_48600": "2f979091805f8115c0b32dfa3b0696eae4b6cc2f3b41766abb54ba39c3e75b4e",
+  "m180_safe215_of_48700": "86f9340bc4bfac007a12f206400c8c696a2986dbf8d78b49a6967f02555c69be",
+  "m180_safem251_of_48500": "56b4980e60f1171aaa94155667cd47456c6de71a217b1f64fc7cc93f9a7a9376",
+  "m180_safem251_of_48600": "546b934cd7b3adeb7db2e16a543a47c05b6e0edceb123a6912031dd2a3ae51ef",
+  "m180_safem251_of_48700": "11590d8c8e454a9a9163ea7b6840609bff0a3357f56b4ac192c3ff2c4862d840"
+ },
+ "pass": true,
+ "pins": {
+  "m169_safe_eval.py": "8ebf80a9d4f51950d14fd6506653c6d279ea3c6a5f2c7a9dd0695fa5bf68f3e0",
+  "m169_safe_refit.py": "7eb0b7a28936a444fe5f81407996f167065764764bbe4877977cdd5c4733f5f1"
+ },
+ "pipeline": {
+  "cap": 40000,
+  "cleared": false,
+  "deaths": 3,
+  "decisions": 22607,
+  "independent_checked": 22608,
+  "independent_mismatches": 0,
+  "killers": [
+   [
+    17396,
+    "projectile_end"
+   ],
+   [
+    19876,
+    "projectile_end"
+   ],
+   [
+    22549,
+    "projectile_end"
+   ]
+  ],
+  "replay": {
+   "committed_digest": "3160808775581147042",
+   "deaths": 3,
+   "decisions": 22607,
+   "digest_equal": true,
+   "episode": "/home/claude/touhou_taisei_rl/research/rsi/evidence/m180_moving_labels_20261221/cp1/checks/pipeline/s6e/175490",
+   "final_digest": "3160808775581147042",
+   "frames": 22607,
+   "pass": true,
+   "won": false
+  },
+  "row": "s6e",
+  "seed": 175490
+ },
+ "seed_scan": {
+  "blocks": {
+   "175490-175498": {
+    "block": [
+     175490,
+     175498
+    ],
+    "block_value_hits": [],
+    "files_scanned": 467304,
+    "free": true,
+    "in_lane_block": true,
+    "ledger_digits_inside_sha_digests": [],
+    "ledger_seed_key_hits": [],
+    "ledger_text_hits": [],
+    "ledger_text_not_seed": [],
+    "n_block_value_hits": 0,
+    "reservation_mentions_next_action": [],
+    "seed_integers_scanned": 225124,
+    "used_overlaps": []
+   }
+  },
+  "free": true
+ },
+ "task": "M180"
+}

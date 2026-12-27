@@ -1,0 +1,39 @@
+{
+ "job_id": "m158-cp1-20261217",
+ "entry": "research/rsi/m158_hold_life5.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M158 (lane A; prereg T-20261128-515): HOLD1 on top of LIFE5 on S5H / S5L / S5N, 12 shards of 32 episodes; shards 3,4,5, stops 684179, 684179, 684179",
+ "matrix": [
+  {
+   "name": "cp1-s3",
+   "args": [
+    "m158-cp1",
+    "--shard",
+    "3",
+    "--hard-stop",
+    "684179"
+   ]
+  },
+  {
+   "name": "cp1-s4",
+   "args": [
+    "m158-cp1",
+    "--shard",
+    "4",
+    "--hard-stop",
+    "684179"
+   ]
+  },
+  {
+   "name": "cp1-s5",
+   "args": [
+    "m158-cp1",
+    "--shard",
+    "5",
+    "--hard-stop",
+    "684179"
+   ]
+  }
+ ]
+}

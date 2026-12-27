@@ -1,0 +1,12 @@
+{
+ "job_id": "m159-cap-20261217",
+ "entry": "research/rsi/m159_cap_check.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M159 step 0 (a) (lane B): the 21 committed Stage 6 episodes alive at frame 30,000 (M152 CP2 S6E, M151 S6N) played on to 40,000; report only, nothing counted",
+ "matrix": [
+  {"name": "cap-s0", "args": ["m159-cap", "--shard", "0", "--hard-stop", "280105"]},
+  {"name": "cap-s1", "args": ["m159-cap", "--shard", "1", "--hard-stop", "280105"]},
+  {"name": "cap-s2", "args": ["m159-cap", "--shard", "2", "--hard-stop", "280105"]}
+ ]
+}

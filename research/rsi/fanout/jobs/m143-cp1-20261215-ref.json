@@ -1,0 +1,45 @@
+{
+ "job_id": "m143-cp1-20261215",
+ "entry": "research/rsi/m143_long_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M143 CP1 val, arm REF (preregistration in the ledger; lane A): the arm's model in the M121 ARM stack on S4H 174000-174011, S5E 174100-174111, S6E 174200-174211, S3H 174300-174307; 44 eps per lineage job, per-job hard stop 1,120,660 (= worst); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp1-ref-48500",
+   "args": [
+    "m143-cp1",
+    "--who",
+    "ref",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1120660"
+   ]
+  },
+  {
+   "name": "cp1-ref-48600",
+   "args": [
+    "m143-cp1",
+    "--who",
+    "ref",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1120660"
+   ]
+  },
+  {
+   "name": "cp1-ref-48700",
+   "args": [
+    "m143-cp1",
+    "--who",
+    "ref",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1120660"
+   ]
+  }
+ ]
+}

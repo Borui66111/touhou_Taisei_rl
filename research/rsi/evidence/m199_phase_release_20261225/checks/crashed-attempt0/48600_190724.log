@@ -1,0 +1,60 @@
+W: video>video_update_mode_lists: No available fullscreen modes
+W: video>video_update_mode_lists: No available fullscreen modes
+E: i18n>i18n_set_locale: SDL_GetPreferredLocales() failed: 
+E: progress>progress_open_file_read: VFS error: Can't open 'storage/progress.zst': SDL error: Couldn't open /tmp/taisei-sim-09BiQC/progress.zst: No such file or directory; trying legacy path
+E: progress>progress_open_file_read: VFS error: Can't open 'storage/progress.dat': SDL error: Couldn't open /tmp/taisei-sim-09BiQC/progress.dat: No such file or directory
+E: util/kvparser>parse_keyvalue_file_cb: VFS error: Node 'res/shader/global.pp' does not exist
+E: resource>load_resource_finish: Failed to load postprocessing pipeline 'global' from 'res/shader/global.pp'
+Traceback (most recent call last):
+  File "/home/claude/rsi/research/rsi/m199_phase_release.py", line 1429, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/claude/rsi/research/rsi/m199_phase_release.py", line 1422, in main
+    return {'game': cmd_game, 'local-a': cmd_local_a, 'local-b': cmd_local_b, 'step0-a': cmd_step0_a, 'step0-b': cmd_step0_b, 'collect': cmd_collect,
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            'recompute': cmd_recompute, 'stops': cmd_stops, 'rest-stops': cmd_rest_stops, 'cells': cmd_cells,
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            'm199-cp1': lambda x: cmd_runner(x, 'cp1'), 'm199-cp2': lambda x: cmd_runner(x, 'cp2'),
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+            'm199-rest2': lambda x: cmd_runner(x, 'rest2')}[a.mode](a)
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/home/claude/rsi/research/rsi/m199_phase_release.py", line 1020, in cmd_game
+    return g61.cmd_game(a)
+           ~~~~~~~~~~~~^^^
+  File "/home/claude/rsi/research/rsi/m161_one_credit.py", line 172, in cmd_game
+    wg.run_child(lambda argv: play_stage(argv, row, switches(k)), stage_argv(a, a.lineage, k, d, seed, pre, '--check' if a.check else None))
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rsi/research/rsi/whole_game.py", line 201, in run_child
+    fn(argv)
+    ~~^^^^^^
+  File "/home/claude/rsi/research/rsi/m161_one_credit.py", line 172, in <lambda>
+    wg.run_child(lambda argv: play_stage(argv, row, switches(k)), stage_argv(a, a.lineage, k, d, seed, pre, '--check' if a.check else None))
+                              ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rsi/research/rsi/m199_phase_release.py", line 542, in play_stage
+    return _M195_PLAY(argv, row, sw)
+  File "/home/claude/rsi/research/rsi/m195_wg_dbonly.py", line 246, in play_stage
+    return _M192_PLAY(argv, row, sw)
+  File "/home/claude/rsi/research/rsi/m192_mix_stage_policy.py", line 240, in play_stage
+    return m190.play_stage(argv, row, switches)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rsi/research/rsi/m190_move_whole_game.py", line 198, in play_stage
+    g61.full.install(a.stage, a.out_prefix, **switches)                     # = m166.install(stage, prefix, FULL + LASER) (M176 / M186)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rsi/research/rsi/m167_hard_one_credit.py", line 75, in install
+    return m166.install(stage, prefix, sw)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rsi/research/rsi/m166_full_lasers.py", line 135, in install
+    full.install(stage, prefix, db=sw['db'], hold1=sw['hold1'], life5=sw['life5'], contact=sw['contact'])
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/rsi/research/rsi/full_stack.py", line 37, in install
+    m121.install_comb(prefix, True)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/claude/rsi/research/rsi/m121_combined_fork.py", line 363, in install_comb
+    m54._install()                              # TSKILL3 first (idempotent; it refuses an already patched env)
+    ~~~~~~~~~~~~^^
+  File "/home/claude/rsi/research/rsi/m54_stage3_curriculum.py", line 208, in _install
+    e23.install_tskill3()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/claude/rsi/research/rsi/e23_tskill3_aux.py", line 182, in install_tskill3
+    raise RuntimeError('torch_ppo.TaiseiEnv is already patched')
+RuntimeError: torch_ppo.TaiseiEnv is already patched

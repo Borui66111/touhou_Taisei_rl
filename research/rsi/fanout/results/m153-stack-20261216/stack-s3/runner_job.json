@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m153-stack",
+  "--shard",
+  "3",
+  "--hard-stop",
+  "560360"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "Intel(R) Xeon(R) 6975P-C"
+ },
+ "job_id": "m153-stack-20261216",
+ "name": "stack-s3",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "49871252861",
+  "GITHUB_SHA": "ff3e6db0101c9ee8e1a24da074fc24f01027ddd9",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "be36d3d1ff60eda82ec4cc613560c275d7612c057ada8b7c5f825d5fafdf9e2d",
+ "wall_s": 3981.4
+}

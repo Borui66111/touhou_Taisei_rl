@@ -1,0 +1,45 @@
+{
+ "job_id": "m140-cp1-20261215",
+ "entry": "research/rsi/m140_fresh_frontier.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M140 CP1 = final (M140 preregistration, lane B): row S4 Normal 168000-168031 (20k), K1 = B89-COMBO and K2 = M121 ARM (M137's pinned arms), 32 fresh seeds x 2 stacks per lineage job; per-job hard stop 1,250,000; the other row uses a second spec with the same job_id (max 3 jobs per spec); CPU recorded",
+ "matrix": [
+  {
+   "name": "cp1-48500-s4n",
+   "args": [
+    "m140-cp1",
+    "--row",
+    "s4n",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1250000"
+   ]
+  },
+  {
+   "name": "cp1-48600-s4n",
+   "args": [
+    "m140-cp1",
+    "--row",
+    "s4n",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1250000"
+   ]
+  },
+  {
+   "name": "cp1-48700-s4n",
+   "args": [
+    "m140-cp1",
+    "--row",
+    "s4n",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1250000"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "args": [
+  "m185-swap",
+  "--shard",
+  "12",
+  "--hard-stop",
+  "519895"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "AMD EPYC 9V74 80-Core Processor"
+ },
+ "job_id": "m185-swap-20261222",
+ "name": "cp2-s12",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "50913268716",
+  "GITHUB_SHA": "568b79d9792a5bf759fb90655b149e0583eadf53",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "ad81f8e55f9e346cff1f07a2524a575e627efa8e390a53f4faf379134af5c507",
+ "wall_s": 5074.6
+}

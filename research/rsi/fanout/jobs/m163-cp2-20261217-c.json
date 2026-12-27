@@ -1,0 +1,39 @@
+{
+ "job_id": "m163-cp2-20261217",
+ "entry": "research/rsi/m163_both_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M163 CP2 (lane B; prereg T-20261128-529, Amendment A T-20261128-552): DBS-215 and DBT-179 alone, shards [6, 7, 8]; stop 703,328 each.",
+ "matrix": [
+  {
+   "name": "cp2-s6",
+   "args": [
+    "m163-cp2",
+    "--shard",
+    "6",
+    "--hard-stop",
+    "703328"
+   ]
+  },
+  {
+   "name": "cp2-s7",
+   "args": [
+    "m163-cp2",
+    "--shard",
+    "7",
+    "--hard-stop",
+    "703328"
+   ]
+  },
+  {
+   "name": "cp2-s8",
+   "args": [
+    "m163-cp2",
+    "--shard",
+    "8",
+    "--hard-stop",
+    "703328"
+   ]
+  }
+ ]
+}

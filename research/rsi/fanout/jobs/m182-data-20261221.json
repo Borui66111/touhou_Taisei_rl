@@ -1,0 +1,39 @@
+{
+ "job_id": "m182-data-20261221",
+ "entry": "research/rsi/m182_late_refit.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M182 data (lane B; prereg T-20261128-613): 30 greedy late-stage games of LATE-251 alone per lineage, training seeds; stop = own worst case.",
+ "matrix": [
+  {
+   "name": "data-48500",
+   "args": [
+    "m182-data",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1020450"
+   ]
+  },
+  {
+   "name": "data-48600",
+   "args": [
+    "m182-data",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1020450"
+   ]
+  },
+  {
+   "name": "data-48700",
+   "args": [
+    "m182-data",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1020450"
+   ]
+  }
+ ]
+}

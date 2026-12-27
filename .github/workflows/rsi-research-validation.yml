@@ -310,7 +310,6 @@ on:
       - "research/rsi/test_m80_fanout.py"
       - "research/rsi/fanout/plan.py"
       - "research/rsi/fanout/run_job.py"
-      - "research/rsi/fanout/jobs/**"
       - "research/rsi/evidence/m80_fanout_m78_20261209/**"
       - "research/rsi/m79_laser_tti_v13.py"
       - "research/rsi/test_m79_laser_tti_v13.py"
@@ -488,6 +487,295 @@ on:
       - "research/rsi/m137_frontier_b89_rows.py"
       - "research/rsi/test_m137_frontier_b89_rows.py"
       - "research/rsi/evidence/m137_frontier_b89_rows_20261214/**"
+      - "research/rsi/m138_lunatic_rows.py"
+      - "research/rsi/test_m138_lunatic_rows.py"
+      - "research/rsi/evidence/m138_lunatic_rows_20261215/**"
+      - "research/rsi/m140_fresh_frontier.py"
+      - "research/rsi/test_m140_fresh_frontier.py"
+      - "research/rsi/evidence/m140_fresh_frontier_20261215/**"
+      - "research/rsi/fresh_eval_common.py"
+      - "research/rsi/m141_lineage_ensemble.py"
+      - "research/rsi/test_m141_lineage_ensemble.py"
+      - "research/rsi/evidence/m141_lineage_ensemble_20261215/**"
+      - "research/rsi/m142_lunatic_fresh.py"
+      - "research/rsi/test_m142_lunatic_fresh.py"
+      - "research/rsi/evidence/m142_lunatic_fresh_20261215/**"
+      - "research/rsi/m144_frontier_map.py"
+      - "research/rsi/test_m144_frontier_map.py"
+      - "research/rsi/evidence/m144_frontier_map_20261216/**"
+      - "research/rsi/vid4_milestone_video.py"
+      - "research/rsi/test_vid4_milestone_video.py"
+      - "research/rsi/evidence/vid4_milestone_video_20261215/**"
+      - "research/rsi/m139_hard_exposure.py"
+      - "research/rsi/m139_hard_eval.py"
+      - "research/rsi/test_m139_hard_exposure.py"
+      - "research/rsi/evidence/m139_hard_exposure_20261215/**"
+      - "research/rsi/m143_long_caps.py"
+      - "research/rsi/m143_long_eval.py"
+      - "research/rsi/test_m143_long_caps.py"
+      - "research/rsi/evidence/m143_long_caps_20261215/**"
+      - "research/rsi/m145_short_fresh.py"
+      - "research/rsi/test_m145_short_fresh.py"
+      - "research/rsi/evidence/m145_short_fresh_20261216/**"
+      - "research/rsi/m146_broad_exposure.py"
+      - "research/rsi/m146_broad_eval.py"
+      - "research/rsi/test_m146_broad_exposure.py"
+      - "research/rsi/evidence/m146_broad_exposure_20261216/**"
+      - "research/rsi/m147_nofork.py"
+      - "research/rsi/test_m147_nofork.py"
+      - "research/rsi/evidence/m147_nofork_20261216/**"
+      - "research/rsi/m149_long_scale.py"
+      - "research/rsi/m149_scale_eval.py"
+      - "research/rsi/test_m149_long_scale.py"
+      - "research/rsi/m149_cp2_eval.py"
+      - "research/rsi/test_m149_cp2_eval.py"
+      - "research/rsi/evidence/m149_long_scale_20261216/**"
+      - "research/rsi/m148_fork_switch.py"
+      - "research/rsi/test_m148_fork_switch.py"
+      - "research/rsi/evidence/m148_fork_switch_20261216/**"
+      - "research/rsi/m150_death_bomb.py"
+      - "research/rsi/test_m150_death_bomb.py"
+      - "research/rsi/evidence/m150_death_bomb_20261216/**"
+      - "research/rsi/m151_first_clears.py"
+      - "research/rsi/test_m151_first_clears.py"
+      - "research/rsi/evidence/m151_first_clears_20261216/**"
+      - "research/rsi/m152_hold_bombs.py"
+      - "research/rsi/test_m152_hold_bombs.py"
+      - "research/rsi/evidence/m152_hold_bombs_20261216/**"
+      - "research/rsi/tti_fork_swept.py"
+      - "research/rsi/m155_contact_check.py"
+      - "research/rsi/m155_swept_contact.py"
+      - "research/rsi/test_m155_swept_contact.py"
+      - "research/rsi/evidence/m155_swept_contact_20261216/**"
+      - "research/rsi/life5_layer.py"
+      - "research/rsi/m156_life5.py"
+      - "research/rsi/test_m156_life5.py"
+      - "research/rsi/evidence/m156_life5_20261216/**"
+      - "research/rsi/std_stack.py"
+      - "research/rsi/test_std_stack.py"
+      - "research/rsi/evidence/std_stack_20261217/**"
+      - "research/rsi/m158_hold_life5.py"
+      - "research/rsi/test_m158_hold_life5.py"
+      - "research/rsi/evidence/m158_hold_life5_20261217/**"
+      - "research/rsi/tti_fork_moving_laser.py"
+      - "research/rsi/m160_laser_check.py"
+      - "research/rsi/m160_moving_lasers.py"
+      - "research/rsi/test_m160_moving_lasers.py"
+      - "research/rsi/evidence/m160_moving_lasers_20261217/**"
+      - "my_test/sim_rebuild/0003-sim-next-stage.patch"
+      - "my_test/sim_rebuild/build_whole_game_sim.sh"
+      - "research/rsi/whole_game.py"
+      - "research/rsi/full_stack.py"
+      - "research/rsi/m161_one_credit.py"
+      - "research/rsi/test_m161_one_credit.py"
+      - "research/rsi/evidence/m161_one_credit_20261217/**"
+      - "research/rsi/m153_teach_deathbomb.py"
+      - "research/rsi/m153_learned_eval.py"
+      - "research/rsi/test_m153_teach_deathbomb.py"
+      - "research/rsi/m153_stack_eval.py"
+      - "research/rsi/test_m153_stack_eval.py"
+      - "research/rsi/evidence/m153_teach_deathbomb_20261216/**"
+      - "research/rsi/m157_swept_inputs.py"
+      - "research/rsi/m157_swept_eval.py"
+      - "research/rsi/test_m157_swept_inputs.py"
+      - "research/rsi/evidence/m157_swept_inputs_20261216/**"
+      - "research/rsi/m163_teach_both.py"
+      - "research/rsi/m163_both_eval.py"
+      - "research/rsi/test_m163_teach_both.py"
+      - "research/rsi/evidence/m163_teach_both_20261217/**"
+      - "research/rsi/m165_own_moves.py"
+      - "research/rsi/m165_own_eval.py"
+      - "research/rsi/test_m165_own_moves.py"
+      - "research/rsi/evidence/m165_own_moves_20261217/**"
+      - "research/rsi/m168_safe_set.py"
+      - "research/rsi/m168_safe_eval.py"
+      - "research/rsi/test_m168_safe_set.py"
+      - "research/rsi/evidence/m168_safe_set_20261218/**"
+      - "research/rsi/m169_safe_refit.py"
+      - "research/rsi/m169_safe_eval.py"
+      - "research/rsi/test_m169_safe_refit.py"
+      - "research/rsi/test_m169_safe_eval.py"
+      - "research/rsi/evidence/m169_safe_refit_20261218/**"
+      - "research/rsi/m169_safe_train.py"
+      - "research/rsi/m170_own_stack.py"
+      - "research/rsi/test_m170_own_stack.py"
+      - "research/rsi/evidence/m170_own_stack_20261218/**"
+      - "research/rsi/m173_stack_base.py"
+      - "research/rsi/test_m173_stack_base.py"
+      - "research/rsi/evidence/m173_stack_base_20261218/**"
+      - "research/rsi/cap40.py"
+      - "research/rsi/m159_cap_check.py"
+      - "research/rsi/test_m159_cap_check.py"
+      - "research/rsi/aim_layer.py"
+      - "research/rsi/m159_stage6_life.py"
+      - "research/rsi/m159_boss_alignment.py"
+      - "research/rsi/test_m159_stage6_life.py"
+      - "research/rsi/plan_shield.py"
+      - "research/rsi/m166_full_lasers.py"
+      - "research/rsi/test_m166_full_lasers.py"
+      - "research/rsi/evidence/m166_full_lasers_20261217/**"
+      - "research/rsi/m167_hard_one_credit.py"
+      - "research/rsi/test_m167_hard_one_credit.py"
+      - "research/rsi/evidence/m167_hard_one_credit_20261218/**"
+      - "research/rsi/m176_safe_whole_game.py"
+      - "research/rsi/test_m176_safe_whole_game.py"
+      - "research/rsi/evidence/m176_safe_whole_game_20261219/**"
+      - "research/rsi/m177_alone_whole_game.py"
+      - "research/rsi/test_m177_alone_whole_game.py"
+      - "research/rsi/evidence/m177_alone_whole_game_20261219/**"
+      - "research/rsi/m178_safe_base_fresh.py"
+      - "research/rsi/test_m178_safe_base_fresh.py"
+      - "research/rsi/evidence/m178_safe_base_fresh_20261219/**"
+      - "research/rsi/m180_moving_labels.py"
+      - "research/rsi/test_m180_moving_labels.py"
+      - "research/rsi/m180_cp1_eval.py"
+      - "research/rsi/test_m180_cp1_eval.py"
+      - "research/rsi/m180_report.py"
+      - "research/rsi/test_m180_report.py"
+      - "research/rsi/evidence/m180_moving_labels_20261221/**"
+      - "research/rsi/m183_long_round.py"
+      - "research/rsi/m183_avg.py"
+      - "research/rsi/m183_report.py"
+      - "research/rsi/m183_cp1_eval.py"
+      - "research/rsi/m183_base.json"
+      - "research/rsi/test_m183_long_round.py"
+      - "research/rsi/test_m183_avg.py"
+      - "research/rsi/test_m183_cp1_eval.py"
+      - "research/rsi/evidence/m183_long_round_20261222/**"
+      - "research/rsi/m171_fresh_refit.py"
+      - "research/rsi/test_m171_fresh_refit.py"
+      - "research/rsi/evidence/m171_fresh_refit_20261218/**"
+      - "research/rsi/m172_shield_inputs.py"
+      - "research/rsi/m172_shield_eval.py"
+      - "research/rsi/test_m172_shield_inputs.py"
+      - "research/rsi/evidence/m172_shield_inputs_20261218/**"
+      - "research/rsi/m174_second_round.py"
+      - "research/rsi/test_m174_second_round.py"
+      - "research/rsi/m174_cp2_eval.py"
+      - "research/rsi/test_m174_cp2_eval.py"
+      - "research/rsi/m174_killers.py"
+      - "research/rsi/test_m174_killers.py"
+      - "research/rsi/evidence/m174_second_round_20261218/**"
+      - "research/rsi/m179_late_caps.py"
+      - "research/rsi/test_m179_late_caps.py"
+      - "research/rsi/m179_held_key.py"
+      - "research/rsi/test_m179_held_key.py"
+      - "research/rsi/m179_cp1_eval.py"
+      - "research/rsi/test_m179_cp1_eval.py"
+      - "research/rsi/m179_safe251_attrib.py"
+      - "research/rsi/test_m179_safe251_attrib.py"
+      - "research/rsi/m179_cp2_whole_game.py"
+      - "research/rsi/test_m179_cp2_whole_game.py"
+      - "research/rsi/evidence/m179_late_caps_20261221/**"
+      - "research/rsi/m181_fresh_panel.py"
+      - "research/rsi/test_m181_fresh_panel.py"
+      - "research/rsi/evidence/m181_fresh_panel_20261221/**"
+      - "research/rsi/m182_late_refit.py"
+      - "research/rsi/m182_cp1_eval.py"
+      - "research/rsi/test_m182_late_refit.py"
+      - "research/rsi/evidence/m182_late_refit_20261221/**"
+      - "research/rsi/m185_move_bomb_swap.py"
+      - "research/rsi/test_m185_move_bomb_swap.py"
+      - "research/rsi/evidence/m185_move_bomb_swap_20261222/**"
+      - "research/rsi/m186_move_stack.py"
+      - "research/rsi/test_m186_move_stack.py"
+      - "research/rsi/evidence/m186_move_stack_20261222/**"
+      - "research/rsi/m188_skill_kl.py"
+      - "research/rsi/test_m188_skill_kl.py"
+      - "research/rsi/m188_cp1_eval.py"
+      - "research/rsi/test_m188_cp1_eval.py"
+      - "research/rsi/evidence/m188_skill_kl_20261222/**"
+      - "research/rsi/m189_hyb_stack.py"
+      - "research/rsi/test_m189_hyb_stack.py"
+      - "research/rsi/evidence/m189_hyb_stack_20261222/**"
+      - "research/rsi/m191_move2_refit.py"
+      - "research/rsi/test_m191_move2_refit.py"
+      - "research/rsi/m191_cp1_eval.py"
+      - "research/rsi/test_m191_cp1_eval.py"
+      - "research/rsi/evidence/m191_move2_refit_20261223/**"
+      - "research/rsi/m187_fresh_hybrid.py"
+      - "research/rsi/test_m187_fresh_hybrid.py"
+      - "research/rsi/evidence/m187_fresh_hybrid_20261222/**"
+      - "research/rsi/m193_layer_switch.py"
+      - "research/rsi/test_m193_layer_switch.py"
+      - "research/rsi/evidence/m193_layer_switch_20261223/**"
+      - "research/rsi/m194_hold_threshold.py"
+      - "research/rsi/test_m194_hold_threshold.py"
+      - "research/rsi/evidence/m194_hold_threshold_20261224/**"
+      - "research/rsi/m192_mix_stage_policy.py"
+      - "research/rsi/test_m192_mix_stage_policy.py"
+      - "research/rsi/evidence/m192_mix_stage_policy_20261223/**"
+      - "research/rsi/m192b_mix_hard.py"
+      - "research/rsi/test_m192b_mix_hard.py"
+      - "research/rsi/evidence/m192b_mix_hard_20261224/**"
+      - "research/rsi/m195_wg_dbonly.py"
+      - "research/rsi/test_m195_wg_dbonly.py"
+      - "research/rsi/evidence/m195_wg_dbonly_20261224/**"
+      - "research/rsi/m198_bomb_supply.py"
+      - "research/rsi/test_m198_bomb_supply.py"
+      - "research/rsi/evidence/m198_bomb_supply_20261224/**"
+      - "research/rsi/m200_boss_phase.py"
+      - "research/rsi/test_m200_boss_phase.py"
+      - "research/rsi/evidence/m200_boss_phase_20261225/**"
+      - "research/rsi/m202_wg_dbonly_hard.py"
+      - "research/rsi/test_m202_wg_dbonly_hard.py"
+      - "research/rsi/evidence/m202_wg_dbonly_hard_20261225/**"
+      - "research/rsi/m199_phase_release.py"
+      - "research/rsi/test_m199_phase_release.py"
+      - "research/rsi/evidence/m199_phase_release_20261225/**"
+      - "research/rsi/m203_cells_oos.py"
+      - "research/rsi/test_m203_cells_oos.py"
+      - "research/rsi/evidence/m203_cells_oos_20261225/**"
+      - "research/rsi/m190_move_whole_game.py"
+      - "research/rsi/m190_m186_probe.py"
+      - "research/rsi/test_m190_move_whole_game.py"
+      - "research/rsi/evidence/m190_move_whole_game_20261223/**"
+      - "research/rsi/m175_shield_inputs_train.py"
+      - "research/rsi/test_m175_shield_inputs_train.py"
+      - "research/rsi/m175_continue.py"
+      - "research/rsi/test_m175_continue.py"
+      - "research/rsi/m175_continue_a2.py"
+      - "research/rsi/test_m175_continue_a2.py"
+      - "research/rsi/m175_dataset_card.py"
+      - "research/rsi/m175_cp1_report.py"
+      - "research/rsi/test_m175_cp1_report.py"
+      - "research/rsi/m175_cp2_eval.py"
+      - "research/rsi/test_m175_cp2_eval.py"
+      - "research/rsi/evidence/m175_shield_inputs_20261219/**"
+      - "research/rsi/vid9_whole_game_video.py"
+      - "research/rsi/test_vid9_whole_game_video.py"
+      - "research/rsi/evidence/vid9_whole_game_video_20261218/**"
+      - "research/rsi/sealed5_eval.py"
+      - "research/rsi/test_sealed5_eval.py"
+      - "research/rsi/vid8_whole_game_video.py"
+      - "research/rsi/test_vid8_whole_game_video.py"
+      - "research/rsi/evidence/vid8_whole_game_video_20261218/**"
+      - "research/rsi/sealed5_dev.py"
+      - "research/rsi/test_sealed5_dev.py"
+      - "research/rsi/evidence/sealed5_dev_20261218/**"
+      - "research/rsi/m164_plan_check.py"
+      - "research/rsi/m164_mask_check.py"
+      - "research/rsi/m164_plan_shield.py"
+      - "research/rsi/test_m164_plan_shield.py"
+      - "research/rsi/evidence/m164_plan_shield_20261217/**"
+      - "research/rsi/m162_aim_stage6.py"
+      - "research/rsi/test_m162_aim_stage6.py"
+      - "research/rsi/evidence/m162_aim_stage6_20261217/**"
+      - "research/rsi/evidence/m159_stage6_life_20261217/**"
+      - "research/rsi/m154_stock_sources.py"
+      - "research/rsi/test_m154_stock_sources.py"
+      - "research/rsi/evidence/m154_stock_sources_20261216/**"
+      - "research/rsi/vid6_milestone_video.py"
+      - "research/rsi/test_vid6_milestone_video.py"
+      - "research/rsi/evidence/vid6_milestone_video_20261216/**"
+      - "research/rsi/vid7_milestone_video.py"
+      - "research/rsi/test_vid7_milestone_video.py"
+      - "research/rsi/evidence/vid7_milestone_video_20261217/**"
+      - "research/rsi/vid5_milestone_video.py"
+      - "research/rsi/test_vid5_milestone_video.py"
+      - "research/rsi/evidence/vid5_milestone_video_20261216/**"
+      - "research/rsi/sealed4_eval.py"
+      - "research/rsi/test_sealed4_eval.py"
       - "research/rsi/m88_long_horizon.py"
       - "research/rsi/test_m88_long_horizon.py"
       - "research/rsi/evidence/m88_long_horizon_20261210/**"
@@ -510,11 +798,11 @@ permissions:
 jobs:
   validation:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 2
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
@@ -685,6 +973,83 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m133_intercept_layer.py' -v
           python -m unittest discover -s research/rsi -p 'test_m136_new_rows.py' -v
           python -m unittest discover -s research/rsi -p 'test_m137_frontier_b89_rows.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m138_lunatic_rows.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m140_fresh_frontier.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m141_lineage_ensemble.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m142_lunatic_fresh.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m144_frontier_map.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m146_broad_exposure.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m147_nofork.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m149_long_scale.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m149_cp2_eval.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m148_fork_switch.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m150_death_bomb.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m151_first_clears.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m152_hold_bombs.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m155_swept_contact.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m156_life5.py' -v
+          python -m unittest discover -s research/rsi -p 'test_std_stack.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m158_hold_life5.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m160_moving_lasers.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m161_one_credit.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m153_teach_deathbomb.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m153_stack_eval.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m157_swept_inputs.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m163_teach_both.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m165_own_moves.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m168_safe_set.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m169_safe_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m170_own_stack.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m173_stack_base.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m159_cap_check.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m159_stage6_life.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m162_aim_stage6.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m164_plan_shield.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m166_full_lasers.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m167_hard_one_credit.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m176_safe_whole_game.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m177_alone_whole_game.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m178_safe_base_fresh.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m180_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m183_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m171_fresh_refit.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m172_shield_inputs.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m174_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m175_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m179_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m181_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m182_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m185_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m186_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m188_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m191_move2_refit.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m191_cp1_eval.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m189_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m187_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m190_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m193_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m192_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m192b_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m194_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m195_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m198_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m200_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m202_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m199_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m203_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid9_whole_game_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_sealed5_eval.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid8_whole_game_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_sealed5_dev.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m154_stock_sources.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid4_milestone_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m139_hard_exposure.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m143_long_caps.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m145_short_fresh.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid5_milestone_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid6_milestone_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid7_milestone_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_sealed4_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
           python -m unittest discover -s my_test/tests -p 'test_train_live_contract.py' -v
           python -m pip install --quiet 'backports.zstd'
@@ -692,8 +1057,9 @@ jobs:
       - name: M10 PPO v2 tests with CPU torch (KL anchor, masked/critic-only PPO update)
         run: |
           python -m pip install --quiet numpy
-          python -m pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --quiet 'torch==2.9.1' --index-url https://download.pytorch.org/whl/cpu
           python -c 'import torch; print("torch", torch.__version__)'
+          grep -m1 'model name' /proc/cpuinfo || true
           python -m unittest discover -s research/rsi -p 'test_m10_ppo_v2.py' -v
           python -m unittest discover -s research/rsi -p 'test_e14_ppo_core.py' -v
           python -m unittest discover -s research/rsi -p 'test_e13_oracle_relabel.py' -v
@@ -712,7 +1078,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m34_tskill3.py' -v
           python -m unittest discover -s research/rsi -p 'test_e22a_v3m3_dagger.py' -v
           python -m unittest discover -s research/rsi -p 'test_e22b_v3m3_aux.py' -v
-          python -m unittest discover -s research/rsi -p 'test_e23_tskill3_aux.py' -v
+          ATEN_CPU_CAPABILITY=default MKL_CBWR=COMPAT ONEDNN_MAX_CPU_ISA=SSE41 python -m unittest discover -s research/rsi -p 'test_e23_tskill3_aux.py' -v
           python -m unittest discover -s research/rsi -p 'test_e22c_tskill3_dagger.py' -v
           python -m unittest discover -s research/rsi -p 'test_m49_teacher_v31.py' -v
           python -m unittest discover -s research/rsi -p 'test_m50_tskill3_v11.py' -v
@@ -720,7 +1086,7 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_e21_budget_scaling.py' -v
           python -m unittest discover -s research/rsi -p 'test_m54_stage3_curriculum.py' -v
           python -m unittest discover -s research/rsi -p 'test_e25_t3_budget_scaling.py' -v
-          python -m unittest discover -s research/rsi -p 'test_m58_oracle_relabel.py' -v
+          ATEN_CPU_CAPABILITY=default MKL_CBWR=COMPAT ONEDNN_MAX_CPU_ISA=SSE41 python -m unittest discover -s research/rsi -p 'test_m58_oracle_relabel.py' -v
           python -m unittest discover -s research/rsi -p 'test_m60_stage3_relabel.py' -v
           python -m unittest discover -s research/rsi -p 'test_m61_stage3_ppo.py' -v
           python -m unittest discover -s research/rsi -p 'test_m63_e28r_replicate.py' -v
@@ -805,6 +1171,82 @@ jobs:
           python -m unittest discover -s research/rsi -p 'test_m133_intercept_layer.py' -v
           python -m unittest discover -s research/rsi -p 'test_m136_new_rows.py' -v
           python -m unittest discover -s research/rsi -p 'test_m137_frontier_b89_rows.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m138_lunatic_rows.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m140_fresh_frontier.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m141_lineage_ensemble.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m142_lunatic_fresh.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m144_frontier_map.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m146_broad_exposure.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m147_nofork.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m149_long_scale.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m149_cp2_eval.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m148_fork_switch.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m150_death_bomb.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m151_first_clears.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m152_hold_bombs.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m155_swept_contact.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m156_life5.py' -v
+          python -m unittest discover -s research/rsi -p 'test_std_stack.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m158_hold_life5.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m160_moving_lasers.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m161_one_credit.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m153_teach_deathbomb.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m153_stack_eval.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m157_swept_inputs.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m163_teach_both.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m165_own_moves.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m168_safe_set.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m169_safe_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m170_own_stack.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m173_stack_base.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m159_cap_check.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m159_stage6_life.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m162_aim_stage6.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m164_plan_shield.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m166_full_lasers.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m167_hard_one_credit.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m176_safe_whole_game.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m177_alone_whole_game.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m178_safe_base_fresh.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m180_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m183_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m171_fresh_refit.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m172_shield_inputs.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m174_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m175_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m179_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m181_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m182_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m185_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m186_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m188_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m191_move2_refit.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m191_cp1_eval.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m187_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m190_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m193_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m192_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m192b_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m194_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m195_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m198_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m200_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m202_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m199_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m203_*.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid9_whole_game_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_sealed5_eval.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid8_whole_game_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_sealed5_dev.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m154_stock_sources.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid4_milestone_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m139_hard_exposure.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m143_long_caps.py' -v
+          python -m unittest discover -s research/rsi -p 'test_m145_short_fresh.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid5_milestone_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid6_milestone_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_vid7_milestone_video.py' -v
+          python -m unittest discover -s research/rsi -p 'test_sealed4_eval.py' -v
           python -m unittest discover -s research/rsi -p 'test_m114_mix_curriculum.py' -v
           python -m unittest discover -s research/rsi -p 'test_m79_laser_tti_v13.py' -v
       - name: Diagnose pinned source access without running native Taisei

@@ -1,0 +1,39 @@
+{
+ "job_id": "m162-cp1-20261217",
+ "entry": "research/rsi/m162_aim_stage6.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M162 (lane B; preregistered): AIM on the standard stack over the whole of Stage 6 at 40k, 144 episodes in 6 shards; spec a = shards (0, 1, 2)",
+ "matrix": [
+  {
+   "name": "cp1-s0",
+   "args": [
+    "m162-cp1",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "960360"
+   ]
+  },
+  {
+   "name": "cp1-s1",
+   "args": [
+    "m162-cp1",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "960360"
+   ]
+  },
+  {
+   "name": "cp1-s2",
+   "args": [
+    "m162-cp1",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "960360"
+   ]
+  }
+ ]
+}

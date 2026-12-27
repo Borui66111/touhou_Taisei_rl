@@ -1,0 +1,39 @@
+{
+ "job_id": "m166-side-20261217",
+ "entry": "research/rsi/m166_full_lasers.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M166 (lane B; prereg T-20261128-544): complete stack with and without moving lasers, phase side, shards [0, 1, 2]; stop 920,000 each.",
+ "matrix": [
+  {
+   "name": "side-s0",
+   "args": [
+    "m166-side",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "920000"
+   ]
+  },
+  {
+   "name": "side-s1",
+   "args": [
+    "m166-side",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "920000"
+   ]
+  },
+  {
+   "name": "side-s2",
+   "args": [
+    "m166-side",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "920000"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "args": [
+  "m172-gate",
+  "--lineage",
+  "48700"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "AMD EPYC 9V45 96-Core Processor"
+ },
+ "job_id": "m172-gate-20261218",
+ "name": "gate-48700",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 0,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "50186097639",
+  "GITHUB_SHA": "ff0274c8698968cc37db474e3933fb16b548330f",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "bf38331a21c85773f67c8f6bd22fb9c6c4a3ea048be13f2350fe9bc4f4bd38de",
+ "wall_s": 2468.5
+}

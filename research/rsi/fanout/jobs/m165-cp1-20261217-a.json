@@ -1,0 +1,45 @@
+{
+ "job_id": "m165-cp1-20261217",
+ "entry": "research/rsi/m165_own_eval.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M165 CP1 (lane B; prereg T-20261128-533): OWN-215 learned-only on S2H, S3N, S3H, shards (0, 1, 2) of 6 (24 episodes each); REF = M163 CP1's DBS-215 episodes; stop 480,360 each.",
+ "matrix": [
+  {
+   "name": "cp1-s0",
+   "args": [
+    "m165-cp1",
+    "--who",
+    "own",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "480360"
+   ]
+  },
+  {
+   "name": "cp1-s1",
+   "args": [
+    "m165-cp1",
+    "--who",
+    "own",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "480360"
+   ]
+  },
+  {
+   "name": "cp1-s2",
+   "args": [
+    "m165-cp1",
+    "--who",
+    "own",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "480360"
+   ]
+  }
+ ]
+}

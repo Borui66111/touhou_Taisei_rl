@@ -1,0 +1,7810 @@
+{
+ "all_episodes_stage_ok": true,
+ "all_reported_clears_genuine": true,
+ "decisions": 4236612,
+ "genuine_clears": {
+  "s3h": {
+   "ref": 26,
+   "short": 24
+  },
+  "s4h": {
+   "ref": 13,
+   "short": 28
+  },
+  "s5e": {
+   "ref": 26,
+   "short": 25
+  },
+  "s6e": {
+   "ref": 1,
+   "short": 2
+  }
+ },
+ "late_losses": {
+  "s3h": {
+   "ref": {
+    "frames_after": 189236,
+    "frames_before": 446926,
+    "losses_after": 17,
+    "losses_before": 91,
+    "per_10k_after": 0.898,
+    "per_10k_before": 2.036
+   },
+   "short": {
+    "frames_after": 172932,
+    "frames_before": 458972,
+    "losses_after": 19,
+    "losses_before": 93,
+    "per_10k_after": 1.099,
+    "per_10k_before": 2.026
+   }
+  },
+  "s4h": {
+   "ref": {
+    "frames_after": 182364,
+    "frames_before": 471668,
+    "losses_after": 65,
+    "losses_before": 66,
+    "per_10k_after": 3.564,
+    "per_10k_before": 1.399
+   },
+   "short": {
+    "frames_after": 246577,
+    "frames_before": 475828,
+    "losses_after": 52,
+    "losses_before": 55,
+    "per_10k_after": 2.109,
+    "per_10k_before": 1.156
+   }
+  },
+  "s5e": {
+   "ref": {
+    "frames_after": 287311,
+    "frames_before": 474173,
+    "losses_after": 80,
+    "losses_before": 49,
+    "per_10k_after": 2.784,
+    "per_10k_before": 1.033
+   },
+   "short": {
+    "frames_after": 271352,
+    "frames_before": 465287,
+    "losses_after": 64,
+    "losses_before": 68,
+    "per_10k_after": 2.359,
+    "per_10k_before": 1.461
+   }
+  },
+  "s6e": {
+   "ref": {
+    "frames_after": 522885,
+    "frames_before": 478550,
+    "losses_after": 86,
+    "losses_before": 57,
+    "per_10k_after": 1.645,
+    "per_10k_before": 1.191
+   },
+   "short": {
+    "frames_after": 669887,
+    "frames_before": 474342,
+    "losses_after": 107,
+    "losses_before": 32,
+    "per_10k_after": 1.597,
+    "per_10k_before": 0.675
+   }
+  }
+ },
+ "mechanism": {
+  "s3h": {
+   "ref": {
+    "48500": {
+     "comb": {
+      "guard_differs_from_v1_share": "533/26127",
+      "sync_checks": 23521,
+      "telegraph_seen_share": "1532/78381",
+      "v1_guard_override_rate_same_states": "979/26127"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 1,
+      "learned": 71,
+      "rule": 20
+     },
+     "decisions": 235143,
+     "episodes": 16,
+     "killer_class": {
+      "both": 6,
+      "bullet_only": 21,
+      "laser_proximate": 1,
+      "neither": 10
+     },
+     "override_rate": "12334/235143",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 12,
+       "2": 2,
+       "3": 2,
+       "4": 4,
+       "5": 2,
+       "no_boss": 16
+      },
+      "life_losses": 38,
+      "stock_empty": 21
+     }
+    },
+    "48600": {
+     "comb": {
+      "guard_differs_from_v1_share": "2174/102045",
+      "sync_checks": 20417,
+      "telegraph_seen_share": "727/40818",
+      "v1_guard_override_rate_same_states": "1201/34015"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 3,
+      "learned": 50,
+      "rule": 19
+     },
+     "decisions": 204090,
+     "episodes": 16,
+     "killer_class": {
+      "both": 9,
+      "bullet_only": 21,
+      "laser_proximate": 5,
+      "neither": 1
+     },
+     "override_rate": "10481/204090",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 10,
+       "2": 1,
+       "3": 2,
+       "4": 1,
+       "5": 2,
+       "no_boss": 20
+      },
+      "life_losses": 36,
+      "stock_empty": 14
+     }
+    },
+    "48700": {
+     "comb": {
+      "guard_differs_from_v1_share": "3793/196929",
+      "sync_checks": 19700,
+      "telegraph_seen_share": "971/65643",
+      "v1_guard_override_rate_same_states": "7420/196929"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 3,
+      "learned": 57,
+      "rule": 13
+     },
+     "decisions": 196929,
+     "episodes": 16,
+     "killer_class": {
+      "both": 5,
+      "bullet_only": 19,
+      "laser_proximate": 6,
+      "neither": 4
+     },
+     "override_rate": "10265/196929",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 12,
+       "3": 1,
+       "5": 1,
+       "no_boss": 20
+      },
+      "life_losses": 34,
+      "stock_empty": 15
+     }
+    },
+    "pooled": {
+     "comb": {
+      "guard_differs_from_v1_share": "6469/318081",
+      "sync_checks": 63638,
+      "telegraph_seen_share": "5572/318081",
+      "v1_guard_override_rate_same_states": "23437/636162"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 7,
+      "learned": 178,
+      "rule": 52
+     },
+     "decisions": 636162,
+     "episodes": 48,
+     "killer_class": {
+      "both": 20,
+      "bullet_only": 61,
+      "laser_proximate": 12,
+      "neither": 15
+     },
+     "override_rate": "16540/318081",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 34,
+       "2": 3,
+       "3": 5,
+       "4": 5,
+       "5": 5,
+       "no_boss": 56
+      },
+      "life_losses": 108,
+      "stock_empty": 50
+     }
+    }
+   },
+   "short": {
+    "48500": {
+     "comb": {
+      "guard_differs_from_v1_share": "1972/110597",
+      "sync_checks": 22128,
+      "telegraph_seen_share": "1771/110597",
+      "v1_guard_override_rate_same_states": "7833/221194"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 6,
+      "learned": 57,
+      "rule": 14
+     },
+     "decisions": 221194,
+     "episodes": 16,
+     "killer_class": {
+      "both": 9,
+      "bullet_only": 19,
+      "laser_proximate": 2,
+      "neither": 6
+     },
+     "override_rate": "10743/221194",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 13,
+       "3": 5,
+       "5": 1,
+       "no_boss": 17
+      },
+      "life_losses": 36,
+      "stock_empty": 17
+     }
+    },
+    "48600": {
+     "comb": {
+      "guard_differs_from_v1_share": "4376/223729",
+      "sync_checks": 22380,
+      "telegraph_seen_share": "3890/223729",
+      "v1_guard_override_rate_same_states": "7592/223729"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 4,
+      "learned": 39,
+      "rule": 19
+     },
+     "decisions": 223729,
+     "episodes": 16,
+     "killer_class": {
+      "both": 5,
+      "bullet_only": 20,
+      "laser_proximate": 5,
+      "neither": 3
+     },
+     "override_rate": "10898/223729",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 13,
+       "2": 3,
+       "3": 3,
+       "no_boss": 14
+      },
+      "life_losses": 33,
+      "stock_empty": 9
+     }
+    },
+    "48700": {
+     "comb": {
+      "guard_differs_from_v1_share": "4052/186981",
+      "sync_checks": 18704,
+      "telegraph_seen_share": "2948/186981",
+      "v1_guard_override_rate_same_states": "6730/186981"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 1,
+      "learned": 50,
+      "rule": 21
+     },
+     "decisions": 186981,
+     "episodes": 16,
+     "killer_class": {
+      "both": 8,
+      "bullet_only": 27,
+      "laser_proximate": 3,
+      "neither": 5
+     },
+     "override_rate": "9677/186981",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 12,
+       "2": 1,
+       "3": 4,
+       "4": 1,
+       "5": 1,
+       "no_boss": 24
+      },
+      "life_losses": 43,
+      "stock_empty": 16
+     }
+    },
+    "pooled": {
+     "comb": {
+      "guard_differs_from_v1_share": "3093/157976",
+      "sync_checks": 63212,
+      "telegraph_seen_share": "2595/157976",
+      "v1_guard_override_rate_same_states": "3165/90272"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 11,
+      "learned": 146,
+      "rule": 54
+     },
+     "decisions": 631904,
+     "episodes": 48,
+     "killer_class": {
+      "both": 22,
+      "bullet_only": 66,
+      "laser_proximate": 10,
+      "neither": 14
+     },
+     "override_rate": "2237/45136",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 38,
+       "2": 4,
+       "3": 12,
+       "4": 1,
+       "5": 2,
+       "no_boss": 55
+      },
+      "life_losses": 112,
+      "stock_empty": 42
+     }
+    }
+   }
+  },
+  "s4h": {
+   "ref": {
+    "48500": {
+     "comb": {
+      "guard_differs_from_v1_share": "836/71425",
+      "sync_checks": 21434,
+      "telegraph_seen_share": "4669/214275",
+      "v1_guard_override_rate_same_states": "8084/214275"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 0,
+      "learned": 46,
+      "rule": 22
+     },
+     "decisions": 214275,
+     "episodes": 16,
+     "killer_class": {
+      "both": 2,
+      "bullet_only": 30,
+      "laser_proximate": 1,
+      "neither": 10
+     },
+     "override_rate": "10112/214275",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 10,
+       "2": 12,
+       "3": 3,
+       "4": 7,
+       "5": 4,
+       "no_boss": 7
+      },
+      "life_losses": 43,
+      "stock_empty": 13
+     }
+    },
+    "48600": {
+     "comb": {
+      "guard_differs_from_v1_share": "807/76556",
+      "sync_checks": 22973,
+      "telegraph_seen_share": "1615/76556",
+      "v1_guard_override_rate_same_states": "1859/57417"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 1,
+      "learned": 36,
+      "rule": 23
+     },
+     "decisions": 229668,
+     "episodes": 16,
+     "killer_class": {
+      "both": 1,
+      "bullet_only": 27,
+      "laser_proximate": 3,
+      "neither": 12
+     },
+     "override_rate": "4687/114834",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 4,
+       "2": 19,
+       "3": 4,
+       "4": 4,
+       "5": 1,
+       "no_boss": 11
+      },
+      "life_losses": 43,
+      "stock_empty": 15
+     }
+    },
+    "48700": {
+     "comb": {
+      "guard_differs_from_v1_share": "2488/210089",
+      "sync_checks": 21019,
+      "telegraph_seen_share": "424/19099",
+      "v1_guard_override_rate_same_states": "103/2959"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 0,
+      "learned": 64,
+      "rule": 18
+     },
+     "decisions": 210089,
+     "episodes": 16,
+     "killer_class": {
+      "both": 2,
+      "bullet_only": 29,
+      "laser_proximate": 7,
+      "neither": 7
+     },
+     "override_rate": "9382/210089",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 10,
+       "2": 13,
+       "3": 2,
+       "4": 1,
+       "5": 4,
+       "no_boss": 15
+      },
+      "life_losses": 45,
+      "stock_empty": 17
+     }
+    },
+    "pooled": {
+     "comb": {
+      "guard_differs_from_v1_share": "7417/654032",
+      "sync_checks": 65426,
+      "telegraph_seen_share": "7089/327016",
+      "v1_guard_override_rate_same_states": "22833/654032"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 1,
+      "learned": 146,
+      "rule": 63
+     },
+     "decisions": 654032,
+     "episodes": 48,
+     "killer_class": {
+      "both": 5,
+      "bullet_only": 86,
+      "laser_proximate": 11,
+      "neither": 29
+     },
+     "override_rate": "7217/163508",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 24,
+       "2": 44,
+       "3": 9,
+       "4": 12,
+       "5": 9,
+       "no_boss": 33
+      },
+      "life_losses": 131,
+      "stock_empty": 45
+     }
+    }
+   },
+   "short": {
+    "48500": {
+     "comb": {
+      "guard_differs_from_v1_share": "3125/251904",
+      "sync_checks": 25197,
+      "telegraph_seen_share": "2399/125952",
+      "v1_guard_override_rate_same_states": "787/20992"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 2,
+      "learned": 57,
+      "rule": 22
+     },
+     "decisions": 251904,
+     "episodes": 16,
+     "killer_class": {
+      "both": 1,
+      "bullet_only": 28,
+      "laser_proximate": 2,
+      "neither": 8
+     },
+     "override_rate": "4041/83968",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 6,
+       "2": 14,
+       "3": 1,
+       "4": 5,
+       "5": 6,
+       "no_boss": 7
+      },
+      "life_losses": 39,
+      "stock_empty": 17
+     }
+    },
+    "48600": {
+     "comb": {
+      "guard_differs_from_v1_share": "2721/239434",
+      "sync_checks": 23950,
+      "telegraph_seen_share": "4867/239434",
+      "v1_guard_override_rate_same_states": "7939/239434"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 1,
+      "learned": 34,
+      "rule": 28
+     },
+     "decisions": 239434,
+     "episodes": 16,
+     "killer_class": {
+      "both": 0,
+      "bullet_only": 25,
+      "laser_proximate": 2,
+      "neither": 3
+     },
+     "override_rate": "5131/119717",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 13,
+       "2": 6,
+       "3": 2,
+       "4": 3,
+       "5": 1,
+       "no_boss": 5
+      },
+      "life_losses": 30,
+      "stock_empty": 11
+     }
+    },
+    "48700": {
+     "comb": {
+      "guard_differs_from_v1_share": "2931/231067",
+      "sync_checks": 23116,
+      "telegraph_seen_share": "4725/231067",
+      "v1_guard_override_rate_same_states": "8245/231067"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 0,
+      "learned": 30,
+      "rule": 27
+     },
+     "decisions": 231067,
+     "episodes": 16,
+     "killer_class": {
+      "both": 2,
+      "bullet_only": 25,
+      "laser_proximate": 3,
+      "neither": 8
+     },
+     "override_rate": "10791/231067",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 10,
+       "2": 11,
+       "4": 4,
+       "5": 4,
+       "no_boss": 9
+      },
+      "life_losses": 38,
+      "stock_empty": 8
+     }
+    },
+    "pooled": {
+     "comb": {
+      "guard_differs_from_v1_share": "8777/722405",
+      "sync_checks": 72263,
+      "telegraph_seen_share": "2878/144481",
+      "v1_guard_override_rate_same_states": "25628/722405"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 3,
+      "learned": 121,
+      "rule": 77
+     },
+     "decisions": 722405,
+     "episodes": 48,
+     "killer_class": {
+      "both": 3,
+      "bullet_only": 78,
+      "laser_proximate": 7,
+      "neither": 19
+     },
+     "override_rate": "33176/722405",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 29,
+       "2": 31,
+       "3": 3,
+       "4": 12,
+       "5": 11,
+       "no_boss": 21
+      },
+      "life_losses": 107,
+      "stock_empty": 36
+     }
+    }
+   }
+  },
+  "s5e": {
+   "ref": {
+    "48500": {
+     "comb": {
+      "guard_differs_from_v1_share": "7493/263330",
+      "sync_checks": 26339,
+      "telegraph_seen_share": "16537/263330",
+      "v1_guard_override_rate_same_states": "5041/131665"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 11,
+      "learned": 19,
+      "rule": 55
+     },
+     "decisions": 263330,
+     "episodes": 16,
+     "killer_class": {
+      "both": 12,
+      "bullet_only": 10,
+      "laser_proximate": 24,
+      "neither": 4
+     },
+     "override_rate": "3277/52666",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 2,
+       "2": 8,
+       "3": 5,
+       "5": 5,
+       "6": 15,
+       "no_boss": 15
+      },
+      "life_losses": 50,
+      "stock_empty": 20
+     }
+    },
+    "48600": {
+     "comb": {
+      "guard_differs_from_v1_share": "8239/256537",
+      "sync_checks": 25660,
+      "telegraph_seen_share": "15171/256537",
+      "v1_guard_override_rate_same_states": "8471/256537"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 6,
+      "learned": 19,
+      "rule": 53
+     },
+     "decisions": 256537,
+     "episodes": 16,
+     "killer_class": {
+      "both": 15,
+      "bullet_only": 8,
+      "laser_proximate": 19,
+      "neither": 0
+     },
+     "override_rate": "15476/256537",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "0": 1,
+       "2": 6,
+       "3": 7,
+       "5": 1,
+       "6": 12,
+       "no_boss": 15
+      },
+      "life_losses": 42,
+      "stock_empty": 20
+     }
+    },
+    "48700": {
+     "comb": {
+      "guard_differs_from_v1_share": "8012/241617",
+      "sync_checks": 24166,
+      "telegraph_seen_share": "14558/241617",
+      "v1_guard_override_rate_same_states": "2805/80539"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 8,
+      "learned": 23,
+      "rule": 46
+     },
+     "decisions": 241617,
+     "episodes": 16,
+     "killer_class": {
+      "both": 11,
+      "bullet_only": 4,
+      "laser_proximate": 15,
+      "neither": 7
+     },
+     "override_rate": "15119/241617",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "0": 1,
+       "1": 2,
+       "2": 4,
+       "3": 2,
+       "4": 1,
+       "6": 10,
+       "no_boss": 17
+      },
+      "life_losses": 37,
+      "stock_empty": 21
+     }
+    },
+    "pooled": {
+     "comb": {
+      "guard_differs_from_v1_share": "5936/190371",
+      "sync_checks": 76165,
+      "telegraph_seen_share": "7711/126914",
+      "v1_guard_override_rate_same_states": "6742/190371"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 25,
+      "learned": 61,
+      "rule": 154
+     },
+     "decisions": 761484,
+     "episodes": 48,
+     "killer_class": {
+      "both": 38,
+      "bullet_only": 22,
+      "laser_proximate": 58,
+      "neither": 11
+     },
+     "override_rate": "3915/63457",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "0": 2,
+       "1": 4,
+       "2": 18,
+       "3": 14,
+       "4": 1,
+       "5": 6,
+       "6": 37,
+       "no_boss": 47
+      },
+      "life_losses": 129,
+      "stock_empty": 61
+     }
+    }
+   },
+   "short": {
+    "48500": {
+     "comb": {
+      "guard_differs_from_v1_share": "124/4817",
+      "sync_checks": 26501,
+      "telegraph_seen_share": "15479/264935",
+      "v1_guard_override_rate_same_states": "9923/264935"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 11,
+      "learned": 21,
+      "rule": 55
+     },
+     "decisions": 264935,
+     "episodes": 16,
+     "killer_class": {
+      "both": 11,
+      "bullet_only": 5,
+      "laser_proximate": 26,
+      "neither": 0
+     },
+     "override_rate": "15648/264935",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "0": 2,
+       "2": 1,
+       "3": 3,
+       "6": 20,
+       "no_boss": 16
+      },
+      "life_losses": 42,
+      "stock_empty": 25
+     }
+    },
+    "48600": {
+     "comb": {
+      "guard_differs_from_v1_share": "6607/247865",
+      "sync_checks": 24793,
+      "telegraph_seen_share": "15804/247865",
+      "v1_guard_override_rate_same_states": "7528/247865"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 11,
+      "learned": 24,
+      "rule": 53
+     },
+     "decisions": 247865,
+     "episodes": 16,
+     "killer_class": {
+      "both": 14,
+      "bullet_only": 7,
+      "laser_proximate": 14,
+      "neither": 4
+     },
+     "override_rate": "13231/247865",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "2": 3,
+       "3": 5,
+       "4": 1,
+       "5": 1,
+       "6": 13,
+       "no_boss": 16
+      },
+      "life_losses": 39,
+      "stock_empty": 20
+     }
+    },
+    "48700": {
+     "comb": {
+      "guard_differs_from_v1_share": "328/10659",
+      "sync_checks": 22391,
+      "telegraph_seen_share": "691/10659",
+      "v1_guard_override_rate_same_states": "2663/74613"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 5,
+      "learned": 29,
+      "rule": 44
+     },
+     "decisions": 223839,
+     "episodes": 16,
+     "killer_class": {
+      "both": 16,
+      "bullet_only": 16,
+      "laser_proximate": 14,
+      "neither": 5
+     },
+     "override_rate": "656/10659",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "0": 1,
+       "1": 1,
+       "2": 6,
+       "3": 2,
+       "5": 1,
+       "6": 7,
+       "no_boss": 33
+      },
+      "life_losses": 51,
+      "stock_empty": 15
+     }
+    },
+    "pooled": {
+     "comb": {
+      "guard_differs_from_v1_share": "20315/736639",
+      "sync_checks": 73685,
+      "telegraph_seen_share": "45794/736639",
+      "v1_guard_override_rate_same_states": "25440/736639"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 27,
+      "learned": 74,
+      "rule": 152
+     },
+     "decisions": 736639,
+     "episodes": 48,
+     "killer_class": {
+      "both": 41,
+      "bullet_only": 28,
+      "laser_proximate": 54,
+      "neither": 9
+     },
+     "override_rate": "42655/736639",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "0": 3,
+       "1": 1,
+       "2": 10,
+       "3": 10,
+       "4": 1,
+       "5": 2,
+       "6": 40,
+       "no_boss": 65
+      },
+      "life_losses": 132,
+      "stock_empty": 60
+     }
+    }
+   }
+  },
+  "s6e": {
+   "ref": {
+    "48500": {
+     "comb": {
+      "guard_differs_from_v1_share": "14425/353916",
+      "sync_checks": 35395,
+      "telegraph_seen_share": "2591/58986",
+      "v1_guard_override_rate_same_states": "9085/176958"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 1,
+      "learned": 25,
+      "rule": 81
+     },
+     "decisions": 353916,
+     "episodes": 16,
+     "killer_class": {
+      "both": 6,
+      "bullet_only": 25,
+      "laser_proximate": 6,
+      "neither": 8
+     },
+     "override_rate": "7652/88479",
+     "stock_and_boss_phase": {
+      "at_phase_9": 8,
+      "at_phase_9_stock_empty": 5,
+      "boss_phase_at_death": {
+       "1": 8,
+       "10": 2,
+       "11": 1,
+       "16": 3,
+       "2": 1,
+       "3": 1,
+       "6": 4,
+       "7": 5,
+       "8": 7,
+       "9": 8,
+       "no_boss": 5
+      },
+      "life_losses": 45,
+      "stock_empty": 33
+     }
+    },
+    "48600": {
+     "comb": {
+      "guard_differs_from_v1_share": "14079/329051",
+      "sync_checks": 32913,
+      "telegraph_seen_share": "14084/329051",
+      "v1_guard_override_rate_same_states": "18706/329051"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 1,
+      "learned": 4,
+      "rule": 72
+     },
+     "decisions": 329051,
+     "episodes": 16,
+     "killer_class": {
+      "both": 6,
+      "bullet_only": 19,
+      "laser_proximate": 8,
+      "neither": 17
+     },
+     "override_rate": "29790/329051",
+     "stock_and_boss_phase": {
+      "at_phase_9": 8,
+      "at_phase_9_stock_empty": 7,
+      "boss_phase_at_death": {
+       "1": 8,
+       "10": 2,
+       "11": 3,
+       "16": 2,
+       "8": 11,
+       "9": 8,
+       "no_boss": 16
+      },
+      "life_losses": 50,
+      "stock_empty": 26
+     }
+    },
+    "48700": {
+     "comb": {
+      "guard_differs_from_v1_share": "11431/318468",
+      "sync_checks": 31855,
+      "telegraph_seen_share": "14243/318468",
+      "v1_guard_override_rate_same_states": "17053/318468"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 0,
+      "learned": 7,
+      "rule": 68
+     },
+     "decisions": 318468,
+     "episodes": 16,
+     "killer_class": {
+      "both": 1,
+      "bullet_only": 28,
+      "laser_proximate": 2,
+      "neither": 17
+     },
+     "override_rate": "13691/159234",
+     "stock_and_boss_phase": {
+      "at_phase_9": 0,
+      "at_phase_9_stock_empty": 0,
+      "boss_phase_at_death": {
+       "1": 4,
+       "10": 4,
+       "11": 2,
+       "16": 1,
+       "3": 4,
+       "6": 6,
+       "7": 3,
+       "8": 9,
+       "no_boss": 15
+      },
+      "life_losses": 48,
+      "stock_empty": 23
+     }
+    },
+    "pooled": {
+     "comb": {
+      "guard_differs_from_v1_share": "7987/200287",
+      "sync_checks": 100163,
+      "telegraph_seen_share": "43873/1001435",
+      "v1_guard_override_rate_same_states": "53929/1001435"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 2,
+      "learned": 36,
+      "rule": 221
+     },
+     "decisions": 1001435,
+     "episodes": 48,
+     "killer_class": {
+      "both": 13,
+      "bullet_only": 72,
+      "laser_proximate": 16,
+      "neither": 42
+     },
+     "override_rate": "17556/200287",
+     "stock_and_boss_phase": {
+      "at_phase_9": 16,
+      "at_phase_9_stock_empty": 12,
+      "boss_phase_at_death": {
+       "1": 20,
+       "10": 8,
+       "11": 6,
+       "16": 6,
+       "2": 1,
+       "3": 5,
+       "6": 10,
+       "7": 8,
+       "8": 27,
+       "9": 16,
+       "no_boss": 36
+      },
+      "life_losses": 143,
+      "stock_empty": 82
+     }
+    }
+   },
+   "short": {
+    "48500": {
+     "comb": {
+      "guard_differs_from_v1_share": "16983/391123",
+      "sync_checks": 39118,
+      "telegraph_seen_share": "17367/391123",
+      "v1_guard_override_rate_same_states": "22874/391123"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 0,
+      "learned": 17,
+      "rule": 95
+     },
+     "decisions": 391123,
+     "episodes": 16,
+     "killer_class": {
+      "both": 8,
+      "bullet_only": 23,
+      "laser_proximate": 10,
+      "neither": 4
+     },
+     "override_rate": "1293/13487",
+     "stock_and_boss_phase": {
+      "at_phase_9": 12,
+      "at_phase_9_stock_empty": 6,
+      "boss_phase_at_death": {
+       "1": 3,
+       "10": 4,
+       "11": 6,
+       "16": 3,
+       "2": 1,
+       "3": 3,
+       "7": 5,
+       "8": 8,
+       "9": 12
+      },
+      "life_losses": 45,
+      "stock_empty": 32
+     }
+    },
+    "48600": {
+     "comb": {
+      "guard_differs_from_v1_share": "5173/116050",
+      "sync_checks": 34824,
+      "telegraph_seen_share": "16939/348150",
+      "v1_guard_override_rate_same_states": "10478/174075"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 0,
+      "learned": 7,
+      "rule": 79
+     },
+     "decisions": 348150,
+     "episodes": 16,
+     "killer_class": {
+      "both": 11,
+      "bullet_only": 25,
+      "laser_proximate": 3,
+      "neither": 10
+     },
+     "override_rate": "34307/348150",
+     "stock_and_boss_phase": {
+      "at_phase_9": 5,
+      "at_phase_9_stock_empty": 3,
+      "boss_phase_at_death": {
+       "0": 1,
+       "1": 5,
+       "10": 1,
+       "11": 5,
+       "16": 6,
+       "2": 2,
+       "3": 1,
+       "7": 1,
+       "8": 8,
+       "9": 5,
+       "no_boss": 14
+      },
+      "life_losses": 49,
+      "stock_empty": 27
+     }
+    },
+    "48700": {
+     "comb": {
+      "guard_differs_from_v1_share": "17175/404956",
+      "sync_checks": 40501,
+      "telegraph_seen_share": "19137/404956",
+      "v1_guard_override_rate_same_states": "4450/101239"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 0,
+      "learned": 11,
+      "rule": 95
+     },
+     "decisions": 404956,
+     "episodes": 16,
+     "killer_class": {
+      "both": 14,
+      "bullet_only": 22,
+      "laser_proximate": 8,
+      "neither": 1
+     },
+     "override_rate": "16957/202478",
+     "stock_and_boss_phase": {
+      "at_phase_9": 15,
+      "at_phase_9_stock_empty": 5,
+      "boss_phase_at_death": {
+       "1": 4,
+       "10": 1,
+       "11": 5,
+       "16": 8,
+       "2": 1,
+       "3": 1,
+       "6": 1,
+       "7": 3,
+       "8": 5,
+       "9": 15,
+       "no_boss": 1
+      },
+      "life_losses": 45,
+      "stock_empty": 26
+     }
+    },
+    "pooled": {
+     "comb": {
+      "guard_differs_from_v1_share": "49677/1144229",
+      "sync_checks": 114443,
+      "telegraph_seen_share": "53443/1144229",
+      "v1_guard_override_rate_same_states": "61630/1144229"
+     },
+     "confirmed_bombs_by_source": {
+      "both": 0,
+      "learned": 35,
+      "rule": 269
+     },
+     "decisions": 1144229,
+     "episodes": 48,
+     "killer_class": {
+      "both": 33,
+      "bullet_only": 70,
+      "laser_proximate": 21,
+      "neither": 15
+     },
+     "override_rate": "105718/1144229",
+     "stock_and_boss_phase": {
+      "at_phase_9": 32,
+      "at_phase_9_stock_empty": 14,
+      "boss_phase_at_death": {
+       "0": 1,
+       "1": 12,
+       "10": 6,
+       "11": 16,
+       "16": 17,
+       "2": 4,
+       "3": 5,
+       "6": 1,
+       "7": 9,
+       "8": 21,
+       "9": 32,
+       "no_boss": 15
+      },
+      "life_losses": 139,
+      "stock_empty": 85
+     }
+    }
+   }
+  }
+ },
+ "replay_decisions": 80667,
+ "replays": {
+  "s3h": {
+   "digest_equal": true,
+   "lowest_clear": [
+    42152,
+    48600
+   ],
+   "ok": true,
+   "replayed": true,
+   "steps": 16465
+  },
+  "s4h": {
+   "digest_equal": true,
+   "lowest_clear": [
+    42152,
+    48500
+   ],
+   "ok": true,
+   "replayed": true,
+   "steps": 17207
+  },
+  "s5e": {
+   "digest_equal": true,
+   "lowest_clear": [
+    42152,
+    48500
+   ],
+   "ok": true,
+   "replayed": true,
+   "steps": 17099
+  },
+  "s6e": {
+   "digest_equal": true,
+   "lowest_clear": [
+    42160,
+    48700
+   ],
+   "ok": true,
+   "replayed": true,
+   "steps": 29896
+  }
+ },
+ "report": {
+  "s3h": {
+   "ref": {
+    "action_change_share": "104596/628807",
+    "alive_at_cap": 0,
+    "alive_frames": 628919,
+    "all_episodes_stage_ok": true,
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 7,
+      "dead_state": 0,
+      "steps": 7
+     },
+     "learned": {
+      "confirmed": 178,
+      "dead_state": 2,
+      "steps": 178
+     },
+     "rule": {
+      "confirmed": 52,
+      "dead_state": 42,
+      "steps": 94
+     }
+    },
+    "boss_at_death": {
+     "m139_lateh125stack_of_48500/42152": [
+      [
+       9666,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42153": [
+      [
+       5430,
+       0,
+       -1
+      ],
+      [
+       12384,
+       1,
+       3
+      ],
+      [
+       15033,
+       1,
+       5
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42154": [
+      [
+       5251,
+       0,
+       -1
+      ],
+      [
+       5533,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42155": [
+      [
+       6366,
+       0,
+       -1
+      ],
+      [
+       6604,
+       0,
+       -1
+      ],
+      [
+       13922,
+       1,
+       4
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42156": [
+      [
+       6963,
+       0,
+       -1
+      ],
+      [
+       10855,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42157": [
+      [
+       5473,
+       0,
+       -1
+      ],
+      [
+       12874,
+       1,
+       3
+      ],
+      [
+       15017,
+       1,
+       4
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42158": [
+      [
+       9180,
+       1,
+       1
+      ],
+      [
+       14802,
+       1,
+       5
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42159": [
+      [
+       5350,
+       0,
+       -1
+      ],
+      [
+       5644,
+       0,
+       -1
+      ],
+      [
+       13161,
+       1,
+       4
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42160": [
+      [
+       9349,
+       1,
+       1
+      ],
+      [
+       9631,
+       1,
+       1
+      ],
+      [
+       14445,
+       1,
+       4
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42161": [
+      [
+       2459,
+       0,
+       -1
+      ],
+      [
+       3331,
+       1,
+       1
+      ],
+      [
+       9131,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42162": [
+      [
+       5494,
+       0,
+       -1
+      ],
+      [
+       9284,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42163": [
+      [
+       5485,
+       0,
+       -1
+      ],
+      [
+       9552,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42164": [
+      [
+       6347,
+       0,
+       -1
+      ],
+      [
+       10312,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42165": [
+      [
+       3522,
+       1,
+       1
+      ],
+      [
+       7689,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42166": [
+      [
+       3430,
+       1,
+       1
+      ],
+      [
+       5111,
+       0,
+       -1
+      ],
+      [
+       9622,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42167": [
+      [
+       5914,
+       0,
+       -1
+      ],
+      [
+       9632,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42152": [
+      [
+       8911,
+       1,
+       1
+      ],
+      [
+       13691,
+       1,
+       5
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42153": [
+      [
+       9137,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42154": [
+      [
+       2462,
+       0,
+       -1
+      ],
+      [
+       9090,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42155": [
+      [
+       1839,
+       0,
+       -1
+      ],
+      [
+       8807,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42156": [
+      [
+       5548,
+       0,
+       -1
+      ],
+      [
+       5960,
+       0,
+       -1
+      ],
+      [
+       6823,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42157": [
+      [
+       1859,
+       0,
+       -1
+      ],
+      [
+       4303,
+       1,
+       2
+      ],
+      [
+       6484,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42158": [
+      [
+       1992,
+       0,
+       -1
+      ],
+      [
+       3332,
+       1,
+       1
+      ],
+      [
+       6700,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42159": [
+      [
+       5562,
+       0,
+       -1
+      ],
+      [
+       12964,
+       1,
+       4
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42160": [
+      [
+       2463,
+       0,
+       -1
+      ],
+      [
+       3521,
+       1,
+       1
+      ],
+      [
+       12398,
+       1,
+       3
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42161": [
+      [
+       9085,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42162": [
+      [
+       1233,
+       0,
+       -1
+      ],
+      [
+       5791,
+       0,
+       -1
+      ],
+      [
+       6860,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42163": [
+      [
+       5902,
+       0,
+       -1
+      ],
+      [
+       9284,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42164": [
+      [
+       5458,
+       0,
+       -1
+      ],
+      [
+       6989,
+       0,
+       -1
+      ],
+      [
+       12539,
+       1,
+       3
+      ],
+      [
+       15167,
+       1,
+       5
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42165": [
+      [
+       5329,
+       0,
+       -1
+      ],
+      [
+       6285,
+       0,
+       -1
+      ],
+      [
+       9283,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42166": [
+      [
+       7138,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42167": [
+      [
+       8911,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42152": [
+      [
+       8992,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42153": [
+      [
+       7419,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42154": [
+      [
+       1614,
+       0,
+       -1
+      ],
+      [
+       1923,
+       0,
+       -1
+      ],
+      [
+       6156,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42155": [
+      [
+       2212,
+       0,
+       -1
+      ],
+      [
+       6281,
+       0,
+       -1
+      ],
+      [
+       7091,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42156": [
+      [
+       6004,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42157": [
+      [
+       5917,
+       0,
+       -1
+      ],
+      [
+       6711,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42158": [
+      [
+       3524,
+       1,
+       1
+      ],
+      [
+       9104,
+       1,
+       1
+      ],
+      [
+       9447,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42159": [
+      [
+       2212,
+       0,
+       -1
+      ],
+      [
+       3331,
+       1,
+       1
+      ],
+      [
+       6382,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42160": [
+      [
+       9075,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42161": [
+      [
+       9137,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42162": [
+      [
+       5453,
+       0,
+       -1
+      ],
+      [
+       5855,
+       0,
+       -1
+      ],
+      [
+       7280,
+       0,
+       -1
+      ],
+      [
+       9534,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42163": [
+      [
+       1461,
+       0,
+       -1
+      ],
+      [
+       2044,
+       0,
+       -1
+      ],
+      [
+       2659,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42164": [
+      [
+       9131,
+       1,
+       1
+      ],
+      [
+       9592,
+       1,
+       1
+      ],
+      [
+       15581,
+       1,
+       5
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42165": [
+      [
+       6535,
+       0,
+       -1
+      ],
+      [
+       6942,
+       0,
+       -1
+      ],
+      [
+       12465,
+       1,
+       3
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42166": [
+      [
+       9100,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42167": [
+      [
+       9235,
+       1,
+       1
+      ]
+     ]
+    },
+    "boss_max_phase_index": 5,
+    "clear_frames": [
+     14886,
+     15026,
+     15078,
+     15202,
+     15345,
+     15381,
+     15430,
+     15448,
+     15577,
+     15592,
+     15767,
+     15792,
+     15867,
+     15885,
+     15891,
+     16014,
+     16092,
+     16125,
+     16207,
+     16277,
+     16317,
+     16375,
+     16391,
+     16422,
+     16459,
+     16679
+    ],
+    "deaths": 106,
+    "episodes": 48,
+    "fallback_decisions": 6584,
+    "genuine_clears": 26,
+    "genuine_fails": {},
+    "learned_bomb_decisions": 185,
+    "learned_special_decisions_not_executed": 0,
+    "lowest_clear": [
+     42152,
+     48500
+    ],
+    "mean_value": "370117/24",
+    "native_bombs_used": 237,
+    "override_rate": "16540/318081",
+    "per_lineage_genuine_clears": {
+     "48500": 9,
+     "48600": 9,
+     "48700": 8
+    },
+    "per_lineage_mean_value": {
+     "48500": "269337/16",
+     "48600": "242719/16",
+     "48700": "114089/8"
+    },
+    "reported_clears": 26,
+    "rule_requests": 101,
+    "stay_share": "154625/209647"
+   },
+   "short": {
+    "action_change_share": "33949/208144",
+    "alive_at_cap": 0,
+    "alive_frames": 624544,
+    "all_episodes_stage_ok": true,
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 11,
+      "dead_state": 0,
+      "steps": 11
+     },
+     "learned": {
+      "confirmed": 146,
+      "dead_state": 4,
+      "steps": 146
+     },
+     "rule": {
+      "confirmed": 54,
+      "dead_state": 199,
+      "steps": 284
+     }
+    },
+    "boss_at_death": {
+     "m143_shortstack_of_48500/42152": [
+      [
+       3520,
+       1,
+       1
+      ],
+      [
+       6213,
+       0,
+       -1
+      ],
+      [
+       6728,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48500/42153": [
+      [
+       6516,
+       0,
+       -1
+      ],
+      [
+       7314,
+       0,
+       -1
+      ],
+      [
+       12845,
+       1,
+       3
+      ],
+      [
+       15645,
+       1,
+       5
+      ]
+     ],
+     "m143_shortstack_of_48500/42154": [
+      [
+       9121,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48500/42155": [
+      [
+       3432,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48500/42156": [
+      [
+       6557,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48500/42157": [
+      [
+       2649,
+       0,
+       -1
+      ],
+      [
+       7083,
+       0,
+       -1
+      ],
+      [
+       12673,
+       1,
+       3
+      ]
+     ],
+     "m143_shortstack_of_48500/42158": [
+      [
+       6106,
+       0,
+       -1
+      ],
+      [
+       6572,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48500/42159": [
+      [
+       9039,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48500/42160": [
+      [
+       6363,
+       0,
+       -1
+      ],
+      [
+       9089,
+       1,
+       1
+      ],
+      [
+       9628,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48500/42161": [
+      [
+       5502,
+       0,
+       -1
+      ],
+      [
+       12572,
+       1,
+       3
+      ]
+     ],
+     "m143_shortstack_of_48500/42162": [
+      [
+       5880,
+       0,
+       -1
+      ],
+      [
+       12339,
+       1,
+       3
+      ]
+     ],
+     "m143_shortstack_of_48500/42163": [
+      [
+       5605,
+       0,
+       -1
+      ],
+      [
+       7339,
+       0,
+       -1
+      ],
+      [
+       12887,
+       1,
+       3
+      ]
+     ],
+     "m143_shortstack_of_48500/42164": [
+      [
+       3333,
+       1,
+       1
+      ],
+      [
+       5917,
+       0,
+       -1
+      ],
+      [
+       9073,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48500/42165": [
+      [
+       1676,
+       0,
+       -1
+      ],
+      [
+       9307,
+       1,
+       1
+      ],
+      [
+       9633,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48500/42166": [
+      [
+       9139,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48500/42167": [
+      [
+       3522,
+       1,
+       1
+      ],
+      [
+       7427,
+       0,
+       -1
+      ],
+      [
+       9450,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48600/42152": [
+      [
+       12790,
+       1,
+       3
+      ]
+     ],
+     "m143_shortstack_of_48600/42153": [
+      [
+       3522,
+       1,
+       1
+      ],
+      [
+       7167,
+       0,
+       -1
+      ],
+      [
+       9093,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48600/42154": [
+      [
+       5843,
+       0,
+       -1
+      ],
+      [
+       7488,
+       0,
+       -1
+      ],
+      [
+       9096,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48600/42155": [
+      [
+       2208,
+       0,
+       -1
+      ],
+      [
+       11324,
+       1,
+       2
+      ],
+      [
+       12391,
+       1,
+       3
+      ]
+     ],
+     "m143_shortstack_of_48600/42156": [
+      [
+       10180,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48600/42157": [
+      [
+       3521,
+       1,
+       1
+      ],
+      [
+       6512,
+       0,
+       -1
+      ],
+      [
+       9085,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48600/42158": [
+      [
+       4066,
+       1,
+       2
+      ],
+      [
+       7063,
+       0,
+       -1
+      ],
+      [
+       12474,
+       1,
+       3
+      ]
+     ],
+     "m143_shortstack_of_48600/42159": [
+      [
+       6391,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48600/42160": [
+      [
+       7442,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48600/42161": [
+      [
+       3522,
+       1,
+       1
+      ],
+      [
+       5891,
+       0,
+       -1
+      ],
+      [
+       11165,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48600/42162": [
+      [
+       7251,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48600/42163": [
+      [
+       3520,
+       1,
+       1
+      ],
+      [
+       5890,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48600/42164": [
+      [
+       3432,
+       1,
+       1
+      ],
+      [
+       9086,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48600/42165": [
+      [
+       9083,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48600/42166": [
+      [
+       9310,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48600/42167": [
+      [
+       1535,
+       0,
+       -1
+      ],
+      [
+       5522,
+       0,
+       -1
+      ],
+      [
+       7340,
+       0,
+       -1
+      ],
+      [
+       9099,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48700/42152": [
+      [
+       778,
+       0,
+       -1
+      ],
+      [
+       9454,
+       1,
+       1
+      ],
+      [
+       12313,
+       1,
+       3
+      ]
+     ],
+     "m143_shortstack_of_48700/42153": [
+      [
+       749,
+       0,
+       -1
+      ],
+      [
+       5480,
+       0,
+       -1
+      ],
+      [
+       6491,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48700/42154": [
+      [
+       6535,
+       0,
+       -1
+      ],
+      [
+       10352,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48700/42155": [
+      [
+       5340,
+       0,
+       -1
+      ],
+      [
+       12503,
+       1,
+       3
+      ],
+      [
+       13052,
+       1,
+       3
+      ]
+     ],
+     "m143_shortstack_of_48700/42156": [
+      [
+       6526,
+       0,
+       -1
+      ],
+      [
+       9075,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48700/42157": [
+      [
+       776,
+       0,
+       -1
+      ],
+      [
+       9277,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48700/42158": [
+      [
+       3431,
+       1,
+       1
+      ],
+      [
+       9307,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48700/42159": [
+      [
+       741,
+       0,
+       -1
+      ],
+      [
+       6240,
+       0,
+       -1
+      ],
+      [
+       12511,
+       1,
+       4
+      ]
+     ],
+     "m143_shortstack_of_48700/42160": [
+      [
+       6534,
+       0,
+       -1
+      ],
+      [
+       9457,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48700/42161": [
+      [
+       6857,
+       0,
+       -1
+      ],
+      [
+       12431,
+       1,
+       3
+      ],
+      [
+       14649,
+       1,
+       5
+      ]
+     ],
+     "m143_shortstack_of_48700/42162": [
+      [
+       2292,
+       0,
+       -1
+      ],
+      [
+       7247,
+       0,
+       -1
+      ],
+      [
+       9633,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48700/42163": [
+      [
+       800,
+       0,
+       -1
+      ],
+      [
+       1561,
+       0,
+       -1
+      ],
+      [
+       9057,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48700/42164": [
+      [
+       846,
+       0,
+       -1
+      ],
+      [
+       1770,
+       0,
+       -1
+      ],
+      [
+       5347,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48700/42165": [
+      [
+       3258,
+       1,
+       1
+      ],
+      [
+       5523,
+       0,
+       -1
+      ],
+      [
+       6562,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48700/42166": [
+      [
+       5546,
+       0,
+       -1
+      ],
+      [
+       5960,
+       0,
+       -1
+      ],
+      [
+       9629,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48700/42167": [
+      [
+       799,
+       0,
+       -1
+      ],
+      [
+       9076,
+       1,
+       1
+      ],
+      [
+       9594,
+       1,
+       1
+      ]
+     ]
+    },
+    "boss_max_phase_index": 5,
+    "clear_frames": [
+     14800,
+     15198,
+     15537,
+     15537,
+     15563,
+     15660,
+     15668,
+     15689,
+     15782,
+     15937,
+     15938,
+     15988,
+     16114,
+     16269,
+     16346,
+     16385,
+     16433,
+     16439,
+     16465,
+     16484,
+     16547,
+     16841,
+     16942,
+     16975
+    ],
+    "deaths": 108,
+    "episodes": 48,
+    "fallback_decisions": 6812,
+    "genuine_clears": 24,
+    "genuine_fails": {},
+    "learned_bomb_decisions": 157,
+    "learned_special_decisions_not_executed": 0,
+    "lowest_clear": [
+     42152,
+     48600
+    ],
+    "mean_value": "721565/48",
+    "native_bombs_used": 211,
+    "override_rate": "2237/45136",
+    "per_lineage_genuine_clears": {
+     "48500": 9,
+     "48600": 10,
+     "48700": 5
+    },
+    "per_lineage_mean_value": {
+     "48500": "251835/16",
+     "48600": "131227/8",
+     "48700": "51819/4"
+    },
+    "reported_clears": 24,
+    "rule_requests": 295,
+    "stay_share": "460471/624568"
+   }
+  },
+  "s4h": {
+   "ref": {
+    "action_change_share": "55092/322643",
+    "alive_at_cap": 0,
+    "alive_frames": 645395,
+    "all_episodes_stage_ok": true,
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 1,
+      "dead_state": 0,
+      "steps": 1
+     },
+     "learned": {
+      "confirmed": 146,
+      "dead_state": 3,
+      "steps": 146
+     },
+     "rule": {
+      "confirmed": 63,
+      "dead_state": 30,
+      "steps": 93
+     }
+    },
+    "boss_at_death": {
+     "m139_lateh125stack_of_48500/42152": [
+      [
+       4188,
+       1,
+       1
+      ],
+      [
+       5767,
+       1,
+       2
+      ],
+      [
+       7716,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42153": [
+      [
+       7050,
+       1,
+       2
+      ],
+      [
+       13677,
+       1,
+       4
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42154": [
+      [
+       4188,
+       1,
+       1
+      ],
+      [
+       11622,
+       1,
+       2
+      ],
+      [
+       15347,
+       1,
+       5
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42155": [
+      [
+       4200,
+       1,
+       1
+      ],
+      [
+       12305,
+       1,
+       3
+      ],
+      [
+       12984,
+       1,
+       4
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42156": [
+      [
+       6529,
+       1,
+       2
+      ],
+      [
+       8746,
+       0,
+       -1
+      ],
+      [
+       11552,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42157": [
+      [
+       4188,
+       1,
+       1
+      ],
+      [
+       12958,
+       1,
+       3
+      ],
+      [
+       14965,
+       1,
+       5
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42158": [
+      [
+       6017,
+       1,
+       2
+      ],
+      [
+       13338,
+       1,
+       3
+      ],
+      [
+       14326,
+       1,
+       4
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42159": [
+      [
+       6166,
+       1,
+       2
+      ],
+      [
+       9085,
+       0,
+       -1
+      ],
+      [
+       10922,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42160": [
+      [
+       5574,
+       1,
+       2
+      ],
+      [
+       7174,
+       0,
+       -1
+      ],
+      [
+       10539,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42161": [
+      [
+       4200,
+       1,
+       1
+      ],
+      [
+       14672,
+       1,
+       4
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42162": [
+      [
+       4063,
+       1,
+       1
+      ],
+      [
+       8228,
+       0,
+       -1
+      ],
+      [
+       13568,
+       1,
+       4
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42163": [
+      [
+       2210,
+       0,
+       -1
+      ],
+      [
+       2758,
+       0,
+       -1
+      ],
+      [
+       4200,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42164": [
+      [
+       4200,
+       1,
+       1
+      ],
+      [
+       13930,
+       1,
+       4
+      ],
+      [
+       14741,
+       1,
+       5
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42165": [
+      [
+       4212,
+       1,
+       1
+      ],
+      [
+       11388,
+       1,
+       2
+      ],
+      [
+       14470,
+       1,
+       4
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42166": [
+      [
+       11300,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42167": [
+      [
+       6996,
+       1,
+       2
+      ],
+      [
+       16758,
+       1,
+       5
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42152": [
+      [
+       9692,
+       1,
+       1
+      ],
+      [
+       11182,
+       1,
+       2
+      ],
+      [
+       14098,
+       1,
+       4
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42153": [
+      [
+       12068,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42154": [
+      [
+       2840,
+       0,
+       -1
+      ],
+      [
+       11454,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42155": [
+      [
+       7576,
+       0,
+       -1
+      ],
+      [
+       11063,
+       1,
+       2
+      ],
+      [
+       13896,
+       1,
+       4
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42156": [
+      [
+       3028,
+       0,
+       -1
+      ],
+      [
+       11279,
+       1,
+       2
+      ],
+      [
+       13087,
+       1,
+       3
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42157": [
+      [
+       7547,
+       0,
+       -1
+      ],
+      [
+       10872,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42158": [
+      [
+       3084,
+       0,
+       -1
+      ],
+      [
+       8200,
+       0,
+       -1
+      ],
+      [
+       10608,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42159": [
+      [
+       2077,
+       0,
+       -1
+      ],
+      [
+       10147,
+       1,
+       1
+      ],
+      [
+       14352,
+       1,
+       4
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42160": [
+      [
+       7704,
+       0,
+       -1
+      ],
+      [
+       11726,
+       1,
+       2
+      ],
+      [
+       13406,
+       1,
+       3
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42161": [
+      [
+       5386,
+       1,
+       1
+      ],
+      [
+       8848,
+       0,
+       -1
+      ],
+      [
+       11969,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42162": [
+      [
+       6669,
+       1,
+       2
+      ],
+      [
+       11397,
+       1,
+       2
+      ],
+      [
+       12374,
+       1,
+       3
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42163": [
+      [
+       11993,
+       1,
+       2
+      ],
+      [
+       14846,
+       1,
+       4
+      ],
+      [
+       16157,
+       1,
+       5
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42164": [
+      [
+       6596,
+       1,
+       2
+      ],
+      [
+       12069,
+       1,
+       2
+      ],
+      [
+       13628,
+       1,
+       3
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42165": [
+      [
+       9120,
+       0,
+       -1
+      ],
+      [
+       12227,
+       1,
+       2
+      ],
+      [
+       12941,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42166": [
+      [
+       6919,
+       1,
+       2
+      ],
+      [
+       12110,
+       1,
+       2
+      ],
+      [
+       12817,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42167": [
+      [
+       1133,
+       0,
+       -1
+      ],
+      [
+       11652,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42152": [
+      [
+       4188,
+       1,
+       1
+      ],
+      [
+       10095,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42153": [
+      [
+       737,
+       0,
+       -1
+      ],
+      [
+       3026,
+       0,
+       -1
+      ],
+      [
+       7749,
+       0,
+       -1
+      ],
+      [
+       9578,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42154": [
+      [
+       4200,
+       1,
+       1
+      ],
+      [
+       7694,
+       0,
+       -1
+      ],
+      [
+       11076,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42155": [
+      [
+       4188,
+       1,
+       1
+      ],
+      [
+       8276,
+       0,
+       -1
+      ],
+      [
+       11545,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42156": [
+      [
+       6658,
+       1,
+       2
+      ],
+      [
+       8534,
+       0,
+       -1
+      ],
+      [
+       11098,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42157": [
+      [
+       2110,
+       0,
+       -1
+      ],
+      [
+       7453,
+       0,
+       -1
+      ],
+      [
+       7864,
+       0,
+       -1
+      ],
+      [
+       11064,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42158": [
+      [
+       4200,
+       1,
+       1
+      ],
+      [
+       7483,
+       0,
+       -1
+      ],
+      [
+       10103,
+       1,
+       1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42159": [
+      [
+       11637,
+       1,
+       2
+      ],
+      [
+       14965,
+       1,
+       5
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42160": [
+      [
+       5168,
+       1,
+       2
+      ],
+      [
+       14469,
+       1,
+       4
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42161": [
+      [
+       2842,
+       0,
+       -1
+      ],
+      [
+       8185,
+       0,
+       -1
+      ],
+      [
+       12547,
+       1,
+       3
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42162": [
+      [
+       5796,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42163": [
+      [
+       6184,
+       1,
+       2
+      ],
+      [
+       8409,
+       0,
+       -1
+      ],
+      [
+       10109,
+       1,
+       1
+      ],
+      [
+       11487,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42164": [
+      [
+       4200,
+       1,
+       1
+      ],
+      [
+       15861,
+       1,
+       5
+      ],
+      [
+       16113,
+       1,
+       5
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42165": [
+      [
+       12496,
+       1,
+       3
+      ],
+      [
+       15862,
+       1,
+       5
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42166": [
+      [
+       1228,
+       0,
+       -1
+      ],
+      [
+       4188,
+       1,
+       1
+      ],
+      [
+       11197,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42167": [
+      [
+       6195,
+       1,
+       2
+      ],
+      [
+       9005,
+       0,
+       -1
+      ],
+      [
+       11675,
+       1,
+       2
+      ]
+     ]
+    },
+    "boss_max_phase_index": 5,
+    "clear_frames": [
+     15571,
+     15851,
+     16515,
+     16641,
+     16691,
+     16839,
+     17005,
+     17016,
+     17086,
+     17498,
+     17517,
+     17796,
+     17830
+    ],
+    "deaths": 128,
+    "episodes": 48,
+    "fallback_decisions": 5369,
+    "genuine_clears": 13,
+    "genuine_fails": {},
+    "learned_bomb_decisions": 147,
+    "learned_special_decisions_not_executed": 0,
+    "lowest_clear": [
+     42152,
+     48700
+    ],
+    "mean_value": "114517/8",
+    "native_bombs_used": 210,
+    "override_rate": "7217/163508",
+    "per_lineage_genuine_clears": {
+     "48500": 4,
+     "48600": 4,
+     "48700": 5
+    },
+    "per_lineage_mean_value": {
+     "48500": "111813/8",
+     "48600": "237629/16",
+     "48700": "225847/16"
+    },
+    "reported_clears": 13,
+    "rule_requests": 94,
+    "stay_share": "491471/645430"
+   },
+   "short": {
+    "action_change_share": "111571/715301",
+    "alive_at_cap": 0,
+    "alive_frames": 715416,
+    "all_episodes_stage_ok": true,
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 3,
+      "dead_state": 0,
+      "steps": 3
+     },
+     "learned": {
+      "confirmed": 121,
+      "dead_state": 5,
+      "steps": 121
+     },
+     "rule": {
+      "confirmed": 77,
+      "dead_state": 0,
+      "steps": 77
+     }
+    },
+    "boss_at_death": {
+     "m143_shortstack_of_48500/42152": [
+      [
+       8411,
+       0,
+       -1
+      ],
+      [
+       16247,
+       1,
+       5
+      ]
+     ],
+     "m143_shortstack_of_48500/42153": [
+      [
+       1007,
+       0,
+       -1
+      ],
+      [
+       2082,
+       0,
+       -1
+      ],
+      [
+       9010,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48500/42154": [
+      [
+       10640,
+       1,
+       1
+      ],
+      [
+       11926,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48500/42155": [
+      [
+       12445,
+       1,
+       3
+      ]
+     ],
+     "m143_shortstack_of_48500/42156": [
+      [
+       6867,
+       1,
+       2
+      ],
+      [
+       12028,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48500/42157": [
+      [
+       6473,
+       1,
+       2
+      ],
+      [
+       15853,
+       1,
+       5
+      ]
+     ],
+     "m143_shortstack_of_48500/42158": [
+      [
+       6396,
+       1,
+       2
+      ],
+      [
+       11910,
+       1,
+       2
+      ],
+      [
+       16188,
+       1,
+       5
+      ]
+     ],
+     "m143_shortstack_of_48500/42159": [
+      [
+       7087,
+       1,
+       2
+      ],
+      [
+       10761,
+       1,
+       1
+      ],
+      [
+       15037,
+       1,
+       4
+      ]
+     ],
+     "m143_shortstack_of_48500/42160": [
+      [
+       10753,
+       1,
+       1
+      ],
+      [
+       11723,
+       1,
+       2
+      ],
+      [
+       14620,
+       1,
+       4
+      ]
+     ],
+     "m143_shortstack_of_48500/42161": [
+      [
+       6005,
+       1,
+       2
+      ],
+      [
+       8263,
+       0,
+       -1
+      ],
+      [
+       17106,
+       1,
+       5
+      ]
+     ],
+     "m143_shortstack_of_48500/42162": [
+      [
+       6599,
+       1,
+       2
+      ],
+      [
+       10838,
+       1,
+       1
+      ],
+      [
+       14439,
+       1,
+       4
+      ]
+     ],
+     "m143_shortstack_of_48500/42163": [
+      [
+       3765,
+       1,
+       1
+      ],
+      [
+       4588,
+       1,
+       1
+      ],
+      [
+       13212,
+       1,
+       4
+      ]
+     ],
+     "m143_shortstack_of_48500/42164": [
+      [
+       6411,
+       1,
+       2
+      ],
+      [
+       14826,
+       1,
+       4
+      ]
+     ],
+     "m143_shortstack_of_48500/42165": [
+      [
+       2701,
+       0,
+       -1
+      ],
+      [
+       8301,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48500/42166": [
+      [
+       6558,
+       1,
+       2
+      ],
+      [
+       15308,
+       1,
+       5
+      ],
+      [
+       15552,
+       1,
+       5
+      ]
+     ],
+     "m143_shortstack_of_48500/42167": [
+      [
+       6561,
+       1,
+       2
+      ],
+      [
+       11609,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48600/42152": [
+      [
+       7333,
+       0,
+       -1
+      ],
+      [
+       13389,
+       1,
+       4
+      ]
+     ],
+     "m143_shortstack_of_48600/42153": [
+      [
+       4188,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48600/42154": [
+      [
+       3017,
+       0,
+       -1
+      ],
+      [
+       4200,
+       1,
+       1
+      ],
+      [
+       12334,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48600/42155": [
+      [
+       5222,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48600/42156": [
+      [
+       4576,
+       1,
+       1
+      ],
+      [
+       10766,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48600/42157": [
+      [
+       3765,
+       1,
+       1
+      ],
+      [
+       4200,
+       1,
+       1
+      ],
+      [
+       8582,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48600/42158": [
+      [
+       11353,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48600/42159": [
+      [
+       9978,
+       1,
+       1
+      ],
+      [
+       14887,
+       1,
+       5
+      ]
+     ],
+     "m143_shortstack_of_48600/42160": [
+      [
+       4164,
+       1,
+       1
+      ],
+      [
+       10082,
+       1,
+       1
+      ],
+      [
+       14440,
+       1,
+       4
+      ]
+     ],
+     "m143_shortstack_of_48600/42161": [
+      [
+       3692,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48600/42162": [
+      [
+       13425,
+       1,
+       4
+      ]
+     ],
+     "m143_shortstack_of_48600/42163": [
+      [
+       7725,
+       0,
+       -1
+      ],
+      [
+       12532,
+       1,
+       3
+      ]
+     ],
+     "m143_shortstack_of_48600/42164": [],
+     "m143_shortstack_of_48600/42165": [
+      [
+       4200,
+       1,
+       1
+      ],
+      [
+       5920,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48600/42166": [
+      [
+       7084,
+       0,
+       -1
+      ],
+      [
+       11095,
+       1,
+       2
+      ],
+      [
+       12355,
+       1,
+       3
+      ]
+     ],
+     "m143_shortstack_of_48600/42167": [
+      [
+       3765,
+       1,
+       1
+      ],
+      [
+       4200,
+       1,
+       1
+      ],
+      [
+       10075,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48700/42152": [
+      [
+       3765,
+       1,
+       1
+      ],
+      [
+       4370,
+       1,
+       1
+      ],
+      [
+       8062,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48700/42153": [
+      [
+       7930,
+       0,
+       -1
+      ],
+      [
+       10971,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48700/42154": [
+      [
+       3765,
+       1,
+       1
+      ],
+      [
+       4164,
+       1,
+       1
+      ],
+      [
+       10723,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48700/42155": [
+      [
+       11192,
+       1,
+       2
+      ],
+      [
+       15745,
+       1,
+       5
+      ]
+     ],
+     "m143_shortstack_of_48700/42156": [
+      [
+       10702,
+       1,
+       2
+      ],
+      [
+       13503,
+       1,
+       4
+      ],
+      [
+       14168,
+       1,
+       4
+      ]
+     ],
+     "m143_shortstack_of_48700/42157": [
+      [
+       11261,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48700/42158": [
+      [
+       997,
+       0,
+       -1
+      ],
+      [
+       4200,
+       1,
+       1
+      ],
+      [
+       15083,
+       1,
+       5
+      ]
+     ],
+     "m143_shortstack_of_48700/42159": [
+      [
+       4200,
+       1,
+       1
+      ],
+      [
+       6237,
+       1,
+       2
+      ],
+      [
+       11145,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48700/42160": [
+      [
+       4200,
+       1,
+       1
+      ],
+      [
+       11372,
+       1,
+       2
+      ],
+      [
+       15505,
+       1,
+       5
+      ]
+     ],
+     "m143_shortstack_of_48700/42161": [
+      [
+       7794,
+       0,
+       -1
+      ],
+      [
+       8609,
+       0,
+       -1
+      ],
+      [
+       11440,
+       1,
+       2
+      ],
+      [
+       14360,
+       1,
+       4
+      ]
+     ],
+     "m143_shortstack_of_48700/42162": [
+      [
+       3121,
+       0,
+       -1
+      ],
+      [
+       11223,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48700/42163": [
+      [
+       11006,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48700/42164": [
+      [
+       3765,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48700/42165": [
+      [
+       16058,
+       1,
+       5
+      ]
+     ],
+     "m143_shortstack_of_48700/42166": [
+      [
+       2314,
+       0,
+       -1
+      ],
+      [
+       3765,
+       1,
+       1
+      ],
+      [
+       14264,
+       1,
+       4
+      ]
+     ],
+     "m143_shortstack_of_48700/42167": [
+      [
+       1232,
+       0,
+       -1
+      ],
+      [
+       7974,
+       0,
+       -1
+      ],
+      [
+       11608,
+       1,
+       2
+      ]
+     ]
+    },
+    "boss_max_phase_index": 5,
+    "clear_frames": [
+     15774,
+     15983,
+     16097,
+     16126,
+     16138,
+     16192,
+     16200,
+     16214,
+     16225,
+     16291,
+     16335,
+     16411,
+     16424,
+     16514,
+     16532,
+     16637,
+     16738,
+     16763,
+     16818,
+     16843,
+     16866,
+     17028,
+     17110,
+     17115,
+     17190,
+     17207,
+     17232,
+     18114
+    ],
+    "deaths": 102,
+    "episodes": 48,
+    "fallback_decisions": 4252,
+    "genuine_clears": 28,
+    "genuine_fails": {},
+    "learned_bomb_decisions": 124,
+    "learned_special_decisions_not_executed": 0,
+    "lowest_clear": [
+     42152,
+     48500
+    ],
+    "mean_value": "813287/48",
+    "native_bombs_used": 201,
+    "override_rate": "33176/722405",
+    "per_lineage_genuine_clears": {
+     "48500": 10,
+     "48600": 11,
+     "48700": 7
+    },
+    "per_lineage_mean_value": {
+     "48500": "70643/4",
+     "48600": "69269/4",
+     "48700": "253639/16"
+    },
+    "reported_clears": 28,
+    "rule_requests": 80,
+    "stay_share": "552227/715436"
+   }
+  },
+  "s5e": {
+   "ref": {
+    "action_change_share": "154209/753317",
+    "alive_at_cap": 0,
+    "alive_frames": 753450,
+    "all_episodes_stage_ok": true,
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 25,
+      "dead_state": 0,
+      "steps": 25
+     },
+     "learned": {
+      "confirmed": 61,
+      "dead_state": 9,
+      "steps": 61
+     },
+     "rule": {
+      "confirmed": 154,
+      "dead_state": 51,
+      "steps": 351
+     }
+    },
+    "boss_at_death": {
+     "m139_lateh125stack_of_48500/42152": [
+      [
+       10050,
+       1,
+       1
+      ],
+      [
+       11351,
+       1,
+       2
+      ],
+      [
+       16124,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42153": [
+      [
+       1614,
+       0,
+       -1
+      ],
+      [
+       15355,
+       1,
+       5
+      ],
+      [
+       16489,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42154": [
+      [
+       6176,
+       0,
+       -1
+      ],
+      [
+       6588,
+       0,
+       -1
+      ],
+      [
+       12360,
+       1,
+       3
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42155": [
+      [
+       6176,
+       0,
+       -1
+      ],
+      [
+       15780,
+       1,
+       6
+      ],
+      [
+       16220,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42156": [
+      [
+       12896,
+       1,
+       3
+      ],
+      [
+       17358,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42157": [
+      [
+       5877,
+       0,
+       -1
+      ],
+      [
+       11505,
+       1,
+       2
+      ],
+      [
+       13009,
+       1,
+       3
+      ],
+      [
+       15011,
+       1,
+       5
+      ],
+      [
+       16502,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42158": [
+      [
+       6176,
+       0,
+       -1
+      ],
+      [
+       16348,
+       1,
+       6
+      ],
+      [
+       16625,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42159": [
+      [
+       1607,
+       0,
+       -1
+      ],
+      [
+       6177,
+       0,
+       -1
+      ],
+      [
+       14446,
+       1,
+       5
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42160": [
+      [
+       10634,
+       1,
+       1
+      ],
+      [
+       14691,
+       1,
+       5
+      ],
+      [
+       15756,
+       1,
+       6
+      ],
+      [
+       16714,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42161": [
+      [
+       10976,
+       1,
+       2
+      ],
+      [
+       11277,
+       1,
+       2
+      ],
+      [
+       16728,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42162": [
+      [
+       6171,
+       0,
+       -1
+      ],
+      [
+       11309,
+       1,
+       2
+      ],
+      [
+       15051,
+       1,
+       5
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42163": [
+      [
+       1786,
+       0,
+       -1
+      ],
+      [
+       5861,
+       0,
+       -1
+      ],
+      [
+       11522,
+       1,
+       2
+      ],
+      [
+       13252,
+       1,
+       3
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42164": [
+      [
+       5876,
+       0,
+       -1
+      ],
+      [
+       15591,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42165": [
+      [
+       5581,
+       0,
+       -1
+      ],
+      [
+       10989,
+       1,
+       2
+      ],
+      [
+       12161,
+       1,
+       3
+      ],
+      [
+       15257,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42166": [
+      [
+       6722,
+       0,
+       -1
+      ],
+      [
+       16701,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48500/42167": [
+      [
+       5878,
+       0,
+       -1
+      ],
+      [
+       11080,
+       1,
+       2
+      ],
+      [
+       16100,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42152": [
+      [
+       6178,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42153": [
+      [
+       6180,
+       0,
+       -1
+      ],
+      [
+       16061,
+       1,
+       6
+      ],
+      [
+       17287,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42154": [
+      [
+       7598,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42155": [],
+     "m139_lateh125stack_of_48600/42156": [
+      [
+       12552,
+       1,
+       3
+      ],
+      [
+       13047,
+       1,
+       3
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42157": [
+      [
+       5581,
+       0,
+       -1
+      ],
+      [
+       16384,
+       1,
+       6
+      ],
+      [
+       16754,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42158": [
+      [
+       12530,
+       1,
+       3
+      ],
+      [
+       16356,
+       1,
+       6
+      ],
+      [
+       17844,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42159": [
+      [
+       11610,
+       1,
+       2
+      ],
+      [
+       16455,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42160": [
+      [
+       795,
+       0,
+       -1
+      ],
+      [
+       12718,
+       1,
+       3
+      ],
+      [
+       15659,
+       1,
+       5
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42161": [
+      [
+       1785,
+       0,
+       -1
+      ],
+      [
+       2760,
+       0,
+       -1
+      ],
+      [
+       6161,
+       0,
+       -1
+      ],
+      [
+       10954,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42162": [
+      [
+       10839,
+       1,
+       2
+      ],
+      [
+       15811,
+       1,
+       6
+      ],
+      [
+       16721,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42163": [
+      [
+       5880,
+       0,
+       -1
+      ],
+      [
+       11044,
+       1,
+       2
+      ],
+      [
+       11920,
+       1,
+       3
+      ],
+      [
+       16005,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42164": [
+      [
+       6181,
+       0,
+       -1
+      ],
+      [
+       8395,
+       1,
+       0
+      ],
+      [
+       16692,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42165": [
+      [
+       6162,
+       0,
+       -1
+      ],
+      [
+       13160,
+       1,
+       3
+      ],
+      [
+       16547,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42166": [
+      [
+       2884,
+       0,
+       -1
+      ],
+      [
+       6185,
+       0,
+       -1
+      ],
+      [
+       11392,
+       1,
+       2
+      ],
+      [
+       12020,
+       1,
+       3
+      ]
+     ],
+     "m139_lateh125stack_of_48600/42167": [
+      [
+       1756,
+       0,
+       -1
+      ],
+      [
+       5878,
+       0,
+       -1
+      ],
+      [
+       11319,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42152": [
+      [
+       10579,
+       1,
+       1
+      ],
+      [
+       14097,
+       1,
+       4
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42153": [
+      [
+       17004,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42154": [
+      [
+       13172,
+       1,
+       3
+      ],
+      [
+       17646,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42155": [
+      [
+       6177,
+       0,
+       -1
+      ],
+      [
+       16017,
+       1,
+       6
+      ],
+      [
+       16317,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42156": [
+      [
+       6587,
+       0,
+       -1
+      ],
+      [
+       10452,
+       1,
+       2
+      ],
+      [
+       15650,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42157": [
+      [
+       6179,
+       0,
+       -1
+      ],
+      [
+       16975,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42158": [
+      [
+       6177,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42159": [
+      [
+       6161,
+       0,
+       -1
+      ],
+      [
+       7564,
+       0,
+       -1
+      ],
+      [
+       7887,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42160": [
+      [
+       5876,
+       0,
+       -1
+      ],
+      [
+       16182,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42161": [
+      [
+       6168,
+       0,
+       -1
+      ],
+      [
+       13063,
+       1,
+       3
+      ],
+      [
+       16249,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42162": [
+      [
+       11917,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42163": [
+      [
+       6178,
+       0,
+       -1
+      ],
+      [
+       10660,
+       1,
+       1
+      ],
+      [
+       11062,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42164": [
+      [
+       1877,
+       0,
+       -1
+      ],
+      [
+       2143,
+       0,
+       -1
+      ],
+      [
+       6170,
+       0,
+       -1
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42165": [
+      [
+       6172,
+       0,
+       -1
+      ],
+      [
+       8925,
+       1,
+       0
+      ],
+      [
+       16604,
+       1,
+       6
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42166": [
+      [
+       1382,
+       0,
+       -1
+      ],
+      [
+       2143,
+       0,
+       -1
+      ],
+      [
+       11660,
+       1,
+       2
+      ]
+     ],
+     "m139_lateh125stack_of_48700/42167": [
+      [
+       6176,
+       0,
+       -1
+      ],
+      [
+       16178,
+       1,
+       6
+      ]
+     ]
+    },
+    "boss_max_phase_index": 6,
+    "clear_frames": [
+     16027,
+     16640,
+     16813,
+     16850,
+     16920,
+     16965,
+     16996,
+     17018,
+     17020,
+     17051,
+     17087,
+     17096,
+     17118,
+     17160,
+     17163,
+     17189,
+     17199,
+     17263,
+     17461,
+     17478,
+     17521,
+     17650,
+     17704,
+     17907,
+     17909,
+     18020
+    ],
+    "deaths": 117,
+    "episodes": 48,
+    "fallback_decisions": 7510,
+    "genuine_clears": 26,
+    "genuine_fails": {},
+    "learned_bomb_decisions": 86,
+    "learned_special_decisions_not_executed": 0,
+    "lowest_clear": [
+     42152,
+     48600
+    ],
+    "mean_value": "544891/24",
+    "native_bombs_used": 240,
+    "override_rate": "3915/63457",
+    "per_lineage_genuine_clears": {
+     "48500": 8,
+     "48600": 8,
+     "48700": 10
+    },
+    "per_lineage_mean_value": {
+     "48500": "364293/16",
+     "48600": "356641/16",
+     "48700": "23053"
+    },
+    "reported_clears": 26,
+    "rule_requests": 376,
+    "stay_share": "524681/753472"
+   },
+   "short": {
+    "action_change_share": "46535/242709",
+    "alive_at_cap": 0,
+    "alive_frames": 728261,
+    "all_episodes_stage_ok": true,
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 27,
+      "dead_state": 1,
+      "steps": 27
+     },
+     "learned": {
+      "confirmed": 74,
+      "dead_state": 8,
+      "steps": 74
+     },
+     "rule": {
+      "confirmed": 152,
+      "dead_state": 33,
+      "steps": 248
+     }
+    },
+    "boss_at_death": {
+     "m143_shortstack_of_48500/42152": [
+      [
+       5875,
+       0,
+       -1
+      ],
+      [
+       15352,
+       1,
+       6
+      ],
+      [
+       16792,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48500/42153": [
+      [
+       1383,
+       0,
+       -1
+      ],
+      [
+       11099,
+       1,
+       2
+      ],
+      [
+       16764,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48500/42154": [
+      [
+       5580,
+       0,
+       -1
+      ],
+      [
+       9011,
+       1,
+       0
+      ],
+      [
+       12742,
+       1,
+       3
+      ],
+      [
+       16579,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48500/42155": [
+      [
+       5876,
+       0,
+       -1
+      ],
+      [
+       16532,
+       1,
+       6
+      ],
+      [
+       16828,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48500/42156": [
+      [
+       6179,
+       0,
+       -1
+      ],
+      [
+       15777,
+       1,
+       6
+      ],
+      [
+       16439,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48500/42157": [
+      [
+       6174,
+       0,
+       -1
+      ],
+      [
+       15826,
+       1,
+       6
+      ],
+      [
+       16070,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48500/42158": [
+      [
+       6176,
+       0,
+       -1
+      ],
+      [
+       16093,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48500/42159": [
+      [
+       6161,
+       0,
+       -1
+      ],
+      [
+       15326,
+       1,
+       6
+      ],
+      [
+       16174,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48500/42160": [
+      [
+       6179,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48500/42161": [
+      [
+       6174,
+       0,
+       -1
+      ],
+      [
+       16479,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48500/42162": [
+      [
+       1401,
+       0,
+       -1
+      ],
+      [
+       5580,
+       0,
+       -1
+      ],
+      [
+       11987,
+       1,
+       3
+      ]
+     ],
+     "m143_shortstack_of_48500/42163": [
+      [
+       5876,
+       0,
+       -1
+      ],
+      [
+       16680,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48500/42164": [
+      [
+       8890,
+       1,
+       0
+      ],
+      [
+       15582,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48500/42165": [
+      [
+       5878,
+       0,
+       -1
+      ],
+      [
+       15938,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48500/42166": [
+      [
+       1620,
+       0,
+       -1
+      ],
+      [
+       16217,
+       1,
+       6
+      ],
+      [
+       16453,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48500/42167": [
+      [
+       6180,
+       0,
+       -1
+      ],
+      [
+       12173,
+       1,
+       3
+      ],
+      [
+       15843,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48600/42152": [
+      [
+       12722,
+       1,
+       3
+      ],
+      [
+       16247,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48600/42153": [
+      [
+       6165,
+       0,
+       -1
+      ],
+      [
+       15192,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48600/42154": [
+      [
+       2145,
+       0,
+       -1
+      ],
+      [
+       11404,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48600/42155": [
+      [
+       2145,
+       0,
+       -1
+      ],
+      [
+       5580,
+       0,
+       -1
+      ],
+      [
+       12384,
+       1,
+       3
+      ]
+     ],
+     "m143_shortstack_of_48600/42156": [
+      [
+       6181,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48600/42157": [
+      [
+       2144,
+       0,
+       -1
+      ],
+      [
+       12258,
+       1,
+       3
+      ],
+      [
+       13886,
+       1,
+       4
+      ]
+     ],
+     "m143_shortstack_of_48600/42158": [
+      [
+       5051,
+       0,
+       -1
+      ],
+      [
+       16721,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48600/42159": [
+      [
+       6165,
+       0,
+       -1
+      ],
+      [
+       15150,
+       1,
+       6
+      ],
+      [
+       16021,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48600/42160": [
+      [
+       2145,
+       0,
+       -1
+      ],
+      [
+       12375,
+       1,
+       3
+      ],
+      [
+       15003,
+       1,
+       5
+      ]
+     ],
+     "m143_shortstack_of_48600/42161": [
+      [
+       5585,
+       0,
+       -1
+      ],
+      [
+       10519,
+       1,
+       2
+      ],
+      [
+       14932,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48600/42162": [
+      [
+       6161,
+       0,
+       -1
+      ],
+      [
+       15178,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48600/42163": [
+      [
+       6178,
+       0,
+       -1
+      ],
+      [
+       15805,
+       1,
+       6
+      ],
+      [
+       16144,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48600/42164": [
+      [
+       6178,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48600/42165": [
+      [
+       5578,
+       0,
+       -1
+      ],
+      [
+       15298,
+       1,
+       6
+      ],
+      [
+       15761,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48600/42166": [
+      [
+       2144,
+       0,
+       -1
+      ],
+      [
+       4500,
+       0,
+       -1
+      ],
+      [
+       10921,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48600/42167": [
+      [
+       13014,
+       1,
+       3
+      ],
+      [
+       16474,
+       1,
+       6
+      ],
+      [
+       16760,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48700/42152": [
+      [
+       6176,
+       0,
+       -1
+      ],
+      [
+       10888,
+       1,
+       2
+      ],
+      [
+       14597,
+       1,
+       5
+      ],
+      [
+       15985,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48700/42153": [
+      [
+       1145,
+       0,
+       -1
+      ],
+      [
+       2768,
+       0,
+       -1
+      ],
+      [
+       5079,
+       0,
+       -1
+      ],
+      [
+       12929,
+       1,
+       3
+      ]
+     ],
+     "m143_shortstack_of_48700/42154": [
+      [
+       5880,
+       0,
+       -1
+      ],
+      [
+       11986,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48700/42155": [
+      [
+       4525,
+       0,
+       -1
+      ],
+      [
+       6161,
+       0,
+       -1
+      ],
+      [
+       13089,
+       1,
+       3
+      ],
+      [
+       16324,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48700/42156": [
+      [
+       1883,
+       0,
+       -1
+      ],
+      [
+       2144,
+       0,
+       -1
+      ],
+      [
+       6177,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48700/42157": [
+      [
+       1436,
+       0,
+       -1
+      ],
+      [
+       4517,
+       0,
+       -1
+      ],
+      [
+       6161,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48700/42158": [
+      [
+       6163,
+       0,
+       -1
+      ],
+      [
+       16628,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48700/42159": [
+      [
+       1844,
+       0,
+       -1
+      ],
+      [
+       2145,
+       0,
+       -1
+      ],
+      [
+       5877,
+       0,
+       -1
+      ],
+      [
+       11203,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48700/42160": [
+      [
+       1902,
+       0,
+       -1
+      ],
+      [
+       2145,
+       0,
+       -1
+      ]
+     ],
+     "m143_shortstack_of_48700/42161": [
+      [
+       2143,
+       0,
+       -1
+      ],
+      [
+       5874,
+       0,
+       -1
+      ],
+      [
+       15739,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48700/42162": [
+      [
+       5861,
+       0,
+       -1
+      ],
+      [
+       10015,
+       1,
+       1
+      ],
+      [
+       10750,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48700/42163": [
+      [
+       5862,
+       0,
+       -1
+      ],
+      [
+       6183,
+       0,
+       -1
+      ],
+      [
+       7378,
+       0,
+       -1
+      ],
+      [
+       16832,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48700/42164": [
+      [
+       5861,
+       0,
+       -1
+      ],
+      [
+       9296,
+       1,
+       0
+      ],
+      [
+       15781,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48700/42165": [
+      [
+       6176,
+       0,
+       -1
+      ],
+      [
+       6585,
+       0,
+       -1
+      ],
+      [
+       10953,
+       1,
+       2
+      ],
+      [
+       11373,
+       1,
+       2
+      ]
+     ],
+     "m143_shortstack_of_48700/42166": [
+      [
+       6166,
+       0,
+       -1
+      ],
+      [
+       6624,
+       0,
+       -1
+      ],
+      [
+       16480,
+       1,
+       6
+      ]
+     ],
+     "m143_shortstack_of_48700/42167": [
+      [
+       1414,
+       0,
+       -1
+      ],
+      [
+       1869,
+       0,
+       -1
+      ],
+      [
+       2775,
+       0,
+       -1
+      ]
+     ]
+    },
+    "boss_max_phase_index": 6,
+    "clear_frames": [
+     15741,
+     15978,
+     16152,
+     16379,
+     16408,
+     16520,
+     16563,
+     16566,
+     16655,
+     16669,
+     16701,
+     16875,
+     16929,
+     16929,
+     17099,
+     17104,
+     17108,
+     17129,
+     17141,
+     17219,
+     17242,
+     17425,
+     17542,
+     17565,
+     18069
+    ],
+    "deaths": 122,
+    "episodes": 48,
+    "fallback_decisions": 7628,
+    "genuine_clears": 25,
+    "genuine_fails": {},
+    "learned_bomb_decisions": 101,
+    "learned_special_decisions_not_executed": 0,
+    "lowest_clear": [
+     42152,
+     48500
+    ],
+    "mean_value": "132523/6",
+    "native_bombs_used": 253,
+    "override_rate": "42655/736639",
+    "per_lineage_genuine_clears": {
+     "48500": 9,
+     "48600": 8,
+     "48700": 8
+    },
+    "per_lineage_mean_value": {
+     "48500": "379471/16",
+     "48600": "88633/4",
+     "48700": "326181/16"
+    },
+    "reported_clears": 25,
+    "rule_requests": 275,
+    "stay_share": "510565/728284"
+   }
+  },
+  "s6e": {
+   "ref": {
+    "action_change_share": "155767/991835",
+    "alive_at_cap": 2,
+    "alive_frames": 991936,
+    "all_episodes_stage_ok": true,
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 2,
+      "dead_state": 0,
+      "steps": 2
+     },
+     "learned": {
+      "confirmed": 36,
+      "dead_state": 0,
+      "steps": 36
+     },
+     "rule": {
+      "confirmed": 221,
+      "dead_state": 403,
+      "steps": 623
+     }
+    },
+    "boss_at_death": {
+     "m143_lateh125stack_of_48500/42152": [
+      [
+       15323,
+       1,
+       6
+      ],
+      [
+       22855,
+       1,
+       10
+      ]
+     ],
+     "m143_lateh125stack_of_48500/42153": [
+      [
+       15199,
+       1,
+       6
+      ],
+      [
+       20661,
+       1,
+       9
+      ],
+      [
+       21185,
+       1,
+       9
+      ]
+     ],
+     "m143_lateh125stack_of_48500/42154": [
+      [
+       17800,
+       1,
+       7
+      ],
+      [
+       29692,
+       1,
+       16
+      ]
+     ],
+     "m143_lateh125stack_of_48500/42155": [
+      [
+       6485,
+       1,
+       1
+      ],
+      [
+       18712,
+       1,
+       8
+      ],
+      [
+       21840,
+       1,
+       10
+      ]
+     ],
+     "m143_lateh125stack_of_48500/42156": [
+      [
+       932,
+       0,
+       -1
+      ],
+      [
+       6490,
+       1,
+       1
+      ],
+      [
+       16182,
+       1,
+       7
+      ]
+     ],
+     "m143_lateh125stack_of_48500/42157": [
+      [
+       931,
+       0,
+       -1
+      ],
+      [
+       17660,
+       1,
+       7
+      ],
+      [
+       21112,
+       1,
+       9
+      ]
+     ],
+     "m143_lateh125stack_of_48500/42158": [
+      [
+       6356,
+       1,
+       1
+      ],
+      [
+       13730,
+       1,
+       6
+      ],
+      [
+       17921,
+       1,
+       8
+      ]
+     ],
+     "m143_lateh125stack_of_48500/42159": [
+      [
+       6467,
+       1,
+       1
+      ],
+      [
+       9765,
+       1,
+       2
+      ],
+      [
+       20191,
+       1,
+       9
+      ]
+     ],
+     "m143_lateh125stack_of_48500/42160": [
+      [
+       6380,
+       1,
+       1
+      ],
+      [
+       19465,
+       1,
+       8
+      ],
+      [
+       20452,
+       1,
+       9
+      ]
+     ],
+     "m143_lateh125stack_of_48500/42161": [
+      [
+       6402,
+       1,
+       1
+      ],
+      [
+       19632,
+       1,
+       9
+      ],
+      [
+       24832,
+       1,
+       16
+      ]
+     ],
+     "m143_lateh125stack_of_48500/42162": [
+      [
+       15462,
+       1,
+       6
+      ],
+      [
+       20497,
+       1,
+       9
+      ],
+      [
+       23689,
+       1,
+       11
+      ]
+     ],
+     "m143_lateh125stack_of_48500/42163": [
+      [
+       17646,
+       1,
+       7
+      ],
+      [
+       19378,
+       1,
+       8
+      ],
+      [
+       20996,
+       1,
+       9
+      ]
+     ],
+     "m143_lateh125stack_of_48500/42164": [
+      [
+       17793,
+       1,
+       7
+      ],
+      [
+       28751,
+       1,
+       16
+      ]
+     ],
+     "m143_lateh125stack_of_48500/42165": [
+      [
+       931,
+       0,
+       -1
+      ],
+      [
+       2648,
+       0,
+       -1
+      ],
+      [
+       18148,
+       1,
+       8
+      ]
+     ],
+     "m143_lateh125stack_of_48500/42166": [
+      [
+       931,
+       0,
+       -1
+      ],
+      [
+       12206,
+       1,
+       3
+      ],
+      [
+       18472,
+       1,
+       8
+      ]
+     ],
+     "m143_lateh125stack_of_48500/42167": [
+      [
+       6423,
+       1,
+       1
+      ],
+      [
+       7230,
+       1,
+       1
+      ],
+      [
+       18245,
+       1,
+       8
+      ]
+     ],
+     "m143_lateh125stack_of_48600/42152": [
+      [
+       926,
+       0,
+       -1
+      ],
+      [
+       19490,
+       1,
+       8
+      ],
+      [
+       22501,
+       1,
+       10
+      ]
+     ],
+     "m143_lateh125stack_of_48600/42153": [
+      [
+       926,
+       0,
+       -1
+      ],
+      [
+       6617,
+       1,
+       1
+      ],
+      [
+       19325,
+       1,
+       8
+      ]
+     ],
+     "m143_lateh125stack_of_48600/42154": [
+      [
+       926,
+       0,
+       -1
+      ],
+      [
+       6797,
+       1,
+       1
+      ],
+      [
+       8492,
+       1,
+       1
+      ]
+     ],
+     "m143_lateh125stack_of_48600/42155": [
+      [
+       926,
+       0,
+       -1
+      ],
+      [
+       19130,
+       1,
+       8
+      ],
+      [
+       20395,
+       1,
+       9
+      ]
+     ],
+     "m143_lateh125stack_of_48600/42156": [
+      [
+       926,
+       0,
+       -1
+      ],
+      [
+       20071,
+       1,
+       9
+      ],
+      [
+       23614,
+       1,
+       11
+      ]
+     ],
+     "m143_lateh125stack_of_48600/42157": [
+      [
+       923,
+       0,
+       -1
+      ],
+      [
+       18414,
+       1,
+       8
+      ],
+      [
+       20746,
+       1,
+       9
+      ]
+     ],
+     "m143_lateh125stack_of_48600/42158": [
+      [
+       926,
+       0,
+       -1
+      ],
+      [
+       6888,
+       1,
+       1
+      ],
+      [
+       17683,
+       1,
+       8
+      ],
+      [
+       19768,
+       1,
+       9
+      ]
+     ],
+     "m143_lateh125stack_of_48600/42159": [
+      [
+       926,
+       0,
+       -1
+      ],
+      [
+       7661,
+       1,
+       1
+      ],
+      [
+       19106,
+       1,
+       8
+      ]
+     ],
+     "m143_lateh125stack_of_48600/42160": [
+      [
+       926,
+       0,
+       -1
+      ],
+      [
+       17548,
+       1,
+       8
+      ],
+      [
+       20391,
+       1,
+       9
+      ]
+     ],
+     "m143_lateh125stack_of_48600/42161": [
+      [
+       923,
+       0,
+       -1
+      ],
+      [
+       6859,
+       1,
+       1
+      ],
+      [
+       18673,
+       1,
+       8
+      ]
+     ],
+     "m143_lateh125stack_of_48600/42162": [
+      [
+       926,
+       0,
+       -1
+      ],
+      [
+       18204,
+       1,
+       8
+      ],
+      [
+       22365,
+       1,
+       10
+      ]
+     ],
+     "m143_lateh125stack_of_48600/42163": [
+      [
+       926,
+       0,
+       -1
+      ],
+      [
+       18913,
+       1,
+       8
+      ],
+      [
+       21004,
+       1,
+       9
+      ]
+     ],
+     "m143_lateh125stack_of_48600/42164": [
+      [
+       926,
+       0,
+       -1
+      ],
+      [
+       6506,
+       1,
+       1
+      ],
+      [
+       23237,
+       1,
+       11
+      ]
+     ],
+     "m143_lateh125stack_of_48600/42165": [
+      [
+       926,
+       0,
+       -1
+      ],
+      [
+       20176,
+       1,
+       9
+      ],
+      [
+       23298,
+       1,
+       11
+      ]
+     ],
+     "m143_lateh125stack_of_48600/42166": [
+      [
+       926,
+       0,
+       -1
+      ],
+      [
+       20817,
+       1,
+       9
+      ],
+      [
+       26764,
+       1,
+       16
+      ],
+      [
+       27860,
+       1,
+       16
+      ]
+     ],
+     "m143_lateh125stack_of_48600/42167": [
+      [
+       923,
+       0,
+       -1
+      ],
+      [
+       6496,
+       1,
+       1
+      ],
+      [
+       17348,
+       1,
+       8
+      ]
+     ],
+     "m143_lateh125stack_of_48700/42152": [
+      [
+       924,
+       0,
+       -1
+      ],
+      [
+       18777,
+       1,
+       8
+      ],
+      [
+       24050,
+       1,
+       11
+      ]
+     ],
+     "m143_lateh125stack_of_48700/42153": [
+      [
+       923,
+       0,
+       -1
+      ],
+      [
+       16154,
+       1,
+       6
+      ],
+      [
+       19436,
+       1,
+       8
+      ]
+     ],
+     "m143_lateh125stack_of_48700/42154": [
+      [
+       925,
+       0,
+       -1
+      ],
+      [
+       7266,
+       1,
+       1
+      ],
+      [
+       18708,
+       1,
+       8
+      ]
+     ],
+     "m143_lateh125stack_of_48700/42155": [
+      [
+       19438,
+       1,
+       8
+      ],
+      [
+       22813,
+       1,
+       10
+      ],
+      [
+       27749,
+       1,
+       16
+      ]
+     ],
+     "m143_lateh125stack_of_48700/42156": [
+      [
+       925,
+       0,
+       -1
+      ],
+      [
+       12631,
+       1,
+       3
+      ],
+      [
+       19255,
+       1,
+       8
+      ]
+     ],
+     "m143_lateh125stack_of_48700/42157": [
+      [
+       924,
+       0,
+       -1
+      ],
+      [
+       16300,
+       1,
+       6
+      ],
+      [
+       18756,
+       1,
+       8
+      ]
+     ],
+     "m143_lateh125stack_of_48700/42158": [
+      [
+       924,
+       0,
+       -1
+      ],
+      [
+       16279,
+       1,
+       6
+      ],
+      [
+       19455,
+       1,
+       8
+      ]
+     ],
+     "m143_lateh125stack_of_48700/42159": [
+      [
+       925,
+       0,
+       -1
+      ],
+      [
+       18000,
+       1,
+       7
+      ],
+      [
+       18810,
+       1,
+       8
+      ]
+     ],
+     "m143_lateh125stack_of_48700/42160": [
+      [
+       925,
+       0,
+       -1
+      ],
+      [
+       6818,
+       1,
+       1
+      ],
+      [
+       10646,
+       1,
+       3
+      ]
+     ],
+     "m143_lateh125stack_of_48700/42161": [
+      [
+       924,
+       0,
+       -1
+      ],
+      [
+       7698,
+       1,
+       1
+      ],
+      [
+       21885,
+       1,
+       10
+      ]
+     ],
+     "m143_lateh125stack_of_48700/42162": [
+      [
+       924,
+       0,
+       -1
+      ],
+      [
+       7889,
+       1,
+       1
+      ],
+      [
+       22727,
+       1,
+       10
+      ]
+     ],
+     "m143_lateh125stack_of_48700/42163": [
+      [
+       924,
+       0,
+       -1
+      ],
+      [
+       17981,
+       1,
+       7
+      ],
+      [
+       18797,
+       1,
+       8
+      ]
+     ],
+     "m143_lateh125stack_of_48700/42164": [
+      [
+       923,
+       0,
+       -1
+      ],
+      [
+       16017,
+       1,
+       6
+      ],
+      [
+       17983,
+       1,
+       7
+      ]
+     ],
+     "m143_lateh125stack_of_48700/42165": [
+      [
+       924,
+       0,
+       -1
+      ],
+      [
+       15932,
+       1,
+       6
+      ],
+      [
+       22482,
+       1,
+       10
+      ]
+     ],
+     "m143_lateh125stack_of_48700/42166": [
+      [
+       924,
+       0,
+       -1
+      ],
+      [
+       11721,
+       1,
+       3
+      ],
+      [
+       12444,
+       1,
+       3
+      ]
+     ],
+     "m143_lateh125stack_of_48700/42167": [
+      [
+       925,
+       0,
+       -1
+      ],
+      [
+       16447,
+       1,
+       6
+      ],
+      [
+       24357,
+       1,
+       11
+      ]
+     ]
+    },
+    "boss_max_phase_index": 16,
+    "clear_frames": [
+     29897
+    ],
+    "deaths": 142,
+    "episodes": 48,
+    "fallback_decisions": 14998,
+    "genuine_clears": 1,
+    "genuine_fails": {},
+    "learned_bomb_decisions": 38,
+    "learned_special_decisions_not_executed": 0,
+    "lowest_clear": [
+     42152,
+     48500
+    ],
+    "mean_value": "330727/16",
+    "native_bombs_used": 259,
+    "override_rate": "17556/200287",
+    "per_lineage_genuine_clears": {
+     "48500": 1,
+     "48600": 0,
+     "48700": 0
+    },
+    "per_lineage_mean_value": {
+     "48500": "351135/16",
+     "48600": "162889/8",
+     "48700": "78817/4"
+    },
+    "reported_clears": 1,
+    "rule_requests": 625,
+    "stay_share": "785090/991981"
+   },
+   "short": {
+    "action_change_share": "82031/567524",
+    "alive_at_cap": 4,
+    "alive_frames": 1135149,
+    "all_episodes_stage_ok": true,
+    "bombs_by_source": {
+     "both": {
+      "confirmed": 0,
+      "dead_state": 0,
+      "steps": 0
+     },
+     "learned": {
+      "confirmed": 35,
+      "dead_state": 1,
+      "steps": 35
+     },
+     "rule": {
+      "confirmed": 269,
+      "dead_state": 732,
+      "steps": 1029
+     }
+    },
+    "boss_at_death": {
+     "m143_shortstack_of_48500/42152": [
+      [
+       6471,
+       1,
+       1
+      ],
+      [
+       17016,
+       1,
+       7
+      ],
+      [
+       19651,
+       1,
+       9
+      ]
+     ],
+     "m143_shortstack_of_48500/42153": [
+      [
+       11843,
+       1,
+       3
+      ],
+      [
+       18488,
+       1,
+       8
+      ],
+      [
+       19586,
+       1,
+       9
+      ]
+     ],
+     "m143_shortstack_of_48500/42154": [
+      [
+       17502,
+       1,
+       7
+      ],
+      [
+       19175,
+       1,
+       8
+      ],
+      [
+       19880,
+       1,
+       9
+      ],
+      [
+       22225,
+       1,
+       10
+      ]
+     ],
+     "m143_shortstack_of_48500/42155": [
+      [
+       21024,
+       1,
+       9
+      ]
+     ],
+     "m143_shortstack_of_48500/42156": [
+      [
+       17458,
+       1,
+       7
+      ],
+      [
+       20170,
+       1,
+       9
+      ],
+      [
+       23699,
+       1,
+       11
+      ]
+     ],
+     "m143_shortstack_of_48500/42157": [
+      [
+       21165,
+       1,
+       9
+      ]
+     ],
+     "m143_shortstack_of_48500/42158": [
+      [
+       6558,
+       1,
+       1
+      ],
+      [
+       16969,
+       1,
+       7
+      ],
+      [
+       18581,
+       1,
+       8
+      ]
+     ],
+     "m143_shortstack_of_48500/42159": [
+      [
+       20871,
+       1,
+       9
+      ],
+      [
+       24095,
+       1,
+       11
+      ],
+      [
+       29521,
+       1,
+       16
+      ]
+     ],
+     "m143_shortstack_of_48500/42160": [
+      [
+       19338,
+       1,
+       8
+      ],
+      [
+       20706,
+       1,
+       9
+      ],
+      [
+       22874,
+       1,
+       10
+      ]
+     ],
+     "m143_shortstack_of_48500/42161": [
+      [
+       21022,
+       1,
+       9
+      ],
+      [
+       24409,
+       1,
+       11
+      ],
+      [
+       29963,
+       1,
+       16
+      ]
+     ],
+     "m143_shortstack_of_48500/42162": [
+      [
+       17402,
+       1,
+       7
+      ],
+      [
+       20937,
+       1,
+       9
+      ],
+      [
+       24315,
+       1,
+       11
+      ]
+     ],
+     "m143_shortstack_of_48500/42163": [
+      [
+       8922,
+       1,
+       2
+      ],
+      [
+       18884,
+       1,
+       8
+      ],
+      [
+       22974,
+       1,
+       10
+      ]
+     ],
+     "m143_shortstack_of_48500/42164": [
+      [
+       11878,
+       1,
+       3
+      ],
+      [
+       19733,
+       1,
+       9
+      ],
+      [
+       22592,
+       1,
+       10
+      ]
+     ],
+     "m143_shortstack_of_48500/42165": [
+      [
+       6532,
+       1,
+       1
+      ],
+      [
+       11677,
+       1,
+       3
+      ],
+      [
+       20433,
+       1,
+       9
+      ]
+     ],
+     "m143_shortstack_of_48500/42166": [
+      [
+       19349,
+       1,
+       8
+      ],
+      [
+       20422,
+       1,
+       8
+      ],
+      [
+       24021,
+       1,
+       11
+      ]
+     ],
+     "m143_shortstack_of_48500/42167": [
+      [
+       20228,
+       1,
+       8
+      ],
+      [
+       24020,
+       1,
+       11
+      ],
+      [
+       29897,
+       1,
+       16
+      ]
+     ],
+     "m143_shortstack_of_48600/42152": [
+      [
+       515,
+       0,
+       -1
+      ],
+      [
+       926,
+       0,
+       -1
+      ],
+      [
+       7165,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48600/42153": [
+      [
+       923,
+       0,
+       -1
+      ],
+      [
+       2628,
+       0,
+       -1
+      ],
+      [
+       23724,
+       1,
+       11
+      ]
+     ],
+     "m143_shortstack_of_48600/42154": [
+      [
+       923,
+       0,
+       -1
+      ],
+      [
+       2628,
+       0,
+       -1
+      ],
+      [
+       7061,
+       1,
+       1
+      ]
+     ],
+     "m143_shortstack_of_48600/42155": [
+      [
+       923,
+       0,
+       -1
+      ],
+      [
+       9997,
+       1,
+       2
+      ],
+      [
+       23289,
+       1,
+       11
+      ]
+     ],
+     "m143_shortstack_of_48600/42156": [
+      [
+       18572,
+       1,
+       8
+      ],
+      [
+       27404,
+       1,
+       16
+      ],
+      [
+       27742,
+       1,
+       16
+      ]
+     ],
+     "m143_shortstack_of_48600/42157": [
+      [
+       8321,
+       1,
+       1
+      ],
+      [
+       20992,
+       1,
+       9
+      ],
+      [
+       26903,
+       1,
+       16
+      ]
+     ],
+     "m143_shortstack_of_48600/42158": [
+      [
+       923,
+       0,
+       -1
+      ],
+      [
+       9582,
+       1,
+       2
+      ],
+      [
+       21427,
+       1,
+       11
+      ]
+     ],
+     "m143_shortstack_of_48600/42159": [
+      [
+       922,
+       0,
+       -1
+      ],
+      [
+       17902,
+       1,
+       8
+      ],
+      [
+       25764,
+       1,
+       16
+      ]
+     ],
+     "m143_shortstack_of_48600/42160": [
+      [
+       4977,
+       1,
+       0
+      ],
+      [
+       7699,
+       1,
+       1
+      ],
+      [
+       21844,
+       1,
+       10
+      ]
+     ],
+     "m143_shortstack_of_48600/42161": [
+      [
+       923,
+       0,
+       -1
+      ],
+      [
+       20220,
+       1,
+       8
+      ],
+      [
+       21285,
+       1,
+       9
+      ]
+     ],
+     "m143_shortstack_of_48600/42162": [
+      [
+       10479,
+       1,
+       3
+      ],
+      [
+       18326,
+       1,
+       8
+      ],
+      [
+       27030,
+       1,
+       16
+      ]
+     ],
+     "m143_shortstack_of_48600/42163": [
+      [
+       923,
+       0,
+       -1
+      ],
+      [
+       17116,
+       1,
+       7
+      ],
+      [
+       18893,
+       1,
+       8
+      ]
+     ],
+     "m143_shortstack_of_48600/42164": [
+      [
+       515,
+       0,
+       -1
+      ],
+      [
+       926,
+       0,
+       -1
+      ],
+      [
+       21192,
+       1,
+       9
+      ]
+     ],
+     "m143_shortstack_of_48600/42165": [
+      [
+       16950,
+       1,
+       8
+      ],
+      [
+       19478,
+       1,
+       9
+      ],
+      [
+       21785,
+       1,
+       11
+      ]
+     ],
+     "m143_shortstack_of_48600/42166": [
+      [
+       923,
+       0,
+       -1
+      ],
+      [
+       19290,
+       1,
+       8
+      ],
+      [
+       23355,
+       1,
+       11
+      ]
+     ],
+     "m143_shortstack_of_48600/42167": [
+      [
+       8442,
+       1,
+       1
+      ],
+      [
+       19297,
+       1,
+       8
+      ],
+      [
+       20806,
+       1,
+       9
+      ],
+      [
+       28763,
+       1,
+       16
+      ]
+     ],
+     "m143_shortstack_of_48700/42152": [
+      [
+       17901,
+       1,
+       7
+      ],
+      [
+       20336,
+       1,
+       9
+      ],
+      [
+       21116,
+       1,
+       9
+      ],
+      [
+       22950,
+       1,
+       10
+      ]
+     ],
+     "m143_shortstack_of_48700/42153": [
+      [
+       8334,
+       1,
+       1
+      ],
+      [
+       20447,
+       1,
+       9
+      ],
+      [
+       25946,
+       1,
+       16
+      ]
+     ],
+     "m143_shortstack_of_48700/42154": [
+      [
+       9618,
+       1,
+       2
+      ],
+      [
+       19573,
+       1,
+       9
+      ],
+      [
+       22132,
+       1,
+       11
+      ]
+     ],
+     "m143_shortstack_of_48700/42155": [
+      [
+       16448,
+       1,
+       7
+      ],
+      [
+       20278,
+       1,
+       9
+      ],
+      [
+       22973,
+       1,
+       11
+      ]
+     ],
+     "m143_shortstack_of_48700/42156": [
+      [
+       21241,
+       1,
+       9
+      ]
+     ],
+     "m143_shortstack_of_48700/42157": [
+      [
+       1445,
+       0,
+       -1
+      ],
+      [
+       20134,
+       1,
+       8
+      ],
+      [
+       22340,
+       1,
+       9
+      ]
+     ],
+     "m143_shortstack_of_48700/42158": [
+      [
+       18849,
+       1,
+       8
+      ],
+      [
+       24353,
+       1,
+       11
+      ],
+      [
+       28395,
+       1,
+       16
+      ]
+     ],
+     "m143_shortstack_of_48700/42159": [
+      [
+       7517,
+       1,
+       1
+      ],
+      [
+       20994,
+       1,
+       9
+      ],
+      [
+       21421,
+       1,
+       9
+      ]
+     ],
+     "m143_shortstack_of_48700/42160": [
+      [
+       11048,
+       1,
+       3
+      ],
+      [
+       20548,
+       1,
+       9
+      ]
+     ],
+     "m143_shortstack_of_48700/42161": [
+      [
+       20128,
+       1,
+       9
+      ],
+      [
+       27644,
+       1,
+       16
+      ],
+      [
+       28228,
+       1,
+       16
+      ]
+     ],
+     "m143_shortstack_of_48700/42162": [
+      [
+       21194,
+       1,
+       9
+      ],
+      [
+       27036,
+       1,
+       16
+      ],
+      [
+       28764,
+       1,
+       16
+      ]
+     ],
+     "m143_shortstack_of_48700/42163": [
+      [
+       6574,
+       1,
+       1
+      ],
+      [
+       19154,
+       1,
+       8
+      ],
+      [
+       19852,
+       1,
+       9
+      ]
+     ],
+     "m143_shortstack_of_48700/42164": [
+      [
+       20081,
+       1,
+       9
+      ],
+      [
+       26062,
+       1,
+       16
+      ]
+     ],
+     "m143_shortstack_of_48700/42165": [
+      [
+       16206,
+       1,
+       6
+      ],
+      [
+       18844,
+       1,
+       8
+      ],
+      [
+       24017,
+       1,
+       11
+      ]
+     ],
+     "m143_shortstack_of_48700/42166": [
+      [
+       18262,
+       1,
+       7
+      ],
+      [
+       24293,
+       1,
+       11
+      ],
+      [
+       29510,
+       1,
+       16
+      ]
+     ],
+     "m143_shortstack_of_48700/42167": [
+      [
+       6578,
+       1,
+       1
+      ],
+      [
+       17693,
+       1,
+       8
+      ],
+      [
+       18779,
+       1,
+       9
+      ]
+     ]
+    },
+    "boss_max_phase_index": 16,
+    "clear_frames": [
+     28999,
+     29896
+    ],
+    "deaths": 136,
+    "episodes": 48,
+    "fallback_decisions": 17907,
+    "genuine_clears": 2,
+    "genuine_fails": {},
+    "learned_bomb_decisions": 35,
+    "learned_special_decisions_not_executed": 0,
+    "lowest_clear": [
+     42160,
+     48700
+    ],
+    "mean_value": "189423/8",
+    "native_bombs_used": 304,
+    "override_rate": "105718/1144229",
+    "per_lineage_genuine_clears": {
+     "48500": 0,
+     "48600": 0,
+     "48700": 2
+    },
+    "per_lineage_mean_value": {
+     "48500": "388201/16",
+     "48600": "86237/4",
+     "48700": "403389/16"
+    },
+    "reported_clears": 2,
+    "rule_requests": 1029,
+    "stay_share": "458253/567596"
+   }
+  }
+ },
+ "rule": {
+  "R_over_ref": "408860690324595599/371468295935898642",
+  "chosen_arm": "short",
+  "conditions": {
+   "R": true,
+   "all_clears_genuine": true,
+   "clears": true,
+   "lowest_clear_replays": true,
+   "s3h_guard": true
+  },
+  "core_clears": {
+   "ref": 40,
+   "short": 55
+  },
+  "row_ratios": {
+   "s3h": "721565/740234",
+   "s4h": "813287/687102",
+   "s5e": "530092/544891",
+   "s6e": "378846/330727"
+  },
+  "s6e_first_capability": {
+   "genuine_clears": 2,
+   "verdict": "NOT_SUPPORTED"
+  },
+  "verdict": "SUPPORTED"
+ },
+ "runners": {
+  "cp2-ref-48500": {
+   "cpu": "Intel(R) Xeon(R) 6973P-C",
+   "rc": 0,
+   "run": "49631426369",
+   "wall_s": 3436.3
+  },
+  "cp2-ref-48600": {
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "rc": 0,
+   "run": "49631426369",
+   "wall_s": 3298.9
+  },
+  "cp2-ref-48700": {
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "rc": 0,
+   "run": "49631426369",
+   "wall_s": 2900.0
+  },
+  "cp2-short-48500": {
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "rc": 0,
+   "run": "49631400434",
+   "wall_s": 15692.4
+  },
+  "cp2-short-48600": {
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "rc": 0,
+   "run": "49631400434",
+   "wall_s": 8829.6
+  },
+  "cp2-short-48700": {
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "rc": 0,
+   "run": "49631400434",
+   "wall_s": 11029.7
+  }
+ },
+ "seed_paired_clears": {
+  "s3h": {
+   "short_vs_ref": {
+    "both": 13,
+    "only_first": 11,
+    "only_second": 13
+   }
+  },
+  "s4h": {
+   "short_vs_ref": {
+    "both": 5,
+    "only_first": 23,
+    "only_second": 8
+   }
+  },
+  "s5e": {
+   "short_vs_ref": {
+    "both": 12,
+    "only_first": 13,
+    "only_second": 14
+   }
+  },
+  "s6e": {
+   "short_vs_ref": {
+    "both": 0,
+    "only_first": 2,
+    "only_second": 1
+   }
+  }
+ },
+ "verdict": "SUPPORTED"
+}

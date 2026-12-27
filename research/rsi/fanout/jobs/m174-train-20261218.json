@@ -1,0 +1,39 @@
+{
+ "job_id": "m174-train-20261218",
+ "entry": "research/rsi/m174_second_round.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M174 training (lane A; prereg cited in the ledger): SAFE-251 = SAFE-215 (M169 index-215 model + Adam + skip layer) -> indices 216..251, M169's recipe unchanged (own moves, final shield labels, L_safe 1.0, skip layer trained); window 208..215 of SAFE-215's chain restored first; new rollout block 172000-172899; hard stop 1,104,000 per lineage.",
+ "matrix": [
+  {
+   "name": "train-safe-48500",
+   "args": [
+    "m174-train",
+    "--parent",
+    "48500",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-safe-48600",
+   "args": [
+    "m174-train",
+    "--parent",
+    "48600",
+    "--hard-stop",
+    "1104000"
+   ]
+  },
+  {
+   "name": "train-safe-48700",
+   "args": [
+    "m174-train",
+    "--parent",
+    "48700",
+    "--hard-stop",
+    "1104000"
+   ]
+  }
+ ]
+}

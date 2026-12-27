@@ -1,0 +1,39 @@
+{
+ "job_id": "m151-cp1-20261216",
+ "entry": "research/rsi/m151_first_clears.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M151 CP1 = final (lane B; prereg T-20261128-494): SHORT-143 in the DB stack on S5H / S6N / S5L / S6H, 30k cap; shards 6,7,8 of 12, 16 episodes each; stop 460,234 = the equal budget share",
+ "matrix": [
+  {
+   "name": "cp1-s6",
+   "args": [
+    "m151-cp1",
+    "--shard",
+    "6",
+    "--hard-stop",
+    "460234"
+   ]
+  },
+  {
+   "name": "cp1-s7",
+   "args": [
+    "m151-cp1",
+    "--shard",
+    "7",
+    "--hard-stop",
+    "460234"
+   ]
+  },
+  {
+   "name": "cp1-s8",
+   "args": [
+    "m151-cp1",
+    "--shard",
+    "8",
+    "--hard-stop",
+    "460234"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1177 @@
+{
+ "clears": {
+  "hybm": 129,
+  "late": 64,
+  "move": 82
+ },
+ "decisions_played_here": 10290206,
+ "episodes": {
+  "hybm": 192,
+  "late": 192,
+  "move": 192
+ },
+ "not_genuine": [],
+ "paired": {
+  "hybm_v_late": {
+   "only_first": 68,
+   "only_second": 3
+  },
+  "hybm_v_move": {
+   "only_first": 55,
+   "only_second": 8
+  },
+  "move_v_late": {
+   "only_first": 39,
+   "only_second": 21
+  }
+ },
+ "primary": {
+  "D": 47,
+  "D_by_lineage": {
+   "48500": 16,
+   "48600": 24,
+   "48700": 7
+  },
+  "R": 1.1932666127752762,
+  "arms": [
+   "hybm",
+   "move"
+  ],
+  "by_row": {
+   "s4l": {
+    "D": 11,
+    "clears": {
+     "hybm": 47,
+     "move": 36
+    },
+    "mean_value": {
+     "hybm": 19881.916666666668,
+     "move": 18238.916666666668
+    },
+    "only_first": 11,
+    "only_second": 0,
+    "pairs": 48,
+    "ratio": 1.0900821046571663
+   },
+   "s5h": {
+    "D": 13,
+    "clears": {
+     "hybm": 21,
+     "move": 8
+    },
+    "mean_value": {
+     "hybm": 21599.645833333332,
+     "move": 16093.125
+    },
+    "only_first": 17,
+    "only_second": 4,
+    "pairs": 48,
+    "ratio": 1.3421660388105687
+   },
+   "s5n": {
+    "D": 12,
+    "clears": {
+     "hybm": 46,
+     "move": 34
+    },
+    "mean_value": {
+     "hybm": 29401.729166666668,
+     "move": 25566.645833333332
+    },
+    "only_first": 14,
+    "only_second": 2,
+    "pairs": 48,
+    "ratio": 1.1500033816846331
+   },
+   "s6e": {
+    "D": 11,
+    "clears": {
+     "hybm": 15,
+     "move": 4
+    },
+    "mean_value": {
+     "hybm": 30491.833333333332,
+     "move": 25605.854166666668
+    },
+    "only_first": 13,
+    "only_second": 2,
+    "pairs": 48,
+    "ratio": 1.1908149259487373
+   }
+  },
+  "clears_by_lineage": {
+   "48500": {
+    "hybm": 41,
+    "move": 25
+   },
+   "48600": {
+    "hybm": 47,
+    "move": 23
+   },
+   "48700": {
+    "hybm": 41,
+    "move": 34
+   }
+  },
+  "conditions": {
+   "D": true,
+   "R": true,
+   "all_clears_genuine": true,
+   "lineage_guard": true,
+   "lowest_clear_replays": true
+  },
+  "lineages": [
+   48500,
+   48600,
+   48700
+  ],
+  "only_first": 55,
+  "only_second": 8,
+  "pairs": 192,
+  "thresholds": {
+   "D": 18,
+   "R": 1.04,
+   "falsified": "D <= +2 or R < 1.00",
+   "lineage_guard": "HYB-M >= MOVE - 3 clears in every lineage"
+  },
+  "verdict": "SUPPORTED"
+ },
+ "rate": {
+  "hybm": 0.4688602582427829,
+  "late": 0.5838622778721978,
+  "move": 0.6362963381674726
+ },
+ "replays": {
+  "s4l": {
+   "committed_digest": "11998392688749803784",
+   "deaths": 1,
+   "decisions": 16398,
+   "digest_equal": true,
+   "episode": "/home/claude/touhou_taisei_rl/research/rsi/evidence/m187_fresh_hybrid_20261222/cp2/s4l/m187_hybm_of_48500/learned/190620",
+   "final_digest": "11998392688749803784",
+   "frames": 16398,
+   "pass": true,
+   "won": true
+  },
+  "s5h": {
+   "committed_digest": "4964489795594661247",
+   "deaths": 2,
+   "decisions": 17192,
+   "digest_equal": true,
+   "episode": "/home/claude/touhou_taisei_rl/research/rsi/evidence/m187_fresh_hybrid_20261222/cp2/s5h/m187_hybm_of_48500/learned/190652",
+   "final_digest": "4964489795594661247",
+   "frames": 17192,
+   "pass": true,
+   "won": true
+  },
+  "s5n": {
+   "committed_digest": "15618991724977360849",
+   "deaths": 2,
+   "decisions": 17185,
+   "digest_equal": true,
+   "episode": "/home/claude/touhou_taisei_rl/research/rsi/evidence/m187_fresh_hybrid_20261222/cp2/s5n/m187_hybm_of_48500/learned/190636",
+   "final_digest": "15618991724977360849",
+   "frames": 17185,
+   "pass": true,
+   "won": true
+  },
+  "s6e": {
+   "committed_digest": "7996996783297753112",
+   "deaths": 2,
+   "decisions": 28992,
+   "digest_equal": true,
+   "episode": "/home/claude/touhou_taisei_rl/research/rsi/evidence/m187_fresh_hybrid_20261222/cp2/s6e/m187_hybm_of_48600/learned/190668",
+   "final_digest": "7996996783297753112",
+   "frames": 28992,
+   "pass": true,
+   "won": true
+  }
+ },
+ "report_hybm_v_late": {
+  "D": 65,
+  "D_by_lineage": {
+   "48500": 22,
+   "48600": 24,
+   "48700": 19
+  },
+  "R": 1.2587366889315499,
+  "arms": [
+   "hybm",
+   "late"
+  ],
+  "by_row": {
+   "s4l": {
+    "D": 14,
+    "clears": {
+     "hybm": 47,
+     "late": 33
+    },
+    "mean_value": {
+     "hybm": 19881.916666666668,
+     "late": 18049.791666666668
+    },
+    "only_first": 14,
+    "only_second": 0,
+    "pairs": 48,
+    "ratio": 1.101503941642909
+   },
+   "s5h": {
+    "D": 14,
+    "clears": {
+     "hybm": 21,
+     "late": 7
+    },
+    "mean_value": {
+     "hybm": 21599.645833333332,
+     "late": 16584.104166666668
+    },
+    "only_first": 17,
+    "only_second": 3,
+    "pairs": 48,
+    "ratio": 1.302430665911258
+   },
+   "s5n": {
+    "D": 22,
+    "clears": {
+     "hybm": 46,
+     "late": 24
+    },
+    "mean_value": {
+     "hybm": 29401.729166666668,
+     "late": 22705.791666666668
+    },
+    "only_first": 22,
+    "only_second": 0,
+    "pairs": 48,
+    "ratio": 1.2948999796307477
+   },
+   "s6e": {
+    "D": 15,
+    "clears": {
+     "hybm": 15,
+     "late": 0
+    },
+    "mean_value": {
+     "hybm": 30491.833333333332,
+     "late": 22821.3125
+    },
+    "only_first": 15,
+    "only_second": 0,
+    "pairs": 48,
+    "ratio": 1.336112168541285
+   }
+  },
+  "clears_by_lineage": {
+   "48500": {
+    "hybm": 41,
+    "late": 19
+   },
+   "48600": {
+    "hybm": 47,
+    "late": 23
+   },
+   "48700": {
+    "hybm": 41,
+    "late": 22
+   }
+  },
+  "lineages": [
+   48500,
+   48600,
+   48700
+  ],
+  "only_first": 68,
+  "only_second": 3,
+  "pairs": 192
+ },
+ "report_move_v_late": {
+  "D": 18,
+  "D_by_lineage": {
+   "48500": 6,
+   "48600": 0,
+   "48700": 12
+  },
+  "R": 1.057221047394574,
+  "arms": [
+   "move",
+   "late"
+  ],
+  "by_row": {
+   "s4l": {
+    "D": 3,
+    "clears": {
+     "late": 33,
+     "move": 36
+    },
+    "mean_value": {
+     "late": 18049.791666666668,
+     "move": 18238.916666666668
+    },
+    "only_first": 12,
+    "only_second": 9,
+    "pairs": 48,
+    "ratio": 1.010477960271933
+   },
+   "s5h": {
+    "D": 1,
+    "clears": {
+     "late": 7,
+     "move": 8
+    },
+    "mean_value": {
+     "late": 16584.104166666668,
+     "move": 16093.125
+    },
+    "only_first": 5,
+    "only_second": 4,
+    "pairs": 48,
+    "ratio": 0.9703945922111661
+   },
+   "s5n": {
+    "D": 10,
+    "clears": {
+     "late": 24,
+     "move": 34
+    },
+    "mean_value": {
+     "late": 22705.791666666668,
+     "move": 25566.645833333332
+    },
+    "only_first": 18,
+    "only_second": 8,
+    "pairs": 48,
+    "ratio": 1.1259966711870504
+   },
+   "s6e": {
+    "D": 4,
+    "clears": {
+     "late": 0,
+     "move": 4
+    },
+    "mean_value": {
+     "late": 22821.3125,
+     "move": 25605.854166666668
+    },
+    "only_first": 4,
+    "only_second": 0,
+    "pairs": 48,
+    "ratio": 1.1220149659081469
+   }
+  },
+  "clears_by_lineage": {
+   "48500": {
+    "late": 19,
+    "move": 25
+   },
+   "48600": {
+    "late": 23,
+    "move": 23
+   },
+   "48700": {
+    "late": 22,
+    "move": 34
+   }
+  },
+  "lineages": [
+   48500,
+   48600,
+   48700
+  ],
+  "only_first": 39,
+  "only_second": 21,
+  "pairs": 192
+ },
+ "s6e_clears": {
+  "hybm": 15,
+  "hybm_at_or_above_bar": true,
+  "hybm_report_bar": 10,
+  "late": 0,
+  "move": 4
+ },
+ "table": {
+  "hybm": {
+   "alive": 3598087,
+   "bombs": 1275,
+   "bombs_before_a_hit": 992,
+   "by_killer": {
+    "body": 24,
+    "laser": 261,
+    "projectile_end": 359,
+    "projectile_swept_only": 51
+   },
+   "clears": 129,
+   "death_bombs": 283,
+   "games": 192,
+   "hits": 695,
+   "hits_no_bomb_left": 408,
+   "lives_lost": 412,
+   "per_1000_alive": {
+    "bombs": 0.3543549669588312,
+    "bombs_before_a_hit": 0.2757020605671847,
+    "death_bombs": 0.07865290639164645,
+    "hits": 0.19315819767559816,
+    "hits_no_bomb_left": 0.11339358942682598,
+    "hits_plus_bombs_before_a_hit": 0.4688602582427829,
+    "lives_lost": 0.11450529128395172
+   },
+   "per_1000_alive_by_killer": {
+    "body": 0.006670211142754469,
+    "laser": 0.07253854617745485,
+    "projectile_end": 0.09977524167703561,
+    "projectile_swept_only": 0.014174198678353248
+   }
+  },
+  "late": {
+   "alive": 3286734,
+   "bombs": 1413,
+   "bombs_before_a_hit": 1026,
+   "by_killer": {
+    "body": 76,
+    "laser": 370,
+    "projectile_end": 408,
+    "projectile_swept_only": 39
+   },
+   "clears": 64,
+   "death_bombs": 387,
+   "games": 192,
+   "hits": 893,
+   "hits_no_bomb_left": 506,
+   "lives_lost": 506,
+   "per_1000_alive": {
+    "bombs": 0.4299100566093879,
+    "bombs_before_a_hit": 0.31216399014949187,
+    "death_bombs": 0.11774606645989606,
+    "hits": 0.2716982877227059,
+    "hits_no_bomb_left": 0.15395222126280983,
+    "hits_plus_bombs_before_a_hit": 0.5838622778721978,
+    "lives_lost": 0.15395222126280983
+   },
+   "per_1000_alive_by_killer": {
+    "body": 0.02312325852959199,
+    "laser": 0.11257375863090838,
+    "projectile_end": 0.12413538789570437,
+    "projectile_swept_only": 0.011865882666501152
+   }
+  },
+  "move": {
+   "alive": 3308207,
+   "bombs": 1611,
+   "bombs_before_a_hit": 1520,
+   "by_killer": {
+    "body": 19,
+    "laser": 237,
+    "projectile_end": 297,
+    "projectile_swept_only": 32
+   },
+   "clears": 82,
+   "death_bombs": 91,
+   "games": 192,
+   "hits": 585,
+   "hits_no_bomb_left": 491,
+   "lives_lost": 494,
+   "per_1000_alive": {
+    "bombs": 0.48697073671629376,
+    "bombs_before_a_hit": 0.4594633890805503,
+    "death_bombs": 0.027507347635743473,
+    "hits": 0.17683294908692232,
+    "hits_no_bomb_left": 0.14841876581483565,
+    "hits_plus_bombs_before_a_hit": 0.6362963381674726,
+    "lives_lost": 0.14932560145117885
+   },
+   "per_1000_alive_by_killer": {
+    "body": 0.005743292363506879,
+    "laser": 0.07164001527111212,
+    "projectile_end": 0.08977672799797595,
+    "projectile_swept_only": 0.009672913454327374
+   }
+  }
+ },
+ "table_by_lineage": {
+  "48500": {
+   "hybm": {
+    "alive": 1201222,
+    "bombs": 435,
+    "bombs_before_a_hit": 333,
+    "by_killer": {
+     "body": 6,
+     "laser": 81,
+     "projectile_end": 140,
+     "projectile_swept_only": 20
+    },
+    "clears": 41,
+    "death_bombs": 102,
+    "games": 64,
+    "hits": 247,
+    "hits_no_bomb_left": 144,
+    "lives_lost": 145,
+    "per_1000_alive": {
+     "bombs": 0.3621312296977578,
+     "bombs_before_a_hit": 0.2772176999755249,
+     "death_bombs": 0.08491352972223286,
+     "hits": 0.20562393962148545,
+     "hits_no_bomb_left": 0.11987792431374052,
+     "hits_plus_bombs_before_a_hit": 0.4828416395970104,
+     "lives_lost": 0.1207104098992526
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.004994913513072521,
+     "laser": 0.06743133242647904,
+     "projectile_end": 0.11654798197169217,
+     "projectile_swept_only": 0.016649711710241738
+    }
+   },
+   "late": {
+    "alive": 1096622,
+    "bombs": 475,
+    "bombs_before_a_hit": 352,
+    "by_killer": {
+     "body": 22,
+     "laser": 117,
+     "projectile_end": 144,
+     "projectile_swept_only": 12
+    },
+    "clears": 19,
+    "death_bombs": 123,
+    "games": 64,
+    "hits": 295,
+    "hits_no_bomb_left": 172,
+    "lives_lost": 172,
+    "per_1000_alive": {
+     "bombs": 0.4331483409962594,
+     "bombs_before_a_hit": 0.3209857179593333,
+     "death_bombs": 0.11216262303692612,
+     "hits": 0.26900791703978216,
+     "hits_no_bomb_left": 0.15684529400285604,
+     "hits_plus_bombs_before_a_hit": 0.5899936349991155,
+     "lives_lost": 0.15684529400285604
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.02006160737245833,
+     "laser": 0.10669127557171021,
+     "projectile_end": 0.13131233916518179,
+     "projectile_swept_only": 0.010942694930431816
+    }
+   },
+   "move": {
+    "alive": 1105057,
+    "bombs": 544,
+    "bombs_before_a_hit": 514,
+    "by_killer": {
+     "body": 7,
+     "laser": 87,
+     "projectile_end": 94,
+     "projectile_swept_only": 11
+    },
+    "clears": 25,
+    "death_bombs": 30,
+    "games": 64,
+    "hits": 199,
+    "hits_no_bomb_left": 169,
+    "lives_lost": 169,
+    "per_1000_alive": {
+     "bombs": 0.49228229856016475,
+     "bombs_before_a_hit": 0.4651343776836851,
+     "death_bombs": 0.027147920876479676,
+     "hits": 0.1800812084806485,
+     "hits_no_bomb_left": 0.15293328760416883,
+     "hits_plus_bombs_before_a_hit": 0.6452155861643336,
+     "lives_lost": 0.15293328760416883
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.0063345148711785905,
+     "laser": 0.07872897054179105,
+     "projectile_end": 0.08506348541296965,
+     "projectile_swept_only": 0.009954237654709213
+    }
+   }
+  },
+  "48600": {
+   "hybm": {
+    "alive": 1208018,
+    "bombs": 423,
+    "bombs_before_a_hit": 323,
+    "by_killer": {
+     "body": 10,
+     "laser": 103,
+     "projectile_end": 109,
+     "projectile_swept_only": 12
+    },
+    "clears": 47,
+    "death_bombs": 100,
+    "games": 64,
+    "hits": 234,
+    "hits_no_bomb_left": 132,
+    "lives_lost": 134,
+    "per_1000_alive": {
+     "bombs": 0.35016034529286816,
+     "bombs_before_a_hit": 0.26738012181937687,
+     "death_bombs": 0.08278022347349129,
+     "hits": 0.19370572292796961,
+     "hits_no_bomb_left": 0.1092698949850085,
+     "hits_plus_bombs_before_a_hit": 0.4610858447473465,
+     "lives_lost": 0.11092549945447833
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.008278022347349128,
+     "laser": 0.08526363017769603,
+     "projectile_end": 0.0902304435861055,
+     "projectile_swept_only": 0.009933626816818954
+    }
+   },
+   "late": {
+    "alive": 1082272,
+    "bombs": 455,
+    "bombs_before_a_hit": 303,
+    "by_killer": {
+     "body": 36,
+     "laser": 148,
+     "projectile_end": 119,
+     "projectile_swept_only": 16
+    },
+    "clears": 23,
+    "death_bombs": 152,
+    "games": 64,
+    "hits": 319,
+    "hits_no_bomb_left": 167,
+    "lives_lost": 167,
+    "per_1000_alive": {
+     "bombs": 0.42041187427929394,
+     "bombs_before_a_hit": 0.2799665888057716,
+     "death_bombs": 0.14044528547352236,
+     "hits": 0.29475030306614236,
+     "hits_no_bomb_left": 0.15430501759261997,
+     "hits_plus_bombs_before_a_hit": 0.5747168918719139,
+     "lives_lost": 0.15430501759261997
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.03326335708583425,
+     "laser": 0.13674935690842968,
+     "projectile_end": 0.10995387481150765,
+     "projectile_swept_only": 0.014783714260370777
+    }
+   },
+   "move": {
+    "alive": 1070581,
+    "bombs": 555,
+    "bombs_before_a_hit": 533,
+    "by_killer": {
+     "body": 7,
+     "laser": 81,
+     "projectile_end": 96,
+     "projectile_swept_only": 8
+    },
+    "clears": 23,
+    "death_bombs": 22,
+    "games": 64,
+    "hits": 192,
+    "hits_no_bomb_left": 169,
+    "lives_lost": 170,
+    "per_1000_alive": {
+     "bombs": 0.5184100969473585,
+     "bombs_before_a_hit": 0.4978605075188146,
+     "death_bombs": 0.020549589428543943,
+     "hits": 0.1793418713763835,
+     "hits_no_bomb_left": 0.15785820970108755,
+     "hits_plus_bombs_before_a_hit": 0.6772023788951981,
+     "lives_lost": 0.15879228194783956
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.006538505727263982,
+     "laser": 0.07565985198691179,
+     "projectile_end": 0.08967093568819175,
+     "projectile_swept_only": 0.007472577974015979
+    }
+   }
+  },
+  "48700": {
+   "hybm": {
+    "alive": 1188847,
+    "bombs": 417,
+    "bombs_before_a_hit": 336,
+    "by_killer": {
+     "body": 8,
+     "laser": 77,
+     "projectile_end": 110,
+     "projectile_swept_only": 19
+    },
+    "clears": 41,
+    "death_bombs": 81,
+    "games": 64,
+    "hits": 214,
+    "hits_no_bomb_left": 132,
+    "lives_lost": 133,
+    "per_1000_alive": {
+     "bombs": 0.35076002210545176,
+     "bombs_before_a_hit": 0.28262678040151507,
+     "death_bombs": 0.06813324170393667,
+     "hits": 0.1800063422795364,
+     "hits_no_bomb_left": 0.11103194944345235,
+     "hits_plus_bombs_before_a_hit": 0.46263312268105145,
+     "lives_lost": 0.11187310057559972
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.006729209057178931,
+     "laser": 0.06476863717534721,
+     "projectile_end": 0.0925266245362103,
+     "projectile_swept_only": 0.01598187151079996
+    }
+   },
+   "late": {
+    "alive": 1107840,
+    "bombs": 483,
+    "bombs_before_a_hit": 371,
+    "by_killer": {
+     "body": 18,
+     "laser": 105,
+     "projectile_end": 145,
+     "projectile_swept_only": 11
+    },
+    "clears": 22,
+    "death_bombs": 112,
+    "games": 64,
+    "hits": 279,
+    "hits_no_bomb_left": 167,
+    "lives_lost": 167,
+    "per_1000_alive": {
+     "bombs": 0.4359835355285962,
+     "bombs_before_a_hit": 0.33488590410167535,
+     "death_bombs": 0.10109763142692087,
+     "hits": 0.2518414211438475,
+     "hits_no_bomb_left": 0.15074378971692665,
+     "hits_plus_bombs_before_a_hit": 0.5867273252455228,
+     "lives_lost": 0.15074378971692665
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.01624783362218371,
+     "laser": 0.0947790294627383,
+     "projectile_end": 0.13088532640092432,
+     "projectile_swept_only": 0.009929231658001155
+    }
+   },
+   "move": {
+    "alive": 1132569,
+    "bombs": 512,
+    "bombs_before_a_hit": 473,
+    "by_killer": {
+     "body": 5,
+     "laser": 69,
+     "projectile_end": 107,
+     "projectile_swept_only": 13
+    },
+    "clears": 34,
+    "death_bombs": 39,
+    "games": 64,
+    "hits": 194,
+    "hits_no_bomb_left": 153,
+    "lives_lost": 155,
+    "per_1000_alive": {
+     "bombs": 0.45206958693024446,
+     "bombs_before_a_hit": 0.41763459886329224,
+     "death_bombs": 0.034434988066952214,
+     "hits": 0.17129199192278793,
+     "hits_no_bomb_left": 0.13509110703188945,
+     "hits_plus_bombs_before_a_hit": 0.5889265907860801,
+     "lives_lost": 0.1368570038558357
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.004414742059865668,
+     "laser": 0.060923440426146225,
+     "projectile_end": 0.0944754800811253,
+     "projectile_swept_only": 0.011478329355650737
+    }
+   }
+  }
+ },
+ "table_by_row": {
+  "s4l": {
+   "hybm": {
+    "alive": 764461,
+    "bombs": 252,
+    "bombs_before_a_hit": 199,
+    "by_killer": {
+     "body": 12,
+     "laser": 7,
+     "projectile_end": 98,
+     "projectile_swept_only": 7
+    },
+    "clears": 47,
+    "death_bombs": 53,
+    "games": 48,
+    "hits": 124,
+    "hits_no_bomb_left": 71,
+    "lives_lost": 71,
+    "per_1000_alive": {
+     "bombs": 0.3296440236977426,
+     "bombs_before_a_hit": 0.2603141298248047,
+     "death_bombs": 0.06932989387293792,
+     "hits": 0.16220578943857175,
+     "hits_no_bomb_left": 0.09287589556563382,
+     "hits_plus_bombs_before_a_hit": 0.4225199192633764,
+     "lives_lost": 0.09287589556563382
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.015697334461797267,
+     "laser": 0.009156778436048405,
+     "projectile_end": 0.12819489810467768,
+     "projectile_swept_only": 0.009156778436048405
+    }
+   },
+   "late": {
+    "alive": 725274,
+    "bombs": 337,
+    "bombs_before_a_hit": 255,
+    "by_killer": {
+     "body": 34,
+     "laser": 13,
+     "projectile_end": 136,
+     "projectile_swept_only": 4
+    },
+    "clears": 33,
+    "death_bombs": 82,
+    "games": 48,
+    "hits": 187,
+    "hits_no_bomb_left": 105,
+    "lives_lost": 105,
+    "per_1000_alive": {
+     "bombs": 0.46465197980349493,
+     "bombs_before_a_hit": 0.3515912606821698,
+     "death_bombs": 0.11306071912132518,
+     "hits": 0.2578335911669245,
+     "hits_no_bomb_left": 0.14477287204559933,
+     "hits_plus_bombs_before_a_hit": 0.6094248518490942,
+     "lives_lost": 0.14477287204559933
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.04687883475762264,
+     "laser": 0.017924260348502773,
+     "projectile_end": 0.18751533903049056,
+     "projectile_swept_only": 0.005515157030308545
+    }
+   },
+   "move": {
+    "alive": 713832,
+    "bombs": 366,
+    "bombs_before_a_hit": 342,
+    "by_killer": {
+     "body": 8,
+     "laser": 4,
+     "projectile_end": 104,
+     "projectile_swept_only": 6
+    },
+    "clears": 36,
+    "death_bombs": 24,
+    "games": 48,
+    "hits": 122,
+    "hits_no_bomb_left": 98,
+    "lives_lost": 98,
+    "per_1000_alive": {
+     "bombs": 0.5127256833540665,
+     "bombs_before_a_hit": 0.47910432706855394,
+     "death_bombs": 0.033621356285512556,
+     "hits": 0.17090856111802216,
+     "hits_no_bomb_left": 0.1372872048325096,
+     "hits_plus_bombs_before_a_hit": 0.6500128881865761,
+     "lives_lost": 0.1372872048325096
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.011207118761837519,
+     "laser": 0.005603559380918759,
+     "projectile_end": 0.14569254390388775,
+     "projectile_swept_only": 0.008405339071378139
+    }
+   }
+  },
+  "s5h": {
+   "hybm": {
+    "alive": 755065,
+    "bombs": 352,
+    "bombs_before_a_hit": 265,
+    "by_killer": {
+     "body": 8,
+     "laser": 99,
+     "projectile_end": 95,
+     "projectile_swept_only": 10
+    },
+    "clears": 21,
+    "death_bombs": 87,
+    "games": 48,
+    "hits": 212,
+    "hits_no_bomb_left": 124,
+    "lives_lost": 125,
+    "per_1000_alive": {
+     "bombs": 0.4661850304278439,
+     "bombs_before_a_hit": 0.3509631621118711,
+     "death_bombs": 0.1152218683159728,
+     "hits": 0.2807705296894969,
+     "hits_no_bomb_left": 0.16422427208253593,
+     "hits_plus_bombs_before_a_hit": 0.6317336918013681,
+     "lives_lost": 0.16554866137352411
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.010595114327905544,
+     "laser": 0.1311145398078311,
+     "projectile_end": 0.12581698264387833,
+     "projectile_swept_only": 0.01324389290988193
+    }
+   },
+   "late": {
+    "alive": 701970,
+    "bombs": 370,
+    "bombs_before_a_hit": 275,
+    "by_killer": {
+     "body": 4,
+     "laser": 113,
+     "projectile_end": 113,
+     "projectile_swept_only": 3
+    },
+    "clears": 7,
+    "death_bombs": 95,
+    "games": 48,
+    "hits": 233,
+    "hits_no_bomb_left": 138,
+    "lives_lost": 138,
+    "per_1000_alive": {
+     "bombs": 0.5270880521959628,
+     "bombs_before_a_hit": 0.39175463338889127,
+     "death_bombs": 0.13533341880707153,
+     "hits": 0.3319230166531333,
+     "hits_no_bomb_left": 0.19658959784606178,
+     "hits_plus_bombs_before_a_hit": 0.7236776500420246,
+     "lives_lost": 0.19658959784606178
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.005698249212929328,
+     "laser": 0.1609755402652535,
+     "projectile_end": 0.1609755402652535,
+     "projectile_swept_only": 0.004273686909696995
+    }
+   },
+   "move": {
+    "alive": 661347,
+    "bombs": 429,
+    "bombs_before_a_hit": 400,
+    "by_killer": {
+     "body": 7,
+     "laser": 98,
+     "projectile_end": 63,
+     "projectile_swept_only": 2
+    },
+    "clears": 8,
+    "death_bombs": 29,
+    "games": 48,
+    "hits": 170,
+    "hits_no_bomb_left": 141,
+    "lives_lost": 141,
+    "per_1000_alive": {
+     "bombs": 0.6486761110279475,
+     "bombs_before_a_hit": 0.604826210748669,
+     "death_bombs": 0.04384990027927851,
+     "hits": 0.2570511395681843,
+     "hits_no_bomb_left": 0.21320123928890583,
+     "hits_plus_bombs_before_a_hit": 0.8618773503168533,
+     "lives_lost": 0.21320123928890583
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.010584458688101707,
+     "laser": 0.1481824216334239,
+     "projectile_end": 0.09526012819291538,
+     "projectile_swept_only": 0.003024131053743345
+    }
+   }
+  },
+  "s5n": {
+   "hybm": {
+    "alive": 790103,
+    "bombs": 307,
+    "bombs_before_a_hit": 247,
+    "by_killer": {
+     "laser": 65,
+     "projectile_end": 72,
+     "projectile_swept_only": 11
+    },
+    "clears": 46,
+    "death_bombs": 60,
+    "games": 48,
+    "hits": 148,
+    "hits_no_bomb_left": 87,
+    "lives_lost": 88,
+    "per_1000_alive": {
+     "bombs": 0.3885569349818948,
+     "bombs_before_a_hit": 0.31261746886165476,
+     "death_bombs": 0.07593946612024002,
+     "hits": 0.18731734976325873,
+     "hits_no_bomb_left": 0.11011222587434803,
+     "hits_plus_bombs_before_a_hit": 0.49993481862491346,
+     "lives_lost": 0.1113778836430187
+    },
+    "per_1000_alive_by_killer": {
+     "laser": 0.08226775496359336,
+     "projectile_end": 0.09112735934428803,
+     "projectile_swept_only": 0.013922235455377338
+    }
+   },
+   "late": {
+    "alive": 764067,
+    "bombs": 341,
+    "bombs_before_a_hit": 242,
+    "by_killer": {
+     "body": 6,
+     "laser": 113,
+     "projectile_end": 89,
+     "projectile_swept_only": 10
+    },
+    "clears": 24,
+    "death_bombs": 99,
+    "games": 48,
+    "hits": 218,
+    "hits_no_bomb_left": 119,
+    "lives_lost": 119,
+    "per_1000_alive": {
+     "bombs": 0.4462959400157316,
+     "bombs_before_a_hit": 0.3167261509789063,
+     "death_bombs": 0.1295697890368253,
+     "hits": 0.285315293030585,
+     "hits_no_bomb_left": 0.15574550399375972,
+     "hits_plus_bombs_before_a_hit": 0.6020414440094913,
+     "lives_lost": 0.15574550399375972
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.00785271448708032,
+     "laser": 0.1478927895066794,
+     "projectile_end": 0.1164819315583581,
+     "projectile_swept_only": 0.013087857478467203
+    }
+   },
+   "move": {
+    "alive": 753391,
+    "bombs": 405,
+    "bombs_before_a_hit": 392,
+    "by_killer": {
+     "laser": 55,
+     "projectile_end": 67,
+     "projectile_swept_only": 6
+    },
+    "clears": 34,
+    "death_bombs": 13,
+    "games": 48,
+    "hits": 128,
+    "hits_no_bomb_left": 115,
+    "lives_lost": 115,
+    "per_1000_alive": {
+     "bombs": 0.537569469239744,
+     "bombs_before_a_hit": 0.5203141529431596,
+     "death_bombs": 0.01725531629658438,
+     "hits": 0.1698984989202154,
+     "hits_no_bomb_left": 0.15264318262363102,
+     "hits_plus_bombs_before_a_hit": 0.6902126518633751,
+     "lives_lost": 0.15264318262363102
+    },
+    "per_1000_alive_by_killer": {
+     "laser": 0.07300326125478006,
+     "projectile_end": 0.08893124552855025,
+     "projectile_swept_only": 0.007963992136885097
+    }
+   }
+  },
+  "s6e": {
+   "hybm": {
+    "alive": 1288458,
+    "bombs": 364,
+    "bombs_before_a_hit": 281,
+    "by_killer": {
+     "body": 4,
+     "laser": 90,
+     "projectile_end": 94,
+     "projectile_swept_only": 23
+    },
+    "clears": 15,
+    "death_bombs": 83,
+    "games": 48,
+    "hits": 211,
+    "hits_no_bomb_left": 126,
+    "lives_lost": 128,
+    "per_1000_alive": {
+     "bombs": 0.2825082385300879,
+     "bombs_before_a_hit": 0.21809015117295247,
+     "death_bombs": 0.06441808735713543,
+     "hits": 0.16376164376332017,
+     "hits_no_bomb_left": 0.09779131333733812,
+     "hits_plus_bombs_before_a_hit": 0.38185179493627264,
+     "lives_lost": 0.09934355640618475
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.0031044861376932735,
+     "laser": 0.06985093809809866,
+     "projectile_end": 0.07295542423579193,
+     "projectile_swept_only": 0.017850795291736322
+    }
+   },
+   "late": {
+    "alive": 1095423,
+    "bombs": 365,
+    "bombs_before_a_hit": 254,
+    "by_killer": {
+     "body": 32,
+     "laser": 131,
+     "projectile_end": 70,
+     "projectile_swept_only": 22
+    },
+    "clears": 0,
+    "death_bombs": 111,
+    "games": 48,
+    "hits": 255,
+    "hits_no_bomb_left": 144,
+    "lives_lost": 144,
+    "per_1000_alive": {
+     "bombs": 0.33320461593375345,
+     "bombs_before_a_hit": 0.2318738971155435,
+     "death_bombs": 0.10133071881820996,
+     "hits": 0.2327867864742661,
+     "hits_no_bomb_left": 0.13145606765605616,
+     "hits_plus_bombs_before_a_hit": 0.4646606835898096,
+     "lives_lost": 0.13145606765605616
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.02921245947912359,
+     "laser": 0.1195885059926622,
+     "projectile_end": 0.06390225511058285,
+     "projectile_swept_only": 0.020083565891897467
+    }
+   },
+   "move": {
+    "alive": 1179637,
+    "bombs": 411,
+    "bombs_before_a_hit": 386,
+    "by_killer": {
+     "body": 4,
+     "laser": 80,
+     "projectile_end": 63,
+     "projectile_swept_only": 18
+    },
+    "clears": 4,
+    "death_bombs": 25,
+    "games": 48,
+    "hits": 165,
+    "hits_no_bomb_left": 137,
+    "lives_lost": 140,
+    "per_1000_alive": {
+     "bombs": 0.34841226580719326,
+     "bombs_before_a_hit": 0.32721930559994306,
+     "death_bombs": 0.021192960207250196,
+     "hits": 0.1398735373678513,
+     "hits_no_bomb_left": 0.11613742193573108,
+     "hits_plus_bombs_before_a_hit": 0.46709284296779435,
+     "lives_lost": 0.11868057716060111
+    },
+    "per_1000_alive_by_killer": {
+     "body": 0.0033908736331600318,
+     "laser": 0.06781747266320064,
+     "projectile_end": 0.0534062597222705,
+     "projectile_swept_only": 0.015258931349220142
+    }
+   }
+  }
+ },
+ "task": "M187",
+ "verdict": "SUPPORTED"
+}

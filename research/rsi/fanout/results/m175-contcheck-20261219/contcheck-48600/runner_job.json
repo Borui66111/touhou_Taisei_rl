@@ -1,0 +1,31 @@
+{
+ "args": [
+  "m175-contcheck",
+  "--hard-stop",
+  "480000"
+ ],
+ "cpu": {
+  "avx2": true,
+  "avx512f": true,
+  "model_name": "AMD EPYC 9V74 80-Core Processor"
+ },
+ "job_id": "m175-contcheck-20261219",
+ "name": "contcheck-48600",
+ "nproc": 4,
+ "pinned_math_env": {
+  "ATEN_CPU_CAPABILITY": "default",
+  "MKL_CBWR": "COMPAT",
+  "ONEDNN_MAX_CPU_ISA": "SSE41"
+ },
+ "rc": 1,
+ "run": {
+  "GITHUB_RUN_ATTEMPT": "1",
+  "GITHUB_RUN_ID": "50373328785",
+  "GITHUB_SHA": "1626e36900c0712af85317badb88a637d9c24548",
+  "ImageOS": "ubuntu24",
+  "ImageVersion": "20261129.29.1",
+  "RUNNER_ARCH": "X64"
+ },
+ "spec_sha256": "7bf6b772db02353abc346c9773dc947b46d0d708ac84f95c973ecb7829226c03",
+ "wall_s": 6319.2
+}

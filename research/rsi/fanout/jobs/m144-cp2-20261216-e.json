@@ -1,0 +1,19 @@
+{
+ "job_id": "m144-cp2-20261216",
+ "entry": "research/rsi/m144_frontier_map.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M144 CP2 (lane B): unchanged relaunch of shard 11 of 12 (same name, args, stop). Its first job in run 49612274743 failed in the apt step (packages.microsoft.com 403) before the simulator was built: 0 episodes, nothing delivered. Allowed by the preregistration T-20261128-467 (limits)",
+ "matrix": [
+  {
+   "name": "cp2-s11",
+   "args": [
+    "m144-cp2",
+    "--shard",
+    "11",
+    "--hard-stop",
+    "760540"
+   ]
+  }
+ ]
+}

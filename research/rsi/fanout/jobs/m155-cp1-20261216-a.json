@@ -1,0 +1,39 @@
+{
+ "job_id": "m155-cp1-20261216",
+ "entry": "research/rsi/m155_swept_contact.py",
+ "timeout_minutes": 330,
+ "label_procs": 1,
+ "note": "M155 CP1 (lane A; prereg T-20261128-509): the game's own contact test in the shield, SWEPT + SWEPT-BODY on S3L / S4L / S5N / S6E; shards 0,1,2 of 12, 32 episodes each, stops 800480, 800480, 800480",
+ "matrix": [
+  {
+   "name": "cp1-s0",
+   "args": [
+    "m155-cp1",
+    "--shard",
+    "0",
+    "--hard-stop",
+    "800480"
+   ]
+  },
+  {
+   "name": "cp1-s1",
+   "args": [
+    "m155-cp1",
+    "--shard",
+    "1",
+    "--hard-stop",
+    "800480"
+   ]
+  },
+  {
+   "name": "cp1-s2",
+   "args": [
+    "m155-cp1",
+    "--shard",
+    "2",
+    "--hard-stop",
+    "800480"
+   ]
+  }
+ ]
+}

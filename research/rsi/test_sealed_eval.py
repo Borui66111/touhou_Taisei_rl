@@ -71,7 +71,7 @@ class Guards(unittest.TestCase):
         for f in files:
             if f.name == 'sealed_eval.py' or f.name.startswith('test_'):
                 continue     # tests may name sealed seeds to assert that they are rejected
-            if f.name in ('sealed2_eval.py', 'sealed3_eval.py'):   # SEALED-3 (G2, block 3 only): same rule
+            if f.name in ('sealed2_eval.py', 'sealed3_eval.py', 'sealed4_eval.py'):   # SEALED-3 / -4 (G2, own block only): same rule
                 # SEALED-2 driver (G2, block 2 only): reuses this module's pure helpers (wilson, _per_seed with
                 # sealed_task='SEALED-2'); it must not name a block-1 seed
                 self.assertIsNone(re.search(r'\b430(0[1-9]|1[0-5])\b', f.read_text()), f.name)

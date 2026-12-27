@@ -1,0 +1,17 @@
+{
+ "job_id": "m175-contcheck-20261219",
+ "entry": "research/rsi/m175_continue.py",
+ "timeout_minutes": 240,
+ "label_procs": 1,
+ "note": "M175 continuation check (lane B; Cycle 133 firing text, task 1; code only, no amendment): lineage 48600, chain A = window 208..215 + phases 216, 217 uninterrupted; chain B = continuation from A's committed resume state at 216 (window 209..216 by digest-checked replay) + phase 217. PASS iff work dirs at 216 and phase 217 are equal on every file / record. Hard stop 480,000 (476,672 expected). Rollout seeds = M175's own 48600 block (phases 216 / 217 = the training job's).",
+ "matrix": [
+  {
+   "name": "contcheck-48600",
+   "args": [
+    "m175-contcheck",
+    "--hard-stop",
+    "480000"
+   ]
+  }
+ ]
+}

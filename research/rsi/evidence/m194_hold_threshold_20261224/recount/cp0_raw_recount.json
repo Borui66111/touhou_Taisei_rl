@@ -1,0 +1,83 @@
+{
+ "bars": {
+  "R_at_least": 1.01,
+  "clears_at_least": 66,
+  "of": 72
+ },
+ "checkpoint": "CP0",
+ "chosen_arm": null,
+ "clears": {
+  "dbonly": 61,
+  "hold2": 54,
+  "move": 62,
+  "safe": 47
+ },
+ "curve_s6h": {
+  "cancel_nothing_m193_noh1": 18,
+  "stock_1_hold1_m186": 62,
+  "threshold_2": 54,
+  "threshold_None": 61
+ },
+ "passed": [],
+ "per_arm": {
+  "dbonly": {
+   "D": -1,
+   "D_by_lineage": {
+    "48500": 2,
+    "48600": 2,
+    "48700": -5
+   },
+   "R": 0.9938459330944514,
+   "R_exact": "249347/250891",
+   "clears": 61,
+   "conditions": {
+    "R": false,
+    "clears": false
+   },
+   "move_clears": 62,
+   "pass": false,
+   "rows": {
+    "s6h": {
+     "D": -1,
+     "clears": [
+      61,
+      62
+     ],
+     "ratio": 0.9938459330944514
+    }
+   },
+   "threshold": null,
+   "v_safe": 14
+  },
+  "hold2": {
+   "D": -8,
+   "D_by_lineage": {
+    "48500": -2,
+    "48600": -1,
+    "48700": -5
+   },
+   "R": 0.959793840208044,
+   "R_exact": "2648840/2759801",
+   "clears": 54,
+   "conditions": {
+    "R": false,
+    "clears": false
+   },
+   "move_clears": 62,
+   "pass": false,
+   "rows": {
+    "s6h": {
+     "D": -8,
+     "clears": [
+      54,
+      62
+     ],
+     "ratio": 0.959793840208044
+    }
+   },
+   "threshold": 2,
+   "v_safe": 7
+  }
+ },
+ "verdict": "MISS (H194 FALSIFIED at CP0)"
+}
