@@ -117,4 +117,36 @@ all 24, `validate_rebuilt_sim` pass on every runner. M202 total **2,886,763** of
 
 ## Result
 
-*(written at the verdict; the ledger events are `M202 preregistration`, `M202 CP0` and `M202 result`)*
+*(ledger events `M202 preregistration` T-20261128-667, `M202 CP0` T-20261128-670, `M202 result` T-20261128-672)*
+
+### CP1 and the final verdict — all 48 pairs: **SUPPORTED**, every gating condition met, by a narrow margin
+
+| gating condition (T-20261128-667, unchanged and not re-derived) | bar | measured | |
+|---|---|---|---|
+| L = lives lost `wgdbh` / M192b's MIX Hard over all 48 paired starts | ≤ 0.93 | **227 / 248 = 0.915323** | PASS |
+| paired bootstrap 95 % upper bound of L (10,000 resamples, `random.Random(176)`, ratio of sums) | < 1.00 | **[0.84091, 0.99580]**, upper **0.9958** | PASS (by 0.0042) |
+| D = genuine one-credit clears, `wgdbh` − comparator | ≥ 0 | **48 of 48 v 48 of 48 → D = 0** | PASS |
+| every clear genuine | all | **96 of 96 games** (both arms), every cleared stage genuine | PASS |
+| no lineage loses more than 1 clear | ≥ −1 each | per lineage **16/16/16 v 16/16/16**, D 0 / 0 / 0 | PASS |
+| the lowest-seed `wgdbh` clear replays digest-equal and passes `--verify-replay` | exact | **48500 / 173096**: open-loop replay equal at every stage start and end, **106,095** decisions, M161 balance clean; the game's own `--verify-replay` returns 0 with **no desync over all six stages** (the control run *without* instant dialogue desyncs at frame 7500, as it must) | PASS |
+| hand-over GATE in every counted game | 0 violations | **48 of 48 clean**, `violations` empty | PASS |
+| guard records in every counted stage | no violation | **111,586 alive Bomb requests, all 111,586 cancelled, 0 Bombs cast while alive**, nothing cancelled while not alive, the pinned M152 layer REF with nothing cancelled | PASS |
+| integrity | no failure | `chain_or_account_failures` **empty**, M161 balance clean, per-stage child `move ×5 + safe` on all 48 and **equal to M192b's own committed per-stage models**, sha by sha | PASS |
+
+FALSIFIED was excluded throughout (L 0.915 < 1.00, D 0 > −2). The stricter report bar 0.88 is **not** met.
+
+**READ THIS BEFORE QUOTING THE VERDICT — the same qualification M195's audit attached, and it bites harder here.** The verdict pools CP0 and CP1, and CP0's 24 games were already seen when the decision to continue was taken. On the **24 CP1 games alone**, which were unseen at that decision, **L = 111/118 = 0.940678** with a paired bootstrap 95 % of **[0.84348, 1.05405]** (same method, report only). That half **would not pass** the task's own ratio bar (0.93) or its bootstrap bar. CP0's half was 116/130 = 0.892308. The pooled SUPPORTED stands under the frozen rule, exactly as preregistered, but **no later experiment may treat 0.915 as an out-of-sample margin on Hard**: out of sample, the hold rule is *not established* on Hard, and the pooled upper bound clears 1.00 by only 0.0042.
+
+**The gain is carried by one lineage.** Per-lineage L: **48500 0.787, 48600 0.988, 48700 0.987**; without 48700, L 0.882 over 32 pairs. Two of the three training lineages are essentially unchanged.
+
+**Lives lost by stage, `wgdbh` v M192b's MIX** (`result.json: by_stage`; `mix` is this task's `wgdbh` arm and `comparator` is M192b's committed MIX — the driver keeps M192's key names): **0 v 0, 1 v 4, 18 v 36, 3 v 7, 88 v 93, 117 v 108** → **227 v 248**, i.e. **21 lives won**. **Stage 3 gives 18 of them**, Stages 2 and 4 seven more, Stage 5 five, and **Stage 6 is 9 lives WORSE (117 v 108)**: the CP0 observation (61 v 58) held and grew at full size. Stages 5–6 hold **205 of this arm's own 227 lost lives (90.3 %)**. **On Hard, holding every Bomb costs lives in Stage 6** — the first stage in this family of results where it does. Bombs cast fall from **971 to 570**, and every one of the 570 is a death-bomb (proactive Bombs 0 against 632).
+
+**The mechanism replicates M195's on a second difficulty (report only, `report_only.mechanism`).** The arm takes **more** hits — **821 against 600** (0.1598 against 0.1192 per 1,000 alive frames; laser hits 382 against 282) — and converts more of them: **death-bombs per hit 0.6943 against 0.5650**, **570 hits saved by a death-bomb against 339**. Lives lost per 1,000 alive frames 0.0489 against 0.0519. In Stage 6 the conversion no longer pays: 343 hits against 236, 226 saved against 128, and 117 lives lost against 108.
+
+**Report only, not a gating condition:** the strict hand-over rule (the one Cycle 163 ruled a defective check) flags **18 of 48** games, every one `stored_power` and nothing else. Guard cancellations by stage **3,465 / 2,744 / 6,537 / 5,993 / 69,166 / 23,681** and by stock **1: 56,660, 2: 5,066, 3: 45,683, 4: 2,571, 5: 898, 6: 475, 7: 233** — **4,177 cancelled while the stack already held 4–7 Bombs**.
+
+**Independent stdlib recount (`recount/final_raw_recount.json`, `python3 -I`, no project import) asserts exactly the driver's gating set and agrees on every number:** lives **227 v 248**, clears **48 v 48**, D 0, per-lineage 16/16/16 both, L 0.915323, the guard totals above, hand-over **48 clean**, every stage's model sha equal to M192b's own committed game — `driver.agrees`, `agrees_on_clears`, `agrees_on_lives` and `agrees_on_the_gate` all true, `gate_pass` true. Its own bootstrap gives 95 % **[0.84151, 0.99580]** — the same decision. It re-derives the comparator from M192b's committed games and reproduces M192b's committed totals (248 lives, 48 clears). `recompute --phase final` → `result_reproduced true`.
+
+**Decisions: 5,583,133** of soft 6,000,000 / hard 7,000,000 — step 0 320,588 + CP0 2,566,175 + CP1 **2,590,275** + the final replay 106,095. Both phases fit their caps (`phase_fits`: CP0 2,566,175 and CP1 2,590,275, each ≤ 2,700,000); CP1's 24 games charged 102,648–110,861, nothing cut, no failed episode, rc 0 on all 24 shards, `validate_rebuilt_sim` pass on every runner.
+
+**Provenance of the collect.** All three Taisei scheduled tasks were paused by the user on 2026-12-25, after CP1's twelve wave-2 games had been launched; they landed that afternoon and sat uncollected. On **2026-12-27** the user asked, in an interactive session, for this experiment's results to be collected. That session rebuilt the environment from this branch's scripts (`TAISEI_CI_SDL_ONLY=1`; rebuilt normal sim `fd823ce75efb5d67…` with `validate_rebuilt_sim` **5/5 PASS**, whole-game sim `891d670492033df2…` and its `taisei` exe `fd4dd73f60c225e3…`, torch 2.9.1), ran **resume point 1 of the 2026-12-25 14:05 lane-B END verbatim**, and changed no code, no driver, no pinned file, no bar and no seed. No supervisor dispatch was involved; `review_required` is true and the result is **unaudited and uncounted** until the supervisor and auditor read it.
